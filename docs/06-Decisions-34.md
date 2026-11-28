@@ -38,6 +38,16 @@ alternatives). D-224 on.
   carries gameplay information stays visible.
 - Rejected: keeping it hidden (the spec's wording, not a measured need), a slower blink in its place (still motion).
 
+### D-229 — S-78b as built: `huntrun --feint` reports; the slot rule waits for Design 187 (Build 186)
+- The measure (Deep + Shoal + Kiln, Drift / Surge, 8 seeds): today's slot rule (a Feint only while a Tracer lives)
+  spawned **0 Feints** in every ring and mode: the bot kills ~90 % of Tracers before the next slot opens (B-117).
+- With `--slot=alt` (a Feint also when the last slot spawn was a Tracer): ~42 Feints per ring and mode, 80 % of reads
+  pinned (no open side), kill rate Feint 83–91 % vs Tracer 72–98 % (below it in 3 of 6), and hunter cost **falls**
+  (Kiln Surge 26.7 → 17.3 %); D-206's floor fails (Deep Surge −0.2 %). A dash costs the Feint ground, not the player.
+- So no rule change or tuning here: the default stays 'live' (smoke and D-206 untouched); `hunt.slot` ('live' / 'alt'
+  / 'off') is a measure hook, never saved. Design 187 picks the slot rule and what makes a dodge cost the player.
+- Rejected: shipping 'alt' (breaks D-206's gate), tuning `FEINT_DASH` / `FEINT_CD_S` first (no Feints to tune on).
+
 ### D-228 — The title names what an older world lacks, from its saved size (Build 185, owner ask)
 - Updates reach old saves through format upgrades on load; only world generation can't: a 160 world (`WORLD_SIZE_OLD`)
   never gets what `WORLD_PROFILES[256]` adds. `worldnote.js` diffs the saved size's profile against `WORLD_SIZE_NEW`

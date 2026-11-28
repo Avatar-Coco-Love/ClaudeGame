@@ -84,15 +84,20 @@ async function nodeChecks(check) {
   { // the slots: the Deep's second is a Feint; the Veil never has one (natural seed-1 caves)
     const at = (g, r0) => { const nx = Math.floor(g.nexus.x / CELL), ny = Math.floor(g.nexus.y / CELL);
       for (let r = r0; r < r0 + 10; r++) for (let a = 0; a < 64; a++) { const x = nx + Math.round(Math.cos(a / 10) * r), y = ny + Math.round(Math.sin(a / 10) * r); if (!g.world.solid(x, y)) return [x, y]; } };
-    const slots = (r0, n) => {
-      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true;
+    const slots = (r0, n, rule = 'live', clear = false) => {
+      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true; g.hunt.slot = rule;
       const c = at(g, r0), hold = () => Object.assign(g.player, { x: (c[0] + 0.5) * CELL, y: (c[1] + 0.5) * CELL, vx: 0, vy: 0 });
-      for (let k = 0; k < n; k++) { g.hunt.timer = 0.01; for (let i = 0; i < 5; i++) { hold(); g.update(1 / 60, still); } }
+      for (let k = 0; k < n; k++) { if (clear) g.hunters.length = 0; g.hunt.timer = 0.01; for (let i = 0; i < 5; i++) { hold(); g.update(1 / 60, still); } }
       return { ring: g.ringNow, kinds: g.hunters.map(e => e.hunter).join(), feints: g.hunt.feints };
     };
     const deep = slots(54, 3), veil = slots(30, 3);
     check('S-78a feint: the Deep\'s second Tracer slot spawns a Feint (still 2 at a time); the Veil never does',
       deep.ring >= 2 && deep.kinds === 'tracer,feint' && deep.feints === 1 && veil.ring === 1 && veil.kinds === 'tracer' && !veil.feints, JSON.stringify({ deep, veil }));
+    // S-78b (D-229, B-117): the measure hook. Each spawn after the last one was beamed down (cleared): 'live' (default)
+    // never makes a Feint, 'alt' alternates Tracer / Feint, 'off' keeps both slots Tracers with one alive
+    const live = slots(54, 2, 'live', true), alt = slots(54, 2, 'alt', true), off = slots(54, 3, 'off');
+    check('S-78b feint: slot rule hook: a lone respawn stays a Tracer by default, alternates with --slot=alt, never a Feint with off',
+      live.kinds === 'tracer' && !live.feints && alt.kinds === 'feint' && alt.feints === 1 && off.kinds === 'tracer,tracer' && !off.feints, JSON.stringify({ live, alt, off }));
   }
   { // a lured Feint does not dash: the beam held on it while it circles a Decoy
     const L = hall('surge', 9), g = L.g, e = makeTracer(g, L.ox + 14, L.oy + L.mid, 'feint'); e.hp = e.maxHp = 1e9;

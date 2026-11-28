@@ -27,6 +27,7 @@ export function makeHunt(game) {
     timer: gap(game), pincer: pgap(game), off: false, spawned: 0, reached: 0, gaveUp: 0, kills: 0, taken: 0, runs: 0,
     pairs: 0, frame: 0, searchFrame: -1, searches: 0, capped: 0, nodesMax: 0, // S-73a: pincer pairs and flank searches
     feints: 0, reads: 0, dashes: 0, pinned: 0, // S-78a: Feints spawned, beam reads, dashes, reads with no open side
+    slot: 'live', lastSlot: null, // S-78b (D-229): the slot rule (measure hook, slotKind) and the last slot spawn's kind
   };
 }
 const gap = game => TRACER_S[0] + game.rng.tracer() * TRACER_S[1];
@@ -73,7 +74,7 @@ export function spawnTracer(game, kind = 'tracer') {
   const f = coreField(game), c = spawnCell(game, f);
   if (!c) return null;
   const t = makeTracer(game, c[0], c[1], kind);
-  game.hunters.push(t); game.hunt.spawned++; if (kind === 'feint') game.hunt.feints++;
+  game.hunters.push(t); game.hunt.spawned++; if (kind === 'feint') game.hunt.feints++; game.hunt.lastSlot = kind;
   return t;
 }
 
@@ -93,8 +94,12 @@ export function spawnPincer(game) {
 }
 const isPincer = e => e.hunter === 'lead' || e.hunter === 'flank';
 const isSlot = e => e.hunter === 'tracer' || e.hunter === 'feint'; // S-78a (D-225): the Tracer slots
-/** S-78a (D-225): from the Deep out the second slot is a Feint: one while a Tracer lives and no Feint does. */
-const slotKind = (game, ring) => ring >= 2 && game.hunters.some(e => e.hunter === 'tracer') && !game.hunters.some(e => e.hunter === 'feint') ? 'feint' : 'tracer';
+/** S-78a (D-225): from the Deep out the second slot is a Feint: one while a Tracer lives and no Feint does. S-78b (D-229):
+ *  `hunt.slot` is a measure hook (tools/huntrun.mjs --slot): 'off' keeps both slots Tracers, 'alt' also makes it a Feint
+ *  when the last slot spawn was a Tracer (B-117: a player who beams Tracers down rarely has one alive). Default 'live'. */
+const slotKind = (game, ring) => { const r = game.hunt.slot;
+  return ring >= 2 && r !== 'off' && !game.hunters.some(e => e.hunter === 'feint') &&
+    (game.hunters.some(e => e.hunter === 'tracer') || (r === 'alt' && game.hunt.lastSlot === 'tracer')) ? 'feint' : 'tracer'; };
 
 /** Every hunter gone, lootless (core death, the ending). What a Drift Tracer took is lost with it. */
 export function clearHunters(game) { game.hunters.length = 0; }

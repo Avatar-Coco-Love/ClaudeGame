@@ -65,3 +65,12 @@ Continues part 24 (`09-Implementation-Log-24.md`); session 178 archived in audit
   Chart, Heat Sinks), 4 outer vaults and Overdrive. Everything else arrives by save upgrade, so no version badge.
 - `worldnote.cjs` (2 node + 3 browser): 160 save shows the note below Continue, 256 save none; 320×568 + Large text
   288×39 px, no overflow. Failed on the old code (no `#world-note`). Screenshot: dim two-line note, reads calm.
+
+## Session 186 — Build: S-78b `huntrun --feint` measure (v1.13.127, D-229)
+- `tools/huntrun.mjs --feint`: per ring and mode adds a Tracer-slot run (`hunt.slot = 'off'`) and Wide / Arc runs;
+  rows: Feints, reads, dashes, pinned, kill rate Feint vs Tracer, time cost Tracer slot vs Feint; `--slot=alt` hook.
+- Observed: today's rule spawned 0 Feints over 48 runs (B-117: "one while a Tracer lives", and the bot beams ~90 % of
+  Tracers down first). With 'alt': Feints spawn, mostly pinned, kill rate about the Tracer's, cost drops and D-206's
+  floor fails (Deep Surge). Numbers in D-229. Wide and Arc kill Feints about as well as Focus (no beam mode is blind).
+- B-117 (open): the Feint is near-unreachable in normal play. Left for Design 187 (counter 187 % 5 == 2).
+- New check (`feint.cjs`): the slot hook (live / alt / off); fails on the old code (no hook). No visual change.
