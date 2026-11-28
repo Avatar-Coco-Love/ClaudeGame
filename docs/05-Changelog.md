@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.13.126 — 2026-11-28
+- An **older world** (from before the map grew) now says so on the title, under Continue: one quiet line naming what a
+  New World would add (the Shoal & Kiln rings, 4 outer vaults and Overdrive). Continue is unchanged; an up-to-date
+  world shows nothing.
+
 ## v1.13.125 — 2026-11-28
 - With **Reduce motion** on, the Feint's white chevron now still shows before it darts aside: it is a still mark, and
   the only warning you get.

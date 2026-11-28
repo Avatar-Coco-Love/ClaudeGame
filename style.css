@@ -259,6 +259,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #ending-cycle small { display: block; font-size: calc(12px * var(--ts)); opacity: .7; }
 #ending-open { margin-top: 10px; min-height: 44px; width: 100%; }
 body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s; }
+#world-note { margin: -4px auto 12px; max-width: 360px; font-size: calc(12px * var(--ts)); color: var(--dim); line-height: 1.35; overflow-wrap: anywhere; } /* D-228 */
 #cycle-line { margin: -4px 0 12px; color: var(--cyan); letter-spacing: .08em; }
 #new-cycle small { display: block; font-size: calc(12px * var(--ts)); opacity: .7; }
 @media (max-height: 340px) { #ending .sheet { padding-top: 10px; padding-bottom: 10px; } #ending-stats { gap: 2px 14px; margin-bottom: 8px; font-size: calc(13px * var(--ts)); }

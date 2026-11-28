@@ -61,6 +61,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   for (const r of require('./colours.cjs').run()) check(r.name, r.ok, r.detail);
   await require('./world.cjs').nodeChecks(check);
   await require('./worldsize.cjs').nodeChecks(check);
+  await require('./worldnote.cjs').nodeChecks(check).catch(e => check('D-228 world-note checks ran', false, e.message));
   await require('./bigworld.cjs').nodeChecks(check).catch(e => check('S-46b2 big-world node checks ran', false, e.message));
   await require('./audit89.cjs').nodeChecks(check);
   await require('./audit119.cjs').nodeChecks(check).catch(e => check('audit 119 checks ran', false, e.message));
@@ -401,6 +402,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('hud', () => require('./hud.cjs').browserChecks(browser, url, check, errors));
     await T('anomalyfound', () => require('./anomalyfound.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-37 anomaly-found browser checks ran', false, e.message)));
     await T('worldsize', () => require('./worldsize.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-46b world-size browser checks ran', false, e.message)));
+    await T('worldnote', () => require('./worldnote.cjs').browserChecks(browser, url, check, errors, process.env.WORLDNOTE_SHOT).catch(e => check('D-228 world-note browser checks ran', false, e.message)));
     await T('bigworld', () => require('./bigworld.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-46b2 big-world browser checks ran', false, e.message)));
     await T('hud.toastChecks', () => require('./hud.cjs').toastChecks(browser, url, check, errors));
     await T('quality', () => require('./quality.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-41 graphics quality browser checks ran', false, e.message)));
