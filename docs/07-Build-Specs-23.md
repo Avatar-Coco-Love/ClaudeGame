@@ -21,7 +21,7 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
   tunnel) → no dash, it keeps coming: **a tunnel is where you beat it.** Cooldown `FEINT_CD_S` 1.6 s from the dash's end.
   Provisional numbers: `FEINT_DASH` 2.2, the rest above; S-78b tunes them.
 - **Look:** a new hue that passes `colours.cjs` beside Tracer, Pincer and Decoy, a diamond outline (not the Tracer's
-  arrow); the tell chevron is white, off with reduced motion (the dash still happens). Hp and speed: a Tracer's.
+  arrow); the tell chevron is white, kept with reduced motion (D-227 supersedes "off"). Hp and speed: a Tracer's.
 - Smoke (`feint.cjs`, node stubs): a Feint in a 3-wide hall with a Focus ray on it dashes sideways after the tell, not
   before; in a 1-wide tunnel it never dashes and the beam kills it; cooldown holds (a second ray inside 1.6 s: no dash);
   left / right draws differ across seeds and repeat per seed; Drift = Surge (same path, same dash); the Deep's second

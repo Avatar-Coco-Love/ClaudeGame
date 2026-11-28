@@ -106,6 +106,22 @@ async function nodeChecks(check) {
     check('S-78a feint: a lured Feint does not read or dash while the beam is on it', lured > 60 && !readsLured && !g.hunt.dashes,
       JSON.stringify({ lured, readsLured, dashes: g.hunt.dashes, reads: g.hunt.reads }));
   }
+  { // audit 184 (D-227): the tell chevron is a static mark, the only warning of the dash: reduced motion keeps it
+    const { drawFeints } = await import('../src/feint.js');
+    const chevrons = reduced => {
+      const g = new Game({ seed: 4242, mode: 'surge', audio: quiet, size: 256 });
+      g.settings = { reducedMotion: reduced };
+      const e = makeTracer(g, g.world.cx + 4, g.world.cy, 'feint'); e.feint = { tell: 0.1, dash: 0, cd: 0, nx: 0, ny: -1 };
+      let strokes = 0, style = '';
+      const ctx = new Proxy({}, { get: (_, k) => k === 'stroke' ? () => { if (style === '#ffffff') strokes++; } : () => {},
+        set: (_, k, v) => { if (k === 'strokeStyle') style = v; return true; } });
+      const R = { game: g, zoom: 1, dpr: 1, glowSprite: () => ({ canvas: {}, half: 10 }) };
+      drawFeints(R, ctx, [e]);
+      return strokes;
+    };
+    const on = chevrons(false), off = chevrons(true);
+    check('audit 184 feint: the tell chevron draws with reduced motion too (D-227)', on === 1 && off === 1, JSON.stringify({ on, off }));
+  }
 }
 
 async function browserChecks(browser, url, check, errors, shot) {

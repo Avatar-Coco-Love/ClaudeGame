@@ -1,20 +1,6 @@
 # 09 — Implementation Log, part 25
 
-Continues part 24 (`09-Implementation-Log-24.md`, near the 8 KB cap). Newest at the bottom; read the tail only.
-
-## Session 178 — Build: S-77b2 the Decoy holds without touching, from the Nexus Lure level (v1.12.119, D-218, D-220)
-- `hunter.js`: a hunter with `e.lure` set never touches. `NEXUS_UPGRADES` gains Lure (▲ `LURE_COST` 30, max 1);
-  `refillDecoys` (decoy.js) fills the stock on buying it and as each item banks; Craft row + `craftDecoy` + `DECOY_COST`
-  gone; S-65 rings add a peach hexagon. Format 28: Lure 1 if the save held a Decoy (stock or placed), else 0.
-- Lair refund (B-113) now returns a Decoy to the stock. `huntrun --decoy`: Design 177's measure flags dropped; the
-  floor is pooled per mode; `tracer.cjs` gates it.
-- First cut refilled only when cargo emptied: gate FAIL (saving 29.7 / 46.2 %, ratio 0.643; the bot mines on its Relay
-  pad, cargo seldom hits 0). Refill per banked item: PASS, Drift 62.5 % / Surge 57.4 %, ratio 1.089, pooled cost with
-  Decoys 4.6 % / 5.2 % — the same numbers as D-218's `--fixate --price=level` (D-220).
-- Proved the no-touch checks fail on the old touch rule (stashed the `!e.lure`). A test stub Decoy without `hold: null`
-  is spent on the first frame (NaN clock); stubs now carry it.
-- Screenshot (360 × 640, Nexus tab): the Lure row sits under Lens, ▲30, fits; viewed.
-- Smoke 750/750.
+Continues part 24 (`09-Implementation-Log-24.md`); session 178 archived in audit 184 (`archive/2026-11-28-09-sessions-174-178.md`). Newest at the bottom; read the tail only.
 
 ## Session 179 — Audit: B-116 arc key, `SAVE_FORMAT - n` banned, 09 archive (v1.12.120, D-221)
 - No subagent tool: sweep in-session, newest code first (`decoy.js` S-77b2, `feats.js`, `hunter.js` contact, `boss.js`
@@ -60,3 +46,15 @@ Continues part 24 (`09-Implementation-Log-24.md`, near the 8 KB cap). Newest at 
 - `feint.cjs` (7 node + 1 browser): tell 0.167 s then |vy| 250 (speed 114), 1-wide tunnel 0 dashes and killed,
   cooldown re-read at 1.62 s, sides vary over 10 seeds, Drift = Surge path. `huntrun` counts a Feint as a Tracer for reach.
 - Screenshot (`FEINT_SHOT`, the Deep): violet diamond, white chevron above it; readable, a little dim. Smoke 768/768.
+
+## Session 184 — Audit: Feint tell kept under reduced motion, 09 archive (v1.13.125, D-227)
+- No subagent tool: sweep in-session, newest code first (`feint.js`, the Feint in `hunter.js`, `nexusview.js` /
+  `feats.js` dots). Edge cases: beam rays reset every frame (no stale read), Pulse aim read only while charging, lure
+  and flee drop a tell / dash, the Nexus repel wins over a dash, every `'tracer'` filter that should cover the Feint does.
+- Fixed: the tell chevron was hidden with reduced motion (spec wording), leaving an unwarned dash (D-227). New check
+  draws through a stub ctx; it failed on the old code (`off: 0`).
+- Watch (`04-…-4`): `side()` tests one cell (diagonal rays aim at a corner); a dash to the field's edge gives up there.
+- D-224…D-226 match the code (slot, colour, dash at once, no trail). Audit 174's `lureNo` watch closed (by design).
+- Archived sessions 174–178 word for word (`archive/2026-11-28-09-sessions-174-178.md`).
+- Workflow review: the in-session sweep stays small and found one real issue in the newest file; the miss came from a
+  spec line, so D-227 puts the rule where specs are written. No other change. No visual change in normal play; no screenshot.

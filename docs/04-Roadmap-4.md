@@ -4,8 +4,10 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 `archive/2026-11-24-04-debt-done.md` word for word.
 
 ## Debt
-- **Audit 174 leftovers** (sweep in-session, newest code first: `decoy.js`, `maplegend.js`, `huntrun --decoy`; fixed:
-  B-113 lair refund skipped Decoys). Open (watch): `lureNo` keeps one Decoy a hunter gave up on for that hunter's
-  life (D-212 by design; hunters are short-lived, so not worth a timer).
 - **Audit 179 leftovers** (sweep in-session, newest code first: `decoy.js` S-77b2, `feats.js`, `hunter.js` contact; fixed:
   B-116 arc key + the `SAVE_FORMAT - n` ban). Open: none new. Audit 174's `lureNo` watch carried once (close at 184).
+- **Audit 184 leftovers** (sweep in-session, newest code first: `feint.js`, the Feint in `hunter.js`, `nexusview.js` dots;
+  fixed: the tell chevron hidden under reduced motion, D-227). Audit 174's `lureNo` watch closed (carried twice, by
+  design, archived). Open (watch): `side()` tests one neighbour cell, so a diagonal ray's dash aims at a corner cell
+  and slides along the walls; a dash into an open cell at the field's edge makes the Feint give up there. S-78b's gate
+  shows whether either costs it reads.
