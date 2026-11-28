@@ -5,7 +5,7 @@
 // perpendicular to that ray, then it dashes that way (realized: body collision as ever). A 1-wide tunnel has no open side:
 // it keeps coming, and the beam kills it. It reads the core, not the mode: Drift and Surge get the same Feint (D-002).
 // `rng.feint` picks the side only when both are open. Never saved.
-import { CELL, GLITCH_R, GLITCH_FADE_S, FEINT_READ, FEINT_TELL_S, FEINT_DASH_S, FEINT_CD_S, FEINT_RGB, PULSE_RANGE, RESOURCE } from './config.js';
+import { CELL, GLITCH_R, GLITCH_FADE_S, FEINT_READ, FEINT_TELL_S, FEINT_DASH_S, FEINT_CD_S, FEINT_LUNGE, FEINT_RGB, PULSE_RANGE, RESOURCE } from './config.js';
 
 const NOSE = 12; // beam.js: rays start this far out from the core's centre
 
@@ -64,7 +64,9 @@ export function feintStep(game, e, dt) {
   if (!u) return null;
   const n = side(game, e, u[0], u[1]);
   if (!n) { h.pinned++; return null; } // a tunnel: nowhere to go, it keeps coming
-  s.nx = n[0]; s.ny = n[1]; s.tell = FEINT_TELL_S; h.reads++;
+  // S-78b2 (D-230): the lunge, the open side tilted back up the ray toward its origin, so a dodge closes on the core
+  const lx = n[0] - FEINT_LUNGE * u[0], ly = n[1] - FEINT_LUNGE * u[1], ll = Math.hypot(lx, ly);
+  s.nx = lx / ll; s.ny = ly / ll; s.tell = FEINT_TELL_S; h.reads++;
   return null;
 }
 

@@ -51,6 +51,9 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
 - Rejected: a 45° lunge (`FEINT_LUNGE` 1: 4-seed probe failed D-206's floor and ceiling), dashing on every read (no
   cooldown: unreadable), a third slot.
 
+- **Split (Build 188, D-231):** S-78b2a built the lunge at `FEINT_LUNGE` 0.35 and the pooled bound; S-78b2b ('alt'
+  default) waits for Q-049: no lunge in 0.3–0.7 passed D-206 + D-218 with it at 8 seeds.
+
 ## S-78c — Reading it: first-sight toast, map, Echo
 - First Feint seen (once per world, saved flag → next format, upgrade step: unseen): toast "A Feint reads your beam:
   pin it in a tunnel". Map legend (S-76) and minimap dot gain it. The Echo's Defend targets it like a Tracer (it does

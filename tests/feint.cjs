@@ -11,7 +11,7 @@ async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { makeTracer } = await import('../src/hunter.js');
   const { makeDecoy } = await import('../src/decoy.js');
-  const { CELL, T, FEINT_TELL_S, FEINT_DASH, FEINT_CD_S } = await import('../src/config.js');
+  const { CELL, T, FEINT_TELL_S, FEINT_DASH, FEINT_CD_S, FEINT_LUNGE } = await import('../src/config.js');
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
   const east = { move: { x: 0, y: 0 }, fire: true, aim: { x: 1, y: 0 } };
   /** A 24-long hall `wide` cells across, 30 cells east of the Nexus, dense rock round it; the core pinned at its west end. */
@@ -33,12 +33,12 @@ async function nodeChecks(check) {
   const run = (mode, { wide = 3, seed = 4242, x = 12, s = 3, hp = 1e9, until = null } = {}) => {
     const L = hall(mode, wide, seed), g = L.g, e = makeTracer(g, L.ox + x, L.oy + L.mid, 'feint');
     e.hp = e.maxHp = hp; g.hunters.push(e);
-    const log = { tell: null, dash: null, vyPre: 0, vyDash: 0, path: [], speed: e.speed };
+    const log = { tell: null, dash: null, vyPre: 0, vyDash: 0, vxDash: 0, path: [], speed: e.speed, tellN: null };
     for (let t = 0; t < s; t += 1 / 60) {
       frame(L);
       const f = e.feint || {};
-      if (log.tell === null && f.tell > 0) log.tell = t;
-      if (log.dash === null && f.dash > 0) { log.dash = t; log.vyDash = e.vy; }
+      if (log.tell === null && f.tell > 0) { log.tell = t; log.tellN = [f.nx, f.ny]; }
+      if (log.dash === null && f.dash > 0) { log.dash = t; log.vyDash = e.vy; log.vxDash = e.vx; }
       if (log.dash === null) log.vyPre = Math.max(log.vyPre, Math.abs(e.vy));
       log.path.push(+e.x.toFixed(3), +e.y.toFixed(3));
       if (until && until(g, e, t)) break;
@@ -51,8 +51,16 @@ async function nodeChecks(check) {
     const { log, g } = run('surge');
     const gap = log.dash !== null && log.tell !== null ? log.dash - log.tell : null;
     check(`S-78a feint: in a 3-wide hall a Focus ray on it starts a ${FEINT_TELL_S} s tell, then it dashes sideways (not before)`,
-      gap !== null && gap >= FEINT_TELL_S - 1e-6 && gap <= FEINT_TELL_S + 0.05 && log.vyPre < 0.3 * log.speed && Math.abs(log.vyDash) >= 0.9 * FEINT_DASH * log.speed && g.hunt.dashes >= 1,
+      gap !== null && gap >= FEINT_TELL_S - 1e-6 && gap <= FEINT_TELL_S + 0.05 && log.vyPre < 0.3 * log.speed && Math.abs(log.vyDash) >= 0.85 * FEINT_DASH * log.speed && g.hunt.dashes >= 1,
       JSON.stringify({ tell: log.tell, gap, vyPre: +log.vyPre.toFixed(1), vyDash: +log.vyDash.toFixed(1), speed: +log.speed.toFixed(1), dashes: g.hunt.dashes }));
+  }
+  { // S-78b2 (D-230): the lunge. The ray points east (+x), so back up it is west: the dash has vx < 0 (dot < 0 with the
+    // ray), at FEINT_LUNGE / hypot(1, FEINT_LUNGE) of the dash speed; the tell chevron already points along the lunge
+    const { log } = run('surge'), k = FEINT_LUNGE / Math.hypot(1, FEINT_LUNGE), dv = FEINT_DASH * log.speed;
+    const n = log.tellN || [0, 0];
+    check('S-78b2 feint: the dash lunges back up the ray toward its origin (dot < 0 with the ray, ≈ 19°) and the chevron points along it',
+      log.dash !== null && log.vxDash < 0 && Math.abs(-log.vxDash / dv - k) < 0.08 && n[0] < -0.3 && Math.abs(Math.atan2(n[1], n[0]) - Math.atan2(log.vyDash, log.vxDash)) < 0.05,
+      JSON.stringify({ vx: +log.vxDash.toFixed(1), vy: +log.vyDash.toFixed(1), dv: +dv.toFixed(1), k: +k.toFixed(3), n }));
   }
   { // a 1-wide tunnel: no open side, no dash; the beam kills it
     const L = hall('surge', 1), g = L.g, e = makeTracer(g, L.ox + 12, L.oy + L.mid, 'feint'); g.hunters.push(e);
@@ -84,8 +92,8 @@ async function nodeChecks(check) {
   { // the slots: the Deep's second is a Feint; the Veil never has one (natural seed-1 caves)
     const at = (g, r0) => { const nx = Math.floor(g.nexus.x / CELL), ny = Math.floor(g.nexus.y / CELL);
       for (let r = r0; r < r0 + 10; r++) for (let a = 0; a < 64; a++) { const x = nx + Math.round(Math.cos(a / 10) * r), y = ny + Math.round(Math.sin(a / 10) * r); if (!g.world.solid(x, y)) return [x, y]; } };
-    const slots = (r0, n, rule = 'live', clear = false) => {
-      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true; g.hunt.slot = rule;
+    const slots = (r0, n, rule = null, clear = false) => {
+      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true; if (rule) g.hunt.slot = rule;
       const c = at(g, r0), hold = () => Object.assign(g.player, { x: (c[0] + 0.5) * CELL, y: (c[1] + 0.5) * CELL, vx: 0, vy: 0 });
       for (let k = 0; k < n; k++) { if (clear) g.hunters.length = 0; g.hunt.timer = 0.01; for (let i = 0; i < 5; i++) { hold(); g.update(1 / 60, still); } }
       return { ring: g.ringNow, kinds: g.hunters.map(e => e.hunter).join(), feints: g.hunt.feints };
@@ -95,9 +103,10 @@ async function nodeChecks(check) {
       deep.ring >= 2 && deep.kinds === 'tracer,feint' && deep.feints === 1 && veil.ring === 1 && veil.kinds === 'tracer' && !veil.feints, JSON.stringify({ deep, veil }));
     // S-78b (D-229, B-117): the measure hook. Each spawn after the last one was beamed down (cleared): 'live' (default)
     // never makes a Feint, 'alt' alternates Tracer / Feint, 'off' keeps both slots Tracers with one alive
-    const live = slots(54, 2, 'live', true), alt = slots(54, 2, 'alt', true), off = slots(54, 3, 'off');
-    check('S-78b feint: slot rule hook: a lone respawn stays a Tracer by default, alternates with --slot=alt, never a Feint with off',
-      live.kinds === 'tracer' && !live.feints && alt.kinds === 'feint' && alt.feints === 1 && off.kinds === 'tracer,tracer' && !off.feints, JSON.stringify({ live, alt, off }));
+    // S-78b2 (D-231): the default stays 'live' until 'alt' passes D-206 / D-218 (S-78b2b)
+    const def = slots(54, 2, null, true), live = slots(54, 2, 'live', true), alt = slots(54, 2, 'alt', true), off = slots(54, 3, 'off');
+    check('S-78b feint: slot rule hook: a lone respawn stays a Tracer by default (live), alternates with --slot=alt, never a Feint with off',
+      def.kinds === 'tracer' && !def.feints && live.kinds === 'tracer' && !live.feints && alt.kinds === 'feint' && alt.feints === 1 && off.kinds === 'tracer,tracer' && !off.feints, JSON.stringify({ def, live, alt, off }));
   }
   { // a lured Feint does not dash: the beam held on it while it circles a Decoy
     const L = hall('surge', 9), g = L.g, e = makeTracer(g, L.ox + 14, L.oy + L.mid, 'feint'); e.hp = e.maxHp = 1e9;
