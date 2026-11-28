@@ -30,3 +30,10 @@ alternatives). D-224 on.
 - A lured or fleeing Feint drops its tell / dash; the cooldown runs only while it walks the field. No trail (the Tracer's).
 - Rejected: a cyan / mint hue (fails beside Ward lime or the Pincer for colour-blind players), steering the dash (no
   visible sidestep), a Feint able to fill both Deep slots (two readers: more than D-225's "a harder one").
+
+### D-227 — Reduced motion stills a mark, never hides a tell (Audit 184, supersedes S-78a's "chevron off")
+- The Feint's white tell chevron is static, and the only warning of its dash; S-78a hid it under reduced motion, so
+  those players met an unwarned dodge. Now it always draws (`feint.js`; `feint.cjs` check, fails on the old code).
+- Rule for later specs: reduced motion slows or stills a moving mark (Decoy pulse, ring spin, bursts); a tell that
+  carries gameplay information stays visible.
+- Rejected: keeping it hidden (the spec's wording, not a measured need), a slower blink in its place (still motion).

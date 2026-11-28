@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.13.125 — 2026-11-28
+- With **Reduce motion** on, the Feint's white chevron now still shows before it darts aside: it is a still mark, and
+  the only warning you get.
+
 ## v1.13.124 — 2026-11-28
 - **The Feint** arrives: from the Deep out, the second hunter on your trail can be a violet diamond that reads your beam.
   Point the beam at it and a white chevron flashes on one side, then it darts that way. In a 1-wide tunnel it has nowhere

@@ -80,9 +80,9 @@ function feintSprite(R, white) {
   });
 }
 
-/** Every Feint, over the darkness; the white tell chevron on its dash side (off with reduced motion: the dash still happens). */
+/** Every Feint, over the darkness; the white tell chevron on its dash side. It is a static mark, so reduced motion keeps it
+ *  (D-227, audit 184): it is the only warning of the dash. */
 export function drawFeints(R, ctx, list) {
-  const motion = R.game.motionOn();
   for (const e of list) {
     if (e.hunter !== 'feint') continue;
     const fade = e.fade !== undefined ? Math.max(0, e.fade / GLITCH_FADE_S) : 1, sp = feintSprite(R, e.flash > 0), k = fade < 1 ? 0.4 + 0.6 * fade : 1;
@@ -90,7 +90,7 @@ export function drawFeints(R, ctx, list) {
     ctx.drawImage(sp.canvas, -sp.half, -sp.half, sp.half * 2, sp.half * 2);
     ctx.restore();
     const s = e.feint;
-    if (motion && s && s.tell > 0 && fade === 1) { // the tell: a white chevron pointing the way it will go
+    if (s && s.tell > 0 && fade === 1) { // the tell: a white chevron pointing the way it will go
       const a = Math.atan2(s.ny, s.nx), r = e.r;
       ctx.save(); ctx.translate(e.x + s.nx * r * 2, e.y + s.ny * r * 2); ctx.rotate(a);
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
