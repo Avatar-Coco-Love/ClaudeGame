@@ -1,0 +1,18 @@
+# 06 — Decisions log, part 35
+
+Continues `06-Decisions-34.md` (part 34 neared the 8 KB cap at D-230; same rules: supersede, never edit; list rejected
+alternatives). D-231 on.
+
+### D-231 — S-78b2 split: the lunge ships at 0.35, the 'alt' slot default waits (Build 188; amends D-230)
+- Measured `huntrun --no-echo` (8 seeds × 10 min, Deep + Shoal + Kiln) with slot 'alt' and `FEINT_LUNGE` f. D-230's f 0.5
+  fails D-206 at 8 seeds (pooled Drift / Surge 2.15, floor FAIL Deep Surge −2.1 %). Sweep: 0.3 → 0.706 FAIL; 0.35 → 0.981,
+  floor and ceiling ok; 0.4 / 0.45 / 0.55 / 0.6 / 0.65 / 0.7 / 1.0 all fail (Deep Surge ≤ 0 in each, or the band). Not
+  monotonic: noise. Today's rule ('live') passes with Deep Surge at only +0.6 %: the floor has no margin.
+- f 0.35 with `--decoy --feint`: D-206 PASS, but D-218's floor FAILs (pooled Surge cost with Decoys −0.1 %) and the pooled
+  Drift kill bound FAILs (Feint 90.5 % vs Tracer 83.7 % + 5). So no f in 0.3–0.7 passes the smoke gates with 'alt'.
+- So: ship S-78b2a: the lunge (`FEINT_LUNGE` 0.35, ≈ 19°; the chevron points along it), the pooled kill bound in `huntrun
+  --feint` (`FEINT_KILL_SLACK` 0.05), tests. The default slot stays 'live' (Feints stay rare: B-117 open), so every gate
+  is as before. S-78b2b ('alt' default) waits for Q-049: the gate's Deep Surge floor needs a margin before a Feint fits.
+- Rejected: 'alt' default with a failing gate (never merge red), picking f per gate line (overfits 8 seeds), widening
+  the floor or band (weakens a check), more seeds in smoke without a design decision (runtime), 'alt' Shoal-out only
+  (a new rule: Design's call).

@@ -17,9 +17,9 @@
 // S-78b (M19, D-229) --feint: per ring and mode, the same seeds with the second slot kept a Tracer (`hunt.feintOff`,
 // today's slot before S-78a) and with Wide / Arc as the beam (Feint in). Report: Feints spawned, reads, dashes, pinned;
 // kill rate (killed / spawned) of Feints vs Tracers; time cost with the Tracer slot vs with the Feint. The bot aims as
-// ever (no new skill: a player who ignores the tell). Bounds: the Feint's kill rate > 0 and below the Tracer's in every
-// ring and mode (Focus runs); the M17 gate lines above already run with the Feint in. No Feint spawned: no verdict.
-// --slot=alt runs every row with the alternating slot rule (hunter.js slotKind; B-117: today's rule rarely spawns one).
+// ever (no new skill: a player who ignores the tell). S-78b2 (D-230) bound, pooled per mode over the rings (Focus runs;
+// a row holds ~12 Feints, one kill = 8 points): the Feint's kill rate > 0 and ≤ the Tracer's + FEINT_KILL_SLACK. The M17
+// gate lines above already run with the Feint in. No Feint spawned: no verdict. --slot=alt|off: other slot rules (hooks; 'alt' waits, D-231).
 // Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
 import { CELL, KILN_RING, UNDERTOW_RING, ORE_KIND, GLITCH_R, GLITCH_PROGRESS_PX, GLITCH_GIVE_UP_S, TRACER_SPEED, DECOY_STOCK, LURE_COST } from '../src/config.js';
@@ -127,7 +127,7 @@ const tot = { tracers: 0, met: 0, ghost: 0, blind: 0, blindMet: 0 }, cost = {}, 
 // / (1 − RETREAT) heal trips, each priced at the ring's mean trip (s, over its Surge runs with and without hunters; a ring
 // with no trip takes the mean over all rings run), and its haul is scaled by run time / (run time + owed).
 const debt = (rows, trip) => { for (const r of rows) { r.owed = (1 - Math.min(1, r.hull)) / (1 - RETREAT) * trip; r.haul = r.raw * minutes * 60 / (minutes * 60 + r.owed); } };
-const runs = {}, dpool = {}, feintBad = [], feintNone = [];
+const runs = {}, dpool = {}, fpool = {}, FEINT_KILL_SLACK = 0.05;
 for (const ringKey of rings) for (const mode of modes) {
   const on = [], off = [], dec = [], tr = [], fb = { wide: [], arc: [] };
   for (let k = 1; k <= seeds; k++) {
@@ -168,9 +168,9 @@ for (const ringKey of rings) {
     if (FEINT) { // S-78b: the Feint measure (report + bounds); Wide / Arc rows are reported, the bounds are Focus's
       const kr = (rows, k) => { const n = sum(rows, r => (r.kinds[k] || {}).n || 0); return { n, rate: sum(rows, r => (r.kinds[k] || {}).killed || 0) / Math.max(1, n) }; };
       const f = kr(on, 'feint'), t = kr(on, 'tracer'), ct = sum(off, r => r.haul) / Math.max(1e-9, sum(tr, r => r.haul)) - 1;
-      const ok = f.n > 0 && f.rate > 0 && f.rate < t.rate; if (!f.n) feintNone.push(`${ringKey} ${mode}`); else if (!ok) feintBad.push(`${ringKey} ${mode}`);
+      const fp = fpool[mode] || (fpool[mode] = { fn: 0, fk: 0, tn: 0, tk: 0 }); fp.fn += f.n; fp.fk += f.rate * f.n; fp.tn += t.n; fp.tk += t.rate * t.n;
       const h = k => sum(on, r => r.hunt[k]);
-      console.log(`${ringKey} ${mode} feint: Feints ${f.n}, reads ${h('reads')}, dashes ${h('dashes')}, pinned ${h('pinned')}; kill rate Feint ${pct(f.rate)} vs Tracer ${pct(t.rate)} (of ${t.n}) ${!f.n ? 'n/a (no Feint)' : ok ? 'ok' : 'FAIL'}; ` +
+      console.log(`${ringKey} ${mode} feint: Feints ${f.n}, reads ${h('reads')}, dashes ${h('dashes')}, pinned ${h('pinned')}; kill rate Feint ${pct(f.rate)} vs Tracer ${pct(t.rate)} (of ${t.n}); ` +
         `time cost with the Tracer slot ${pct(ct)} vs with the Feint ${pct(cost[ringKey][mode])}` +
         ['wide', 'arc'].map(b => { const rows = fb[b], x = kr(rows, 'feint'), y = kr(rows, 'tracer'); return `; ${b}: Feint ${pct(x.rate)} of ${x.n} vs Tracer ${pct(y.rate)}, dashes ${sum(rows, r => r.hunt.dashes)}`; }).join(''));
     }
@@ -213,6 +213,10 @@ if (DECOY && pool.drift && pool.surge) {
 const pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(0), blind = tot.blindMet / Math.max(1, tot.blind), rok = blind >= 0.8;
 console.log(`reach: Tracers ${pc(tot.met, tot.tracers)} % of ${tot.tracers} that met or gave up, a ghost Glitch from the same spots ${pc(tot.ghost, tot.tracers)} % (report); ` +
   `where the ghost gives up, Tracers ${pc(tot.blindMet, tot.blind)} % of ${tot.blind} (≥ 80) ${rok ? 'ok' : 'FAIL'}`);
-if (FEINT) console.log(`feint (${rings.join(' + ')}): kill rate > 0 and below the Tracer's in every ring and mode ${feintBad.length ? `FAIL: ${feintBad.join(', ')}` : feintNone.length === rings.length * modes.length ? 'n/a' : 'ok'}${feintNone.length ? `; no Feint spawned (no verdict): ${feintNone.join(', ')}` : ''}; slot rule ${SLOT} (S-78b, D-229)`);
+if (FEINT) { // S-78b2 (D-230): pooled per mode; a mode with no Feint spawned has no verdict
+  const parts = modes.map(m => { const p = fpool[m], fr = p.fk / Math.max(1, p.fn), tr = p.tk / Math.max(1, p.tn);
+    return `${m} Feint ${pct(fr)} of ${p.fn} vs Tracer ${pct(tr)} of ${p.tn} ${!p.fn ? 'n/a (no Feint)' : fr > 0 && fr <= tr + FEINT_KILL_SLACK ? 'ok' : 'FAIL'}`; });
+  console.log(`feint (${rings.join(' + ')}): pooled kill rate > 0 and ≤ the Tracer's + ${pct(FEINT_KILL_SLACK)}: ${parts.join('; ')}; slot rule ${SLOT} (S-78b2, D-230)`);
+}
 if (seeds < GATE_SEEDS) console.log(`gate: no verdict (${seeds} seeds < ${GATE_SEEDS}, B-092)`);
 else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}`);

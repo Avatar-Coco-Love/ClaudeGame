@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.13.129 — 2026-11-28
+- The **Feint**'s dodge now lunges a little toward you: when your beam lands on it, it slips sideways *and*
+  forward, so missing its tell costs you ground. Its white chevron points the way it will go. In a 1-wide tunnel it
+  still can't dodge.
+
 ## v1.13.128 — 2026-11-28
 - Design notes for the **Feint**: the next build makes it actually show up in the Deep and beyond (every other hunter
   slot), and its sideways dodge will also lunge toward you, so letting it read your beam costs you. No change in play yet.

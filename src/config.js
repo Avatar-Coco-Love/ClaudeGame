@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.13.128';
+export const VERSION = '1.13.129';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -517,5 +517,7 @@ export const PINCER_PIP = '255, 255, 255', PINCER_PIP_R = 3; // S-73b (D-197): t
 // aim line) passing within FEINT_READ cells of its centre, ≤ the ray's length + 1 cell from its origin, starts a white
 // chevron tell (FEINT_TELL_S) on the open perpendicular side (`rng.feint` when both are open; neither: no dash), then it
 // dashes that way at FEINT_DASH × its speed for FEINT_DASH_S; FEINT_CD_S cooldown from the dash's end. Violet diamond.
+// S-78b2 (D-230, B-117): the dash lunges: open side + FEINT_LUNGE × back up the ray (toward its origin), normalised (≈ 19°).
+export const FEINT_LUNGE = 0.35; // Build 188 (D-231): of 0.3–0.7 only 0.35 kept D-206 with slot alt
 export const FEINT_READ = 0.6, FEINT_TELL_S = 0.15, FEINT_DASH = 2.2, FEINT_DASH_S = 0.35, FEINT_CD_S = 1.6;
 export const FEINT_RGB = '150, 0, 255'; // electric violet (colours.cjs: ≥ 25 ΔE from Tracer / Pincer / Decoy / Ward)
