@@ -58,3 +58,10 @@ Continues part 24 (`09-Implementation-Log-24.md`); session 178 archived in audit
 - Archived sessions 174–178 word for word (`archive/2026-11-28-09-sessions-174-178.md`).
 - Workflow review: the in-session sweep stays small and found one real issue in the newest file; the miss came from a
   spec line, so D-227 puts the rule where specs are written. No other change. No visual change in normal play; no screenshot.
+
+## Session 185 — Build: older-world note on the title (v1.13.126, D-228)
+- Owner asked in chat for a sign that a save is out of date; the orchestrator scoped it (this replaced Build 185's S-78b).
+- Verified the real gap from `WORLD_PROFILES`: a 160 world lacks Shoal / Kiln (and with them Undertow, heat, vents,
+  Chart, Heat Sinks), 4 outer vaults and Overdrive. Everything else arrives by save upgrade, so no version badge.
+- `worldnote.cjs` (2 node + 3 browser): 160 save shows the note below Continue, 256 save none; 320×568 + Large text
+  288×39 px, no overflow. Failed on the old code (no `#world-note`). Screenshot: dim two-line note, reads calm.

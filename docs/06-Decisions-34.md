@@ -37,3 +37,11 @@ alternatives). D-224 on.
 - Rule for later specs: reduced motion slows or stills a moving mark (Decoy pulse, ring spin, bursts); a tell that
   carries gameplay information stays visible.
 - Rejected: keeping it hidden (the spec's wording, not a measured need), a slower blink in its place (still motion).
+
+### D-228 — The title names what an older world lacks, from its saved size (Build 185, owner ask)
+- Updates reach old saves through format upgrades on load; only world generation can't: a 160 world (`WORLD_SIZE_OLD`)
+  never gets what `WORLD_PROFILES[256]` adds. `worldnote.js` diffs the saved size's profile against `WORLD_SIZE_NEW`
+  (rings by name, outer vaults, Overdrive) and the title shows one dim line under Continue; nothing when they match.
+  Continue stays first and default; no modal, no badge. Fits 320 px with Large text (`worldnote.cjs`).
+- Rejected: a VERSION-mismatch badge (cries wolf every release though most updates already arrive), a modal or
+  prompt on load (pressure), saying nothing (the owner couldn't tell old worlds miss the outer rings).
