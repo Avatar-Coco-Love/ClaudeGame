@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.13.128 — 2026-11-28
+- Design notes for the **Feint**: the next build makes it actually show up in the Deep and beyond (every other hunter
+  slot), and its sideways dodge will also lunge toward you, so letting it read your beam costs you. No change in play yet.
+
 ## v1.13.127 — 2026-11-28
 - Behind the scenes: a new measure of the **Feint** (the hunter that dodges your beam). It found that a player who
   beams Tracers down quickly almost never meets one; the next sessions decide how often it should appear.
