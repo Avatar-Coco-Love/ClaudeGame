@@ -30,3 +30,11 @@ Continues part 25 (`09-Implementation-Log-25.md`, near the 8 KB cap). Newest at 
 - Archived 09 sessions 179–183 and 05 v1.12.107–110 word for word (`archive/`).
 - Workflow review: two audits in a row the sweep found its issue in the newest code, this time in a tool that feeds
   a decision, not `src/`; D-232 adds gate tools to the sweep. Too much: none seen. No visual change; no screenshot.
+
+## Session 190 — Build: S-78c, reading the Feint (v1.13.131, D-233)
+- `feint.js`: `feintInSight` (≤ `CORE_REVEAL`, clear line), `feintSight` (first sight sets the saved `feintSeen`, event
+  'feint-seen', toast in `main.js`), `drawFeintMarks` (violet filled diamond, legend kind 'feint'). Save format 29
+  (step: unseen). `mapview.cjs` legend fit now 14 kinds (still ≤ 4 portrait lines at 320 × 568).
+- Echo Defend needed no code: `beamFoes` already holds hunters. New `feint.cjs` checks: toast once, none behind rock,
+  none after reload / mode switch, old save unseen; the Echo bolts a Feint after its dash (3 hits in 4 s); browser:
+  toast, map mark, legend row. Screenshot viewed: the diamond reads beside the core's dot, legend row clear.

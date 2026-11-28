@@ -62,7 +62,7 @@ export class Game {
     stampSpires(this.world, this.spires);
     this.spireLights = this.spires.filter(s => s.lit).map(spireLight); // S-28: the Renderer's lightSets[2]
     this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge } } })
-    this.ended = false; this.endedAt = null; this.endSeq = null; // S-24: saved / saved (time of 5/5) / the running sequence
+    this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; // S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
     this.wake = null; this.wakeBlock = null; // S-23: the running Wake (never saved) / the Spire a failed one waits to be left
     this.facetAim = null; // S-28: { s, k, t, done } while the aim ray rests on a primed facet (spire.js)
     const c = this.world.centerPx;
@@ -494,7 +494,7 @@ export class Game {
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
       broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip],
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
-      ended: this.ended, endedAt: this.endedAt, // S-24
+      ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29
       anomalies: { ...this.anomaly.taken }, buffs: [...this.buffs], // S-35
       bosses: this.bosses.list.map(b => ({ ring: b.ring, down: b.down })), // S-60a: only the down flags (fight state is never saved)
@@ -519,7 +519,7 @@ export class Game {
     for (const k of ['kinds', 'rifts']) { const v = this.stats[k]; this.stats[k] = Number.isInteger(v) && v >= 0 ? v : 0; } // S-66a feats' counters (B-037)
     this.cycle = Number.isInteger(s.cycle) && s.cycle >= 0 ? s.cycle : 0; // S-29
     this.records = cleanRecords(s.records); // B-057: a save is never trusted
-    this.ended = s.ended === true; this.endedAt = Number.isFinite(s.endedAt) ? s.endedAt : null; // S-24 (B-037: never trust a save)
+    this.ended = s.ended === true; this.endedAt = Number.isFinite(s.endedAt) ? s.endedAt : null; this.feintSeen = s.feintSeen === true; // S-24, S-78c (B-037: never trust a save)
     Object.assign(this.research, s.research || {});
     this.craft.beacon = Math.min(BEACON_STOCK, Math.max(0, Math.floor(Number(s.craft && s.craft.beacon)) || 0)); // S-16; B-038 clamp
     loadBeacons(this, s.beacons);

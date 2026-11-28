@@ -46,6 +46,6 @@ VERSION: M16 → 1.11, M17 → 1.12, M18 → 1.13, M19 → 1.14. Debt lives in `
 - ✅ **S-78b** (Build 186, v1.13.127, D-229) `huntrun --feint` report: today's slot spawns 0 Feints (B-117); `--slot=alt` hook.
 - ✅ **S-78b2a** (Build 188, v1.13.129, D-231) the dash lunges `FEINT_LUNGE` 0.35 toward the beam; pooled kill bound in `huntrun --feint`.
 - **S-78b2b** slot 'alt' default: waits for Q-049 (no lunge in 0.3–0.7 passes D-206 + D-218 with it, D-231).
-- **S-78c** first-sight toast (saved flag), map legend + minimap dot, the Echo's Defend targets it.
+- ✅ **S-78c** (Build 190, v1.13.131, D-233) first-sight toast (saved `feintSeen`, format 29), map legend + minimap diamond in sight, Echo Defend check.
 - **S-78d** the measure's bounds join smoke. **M19 done.**
 - Cut (D-224): a movement-predicting reader, a second reader kind, a Feint that dodges the Echo or Wards (Q-047).

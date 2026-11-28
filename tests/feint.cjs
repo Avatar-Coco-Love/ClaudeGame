@@ -120,6 +120,39 @@ async function nodeChecks(check) {
     check('S-78a feint: a lured Feint does not read or dash while the beam is on it', lured > 60 && !readsLured && !g.hunt.dashes,
       JSON.stringify({ lured, readsLured, dashes: g.hunt.dashes, reads: g.hunt.reads }));
   }
+  { // S-78c: the first Feint seen toasts once per world: saved, no re-toast on reload or mode switch; old saves load unseen
+    const { upgradeSave, STEPS } = await import('../src/save.js');
+    const toasts = (L, n = 30) => { let k = 0; for (let i = 0; i < n; i++) { pin(L); L.g.update(1 / 60, still); k += L.g.events.filter(v => v === 'feint-seen').length; L.g.events.length = 0; } return k; };
+    const L = hall('surge', 3), g = L.g;
+    const hid = makeTracer(g, L.ox + 6, L.oy + L.mid - 5, 'feint'); g.hunters.push(hid); // in the rock round the hall: no line of sight
+    const behind = toasts(L, 10), early = g.feintSeen;
+    g.hunters.length = 0; const e = makeTracer(g, L.ox + 5, L.oy + L.mid, 'feint'); e.hp = e.maxHp = 1e9; g.hunters.push(e);
+    const first = toasts(L, 60);
+    const sv = JSON.parse(JSON.stringify(g.toSave()));
+    const again = mode => { const h = new Game({ seed: 4242, mode, audio: quiet, size: 256, save: upgradeSave(JSON.parse(JSON.stringify(sv))) });
+      const M = { ...L, g: h, w: h.world }; for (let y = -1; y <= 1; y++) for (let x = 0; x <= 23; x++) h.world.cells[h.world.idx(L.ox + x, L.oy + L.mid + y)] = 0;
+      h.world.breaks++; h.undertow.off = true; h.vents.off = true; h.burrow.off = true; h.swarm.off = true; h.spawnTimer = 1e9; h.hunt.timer = 1e9; h.hunt.pincer = 1e9; h.god = true; h.player.invuln = 1e9;
+      const f = makeTracer(h, L.ox + 5, L.oy + L.mid, 'feint'); f.hp = f.maxHp = 1e9; h.hunters.push(f);
+      return { seen: h.feintSeen, n: toasts(M, 30) }; };
+    const reload = again('surge'), swap = again('drift');
+    const old = { ...JSON.parse(JSON.stringify(sv)), v: STEPS.length }; delete old.feintSeen; // the format before S-78c's step
+    const up = upgradeSave(old), junk = new Game({ seed: 4242, mode: 'surge', audio: quiet, size: 256, save: upgradeSave({ ...JSON.parse(JSON.stringify(sv)), feintSeen: 'yes' }) });
+    check('S-78c feint: the first Feint in sight toasts once ("feint-seen", saved flag); none behind rock, none again after a reload or a mode switch; an old save loads unseen',
+      behind === 0 && !early && first === 1 && sv.feintSeen === true && reload.seen && !reload.n && swap.seen && !swap.n && up.feintSeen === false && junk.feintSeen === false,
+      JSON.stringify({ behind, early, first, saved: sv.feintSeen, reload, swap, old: up.feintSeen, junk: junk.feintSeen }));
+  }
+  { // S-78c: the Echo's Defend bolts a Feint that dashed off the core's beam (it does not read the Echo: two-front play)
+    const L = hall('surge', 3), g = L.g; g.research.echo = true; g.echoOrder = 'guard';
+    const e = makeTracer(g, L.ox + 9, L.oy + L.mid, 'feint'); e.hp = e.maxHp = 1e9; g.hunters.push(e);
+    let dashed = false, hitAfter = 0, shots0 = 0;
+    for (let t = 0; t < 4; t += 1 / 60) {
+      if (!dashed && e.feint && e.feint.dash > 0) { dashed = true; shots0 = g.echo ? g.echo.shots : 0; }
+      const n = g.echo ? g.echo.shots : 0; frame(L);
+      if (dashed && g.echo && g.echo.shots > n && g.echo.shot && Math.hypot(g.echo.shot.x - e.x, g.echo.shot.y - e.y) < CELL) hitAfter++;
+    }
+    check('S-78c feint: the Echo on Defend bolts a Feint after it dashed from the core\'s beam', dashed && hitAfter >= 1 && g.hunt.dashes >= 1,
+      JSON.stringify({ dashed, hitAfter, shots0, shots: g.echo && g.echo.shots, dashes: g.hunt.dashes }));
+  }
   { // audit 184 (D-227): the tell chevron is a static mark, the only warning of the dash: reduced motion keeps it
     const { drawFeints } = await import('../src/feint.js');
     const chevrons = reduced => {
@@ -146,7 +179,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.reload(); await pg.waitForTimeout(200);
   await newWorld(pg); await pg.waitForTimeout(300);
   await pg.evaluate(async () => {
-    const L = window.__lumen, g = L.game, w = g.world;
+    const L = window.__lumen, g = L.game, w = g.world, t = document.getElementById('toast');
+    window.__toasts = []; new MutationObserver(() => window.__toasts.push(t.textContent)).observe(t, { childList: true, characterData: true, subtree: true });
     L.dev.teleport(54, 0.6);
     const cx = Math.floor(g.player.x / 32), cy = Math.floor(g.player.y / 32);
     for (let y = cy - 6; y <= cy + 6; y++) for (let x = cx - 8; x <= cx + 8; x++) if (w.solid(x, y) && w.get(x, y) !== 5) w.destroy(x, y);
@@ -161,6 +195,15 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.waitForTimeout(400);
   const seen = await pg.evaluate(() => { const g = window.__lumen.game, e = g.hunters.find(h => h.hunter === 'feint'); return { kind: e && e.hunter, tell: e && e.feint.tell > 0, ring: g.ringNow }; });
   if (shot) await pg.screenshot({ path: shot });
+  await pg.waitForTimeout(3200); // the ring's toast plays first
+  const read = await pg.evaluate(() => { const L = window.__lumen;
+    const r = { seen: L.game.feintSeen, toasts: new Set(window.__toasts).size, feint: [...new Set(window.__toasts)].filter(x => /Feint reads your beam/.test(x)).length }; L.mapView.show();
+    r.drawn = L.mapView.kinds.has('feint'); r.legend = [...document.querySelectorAll('.maplegend .lg')].some(e => e.dataset.kind === 'feint' && /Feint/.test(e.textContent));
+    return r; });
+  if (shot) await pg.screenshot({ path: shot.replace(/(\.png)?$/, '-map.png') });
+  await pg.evaluate(() => window.__lumen.mapView.close());
+  check('S-78c feint: in sight it toasts once ("A Feint reads your beam…"), the map draws its mark and the legend lists "Feint"',
+    read.seen && read.feint === 1 && read.drawn && read.legend, JSON.stringify(read));
   await pg.evaluate(() => clearInterval(window.__feintHold));
   check('S-78a feint: a Feint draws in the live game (diamond + tell chevron), no page error', seen.kind === 'feint' && seen.tell && seen.ring >= 2, JSON.stringify(seen));
   await pg.close();
