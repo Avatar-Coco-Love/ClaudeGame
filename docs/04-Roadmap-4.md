@@ -11,3 +11,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   design, archived). Open (watch): `side()` tests one neighbour cell, so a diagonal ray's dash aims at a corner cell
   and slides along the walls; a dash into an open cell at the field's edge makes the Feint give up there. S-78b's gate
   shows whether either costs it reads.
+- **Audit 189 leftovers** (sweep in-session: the S-78b2a lunge in `feint.js`, `slotKind`, `huntrun --feint`; fixed:
+  B-118 core-death clears counted as kills, D-232). Audit 184's `side()` / edge watch carried once (S-78b2's runs show
+  no read cost from it; close at 194 if still quiet). Open: none new.

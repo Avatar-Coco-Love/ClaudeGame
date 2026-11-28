@@ -19,3 +19,14 @@ Continues part 25 (`09-Implementation-Log-25.md`, near the 8 KB cap). Newest at 
   Surge floor (−0.1 %) and the Drift kill bound. So 'alt' stays a hook (S-78b2b, Q-049); B-117 stays open.
 - Observed: Deep Surge's hunter cost is +0.6 % with today's rule: no margin, every Feint variant tips it below 0. In the Kiln
   a Feint in the second slot roughly halves the Surge cost (26.9 % → 17.7 % at 0.35): it dodges instead of closing.
+
+## Session 189 — Audit: B-118 hunter kills counted by hp, 09 + 05 archive (v1.13.130, D-232)
+- No subagent tool: sweep in-session, newest code first (the lunge in `feint.js`, `slotKind` / `lastSlot` in `hunter.js`,
+  `huntrun --feint`). The lunge is never zero-length (side ⟂ ray), the Nexus repel still cancels a dash, a faded Feint
+  draws no chevron; 'alt' only via the hook. D-227…D-231 match the code.
+- **B-118** fixed: `huntrun` read every hunter gone unfaded as killed, so core-death clears were kills (Deep 3 seeds,
+  Surge Wide Tracer 93.3 % → 86.7 %). `wasKilled` (hp ≤ 0) in `hunter.js`; new `tracer.cjs` check failed on the old rule
+  (`lostB: true`). Stale `hunt.feintOff` comment in `huntrun` fixed.
+- Archived 09 sessions 179–183 and 05 v1.12.107–110 word for word (`archive/`).
+- Workflow review: two audits in a row the sweep found its issue in the newest code, this time in a tool that feeds
+  a decision, not `src/`; D-232 adds gate tools to the sweep. Too much: none seen. No visual change; no screenshot.
