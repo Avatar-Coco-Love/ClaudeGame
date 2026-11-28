@@ -60,7 +60,7 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
   not read the Echo: two-front play, S-69's orders get a job). Smoke: toast once (no re-toast on reload / mode switch),
   legend row, the Echo's bolt hits a Feint that dashed from the core's beam.
 
-## S-78d — Gate in smoke (M19 done → v1.14)
+## S-78d — Gate in smoke (M19 done → v1.14) — built (Build 191, D-234)
 - `huntrun --feint`'s pooled kill bound (S-78b2) joins `gates.cjs` (prestarted, TIME line), on the D-206 run (no second
   run). Wide / Arc rows and the cost-vs-Tracer-slot row stay report only (noise at 12 Feints a row, D-230).
 

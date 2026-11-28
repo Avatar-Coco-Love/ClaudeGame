@@ -38,3 +38,11 @@ Continues part 25 (`09-Implementation-Log-25.md`, near the 8 KB cap). Newest at 
 - Echo Defend needed no code: `beamFoes` already holds hunters. New `feint.cjs` checks: toast once, none behind rock,
   none after reload / mode switch, old save unseen; the Echo bolts a Feint after its dash (3 hits in 4 s); browser:
   toast, map mark, legend row. Screenshot viewed: the diamond reads beside the core's dot, legend row clear.
+
+## Session 191 — Build: S-78d, the Feint kill bound in smoke; M19 done (v1.14.132, D-234)
+- `huntrun.mjs`: `feintPass` (PASS / FAIL / n/a when no mode spawned a Feint) joins the gate line. `gates.cjs` and
+  `tracer.cjs`'s D-206 run add `--feint` (still one run: 2 m 11 s alone at 8 seeds × 10 min). New `tracer.cjs` check:
+  6 Feint rows, each mode ok or n/a, n/a only with `slot rule live`.
+- Observed (8 seeds): 'live' spawns 0 Feints in all 6 rows (B-117 still open), so the gate reads n/a; D-206 unchanged
+  (pooled 1.011, Deep Surge +0.6 %). `--slot=alt`: feint FAIL (Drift 90.5 % vs 83.7 %) and decoy FAIL, as D-231 said.
+- The check fails on the old code (no `feint` verdict in the gate line). No visual change; no screenshot.

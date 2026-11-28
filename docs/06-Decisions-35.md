@@ -33,3 +33,12 @@ alternatives). D-231 on.
 - Workflow: the in-session sweep reads the newest gate-feeding tool as well as `src/` (CLAUDE.md audit line).
 - Rejected: wrapping `destabilize` in the tool (misses the ending and any later clear), a `lost` flag set in game
   code (state only a tool reads), leaving it (S-78b2b / Q-049 decide on these kill rates).
+
+### D-234 — S-78d: the Feint kill bound gates smoke; no verdict only under slot 'live' (Build 191; M19 done → v1.14)
+- `tracer.cjs`'s D-206 run is now `huntrun --no-echo --decoy --feint` (one run, prestarted; ~2 min on a spare core).
+  The gate line gains `feint PASS / FAIL / n/a`. Measured at 8 seeds: today's 'live' slot spawns **0 Feints** in every
+  ring and mode (B-117), so the bound reads n/a; with `--slot=alt` it reads FAIL (Drift Feint 90.5 % vs Tracer 83.7 % + 5).
+- So the check passes on PASS, or on n/a only while the line says `slot rule live`: the bound arms itself the PR that
+  makes Feints spawn (S-78b2b), and can't be skipped by it. M19 ships as v1.14; S-78b2b stays behind Q-049 (Design 192).
+- Rejected: gating an `--slot=alt` run (a second run, and red today), dropping the n/a escape (red on every run
+  with 'live'), holding v1.14 until S-78b2b (Q-049 has no answer yet; the Feint is built, read and counterable).

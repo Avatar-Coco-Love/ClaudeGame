@@ -20,6 +20,7 @@
 // ever (no new skill: a player who ignores the tell). S-78b2 (D-230) bound, pooled per mode over the rings (Focus runs;
 // a row holds ~12 Feints, one kill = 8 points): the Feint's kill rate > 0 and ≤ the Tracer's + FEINT_KILL_SLACK. The M17
 // gate lines above already run with the Feint in. No Feint spawned: no verdict. --slot=alt|off: other slot rules (hooks; 'alt' waits, D-231).
+// S-78d (D-234): the bound is smoke's on the D-206 run (`feint` in the gate line); 'n/a' only while slot 'live' spawns none.
 // Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
 import { CELL, KILN_RING, UNDERTOW_RING, ORE_KIND, GLITCH_R, GLITCH_PROGRESS_PX, GLITCH_GIVE_UP_S, TRACER_SPEED, DECOY_STOCK, LURE_COST } from '../src/config.js';
@@ -215,10 +216,13 @@ if (DECOY && pool.drift && pool.surge) {
 const pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(0), blind = tot.blindMet / Math.max(1, tot.blind), rok = blind >= 0.8;
 console.log(`reach: Tracers ${pc(tot.met, tot.tracers)} % of ${tot.tracers} that met or gave up, a ghost Glitch from the same spots ${pc(tot.ghost, tot.tracers)} % (report); ` +
   `where the ghost gives up, Tracers ${pc(tot.blindMet, tot.blind)} % of ${tot.blind} (≥ 80) ${rok ? 'ok' : 'FAIL'}`);
+let feintPass = null; // S-78d (D-234): smoke's verdict; 'n/a' while no mode spawned a Feint (slot 'live', B-117)
 if (FEINT) { // S-78b2 (D-230): pooled per mode; a mode with no Feint spawned has no verdict
-  const parts = modes.map(m => { const p = fpool[m], fr = p.fk / Math.max(1, p.fn), tr = p.tk / Math.max(1, p.tn);
-    return `${m} Feint ${pct(fr)} of ${p.fn} vs Tracer ${pct(tr)} of ${p.tn} ${!p.fn ? 'n/a (no Feint)' : fr > 0 && fr <= tr + FEINT_KILL_SLACK ? 'ok' : 'FAIL'}`; });
+  const ok = m => { const p = fpool[m], fr = p.fk / Math.max(1, p.fn), tr = p.tk / Math.max(1, p.tn); return !p.fn ? null : fr > 0 && fr <= tr + FEINT_KILL_SLACK; };
+  const vs = modes.map(ok); feintPass = vs.every(v => v === null) ? 'n/a' : vs.includes(false) ? 'FAIL' : 'PASS';
+  const parts = modes.map(m => { const p = fpool[m], fr = p.fk / Math.max(1, p.fn), tr = p.tk / Math.max(1, p.tn), v = ok(m);
+    return `${m} Feint ${pct(fr)} of ${p.fn} vs Tracer ${pct(tr)} of ${p.tn} ${v === null ? 'n/a (no Feint)' : v ? 'ok' : 'FAIL'}`; });
   console.log(`feint (${rings.join(' + ')}): pooled kill rate > 0 and ≤ the Tracer's + ${pct(FEINT_KILL_SLACK)}: ${parts.join('; ')}; slot rule ${SLOT} (S-78b2, D-230)`);
 }
 if (seeds < GATE_SEEDS) console.log(`gate: no verdict (${seeds} seeds < ${GATE_SEEDS}, B-092)`);
-else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}`);
+else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}${feintPass === null ? '' : `; feint ${feintPass} (S-78d, D-234)`}`);

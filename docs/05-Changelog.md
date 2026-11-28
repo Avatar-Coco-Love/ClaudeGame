@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.132 — 2026-11-28
+- **M19, the Feint, is complete (v1.14).** Behind the scenes: the check that a Feint can be beaten, but is no
+  easier to beat than a Tracer, now runs on every update.
+
 ## v1.13.131 — 2026-11-28
 - The first time a **Feint** comes into your light, a toast says how to beat it: "A Feint reads your beam: pin it in
   a tunnel". It plays once per world. A Feint you can see now shows on the minimap and the map as a violet diamond,
