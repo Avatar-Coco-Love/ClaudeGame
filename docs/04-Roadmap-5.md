@@ -41,11 +41,11 @@ VERSION: M16 → 1.11, M17 → 1.12, M18 → 1.13, M19 → 1.14. Debt lives in `
 - ✅ **S-68** (Build 181, v1.13.122, D-223) The Nexus lights one outer-ring vertex per feat done; a new one flashes. **M18 done.**
 - Cut (D-180): per-mode feats, feats that pay, a Feats tab, lifetime feats, more than 6. Q-032 no, Q-036 leave.
 
-## M19 — The Feint: a hunter that reads your beam (D-224, D-225, `07-Build-Specs-23.md`) → v1.14
+## M19 ✅ — The Feint: a hunter that reads your beam (D-224, D-225, `07-Build-Specs-23.md`) → v1.14
 - ✅ **S-78a** (Build 183, v1.13.124, D-226) the Feint: the Deep's second hunter slot; reads a beam on it, tells, dashes sideways (never in a 1-wide tunnel).
 - ✅ **S-78b** (Build 186, v1.13.127, D-229) `huntrun --feint` report: today's slot spawns 0 Feints (B-117); `--slot=alt` hook.
 - ✅ **S-78b2a** (Build 188, v1.13.129, D-231) the dash lunges `FEINT_LUNGE` 0.35 toward the beam; pooled kill bound in `huntrun --feint`.
-- **S-78b2b** slot 'alt' default: waits for Q-049 (no lunge in 0.3–0.7 passes D-206 + D-218 with it, D-231).
+- **S-78b2b** slot 'alt' default: waits for Q-049 (no lunge in 0.3–0.7 passes D-206 + D-218 with it, D-231); after M19 (D-234).
 - ✅ **S-78c** (Build 190, v1.13.131, D-233) first-sight toast (saved `feintSeen`, format 29), map legend + minimap diamond in sight, Echo Defend check.
-- **S-78d** the measure's bounds join smoke. **M19 done.**
+- ✅ **S-78d** (Build 191, v1.14.132, D-234) the pooled kill bound joins smoke on the D-206 run (`feint` in the gate line). **M19 done.**
 - Cut (D-224): a movement-predicting reader, a second reader kind, a Feint that dodges the Echo or Wards (Q-047).
