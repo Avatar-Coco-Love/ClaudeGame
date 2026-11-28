@@ -10,7 +10,7 @@ const quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
-  const { makeTracer, spawnTracer } = await import('../src/hunter.js');
+  const { makeTracer, spawnTracer, wasKilled } = await import('../src/hunter.js');
   const { coreField, fieldAt } = await import('../src/flow.js');
   const { makeGlitch } = await import('../src/glitch.js');
   const { beamFoes } = await import('../src/spitter.js');
@@ -159,6 +159,14 @@ async function nodeChecks(check) {
     let err = null; try { g.update(1 / 60, still); } catch (e) { err = e.message; }
     check('B-107 tracer: a Surge core death from a hunter touch with another hunter in the list does not throw; the list is cleared',
       !err && !g.hunters.length, JSON.stringify({ err, left: g.hunters.length }));
+  }
+  { // B-118 (audit 189): huntrun's kill count read every hunter gone from the list unfaded as beamed down, so a core death's
+    // clear counted as kills. A Tracer beamed to 0 hp is a kill; one cleared alive by a death is not; a faded one is not
+    const L = lab('surge'), g = L.g, a = makeTracer(g, L.start[0], L.start[1]), b = makeTracer(g, L.start[0], L.start[1]), c = makeTracer(g, L.start[0], L.start[1]);
+    g.hunters.push(a, b, c); a.hp = 0; c.fade = 0.01; frame(L, 1); const killA = wasKilled(g, a), fadeC = wasKilled(g, c);
+    g.destabilize(); const lostB = wasKilled(g, b);
+    check('B-118 tracer: a hunter beamed to 0 hp counts as killed; one cleared alive by a core death or one that faded does not',
+      killA && !lostB && !fadeC && !g.hunters.length, JSON.stringify({ killA, lostB, fadeC }));
   }
   { // S-74a (D-200): the reach half of the Hunters gate, tools/huntrun.mjs in the Deep on GATE_SEEDS (8) seeds; the cost half is reported (S-74b)
     const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo']);

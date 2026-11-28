@@ -102,6 +102,10 @@ const slotKind = (game, ring) => { const r = game.hunt.slot;
   return ring >= 2 && r !== 'off' && !game.hunters.some(e => e.hunter === 'feint') &&
     (game.hunters.some(e => e.hunter === 'tracer') || (r === 'alt' && game.hunt.lastSlot === 'tracer')) ? 'feint' : 'tracer'; };
 
+/** B-118 (audit 189): it was beamed down: gone from the list, not faded, hp ≤ 0 (a core death or the ending clears live
+ *  ones: lost, not a kill). For the measure tools (huntrun.mjs). */
+export const wasKilled = (game, e) => !game.hunters.includes(e) && e.fade === undefined && e.hp <= 0;
+
 /** Every hunter gone, lootless (core death, the ending). What a Drift Tracer took is lost with it. */
 export function clearHunters(game) { game.hunters.length = 0; }
 

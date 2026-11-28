@@ -14,8 +14,8 @@
 // an item banks (D-220); no per-use price; a lured hunter never touches the core (the game does it). Gate: pooled per mode, the hunter
 // cost with Decoys is ≥ 25 % below today's; Drift / Surge saving in 0.8–1.25 (D-158); floor: pooled cost with Decoys > 0
 // in each mode (hunters still matter; D-218 replaces D-213's per-ring floor).
-// S-78b (M19, D-229) --feint: per ring and mode, the same seeds with the second slot kept a Tracer (`hunt.feintOff`,
-// today's slot before S-78a) and with Wide / Arc as the beam (Feint in). Report: Feints spawned, reads, dashes, pinned;
+// S-78b (M19, D-229) --feint: per ring and mode, the same seeds with the second slot kept a Tracer (`hunt.slot`
+// 'off', today's slot before S-78a) and with Wide / Arc as the beam (Feint in). Report: Feints spawned, reads, dashes, pinned;
 // kill rate (killed / spawned) of Feints vs Tracers; time cost with the Tracer slot vs with the Feint. The bot aims as
 // ever (no new skill: a player who ignores the tell). S-78b2 (D-230) bound, pooled per mode over the rings (Focus runs;
 // a row holds ~12 Feints, one kill = 8 points): the Feint's kill rate > 0 and ≤ the Tracer's + FEINT_KILL_SLACK. The M17
@@ -30,6 +30,7 @@ import { decoyAt } from '../src/decoy.js';
 import { moveBody } from '../src/body.js';
 import { fieldAt } from '../src/flow.js';
 import { echoDoing } from '../src/echo.js';
+import { wasKilled } from '../src/hunter.js';
 const GATE_SEEDS = 8; // B-092 / D-155: the seed count gate verdicts are defined on (biomefoe.mjs runs on import)
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
@@ -104,7 +105,7 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
       const e = s.e;
       if (e.met) s.end = 'met';
       else if (e.fade !== undefined) s.end = e.part ? 'parted' : g.flow && fieldAt(g.flow, Math.floor(e.x / CELL), Math.floor(e.y / CELL)) >= 0 ? 'stall' : 'off';
-      else if (!g.hunters.includes(e)) s.end = 'killed';
+      else if (!g.hunters.includes(e)) s.end = wasKilled(g, e) ? 'killed' : 'lost'; // B-118: a core death clears the list
     }
   };
   const r = runBot({ seed, route: 'mine', build: BUILD, mode, minutes, weather: 'off', anomaly: 'off', echo, setup, onTick,
@@ -113,8 +114,9 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
   // Reach is judged on Tracers that met the core or gave up; one beamed down on its way says nothing about its path.
   const tr = spawns.filter(s => s.ghost !== null && (s.end === 'met' || s.end === 'stall' || s.end === 'off')), ends = {};
   for (const s of spawns) { const k = `${s.ghost === null ? 'pincer' : s.kind} ${s.end || 'alive'}`; ends[k] = (ends[k] || 0) + 1; }
-  const kinds = {}; // S-78b: spawned / killed per kind (killed: beamed down before or after contact)
-  for (const s of spawns) { const o = kinds[s.kind] || (kinds[s.kind] = { n: 0, killed: 0 }); o.n++; if (!game.hunters.includes(s.e) && s.e.fade === undefined) o.killed++; }
+  const kinds = {}; // S-78b: spawned / killed per kind (killed: beamed down before or after contact; B-118: hp ≤ 0, so one
+  // cleared by a core death or the ending is not a kill)
+  for (const s of spawns) { const o = kinds[s.kind] || (kinds[s.kind] = { n: 0, killed: 0 }); o.n++; if (wasKilled(game, s.e)) o.killed++; }
   return { ...r, haul: worth(banked) + worth(game.cargo), used, lured, kinds,  hunt: { ...game.hunt }, ticks, defend, tracers: tr.length, met: tr.filter(s => s.end === 'met').length,
     ghost: tr.filter(s => s.ghost).length, blind: tr.filter(s => !s.ghost).length, blindMet: tr.filter(s => !s.ghost && s.end === 'met').length, ends };
 }

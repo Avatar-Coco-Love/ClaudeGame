@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-28_ · **Session counter: 188** · **Version: v1.13.129**
+_Last updated: 2026-11-28_ · **Session counter: 189** · **Version: v1.13.130**
 **Scope (D-119, `01`):** M1–M15 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens + rings, D-175…D-179; v1.11 = M16 Echo minds, D-184…D-189; v1.12 = M17 Hunters, `07-…-20`, D-193…D-206; v1.13 = M18 Feats, D-216…D-223). Next: M19 Feint (`07-…-23`) → v1.14. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
 
 ## What's real right now
@@ -25,13 +25,13 @@ _Last updated: 2026-11-28_ · **Session counter: 188** · **Version: v1.13.129**
 - Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc (S-13, S-14, S-21, S-55: `arc.js`, 0.8× ray + 2 jumps × 0.5 to the same kind ≤ 2 cells, D-151). Detail: `08`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
-  `decoy.js`: a hunter seeing one ≤ 6 cells circles it 4 s, never touching, then it is spent; S-77b2, D-218 / D-220: from Nexus Lure ▲30, refilled as items bank; gate in `tracer.cjs`). `08`.
+  `decoy.js`: a hunter seeing one ≤ 6 cells circles it 4 s, never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). `08`.
 - Feats (S-66a/b, D-216/217, `feats.js`): Nexus tab list, toast once, ending row; 160 = 4. S-67 (D-222): Charted per size, `featrun.mjs`. S-68 (D-223): a dot per feat on the outer Nexus ring.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
 - Darkness/light, minimap (D-123; tap / N: map, D-191; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks; a lifted stick adopts another finger). Touch: the actions sit on a thumb arc round the bottom-right corner (S-75, D-209, `thumbarc.js`), round the safe-area corner (B-112, D-210). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (world, economy, placed things, progress; `save.js`) every 10 s, on deposit, and on page hide. Format number (now 28), old formats upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 35 from D-231; last D-231), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-26`). Bare "continue" = 3 orchestrated PRs, `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 35 from D-231; last D-232), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-26`). Bare "continue" = 3 orchestrated PRs, `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a/b/b2a built; S-78b2b (Q-049), S-78c/d specced (`07-…-23`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -40,4 +40,4 @@ _Last updated: 2026-11-28_ · **Session counter: 188** · **Version: v1.13.129**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 189 (CLAUDE.md): parallel sweeps, fix top issues; archive `09` older than audit 184.
+Build 190: S-78c (`07-…-23`): first-sight Feint toast (saved flag), map legend + minimap dot, Echo Defend on it.

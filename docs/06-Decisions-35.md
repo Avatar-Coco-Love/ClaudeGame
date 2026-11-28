@@ -16,3 +16,12 @@ alternatives). D-231 on.
 - Rejected: 'alt' default with a failing gate (never merge red), picking f per gate line (overfits 8 seeds), widening
   the floor or band (weakens a check), more seeds in smoke without a design decision (runtime), 'alt' Shoal-out only
   (a new rule: Design's call).
+
+### D-232 — A hunter's kill is hp ≤ 0; audits sweep gate tools (Audit 189, B-118)
+- `huntrun.mjs` counted any hunter gone from `game.hunters` and not faded as killed, so a core death's `clearHunters`
+  (and the ending's) counted live hunters as kills (deep, 3 seeds: Surge Wide Tracer kill rate 93.3 % → 86.7 %). The
+  rule is `wasKilled` in `hunter.js` (gone, unfaded, hp ≤ 0); one cleared alive ends 'lost'. Smoke gates unchanged
+  (the reach gate already ignored killed ones); the `--feint` kill bound now reads true kills.
+- Workflow: the in-session sweep reads the newest gate-feeding tool as well as `src/` (CLAUDE.md audit line).
+- Rejected: wrapping `destabilize` in the tool (misses the ending and any later clear), a `lost` flag set in game
+  code (state only a tool reads), leaving it (S-78b2b / Q-049 decide on these kill rates).

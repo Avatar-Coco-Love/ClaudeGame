@@ -19,7 +19,7 @@ Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.ym
    update `docs/02` (increment the session counter, set exactly one next task), add an entry to `docs/09` (what changed, what you observed, bugs as B-xxx).
    Log any decision in `docs/06` (D-xxx, with rejected alternatives). Move roadmap items in `docs/04`. Add open questions to `docs/03` (Q-xxx).
 6. **Ship:** commit, push to the session's designated branch, open a PR against `main` (body: what/why/verification), merge it yourself
-   (owner-authorized), then confirm the Pages deploy run succeeded with the GitHub Actions tools.
+   (owner-authorized), then confirm the Pages deploy run succeeded (GitHub Actions).
    If the branch is behind `main`, merge `main` into it. **Never force-push.** Never rewrite `main` history.
 
 ## Session types (rotate by the counter in docs/02)
@@ -31,7 +31,7 @@ Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.ym
   docs drift vs code). Verify each finding yourself before acting on it. Fix the top issues in one PR and log the rest in `docs/04` under "Debt".
   Also: archive `09` entries older than the last audit into `docs/archive/` (word for word), and check every D-xxx in `06` still matches the code.
   Plus a short workflow review (D-138): too much of what, too little of what? Findings in `09`, changes as D-xxx.
-  No subagent tool? Sweep in-session, newest code first; fix debt two audits carried first (D-144).
+  No subagent tool? Sweep in-session, newest code + gate tools first, D-232; fix debt two audits carried first (D-144).
 
 ## Context discipline
 - Don't read whole files: Grep or read line ranges (`docs/09`: the tail only).
