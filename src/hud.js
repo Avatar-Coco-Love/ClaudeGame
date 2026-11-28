@@ -11,6 +11,7 @@ import { drawWardMarks } from './ward.js';
 import { drawDecoyMarks } from './decoy.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
+import { drawFeintMarks } from './feint.js';
 
 const MINI_COLORS = {
   [T.EMPTY]: [10, 16, 44],
@@ -89,6 +90,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null) {
   if (note && g.rift && g.rift.open) note('rift', (g.rift.open.x + 0.5) * CELL, (g.rift.open.y + 0.5) * CELL);
   drawBossMarks(m, g, sc, note); // S-60a: a seen lair, hollow; filled once down
   drawSpireMarks(m, g, sc, note); // S-27: a hollow hexagon at each found Spire, always shown after
+  drawFeintMarks(m, g, sc, note); // S-78c: a Feint in the core's sight, a filled violet diamond
   m.fillStyle = '#ffd23d';
   m.beginPath(); m.arc(g.player.x * sc, g.player.y * sc, 2.5, 0, Math.PI * 2); m.fill();
   m.setTransform(1, 0, 0, 1, 0, 0);

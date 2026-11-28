@@ -4,8 +4,8 @@
 // Pulse's aim line); one passing within FEINT_READ cells of its centre starts a white chevron tell on the open side
 // perpendicular to that ray, then it dashes that way (realized: body collision as ever). A 1-wide tunnel has no open side:
 // it keeps coming, and the beam kills it. It reads the core, not the mode: Drift and Surge get the same Feint (D-002).
-// `rng.feint` picks the side only when both are open. Never saved.
-import { CELL, GLITCH_R, GLITCH_FADE_S, FEINT_READ, FEINT_TELL_S, FEINT_DASH_S, FEINT_CD_S, FEINT_LUNGE, FEINT_RGB, PULSE_RANGE, RESOURCE } from './config.js';
+// `rng.feint` picks the side only when both are open. Never saved (S-78c: only `game.feintSeen`, the first-sight flag).
+import { CELL, CORE_REVEAL, GLITCH_R, GLITCH_FADE_S, FEINT_READ, FEINT_TELL_S, FEINT_DASH_S, FEINT_CD_S, FEINT_LUNGE, FEINT_RGB, PULSE_RANGE, RESOURCE } from './config.js';
 
 const NOSE = 12; // beam.js: rays start this far out from the core's centre
 
@@ -68,6 +68,33 @@ export function feintStep(game, e, dt) {
   const lx = n[0] - FEINT_LUNGE * u[0], ly = n[1] - FEINT_LUNGE * u[1], ll = Math.hypot(lx, ly);
   s.nx = lx / ll; s.ny = ly / ll; s.tell = FEINT_TELL_S; h.reads++;
   return null;
+}
+
+// ---------- S-78c reading it: first sight, minimap ----------
+/** A live Feint within CORE_REVEAL of the core with no rock between: the core can see it. */
+export function feintInSight(game, e) {
+  if (e.hunter !== 'feint' || e.fade !== undefined || e.hp <= 0) return false;
+  const p = game.player, dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
+  return d <= CORE_REVEAL && (d < 1 || !game.world.raycast(p.x, p.y, dx / d, dy / d, d));
+}
+
+/** Once a frame with hunters out (hunter.js): the first Feint ever seen in this world sets the saved `feintSeen` and
+ *  toasts once (main.js 'feint-seen'). A reload or a mode switch never re-toasts: the flag is in the save. */
+export function feintSight(game) {
+  if (game.feintSeen || !game.hunters.some(e => feintInSight(game, e))) return;
+  game.feintSeen = true; game.notify('feint-seen');
+}
+
+/** Minimap (hud.js): each Feint in sight now, a filled violet diamond (a Decoy's is a peach outline). */
+export function drawFeintMarks(m, g, sc, note) {
+  if (!g.hunters || !g.hunters.length) return;
+  m.fillStyle = `rgb(${FEINT_RGB})`;
+  for (const e of g.hunters) {
+    if (!feintInSight(g, e)) continue;
+    const x = e.x * sc, y = e.y * sc;
+    m.beginPath(); m.moveTo(x, y - 3); m.lineTo(x + 3, y); m.lineTo(x, y + 3); m.lineTo(x - 3, y); m.closePath(); m.fill();
+    if (note) note('feint', e.x, e.y);
+  }
 }
 
 // ---------- drawing (hunter.js drawHunters) ----------

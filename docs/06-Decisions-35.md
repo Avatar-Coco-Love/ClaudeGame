@@ -17,6 +17,14 @@ alternatives). D-231 on.
   the floor or band (weakens a check), more seeds in smoke without a design decision (runtime), 'alt' Shoal-out only
   (a new rule: Design's call).
 
+### D-233 — Seeing a Feint: in the core's reveal radius with a clear line (Build 190, S-78c)
+- "Seen" = a live, unfaded Feint ≤ `CORE_REVEAL` of the core with no rock between (`feintInSight`, `feint.js`). It
+  gates both the once-per-world toast (`feintSeen`, saved, format 29; old saves load unseen) and the minimap / map
+  mark (only while in sight: a hunter's place is not map data). The Echo's Defend already took every hunter
+  (`beamFoes`), so S-78c only adds its check.
+- Rejected: an explored-cell test (a Feint far down an old tunnel would count), a mark for every live Feint
+  (shows hunters through the dark), a stats counter instead of a flag (feats don't need it), a Feint-only Echo rule.
+
 ### D-232 — A hunter's kill is hp ≤ 0; audits sweep gate tools (Audit 189, B-118)
 - `huntrun.mjs` counted any hunter gone from `game.hunters` and not faded as killed, so a core death's `clearHunters`
   (and the ending's) counted live hunters as kills (deep, 3 seeds: Surge Wide Tracer kill rate 93.3 % → 86.7 %). The

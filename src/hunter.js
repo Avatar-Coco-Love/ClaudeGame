@@ -15,7 +15,7 @@ import {
 } from './config.js';
 import { flankStep, drawPincers } from './pincer.js';
 import { lureGoal } from './decoy.js';
-import { feintStep, feintCalm, drawFeints } from './feint.js';
+import { feintStep, feintCalm, feintSight, drawFeints } from './feint.js';
 import { coreField, fieldAt, downhill, uphill, ringCells, aStar } from './flow.js';
 import { glitchTier } from './glitch.js';
 import { BITE_ORDER } from './burrower.js';
@@ -120,6 +120,7 @@ export function updateHunters(game, dt) {
   if (ring >= 2 && !game.wake && !game.hunters.some(isPincer) && (h.pincer -= dt) <= 0) h.pincer = spawnPincer(game) ? pgap(game) : TRACER_RETRY_S;
   h.frame++;
   if (!game.hunters.length) return;
+  feintSight(game); // S-78c: the first Feint seen toasts once (saved flag)
   const f = coreField(game, dt), p = game.player, list = game.hunters;
   for (let i = list.length - 1; i >= 0; i--) {
     const e = list[i];

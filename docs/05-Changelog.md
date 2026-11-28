@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.13.131 — 2026-11-28
+- The first time a **Feint** comes into your light, a toast says how to beat it: "A Feint reads your beam: pin it in
+  a tunnel". It plays once per world. A Feint you can see now shows on the minimap and the map as a violet diamond,
+  and the map's legend lists it. An Echo on Defend shoots at Feints too, so it can hit one that dodged your beam.
+
 ## v1.13.130 — 2026-11-28
 - Behind the scenes: the hunter measure no longer counts hunters swept away by your core's death as ones you beamed
   down, so its kill rates for the Feint and Tracer are honest. No change in play.

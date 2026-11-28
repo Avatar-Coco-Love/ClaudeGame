@@ -8,7 +8,7 @@ import { vaultSites, unpackBits } from './world.js';
 import { chooseSpires } from './spire.js';
 import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS } from './config.js';
 
-export const SAVE_FORMAT = 28;
+export const SAVE_FORMAT = 29;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -39,6 +39,7 @@ export const STEPS = [
   s => ({ ...s, craft: { ...s.craft, decoy: 0 }, decoys: [] }), // 25 -> 26: S-77a Decoys: none crafted, none placed
   s => ({ ...s, stats: { ...s.stats, kinds: 0, rifts: 0 } }), // 26 -> 27: S-66a feats' counters: no kind taken, no pocket emptied
   s => ({ ...s, nexus: { ...s.nexus, lure: (s.craft && s.craft.decoy > 0) || (Array.isArray(s.decoys) && s.decoys.length) ? 1 : 0 } }), // 27 -> 28: S-77b2 Lure: built if the save holds a Decoy (D-218)
+  s => ({ ...s, feintSeen: false }), // 28 -> 29: S-78c first Feint seen: unseen (its toast plays once on the next sight)
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
