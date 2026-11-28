@@ -38,6 +38,18 @@ alternatives). D-224 on.
   carries gameplay information stays visible.
 - Rejected: keeping it hidden (the spec's wording, not a measured need), a slower blink in its place (still motion).
 
+### D-230 — B-117: the slot alternates, and the Feint's dash lunges forward (Design 187)
+- Probe (4 seeds × 6 min, Deep + Shoal + Kiln, `--slot=alt`, a local patch tilting the dash toward the ray's origin by
+  f, not committed): f 0 → pooled Drift / Surge 0.543 FAIL; **f 0.5 → 0.845, floor and ceiling ok**; f 1 → 0.792 FAIL,
+  floor FAIL (Deep Surge), ceiling FAIL (Shoal Drift 18.5 %). No verdict at 4 seeds (B-092); 8 seeds decide in S-78b2.
+- So: 'alt' becomes the default slot rule and the dash gets `FEINT_LUNGE` 0.5 (S-78b2). A dodge closes on the core, so
+  a missed read costs the player time, not the Feint ground. The tunnel pin (S-78a) stays the counter.
+- Observed: each row holds only 11–12 Feints, so per-row kill rates swing 8 points a kill (f 0: three rows "FAIL" on
+  noise). The kill bound is pooled per mode; cost vs the Tracer slot moves both ways between probes: report only.
+- The bot mines in tunnels: most reads are pinned (Kiln Surge 68–90 pinned frames vs 10–13 dashes). Q-048.
+- Rejected: f 1 (fails D-206), keeping 'live' (B-117: no Feints), a faster dash (`FEINT_DASH` more: the dodge still
+  loses ground sideways), per-row kill bounds (noise).
+
 ### D-229 — S-78b as built: `huntrun --feint` reports; the slot rule waits for Design 187 (Build 186)
 - The measure (Deep + Shoal + Kiln, Drift / Surge, 8 seeds): today's slot rule (a Feint only while a Tracer lives)
   spawned **0 Feints** in every ring and mode: the bot kills ~90 % of Tracers before the next slot opens (B-117).

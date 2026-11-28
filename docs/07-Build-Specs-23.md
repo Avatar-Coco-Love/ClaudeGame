@@ -37,6 +37,20 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
   (D-206: pooled band, floor, Drift ceiling) still passes with the Feint in. Out of bounds: tune `FEINT_CD_S` / `FEINT_DASH`
   in this slice, or report like S-77b did. Q-046 (8 vs 16 seeds) is read here, not settled.
 
+## S-78b2 — The Feint appears, and its dash closes ground (Design 187, D-230)
+- **Slot rule 'alt' becomes the default** (B-117): from the Deep out, the second slot's next spawn is a Feint when the
+  last slot spawn was a Tracer (or a Tracer lives), never two Feints at once. 'live' / 'off' stay as `huntrun` hooks.
+- **The lunge:** the dash direction is the open perpendicular side plus `FEINT_LUNGE` 0.5 × the way back up the ray
+  (toward the beam's origin), normalised: about 27° forward. A dodge now gains on the core instead of losing ground.
+  Tell, side choice, tunnel pin, speed, length and cooldown as S-78a. The chevron points along the lunge (intent = realized).
+- **Bounds (replace S-78b's per-row kill bound):** 12 Feints a row make one kill 8 points, so the kill bound is pooled per
+  mode over the rings: Feint kill rate > 0 and ≤ the Tracer's + 5 points. D-206's gate (8 seeds) must pass with 'alt' and
+  the lunge. Out of bounds: tune `FEINT_LUNGE` in 0.3–0.7 here; cost Feint vs Tracer slot stays a report row (noise).
+- Smoke (`feint.cjs`): the default slot spawns a Feint after a Tracer; the dash has a component toward the ray's origin
+  (dot < 0 with the ray) and none in a tunnel; the chevron sits on the lunge's side. The tests must fail on today's code.
+- Rejected: a 45° lunge (`FEINT_LUNGE` 1: 4-seed probe failed D-206's floor and ceiling), dashing on every read (no
+  cooldown: unreadable), a third slot.
+
 ## S-78c — Reading it: first-sight toast, map, Echo
 - First Feint seen (once per world, saved flag → next format, upgrade step: unseen): toast "A Feint reads your beam:
   pin it in a tunnel". Map legend (S-76) and minimap dot gain it. The Echo's Defend targets it like a Tracer (it does
@@ -44,7 +58,8 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
   legend row, the Echo's bolt hits a Feint that dashed from the core's beam.
 
 ## S-78d — Gate in smoke (M19 done → v1.14)
-- `huntrun --feint`'s bounds from S-78b join `gates.cjs` (prestarted, TIME line). Cut anything S-78b showed is noise.
+- `huntrun --feint`'s pooled kill bound (S-78b2) joins `gates.cjs` (prestarted, TIME line), on the D-206 run (no second
+  run). Wide / Arc rows and the cost-vs-Tracer-slot row stay report only (noise at 12 Feints a row, D-230).
 
 ## Cut (D-224)
 A Nexus-mouth camper and a pack that retreats when hurt (both Surge-only with today's hunters: they bite, they don't
