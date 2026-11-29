@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.136';
+export const VERSION = '1.14.137';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -81,7 +81,7 @@ export const DEPOSIT_TICK_S = 0.035; // one cargo item banked per tick inside th
 export const HURT_INVULN_S = 0.5, HURT_KNOCKBACK = 320; // after a hit: grace seconds, push speed (px/s)
 export const RESPAWN_INVULN_S = 2, RESPAWN_CLEAR_PX = 900; // after a death: grace seconds; Glitches within this of the Nexus vanish
 
-export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15 };
+export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16 };
 
 export const MATERIAL = {
   [T.ROCK]:    { hp: 0.55, yield: null }, // ROCK/DENSE colours come from their depth ring (RINGS, world.look)
@@ -99,6 +99,7 @@ export const MATERIAL = {
   [T.CALX]:    { hp: 4.2,  fill: '#24163a', edge: '#c8a0ff', yield: { kind: 'calx', min: 1, max: 1 } }, // S-49, Kiln only (Kiln rock for heat)
   [T.BOSS_CORE]: { hp: 40, fill: '#3a1a08', edge: '#ffa040', yield: null }, // S-60a boss core (BOSS_CORE_HP): × 0 while a plate stands (boss.js)
   [T.BOSS_PLATE]: { hp: 16, fill: '#3a1024', edge: '#ff8aa8', yield: null }, // S-60a boss plate (BOSS_PLATE_HP): no ring multiplier, no yield
+  [T.WOVEN]: { hp: 0.001, fill: '#0a1a24', edge: '#ebffff', yield: null }, // S-79a Weave: any beam hit breaks it; drawn per frame (weave.js)
 };
 
 // S-10 Lumen (D-033): re-types ROCK/DENSE at d >= LUMEN_D cells where its own noise (seed ^ LUMEN_SALT, at x/5, y/5) > LUMEN_CUT.
@@ -244,6 +245,7 @@ export const RESEARCH = [
   { id: 'wide', name: 'Wide Beam', desc: 'A 3-cell swath: slower per cell, carves wide halls', cost: 25 },
   { id: 'pulse', name: 'Pulse Beam', desc: 'Hold to charge, release to fire: 1.5× reach, pierces 3 cells', cost: 40 },
   { id: 'arc', name: 'Arc Beam', desc: 'Hits jump to 2 more of the same kind nearby: ore veins, creature packs', cost: 35 }, // S-55 (D-151)
+  { id: 'weave', name: 'Weave Beam', desc: 'Lay short-lived rock: seal a route, pin a hunter', cost: 45 }, // S-79a (D-237)
   { id: 'echo', name: 'Echo', desc: 'A lesser core that follows you: Mine, Defend, or Auto (it picks)', cost: 30 }, // S-42 (D-108), S-69
 ];
 // S-42 Echo (D-108, echo.js): follows down a BFS field from the core's cell, blinks back when stranded, Gathers exposed ore.
@@ -280,7 +282,13 @@ export const BEAM_MODES = {
   wide: { name: 'Wide', research: 'wide', offsets: [-WIDE_OFFSET, 0, WIDE_OFFSET], range: WIDE_RANGE, dmg: WIDE_DMG },
   pulse: { name: 'Pulse', research: 'pulse', offsets: [0], range: 1, dmg: 1, pulse: true }, // S-14: charge/release, `updatePulse`
   arc: { name: 'Arc', research: 'arc', offsets: [0], range: 1, dmg: 0.8, arc: true, glyph: '↯' }, // S-55: `arcTargets` (arc.js)
+  weave: { name: 'Weave', research: 'weave', offsets: [0], range: 1, dmg: 0, weave: true, glyph: '⊠' }, // S-79a: lays rock (weave.js)
 };
+// S-79a Weave (D-237, weave.js): held fire lays T.WOVEN on the open cell before the ray's first hit (or its end), one per
+// WEAVE_LAY_S, for WEAVE_COST ◆ from cargo (never the bank). A woven cell is solid; any beam hit opens it, with no yield.
+// It opens by itself after WEAVE_LIFE_S (blinking the last WEAVE_BLINK_S); at most WEAVE_MAX live (a new one retires the oldest).
+export const WEAVE_LAY_S = 0.25, WEAVE_COST = 1, WEAVE_LIFE_S = 45, WEAVE_BLINK_S = 5, WEAVE_MAX = 24;
+export const WEAVE_RGB = '235,255,255'; // its lattice line (colours.cjs: vs every ring's rock / dense edge); the glow is Shard cyan
 // Arc (S-55, D-151): the ray deals × 0.8 (`dmg`); what it hits arcs to up to ARC_N more of the same kind within ARC_CELLS
 // cells, ARC_MUL × the ray's dps each: a creature -> the nearest other creatures (never a bolt), an ore cell -> cells of
 // its type, most cracked first. Rock arcs to nothing (0.8× Focus); a 3–9 cell cluster 1.34–1.46× Focus (spec's 0.35: 1.06–1.25).

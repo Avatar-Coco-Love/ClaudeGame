@@ -54,3 +54,15 @@ alternatives). D-236 on.
   The reach verdict stays on 8 seeds (D-236). The feint gate now needs PASS: the 'n/a' way out was for slot 'live'.
 - Rejected: hold 5 (FAIL), the reach run moved to 16 (D-236 kept it at 8), dropping the same-row check (weakens a check).
 - Margin: 0.839 is 0.039 inside the band; S-79c's Weave report reads the same run, so a drift shows there first.
+
+### D-240 — Build 196: S-79a ships; how the woven cell is drawn, broken and refused
+- The Weave ray mines nothing (`dmg` 0, `castWeave` in place of `castBeam`); a hold lays at once, then every 0.25 s.
+- Drawn per frame (`drawWoven`, ≤ 24 cells), not in the terrain chunk: the 5 s blink needs it; chunks skip `T.WOVEN`.
+  Rock beside a woven cell shows no edge on that side (it meets a solid cell); the lattice reads as the wall.
+- `hp` 0.001: any beam hit opens it. `destroy` keeps the cell's `broken` bit (it opens to what was there) and
+  `onCellBroken` returns early (no yield, not mined: no feat or stat farm). Bodies: the core, Echo, every beam foe but
+  bolts, pickups. Sites refused: vault and lair boxes (locks are vaults), Spire footprints, downed lairs too.
+- Colour: `WEAVE_RGB` 235,255,255 (ΔE ≥ 25 vs all 10 ring edges in 4 visions; cyan tints fail on Veil's edge); Shard
+  cyan glow under it. Hint once per hold, toast text in `WEAVE_REFUSAL`.
+- Rejected: painting woven cells into the chunk (a repaint per blink), a timed fade instead of a blink (reads as
+  already open), refusing only open lairs (a lair cell is a boss cell whether up or down: simpler rule).

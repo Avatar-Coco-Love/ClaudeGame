@@ -11,6 +11,7 @@ import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefus
 import { sinksOn, canCraftSink, craftSink, sinkAt } from './heatsink.js';
 import { canCraftWard, craftWard, wardAt } from './ward.js';
 import { decoyAt } from './decoy.js';
+import { WEAVE_REFUSAL } from './weave.js';
 import { chartOn } from './chart.js';
 import { feats, featProgress } from './feats.js';
 import { spiresSeen, spiresLit, primedHere, spireHere } from './spire.js';
@@ -245,6 +246,7 @@ function updateHud() {
     if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
     if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
     if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
+    if (ev === 'weave-refused') toast(WEAVE_REFUSAL[g.weave.refused], 1600, NOW); // S-79a: once per hold
     if (ev === 'rift-call') toast(CALL_REFUSAL[g.callResult] ? CALL_REFUSAL[g.callResult](g) : 'No rift can open here', 1800, NOW); // S-63: nothing was spent
     if (ev === 'weather-end') toast(g.weather.was === 'storm' ? 'The storm passes' : 'The aurora fades', 2600, KEEP);
     if (ev === 'anomaly') { const k = ANOMALY_KINDS[g.lastBuff]; toast(`${k.name} — ${k.text} until you deposit`, 3200, KEEP); persist(); } // S-35

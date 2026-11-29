@@ -68,3 +68,9 @@ Depth rings (S-8, D-028): Hearth < 24 / Veil 24–48 / Deep ≥ 48 cells; rock +
 S-77b (D-214): `huntrun --decoy` measure, a report: at its price it costs ~3× what it saves.
 S-66b (D-217): `checkFeats` on the feat events + `buy()` → toast "Feat: <name> (n / N)" + one note, once (unsaved
 `featsSeen` filled at load: no re-toast on reload or mode switch); ending card "Feats n / N" after Bosses.
+
+## Nexus rings, the Weave (moved from `02`, Build 196)
+S-65 (D-179, `nexusview.js`): one unblurred hexagon per structure built, the Lens dim on cooldown; a Nexus buy flashes there.
+S-79a (D-237 / D-240, `weave.js`): held fire in Weave lays `T.WOVEN` on the open cell before the ray's first hit (or its end)
+every `WEAVE_LAY_S`; refusals (no cell, a body, the Nexus ring + 1, a vault / Spire / lair, no ◆ carried) tick and hint once
+per hold. Woven: solid, any beam hit opens it (no yield, not mined, `broken` bit kept), opens at 45 s, ≤ 24; drawn per frame.

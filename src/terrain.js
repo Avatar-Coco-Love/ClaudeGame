@@ -40,7 +40,7 @@ export function paintChunk(w, c, cx, cy, k = 1) {
   // Pass 1: fills + subtle bevel.
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
-    if (t === T.EMPTY) continue;
+    if (t === T.EMPTY || t === T.WOVEN) continue; // S-79a: a woven cell is drawn per frame (weave.js drawWoven)
     const m = w.look(x0 + x, y0 + y, t);
     g.fillStyle = m.fill;
     g.fillRect(x * CELL, y * CELL, CELL, CELL);
@@ -89,7 +89,7 @@ export function paintChunk(w, c, cx, cy, k = 1) {
   g.lineWidth = 2; g.lineCap = 'round'; g.shadowBlur = 8 * blur;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const gx = x0 + x, gy = y0 + y, t = w.get(gx, gy);
-    if (t === T.EMPTY) continue;
+    if (t === T.EMPTY || t === T.WOVEN) continue;
     const m = w.look(gx, gy, t);
     g.strokeStyle = m.edge; g.shadowColor = m.edge;
     const px = x * CELL, py = y * CELL;
