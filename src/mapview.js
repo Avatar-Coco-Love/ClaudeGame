@@ -1,6 +1,6 @@
 // Map view (owner feedback, session 153, D-191): a tap or click on the minimap (or the Map key, N) opens the same map
-// drawn 3-4x larger in the middle of the screen, so its marks stop overlapping. The minimap catches its own taps, so a
-// tap there no longer aims the beam. While the map is open the world holds still (like the ending card): reading it in
+// drawn 3-4x larger in the middle of the screen, so its marks stop overlapping. D-252: the minimap lets touches through
+// (a swipe from it aims, like under the left HUD); input.js opens the map on a short still tap or a click there. While the map is open the world holds still (like the ending card): reading it in
 // Surge should never cost Integrity. A tap anywhere, the key again or Escape closes it.
 import { drawMinimap } from './hud.js';
 import { MAP_MAX_PX } from './config.js';

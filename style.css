@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 700px) { .chip:not(.echo) .chip-name { display: none; } } /* the order chip keeps its word: ◇ alone says nothing */
 #integrity-fill { height: 100%; width: 100%; background: #ff7a3d; box-shadow: 0 0 8px #ff7a3d; }
 .top-right { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-#minimap { width: 140px; height: 140px; border: 1px solid var(--line); border-radius: 10px; image-rendering: pixelated; pointer-events: auto; cursor: zoom-in; } /* D-191: catches its own taps */
+#minimap { width: 140px; height: 140px; border: 1px solid var(--line); border-radius: 10px; image-rendering: pixelated; pointer-events: none; } /* D-252: touches pass to the canvas (a swipe aims); input.js tells a tap */
 #mapview { position: fixed; inset: 0; z-index: 30; background: rgba(2,3,10,.82); display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; cursor: zoom-out; }
 #bigmap { background: #03040c; border: 1px solid var(--line); border-radius: 12px; image-rendering: pixelated; }
 .maplegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; color: var(--dim); font-size: calc(12px * var(--ts)); line-height: 1.4; }

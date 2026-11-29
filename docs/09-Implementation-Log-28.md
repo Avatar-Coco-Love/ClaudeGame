@@ -40,6 +40,16 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
 - Workflow: too little: S-79d1b's spec named one gate run; the smoke runs four hunter / Surge gates. A retune spec should
   list every gate its change reaches (here: Lens, Burrower, Deep 8-seed, the 16-seed run). Noted for Design 207.
 
+## Session 207 — Inbox (owner chat): minimap swipe-through (v1.14.148, D-252)
+- Owner: a swipe from the minimap should aim (it blocked the right thumb, unlike the left HUD); only a tap opens the map;
+  the map should zoom / pan; the top-left info "doesn't look quite right": wants mockups to pick from; a guide to the
+  function buttons, not always on. Shipped the first; the other three went to `04-Roadmap-6.md` (in that order).
+- Cause: `main.js` put a click listener on `#minimap` with `pointer-events: auto`, so its touches never reached the
+  canvas. Fix in `input.js` (tap = ≤ 300 ms, ≤ 12 px, starts and ends on it). `mapview.cjs`: a dispatched swipe from the
+  minimap now hits the canvas, forms the aim stick (mag 1.0) and opens nothing; a 450 ms press opens nothing; the desktop
+  click uses the mouse at the minimap's centre (and checks the zoom-in cursor). Both fail on v1.14.147 (target
+  'minimap', no stick; cursor crosshair). Design 207 moves to the next session (208).
+
 ## Session 206 — Build: S-80 faceted rock (v1.14.147, D-251)
 - `src/facets.js` (new), `paintChunk` pass 1 calls it after the fills; `render.js` passes `quality < 2` and clears chunks
   when Low toggles. `tests/facets.cjs` (node + browser): pure, shared border, no facet pixel over open cells, bedrock

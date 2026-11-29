@@ -1,4 +1,5 @@
 import { defaultKeys, eventCode } from './keys.js';
+import { MAP_TAP_MS, MAP_TAP_PX } from './config.js';
 
 // Input -> intent. Produces device-agnostic intent each frame:
 //   move: {x,y} in [-1,1] (analog), aim: {x,y} unit vector or null, fire: bool, plus one-shot actions.
@@ -9,6 +10,10 @@ export class Input {
     this.mouse = { x: 0, y: 0, down: false, active: false };
     this.sticks = { move: null, aim: null }; // touch sticks: {id, ox, oy, x, y}
     this.pressed = new Set(); // one-shot actions consumed by game
+    // D-252 (supersedes D-191's "the minimap catches its taps"): the minimap lets every touch through to the canvas, so a
+    // swipe from under it aims like anywhere else. Only a short, still touch that starts and ends on it opens the map.
+    this.mapEl = null; // main.js sets the #minimap canvas
+    this.taps = new Map(); // touch id -> {t, x, y} while a touch that began on the minimap may still be a tap
     // A phone gets touch hints before its first touch (B-002); a mouse move or touch flips it later.
     this.usingTouch = !!globalThis.matchMedia?.('(pointer: coarse)').matches;
 
@@ -37,8 +42,13 @@ export class Input {
 
     canvas.addEventListener('mousemove', e => {
       this.mouse.x = e.clientX; this.mouse.y = e.clientY; this.mouse.active = true; this.usingTouch = false;
+      canvas.style.cursor = this.onMap(e.clientX, e.clientY) ? 'zoom-in' : '';
     });
-    canvas.addEventListener('mousedown', e => { if (e.button === 0) this.mouse.down = true; this.mouse.active = true; });
+    canvas.addEventListener('mousedown', e => {
+      this.mouse.active = true;
+      if (e.button === 0 && this.onMap(e.clientX, e.clientY)) { this.pressed.add('map'); return; } // D-252: a click on the minimap opens the map, never the beam
+      if (e.button === 0) this.mouse.down = true;
+    });
     addEventListener('mouseup', e => { if (e.button === 0) this.mouse.down = false; });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -56,7 +66,13 @@ export class Input {
     for (const t of e.changedTouches) {
       const side = t.clientX < innerWidth / 2 ? 'move' : 'aim';
       if (!this.sticks[side]) this.sticks[side] = { id: t.identifier, ox: t.clientX, oy: t.clientY, x: t.clientX, y: t.clientY };
+      if (this.onMap(t.clientX, t.clientY)) this.taps.set(t.identifier, { t: performance.now(), x: t.clientX, y: t.clientY });
     }
+  }
+  /** D-252: is (x, y) on the visible minimap? */
+  onMap(x, y) {
+    const r = this.mapEl?.getBoundingClientRect();
+    return !!r && r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
   }
   onTouchMove(e) {
     e.preventDefault();
@@ -64,11 +80,16 @@ export class Input {
       for (const s of Object.values(this.sticks)) {
         if (s && s.id === t.identifier) { s.x = t.clientX; s.y = t.clientY; }
       }
+      const p = this.taps.get(t.identifier); // moved too far: an aim swipe, never a tap
+      if (p && Math.hypot(t.clientX - p.x, t.clientY - p.y) > MAP_TAP_PX) this.taps.delete(t.identifier);
     }
   }
   onTouchEnd(e) {
     e.preventDefault();
     for (const t of e.changedTouches) {
+      const p = this.taps.get(t.identifier); this.taps.delete(t.identifier);
+      if (p && e.type === 'touchend' && performance.now() - p.t <= MAP_TAP_MS && Math.hypot(t.clientX - p.x, t.clientY - p.y) <= MAP_TAP_PX &&
+        this.onMap(t.clientX, t.clientY)) this.pressed.add('map');
       for (const k of Object.keys(this.sticks)) {
         if (this.sticks[k] && this.sticks[k].id === t.identifier) this.sticks[k] = null;
       }
@@ -88,7 +109,7 @@ export class Input {
   }
 
   // B-032: a release is a cancel, not a let-go: the next read() says so, so a Pulse charge drops unfired (D-042).
-  release() { this.keys.clear(); this.mouse.down = false; this.sticks.move = this.sticks.aim = null; this.dropped = true; }
+  release() { this.taps.clear(); this.keys.clear(); this.mouse.down = false; this.sticks.move = this.sticks.aim = null; this.dropped = true; }
 
   static STICK_RADIUS = 56;
 
