@@ -6,7 +6,7 @@ alternatives). D-255 on.
 ## D-255 — Q-054: the HUD card is mockups D + E (owner pick, session 209); S-83 built
 - Owner: "a combination of D & E; card with ring gauges, shows on change, with a setting to always show". So the
   top-left panel is a card (`hudcard.js`): bank | ring gauges (Cargo; Hull in Surge only) with chips below on desktop;
-  phones stack bank (3 columns) over rings + chips, so the card is as wide as the old bank panel.
+  phones stack bank (3 columns) / 34 px rings, labels beside / chips: as wide and about as tall as the old panel.
 - Shows on change: the card fades to opacity 0 `HUD_QUIET_S` (4 s) after the last change to anything it shows (bank,
   cargo, cap, hull, mode, buffs, Echo order). Pinned up: Settings → Always show HUD (`settings.hudAlways`, default
   off), full cargo, hull ≤ `HUD_HULL_PIN` (½) in Surge, inside the Nexus ring. Opacity only: no layout moves.

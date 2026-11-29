@@ -22,20 +22,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top-left.quiet { opacity: 0; }
 .top-left { display: grid; grid-template-areas: "bank gauges" "chips chips"; grid-template-columns: auto auto; align-items: center; column-gap: 10px; }
 .bank { grid-area: bank; } .gauges { grid-area: gauges; } .chips { grid-area: chips; width: 0; min-width: 100%; } /* chips wrap inside the card, never widen it */
-/* Phones: bank on top (three columns), the rings with the chips beside them below: as wide as the old bank panel. */
-@media (max-width: 480px), (pointer: coarse) {
-  .top-left { grid-template-areas: "bank bank" "gauges chips"; grid-template-columns: auto 1fr; row-gap: 6px; }
-  .top-left .bank { grid-template-columns: repeat(3, max-content); }
-  .top-left .gauges { border-left: 0; padding-left: 0; }
-  .ring { width: 40px; height: 40px; } /* not scaled by Large, like the 15 px phone bank: the Large Surge card clears ❖ ◇ in portrait */
-  .top-left .chips:has(> .chip:not(.hidden)), .top-left .chips:has(#buffs > *) { margin-top: 0; }
-}
+
 .bank { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 14px; row-gap: 2px; font-size: calc(17px * var(--ts)); text-shadow: 0 0 8px currentColor; }
 .bank b { font-weight: 700; }
 /* S-83: "+n" floats just above each count the last run of changes raised (no width taken; .rising makes room above) */
 .bank > span { position: relative; }
-.delta { position: absolute; right: 0; bottom: 100%; font-style: normal; font-weight: 700; font-size: calc(12px * var(--ts)); line-height: 1; text-shadow: none; white-space: nowrap; }
-.bank.rising { padding-top: calc(11px * var(--ts)); row-gap: calc(12px * var(--ts)); }
+.delta { position: absolute; right: 0; bottom: calc(100% - 5px); font-style: normal; font-weight: 700; font-size: calc(12px * var(--ts)); line-height: 1; text-shadow: none; white-space: nowrap; }
+.bank.rising { padding-top: calc(7px * var(--ts)); row-gap: calc(8px * var(--ts)); }
 .gauges { display: flex; gap: 8px; padding-left: 10px; border-left: 1px solid rgba(90,120,255,.35); }
 .gauge { display: flex; flex-direction: column; align-items: center; gap: 2px; }
 .gauge label { font-size: calc(12px * var(--ts)); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
@@ -57,6 +50,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip.gone { animation: chip-gone .6s forwards; }
 @keyframes chip-gone { 0% { background: rgba(var(--c), .8); color: #fff; } 100% { opacity: 0; } }
 @media (max-width: 700px) { .chip:not(.echo) .chip-name { display: none; } } /* the order chip keeps its word: ◇ alone says nothing */
+/* Phones: one column, bank (three columns) / rings with their labels beside them (34 px) / chips: as wide as the old bank
+   panel and about as tall, so the landscape toast band and the portrait ◇ ❖ row stay clear (touch.cjs, hudcard.cjs). */
+@media (max-width: 480px), (pointer: coarse) {
+  .top-left { grid-template-areas: "bank" "gauges" "chips"; grid-template-columns: auto; row-gap: 4px; }
+  .top-left .bank { grid-template-columns: repeat(3, max-content); }
+  .top-left .gauges { border-left: 0; padding-left: 0; gap: 10px; }
+  .top-left .gauge { flex-direction: row; gap: 5px; }
+  .ring { width: 34px; height: 34px; } .ring span, .top-left .gauge label { font-size: 12px; } /* not scaled by Large, like the 15 px phone bank */
+  .top-left .chips:has(> .chip:not(.hidden)), .top-left .chips:has(#buffs > *) { margin-top: 0; }
+  .top-left .chips:not(:has(> .chip:not(.hidden))):not(:has(#buffs > *)) { display: none; }
+  .delta { font-size: 12px; } .bank.rising { padding-top: 5px; row-gap: 6px; }
+}
 #integrity-fill { --rc: 255,122,61; }
 .top-right { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 #minimap { width: 140px; height: 140px; border: 1px solid var(--line); border-radius: 10px; image-rendering: pixelated; pointer-events: none; } /* D-252: touches pass to the canvas (a swipe aims); input.js tells a tap */

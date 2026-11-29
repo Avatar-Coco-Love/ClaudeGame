@@ -10,7 +10,9 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
   Settings → Always show HUD (`hudAlways`, settings only, no save change).
 - Tried "+n" inline (E's look): 5 kinds with 4 digits made the card 369 px at 568×320, under ◎ ⟂ ◇ ❖ ♪. As chips:
   one per line in portrait (198 px tall, under ◇ ❖). Badges above the numbers take no width (D-255).
-- Phone grid: bank on top (3 columns), rings + chips under. 390×844 Large was 1 px into ❖ until the phone ring stopped
-  scaling with Large; 320×568 Large was 1 px into the minimap from tabular digits on the bank (removed).
+- Phones: rings + chips side by side under the bank failed smoke (791/808): the card ran into the landscape toast band
+  and the portrait ◇ ❖ row (Large). Now one column, 34 px rings with labels beside them (not scaled by Large), 4 px
+  gaps: B-089's worst case (5 kinds, rising, Echo + 3 buffs) ends at 145 vs the toast at 148. Tabular digits on the
+  bank cost 1 px into the minimap at 320 (removed). `touch.cjs` B-035 now checks the gauge labels; B-089 prints sizes.
 - `hudcard.cjs` (4 checks) proven against the old HUD: no `window.__lumen.hudCard`, no `#hud-card` → all fail.
-- Screenshots viewed: 568×320, 390×844 (five kinds, "+120" each, Hull ring, Mine chip), 1280×800 quiet (card gone).
+- Screenshots viewed: 568×320 (five kinds, "+120" each, Hull ring, Mine chip), 1280×800 shown (D) and quiet (gone).
