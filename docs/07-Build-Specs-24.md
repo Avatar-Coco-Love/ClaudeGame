@@ -49,6 +49,16 @@ One slice per PR (D-063), each usable end to end (D-139). M20 → v1.15 on the l
 - Bounds: the Weave saves hunter cost in both modes; saving Drift / Surge in 0.8–1.25 (D-158); pooled cost with the
   Weave > 0 (hunters still matter); sealed hunters that later reach the core > 0 (a delay, not a delete). Read at 16 seeds (D-236). Out of bounds: tune `WEAVE_LIFE_S` 30–60 or `WEAVE_COST`.
 
-## S-79d — Gate in smoke (M20 done → v1.15)
+## S-79d1 — Kiln Surge probe: why the Weave costs there (Design 202, D-246)
+- `huntrun --weave --why` (tool only): per hunter contact in the plain and the Weave runs, the kind, the seconds since it
+  was last `sealed` (or never), hunters that touched in the 2 s before, hull taken, and the bot's state (mining, fighting,
+  retreating; beam heat). Rows per ring and mode: hull per contact, stacked share (≥ 2 in 2 s), after-a-seal share, trips.
+- Read Kiln + Shoal Surge at 16 seeds. Rule in or out first: arrivals stacked when a cell opens (a whole Pincer pair at
+  once), the sealed branch resetting `e.best` / `e.stall` each frame (after release it gives up later than it would
+  have), the flank's A* skipped while sealed. A bug (code against its spec): B-xxx, fixed here with a check that fails on
+  the old code, then re-read the bounds. A rule: the numbers go to Q-052 for Design 207; no tuning in this slice.
+- Smoke (`weave.cjs`): `--why` prints its rows (1 seed, 2 min, as S-79c's check).
+
+## S-79d2 — Gate in smoke (M20 done → v1.15)
 - S-79c's bounds join `gates.cjs` on the hunter gate's run (no second run). `VERSION` minor → 1.15, `04` M20 ✅, `02`.
 - Cut (D-237): woven Glitch walls in Drift-only puzzles, an Echo that weaves, Weave upgrades, more than one woven kind.

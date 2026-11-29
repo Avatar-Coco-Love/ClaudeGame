@@ -25,7 +25,7 @@
 // each hunter is in sight and ≤ WEAVE_SEE cells: ≤ WEAVE_BOT woven cells on the line to it, nearest its middle first
 // (layWoven, paid from cargo like the beam). Rows per ring and mode: cells laid, ◆ spent, hunter cost with / without the
 // Weave, hunters sealed (`e.sealed` seen) and how many of those later reached the core. Bounds (reported here; smoke's in
-// S-79d): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
+// S-79d2): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
 // sealed hunters that later reach the core > 0 (a delay, not a delete).
 // Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
@@ -253,7 +253,7 @@ if (DECOY && pool.drift && pool.surge) {
   console.log(`decoy (${rings.join(' + ')}): saving Drift ${pct(sd)}, Surge ${pct(ss)} (≥ ${pct(DECOY_SAVE)} each) ${big ? 'ok' : 'FAIL'}; ` +
     `Drift / Surge saving ${Number.isNaN(q) ? 'n/a' : q.toFixed(3)} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; floor (pooled cost with Decoys > 0: Drift ${pct(left('drift'))}, Surge ${pct(left('surge'))}) ${neg.length ? `FAIL: ${neg.join(', ')}` : 'ok'}; Lure ▲ ${LURE_COST} once (not charged)`);
 }
-// S-79c (D-245): the Weave bounds, pooled per mode (reported; smoke's verdict is S-79d's). Saving = 1 − cost with / without.
+// S-79c (D-245): the Weave bounds, pooled per mode (reported; smoke's verdict is S-79d2's). Saving = 1 − cost with / without.
 let weavePass = null;
 if (WEAVE && pool.drift && pool.surge) {
   const sv = m => { const c0 = pool[m].off / Math.max(1e-9, pool[m].on) - 1, c1 = pool[m].off / Math.max(1e-9, wpool[m].haul) - 1; return c0 > 0 ? 1 - c1 / c0 : NaN; };

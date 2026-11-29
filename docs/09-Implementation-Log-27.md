@@ -65,3 +65,13 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
   5.4 / 6.7 %, Surge −0.3 / 0.4 %; Shoal 8.1 / 11.5, 14.0 / 19.1; Kiln 13.4 / 15.4, **27.5 / 17.2**. Saving Drift 20.2 %,
   Surge −2.0 %: out of band. Floor ok (9.2 / 12.9 %); 316 sealed, 109 later reached the core (a delay, not a delete).
 - Life 30 s: Drift 23.5 / Surge −5.6 %; 60 s: 8.0 / −18.8 %. Not the life; kept 45 (Q-052, Design 202).
+
+## Session 202 — Design: Q-052 narrowed to Kiln Surge, S-79d split, S-80 specced (v1.14.143, D-246 / D-247)
+- Ran `huntrun --weave --no-echo --seeds=16` and 9 variants (tool edits not kept): life 10 / 20 s, Kiln heat off, Feint
+  slot off, cells beside the line / nearest the hunter, hold fire through a woven cell, a far-lay control, no Pincers,
+  32 Kiln seeds. Every near-the-fight rule loses in Kiln Surge (+6…+14 points); Shoal Surge saves; Deep has nothing to
+  save. Pincers carry half. Per seed Kiln Surge swings ±40 %, so read pooled. Numbers in D-246.
+- Suspect for S-79d1: the sealed branch sets `e.best = Infinity`, `e.stall = 0` every frame, so a released hunter starts
+  a fresh give-up clock; Kiln gave up 101 vs 88 but kills fell 242 → 224 and heal trips rose. Not yet a B-xxx.
+- Screenshot (`weave.cjs` WEAVE_SHOT) viewed: woven lattice reads apart from rock; rock is flat squares, as S-80 expects.
+- Specced S-80 (`07-Build-Specs-25.md`); S-79d → d1 (probe) + d2 (gate). Workflow: none changed.
