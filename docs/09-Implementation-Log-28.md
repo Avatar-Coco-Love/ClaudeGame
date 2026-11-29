@@ -49,6 +49,7 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
   minimap now hits the canvas, forms the aim stick (mag 1.0) and opens nothing; a 450 ms press opens nothing; the desktop
   click uses the mouse at the minimap's centre (and checks the zoom-in cursor). Both fail on v1.14.147 (target
   'minimap', no stick; cursor crosshair). Design 207 moves to the next session (208).
+- Screenshot viewed (844×390): the aim stick forms under the minimap, beam aimed down-left. Smoke 804/804.
 
 ## Session 206 — Build: S-80 faceted rock (v1.14.147, D-251)
 - `src/facets.js` (new), `paintChunk` pass 1 calls it after the fills; `render.js` passes `quality < 2` and clears chunks
