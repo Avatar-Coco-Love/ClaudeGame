@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-29_ · **Session counter: 207** · **Version: v1.14.148**
-**Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
+_Last updated: 2026-11-29_ · **Session counter: 208** · **Version: v1.14.149**
+**Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -15,7 +15,7 @@ _Last updated: 2026-11-29_ · **Session counter: 207** · **Version: v1.14.148**
   Rings (S-65, D-179, `nexusview.js`): a hexagon per structure built (`08-…-2`).
 - Modes: Drift (calm) and Surge (Glitches that chase you, contact damage, cargo scatters where you fall and can be recovered, the Nexus repels Glitches and heals you).
   A Glitch stuck 6 s fades out (D-017); kills drop a Prism half the time (D-018).
-- Ring foes, events and bosses (detail: `08-…-2`): Spitters (S-32), Rift (S-57), Locks (S-58/59), Crucible (S-60), Gyre (S-61), Burrower (S-53), Motes (S-54); M17 hunters in `game.hunters`: Tracer (S-72, `hunter.js`, `flow.js`), Pincer pair (S-73a/b, `pincer.js`), Feint (S-78a…d, D-226…D-234, `feint.js`: read, lunge, first-sight toast, map mark, kill bound; slot 'alt', a lured one still reads: S-78b2b, D-236 / D-239); Drift touch takes 24 ◆-worth, Surge kills pay no loot (S-74b1, D-201); `huntrun.mjs` gate pooled over the rings + hull debt (S-74b2a, D-203); damage tier step capped at `HUNTER_TIER_MAX` 1, take 34 (D-236), Surge kill 2 ◆ (S-74b2b1, D-205); a killed thief drops back `TRACER_RETURN` 0.85; full gate (band, floor, Drift ≤ 18 %) in smoke (S-74b2b2, D-206); Echo: same `coreField` (D-198).
+- Ring foes, events and bosses (detail: `08-…-2`): Spitters (S-32), Rift (S-57), Locks (S-58/59), Crucible (S-60), Gyre (S-61), Burrower (S-53), Motes (S-54); M17 hunters (`game.hunters`: Tracer, Pincer pair, Feint; detail `08-…-3`).
 - Weather (S-33), Anomalies (S-35…37, saved), Echo (S-42/43, `echo.js`; S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js`; S-71 gate `echobot --orders` in smoke, D-187 / D-189): `08-…-2`.
 - Shoal / Kiln (S-47a/b, S-48a/b): Undertow, brittle glass, Kiln heat, flare vents (D-144). `08`.
 - PWA (S-38), Graphics Auto / High / Low (S-41), rebindable Keys (S-39), Large text + colour-blind pairs (S-40): `08`.
@@ -31,13 +31,13 @@ _Last updated: 2026-11-29_ · **Session counter: 207** · **Version: v1.14.148**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 29, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 38 from D-249; last D-252), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-28`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 38 from D-249; last D-254), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-28`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d1 built (D-248), S-79d1b not merged (D-250), S-80 built (D-251); S-79d2 specced (`07-…-24`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d1 built (D-248), S-79d1b not merged (D-250), S-80 built (D-251); S-79d1b2, S-81 Guide, S-82 map zoom specced (`07-…-26`, D-253 / D-254), S-79d2 (`07-…-24`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack` = hunters + a Pincer pair, 1.00× of `deep`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Design 208 (deferred from 207, D-235): Q-053 + Q-052, re-spec S-79d1b, naming every gate it reaches (D-250).
+Audit 209 (counter % 5 == 4). Then Build: S-79d1b2 (`07-Build-Specs-26.md`, D-253), then S-79d2, S-81, S-82.

@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.149 — 2026-11-29
+- No change in play. Planning: a Guide to the buttons (from the menu) and a map you can zoom and drag are specced next
+  after the Weave; the hunter fix that lets your beam hit a hunter pressed against the core is re-planned.
+
 ## v1.14.148 — 2026-11-29
 - Touch: a swipe that starts on the minimap now aims, just like a swipe under the cargo panel on the left. Only a quick
   tap on the minimap opens the map; a mouse click on it still does.
