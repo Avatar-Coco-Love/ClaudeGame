@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.138';
+export const VERSION = '1.14.139';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -288,6 +288,7 @@ export const BEAM_MODES = {
 // WEAVE_LAY_S, for WEAVE_COST ◆ from cargo (never the bank). A woven cell is solid; any beam hit opens it, with no yield.
 // It opens by itself after WEAVE_LIFE_S (blinking the last WEAVE_BLINK_S); at most WEAVE_MAX live (a new one retires the oldest).
 export const WEAVE_LAY_S = 0.25, WEAVE_COST = 1, WEAVE_LIFE_S = 45, WEAVE_BLINK_S = 5, WEAVE_MAX = 24;
+export const WEAVE_AIM_DEG = 15; // S-79b (B-121): a lay waits until the core faces within this of the aim
 export const WEAVE_RGB = '235,255,255'; // its lattice line (colours.cjs: vs every ring's rock / dense edge); the glow is Shard cyan
 // Arc (S-55, D-151): the ray deals × 0.8 (`dmg`); what it hits arcs to up to ARC_N more of the same kind within ARC_CELLS
 // cells, ARC_MUL × the ray's dps each: a creature -> the nearest other creatures (never a bolt), an ore cell -> cells of

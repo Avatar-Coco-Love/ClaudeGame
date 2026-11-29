@@ -27,3 +27,12 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
   weaves on the line of sight. Checked, no change needed: Feint read, Decoy sight, Echo (mines ore only), light and
   collision all treat woven as solid (`w.solid`). The Burrower's dig set skips woven cells (it stops at them).
 - Q-050 resolved by D-241 (waiting is the delay; nothing breaks a woven cell but the beam).
+
+## Session 198 — Build: S-79b, hunters meet the Weave (v1.14.139, D-242)
+- `flow.js`: `bfs()` split out; `f.w` = the same box with `T.WOVEN` open, built only while `game.weave.live` has cells.
+  `hunter.js`: off `f` but on `f.w` = sealed (`e.sealed`): presses down `f.w`, no stall, no fade. `weave.js`: the lay
+  clock holds while the facing is > `WEAVE_AIM_DEG` 15° off `p.aimTo` (set in `game.js` from the aim intent).
+- New `weaveseal.cjs` (4 node checks) in smoke. On v1.14.138 the seal check fails (gave up, faded) and the aim check
+  fails (laid on the first frame, 105° off); the detour and Feint checks pass there too (checks, no change, per spec).
+- B-120, B-121 fixed. First draft put the seal 7 cells from the core: arrival took 2.2 s at Tracer speed; moved to 4.
+  First Feint hall was 3-wide at the core's cell: it dashed there; the hall now narrows to 1 at the core.
