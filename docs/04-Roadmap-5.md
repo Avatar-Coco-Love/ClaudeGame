@@ -48,4 +48,5 @@ VERSION: M16 → 1.11, M17 → 1.12, M18 → 1.13, M19 → 1.14. Debt lives in `
 - **S-78b2b** slot 'alt' default: waits for Q-049 (no lunge in 0.3–0.7 passes D-206 + D-218 with it, D-231); after M19 (D-234).
 - ✅ **S-78c** (Build 190, v1.13.131, D-233) first-sight toast (saved `feintSeen`, format 29), map legend + minimap diamond in sight, Echo Defend check.
 - ✅ **S-78d** (Build 191, v1.14.132, D-234) the pooled kill bound joins smoke on the D-206 run (`feint` in the gate line). **M19 done.**
+- ✅ Owner ask (session 192, v1.14.133, D-235): touch actions out of the bottom-right thumb arc into the top-right cluster.
 - Cut (D-224): a movement-predicting reader, a second reader kind, a Feint that dodges the Echo or Wards (Q-047).

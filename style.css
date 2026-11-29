@@ -227,7 +227,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
    (320×568) and the minimap + ✦ by the landscape row (568×320). Portrait: just below the core (it sits ≤ 32 px from the
    centre, camera look-ahead). Landscape: under the bank panel (Surge height + 3 Anomaly chips, audit 74: +110), left of the core.
    tests/touch.cjs checks the overlap. */
-@media (orientation: portrait) and (max-width: 700px) { #toast { top: auto; bottom: calc(50% + 44px); } } /* S-75 (D-209): above the core; below it is the thumb arc now */
+@media (orientation: portrait) and (max-width: 700px) { #toast { top: calc(50% + 44px); } } /* D-235: below the core again (the thumb arc is gone) */
 @media (max-height: 480px) and (pointer: coarse) {
   #toast { top: calc(max(12px, env(safe-area-inset-top)) + 110px); left: max(16px, env(safe-area-inset-left)); max-width: calc(50% - 64px);
     transform: translate(0, -10px); text-align: left; padding-left: 10px; }
@@ -288,12 +288,22 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
   #settings header { margin-bottom: 4px; }
   #settings .set-row { min-height: 50px; }
 }
-/* S-75 (D-207): touch only, the action buttons sit on the thumb arc round the bottom-right corner (src/thumbarc.js sets
-   left / top), glyph-only 44 × 44. ⟂ shows its mode name above it for 1 s on a switch; ✦ carries its count as a badge. */
+/* D-235 (owner, session 192): the S-75 thumb arc sat in the bottom-right, where the aim thumb works. Touch keeps the
+   actions glyph-only 44 × 44 up in the top-right: landscape phones in the row above; portrait and tablets as a row under
+   ♪ ≡ (rtl grid: ⟂ rightmost, then ◎ ✦ ◇ ❖). tests/hudzone.cjs: no button in the aim zone, no HUD overlap. */
 body.touch #mode-btn, body.touch #scan-btn, body.touch #beacon-btn, body.touch #echo-btn, body.touch #call-btn {
-  position: fixed; right: auto; bottom: auto; width: 44px; min-width: 44px; height: 44px; padding: 0; margin: 0; order: 0; }
+  width: 44px; min-width: 44px; height: 44px; padding: 0; }
+body.touch #mode-btn { position: relative; } /* holds its 1 s mode name, shown below it */
+@media (min-height: 481px) {
+  body.touch #beacon-btn { position: relative; } /* holds its count badge */
+  body.touch .top-right { display: grid; grid-template-columns: repeat(5, 44px); gap: 8px; direction: rtl; justify-items: start; }
+  body.touch .top-right > * { direction: ltr; }
+  body.touch #minimap { grid-area: 1 / 1 / 2 / 4; } body.touch .top-right .buttons { grid-area: 2 / 1 / 3 / 3; }
+  body.touch #mode-btn, body.touch #scan-btn, body.touch #beacon-btn, body.touch #echo-btn, body.touch #call-btn { grid-row: 3; }
+  body.touch #scan-btn { order: 2; } body.touch #beacon-btn { order: 3; } body.touch #echo-btn { order: 4; } body.touch #call-btn { order: 5; }
+}
 body.touch .pair { display: contents; }
-body.touch #mode-btn .mode-name { display: block; position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); margin: 0;
+body.touch #mode-btn .mode-name { display: block; position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); margin: 0;
   padding: 2px 8px; border-radius: 8px; background: var(--panel); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
 body.touch #mode-btn.named .mode-name { opacity: 1; }
 body.touch #beacon-count { position: absolute; top: -7px; right: -7px; margin: 0; min-width: 18px; padding: 0 4px; border-radius: 9px;

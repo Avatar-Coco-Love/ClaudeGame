@@ -46,3 +46,11 @@ Continues part 25 (`09-Implementation-Log-25.md`, near the 8 KB cap). Newest at 
 - Observed (8 seeds): 'live' spawns 0 Feints in all 6 rows (B-117 still open), so the gate reads n/a; D-206 unchanged
   (pooled 1.011, Deep Surge +0.6 %). `--slot=alt`: feint FAIL (Drift 90.5 % vs 83.7 %) and decoy FAIL, as D-231 said.
 - The check fails on the old code (no `feint` verdict in the gate line). No visual change; no screenshot.
+## Session 192 — Owner ask: HUD buttons out of the aim corner (v1.14.133, D-235)
+- Owner feedback in chat took this slot; the due Design (Q-049, S-78b2b, M20) moves to session 193.
+- Found: the bottom-right buttons were the S-75 touch thumb arc (⟂ ◎ ✦ ◇ ❖), 44 px boxes 175–371 px down at 844×390
+  and 573–689 at 390×844, under the aim thumb. Desktop has no arc (top-right column).
+- Changed: arc removed (`thumbarc.js`, `thumbarc.cjs` deleted); touch uses the top-right row (landscape, old rules) or a
+  grid row under ♪ ≡ (portrait / tablet). Screenshots at 1280×720, 844×390, 568×320, 390×844 viewed: all actions in the
+  top third, nothing overlaps. New `hudzone.cjs` fails on v1.14.132 (every touch viewport: buttons in the aim zone).
+- Observed: at 568×320 ◇ ❖ sit under the row 52 px above the core (pre-S-75 layout); clear of the core disc.

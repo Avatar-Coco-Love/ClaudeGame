@@ -40,7 +40,7 @@ alternatives). D-206 on.
 - Rejected: a lasting Decoy (hunters stop mattering), luring Glitches (Surge-only), a field per Decoy (D-198), Decoy
   after M18 (M17's loop would stay open across a milestone, D-181), "later" for Q-042 (its own condition is met).
 
-### D-209 — Build 168: S-75 thumb arc as built
+### D-209 — Build 168: S-75 thumb arc as built (placement superseded by D-235)
 - `src/thumbarc.js` holds the pure `arcSlots` and the DOM step `layoutArc` (not `hud.js`, which only draws the canvas
   HUD); `main.js` re-lays only when touch, the viewport, Large text or the set of shown buttons changes.
 - Keep rects: ⊕ is measured even while hidden (out of the Nexus), so the arc never jumps when you dock; the bank panel

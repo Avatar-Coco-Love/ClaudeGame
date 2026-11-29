@@ -27,7 +27,6 @@ import { registerOffline } from './pwa.js';
 import { setupKeys } from './keysui.js';
 import { Quality, GRAPHICS } from './quality.js';
 import { MapView } from './mapview.js';
-import { layoutArc, arcKey } from './thumbarc.js';
 import { worldNote } from './worldnote.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
@@ -52,7 +51,7 @@ let panelOpen = false;
 let saveTimer = 0;
 let toastTimer = 0, bitToasted = false, moteToasted = false, tracerToasted = false; // S-53c / S-54: the bite and snatch toasts show once per session
 let selectedMode = 'drift';
-let lastHud = '', lastArc = ''; // lastArc: S-75 thumb-arc layout key. updateHud's change key (S-39: cleared when a key is rebound)
+let lastHud = ''; // updateHud's change key (S-39: cleared when a key is rebound)
 
 const quality = new Quality(); // S-41 (D-109): Settings → Graphics; Auto steps the renderer's level from frame time
 quality.skip1 = (window.devicePixelRatio || 1) <= 1; // audit 79: L1 is L0 on such a screen
@@ -174,13 +173,7 @@ function hint() {
   return '';
 }
 
-// S-75: re-lay the touch thumb arc only when what it depends on changes (touch, shown buttons, viewport, text size).
-function placeArc() {
-  const k = arcKey(document, input.usingTouch, innerWidth, innerHeight, settings.largeText); // audit 179: + the bank panel's rows
-  if (k !== lastArc) { lastArc = k; layoutArc(document, input.usingTouch); }
-}
-addEventListener('resize', () => { if (lastArc) placeArc(); });
-let nameTimer = 0; // S-75: on touch the beam mode's name shows 1 s above ⟂ on a switch
+let nameTimer = 0; // S-75: on touch the beam mode's name shows 1 s below ⟂ (D-235) on a switch
 function flashModeName() { const b = $('mode-btn'); b.classList.add('named'); clearTimeout(nameTimer); nameTimer = setTimeout(() => b.classList.remove('named'), 1000); }
 function updateHud() {
   const g = game;
@@ -229,7 +222,6 @@ function updateHud() {
     const lbl = lift ? `Pick up this ${PLACE_NAME[lift]}` : off ? `${pn}: ${placeToast('sink', 'kiln')}` : `Place a ${pn}`;
     $('beacon-btn').title = `${lbl} (${keys.K('place')})`; $('beacon-btn').setAttribute('aria-label', lbl);
     document.body.classList.toggle('touch', input.usingTouch); // hides keyboard badges (S-2)
-    placeArc();
     const h = hint();
     $('hint').textContent = h;
     $('hint').classList.toggle('hidden', !h || panelOpen || endingOpen); // never under the open Matrix (B-008)
@@ -475,7 +467,6 @@ function applySettings() {
   if (settings.reducedMotion || !settings.shake) { if (game) game.shake = 0; }
   document.body.classList.toggle('reduce-motion', settings.reducedMotion);
   document.documentElement.classList.toggle('text-large', settings.largeText); // S-40: --ts 1.2 in style.css
-  if (lastArc) placeArc(); // S-75: Large text moves ⊕
   quality.setMode(settings.graphics); renderer.setQuality(quality.level); // S-41
   $('set-graphics').textContent = { auto: 'Auto', high: 'High', low: 'Low' }[settings.graphics];
   $('mute-btn').textContent = settings.muted ? '♪̸' : '♪';

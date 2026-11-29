@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-28_ · **Session counter: 191** · **Version: v1.14.132**
-**Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Next: Design 192. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
+_Last updated: 2026-11-29_ · **Session counter: 192** · **Version: v1.14.133**
+**Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Next: Design 193. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), deployed from `main` via GitHub Pages. Share image `og.png` (D-044).
@@ -29,7 +29,7 @@ _Last updated: 2026-11-28_ · **Session counter: 191** · **Version: v1.14.132**
 - Feats (S-66a/b, D-216/217, `feats.js`): Nexus tab list, toast once, ending row; 160 = 4. S-67 (D-222): Charted per size, `featrun.mjs`. S-68 (D-223): a dot per feat on the outer Nexus ring.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
 - Darkness/light, minimap (D-123; tap / N: map, D-191; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
-- Desktop (WASD + mouse), touch (twin sticks; a lifted stick adopts another finger). Touch: the actions sit on a thumb arc round the bottom-right corner (S-75, D-209, `thumbarc.js`), round the safe-area corner (B-112, D-210). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
+- Desktop (WASD + mouse), touch (twin sticks; a lifted stick adopts another finger). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (world, economy, placed things, progress; `save.js`) every 10 s, on deposit, and on page hide. Format number (now 29), old formats upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
 - History: `05` changelog, `06` decisions (D-xxx, part 35 from D-231; last D-232), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-26`). Bare "continue" = 3 orchestrated PRs, `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
@@ -40,4 +40,4 @@ _Last updated: 2026-11-28_ · **Session counter: 191** · **Version: v1.14.132**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Design 192: decide Q-049 (`03`) and spec S-78b2b; pick and spec the next milestone (M20) in `07`, roadmap in `04`.
+Design 193 (deferred from 192 by the owner's HUD ask, D-235): decide Q-049 (`03`) and spec S-78b2b; pick and spec the next milestone (M20) in `07`, roadmap in `04`.

@@ -44,7 +44,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     if (shots) await pg.screenshot({ path: `${shots}/hud-844x390.png` });
     const r = {};
     for (const s of ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn', '#minimap', '.top-left']) r[s] = await rect(pg, s);
-    const btns = ['#mute-btn', '#menu-btn']; // S-75 (D-207, D-209): ◎ ⟂ left this row for the thumb arc (tests/thumbarc.cjs)
+    const btns = ['#mute-btn', '#menu-btn']; // ◎ ⟂ share this row again (D-235); tests/hudzone.cjs checks the aim zone
     const row = btns.every((s, i) => r[s].b <= 90 && r[s].r <= r['#minimap'].l && (i === 0 || r[btns[i - 1]].r <= r[s].l) && r[s].l >= r['.top-left'].r);
     const big = ['#scan-btn', '#mode-btn', ...btns].every(s => r[s].w >= 44 && r[s].h >= 44), gap = r['#menu-btn'].l - r['#mute-btn'].r;
     check('landscape phone: ♪ ≡ row left of the minimap, bottoms ≤ 90 px; ◎ ⟂ ♪ ≡ ≥ 44 px, ♪/≡ gap ≥ 8 (S-17, S-75)', row && big && gap >= 8,
@@ -130,9 +130,9 @@ async function browserChecks(browser, url, check, errors, shots) {
     for (const s of ['#minimap', '#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn']) col[s] = await rect(pg, s);
     const mb = await rect(pg, '#matrix-btn'), hb = await rect(pg, '#hint');
     check('320 px: a 2-line hint never sits under Core Matrix (S-17)', mb.b <= hb.t, JSON.stringify({ matrixBottom: mb.b, hintTop: hb.t }));
-    // S-75 (D-207, D-209): ◎ ⟂ left the column for the thumb arc, below the middle of the screen (tests/thumbarc.cjs)
-    check('portrait: ♪ ≡ under the minimap, ◎ ⟂ on the arc in the lower half, all ≥ 44 px (S-17, S-75)', col['#mute-btn'].t >= col['#minimap'].b
-      && col['#scan-btn'].t >= 284 && col['#mode-btn'].t >= 284 && ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn'].every(s => col[s].h >= 44 && col[s].w >= 44 && col[s].r <= 320), JSON.stringify(col));
+    // D-235 (owner): ◎ ⟂ in a row under ♪ ≡, in the top 40 %, out of the aim thumb's lower half (the S-75 arc sat there)
+    check('portrait: ♪ ≡ under the minimap, ◎ ⟂ in a row under them in the top 40 %, all ≥ 44 px (S-17, D-235)', col['#mute-btn'].t >= col['#minimap'].b
+      && col['#scan-btn'].t >= col['#mute-btn'].b && col['#mode-btn'].t >= col['#mute-btn'].b && col['#scan-btn'].b <= 227 && col['#mode-btn'].b <= 227 && ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn'].every(s => col[s].h >= 44 && col[s].w >= 44 && col[s].r <= 320), JSON.stringify(col));
     await ctx.close();
   }
 
