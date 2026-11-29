@@ -36,3 +36,11 @@ alternatives). D-241 on.
   Crafting places only on open floor. Rejected: letting the lay bury the item until the cell opens (a dark Beacon, a
   Decoy no hunter can see, a Ward walled in: a hidden rule), and a new hint just for items (one more string for the
   same reason, "Something is in the way").
+
+## D-245 — S-79c as built: the bot's Weave rule and the report (Build 201)
+- `huntrun --weave` adds a run per seed: the first time a hunter is in sight (a clear ray) and ≤ 8 cells, the bot lays
+  ≤ 2 woven cells on the line to it, nearest the line's middle first (`layWoven` after `weaveRefusal`, 1 ◆ each from
+  cargo). "Sealed, later reached" counts a hunter seen `sealed` before its first contact. Bounds are printed with a
+  verdict, not in smoke (S-79d). 16 seeds: Drift 20.2 %, Surge −2.0 % saving: out of band; Q-052 holds `WEAVE_LIFE_S` 45.
+- Rejected: tuning `WEAVE_LIFE_S` now (30 / 60 both miss Surge, 60 also cuts Drift to 8 %), dropping `WEAVE_COST` (1 ◆
+  is the floor; 0 makes it free), a Surge-only bot rule (weave then beam the pinned hunter: a new skill, Design's call).

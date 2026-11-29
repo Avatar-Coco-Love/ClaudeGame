@@ -105,6 +105,14 @@ async function nodeChecks(check) {
   const sig = m2 => { const x = lab(m2); x.run(1.1); return JSON.stringify([x.h.weave.live.map(c => [c.x - x.gx, c.y - x.gy]), x.h.cargo.shard]); };
   const dS = sig('drift'), sS = sig('surge');
   check('S-79a weave: Drift = Surge (same cells, same ◆)', dS === sS, `${dS} / ${sS}`);
+
+  // S-79c (D-245): huntrun --weave prints a Weave row per mode (cells laid > 0, ◆ spent = laid) and the bounds line. A short
+  // run proves the report works; the bounds' verdict joins the 16-seed gate run in S-79d.
+  const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--weave', '--seeds=1', '--minutes=2']);
+  const rows = out.split('\n').filter(l => / \+ Weave: /.test(l)), nums = rows.map(l => [/cells laid (\d+)/.exec(l), /◆ spent (\d+)/.exec(l)]);
+  check('S-79c weave: huntrun --weave prints a Drift and a Surge Weave row (cells laid > 0, ◆ spent = laid) and the bounds line',
+    rows.length === 2 && nums.every(([a, b]) => a && b && +a[1] > 0 && a[1] === b[1]) && /^weave \(deep\): saving Drift .* sealed \d+, later reached the core \d+/m.test(out),
+    rows.map(l => l.slice(0, 90)).join(' | ') || out.slice(-200));
 }
 
 async function browserChecks(browser, url, check, errors, shot) {

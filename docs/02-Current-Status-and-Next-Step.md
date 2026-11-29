@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-29_ · **Session counter: 200** · **Version: v1.14.141**
+_Last updated: 2026-11-29_ · **Session counter: 201** · **Version: v1.14.142**
 **Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
 
 ## What's real right now
@@ -33,11 +33,11 @@ _Last updated: 2026-11-29_ · **Session counter: 200** · **Version: v1.14.141**
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format number (now 29), old formats upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
 - History: `05` changelog, `06` decisions (D-xxx, part 37 from D-241; last D-242), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-27`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b built, S-79c/d specced (`07-…-24`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d specced (`07-…-24`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack` = hunters + a Pincer pair, 1.00× of `deep`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 201: S-79c, the `huntrun --weave` report (`07-…-24`). Then S-79d (M20 done → v1.15), S-80 spec in Design 202; the Gel (Q-051) after M20.
+Design 202: resolve Q-052 (Weave saves Drift 20 %, Surge −2 %: `huntrun --no-echo --weave --seeds=16`), S-79d (M20 → v1.15), spec S-80; Gel (Q-051) after M20.
