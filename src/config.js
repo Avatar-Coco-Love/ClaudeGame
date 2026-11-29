@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.146';
+export const VERSION = '1.14.147';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -29,6 +29,9 @@ export const WORLD_PROFILES = {
 };
 export const worldProfile = size => WORLD_PROFILES[size] || WORLD_PROFILES[WORLD_SIZE_OLD];
 export const CHUNK = 16; // cells per render chunk edge
+// S-80 (D-247 / D-251) faceted rock, facets.js: lattice step in cells, corner jitter (± share of the step), corner height
+// range in px for the shading normal, fill α range, edge α, alpha levels (one fill per level per colour).
+export const FACETS = { step: 2, jitter: 0.35, lift: 40, aMin: 0.05, aMax: 0.45, aEdge: 0.32, levels: 6 };
 export const BORDER = 2; // bedrock cells around the world edge (world.js); footprints keep one cell clear of it (world, spire, anomaly)
 export const NEXUS_RADIUS = 5.5 * CELL; // px; deposit + safe zone
 export const LIGHT_RADIUS = 260; // px around the core

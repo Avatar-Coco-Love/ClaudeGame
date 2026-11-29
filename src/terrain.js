@@ -1,6 +1,7 @@
 // Terrain chunk painting (S-26, split out of render.js): one CHUNK×CHUNK-cell canvas of fills, ore glyphs and neon edges.
 // The Renderer's chunk cache (render.js `getChunk`) calls this when a chunk is first seen or was mined (dirty).
 import { CELL, CHUNK, T, MATERIAL, ORE_KIND } from './config.js';
+import { paintFacets } from './facets.js';
 
 let blur = 1; // shadowBlur ignores the transform: × the chunk's scale
 
@@ -29,8 +30,9 @@ function paintSpires(g, w, x0, y0) {
   g.shadowBlur = 0;
 }
 
-/** `k` (audit 84): the canvas is pre-scaled by zoom·dpr, so draw through k and scale the (transform-free) shadow blurs. */
-export function paintChunk(w, c, cx, cy, k = 1) {
+/** `k` (audit 84): the canvas is pre-scaled by zoom·dpr, so draw through k and scale the (transform-free) shadow blurs.
+ *  `facets` (S-80): faceted rock over the fills; off on graphics Low (quality 2), where a mined chunk's repaint costs most. */
+export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   const g = c.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, c.width, c.height);
@@ -50,6 +52,7 @@ export function paintChunk(w, c, cx, cy, k = 1) {
       g.globalAlpha = 1;
     }
   }
+  if (facets) paintFacets(g, w, x0, y0);
   paintSpires(g, w, x0, y0);
   // Pass 2: ore gems (glowing).
   g.shadowBlur = 10 * blur;

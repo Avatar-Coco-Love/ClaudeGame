@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.147 — 2026-11-29
+- Rock now reads as cut crystal: every wall is faceted into lit triangles in its own colour, brighter on the faces
+  turned to the top left. Tunnels, woven walls, the world's border and structures (vaults, Spires) stay plain.
+  Graphics Low keeps flat rock.
+
 ## v1.14.146 — 2026-11-29
 - No change in play. The fix for the beam missing a hunter pressed against the core was measured against every balance
   check; it upsets the Deep's Surge balance under every tuning tried, so it waits for a design pass.

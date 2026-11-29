@@ -39,3 +39,17 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
   −6…+2 % with any knob, Tracer damage included. B-123 stays open; Q-053 for Design 207.
 - Workflow: too little: S-79d1b's spec named one gate run; the smoke runs four hunter / Surge gates. A retune spec should
   list every gate its change reaches (here: Lens, Burrower, Deep 8-seed, the 16-seed run). Noted for Design 207.
+
+## Session 206 — Build: S-80 faceted rock (v1.14.147, D-251)
+- `src/facets.js` (new), `paintChunk` pass 1 calls it after the fills; `render.js` passes `quality < 2` and clears chunks
+  when Low toggles. `tests/facets.cjs` (node + browser): pure, shared border, no facet pixel over open cells, bedrock
+  flat, Low = facets-off pixels, paint median; the browser checks fail on v1.14.146 (rock 0 px differ, Low = High).
+- Full smoke caught two: the S-19 Spire hexagon contrast (facets lit the core fill 52 → 159: structures now stay flat,
+  D-251) and **B-127** (fixed): a reused chunk canvas kept pass 3's round line caps, so a repainted chunk differed from a
+  fresh one (audit 99's B-086 guard, 2 stale chunks a seed); `paintFacets` now sets every stroke state it uses.
+- Screenshots viewed (Deep, Kiln): facets read as cut crystal in each material's colour; Calx cells keep their own.
+- Cost path (D-251): first try clip per colour 3.8 ms; 'source-atop' 7 ms; the per-cell rect clip 4–5 ms; the final
+  unclipped top colour + JS-cut runs 2.4–2.8 ms (off 0.8–1.0). Refills and clears batched (one path / row runs).
+- `perf.cjs` `VP=phone ONLY=loot` had mined 0 (B-126: the mouse aimed at x 640, off a 390 px phone); fixed, then before /
+  after twice: p95 100.1 → 100.0, 133.3 → 133.3 ms; mean 72.5 → 67.3, 76.9 → 74.3 (noise; within the +10 % budget).
+- Smoke 803/803 (facets paint median 2.7 ms, off 0.9, round 1).

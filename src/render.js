@@ -60,6 +60,7 @@ export class Renderer {
   /** S-41: drawing level from quality.js. Changes only how frames are drawn, never the game. */
   setQuality(level) {
     if (level === this.quality) return;
+    if ((level >= 2) !== (this.quality >= 2)) this.chunks.clear(); // S-80: facets on / off repaints every chunk
     this.quality = level; this.resize();
   }
 
@@ -112,7 +113,7 @@ export class Renderer {
     const w = this.game.world;
     const key = cy * w.chunksW + cx;
     let ch = this.chunks.get(key);
-    if (ch && w.dirtyChunks.has(key)) { paintChunk(w, ch.canvas, cx, cy, this.chunkK); w.dirtyChunks.delete(key); }
+    if (ch && w.dirtyChunks.has(key)) { paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.quality < 2); w.dirtyChunks.delete(key); }
     if (!ch) {
       while (this.chunks.size >= this.maxChunks) {
         let oldest = null;
@@ -122,7 +123,7 @@ export class Renderer {
       }
       if (!ch) ch = { canvas: document.createElement('canvas') };
       if (ch.canvas.width !== this.chunkPx) ch.canvas.width = ch.canvas.height = this.chunkPx;
-      paintChunk(w, ch.canvas, cx, cy, this.chunkK);
+      paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.quality < 2);
       w.dirtyChunks.delete(key);
       this.chunks.set(key, ch);
     }

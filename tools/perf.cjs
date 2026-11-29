@@ -87,7 +87,8 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
   }, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, STEPS, SKIP, FLUSH, QUALITY });
   const cdp = await pg.context().newCDPSession(pg);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: RATE });
-  if (loot) { await pg.mouse.move(640, 790); await pg.mouse.down(); await pg.keyboard.down('s'); }
+  // S-80: aim at the bottom centre of the viewport ((640, 790) was off a phone's 390 px: mined 0).
+  if (loot) { await pg.mouse.move(VP.viewport.width / 2, VP.viewport.height - 10); await pg.mouse.down(); await pg.keyboard.down('s'); }
   await pg.evaluate(() => { const t = window.__perf; t.frames.length = 0; t.draw.length = 0; for (const k in t.steps) t.steps[k] = 0; });
   await pg.waitForTimeout(SECONDS * 1000);
   if (loot) { await pg.keyboard.up('s'); await pg.mouse.up(); }
