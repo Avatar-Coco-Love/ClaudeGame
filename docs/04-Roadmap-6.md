@@ -10,8 +10,9 @@ Debt lives in `04-Roadmap-4.md`.
 ## M20 — The Weave: the beam lays short-lived rock (D-237, `07-Build-Specs-24.md`) → v1.15
 - ~~**S-79a**~~ built (Build 196, v1.14.137, D-240). Research `weave` ● 45: a beam mode that lays `T.WOVEN` cells (1 ◆ carried each, 45 s, ≤ 24, unsaved, not in the Nexus ring).
 - ~~**S-79b**~~ built (Build 198, v1.14.139, D-242): a sealed hunter waits at the wall (B-120), a lay waits for the aim (B-121); `weaveseal.cjs`.
-- **S-79c** `huntrun --weave` report: saving per mode, ratio 0.8–1.25, floor > 0, sealed arrivals > 0, at 16 seeds.
-- **S-79d** the Weave bounds join smoke on the hunter gate run. **M20 done → v1.15.**
+- ~~**S-79c**~~ built (Build 201, v1.14.142, D-245): `huntrun --weave` report. 16 seeds: Drift saving 20 %, Surge −2 % (Kiln Surge
+  worse), floor + sealed arrivals ok; `WEAVE_LIFE_S` 30 / 60 tried, neither in band (Q-052).
+- **S-79d** the Weave bounds join smoke on the hunter gate run, once Q-052 brings Surge's saving in band. **M20 done → v1.15.**
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## After M20: owner ideas (session 199, D-243)

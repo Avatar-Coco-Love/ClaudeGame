@@ -56,3 +56,12 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
   v1.12.118–120 word for word (`archive/`).
 - Workflow review: the bug was a refusal list that copied part of an older rule (Crafting's) instead of calling it.
   Too little: reuse of the one "what occupies a cell" rule; noted, not a rule yet (first case). Too much: none seen.
+
+## Session 201 — Build: S-79c `huntrun --weave` report (v1.14.142, D-245)
+- `tools/huntrun.mjs --weave`: a run per seed where the bot weaves ≤ 2 cells on the line to each hunter at first sight
+  (≤ 8 cells); rows per ring and mode (laid, ◆ spent, cost with / without, sealed, sealed then reached) and a bounds line.
+  `weave.cjs`: a 1-seed, 2-minute report check (fails on v1.14.141: no rows); prestarted in `gates.cjs`.
+- Observed (16 seeds, 10 min, `--no-echo`, ~2 min wall): ~26 cells / run; cost with / without the Weave: Deep Drift
+  5.4 / 6.7 %, Surge −0.3 / 0.4 %; Shoal 8.1 / 11.5, 14.0 / 19.1; Kiln 13.4 / 15.4, **27.5 / 17.2**. Saving Drift 20.2 %,
+  Surge −2.0 %: out of band. Floor ok (9.2 / 12.9 %); 316 sealed, 109 later reached the core (a delay, not a delete).
+- Life 30 s: Drift 23.5 / Surge −5.6 %; 60 s: 8.0 / −18.8 %. Not the life; kept 45 (Q-052, Design 202).

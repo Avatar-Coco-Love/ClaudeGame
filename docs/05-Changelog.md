@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.142 — 2026-11-29
+- No change in play. The hunter test bot now tries the Weave; it helps in Drift but not yet in Surge, so the Weave's
+  balance gets a design look before its test joins the release checks.
+
 ## v1.14.141 — 2026-11-29
 - The Weave no longer lays rock on top of a placed Beacon, Relay, Heat Sink, Ward or Decoy: those cells stay open
   ("Something is in the way"), so a placed item is never buried, dark or out of sight.
