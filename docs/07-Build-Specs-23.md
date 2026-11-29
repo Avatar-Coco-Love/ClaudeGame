@@ -54,7 +54,7 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
 - **Split (Build 188, D-231):** S-78b2a built the lunge at `FEINT_LUNGE` 0.35 and the pooled bound; S-78b2b ('alt'
   default) waits for Q-049: no lunge in 0.3–0.7 passed D-206 + D-218 with it at 8 seeds.
 
-## S-78b2b — The Feint in play: 'alt' default, 16-seed gate (Design 193, D-236; settles Q-049, Q-046)
+## S-78b2b — The Feint in play: 'alt' default, 16-seed gate (Design 193, D-236) — built (Build 195, D-239)
 - One PR: `hunt.slot` default 'alt'; `TRACER_TAKE` 30 → 34; a lured Feint still reads the beam (tell + dash while
   circling a Decoy; the lure holds); the D-206 / D-218 / D-234 run reads 16 seeds (`tracer.cjs`, `gates.cjs`).
 - Must pass at 16 seeds: cost band + floor + ceiling, decoy (saving ≥ 25 %, ratio 0.8–1.25, floor), feint bound. Decoy

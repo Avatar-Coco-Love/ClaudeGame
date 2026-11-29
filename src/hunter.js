@@ -27,7 +27,7 @@ export function makeHunt(game) {
     timer: gap(game), pincer: pgap(game), off: false, spawned: 0, reached: 0, gaveUp: 0, kills: 0, taken: 0, runs: 0,
     pairs: 0, frame: 0, searchFrame: -1, searches: 0, capped: 0, nodesMax: 0, // S-73a: pincer pairs and flank searches
     feints: 0, reads: 0, dashes: 0, pinned: 0, // S-78a: Feints spawned, beam reads, dashes, reads with no open side
-    slot: 'live', lastSlot: null, // S-78b (D-229): the slot rule (measure hook, slotKind); 'alt' as default waits (D-231) and the last slot spawn's kind
+    slot: 'alt', lastSlot: null, // S-78b (D-229): the slot rule (measure hook, slotKind); S-78b2b (D-236): 'alt' by default; and the last slot spawn's kind
   };
 }
 const gap = game => TRACER_S[0] + game.rng.tracer() * TRACER_S[1];
@@ -96,8 +96,8 @@ const isPincer = e => e.hunter === 'lead' || e.hunter === 'flank';
 const isSlot = e => e.hunter === 'tracer' || e.hunter === 'feint'; // S-78a (D-225): the Tracer slots
 /** S-78a (D-225): from the Deep out the second slot is a Feint: one while a Tracer lives and no Feint does. S-78b (D-229):
  *  `hunt.slot` is a measure hook (tools/huntrun.mjs --slot): 'off' keeps both slots Tracers, 'alt' also makes it a Feint
- *  when the last slot spawn was a Tracer (B-117: a player who beams Tracers down rarely has one alive). Default 'live':
- *  'alt' failed D-206 / D-218 at 8 seeds for every FEINT_LUNGE in 0.3–0.7 (Build 188, D-231). */
+ *  when the last slot spawn was a Tracer (B-117: a player who beams Tracers down rarely has one alive). Default 'alt'
+ *  (S-78b2b, D-236: the gate at 16 seeds with TRACER_TAKE 34 and a lured Feint still reading the beam). */
 const slotKind = (game, ring) => { const r = game.hunt.slot;
   return ring >= 2 && r !== 'off' && !game.hunters.some(e => e.hunter === 'feint') &&
     (game.hunters.some(e => e.hunter === 'tracer') || (r === 'alt' && game.hunt.lastSlot === 'tracer')) ? 'feint' : 'tracer'; };
@@ -144,7 +144,7 @@ export function updateHunters(game, dt) {
     } else {
       if (fd < 0) { e.fade = GLITCH_FADE_S; h.gaveUp++; continue; } // off the field: gives up (D-017's fade)
       const lure = lureGoal(game, e, dt); // S-77a: a Decoy in sight pulls it off the field (decoy.js); the flank's A* waits
-      if (lure) { [gx, gy] = lure; feintCalm(e); }
+      if (lure) { [gx, gy] = lure; if (e.hunter === 'feint') dash = feintStep(game, e, dt); } // S-78b2b (D-236): it circles, still reading the beam
       else {
         const seen = d <= TRACER_LINE * CELL && !game.world.raycast(e.x, e.y, dx / d, dy / d, d);
         const way = e.hunter === 'flank' ? flankStep(game, e, f, cx, cy, dt) : null; // S-73a: the flank's A* way, else the field

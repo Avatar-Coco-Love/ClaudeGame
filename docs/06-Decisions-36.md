@@ -43,3 +43,14 @@ alternatives). D-236 on.
   axis ones in 32 of 63. Neither costs the read; closed (D-144).
 - Rejected: the label above ⟂ (the row is at the screen's top), on top of ◇ ❖ (covers live buttons for 1 s), moving
   ◇ ❖ (D-235's row rules, B-034), a z-index raise only (same cover).
+
+### D-239 — Build 195: S-78b2b ships with `DECOY_HOLD_S` 3 (D-236's fallback); a 16-seed Deep run backs the Decoy row check
+- Measured `huntrun --no-echo --decoy --feint --seeds=16` with the full slice ('alt', `TRACER_TAKE` 34, a lured Feint
+  reads): cost 0.908 ok, floor + ceiling ok, feint ok (Drift 85.9 % vs Tracer 86.1 %, Surge 90.4 vs 92.3). Decoy ratio by
+  `DECOY_HOLD_S`: 4 → 0.504 FAIL (Surge saving 93.6 %), 5 → 0.706 FAIL, **3 → 0.839 ok** (Drift 62.4 %, Surge 74.4 %).
+  A shorter hold lets a lured Feint leave before Surge has beamed it down; it is D-236's 3–5 range, so no new Design call.
+- Smoke's "Decoy runs change no other row" check compared the 8-seed reach run's Deep rows with the gate run's; at 16
+  seeds it reads a third prestarted run, `huntrun --rings=deep --no-echo --seeds=16` (64 sims, ~1/9 of the gate run).
+  The reach verdict stays on 8 seeds (D-236). The feint gate now needs PASS: the 'n/a' way out was for slot 'live'.
+- Rejected: hold 5 (FAIL), the reach run moved to 16 (D-236 kept it at 8), dropping the same-row check (weakens a check).
+- Margin: 0.839 is 0.039 inside the band; S-79c's Weave report reads the same run, so a drift shows there first.

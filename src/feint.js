@@ -1,6 +1,6 @@
 // S-78a (M19, D-224, D-225): the Feint, a Tracer that reads your beam. From the Deep out it takes the second Tracer slot
 // (hunter.js spawns and walks it as `hunter: 'feint'`; touch, flee, lure, give-up and death are the Tracer's). Each frame
-// it walks the field, not fleeing, not lured, off cooldown, it looks at the beam (intent: `beam.rays`, or a charging
+// it walks the field or circles a Decoy (S-78b2b, D-236: the lure holds), not fleeing, off cooldown, it looks at the beam (intent: `beam.rays`, or a charging
 // Pulse's aim line); one passing within FEINT_READ cells of its centre starts a white chevron tell on the open side
 // perpendicular to that ray, then it dashes that way (realized: body collision as ever). A 1-wide tunnel has no open side:
 // it keeps coming, and the beam kills it. It reads the core, not the mode: Drift and Surge get the same Feint (D-002).
@@ -12,7 +12,7 @@ const NOSE = 12; // beam.js: rays start this far out from the core's centre
 /** The Feint's beam-read state, made on first use. */
 const state = e => e.feint || (e.feint = { tell: 0, dash: 0, cd: 0, nx: 0, ny: 0 });
 
-/** A lured (or fleeing) Feint drops a tell or dash in progress; the cooldown stays. */
+/** A fleeing Feint drops a tell or dash in progress; the cooldown stays. (A lured one keeps reading: S-78b2b, D-236.) */
 export function feintCalm(e) { if (e.feint) { e.feint.tell = 0; e.feint.dash = 0; } }
 
 /** The rays the Feint can read this frame: the realized beam's, or a charging Pulse's aim line (clipped at the wall). */
@@ -48,7 +48,7 @@ function side(game, e, ux, uy) {
   return [nx * k, ny * k];
 }
 
-/** Once a frame while it walks the field (hunter.js). Returns the dash direction [x, y] (unit) while dashing, else null. */
+/** Once a frame while it walks the field or circles a Decoy (hunter.js). Returns the dash direction [x, y] (unit) while dashing, else null. */
 export function feintStep(game, e, dt) {
   const s = state(e), h = game.hunt;
   if (s.dash > 0) {

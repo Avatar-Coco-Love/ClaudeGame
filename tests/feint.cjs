@@ -2,7 +2,7 @@
 // Node (stub halls): a Feint in a 3-wide hall with a Focus ray on it dashes sideways after the 0.15 s tell, not before;
 // in a 1-wide tunnel it never dashes and the beam kills it; the cooldown holds (back on the ray inside 1.6 s: no read);
 // left / right draws differ across seeds and repeat per seed; Drift = Surge (same path, same dash); the Deep's second slot
-// spawns a Feint, the Veil never does; a lured Feint does not dash. Browser: the tell drawn in the live game, screenshot
+// spawns a Feint, the Veil never does; a lured Feint still reads and dashes (S-78b2b). Browser: the tell drawn in the live game, screenshot
 // (FEINT_SHOT). Usage: node tests/feint.cjs [--browser]   (FEINT_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -101,24 +101,26 @@ async function nodeChecks(check) {
     const deep = slots(54, 3), veil = slots(30, 3);
     check('S-78a feint: the Deep\'s second Tracer slot spawns a Feint (still 2 at a time); the Veil never does',
       deep.ring >= 2 && deep.kinds === 'tracer,feint' && deep.feints === 1 && veil.ring === 1 && veil.kinds === 'tracer' && !veil.feints, JSON.stringify({ deep, veil }));
-    // S-78b (D-229, B-117): the measure hook. Each spawn after the last one was beamed down (cleared): 'live' (default)
-    // never makes a Feint, 'alt' alternates Tracer / Feint, 'off' keeps both slots Tracers with one alive
-    // S-78b2 (D-231): the default stays 'live' until 'alt' passes D-206 / D-218 (S-78b2b)
+    // S-78b (D-229, B-117): the measure hook. Each spawn after the last one was beamed down (cleared): 'live' never
+    // makes a Feint, 'alt' alternates Tracer / Feint, 'off' keeps both slots Tracers with one alive.
+    // S-78b2b (D-236): the default is 'alt': a lone respawn after a Tracer is a Feint (fails on v1.14.135: 'live')
     const def = slots(54, 2, null, true), live = slots(54, 2, 'live', true), alt = slots(54, 2, 'alt', true), off = slots(54, 3, 'off');
-    check('S-78b feint: slot rule hook: a lone respawn stays a Tracer by default (live), alternates with --slot=alt, never a Feint with off',
-      def.kinds === 'tracer' && !def.feints && live.kinds === 'tracer' && !live.feints && alt.kinds === 'feint' && alt.feints === 1 && off.kinds === 'tracer,tracer' && !off.feints, JSON.stringify({ def, live, alt, off }));
+    check('S-78b2b feint: slot rule: by default (alt) a lone respawn after a Tracer is a Feint; live never makes one, off keeps both Tracers',
+      def.kinds === 'feint' && def.feints === 1 && live.kinds === 'tracer' && !live.feints && alt.kinds === 'feint' && alt.feints === 1 && off.kinds === 'tracer,tracer' && !off.feints, JSON.stringify({ def, live, alt, off }));
   }
-  { // a lured Feint does not dash: the beam held on it while it circles a Decoy
-    const L = hall('surge', 9), g = L.g, e = makeTracer(g, L.ox + 14, L.oy + L.mid, 'feint'); e.hp = e.maxHp = 1e9;
-    const dc = makeDecoy(g.world, L.w.idx(L.ox + 14, L.oy + L.mid - 4)); g.decoys.push(dc); g.hunters.push(e);
+  { // S-78b2b (D-236, supersedes S-78a's rule): a lured Feint still reads the beam: it tells and dashes while it circles a
+    // Decoy, and the lure holds (fails on v1.14.135: a lured Feint never read)
+    // the Decoy 2 cells out and 1 up from the core, inside the beam's reach (96 px at level 0), so the ray finds it
+    const L = hall('surge', 9), g = L.g, e = makeTracer(g, L.ox + 5, L.oy + L.mid - 1, 'feint'); e.hp = e.maxHp = 1e9;
+    const dc = makeDecoy(g.world, L.w.idx(L.ox + 3, L.oy + L.mid - 1)); g.decoys.push(dc); g.hunters.push(e);
     let lured = 0, readsLured = 0;
     for (let t = 0; t < 3.5; t += 1 / 60) {
       const p = g.player, dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy);
       const r0 = g.hunt.reads; frame(L, { move: { x: 0, y: 0 }, fire: true, aim: { x: dx / d, y: dy / d } });
       if (e.lure) { lured++; if (g.hunt.reads > r0) readsLured++; }
     }
-    check('S-78a feint: a lured Feint does not read or dash while the beam is on it', lured > 60 && !readsLured && !g.hunt.dashes,
-      JSON.stringify({ lured, readsLured, dashes: g.hunt.dashes, reads: g.hunt.reads }));
+    check('S-78b2b feint: a lured Feint still reads the beam on it and dashes, and the Decoy keeps it (lure held at the end)', lured > 60 && readsLured > 0 && g.hunt.dashes > 0 && !!e.lure,
+      JSON.stringify({ lured, readsLured, dashes: g.hunt.dashes, reads: g.hunt.reads, held: !!e.lure }));
   }
   { // S-78c: the first Feint seen toasts once per world: saved, no re-toast on reload or mode switch; old saves load unseen
     const { upgradeSave, STEPS } = await import('../src/save.js');

@@ -45,7 +45,7 @@ VERSION: M16 → 1.11, M17 → 1.12, M18 → 1.13, M19 → 1.14. Debt lives in `
 - ✅ **S-78a** (Build 183, v1.13.124, D-226) the Feint: the Deep's second hunter slot; reads a beam on it, tells, dashes sideways (never in a 1-wide tunnel).
 - ✅ **S-78b** (Build 186, v1.13.127, D-229) `huntrun --feint` report: today's slot spawns 0 Feints (B-117); `--slot=alt` hook.
 - ✅ **S-78b2a** (Build 188, v1.13.129, D-231) the dash lunges `FEINT_LUNGE` 0.35 toward the beam; pooled kill bound in `huntrun --feint`.
-- **S-78b2b** slot 'alt' default + 16-seed gate run + `TRACER_TAKE` 34 + a lured Feint still reads (Design 193, D-236): Build 195.
+- ~~**S-78b2b**~~ (built, Build 195) slot 'alt' default + 16-seed gate run + `TRACER_TAKE` 34 + a lured Feint still reads (Design 193, D-236): Build 195.
 - ✅ **S-78c** (Build 190, v1.13.131, D-233) first-sight toast (saved `feintSeen`, format 29), map legend + minimap diamond in sight, Echo Defend check.
 - ✅ **S-78d** (Build 191, v1.14.132, D-234) the pooled kill bound joins smoke on the D-206 run (`feint` in the gate line). **M19 done.**
 - ✅ Owner ask (session 192, v1.14.133, D-235): touch actions out of the bottom-right thumb arc into the top-right cluster.

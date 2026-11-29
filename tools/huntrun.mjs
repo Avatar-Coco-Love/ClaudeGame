@@ -19,7 +19,7 @@
 // kill rate (killed / spawned) of Feints vs Tracers; time cost with the Tracer slot vs with the Feint. The bot aims as
 // ever (no new skill: a player who ignores the tell). S-78b2 (D-230) bound, pooled per mode over the rings (Focus runs;
 // a row holds ~12 Feints, one kill = 8 points): the Feint's kill rate > 0 and ≤ the Tracer's + FEINT_KILL_SLACK. The M17
-// gate lines above already run with the Feint in. No Feint spawned: no verdict. --slot=alt|off: other slot rules (hooks; 'alt' waits, D-231).
+// gate lines above already run with the Feint in. No Feint spawned: no verdict. --slot=live|off: other slot rules (hooks; 'alt' is the default, S-78b2b, D-236).
 // S-78d (D-234): the bound is smoke's on the D-206 run (`feint` in the gate line); 'n/a' only while slot 'live' spawns none.
 // Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
@@ -39,7 +39,7 @@ const RINGS = { deep: { ring: 2, ore: ['shard', 'prism', 'lumen'] }, shoal: { ri
 const rings = arg('rings', 'deep,shoal,kiln').split(','), seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 10));
 const modes = arg('mode', 'drift,surge').split(','), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
 const DECOY = process.argv.includes('--decoy'), DECOY_SEE = 12; // S-77b: the Decoy run (see above)
-const FEINT = process.argv.includes('--feint'), SLOT = arg('slot', 'live'); // S-78b: the Feint measure; --slot=alt (B-117, D-229)
+const FEINT = process.argv.includes('--feint'), SLOT = arg('slot', 'alt'); // S-78b: the Feint measure; --slot=alt (B-117, D-229)
 const ECHO = !process.argv.includes('--no-echo'); // S-74b: the Auto Echo row (report); --no-echo skips it
 const GLITCHES = arg('glitches', 'off') === 'on'; // S-74b (D-201): Surge's Glitches off by default, so the gap is the hunters'
 const WEIGHT = { shard: 1, prism: 4, lumen: 4, tide: 12, calx: 12 };
