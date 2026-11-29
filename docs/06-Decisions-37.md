@@ -62,3 +62,15 @@ alternatives). D-241 on.
   hash (no seed, no state), so chunk seams match and nothing is saved. The open-air neon edge stays on the cell edge.
 - Rejected: a jittered neon edge (D-243's note: the edge is where the core collides; ≤ 6 px off shows it touching air),
   facets on Low (a repaint per mined cell is the cost there), a new facet hue (`colours.cjs` pairs stay as they are).
+
+## D-248 — Build 203: Q-052's Kiln Surge loss is B-123's pins; the fix needs a Surge retune, so S-79d1 splits
+- `huntrun --why` (16 seeds, all rings): in Shoal / Kiln Surge half the contacts come with the beam off the toucher
+  (50–54 %; Deep 13–18 %, Drift ≤ 2 %), up to 13 contacts by one hunter, 0.9 s apart (its re-hit clock): a hunter sits
+  on the core's centre, behind the beam's 12 px nose, where castBeam / pulseFoe never look (B-123). Kiln Surge with /
+  without the Weave: 301 / 301 contacts, hull 3670 / 3696; its loss sits in a few pinned seeds (worst 0.60 of the haul).
+- Ruled out: stacked arrivals at an opening cell (stacked 54 % with the Weave vs 55 % without: the pins), the sealed
+  branch's `e.best` reset (after-a-seal contacts 9–17 %, same hull each), the flank's skipped A* (flank 22 vs 25).
+- With the fix: Kiln Surge contacts 301 → 153, pins ~0; Surge's pooled hunter cost 5.7 % vs Drift 10.1 % (out of the
+  0.8–1.25 band). So the fix ships with a Surge retune in S-79d1b, not here: main stays green, no check weakened.
+- Rejected: merging the fix with a loosened band (weakens D-202's gate), shipping the fix with the gate failing,
+  tuning in this slice without the probe merged (two changes in one read).
