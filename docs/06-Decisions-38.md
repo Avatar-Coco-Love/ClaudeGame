@@ -22,3 +22,19 @@ alternatives). D-249 on.
 - So: nothing merged; Design 207 takes Q-053 (Deep Surge hunters add haul even with no loot; is the floor measuring
   noise?) and re-specs S-79d1b. Rejected: weakening the Deep floor check (hard rule), a fix only past the Deep (games the
   gate), a hunter-only fix shipped alone (Deep floor still fails), more knobs blind (16 tries, no trend in the Deep).
+
+## D-251 — S-80 built: facets drawn per colour without a canvas clip; the budget check scales by the machine (Build 206)
+- `facets.js`: lattice step 2 cells, jitter ±35 %, hashed diagonal and corner heights (lattice coordinates only), 6
+  alpha levels in 0.05–0.45, edge α 0.32 stroked once per colour. The colour with the most cells in a chunk draws its
+  triangles unclipped; other solid cells are refilled and get their own colour cut to row runs in JS (Sutherland–Hodgman
+  polygons, Liang–Barsky edges); open / woven row runs are cleared and bedrock refilled last. Tuning: `FACETS` (config). `paintChunk(…, facets)`:
+  the Renderer passes `quality < 2`; crossing into or out of Low clears the chunk cache.
+- Measured (headless Chromium, 24 Hearth chunks): a multi-rect clip per colour 3.8 ms, 'source-atop' 7 ms, a one-rect
+  clip per cell 4–5 ms, this 2.5–2.8 ms (off 0.8–1.0). Smoke: median ≤ 3 ms × max(1, off / 1.2 ms) (D-247's prototype
+  baseline), on / off interleaved per chunk, best of 5, up to 3 rounds, so a load spike alone does not fail it.
+- `tools/perf.cjs` loot aimed off a phone's viewport (mined 0 on `VP=phone`): it now aims at the bottom centre. Its
+  `VP=phone ONLY=loot` run (mining 8–10 cells), before / after twice: p95 100.1 / 100.0, 133.3 / 133.3 ms (within +10 %).
+- Rock and ore only (ROCK, DENSE and the 5 ores): structures (vault, cache, Spire, facet, boss) stay flat like bedrock,
+  so they read apart from rock; faceted, the Spire core's fill rose 52 → 159 and its hexagon lost the S-19 contrast.
+- Rejected: a multi-rect clip or composite modes (measured slower), facets only in the top colour (the spec gives each
+  cell its own colour), a fixed 3 ms check (load-flaky beside the gates), fewer alpha levels (no gain measured: 1 fill or 8 cost the same; area is the cost).

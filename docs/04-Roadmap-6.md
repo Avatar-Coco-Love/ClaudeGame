@@ -21,14 +21,9 @@ Debt lives in `04-Roadmap-4.md`.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## After M20: owner ideas (session 199, D-243)
-- **S-80 faceted rock** (specced Design 202, `07-Build-Specs-25.md`, D-247; visual, one Build; owner's reference image): rock is painted as cut crystal facets, as in a
-  prism field. Prototype measured (not merged): a world-space lattice, 2 cells per unit, corners jittered ±35 %, one
-  diagonal per quad by hash, clipped to solid cells, each facet lit by a vertex-height normal (fill α 0.05–0.45, edge α
-  0.32), drawn in `paintChunk` before the gems. Chunk paint 1.2 → 2.7 ms in headless Chromium; per-frame cost unchanged
-  (chunks are cached and repaint only on a mined cell). Spec it in Design 202: bedrock look, Low graphics, `perf.cjs`
-  under 4× CPU while mining, colour-blind pairs still read. Owner asked for non-square mineables too: the grid stays
-  square (raycast, collision, flow fields, saves all assume it); the open-air neon edge may follow a jittered facet line
-  (≤ 6 px off the cell edge, collision unchanged), so walls read as cut stone. A hex / Voronoi grid: rejected (D-243).
+- ~~**S-80 faceted rock**~~ built (Build 206, v1.14.147, D-251, `facets.js`): a hashed world-space lattice of lit triangles
+  in each cell's edge colour, not on open / woven / bedrock cells, off on graphics Low; `facets.cjs`. The owner's
+  non-square ask stays answered by D-243 / D-247 (square grid, neon edge on the cell edge).
 - **M21 candidate: the Gel** (Q-051): pockets of glowing gel in the deep rings. The beam can't cut it; you push through
   (drag on realized velocity, intent untouched), beam range and light shrink inside, it clings a few seconds after.
   Suspended crystals gathered by moving through (the first income not mined), one creature seen only by its ripples
