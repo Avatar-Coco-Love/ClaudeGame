@@ -33,3 +33,13 @@ alternatives). D-236 on.
 - Rejected: a Nexus-mouth camper / retreating pack (D-224, still Surge-only in effect), a fourth hunter (a longer list,
   not a deeper one), permanent placed rock (a sealed base makes hunters moot), a Crafting wall item (a chore per cell),
   a renewable Drift income milestone (the Lens' rifts already renew ore in both modes, D-175).
+
+### D-238 — Audit 194: no ⟂ name label in short landscape; the Feint `side()` / edge watch closed on numbers
+- At 568 × 320 touch, ◇ ❖ wrap into a row under ⟂, so D-235's 1 s name below ⟂ covered them (`hudzone.cjs` checked the
+  label at 390 × 844 only). At `max-height: 480px` the label is hidden; the 1.2 s toast (top-left there) already names
+  the mode. `hudzone.cjs` now checks the label at every touch viewport (fails on v1.14.134 at 568 × 320).
+- Audit 184's watch, measured (uncommitted probe, `huntrun --no-echo --feint --slot=alt`, 8 seeds, 3 rings × 2 modes):
+  0 Feints gave up off the field, after a dash or otherwise; diagonal dashes ended under half their length in 33 of 145,
+  axis ones in 32 of 63. Neither costs the read; closed (D-144).
+- Rejected: the label above ⟂ (the row is at the screen's top), on top of ◇ ❖ (covers live buttons for 1 s), moving
+  ◇ ❖ (D-235's row rules, B-034), a z-index raise only (same cover).

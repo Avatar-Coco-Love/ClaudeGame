@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.135 — 2026-11-29
+- Touch, short landscape phones: switching the beam mode no longer flashes its name over the ◇ / ❖ buttons under ⟂;
+  the mode's name still shows in the message by the bank, as on every screen.
+
 ## v1.14.134 — 2026-11-29
 - Design notes only, nothing changes on screen yet. Next up: the **Feint** starts turning up for real in the Deep and
   beyond (until now it almost never spawned), and then **M20, the Weave**: a beam mode that lays rock for a short while,
@@ -88,26 +92,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - New: **Feats** at the bottom of the Nexus tab: six world goals (four in a smaller world) that pay nothing, each with
   its progress, e.g. "Charted 21 % / 35 %", "Rift runner 2 / 5". Quiet lairs, Open vaults, Three lights (an Anomaly of
   every kind), Charted, Overdriven, Rift runner (a rift pocket mined clean before it closes). Same in Drift and Surge.
-
-## v1.12.115 — 2026-11-27
-- Fix: in the rare case a save loses its record of a boss lair, a Decoy you had placed inside that lair now comes back
-  to you as its full price (▲4 ◆20), like every other placed thing, instead of being lost in the rebuilt lair.
-
-## v1.12.114 — 2026-11-27
-- No change in play: the game's own tests now measure the Decoy over many runs in both modes. It does pull hunters off
-  you for 3–4 seconds each time, but at its price it costs far more than it saves, so a later update fixes that.
-
-## v1.12.113 — 2026-11-27
-- No change in play: a design pass. The Decoy was play-tested in both modes (about 4 extra seconds before a hunter
-  reaches you, the same in Drift and Surge); the next update measures whether it is worth its price.
-
-## v1.12.112 — 2026-11-27
-- New craft: the **Decoy** ◈ (▲4 ◆20, carry 2, up to 3 out). Drop one in a tunnel: a hunter that sees it within 6 cells
-  leaves your trail, circles it for 4 seconds, then the Decoy pops and the hunt resumes. Same in Drift and Surge; Glitches
-  ignore it, and a thief already running with your cargo doesn't stop. Shown on the map and in its legend.
-- The Tracer theft hint now says "beam it to win most of it back" (a killed thief keeps its best share).
-
-## v1.12.111 — 2026-11-27
-- The big map (tap the minimap or press N) now has a legend: each kind of mark on it this time, its own symbol in its
-  colour plus one word (Nexus, Beacon, Anomaly, Spire …). Only marks you have met show. Beside the map in landscape,
-  under it in portrait.

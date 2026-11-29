@@ -1,4 +1,4 @@
-// S-17 touch pass checks (Pixel 7 emulation; S-75 moved ◎ ⟂ to the thumb arc): landscape title, ♪ ≡ row out of the aim thumb, 44 px targets, hint wrap at 320 px,
+// S-17 touch pass checks (Pixel 7 emulation; ◎ ⟂ in the top-right, D-235): landscape title, ♪ ≡ row out of the aim thumb, 44 px targets, hint wrap at 320 px,
 // the ⟂ label, the second-finger stick handoff, and (audit 39) sheet tap targets at three phone sizes. smoke.cjs calls browserChecks.
 const { newWorld } = require('./pinworld.cjs');
 const { devices } = require('playwright');
