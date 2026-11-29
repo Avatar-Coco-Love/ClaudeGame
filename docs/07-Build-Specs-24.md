@@ -27,19 +27,27 @@ One slice per PR (D-063), each usable end to end (D-139). M20 → v1.15 on the l
 - Rejected: permanent rock (a sealed fortress makes both modes trivial), a Crafting item (one cell per craft is a
   chore; a beam mode is aim, the skill M19 asks for), paying from the bank (no risk while carrying), a Nexus fill.
 
-## S-79b — Hunters meet the Weave
-- The Feint's read (S-78a) already treats a woven side as closed: a woven channel pins it. Check, do not change.
-- A hunter or Pincer whose field path is cut re-routes on the next build (`world.breaks`); one walled in gives up by
-  its usual rule (D-017's stuck fade covers Glitches). A woven cell blocks a Decoy's sight like rock (the existing
-  "no rock between" rule): a hunter walled off from a Decoy is not lured by it.
-- Smoke (`weave.cjs`): a Feint in a 3-wide hall walled to 1-wide by two woven cells does not dash and dies to the beam;
-  a Tracer's next step changes after a woven cell lands on its path; a Glitch walled in fades on its stuck timer.
+## S-79b — Hunters meet the Weave (revised Design 197, D-241)
+- **Sealed = waits, not gone (B-120).** Today a woven cell that cuts a hunter's only path makes its field value −1 and
+  it fades at once (0.6 s): 1 ◆ erases any hunter. New rule: `flow.js` keeps the field as is (woven = solid, so a real
+  detour is still taken) and, while woven cells live, builds a second field with woven cells open. A hunter off the
+  first field but on the second is *sealed*: it steps down the second field (presses on the wall), its stall clock does
+  not run, and it goes on when the cell opens or is broken. Off both fields: the usual fade. Pincer flank: same rule.
+  Glitches keep D-017's stuck fade (Q-038).
+- **Aim first (B-121).** A lay waits until the core faces within `WEAVE_AIM_DEG` 15° of the aim (the lay clock holds),
+  so a touch press that aims and fires together never lays on the old heading.
+- Checks, no change: a Feint reads woven sides as closed (`w.solid`), so a woven channel pins it; a Decoy behind a
+  woven cell is unseen (`raycast`).
+- Smoke (`weave.cjs`): a Tracer sealed in a dug tunnel is still live after 10 s and touches the core within 2 s of the
+  cell opening (fails today: it fades); with an open detour ≤ 6 cells it takes the detour (never sealed); a first-frame
+  press 150° off the facing lays nothing until turned, then on the aim line; a Feint in a 3-wide hall walled to 1-wide
+  does not dash and dies to the beam. Drift = Surge.
 
 ## S-79c — `huntrun --weave`: the measure, shipped as a report
-- A bot rule, no new skill: the first time each hunter is ≤ 8 cells and the bot stands in a tunnel, it weaves the
-  cell behind it once (2 ◆). Rows per ring and mode: cells laid, ◆ spent, hunter cost with / without the Weave.
+- A bot rule, no new skill: the first time each hunter is in sight and ≤ 8 cells, the bot weaves along the line to it
+  (≤ 2 ◆; "behind it" missed: dug tunnels meet caves, Design 197). Rows per ring and mode: cells laid, ◆ spent, hunter cost with / without the Weave.
 - Bounds: the Weave saves hunter cost in both modes; saving Drift / Surge in 0.8–1.25 (D-158); pooled cost with the
-  Weave > 0 (hunters still matter). Read at 16 seeds (D-236). Out of bounds: tune `WEAVE_LIFE_S` 30–60 or `WEAVE_COST`.
+  Weave > 0 (hunters still matter); sealed hunters that later reach the core > 0 (a delay, not a delete). Read at 16 seeds (D-236). Out of bounds: tune `WEAVE_LIFE_S` 30–60 or `WEAVE_COST`.
 
 ## S-79d — Gate in smoke (M20 done → v1.15)
 - S-79c's bounds join `gates.cjs` on the hunter gate's run (no second run). `VERSION` minor → 1.15, `04` M20 ✅, `02`.
