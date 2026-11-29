@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-29_ · **Session counter: 193** · **Version: v1.14.134**
+_Last updated: 2026-11-29_ · **Session counter: 194** · **Version: v1.14.135**
 **Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Next: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
 
 ## What's real right now
@@ -29,9 +29,9 @@ _Last updated: 2026-11-29_ · **Session counter: 193** · **Version: v1.14.134**
 - Feats (S-66a/b, D-216/217, `feats.js`): Nexus tab list, toast once, ending row; 160 = 4. S-67 (D-222): Charted per size, `featrun.mjs`. S-68 (D-223): a dot per feat on the outer Nexus ring.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
 - Darkness/light, minimap (D-123; tap / N: map, D-191; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
-- Desktop (WASD + mouse), touch (twin sticks; a lifted stick adopts another finger). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
+- Desktop (WASD + mouse), touch (twin sticks; a lifted stick adopts another finger). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (world, economy, placed things, progress; `save.js`) every 10 s, on deposit, and on page hide. Format number (now 29), old formats upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 36 from D-236; last D-237), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-26`). Bare "continue" = 3 orchestrated PRs, `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 36 from D-236; last D-238), `03` questions (Q-xxx), `08` + `08-…-2` system detail, `09` log (tail: `09-…-26`). Bare "continue" = 3 orchestrated PRs, `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a/b/b2a/c/d built; S-78b2b respecced (D-236, `07-…-23`); M20 S-79a…d specced (`07-…-24`, `04-…-6`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -40,4 +40,4 @@ _Last updated: 2026-11-29_ · **Session counter: 193** · **Version: v1.14.134**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 194 (sweep the D-235 HUD rows and `feint.js` first, D-232). Then Build 195: S-78b2b (D-236, `07-…-23`).
+Build 195: S-78b2b (D-236, `07-…-23`).

@@ -44,7 +44,7 @@ const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { con
   return [s, { l: b.left, t: b.top, r: b.right, b: b.bottom }]; })), BOXES);
 
 async function browserChecks(browser, url, check, errors, shots) {
-  const { devices } = require('playwright'), { userAgent } = devices['Pixel 7'], out = [], seen = {};
+  const { devices } = require('playwright'), { userAgent } = devices['Pixel 7'], out = [], seen = {}, names = [];
   for (const [w, h, touch] of VPS) {
     const ctx = await browser.newContext(touch ? { isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent, viewport: { width: w, height: h } }
       : { viewport: { width: w, height: h }, deviceScaleFactor: 1 });
@@ -56,16 +56,23 @@ async function browserChecks(browser, url, check, errors, shots) {
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
     if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
-    if (w === 390) { // ⟂ names the new mode below itself for 1 s on a switch (touch: the button is glyph-only)
-      const nm = () => pg.evaluate(() => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
-        return { text: n.textContent, op: +getComputedStyle(n).opacity, below: b.top >= m.bottom, onScreen: b.left >= 0 && b.right <= innerWidth }; });
+    if (touch) { // ⟂ names the new mode for 1 s on a switch (touch: the button is glyph-only): below ⟂ on no other box, or
+      // (short landscape, audit 194, D-238) not at all, the 1.2 s toast names it. Each viewport starts from Focus.
+      const nm = () => pg.evaluate(sels => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
+        const box = { l: b.left, t: b.top, r: b.right, b: b.bottom }, shown = getComputedStyle(n).display !== 'none';
+        const on = sels.filter(s => s !== '#mode-btn').filter(s => { const e = document.querySelector(s); if (!e || !e.getClientRects().length) return false;
+          const q = e.getBoundingClientRect(); return box.l < q.right && q.left < box.r && box.t < q.bottom && q.top < box.b; });
+        return { text: n.textContent, shown, op: +getComputedStyle(n).opacity, below: b.top >= m.bottom, onScreen: b.left >= 0 && b.right <= innerWidth,
+          on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      check('D-235 ⟂ shows the new mode name below it after a tap, gone ~1 s later', on.text === 'Wide' && on.op > 0.9 && on.below && on.onScreen && off.op < 0.1,
-        JSON.stringify({ on, off }));
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.below && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480);
+      if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();
   }
+  check('D-235 / D-238 ⟂ names the new mode on a touch switch: below it on no HUD box (toast only in short landscape), gone ~1 s later',
+    names.length === 0, names.join(' | '));
   check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet',
     out.length === 0, out.join(' | ') || JSON.stringify(seen));
 }
