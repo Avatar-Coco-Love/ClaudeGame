@@ -23,3 +23,10 @@ alternatives). D-241 on.
   (it cannot see past the lattice). Flee still fades off `f` (it is leaving). `p.aimTo` holds the aim for the lay check.
 - Rejected: one field with woven cells at a cost (a weighted search per rebuild); keeping the lure while sealed (a Decoy
   behind a woven cell is unseen anyway); a held lay that also blocks the turn (it would never face the aim).
+
+## D-243 — Owner ideas logged: S-80 faceted rock next after M20, the Gel an M21 candidate (session 199)
+- Owner feedback in chat took slot 199; Audit moves to 200. S-80 is a look, not a system, so it goes in one Build
+  before M21 opens; the prototype cost is a cached chunk repaint only. The Gel needs a Design pass (Q-051) before specs.
+- Rejected: building S-80 in this slot (the audit is due and the look needs a spec for Low graphics and colour-blind
+  reads); the Gel as M20 scope (M20 closes first, D-181); per-frame facet drawing (the chunk cache already holds it); a hex or Voronoi cell grid (every system reads the
+  square grid: beam raycast, collision and corner assist, hunter BFS, Weave, Spires, saves; a rewrite for a look).

@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-29_ · **Session counter: 198** · **Version: v1.14.139**
+_Last updated: 2026-11-29_ · **Session counter: 199** · **Version: v1.14.140**
 **Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-2`.
 
 ## What's real right now
@@ -40,4 +40,4 @@ _Last updated: 2026-11-29_ · **Session counter: 198** · **Version: v1.14.139**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 199 (CLAUDE.md audit steps; newest code first: `weave.js`, `flow.js` `f.w`, `weaveseal.cjs`). Then Build 200: S-79c.
+Audit 200, deferred from 199 by owner ideas (D-243); newest code first: `weave.js`, `flow.js` `f.w`, `weaveseal.cjs`. Then S-79c; S-80 and the Gel (Q-051) after M20.

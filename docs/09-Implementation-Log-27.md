@@ -36,3 +36,9 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
   fails (laid on the first frame, 105° off); the detour and Feint checks pass there too (checks, no change, per spec).
 - B-120, B-121 fixed. First draft put the seal 7 cells from the core: arrival took 2.2 s at Tracer speed; moved to 4.
   First Feint hall was 3-wide at the core's cell: it dashed there; the hall now narrows to 1 at the core.
+
+## Session 199 — Owner ideas: faceted rock and the Gel (v1.14.140, D-243)
+- Owner feedback in chat took this slot; the due Audit moves to session 200.
+- Prototyped facets in `paintChunk` (not merged): screenshot by the Nexus viewed, before and after; facets read as cut
+  crystal, gems and neon edges stay on top. Chunk paint 1.2 → 2.7 ms (60 chunks, best of 3). No B-xxx.
+- Logged S-80 and the Gel (Q-051) in `04-Roadmap-6.md`. `05` oldest two entries archived word for word (8 KB cap).
