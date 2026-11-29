@@ -20,7 +20,9 @@ Debt lives in `04-Roadmap-4.md`.
   diagonal per quad by hash, clipped to solid cells, each facet lit by a vertex-height normal (fill α 0.05–0.45, edge α
   0.32), drawn in `paintChunk` before the gems. Chunk paint 1.2 → 2.7 ms in headless Chromium; per-frame cost unchanged
   (chunks are cached and repaint only on a mined cell). Spec it in Design 202: bedrock look, Low graphics, `perf.cjs`
-  under 4× CPU while mining, colour-blind pairs still read.
+  under 4× CPU while mining, colour-blind pairs still read. Owner asked for non-square mineables too: the grid stays
+  square (raycast, collision, flow fields, saves all assume it); the open-air neon edge may follow a jittered facet line
+  (≤ 6 px off the cell edge, collision unchanged), so walls read as cut stone. A hex / Voronoi grid: rejected (D-243).
 - **M21 candidate: the Gel** (Q-051): pockets of glowing gel in the deep rings. The beam can't cut it; you push through
   (drag on realized velocity, intent untouched), beam range and light shrink inside, it clings a few seconds after.
   Suspended crystals gathered by moving through (the first income not mined), one creature seen only by its ripples

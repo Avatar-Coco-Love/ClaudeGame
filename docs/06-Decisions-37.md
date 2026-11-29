@@ -28,4 +28,5 @@ alternatives). D-241 on.
 - Owner feedback in chat took slot 199; Audit moves to 200. S-80 is a look, not a system, so it goes in one Build
   before M21 opens; the prototype cost is a cached chunk repaint only. The Gel needs a Design pass (Q-051) before specs.
 - Rejected: building S-80 in this slot (the audit is due and the look needs a spec for Low graphics and colour-blind
-  reads); the Gel as M20 scope (M20 closes first, D-181); per-frame facet drawing (the chunk cache already holds it).
+  reads); the Gel as M20 scope (M20 closes first, D-181); per-frame facet drawing (the chunk cache already holds it); a hex or Voronoi cell grid (every system reads the
+  square grid: beam raycast, collision and corner assist, hunter BFS, Weave, Spires, saves; a rewrite for a look).
