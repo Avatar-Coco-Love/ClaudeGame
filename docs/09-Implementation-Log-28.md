@@ -28,3 +28,14 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
 - Workflow review: both bugs sat in a report tool whose smoke check matched the row's shape only (regex), never a
   value. Too little: value checks on measure tools (second case after B-118's kill count, D-232): D-249 makes it a rule.
   Too much: none seen.
+
+## Session 205 — Build: S-79d1b measured, not merged (v1.14.146, D-250)
+- Fix for B-123 written with a `beam.cjs` check (fails on v1.14.145, passes with it). Full smoke with it + tier cap 3 +
+  Pincer 9: 793/797, FAILs Lens (S-64), Burrower (S-53), Deep 8-seed floor (S-74b2a) (and VERSION, mid-edit).
+- Attribution runs (main vs fix only): Lens and Burrower pass on main, fail with the fix for all foes, pass with it for
+  hunters only. The 16-seed hunter rows are the same either way (only hunters are beamed there).
+- Try-list: 16 knob tries on the 16-seed run (4 in parallel in scratch copies, ~6 min each), 7 on the 8-seed Deep run;
+  every Deep try is negative (D-250). Runs are deterministic (Drift rows identical across tries); Deep Surge swings
+  −6…+2 % with any knob, Tracer damage included. B-123 stays open; Q-053 for Design 207.
+- Workflow: too little: S-79d1b's spec named one gate run; the smoke runs four hunter / Surge gates. A retune spec should
+  list every gate its change reaches (here: Lens, Burrower, Deep 8-seed, the 16-seed run). Noted for Design 207.

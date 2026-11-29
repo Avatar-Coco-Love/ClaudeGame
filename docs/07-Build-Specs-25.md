@@ -34,3 +34,5 @@ balance change. Owner's ask (session 199): rock that reads as cut crystal, as in
   damage: `TRACER_DMG` 8, `PINCER_DMG` 6, or the tier step), Drift untouched, until the ratio is in 0.8–1.25 with the
   floor, ceiling, Decoy and Feint lines still passing; one knob, the try-list in `09`.
 - Re-read the Weave line after it (with the fix: saving Drift −7.4 %, Surge 22.2 %) into Q-052 for Design 207.
+- **Build 205 (D-250): not merged.** The fix for every foe fails Lens + Burrower; hunters only + tier cap 3 + Pincer 9
+  passes the 16-seed run but not the 8-seed Deep Surge floor. Design 207 re-specs this with Q-053.
