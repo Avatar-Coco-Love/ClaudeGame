@@ -108,11 +108,16 @@ async function nodeChecks(check) {
 
   // S-79c (D-245): huntrun --weave prints a Weave row per mode (cells laid > 0, ◆ spent = laid) and the bounds line. A short
   // run proves the report works; the bounds' verdict joins the 16-seed gate run in S-79d2.
-  const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--weave', '--seeds=1', '--minutes=2']);
+  const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--weave', '--why', '--seeds=1', '--minutes=2']); // S-79d1: + --why
   const rows = out.split('\n').filter(l => / \+ Weave: /.test(l)), nums = rows.map(l => [/cells laid (\d+)/.exec(l), /◆ spent (\d+)/.exec(l)]);
   check('S-79c weave: huntrun --weave prints a Drift and a Surge Weave row (cells laid > 0, ◆ spent = laid) and the bounds line',
     rows.length === 2 && nums.every(([a, b]) => a && b && +a[1] > 0 && a[1] === b[1]) && /^weave \(deep\): saving Drift .* sealed \d+, later reached the core \d+/m.test(out),
     rows.map(l => l.slice(0, 90)).join(' | ') || out.slice(-200));
+  // S-79d1 (D-248): --why prints a plain and a Weave contact row per mode (contacts, hull, stacked, after a seal, beam off
+  // the toucher, bot time) and a haul row, from the same run.
+  const why = out.split('\n').filter(l => /^deep (drift|surge) why (plain|Weave): contacts \d+, hull \d+ .*stacked .*after a seal .*beam off the toucher .*bot time .*cells mined \d+/.test(l));
+  check('S-79d1 weave: huntrun --why prints plain + Weave contact rows for Drift and Surge and a haul row each',
+    why.length === 4 && (out.match(/^deep (drift|surge) why haul: raw with \d+ \/ Weave \d+/gm) || []).length === 2, why.map(l => l.slice(0, 60)).join(' | ') || out.slice(-200));
 }
 
 async function browserChecks(browser, url, check, errors, shot) {

@@ -27,7 +27,8 @@
 // Weave, hunters sealed (`e.sealed` seen) and how many of those later reached the core. Bounds (reported here; smoke's in
 // S-79d2): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
 // sealed hunters that later reach the core > 0 (a delay, not a delete).
-// Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--v]
+// S-79d1 (D-248) --why: per-contact trace rows (whytrace.mjs) for the plain and the Weave runs, and a haul row; --seed=k one seed.
+// Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--why] [--seed=k] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
 import { CELL, KILN_RING, UNDERTOW_RING, ORE_KIND, GLITCH_R, GLITCH_PROGRESS_PX, GLITCH_GIVE_UP_S, TRACER_SPEED, DECOY_STOCK, LURE_COST, WEAVE_COST } from '../src/config.js';
 import { tryPlace, placeRefusal, relayAt } from '../src/craft.js';
@@ -39,6 +40,7 @@ import { fieldAt } from '../src/flow.js';
 import { echoDoing } from '../src/echo.js';
 import { wasKilled } from '../src/hunter.js';
 import { layWoven, weaveRefusal } from '../src/weave.js';
+import { whyTrace, whyRow } from './whytrace.mjs';
 const GATE_SEEDS = 8; // B-092 / D-155: the seed count gate verdicts are defined on (biomefoe.mjs runs on import)
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
@@ -46,6 +48,8 @@ const RINGS = { deep: { ring: 2, ore: ['shard', 'prism', 'lumen'] }, shoal: { ri
 const rings = arg('rings', 'deep,shoal,kiln').split(','), seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 10));
 const modes = arg('mode', 'drift,surge').split(','), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
 const DECOY = process.argv.includes('--decoy'), DECOY_SEE = 12; // S-77b: the Decoy run (see above)
+const ONLY = +arg('seed', 0); // S-79d1: one seed of the set, to trace it
+const WHY = process.argv.includes('--why'); // S-79d1: per-contact trace rows for the plain and the Weave runs (whytrace.mjs)
 const WEAVE = process.argv.includes('--weave'), WEAVE_SEE = 8, WEAVE_BOT = 2; // S-79c: the Weave run (see above)
 const FEINT = process.argv.includes('--feint'), SLOT = arg('slot', 'alt'); // S-78b: the Feint measure; --slot=alt (B-117, D-229)
 const ECHO = !process.argv.includes('--no-echo'); // S-74b: the Auto Echo row (report); --no-echo skips it
@@ -73,8 +77,10 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
   const cued = new Set(); let used = 0, lured = 0;
   const wcued = new Set(), sealed = new Map(); let laid = 0; // S-79c
   const seen = new Set(), spawns = []; let ticks = 0, defend = 0;
+  const why = WHY && hunters && !echo && !decoy && slot && beam === 'focus' ? whyTrace() : null; // S-79d1: plain + Weave runs
   const setup = g => {
     game = g; const w = g.world;
+    if (why) why.setup(g);
     g.burrow.off = true; g.swarm.off = true; // the ring's own creature has its gate (biomefoe); this one is the hunters'
     if (!hunters) g.hunt.off = true;
     g.hunt.slot = slot ? SLOT : 'off'; // S-78b: 'off' = the second slot stays a Tracer
@@ -125,7 +131,8 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
       for (const c of line) if (n < WEAVE_BOT && !weaveRefusal(g, c.x, c.y)) { layWoven(g, c.x, c.y); n++; laid++; }
     }
   };
-  const onTick = g => {
+  const onTick = (g, dt, bot) => {
+    if (why) why.tick(g, dt, bot);
     if (decoy) lure(g);
     if (weave) weaveAt(g);
     if (g.echo) { ticks++; if (echoDoing(g, g.echo) === 'defend') defend++; }
@@ -150,7 +157,7 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
   // cleared by a core death or the ending is not a kill)
   for (const s of spawns) { const o = kinds[s.kind] || (kinds[s.kind] = { n: 0, killed: 0 }); o.n++; if (wasKilled(game, s.e)) o.killed++; }
   const sealedMet = [...sealed].filter(([e, was]) => e.met && !was).length; // sealed, then reached the core
-  return { ...r, haul: worth(banked) + worth(game.cargo), used, lured, kinds, laid, sealed: sealed.size, sealedMet,  hunt: { ...game.hunt }, ticks, defend, tracers: tr.length, met: tr.filter(s => s.end === 'met').length,
+  return { ...r, why: why ? why.out : null, haul: worth(banked) + worth(game.cargo), used, lured, kinds, laid, sealed: sealed.size, sealedMet,  hunt: { ...game.hunt }, ticks, defend, tracers: tr.length, met: tr.filter(s => s.end === 'met').length,
     ghost: tr.filter(s => s.ghost).length, blind: tr.filter(s => !s.ghost).length, blindMet: tr.filter(s => !s.ghost && s.end === 'met').length, ends };
 }
 
@@ -166,6 +173,7 @@ const runs = {}, dpool = {}, fpool = {}, wpool = {}, FEINT_KILL_SLACK = 0.05;
 for (const ringKey of rings) for (const mode of modes) {
   const on = [], off = [], dec = [], tr = [], wv = [], fb = { wide: [], arc: [] };
   for (let k = 1; k <= seeds; k++) {
+    if (ONLY && k !== ONLY) continue; // S-79d1: --seed=k runs only the k-th seed (k × 7919)
     on.push(run(k * 7919, mode, ringKey, true)); off.push(run(k * 7919, mode, ringKey, false));
     if (DECOY) dec.push(run(k * 7919, mode, ringKey, true, false, true));
     if (WEAVE) wv.push(run(k * 7919, mode, ringKey, true, false, false, { weave: true })); // S-79c
@@ -207,6 +215,15 @@ for (const ringKey of rings) {
       console.log(`${ringKey} ${mode} + Weave: time cost ${pct(cw)} (without the Weave ${pct(cost[ringKey][mode])}), cells laid ${laid} (${(laid / seeds).toFixed(1)}/run), ` +
         `◆ spent ${laid * WEAVE_COST}, hunters ${sum(wv, r => r.hunt.spawned)}, sealed ${sum(wv, r => r.sealed)} (later reached the core ${sum(wv, r => r.sealedMet)}), ` +
         `taken ${sum(wv, r => r.hunt.taken)} (without ${sum(on, r => r.hunt.taken)}), deaths ${sum(wv, r => r.deaths)}`);
+    }
+    if (WHY) { // S-79d1: the per-contact trace, plain runs and (with --weave) Weave runs
+      console.log(whyRow(`${ringKey} ${mode} why plain`, on.map(r => r.why), sum(on, r => r.trips)));
+      if (WEAVE) { // and the haul side: raw haul, owed s, cells mined, the seeds where the Weave hauls less (the 3 worst)
+        console.log(whyRow(`${ringKey} ${mode} why Weave`, wv.map(r => r.why), sum(wv, r => r.trips)));
+        const q = wv.map((r, i) => ({ s: r.seed, q: r.haul / Math.max(1e-9, on[i].haul) })).sort((a, b) => a.q - b.q), f = (rows, k) => sum(rows, r => r[k] || 0).toFixed(0);
+        console.log(`${ringKey} ${mode} why haul: raw with ${f(on, 'raw')} / Weave ${f(wv, 'raw')}, owed s ${f(on, 'owed')} / ${f(wv, 'owed')}, ` +
+          `the Weave hauls less on ${q.filter(x => x.q < 1).length}/${q.length} seeds, median ${q[q.length >> 1].q.toFixed(3)}, worst ${q.slice(0, 3).map(x => `${x.s} ${x.q.toFixed(2)}`).join(' / ')}`);
+      }
     }
     if (FEINT) { // S-78b: the Feint measure (report + bounds); Wide / Arc rows are reported, the bounds are Focus's
       const kr = (rows, k) => { const n = sum(rows, r => (r.kinds[k] || {}).n || 0); return { n, rate: sum(rows, r => (r.kinds[k] || {}).killed || 0) / Math.max(1, n) }; };

@@ -12,7 +12,9 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-79b**~~ built (Build 198, v1.14.139, D-242): a sealed hunter waits at the wall (B-120), a lay waits for the aim (B-121); `weaveseal.cjs`.
 - ~~**S-79c**~~ built (Build 201, v1.14.142, D-245): `huntrun --weave` report. 16 seeds: Drift saving 20 %, Surge −2 % (Kiln Surge
   worse), floor + sealed arrivals ok; `WEAVE_LIFE_S` 30 / 60 tried, neither in band (Q-052).
-- **S-79d1** Kiln Surge probe (Design 202, D-246): `huntrun --weave --why`, a per-contact trace; fix a bug, else data for Q-052.
+- ~~**S-79d1**~~ built (Build 203, v1.14.144, D-248): `huntrun --why` (+ `--seed=k`). Cause: B-123, a foe on the core is unbeamable
+  (half of Shoal / Kiln Surge contacts are pins); its fix drops Surge's hunter cost out of band, so it is split out.
+- **S-79d1b** B-123 fix + Surge hunter cost back in band (`07-Build-Specs-25.md`); then re-read Q-052.
 - **S-79d2** the Weave bounds join smoke on the hunter gate run, once Q-052 brings Surge's saving in band. **M20 done → v1.15.**
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 

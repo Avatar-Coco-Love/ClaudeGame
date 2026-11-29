@@ -106,7 +106,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     const aimAt = e || dig || (m >= 2 ? to : { x: p.x + Math.cos(p.angle), y: p.y + Math.sin(p.angle) });
     g.update(dt, { move, fire: !!(e || dig), aim: { x: aimAt.x - p.x, y: aimAt.y - p.y } });
     t += dt;
-    if (onTick) onTick(g, dt);
+    if (onTick) onTick(g, dt, { goal: goalKey, foe: !!e, healing }); // S-79d1: the bot's state (huntrun --why)
   };
   const inNexusCell = i => Math.hypot(cx(i) - g.nexus.x, cy(i) - g.nexus.y) < NEXUS_RADIUS - CELL;
   const depositCell = i => inNexusCell(i) || g.relays.some(r => Math.hypot(cx(i) - r.x, cy(i) - r.y) < r.r * 0.6);

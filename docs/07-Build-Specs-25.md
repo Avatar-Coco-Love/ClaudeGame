@@ -23,3 +23,14 @@ balance change. Owner's ask (session 199): rock that reads as cut crystal, as in
   sample on a dug tunnel); Low paints the same pixels as today's fill (hash of the canvas against facets off); bedrock
   none; `colours.cjs` still passes. One screenshot in the Deep and one in the Kiln, viewed. The checks fail on old code.
 - Cut: a jittered neon edge, facets per frame, a hex / Voronoi grid (D-243), animated glints, facets on woven cells.
+
+## S-79d1b — B-123 fix, Surge hunter cost back in band (Build 203 split, D-248)
+- **Fix (written and proven in Build 203, not merged):** `beam.js` castBeam and pulseFoe skip a foe only when its centre
+  is behind the core's centre (projection from the nose < −NOSE), and take t = max(0, t), so a foe on the core is hit at
+  the nose. Check (`beam.cjs`): a foe 1 / 6 px ahead of the core's centre takes Focus and a full Pulse, one 14 px behind
+  takes neither (fails on the old code).
+- **Then the gate** (`huntrun --no-echo --decoy --feint --weave --seeds=16`, measured with the fix): Drift 10.1 %, Surge
+  5.7 % pooled (ratio 1.78: FAIL); Surge Deep 1.6 / Shoal 5.9 / Kiln 8.8 %. Raise Surge's hunter cost only (contact
+  damage: `TRACER_DMG` 8, `PINCER_DMG` 6, or the tier step), Drift untouched, until the ratio is in 0.8–1.25 with the
+  floor, ceiling, Decoy and Feint lines still passing; one knob, the try-list in `09`.
+- Re-read the Weave line after it (with the fix: saving Drift −7.4 %, Surge 22.2 %) into Q-052 for Design 207.
