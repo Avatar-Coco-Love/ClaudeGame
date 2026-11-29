@@ -1,7 +1,7 @@
 // D-191 map view checks (owner feedback, session 153). smoke.cjs calls browserChecks. Desktop: a click on the minimap
 // opens the map (≥ 3× the minimap's side, the core drawn), never fires the beam, the world holds still while it is open;
 // a click on it closes it; N opens and Escape closes. Phone (landscape, touch): a tap on the minimap opens the map and
-// starts no aim stick; a tap closes it. Usage: node tests/mapview.cjs [--browser] (MAP_SHOT=path for a screenshot)
+// starts no aim stick; a tap closes it. D-252: a swipe from the minimap aims and opens no map. Usage: node tests/mapview.cjs [--browser] (MAP_SHOT=path for a screenshot)
 async function browserChecks(browser, url, check, errors, shot) {
   const st = pg => pg.evaluate(() => { const L = window.__lumen, g = L.game, b = document.getElementById('bigmap'), m = document.getElementById('minimap').getBoundingClientRect();
     const d = b.getContext('2d').getImageData(0, 0, b.width, b.height).data; let gold = 0;
@@ -15,7 +15,9 @@ async function browserChecks(browser, url, check, errors, shot) {
     await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
     await pg.reload(); await pg.waitForTimeout(200);
     await require('./spire.cjs').pinnedNewWorld(pg); await pg.waitForTimeout(300);
-    await pg.click('#minimap'); await pg.waitForTimeout(100);
+    const mc = await pg.evaluate(() => { const b = document.getElementById('minimap').getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
+    await pg.mouse.move(mc.x, mc.y); const cur = await pg.evaluate(() => getComputedStyle(document.getElementById('game')).cursor);
+    await pg.mouse.click(mc.x, mc.y); await pg.waitForTimeout(100); // D-252: the canvas under the minimap hears the click
     const a = await st(pg); await pg.waitForTimeout(400); const a2 = await st(pg);
     if (shot) await pg.screenshot({ path: shot });
     await pg.mouse.click(20, 400); await pg.waitForTimeout(150);
@@ -28,8 +30,8 @@ async function browserChecks(browser, url, check, errors, shot) {
       c.open && fit.h <= 380 && fit.h >= 300 && fit.bottom <= 420, JSON.stringify(fit));
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(150); const e = await st(pg);
     check('D-191 map: a click on the minimap opens the map (≥ 3× its side, core drawn), no beam, world held; a click closes it; N opens, Escape closes',
-      a.open && a.side >= 3 * a.mini && a.gold > 0 && !a.firing && a2.t === a.t && !b.open && b2.t > b.t && c.open && !e.open,
-      JSON.stringify({ a, a2: a2.t, b, b2: b2.t, c: c.open, e: e.open }));
+      cur === 'zoom-in' && a.open && a.side >= 3 * a.mini && a.gold > 0 && !a.firing && a2.t === a.t && !b.open && b2.t > b.t && c.open && !e.open,
+      JSON.stringify({ cur, a, a2: a2.t, b, b2: b2.t, c: c.open, e: e.open }));
     await pg.close();
   }
   { // phone, landscape, touch
@@ -44,6 +46,24 @@ async function browserChecks(browser, url, check, errors, shot) {
     const b = await st(pg);
     check('D-191 map (phone): a tap on the minimap opens the map (≥ 3× its side) and starts no aim stick; a tap closes it',
       a.open && !a.aim && a.side >= 3 * a.mini && !b.open, JSON.stringify({ a, b: b.open }));
+    // D-252 (owner feedback, session 207): a swipe that starts on the minimap aims (the right stick forms under it, the
+    // beam turns) and never opens the map; a slow still press there is not a tap either. The minimap catches no touch.
+    const swipe = await pg.evaluate(async ({ x, y }) => {
+      const L = window.__lumen, wait = ms => new Promise(r => setTimeout(r, ms));
+      const hit = document.elementFromPoint(x, y), mk = (id, px, py) => new Touch({ identifier: id, target: hit, clientX: px, clientY: py });
+      const fire = (type, ts, all) => hit.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, changedTouches: ts, touches: all, targetTouches: all }));
+      let t = mk(7, x, y); fire('touchstart', [t], [t]); await wait(40);
+      const out = { target: hit.id || hit.tagName, stick: !!L.input.sticks.aim };
+      for (let i = 1; i <= 6; i++) { t = mk(7, x - 12 * i, y + 8 * i); fire('touchmove', [t], [t]); await wait(30); }
+      out.vec = L.input.stickVector(L.input.sticks.aim).mag;
+      fire('touchend', [t], []); await wait(120);
+      out.open = !document.getElementById('mapview').classList.contains('hidden');
+      t = mk(8, x, y); fire('touchstart', [t], [t]); await wait(450); fire('touchend', [t], []); await wait(120);
+      out.slowOpen = !document.getElementById('mapview').classList.contains('hidden');
+      return out;
+    }, r);
+    check('D-252 map (phone): a swipe from the minimap reaches the canvas, forms the aim stick and steers it, and opens no map; a slow press opens none',
+      swipe.target !== 'minimap' && swipe.stick && swipe.vec > 0.5 && !swipe.open && !swipe.slowOpen, JSON.stringify(swipe));
     await pg.close();
   }
   await legendChecks(browser, url, check, errors, shot);

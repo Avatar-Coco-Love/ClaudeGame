@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.148 — 2026-11-29
+- Touch: a swipe that starts on the minimap now aims, just like a swipe under the cargo panel on the left. Only a quick
+  tap on the minimap opens the map; a mouse click on it still does.
+
 ## v1.14.147 — 2026-11-29
 - Rock now reads as cut crystal: every wall is faceted into lit triangles in its own colour, brighter on the faces
   turned to the top left. Tunnels, woven walls, the world's border and structures (vaults, Spires) stay plain.

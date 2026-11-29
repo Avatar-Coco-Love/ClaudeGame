@@ -431,7 +431,7 @@ $('mode-btn').addEventListener('click', () => input.pressed.add('beamMode'));
 $('beacon-btn').addEventListener('click', () => input.pressed.add('place'));
 $('echo-btn').addEventListener('click', () => input.pressed.add('echoOrder')); // S-43
 $('call-btn').addEventListener('click', () => input.pressed.add('call')); // S-63
-$('minimap').addEventListener('click', () => input.pressed.add('map')); // D-191: the minimap catches its taps (never the beam)
+input.mapEl = $('minimap'); // D-252: the input layer tells a tap on the minimap (opens the map) from a swipe (aims)
 document.querySelectorAll('#matrix .tabs button').forEach(b => b.addEventListener('click', () => { panelTab = b.dataset.tab; renderPanel(); }));
 $('matrix-close').addEventListener('click', closePanel);
 document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEventListener('click', () => {

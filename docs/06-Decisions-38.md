@@ -23,6 +23,16 @@ alternatives). D-249 on.
   noise?) and re-specs S-79d1b. Rejected: weakening the Deep floor check (hard rule), a fix only past the Deep (games the
   gate), a hunter-only fix shipped alone (Deep floor still fails), more knobs blind (16 tries, no trend in the Deep).
 
+## D-252 — The minimap lets touches through; the input layer tells a tap from a swipe (owner feedback, session 207)
+- Supersedes D-191's "the minimap catches its own taps": its click listener made the top-right a dead zone for the aim
+  thumb (the left HUD never caught touches). Now `#minimap` is `pointer-events: none`; `Input` (`mapEl`, `onMap`) marks a
+  touch that starts on it, and opens the map only if it lifts on it within `MAP_TAP_MS` 300 ms having moved ≤ `MAP_TAP_PX`
+  12 px. The aim stick forms as anywhere on the right half; a tap barely moves it, so the beam stays idle. A mouse
+  press on the minimap opens the map and never fires (the canvas shows `zoom-in` there). The map view itself is unchanged.
+- Rejected: keep the listener and forward moves to the stick (two input paths to keep in sync), a long-press to open
+  (slower for the common case, and a held aim on the minimap would open it), shrinking the minimap (the owner asked
+  for swipe, not size).
+
 ## D-251 — S-80 built: facets drawn per colour without a canvas clip; the budget check scales by the machine (Build 206)
 - `facets.js`: lattice step 2 cells, jitter ±35 %, hashed diagonal and corner heights (lattice coordinates only), 6
   alpha levels in 0.05–0.45, edge α 0.32 stroked once per colour. The colour with the most cells in a chunk draws its
