@@ -42,3 +42,15 @@ alternatives). D-231 on.
   makes Feints spawn (S-78b2b), and can't be skipped by it. M19 ships as v1.14; S-78b2b stays behind Q-049 (Design 192).
 - Rejected: gating an `--slot=alt` run (a second run, and red today), dropping the n/a escape (red on every run
   with 'live'), holding v1.14 until S-78b2b (Q-049 has no answer yet; the Feint is built, read and counterable).
+### D-235 — Owner: no HUD buttons in the aim thumb's corner; the S-75 thumb arc is removed (session 192; supersedes D-207 / D-209 placement)
+- Owner feedback in chat ("the buttons on the bottom right … get in the way of aiming") took session 192's slot, ahead
+  of the due Design (Q-049, S-78b2b, M20), which moves to 193. Owner asks take priority like the inbox.
+- Touch actions go back to the top-right cluster: landscape phones keep the pre-S-75 row rules (D-064, B-034);
+  portrait / tablet touch gets an rtl grid row of five 44 px glyph buttons under ♪ ≡ (⟂ rightmost). `thumbarc.js` and
+  its test are deleted; the portrait toast returns below the core (audit 54); ⟂'s 1 s name shows below it.
+- `tests/hudzone.cjs` gates it: no button or minimap in the lower-right quarter (right of a ±90 px centre strip for ⊕ /
+  the hint) or a disc round the core, no HUD overlap, ≥ 44 px, at 7 viewports (desktop, 3 phone, 2 tablet). Fails on v1.14.132.
+- `docs.cjs`: 02's next step may name the displaced type (here Design 193) only with "deferred from <counter>";
+  otherwise the rotation rule (D-204) is unchanged. 194 is the Audit again.
+- Rejected: a slimmer arc further out (still under the resting thumb); a left-edge rail (the move thumb's half);
+  a right-edge column (reaches mid-screen in the aim half on phones).

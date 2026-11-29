@@ -25,7 +25,11 @@ function run() {
   // names the next session's number and type; both must follow the counter: n = counter + 1, n % 5 = 2 Design, 4 Audit.
   const counter = +(status.match(/Session counter: (\d+)/) || [])[1], next = (status.split(/^## Next step.*$/m)[1] || '').match(/\b(Build|Design|Audit) (\d+)/);
   const due = n => (n % 5 === 2 ? 'Design' : n % 5 === 4 ? 'Audit' : 'Build');
-  check('handoff (02) next step names session counter + 1 and the type the rotation makes due', !!counter && !!next && +next[2] === counter + 1 && next[1] === due(counter + 1),
+  // D-235: an owner ask that takes a session's slot defers that slot's type by one session, named in the next step as
+  // "deferred from <counter>"; only the displaced type qualifies, so the rotation can't drift by more than that one step.
+  const nextText = status.split(/^## Next step.*$/m)[1] || '', deferred = new RegExp(`deferred from ${counter}\\b`).test(nextText);
+  const okType = next && (next[1] === due(counter + 1) || (deferred && next[1] === due(counter)));
+  check('handoff (02) next step names session counter + 1 and the type the rotation makes due (or the one an owner ask deferred, D-235)', !!counter && !!next && +next[2] === counter + 1 && okType,
     next ? `counter ${counter}, next "${next[0]}", due ${due(counter + 1)}` : `counter ${counter}, no "Build|Design|Audit n" in the next step`);
 
   const version = (fs.readFileSync(path.join(ROOT, 'src/config.js'), 'utf8').match(/VERSION = '([^']+)'/) || [])[1];

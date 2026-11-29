@@ -1,0 +1,74 @@
+// D-235 (owner feedback, session 192): "the buttons on the bottom right get in the way of aiming". The S-75 thumb arc is
+// gone; on touch the actions sit in the top-right cluster. At desktop, landscape phones, portrait phones and tablets, with
+// all five actions + ⊕ + the hint shown: no HUD button or the minimap enters the aim zone (the lower half of the right
+// half, right of the centred ⊕ / hint strip, plus a disc round the core), no two HUD boxes overlap, every touch button is
+// ≥ 44 px and on screen. Fails on the arc (v1.14.132). Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
+const VPS = [[1280, 720, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true]];
+const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
+const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint'];
+
+/** Where the aim thumb works and the core sits (w × h): the lower-right quarter right of a ±90 px centre strip, and a disc. */
+function aimZone(w, h) {
+  return { rect: { l: w / 2 + 90, t: h / 2, r: w, b: h }, disc: { x: w / 2, y: h / 2, r: Math.min(w, h) * 0.15 } };
+}
+const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+const inDisc = (a, d) => Math.hypot(Math.max(a.l - d.x, 0, d.x - a.r), Math.max(a.t - d.y, 0, d.y - a.b)) < d.r;
+
+/** Reasons a layout fails ([] = pass). `r`: selector → {l, t, r, b} or null (not shown). */
+function judge(r, w, h, touch) {
+  const bad = [], z = aimZone(w, h);
+  for (const s of BOXES.filter(s => r[s] && s !== '.top-left' && s !== '#hint' && s !== '#matrix-btn')) {
+    if (hit(r[s], z.rect)) bad.push(`${s} in the aim zone`);
+    if (inDisc(r[s], z.disc)) bad.push(`${s} on the core`);
+  }
+  const shown = BOXES.filter(s => r[s]);
+  for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++)
+    if (hit(r[shown[i]], r[shown[j]])) bad.push(`${shown[i]}×${shown[j]}`);
+  for (const s of shown) { const q = r[s];
+    if (q.l < 0 || q.t < 0 || q.r > w || q.b > h) bad.push(`${s} off screen`);
+    if (touch && s.startsWith('#') && s !== '#hint' && s !== '#minimap' && (q.r - q.l < 44 || q.b - q.t < 44)) bad.push(`${s} < 44 px`); }
+  return bad;
+}
+
+async function setup(pg, touch) {
+  const { newWorld } = require('./pinworld.cjs');
+  await pg.evaluate(() => { try { localStorage.clear(); } catch {} });
+  await pg.reload(); await pg.waitForTimeout(300);
+  await newWorld(pg, touch); await pg.waitForTimeout(200);
+  await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.research, { scanner: true, wide: true, echo: true });
+    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
+  await pg.waitForTimeout(400);
+}
+const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { const e = document.querySelector(s);
+  if (!e || !e.getClientRects().length) return [s, null]; const b = e.getBoundingClientRect();
+  return [s, { l: b.left, t: b.top, r: b.right, b: b.bottom }]; })), BOXES);
+
+async function browserChecks(browser, url, check, errors, shots) {
+  const { devices } = require('playwright'), { userAgent } = devices['Pixel 7'], out = [], seen = {};
+  for (const [w, h, touch] of VPS) {
+    const ctx = await browser.newContext(touch ? { isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent, viewport: { width: w, height: h } }
+      : { viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+    const pg = await ctx.newPage();
+    pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
+    await pg.goto(url); await pg.waitForTimeout(300); await setup(pg, touch);
+    const r = await measure(pg), missing = ['#matrix-btn', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
+    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch)];
+    if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
+    seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
+    if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
+    if (w === 390) { // ⟂ names the new mode below itself for 1 s on a switch (touch: the button is glyph-only)
+      const nm = () => pg.evaluate(() => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
+        return { text: n.textContent, op: +getComputedStyle(n).opacity, below: b.top >= m.bottom, onScreen: b.left >= 0 && b.right <= innerWidth }; });
+      await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
+      await pg.waitForTimeout(1100); const off = await nm();
+      check('D-235 ⟂ shows the new mode name below it after a tap, gone ~1 s later', on.text === 'Wide' && on.op > 0.9 && on.below && on.onScreen && off.op < 0.1,
+        JSON.stringify({ on, off }));
+    }
+    await ctx.close();
+  }
+  check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet',
+    out.length === 0, out.join(' | ') || JSON.stringify(seen));
+}
+
+module.exports = { browserChecks, aimZone, hudJudge: judge };
+if (require.main === module) require('./serve.cjs').runStandalone({ browserChecks, shot: process.env.HUD_SHOT });
