@@ -229,8 +229,9 @@ export class Game {
       const a = Math.atan2(-p.realizedVy, -p.realizedVx) + (Math.random() - 0.5) * 0.6;
       this.particle(p.x, p.y, Math.cos(a) * 60, Math.sin(a) * 60, 0.35, '#5ad8ff', 2);
     }
+    p.aimTo = null;
     if (intent.aim) {
-      const target = Math.atan2(intent.aim.y, intent.aim.x);
+      const target = p.aimTo = Math.atan2(intent.aim.y, intent.aim.x); // S-79b (B-121): the Weave lays only on the aim
       let d = target - p.angle;
       d = Math.atan2(Math.sin(d), Math.cos(d));
       p.angle += d * Math.min(1, dt * 18);

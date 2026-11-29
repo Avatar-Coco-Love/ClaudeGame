@@ -142,9 +142,12 @@ export function updateHunters(game, dt) {
       const up = runStep(game, e, f, cx, cy) || uphill(f, cx, cy); // B-109: a way out, not the nearest nook
       [gx, gy] = up ? [(up[0] + 0.5) * CELL, (up[1] + 0.5) * CELL] : [e.x - dx, e.y - dy];
     } else {
-      if (fd < 0) { e.fade = GLITCH_FADE_S; h.gaveUp++; continue; } // off the field: gives up (D-017's fade)
-      const lure = lureGoal(game, e, dt); // S-77a: a Decoy in sight pulls it off the field (decoy.js); the flank's A* waits
-      if (lure) { [gx, gy] = lure; if (e.hunter === 'feint') dash = feintStep(game, e, dt); } // S-78b2b (D-236): it circles, still reading the beam
+      const sw = fd < 0 && f.w && fieldAt(f.w, cx, cy) >= 0; // S-79b (B-120): sealed behind the Weave: it waits, no stall clock
+      if (fd < 0 && !sw) { e.fade = GLITCH_FADE_S; h.gaveUp++; continue; } // off the field: gives up (D-017's fade)
+      e.sealed = sw;
+      const lure = sw ? null : lureGoal(game, e, dt); // S-77a: a Decoy in sight pulls it off the field (decoy.js); the flank's A* waits
+      if (sw) { e.best = Infinity; e.stall = 0; const s = downhill(f.w, cx, cy); [gx, gy] = s ? [(s[0] + 0.5) * CELL, (s[1] + 0.5) * CELL] : [p.x, p.y]; } // presses on the wall
+      else if (lure) { [gx, gy] = lure; if (e.hunter === 'feint') dash = feintStep(game, e, dt); } // S-78b2b (D-236): it circles, still reading the beam
       else {
         const seen = d <= TRACER_LINE * CELL && !game.world.raycast(e.x, e.y, dx / d, dy / d, d);
         const way = e.hunter === 'flank' ? flankStep(game, e, f, cx, cy, dt) : null; // S-73a: the flank's A* way, else the field

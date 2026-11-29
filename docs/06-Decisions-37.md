@@ -16,3 +16,10 @@ alternatives). D-241 on.
 - Rejected: woven cells cheaper in one field (a weighted field: Dijkstra in place of BFS for one cell kind), hunters
   biting through after N s (a new timer per cell; the 45 s life already is one), keeping the instant fade (a 1 ◆ delete
   makes M17–M19 moot near any dead end).
+
+## D-242 — S-79b as built: the sealed field, and what a sealed hunter skips (Build 198)
+- `coreField` builds a second BFS (`f.w`, woven cells open) on the same rebuilds, only while woven cells live; a hunter
+  off `f` but on `f.w` steps down `f.w`, its stall clock held. While sealed it skips the Decoy pull and the Feint read
+  (it cannot see past the lattice). Flee still fades off `f` (it is leaving). `p.aimTo` holds the aim for the lay check.
+- Rejected: one field with woven cells at a cost (a weighted search per rebuild); keeping the lure while sealed (a Decoy
+  behind a woven cell is unseen anyway); a held lay that also blocks the turn (it would never face the aim).

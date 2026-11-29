@@ -4,7 +4,7 @@
 // A woven cell is plain solid rock to bodies, the beam and light; any beam hit opens it with no yield; it opens by itself
 // after WEAVE_LIFE_S. Same in Drift and Surge. `game.weave` is never saved (a save reads every woven cell as open).
 import { T, CELL, NEXUS_RADIUS, VAULT_HALF, LAIR_HALF, WEAVE_LAY_S, WEAVE_COST, WEAVE_LIFE_S, WEAVE_BLINK_S, WEAVE_MAX,
-  WEAVE_RGB } from './config.js';
+  WEAVE_RGB, WEAVE_AIM_DEG } from './config.js';
 import { SPIRE_HALF } from './spire.js';
 import { beamFoes } from './spitter.js';
 
@@ -74,6 +74,8 @@ export function castWeave(game, dt) {
   const a = weaveAim(game);
   b.rays = [{ ox: a.ox, oy: a.oy, ex: a.ex, ey: a.ey, target: null, enemy: null }];
   b.ex = a.ex; b.ey = a.ey; b.target = null; b.enemy = null; b.arcs = null;
+  const p = game.player; // S-79b (B-121): the lay clock holds until the core faces the aim (a touch press aims and fires at once)
+  if (p.aimTo != null && Math.abs(Math.atan2(Math.sin(p.aimTo - p.angle), Math.cos(p.aimTo - p.angle))) > WEAVE_AIM_DEG * Math.PI / 180) return;
   W.tick -= dt;
   if (W.tick > 1e-9) return;
   W.tick += WEAVE_LAY_S;

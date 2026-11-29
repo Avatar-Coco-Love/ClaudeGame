@@ -3,14 +3,16 @@
 // Hunters walk it downhill to the core (`downhill`), or uphill to flee (`uphill`). Built only while a hunter or the Echo lives
 // (`coreField(game)` is called from hunter.js and, since S-73b (D-198), echo.js: one shared build). Never saved.
 // S-73a (D-194): `aStar` — the Pincer flank's bounded search over the field's reachable cells.
-import { CELL, FLOW_FIELD, FLOW_S } from './config.js';
+// S-79b (D-241, B-120): while woven cells live, a second field `f.w` with woven cells open: a hunter off `f` but on `f.w`
+// is sealed behind the Weave (it waits at the wall, hunter.js), not lost.
+import { CELL, FLOW_FIELD, FLOW_S, T } from './config.js';
 
 const SIDE = FLOW_FIELD * 2 + 1;
 const N8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 
 /** A fresh field (unbuilt). `builds` counts BFS runs; `ms` / `msMax` time them (perf; `msMax` skips the cold first build). */
 export function makeField() {
-  return { d: new Int16Array(SIDE * SIDE).fill(-1), cx: 0, cy: 0, t: 0, ver: -1, builds: 0, ms: 0, msMax: 0 };
+  return { d: new Int16Array(SIDE * SIDE).fill(-1), cx: 0, cy: 0, t: 0, ver: -1, builds: 0, ms: 0, msMax: 0, w: null };
 }
 
 /** The game's field, rebuilt if stale (the core moved a cell, a cell broke, or FLOW_S passed). `dt` ticks its clock. */
@@ -18,17 +20,30 @@ export function coreField(game, dt = 0) {
   const f = game.flow || (game.flow = makeField()), p = game.player, w = game.world;
   const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL);
   f.t -= dt;
-  if (f.ver !== w.breaks || f.cx !== cx || f.cy !== cy || f.t <= 0) build(w, f, cx, cy);
+  if (f.ver !== w.breaks || f.cx !== cx || f.cy !== cy || f.t <= 0) {
+    build(w, f, cx, cy);
+    if (game.weave && game.weave.live.length) { // S-79b: the same box, woven cells open
+      const s = f.w || (f.w = { d: new Int16Array(SIDE * SIDE), cx: 0, cy: 0 });
+      s.cx = cx; s.cy = cy; bfs(w, s.d, cx, cy, true);
+    } else f.w = null;
+  }
   return f;
 }
 
 const Q = new Int32Array(SIDE * SIDE);
 function build(w, f, cx, cy) {
   const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
-  const d = f.d, cells = w.cells, W = w.w, H = w.h, x0 = cx - FLOW_FIELD, y0 = cy - FLOW_FIELD;
   f.cx = cx; f.cy = cy; f.t = FLOW_S; f.ver = w.breaks; f.builds++;
+  bfs(w, f.d, cx, cy, false);
+  if (t0) { f.ms = performance.now() - t0; f.msMax = Math.max(f.msMax || 0, f.builds > 1 ? f.ms : 0); }
+}
+function bfs(w, d, cx, cy, woven) {
+  const cells = w.cells, W = w.w, H = w.h, x0 = cx - FLOW_FIELD, y0 = cy - FLOW_FIELD;
   d.fill(-1);
-  const open = (lx, ly) => { const x = x0 + lx, y = y0 + ly; return x >= 0 && y >= 0 && x < W && y < H && cells[y * W + x] === 0; };
+  const open = (lx, ly) => {
+    const x = x0 + lx, y = y0 + ly; if (x < 0 || y < 0 || x >= W || y >= H) return false;
+    const c = cells[y * W + x]; return c === 0 || (woven && c === T.WOVEN);
+  };
   let head = 0, tail = 0;
   Q[tail++] = FLOW_FIELD * SIDE + FLOW_FIELD; d[Q[0]] = 0;
   while (head < tail) {
@@ -38,7 +53,6 @@ function build(w, f, cx, cy) {
     if (ly + 1 < SIDE && d[i + SIDE] < 0 && open(lx, ly + 1)) { d[i + SIDE] = v; Q[tail++] = i + SIDE; }
     if (ly > 0 && d[i - SIDE] < 0 && open(lx, ly - 1)) { d[i - SIDE] = v; Q[tail++] = i - SIDE; }
   }
-  if (t0) { f.ms = performance.now() - t0; f.msMax = Math.max(f.msMax || 0, f.builds > 1 ? f.ms : 0); }
 }
 
 /** Steps from cell (x, y) to the core's cell; -1 = outside the box, solid or unreachable. */

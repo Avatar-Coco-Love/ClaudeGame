@@ -119,6 +119,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./pincer.cjs').nodeChecks(check).catch(e => check('S-73a pincer checks ran', false, e.message));
   await require('./feint.cjs').nodeChecks(check).catch(e => check('S-78a feint checks ran', false, e.message));
   await require('./weave.cjs').nodeChecks(check).catch(e => check('S-79a weave checks ran', false, e.message));
+  await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   times.push(['(node phase)', Date.now() - t0]);
   const tb = Date.now();
   await new Promise(r => server.listen(0, r));

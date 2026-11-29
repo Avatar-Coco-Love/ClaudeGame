@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.139 — 2026-11-29
+- A hunter walled in by the Weave now waits at the lattice instead of vanishing, and comes on the moment it opens or
+  you break it. A Weave press now lays where you aim, not where the core was facing when you pressed.
+
 ## v1.14.138 — 2026-11-29
 - Design pass on the Weave: no change in play yet. Found that walling a hunter in made it vanish at once, and that a
   quick press could lay a cell where the core was facing instead of where you aimed. Both are fixed next.
