@@ -1,7 +1,7 @@
 // S-77a Decoy checks (D-208, D-212; decoy.js). smoke.cjs calls nodeChecks + browserChecks. Node: S-77b2 (D-218) the Lure
 // Nexus level fills the stock (2, stock + placed ≤ 3), a deposit refills it, no Lure no stock; a lured hunter takes /
 // deals nothing; the 27 -> 28 save step; placement open floor outside the Nexus disc; pick-up; in a stub room a Tracer 5 cells
-// from a Decoy with a clear line turns to it (and not through rock), circles it 4 s, then the Decoy is gone and it walks
+// from a Decoy with a clear line turns to it (and not through rock), circles it DECOY_HOLD_S (3 s), then the Decoy is gone and it walks
 // the field again; a Pincer flank lures the same; a fleeing thief ignores one; Drift = Surge (same path and hold); a Glitch
 // ignores it; save round-trip, the previous format loads none, junk loads none. Browser: no Craft row, a Nexus Lure row
 // (360 × 640, screenshot DECOY_LURE_SHOT); place with B, a Tracer circling it; screenshot. Usage: node tests/decoy.cjs [--browser]   (DECOY_SHOT=path.png)

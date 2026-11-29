@@ -179,24 +179,26 @@ async function nodeChecks(check) {
       /Drift \/ Surge .*\(0\.8–1\.25\) (ok|FAIL); floor \(every face > 0 in every ring\) ok; ceiling \(Drift ≤ 18\.0 % in every ring\) ok/.test(pool) && /hull debt: end hull with [\d.]+ \/ without [\d.]+, trip \d+ s/.test(sl),
       `${pool.slice(0, 160)} | ${(sl.match(/hull debt.*/) || [''])[0].slice(0, 120)}`);
     // S-74b2b2 (D-206): the full cost gate, pooled over Deep + Shoal + Kiln: band, floor and Drift ceiling pass (M17 done)
-    const full = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--feint']); // S-77b / S-78d: the same run adds the Decoy and Feint rows
+    const full = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--feint', '--seeds=16']); // S-77b / S-78d: the same run adds the Decoy and Feint rows; S-78b2b (D-236): 16 seeds
     const fl = full.split('\n').find(l => l.startsWith('pooled (deep + shoal + kiln)')) || '', fg = full.split('\n').find(l => l.startsWith('gate:')) || '';
-    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, every face > 0, Drift ≤ 18 % per ring; huntrun.mjs, 8 seeds)',
+    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, every face > 0, Drift ≤ 18 % per ring; huntrun.mjs, 16 seeds)',
       /cost PASS/.test(fg) && / ok; floor .* ok; ceiling .* ok$/.test(fl), fl.slice(0, 220));
     // S-77b2 (D-218): the Decoy gate (replaces S-77b's report row): a + Decoys row per ring and mode, Decoy runs change no
     // other row, and pooled per mode saving ≥ 25 %, Drift / Surge saving 0.8–1.25, pooled cost with Decoys > 0.
     const dr = full.split('\n').filter(l => / \+ Decoys: time cost -?[\d.]+ % \(without Decoys -?[\d.]+ %\), Decoys used \d+ .* lured [\d.]+ hunter-s per Decoy/.test(l));
-    const row = (o, k) => o.split('\n').find(l => l.startsWith(k)) || '', same = ['deep drift:', 'deep surge:'].every(k => row(out, k) && row(out, k) === row(full, k));
+    const row = (o, k) => o.split('\n').find(l => l.startsWith(k)) || '', base = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--seeds=16']); // S-78b2b (D-239): the Deep rows at the gate's 16 seeds, without --decoy / --feint
+    const same = ['deep drift:', 'deep surge:'].every(k => row(base, k) && row(base, k) === row(full, k));
     const dl = full.split('\n').find(l => l.startsWith('decoy (deep + shoal + kiln): saving Drift')) || '';
-    check('S-77b2 decoy: the Decoy gate passes (huntrun.mjs --decoy, 8 seeds: saving ≥ 25 % each mode, Drift / Surge 0.8–1.25, pooled cost with Decoys > 0)',
+    check('S-77b2 decoy: the Decoy gate passes (huntrun.mjs --decoy, 16 seeds: saving ≥ 25 % each mode, Drift / Surge 0.8–1.25, pooled cost with Decoys > 0)',
       dr.length === 6 && same && / each\) ok; .*\(0\.8–1\.25\) ok; floor \(pooled cost with Decoys > 0: .*\) ok/.test(dl) && /decoy PASS/.test(fg), `${dr.length} rows, Deep rows same as without --decoy ${same} | ${dl.slice(0, 220)}`);
     // S-78d (D-234): the Feint's pooled kill bound (S-78b2, D-230) is a smoke gate on this run: per mode ok, or no verdict
     // while no Feint spawned, which only the 'live' slot rule may give (B-117); a FAIL in either mode fails the gate.
+    // S-78b2b (D-236): the default slot is 'alt', so the verdict must be PASS (no 'n/a' way out).
     const fr = full.split('\n').filter(l => / feint: Feints \d+, reads \d+, dashes \d+, pinned \d+; kill rate Feint /.test(l));
     const fk = full.split('\n').find(l => l.startsWith('feint (deep + shoal + kiln): pooled kill rate')) || '', fv = (fg.match(/feint (PASS|FAIL|n\/a)/) || [])[1];
     const modesOk = ['drift', 'surge'].every(m => new RegExp(`${m} Feint [\\d.]+ % of \\d+ vs Tracer [\\d.]+ % of \\d+ (ok|n/a \\(no Feint\\))`).test(fk));
-    check('S-78d feint: the pooled Feint kill bound passes in smoke (huntrun.mjs --feint on the D-206 run, 8 seeds: kill rate > 0 and ≤ the Tracer\'s + 5 points per mode; no verdict only while slot \'live\' spawns none)',
-      fr.length === 6 && modesOk && !/FAIL/.test(fk) && (fv === 'PASS' || (fv === 'n/a' && /slot rule live/.test(fk))), `${fr.length} rows, gate feint ${fv} | ${fk.slice(0, 220)}`);
+    check('S-78d feint: the pooled Feint kill bound passes in smoke (huntrun.mjs --feint on the D-206 run, 16 seeds: kill rate > 0 and ≤ the Tracer\'s + 5 points per mode; S-78b2b: slot \'alt\', a verdict is required)',
+      fr.length === 6 && modesOk && !/FAIL/.test(fk) && fv === 'PASS' && /slot rule alt/.test(fk), `${fr.length} rows, gate feint ${fv} | ${fk.slice(0, 220)}`);
   }
   { // the Echo in Auto turns to Defend at a Drift Tracer it can see
     const L = lab('drift'), g = L.g;

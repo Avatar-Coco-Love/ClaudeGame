@@ -60,3 +60,14 @@ Continues part 25 (`09-Implementation-Log-25.md`); sessions 187–188 archived i
 - Archived 09 sessions 184–188 and 05 v1.12.111–115 word for word (`archive/`).
 - Workflow review: the bug was a per-viewport rule checked at one viewport. Too little: checks that follow each media
   query branch; one case, so a note here, not a rule (a second one gets a check). Too much: none seen.
+
+## Session 195 — Build: S-78b2b, the Feint in play (v1.14.136, D-239)
+- Built the whole slice together (D-236): `hunt.slot` default 'alt' (`huntrun` `--slot` default too), `TRACER_TAKE` 34,
+  a lured Feint runs `feintStep` (tell + dash) instead of `feintCalm`; the lure holds. Hunter gate run → `--seeds=16`.
+- Sweep at 16 seeds, three copies side by side (~4 m 50 s each): only `DECOY_HOLD_S` 3 passes every gate (decoy ratio
+  0.839; 4 → 0.504, 5 → 0.706). Numbers in D-239. Reach, cost, feint verdicts identical across holds.
+- `feint.cjs`: the default-slot check and the lured-Feint check (now: reads > 0, dashes > 0, lure held) both fail on
+  v1.14.135 (proved by stashing `hunter.js`). B-119: the old "a lured Feint does not dash" check put the Feint 13 cells
+  out, past the 3-cell beam, so it passed without the beam ever reaching it; moved within reach.
+- The "Decoy runs change no other row" check now reads a 16-seed Deep run (new prestarted gate, D-239).
+- No visual change (rules and tuning only), so no screenshot.

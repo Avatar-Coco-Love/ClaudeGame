@@ -4,7 +4,8 @@ Continues `04-Roadmap-5.md` (M16–M19). One milestone closes its loop before th
 Debt lives in `04-Roadmap-4.md`.
 
 ## Before M20
-- **S-78b2b** (D-236, `07-Build-Specs-23.md`) the Feint in play: slot 'alt' default, 16-seed hunter gate run. Build 195.
+- ~~**S-78b2b**~~ built (Build 195, v1.14.136, D-236 / D-239): slot 'alt' default, 16-seed gate run, `TRACER_TAKE` 34,
+  a lured Feint still reads, `DECOY_HOLD_S` 3.
 
 ## M20 — The Weave: the beam lays short-lived rock (D-237, `07-Build-Specs-24.md`) → v1.15
 - **S-79a** Research `weave` ● 45: a beam mode that lays `T.WOVEN` cells (1 ◆ carried each, 45 s, ≤ 24, unsaved, not in the Nexus ring).
