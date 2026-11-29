@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.134 — 2026-11-29
+- Design notes only, nothing changes on screen yet. Next up: the **Feint** starts turning up for real in the Deep and
+  beyond (until now it almost never spawned), and then **M20, the Weave**: a beam mode that lays rock for a short while,
+  so you can wall off a thief's route or pin a Feint in a tunnel you made.
+
 ## v1.14.133 — 2026-11-29
 - **Touch: the action buttons left the bottom-right corner,** where they got in the way of aiming. ⟂ ◎ ✦ ◇ ❖ now sit
   in the top-right with ♪ ≡ and the minimap: a row under ♪ ≡ on a portrait phone or tablet, the top row on a landscape

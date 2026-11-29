@@ -38,6 +38,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   modes, so a late world still says what is left to do.
 - **M19 (D-224): enemies read you.** The Feint sidesteps a beam aimed at it, in both modes, so aim, tunnels and
   beam modes matter; its counters are tools you already have.
+- **M20 (D-237): the Weave.** A beam mode that lays short-lived rock, the same in both modes, so the tunnels
+  and chokes the hunters ask for can be shaped, not only dug.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry or analytics, a standalone puzzle mode,
   accounts or cloud saves, monetisation, story text or characters.
 - **New milestones:** an item outside M1–M14 needs a design-session D-xxx that names the pillar it serves and what it replaces.

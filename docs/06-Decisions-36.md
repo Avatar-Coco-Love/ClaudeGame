@@ -1,0 +1,35 @@
+# 06 — Decisions log, part 36
+
+Continues `06-Decisions-35.md` (part 35 neared the 8 KB cap at D-235; same rules: supersede, never edit; list rejected
+alternatives). D-236 on.
+
+### D-236 — Q-049 + Q-046: the hunter gate run reads 16 seeds; 'alt' ships with a Drift take of 34 (Design 193)
+- Measured `huntrun --no-echo --decoy --feint` at 16 seeds (seeds 1–8 are the gate's). Today's 'live': cost FAIL (pooled
+  Drift / Surge 0.628), decoy ok, feint n/a. 'alt': cost 0.788 FAIL, decoy saving ratio 0.766 FAIL, **feint bound ok**
+  (Drift 87.6 % vs Tracer 85.3 %, Surge 90.4 vs 92.3), Deep Surge floor +0.4 % ok. So D-231's 8-seed Drift kill FAIL
+  (90.5 vs 83.7) and today's 8-seed cost PASS are both seed luck: at these margins 8 seeds call either way.
+- `TRACER_TAKE` probe ('alt', 16 seeds, uncommitted): 34 → cost 0.908 ok, floor + ceiling ok, feint ok, decoy ratio
+  0.603 FAIL; 38 / 42 → Kiln Drift ceiling FAIL. The decoy gap is Surge's: saving 93.9 % with Feints in (56.4 % without),
+  Surge Shoal cost 19.1 % → 1.2 % with Decoys. Likely cause: a lured Feint never dashes (S-78a), so a Decoy makes the
+  Surge-dangerous hunter a sitting target.
+- **Q-046 settled: 16.** The D-206 / D-218 / D-234 run (`tracer.cjs`, `gates.cjs`) moves to 16 seeds; the reach run
+  stays 8 (94 % vs 80 %: wide margin). 4–6 min on a spare core (measured with 3 runs side by side), prestarted: inside smoke's ~500 s wall time.
+- **Q-049 settled:** none of its three options alone. S-78b2b ships together: slot 'alt' default, the 16-seed gate run,
+  `TRACER_TAKE` 34, and a **lured Feint keeps reading the beam** (it circles the Decoy but still tells and dashes; supersedes
+  S-78a's "a lured Feint does not dash"). Out of bounds at 16 seeds: tune `DECOY_HOLD_S` 3–5 in the slice; still out →
+  ship nothing gameplay, log the sweep, Design 197 re-decides. Never merge red.
+- Rejected: a pooled-over-rings floor (weakens a check), 'alt' from the Shoal out only (8 seeds: Drift kill bound FAIL
+  91.9 vs 84.5; and D-225: a 160 world would never meet a Feint), a Surge Feint touch raise (the floor was not the binding
+  fail at 16 seeds), picking 8 other seeds (overfits), keeping 8 with 'live' (the Feint stays unseen: B-117).
+
+### D-237 — M20 = the Weave: a beam mode that lays short-lived rock (Design 193; `07-Build-Specs-24.md`)
+- Why: M17–M19 made hunters follow, flank and read the beam, and every counter they ask for (a 1-wide tunnel pins a
+  Feint, a cut route starves a field) is a shape in the rock; the only rock verb removes it. Serves "the world is the toy"
+  (a second verb on the same grid), "Drift and Surge are equals" (one rule; Drift seals a thief's route, Surge builds a
+  choke), "intent vs realized" (intent cell vs a lay the rules allow) and closes a loop: carried Shards → cells.
+- Layer: Research (a new *kind*: a beam mode, ● 45). Nothing else lays rock. Woven cells are unsaved and live 45 s,
+  ≤ 24 at once, never in the Nexus ring: no permanent fortress, no save format change.
+- Slices S-79a…d (one PR each; M20 → v1.15). Replaces nothing (`01` rule): deepens the hunter milestones' counters.
+- Rejected: a Nexus-mouth camper / retreating pack (D-224, still Surge-only in effect), a fourth hunter (a longer list,
+  not a deeper one), permanent placed rock (a sealed base makes hunters moot), a Crafting wall item (a chore per cell),
+  a renewable Drift income milestone (the Lens' rifts already renew ore in both modes, D-175).
