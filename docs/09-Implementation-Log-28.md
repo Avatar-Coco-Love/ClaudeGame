@@ -28,3 +28,13 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
 - Workflow review: both bugs sat in a report tool whose smoke check matched the row's shape only (regex), never a
   value. Too little: value checks on measure tools (second case after B-118's kill count, D-232): D-249 makes it a rule.
   Too much: none seen.
+
+## Session 205 — Build: S-79d1b B-123 fixed, Surge hunter cost back in band (v1.14.146, D-250)
+- **B-123** (fixed): `castBeam` / `pulseFoe` skip a foe only when t < −NOSE and hit at t = max(0, t). `beam.cjs` check
+  (foe 1 / 6 px ahead takes Focus + a full Pulse, 14 px behind takes neither) fails on v1.14.145, passes after.
+- Try-list (`huntrun --no-echo --decoy --feint --weave --seeds=16`, 4 runs in parallel, ~6 min each, 16 tries): with the
+  fix only, pooled 10.1 / 5.7 % (1.78). Single knobs all failed (D-250 lists them); `HUNTER_TIER_MAX` 3 + `PINCER_DMG` 9
+  passes cost (0.955), floor, ceiling, Decoy (1.054) and Feint. Runs are deterministic (Drift rows identical in every try).
+- Observed: Deep Surge's cost moves −2.4…+1.6 % with any knob, Tracer damage included (chaos, not a trend): the Deep
+  floor is a knife-edge (Q-052). The Weave line got worse: Surge saving −24.9 % (was −2 % before the fix).
+- Workflow: copying `src tools tests` into scratch dirs ran 4 knob tries at once on 4 cores; worth keeping for tuning.

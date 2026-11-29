@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.145';
+export const VERSION = '1.14.146';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -502,8 +502,9 @@ export const FLOW_FIELD = 32, FLOW_S = 0.5;
 export const TRACER_S = [40, 20], TRACER_RETRY_S = 5, TRACER_SPAWN = [16, 24], TRACER_CAP = 1, TRACER_CAP_DEEP = 2;
 export const TRACER_SPEED = 0.8, TRACER_STEER = 8, TRACER_LINE = 3, TRACER_DMG = 8, TRACER_TAKE = 34, TRACER_FLEE_S = 6, TRACER_TRAIL = 6;
 export const TRACER_FLEE_NODES = 2000; // B-109: the flee's A* budget (to the farthest field cell on its side; else uphill)
-// S-74b2b (D-205): the tier step of a hunter's Surge damage stops at HUNTER_TIER_MAX (the Deep's tier); hp and speed keep the full tier.
-export const HUNTER_TIER_MAX = 1;
+// S-74b2b (D-205): the tier step of a hunter's Surge damage stops at HUNTER_TIER_MAX; hp and speed keep the full tier.
+// S-79d1b (D-250): 3 (the full Glitch tier) once B-123 let the beam hit a hunter on the core.
+export const HUNTER_TIER_MAX = 3;
 // S-74b2b2 (D-206): a thief killed drops back only TRACER_RETURN of what it carries (the cheapest part; it keeps
 // floor(n × (1 − TRACER_RETURN)) of its best), so a Drift theft costs something even when the core kills it back.
 export const TRACER_RETURN = 0.85;
@@ -518,7 +519,7 @@ export const TRACER_RGB = '150, 140, 255'; // cyan-violet
 // per cell within PINCER_AVOID_R of those lead cells, so it goes round the lead. Surge PINCER_DMG + tier step each, Drift
 // TRACER_TAKE worth each. One killed: the other flees for PINCER_PART_S, then fades.
 export const PINCER_S = [70, 30], PINCER_SPLIT = 10, PINCER_SEARCH_S = 0.5, PINCER_NODES = 800, PINCER_AHEAD_S = 1.5;
-export const PINCER_APART = 4, PINCER_LEAD_CELLS = 8, PINCER_LOOK = 8, PINCER_DMG = 6, PINCER_PART_S = 3, PINCER_AVOID_R = 2, PINCER_AVOID_COST = 8;
+export const PINCER_APART = 4, PINCER_LEAD_CELLS = 8, PINCER_LOOK = 8, PINCER_DMG = 9, PINCER_PART_S = 3, PINCER_AVOID_R = 2, PINCER_AVOID_COST = 8;
 export const PINCER_RGB = '255, 110, 200'; // rose-violet
 export const PINCER_PIP = '255, 255, 255', PINCER_PIP_R = 3; // S-73b (D-197): the white pip (lead: filled r px; flank: a ring)
 // S-78a (M19, D-224, D-225) the Feint (feint.js): from the Deep out the second Tracer slot (TRACER_CAP_DEEP) is a Feint, a

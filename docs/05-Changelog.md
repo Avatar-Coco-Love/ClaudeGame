@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.146 — 2026-11-29
+- The beam (Focus, Wide, Arc and Pulse) now hits a hunter pressed right up against the core, instead of passing over it.
+- Surge hunters bite harder further out: a hunter's contact damage now grows with the full depth tier (Shoal and Kiln
+  hit harder than the Deep), and a Pincer hits for 9 instead of 6.
+
 ## v1.14.145 — 2026-11-29
 - No change in play. Health check: two fixes to the hunter test bot's trace (a lone hunter hitting twice no longer
   counts as a pile-up; a one-seed trace no longer prints a pass / fail verdict).
