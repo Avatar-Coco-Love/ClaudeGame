@@ -30,3 +30,9 @@ alternatives). D-241 on.
 - Rejected: building S-80 in this slot (the audit is due and the look needs a spec for Low graphics and colour-blind
   reads); the Gel as M20 scope (M20 closes first, D-181); per-frame facet drawing (the chunk cache already holds it); a hex or Voronoi cell grid (every system reads the
   square grid: beam raycast, collision and corner assist, hunter BFS, Weave, Spires, saves; a rewrite for a look).
+
+## D-244 — Audit 200: a placed item's cell is a body to the Weave (B-122)
+- `weaveRefusal` refuses a cell that holds a Beacon, Relay, Heat Sink, Ward or Decoy, with the 'body' hint, as
+  Crafting places only on open floor. Rejected: letting the lay bury the item until the cell opens (a dark Beacon, a
+  Decoy no hunter can see, a Ward walled in: a hidden rule), and a new hint just for items (one more string for the
+  same reason, "Something is in the way").

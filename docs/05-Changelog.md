@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.141 — 2026-11-29
+- The Weave no longer lays rock on top of a placed Beacon, Relay, Heat Sink, Ward or Decoy: those cells stay open
+  ("Something is in the way"), so a placed item is never buried, dark or out of sight.
+
 ## v1.14.140 — 2026-11-29
 - No change in play. Two ideas from the owner are now on the roadmap: rock with a cut-crystal, faceted look (next after
   the Weave), and gel pockets you push through, with their own crystals and one creature (an M21 candidate).
@@ -91,18 +95,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.12.121 — 2026-11-28
 - The **Charted** feat now asks for 20 % of a new (large) world, down from 35 %, which was out of reach for most runs;
   an older, smaller world asks for 40 %. Visiting only the Spires never earns it: open the vaults and find the lairs.
-
-## v1.12.120 — 2026-11-28
-- Health check. On a phone, the thumb-arc buttons now move out of the way when the top-left panel grows (Surge's
-  Integrity bar, Anomaly chips) instead of keeping their old spot. No gameplay change.
-
-## v1.12.119 — 2026-11-28
-- Decoys now come from a one-time Nexus build, **Lure** (▲ 30): it gives you 2 Decoys and tops them up whenever you
-  bank (at the Nexus or a Relay). The Craft tab no longer sells them. A hunter drawn to a Decoy can't touch you while
-  it circles: drop one at your feet and you keep your cargo (Drift) or your Integrity (Surge) for the hold. Saves that
-  held a Decoy get Lure built for free.
-
-## v1.12.118 — 2026-11-28
-- Design pass, no change in play yet: the Decoy's next fix is planned. Today a hunter drawn to a Decoy at your feet
-  can still rob you on the way; next it will never touch you while a Decoy holds it, and Decoys will come free at
-  every deposit from a one-time Nexus build, Lure.

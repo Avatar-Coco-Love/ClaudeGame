@@ -11,3 +11,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   no read cost from it; close at 194 if still quiet). Open: none new.
 - **Audit 194 leftovers** (sweep in-session: the D-235 HUD rows, `feint.js`; fixed: ⟂'s 1 s name covered ◇ ❖ in short
   landscape, D-238). Audit 184's `side()` / edge watch closed on numbers (carried twice; D-238), archived. Open: none new.
+- **Audit 200 leftovers** (sweep in-session: `weave.js`, `flow.js` `f.w`, `weaveseal.cjs`; fixed: B-122 the Weave laid
+  on placed items, D-244). Open: none new.

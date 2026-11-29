@@ -60,6 +60,12 @@ async function nodeChecks(check) {
   q.w.cells[q.w.idx(nx + 5, ny)] = T.EMPTY;
   const ring = weaveRefusal(q.h, nx + 5, ny), v = q.w.vaults[0], vault = weaveRefusal(q.h, v.x, v.y + 1);
   q.run(0.3);
+  // B-122 (audit 200): a placed item's cell (Beacon, Relay, Heat Sink, Ward, Decoy) is a body too.
+  const items = ['beacons', 'relays', 'sinks', 'wards', 'decoys'].map(k => {
+    const t = lab(), i = t.w.idx(t.gx + 2, t.gy); t.h[k].push({ i, x: (t.gx + 0.5) * CELL, y: (t.gy + 0.5) * CELL, r: 0, t: 0, hold: 0 });
+    t.run(0.3); return `${k}:${weaveRefusal(t.h, t.gx + 2, t.gy)}:${t.at(2) === T.EMPTY ? 'open' : 'woven'}`;
+  });
+  check('S-79a weave: never on a placed item (Beacon, Relay, Heat Sink, Ward, Decoy; B-122)', items.every(s => s.endsWith(':body:open')), items.join(' '));
   check('S-79a weave: never on a body (pickup, the core), in the Nexus ring + 1 cell, or in a vault', onBody === 'body' && onCore === 'body'
     && ring === 'nexus' && vault === 'site' && q.at(2) === T.EMPTY && q.h.cargo.shard === 10, JSON.stringify({ onBody, onCore, ring, vault, cell: q.at(2) }));
 
