@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.140 — 2026-11-29
+- No change in play. Two ideas from the owner are now on the roadmap: rock with a cut-crystal, faceted look (next after
+  the Weave), and gel pockets you push through, with their own crystals and one creature (an M21 candidate).
+
 ## v1.14.139 — 2026-11-29
 - A hunter walled in by the Weave now waits at the lattice instead of vanishing, and comes on the moment it opens or
   you break it. A Weave press now lays where you aim, not where the core was facing when you pressed.
@@ -102,12 +106,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - Design pass, no change in play yet: the Decoy's next fix is planned. Today a hunter drawn to a Decoy at your feet
   can still rob you on the way; next it will never touch you while a Decoy holds it, and Decoys will come free at
   every deposit from a one-time Nexus build, Lure.
-
-## v1.12.117 — 2026-11-28
-- New: finishing a **Feat** now says so: a toast ("Feat: Rift runner (2 / 6)") and one bright note, once per feat (a
-  reload or a mode switch never repeats it). The ending card adds a "Feats n / N" row after Bosses.
-
-## v1.12.116 — 2026-11-28
-- New: **Feats** at the bottom of the Nexus tab: six world goals (four in a smaller world) that pay nothing, each with
-  its progress, e.g. "Charted 21 % / 35 %", "Rift runner 2 / 5". Quiet lairs, Open vaults, Three lights (an Anomaly of
-  every kind), Charted, Overdriven, Rift runner (a rift pocket mined clean before it closes). Same in Drift and Surge.
