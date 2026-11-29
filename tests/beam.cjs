@@ -9,7 +9,7 @@ async function nodeChecks(check) {
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { T, CELL } = await import('../src/config.js');
   const { buyResearch } = await import('../src/research.js');
-  const { castBeam, releasePulse } = await import('../src/beam.js');
+  const { castBeam } = await import('../src/beam.js');
 
   // A lab near the Nexus (Hearth, ×1 hp): an open 9×7 box, the core at its centre cell facing east, and a flat column of
   // DENSE rock (2.6 hp, so a second of fire cracks it without breaking it) 3 cells east. Returns the damage per wall row.
@@ -46,20 +46,6 @@ async function nodeChecks(check) {
   const e = { x: g3.player.x + 40, y: g3.player.y, r: 11, hp: 10, maxHp: 10 };
   g3.enemies = [e]; g3.world.cells.fill(T.EMPTY); g3.beam.on = true; castBeam(g3, 0.1);
   check('Wide: a Glitch on a ray takes 0.45 × 1.6 × dps (S-13)', Math.abs((10 - e.hp) - g3.stat('beam') * 0.1 * 1.6 * 0.45) < 1e-9 && g3.beam.enemy === e, `${10 - e.hp}`);
-
-  // B-123 (S-79d1b): a foe on the core (ahead of its centre, behind the 12 px nose) takes Focus and a full Pulse at the nose;
-  // one 14 px behind the centre takes neither.
-  const onCore = (dx) => {
-    const g = new Game({ seed: 77, mode: 'surge', audio }); g.world.cells.fill(T.EMPTY);
-    Object.assign(g.player, { x: g.nexus.x, y: g.nexus.y, angle: 0 });
-    const a = { x: g.player.x + dx, y: g.player.y, r: 11, hp: 99, maxHp: 99 }, b = { ...a };
-    g.enemies = [a]; g.beam.on = true; castBeam(g, 0.1);
-    g.enemies = [b]; g.beam.charge = 1; const r = releasePulse(g);
-    return { focus: +(99 - a.hp).toFixed(3), pulse: +(99 - b.hp).toFixed(3), hit: !!(r && r.enemy === b) };
-  };
-  const c1 = onCore(1), c6 = onCore(6), cb = onCore(-14);
-  check('B-123: a foe 1 / 6 px ahead of the core\'s centre takes Focus and a full Pulse; one 14 px behind takes neither (S-79d1b)',
-    [c1, c6].every(c => c.focus > 0 && c.pulse > 0 && c.hit) && c1.pulse === c6.pulse && !cb.focus && !cb.pulse && !cb.hit, JSON.stringify({ c1, c6, cb }));
 
   // Unlock + Q cycle: locked until 25●; Q does nothing with one mode; then Focus -> Wide -> Focus.
   const g = new Game({ seed: 77, mode: 'drift', audio });

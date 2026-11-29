@@ -12,12 +12,13 @@ alternatives). D-249 on.
 - Rejected: dropping `--seed` (it is how S-79d1b reads one bad seed), scaling one seed's means up (hides that it is one),
   and leaving "stacked" as all contacts with a new name (the D-248 read wants other hunters).
 
-## D-250 — S-79d1b: B-123 fixed; Surge hunter damage takes the full tier, Pincer 9 (Build 205)
-- The beam and Pulse skip a foe only when its centre is behind the core's centre (t < −NOSE) and hit it at t = max(0, t).
-- Retune (Surge only, Drift rows unchanged at 10.1 %): `HUNTER_TIER_MAX` 1 → 3 (supersedes D-205's cap: the full Glitch
-  tier), `PINCER_DMG` 6 → 9. 16 seeds: pooled Drift 10.1 / Surge 10.5 % (0.955), Deep / Shoal / Kiln Surge 0.5 / 10.0 /
-  20.3 %, Decoy saving 75.1 / 71.3 % (1.054), Feint ok. Two knobs, not the spec's one: no single knob passed (below).
-- Rejected (all with the fix): `TRACER_DMG` 12 / 14 / 16 / 24 (ratio 2.13 / 1.89 / 1.57 / 1.27), tier cap 2 (1.48) or 3
-  alone (1.11, Deep Surge −0.2 % floor FAIL), Surge kill loot 0 / 1 (1.58 / 2.22), cap 3 + loot 0 / 1 (Decoy ratio
-  1.33 / 1.48), cap 3 + `TRACER_DMG` 12 (Deep floor). Cap 3 + Tracer 9 / 10 or Pincer 8 also pass; Pincer 9 is the most
-  centred. Deep Surge sits at −2.4…+1.6 % under every try: its floor is a knife-edge (Q-052 note, Design 207).
+## D-250 — S-79d1b not merged: the B-123 fix breaks the Deep Surge floor under every knob (Build 205)
+- Fix (written, smoke-checked, kept out): beam and Pulse hit a foe on the core (t ≥ −NOSE, at t = max(0, t)). For every foe
+  it fails the Lens gate (Kiln Surge call / mine 1.257) and the Burrower gate (gap 0.065); for hunters only, those pass.
+- Hunter retune with the hunter-only fix: `HUNTER_TIER_MAX` 3 + `PINCER_DMG` 9 passes the 16-seed run (pooled 10.1 / 10.5 %,
+  0.955; Decoy 1.054; Feint ok), but the 8-seed Deep run (S-74b2a check) has Surge −2.5 %: floor FAIL. Every try there
+  failed: fix alone −4.5, + Tracer 9 / 10 −2.8 / −2.7, Pincer 8 −2.6, + loot 1 / 0 −2.3 / −1.7, Tracer 10 + Pincer 9 −6.3.
+  16-seed single knobs (`TRACER_DMG` 12…24, cap 2 / 3, loot 0 / 1) all failed the band, floor or Decoy ratio.
+- So: nothing merged; Design 207 takes Q-053 (Deep Surge hunters add haul even with no loot; is the floor measuring
+  noise?) and re-specs S-79d1b. Rejected: weakening the Deep floor check (hard rule), a fix only past the Deep (games the
+  gate), a hunter-only fix shipped alone (Deep floor still fails), more knobs blind (16 tries, no trend in the Deep).

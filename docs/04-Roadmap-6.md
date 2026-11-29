@@ -14,8 +14,9 @@ Debt lives in `04-Roadmap-4.md`.
   worse), floor + sealed arrivals ok; `WEAVE_LIFE_S` 30 / 60 tried, neither in band (Q-052).
 - ~~**S-79d1**~~ built (Build 203, v1.14.144, D-248): `huntrun --why` (+ `--seed=k`). Cause: B-123, a foe on the core is unbeamable
   (half of Shoal / Kiln Surge contacts are pins); its fix drops Surge's hunter cost out of band, so it is split out.
-- ~~**S-79d1b**~~ built (Build 205, v1.14.146, D-250): B-123 fixed; `HUNTER_TIER_MAX` 3, `PINCER_DMG` 9: pooled 10.1 / 10.5 %
-  (0.955), Decoy 1.054, Feint ok. Weave Surge saving now −24.9 % (Q-052, Design 207); Deep Surge floor thin (0.5 %).
+- **S-79d1b** B-123 fix + Surge retune: measured, not merged (Build 205, D-250). Fixed for every foe it breaks the Lens and
+  Burrower gates; fixed for hunters only, with tier cap 3 + Pincer 9, the 16-seed hunter gate passes but the 8-seed Deep
+  Surge floor fails (−1.7…−6.3 %) under every knob. Design 207 (Q-053) re-specs it.
 - **S-79d2** the Weave bounds join smoke on the hunter gate run, once Q-052 (Design 207) brings Surge's saving in band. **M20 done → v1.15.**
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 

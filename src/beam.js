@@ -40,8 +40,8 @@ export function castBeam(game, dt) {
     let dist = hit ? hit.dist : range, best = null;
     for (const e of beamFoes(game)) { // Glitches (and S-32 bolts) along the ray, if closer than the wall
       if (e.fade !== undefined) continue; // a Glitch that gave up can't be targeted (S-6)
-      const ex = e.x - ox, ey = e.y - oy, t0 = ex * dx + ey * dy, t = Math.max(0, t0);
-      if (t0 < -NOSE || t > dist) continue; // B-123: a foe on the core (behind the nose, ahead of the centre) is hit at the nose
+      const ex = e.x - ox, ey = e.y - oy, t = ex * dx + ey * dy;
+      if (t < 0 || t > dist) continue;
       if (Math.abs(ex * dy - ey * dx) < e.r + 4 && (!best || t < best.t)) best = { e, t };
     }
     const ray = { ox, oy, ex: 0, ey: 0, target: null, enemy: null };
@@ -137,8 +137,8 @@ function pulseFoe(game, ox, oy, dx, dy, range) {
   let foe = null;
   for (const e of beamFoes(game)) {
     if (e.fade !== undefined) continue;
-    const ex = e.x - ox, ey = e.y - oy, t0 = ex * dx + ey * dy, t = Math.max(0, t0);
-    if (t0 < -NOSE || t > range || Math.abs(ex * dy - ey * dx) >= e.r + 4) continue; // B-123
+    const ex = e.x - ox, ey = e.y - oy, t = ex * dx + ey * dy;
+    if (t < 0 || t > range || Math.abs(ex * dy - ey * dx) >= e.r + 4) continue;
     if (!foe || t < foe.t) foe = { e, t };
   }
   return foe;

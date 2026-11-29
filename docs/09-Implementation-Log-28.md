@@ -29,12 +29,13 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
   value. Too little: value checks on measure tools (second case after B-118's kill count, D-232): D-249 makes it a rule.
   Too much: none seen.
 
-## Session 205 — Build: S-79d1b B-123 fixed, Surge hunter cost back in band (v1.14.146, D-250)
-- **B-123** (fixed): `castBeam` / `pulseFoe` skip a foe only when t < −NOSE and hit at t = max(0, t). `beam.cjs` check
-  (foe 1 / 6 px ahead takes Focus + a full Pulse, 14 px behind takes neither) fails on v1.14.145, passes after.
-- Try-list (`huntrun --no-echo --decoy --feint --weave --seeds=16`, 4 runs in parallel, ~6 min each, 16 tries): with the
-  fix only, pooled 10.1 / 5.7 % (1.78). Single knobs all failed (D-250 lists them); `HUNTER_TIER_MAX` 3 + `PINCER_DMG` 9
-  passes cost (0.955), floor, ceiling, Decoy (1.054) and Feint. Runs are deterministic (Drift rows identical in every try).
-- Observed: Deep Surge's cost moves −2.4…+1.6 % with any knob, Tracer damage included (chaos, not a trend): the Deep
-  floor is a knife-edge (Q-052). The Weave line got worse: Surge saving −24.9 % (was −2 % before the fix).
-- Workflow: copying `src tools tests` into scratch dirs ran 4 knob tries at once on 4 cores; worth keeping for tuning.
+## Session 205 — Build: S-79d1b measured, not merged (v1.14.146, D-250)
+- Fix for B-123 written with a `beam.cjs` check (fails on v1.14.145, passes with it). Full smoke with it + tier cap 3 +
+  Pincer 9: 793/797, FAILs Lens (S-64), Burrower (S-53), Deep 8-seed floor (S-74b2a) (and VERSION, mid-edit).
+- Attribution runs (main vs fix only): Lens and Burrower pass on main, fail with the fix for all foes, pass with it for
+  hunters only. The 16-seed hunter rows are the same either way (only hunters are beamed there).
+- Try-list: 16 knob tries on the 16-seed run (4 in parallel in scratch copies, ~6 min each), 7 on the 8-seed Deep run;
+  every Deep try is negative (D-250). Runs are deterministic (Drift rows identical across tries); Deep Surge swings
+  −6…+2 % with any knob, Tracer damage included. B-123 stays open; Q-053 for Design 207.
+- Workflow: too little: S-79d1b's spec named one gate run; the smoke runs four hunter / Surge gates. A retune spec should
+  list every gate its change reaches (here: Lens, Burrower, Deep 8-seed, the 16-seed run). Noted for Design 207.
