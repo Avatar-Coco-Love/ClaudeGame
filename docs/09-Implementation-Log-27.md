@@ -13,3 +13,17 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
 - First test draft put the wall 5 cells out, past the ray's reach, so lays landed at full range; wall moved to 3 cells.
   A cell 6 cells from the Nexus centre sits on the ring + 1 line (6.5 cells): the check uses 5.
 - No save change: woven cells are not in the save (they load as open; checked).
+
+## Session 197 — Design: play-test the Weave, S-79b revised (v1.14.138, D-241)
+- Node play-test (scratch script, not shipped): 10 seeds × Veil / Deep × both modes, a Tracer toward a core at the end
+  of a dug tunnel, with and without a Weave hold when it is ≤ 8 cells. Drift and Surge gave identical rows. Arrival
+  unchanged in most trials; in the rest the hunter vanished within 0.6 s of the lay. Browser (1280 × 800, Surge): one
+  woven cell 3 cells back in a dug tunnel; the Tracer was gone before the first poll at 0.5 s. Screenshot viewed: the
+  lattice reads as a closed door in the tunnel, the hold kept 9 ◆.
+- **B-120** (open, S-79b): a woven seal drops the hunter off its field (−1) and it fades at once: 1 ◆ deletes a hunter.
+- **B-121** (open, S-79b): the first lay of a hold uses the core's old facing (it turns at 18 / s): seen at (172,125)
+  while aiming west from (174,128).
+- Dug radial tunnels often break into another cave, so "weave the cell behind you" rarely seals; S-79c's bot now
+  weaves on the line of sight. Checked, no change needed: Feint read, Decoy sight, Echo (mines ore only), light and
+  collision all treat woven as solid (`w.solid`). The Burrower's dig set skips woven cells (it stops at them).
+- Q-050 resolved by D-241 (waiting is the delay; nothing breaks a woven cell but the beam).
