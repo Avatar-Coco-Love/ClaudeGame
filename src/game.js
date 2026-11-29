@@ -28,6 +28,7 @@ import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
 import { loadDecoys, updateDecoys, refillDecoys } from './decoy.js';
+import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
@@ -89,6 +90,7 @@ export class Game {
       angle: -Math.PI / 2, invuln: 0, hurtFlash: 0, // integrity: set from the hull stat below
     };
     this.beam = { on: false, ex: 0, ey: 0, target: null, enemy: null, rays: [], charge: 0, recover: 0, flash: 0, flashMax: 1, flashLine: null, facetLatch: null, midEnemy: false }; // S-14: Pulse state
+    this.weave = emptyWeave(); // S-79a: live woven cells + the lay clock (weave.js; never saved)
     this.echo = null; // S-42: the live Echo (echo.js) once research.echo; never saved
     this.echoOrder = 'gather'; // S-43: 'gather' | 'guard' | 'auto' (S-69: Mine / Defend / Auto; saved; buying the Echo sets 'auto')
     this.echoLevels = validEchoLevels(); // S-70: Focus / Volley / Tether 0…2 (echolevels.js; saved)
@@ -259,6 +261,7 @@ export class Game {
     updateBosses(this, dt); // S-60a: the boss core's flare (S-60b: awake in Surge, embers)
     updateBurrower(this, dt); // S-53: after the beam, so a kill on its last surfaced frame pays
     updateSwarm(this, dt); // S-54: after the beam, so a mote beamed this frame pays before it touches anything
+    updateWeave(this, dt); // S-79a: woven cells age and open
     updateDecoys(this, dt); // S-77a: a held Decoy's clock, before the hunters steer
     updateHunters(this, dt); // S-72: both modes, after the beam (a kill this frame pays first)
     updateEcho(this, dt); // S-42: after the beam, so it knows whether the core is mining
@@ -297,6 +300,7 @@ export class Game {
     const was = b.on;
     const held = !!(intent.fire && intent.aim);
     b.target = null; b.enemy = null; b.rays = [];
+    if (!held) { this.weave.tick = 0; this.weave.told = false; } // S-79a: a new hold lays at once and may hint once
     b.flash = Math.max(0, b.flash - dt);
     if (overheated(this)) { // S-48a: the intent stays on; the realized beam (and a Pulse charge) is off until it cools
       b.on = false; b.charge = 0; this.audio.beam(false); this.facetAim = null;
@@ -312,6 +316,7 @@ export class Game {
     if (b.on && !was) this.audio.beamStart();
     this.audio.beam(b.on);
     if (!b.on) { this.facetAim = null; return; }
+    if (BEAM_MODES[this.beamMode].weave) { this.facetAim = null; castWeave(this, dt); return; } // S-79a: lays rock, mines nothing
     castBeam(this, dt);
     updateFacetAim(this, dt, b.target, !!b.midEnemy); // S-28 (D-080): the centre ray's cell only; B-044: a Glitch on it keeps the latch
     this.audio.beamContact(!!(b.target || b.enemy));
@@ -328,6 +333,7 @@ export class Game {
 
   // `crack`: broken by S-47b brittle glass, so it yields and sounds as normal but cracks nothing (no chains, D-128).
   onCellBroken(x, y, type, crack = false) {
+    if (type === T.WOVEN) { wovenBroken(this, x, y); return; } // S-79a: no yield, not mined
     this.stats.mined++;
     const cx = (x + 0.5) * CELL, cy = (y + 0.5) * CELL;
     this.burst(cx, cy, type === T.ROCK ? 8 : 16, this.world.look(x, y, type).edge, 150);

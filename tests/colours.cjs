@@ -81,7 +81,12 @@ function groups() {
   const feint = rgbOf('FEINT') && { id: 'feint', c: rgbOf('FEINT'), shape: 'cell' };
   const kin = ['TRACER', 'PINCER', 'DECOY', 'WARD'].filter(rgbOf).map(k => ({ id: k.toLowerCase(), c: rgbOf(k), shape: 'cell' }));
   if (feint) for (const o of kin) pairs.push([feint, o]);
-  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0 } };
+  // S-79a: the woven lattice vs every ring's rock / dense edge it is laid against (colour alone; its diagonals aside).
+  const woven = rgbOf('WEAVE') && { id: 'woven', c: rgbOf('WEAVE'), shape: 'cell' }, walls = [];
+  for (const m of src.matchAll(/name: '(\w+)',\s+r0:.*?rockEdge: '(#[0-9a-f]{6})'.*?denseEdge: '(#[0-9a-f]{6})'/g))
+    walls.push({ id: `${m[1]} rock`, c: m[2], shape: 'cell' }, { id: `${m[1]} dense`, c: m[3], shape: 'cell' });
+  if (woven) for (const o of walls) pairs.push([woven, o]);
+  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0 } };
 }
 
 function run() {
@@ -90,6 +95,7 @@ function run() {
     ok: counts.anomaly === 3 && counts.res === 5 && counts.glitch === 4 && counts.ring === 4 && counts.pip === 7, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the Decoy (S-77a) and the Ward, Tracer and Pincer it must read apart from', ok: counts.decoy === 3, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the Feint (S-78a) and the Tracer, Pincer, Decoy and Ward it must read apart from', ok: counts.feint === 4, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the woven lattice (S-79a) and the 10 ring edges it must read apart from', ok: counts.woven === 10, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',
     ok: !missing.length, detail: missing.join(', ') });

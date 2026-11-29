@@ -8,7 +8,7 @@ Debt lives in `04-Roadmap-4.md`.
   a lured Feint still reads, `DECOY_HOLD_S` 3.
 
 ## M20 — The Weave: the beam lays short-lived rock (D-237, `07-Build-Specs-24.md`) → v1.15
-- **S-79a** Research `weave` ● 45: a beam mode that lays `T.WOVEN` cells (1 ◆ carried each, 45 s, ≤ 24, unsaved, not in the Nexus ring).
+- ~~**S-79a**~~ built (Build 196, v1.14.137, D-240). Research `weave` ● 45: a beam mode that lays `T.WOVEN` cells (1 ◆ carried each, 45 s, ≤ 24, unsaved, not in the Nexus ring).
 - **S-79b** Hunters meet it: a woven channel pins a Feint, fields re-route, Decoy sight blocked (checks, little code).
 - **S-79c** `huntrun --weave` report: saving per mode, ratio 0.8–1.25, floor > 0, at 16 seeds.
 - **S-79d** the Weave bounds join smoke on the hunter gate run. **M20 done → v1.15.**

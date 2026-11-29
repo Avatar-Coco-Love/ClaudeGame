@@ -211,9 +211,9 @@ export class World {
 
   destroy(x, y) {
     const i = this.idx(x, y);
+    if (this.cells[i] !== T.WOVEN) this.broken[i] = 1; // S-79a: a woven cell opens to what was there (unsaved either way)
     this.cells[i] = T.EMPTY;
     this.damage[i] = 0;
-    this.broken[i] = 1;
     this.breaks++; // S-42: the Echo's field rebuilds when this changes
     this.markDirty(x, y);
     for (const fn of this.listeners) fn(x, y);
