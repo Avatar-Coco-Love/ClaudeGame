@@ -44,3 +44,21 @@ alternatives). D-241 on.
   verdict, not in smoke (S-79d). 16 seeds: Drift 20.2 %, Surge −2.0 % saving: out of band; Q-052 holds `WEAVE_LIFE_S` 45.
 - Rejected: tuning `WEAVE_LIFE_S` now (30 / 60 both miss Surge, 60 also cuts Drift to 8 %), dropping `WEAVE_COST` (1 ◆
   is the floor; 0 makes it free), a Surge-only bot rule (weave then beam the pinned hunter: a new skill, Design's call).
+
+## D-246 — Design 202: Q-052 narrowed: the Surge loss is Kiln's; S-79d splits into a probe and the gate
+- Measured (`huntrun --weave --no-echo`, 16 seeds; cost with / without the Weave): Shoal Surge 11.4 / 19.1 % (saves
+  40 %), Deep Surge −0.3 / 0.4 % (nothing to save), Kiln Surge 27.5 / 17.2 % (32 seeds: 36.5 / 22.9). Kiln Surge still
+  loses with `WEAVE_LIFE_S` 10 / 20 (31.6 / 23.5 %), Kiln heat off (26.0 / 15.6), the Feint slot off (41.6 / 27.6), cells
+  beside the line (29.6) or nearest the hunter (27.5). A bot that never beams through its own woven cell: Drift −35 %,
+  Surge −21 % (worse). Control, 2 cells laid behind the core: 20.5 / 22.9 (noise). No Pincer pairs: 16.2 / 10.8 (half
+  the loss). Kiln Surge with / without: gave up 101 / 88, reached 148 / 150, kills 224 / 242, more heal trips.
+- So the bounds stay (D-158's band, no weakening), and so do `WEAVE_LIFE_S` 45 and the bot rule. S-79d1 (Build) names
+  the Kiln Surge cause with a per-contact trace (fix if a bug, else data for Design 207); S-79d2 is the old S-79d gate.
+- Rejected: a Surge band of its own or a pool without Kiln (a pillar call made by dropping data), a shorter life (helps
+  Deep and Shoal, Kiln still loses), a weave-then-hold-fire bot rule (measured worse), more seeds as the fix (32 agree).
+
+## D-247 — Design 202: S-80 faceted rock specced (`07-Build-Specs-25.md`)
+- Facets are painted into the chunk cache (no per-frame cost), skipped on Low graphics and on bedrock, from a world-space
+  hash (no seed, no state), so chunk seams match and nothing is saved. The open-air neon edge stays on the cell edge.
+- Rejected: a jittered neon edge (D-243's note: the edge is where the core collides; ≤ 6 px off shows it touching air),
+  facets on Low (a repaint per mined cell is the cost there), a new facet hue (`colours.cjs` pairs stay as they are).
