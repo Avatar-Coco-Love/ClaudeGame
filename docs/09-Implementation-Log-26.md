@@ -54,3 +54,13 @@ Continues part 25 (`09-Implementation-Log-25.md`, near the 8 KB cap). Newest at 
   grid row under ♪ ≡ (portrait / tablet). Screenshots at 1280×720, 844×390, 568×320, 390×844 viewed: all actions in the
   top third, nothing overlaps. New `hudzone.cjs` fails on v1.14.132 (every touch viewport: buttons in the aim zone).
 - Observed: at 568×320 ◇ ❖ sit under the row 52 px above the core (pre-S-75 layout); clear of the core disc.
+
+## Session 193 — Design: Q-049 / Q-046 settled, S-78b2b respecced, M20 the Weave (v1.14.134, D-236, D-237)
+- Play-test: 390 × 844 touch, Surge, Deep, max build, 30 s (`?dev`): the D-235 top-right row reads clear; no hunter
+  spawned in 30 s, 1–4 Glitches. Screenshot viewed.
+- Measured `huntrun --no-echo --decoy --feint`, 16 seeds: 'live' cost FAIL 0.628; 'alt' cost 0.788 / decoy ratio 0.766
+  FAIL, feint bound ok. Uncommitted probes: 'alt' from the Shoal out (8 seeds: Drift kill FAIL), `TRACER_TAKE` 34 / 38 /
+  42 at 16 ('34': all but decoy pass). Numbers in D-236. `src/` restored after each probe (git diff clean).
+- Observed: at 8 seeds the hunter gate verdicts are seed luck both ways (D-231's FAIL, today's PASS). With Decoys, Surge
+  saving jumps 56 → 94 % once Feints spawn: a lured Feint never dashes (S-78a) — S-78b2b lets it.
+- Specced S-78b2b (`07-…-23`) and M20 S-79a…d (`07-…-24`, roadmap `04-…-6`), Q-050 (woven walls). No gameplay code.

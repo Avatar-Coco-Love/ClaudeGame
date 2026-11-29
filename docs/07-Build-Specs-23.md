@@ -54,6 +54,13 @@ One slice per PR (D-063), each usable end to end (D-139). M19 → v1.14 on the l
 - **Split (Build 188, D-231):** S-78b2a built the lunge at `FEINT_LUNGE` 0.35 and the pooled bound; S-78b2b ('alt'
   default) waits for Q-049: no lunge in 0.3–0.7 passed D-206 + D-218 with it at 8 seeds.
 
+## S-78b2b — The Feint in play: 'alt' default, 16-seed gate (Design 193, D-236; settles Q-049, Q-046)
+- One PR: `hunt.slot` default 'alt'; `TRACER_TAKE` 30 → 34; a lured Feint still reads the beam (tell + dash while
+  circling a Decoy; the lure holds); the D-206 / D-218 / D-234 run reads 16 seeds (`tracer.cjs`, `gates.cjs`).
+- Must pass at 16 seeds: cost band + floor + ceiling, decoy (saving ≥ 25 %, ratio 0.8–1.25, floor), feint bound. Decoy
+  out → `DECOY_HOLD_S` 3–5; still out → no gameplay change ships, sweep logged, Design 197 decides.
+- Smoke: the default slot spawns a Feint after a Tracer (fails on today's code); a lured Feint dashes from a ray on it.
+
 ## S-78c — Reading it: first-sight toast, map, Echo
 - First Feint seen (once per world, saved flag → next format, upgrade step: unseen): toast "A Feint reads your beam:
   pin it in a tunnel". Map legend (S-76) and minimap dot gain it. The Echo's Defend targets it like a Tracer (it does
