@@ -42,3 +42,17 @@ Continues part 26 (`09-Implementation-Log-26.md`). Newest at the bottom; read th
 - Prototyped facets in `paintChunk` (not merged): screenshot by the Nexus viewed, before and after; facets read as cut
   crystal, gems and neon edges stay on top. Chunk paint 1.2 → 2.7 ms (60 chunks, best of 3). No B-xxx.
 - Logged S-80 and the Gel (Q-051) in `04-Roadmap-6.md`. `05` oldest two entries archived word for word (8 KB cap).
+
+## Session 200 — Audit: B-122 the Weave buried placed items, 09 + 05 archive (v1.14.141, D-244)
+- No subagent tool: sweep in-session, newest code first (D-232): `weave.js`, `flow.js` `f.w`, the sealed branch in
+  `hunter.js`, `weaveseal.cjs`. No open debt carried twice (D-144).
+- **B-122** (fixed): `weaveRefusal` checked the core, foes, pickups and the Echo, but not placed items, so a hold laid
+  `T.WOVEN` on a Beacon / Relay / Heat Sink / Ward / Decoy cell (Crafting's rule: items sit on open floor). Now
+  'body'. New `weave.cjs` check fails on v1.14.140 (all 5 kinds woven), passes after.
+- Checked, no bug: a new world / cycle builds a new Game (fresh `weave`); a woven cell opened by a beam leaves `f.w`
+  built until the next field rebuild (it equals `f` then: harmless); `f.w` BFS ≈ 0.01 ms per build in node (81 × 81
+  open box), so no perf watch. Saves: woven cells keep the floor's `broken` bit, so a load reads them open.
+- D-238…D-243 match the code (D-243 is a roadmap note, not built). Archived 09 sessions 189–193 and 05
+  v1.12.118–120 word for word (`archive/`).
+- Workflow review: the bug was a refusal list that copied part of an older rule (Crafting's) instead of calling it.
+  Too little: reuse of the one "what occupies a cell" rule; noted, not a rule yet (first case). Too much: none seen.
