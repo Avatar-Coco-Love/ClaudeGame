@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.145 — 2026-11-29
+- No change in play. Health check: two fixes to the hunter test bot's trace (a lone hunter hitting twice no longer
+  counts as a pile-up; a one-seed trace no longer prints a pass / fail verdict).
+
 ## v1.14.144 — 2026-11-29
 - No change in play. The hunter test bot can now trace every hunter contact; it found that the beam misses a hunter
   sitting right on the core (fixed next, with the hunters' Surge balance).
@@ -89,20 +93,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.13.125 — 2026-11-28
 - With **Reduce motion** on, the Feint's white chevron now still shows before it darts aside: it is a still mark, and
   the only warning you get.
-
-## v1.13.124 — 2026-11-28
-- **The Feint** arrives: from the Deep out, the second hunter on your trail can be a violet diamond that reads your beam.
-  Point the beam at it and a white chevron flashes on one side, then it darts that way. In a 1-wide tunnel it has nowhere
-  to go: pin it there. Same Feint in Drift and Surge.
-
-## v1.13.123 — 2026-11-28
-- No change in play yet: the next enemy is chosen. **The Feint** will read your beam and sidestep it, in both modes;
-  pin it in a tunnel, sweep it with Wide or Arc, or let your Echo or a Decoy deal with it. Planned for v1.14.
-
-## v1.13.122 — 2026-11-28
-- **M18 done.** The Nexus wears your feats: each feat done lights a small white dot on a corner of the Nexus's outermost
-  ring, turning with it (one corner per feat, always the same one). A feat earned just now makes its corner flash.
-
-## v1.12.121 — 2026-11-28
-- The **Charted** feat now asks for 20 % of a new (large) world, down from 35 %, which was out of reach for most runs;
-  an older, smaller world asks for 40 %. Visiting only the Spires never earns it: open the vaults and find the lairs.

@@ -13,3 +13,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   landscape, D-238). Audit 184's `side()` / edge watch closed on numbers (carried twice; D-238), archived. Open: none new.
 - **Audit 200 leftovers** (sweep in-session: `weave.js`, `flow.js` `f.w`, `weaveseal.cjs`; fixed: B-122 the Weave laid
   on placed items, D-244). Open: none new.
+- **Audit 204 leftovers** (sweep in-session: `whytrace.mjs`, `huntrun --why / --seed`; fixed: B-124 stacked counted
+  a hunter's own re-hits, B-125 `--seed=k` means / verdict off one seed, D-249). Open: none new.

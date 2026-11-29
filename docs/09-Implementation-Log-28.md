@@ -14,3 +14,17 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
   waits for S-79d1b's Surge retune (spec in `07-Build-Specs-25.md`).
 - Smoke (`weave.cjs`): the S-79c gate run adds `--why`; its rows are checked (fails on the old tool).
 - Workflow: none changed.
+
+## Session 204 — Audit: B-124 / B-125 in the `--why` trace, 09 + 05 archive (v1.14.145, D-249)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `whytrace.mjs`, `huntrun --why / --seed`,
+  the surgebot `onTick` state, `weave.js` B-122. No open debt carried twice (D-144).
+- **B-124** (fixed): `whyTrace`'s `before` counted every contact in the 2 s before, the hunter's own re-hits included
+  (0.9 s apart), so one hunter pinned on the core read as "stacked"; same-frame pairs counted one way only. Now distinct
+  other hunters, this frame too. Session 203's "stacked" shares were high; D-248's beam-off read is unaffected.
+- **B-125** (fixed): `--seed=k` ran one seed but divided per-run means by `--seeds` (8) and printed a gate verdict
+  (old: "reach FAIL" off one seed); the Echo row still ran all 8. Now one run per row, "no verdict", k outside refused.
+- New `weave.cjs` checks (a fake game for the trace; `--seed=2` / `--seed=9` runs) fail on v1.14.144, pass after.
+- D-244…D-248 match the code (D-246 / D-247 design only). Archived 09 sessions 194–199, 05 v1.12.121–v1.13.124.
+- Workflow review: both bugs sat in a report tool whose smoke check matched the row's shape only (regex), never a
+  value. Too little: value checks on measure tools (second case after B-118's kill count, D-232): D-249 makes it a rule.
+  Too much: none seen.

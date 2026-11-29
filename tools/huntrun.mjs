@@ -49,6 +49,8 @@ const rings = arg('rings', 'deep,shoal,kiln').split(','), seeds = Number(arg('se
 const modes = arg('mode', 'drift,surge').split(','), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
 const DECOY = process.argv.includes('--decoy'), DECOY_SEE = 12; // S-77b: the Decoy run (see above)
 const ONLY = +arg('seed', 0); // S-79d1: one seed of the set, to trace it
+if (ONLY && !(ONLY >= 1 && ONLY <= seeds)) throw new Error(`--seed=${ONLY}: not one of the ${seeds} seeds`); // B-125
+const N = ONLY ? 1 : seeds; // B-125: runs per row (per-run means divide by this)
 const WHY = process.argv.includes('--why'); // S-79d1: per-contact trace rows for the plain and the Weave runs (whytrace.mjs)
 const WEAVE = process.argv.includes('--weave'), WEAVE_SEE = 8, WEAVE_BOT = 2; // S-79c: the Weave run (see above)
 const FEINT = process.argv.includes('--feint'), SLOT = arg('slot', 'alt'); // S-78b: the Feint measure; --slot=alt (B-117, D-229)
@@ -192,27 +194,27 @@ for (const ringKey of rings) {
     if (mode === 'surge') {
       const both = [...on, ...off], n = sum(both, r => r.trips), trip = n ? sum(both, r => r.healS) / n : tripAll;
       debt([...both, ...dec, ...tr, ...wv], trip); // the Decoy (and S-78b Tracer-slot) runs pay the same trip price (it is the ring's, measured without them)
-      note = `, hull debt: end hull with ${(sum(on, r => r.hull) / seeds).toFixed(2)} / without ${(sum(off, r => r.hull) / seeds).toFixed(2)}, trip ${trip.toFixed(0)} s (${n ? `${n} trips` : 'all rings'}), ` +
-        `owed with ${(sum(on, r => r.owed) / seeds).toFixed(0)} s / without ${(sum(off, r => r.owed) / seeds).toFixed(0)} s, cost before debt ${pct(sum(off, r => r.raw) / Math.max(1e-9, sum(on, r => r.raw)) - 1)}`;
+      note = `, hull debt: end hull with ${(sum(on, r => r.hull) / N).toFixed(2)} / without ${(sum(off, r => r.hull) / N).toFixed(2)}, trip ${trip.toFixed(0)} s (${n ? `${n} trips` : 'all rings'}), ` +
+        `owed with ${(sum(on, r => r.owed) / N).toFixed(0)} s / without ${(sum(off, r => r.owed) / N).toFixed(0)} s, cost before debt ${pct(sum(off, r => r.raw) / Math.max(1e-9, sum(on, r => r.raw)) - 1)}`;
     }
     for (const [i, a] of on.entries()) if (V) console.log(JSON.stringify({ seed: (i + 1) * 7919, ring: ringKey, mode, on: { haul: a.haul, hull: a.hull, trips: a.trips, deaths: a.deaths, hunt: a.hunt }, off: { haul: off[i].haul, hull: off[i].hull, deaths: off[i].deaths } }));
     cost[ringKey][mode] = sum(off, r => r.haul) / Math.max(1e-9, sum(on, r => r.haul)) - 1;
     pool[mode] = pool[mode] || { on: 0, off: 0 }; pool[mode].on += sum(on, r => r.haul); pool[mode].off += sum(off, r => r.haul);
     for (const k in tot) tot[k] += sum(on, r => r[k]);
-    console.log(`${ringKey} ${mode}: time cost ${pct(cost[ringKey][mode])} (◆-eq/min with ${(sum(on, r => r.haul) / seeds / minutes).toFixed(1)}, without ${(sum(off, r => r.haul) / seeds / minutes).toFixed(1)}), ` +
+    console.log(`${ringKey} ${mode}: time cost ${pct(cost[ringKey][mode])} (◆-eq/min with ${(sum(on, r => r.haul) / N / minutes).toFixed(1)}, without ${(sum(off, r => r.haul) / N / minutes).toFixed(1)}), ` +
       `hunters ${sum(on, r => r.hunt.spawned)} (pairs ${sum(on, r => r.hunt.pairs)}), reached ${sum(on, r => r.hunt.reached)}, gave up ${sum(on, r => r.hunt.gaveUp)}, kills ${sum(on, r => r.hunt.kills)}, taken ${sum(on, r => r.hunt.taken)}, ` +
       `Tracers met ${sum(on, r => r.met)}/${sum(on, r => r.tracers)} (ghost Glitch ${sum(on, r => r.ghost)}), ends ${ends(on)}, deaths with ${sum(on, r => r.deaths)} / without ${sum(off, r => r.deaths)}, stuck ${sum(on, r => r.stuck) + sum(off, r => r.stuck)}${note}`);
     if (DECOY) { // S-77b: the same seeds with Decoys (S-77b2: no per-use price)
       const used = sum(dec, r => r.used), cd = sum(off, r => r.haul) / Math.max(1e-9, sum(dec, r => r.haul)) - 1;
       dpool[mode] = (dpool[mode] || 0) + sum(dec, r => r.haul);
-      console.log(`${ringKey} ${mode} + Decoys: time cost ${pct(cd)} (without Decoys ${pct(cost[ringKey][mode])}), Decoys used ${used} (${(used / seeds).toFixed(1)}/run), ` +
+      console.log(`${ringKey} ${mode} + Decoys: time cost ${pct(cd)} (without Decoys ${pct(cost[ringKey][mode])}), Decoys used ${used} (${(used / N).toFixed(1)}/run), ` +
         `lured ${(sum(dec, r => r.lured) / Math.max(1, used)).toFixed(1)} hunter-s per Decoy, ` +
         `taken ${sum(dec, r => r.hunt.taken)} (without ${sum(on, r => r.hunt.taken)}), deaths ${sum(dec, r => r.deaths)}`);
     }
     if (WEAVE) { // S-79c: the same seeds with the bot weaving at each hunter's first sight
       const cw = sum(off, r => r.haul) / Math.max(1e-9, sum(wv, r => r.haul)) - 1, laid = sum(wv, r => r.laid);
       const wp = wpool[mode] || (wpool[mode] = { haul: 0, sealed: 0, met: 0 }); wp.haul += sum(wv, r => r.haul); wp.sealed += sum(wv, r => r.sealed); wp.met += sum(wv, r => r.sealedMet);
-      console.log(`${ringKey} ${mode} + Weave: time cost ${pct(cw)} (without the Weave ${pct(cost[ringKey][mode])}), cells laid ${laid} (${(laid / seeds).toFixed(1)}/run), ` +
+      console.log(`${ringKey} ${mode} + Weave: time cost ${pct(cw)} (without the Weave ${pct(cost[ringKey][mode])}), cells laid ${laid} (${(laid / N).toFixed(1)}/run), ` +
         `◆ spent ${laid * WEAVE_COST}, hunters ${sum(wv, r => r.hunt.spawned)}, sealed ${sum(wv, r => r.sealed)} (later reached the core ${sum(wv, r => r.sealedMet)}), ` +
         `taken ${sum(wv, r => r.hunt.taken)} (without ${sum(on, r => r.hunt.taken)}), deaths ${sum(wv, r => r.deaths)}`);
     }
@@ -235,7 +237,7 @@ for (const ringKey of rings) {
         ['wide', 'arc'].map(b => { const rows = fb[b], x = kr(rows, 'feint'), y = kr(rows, 'tracer'); return `; ${b}: Feint ${pct(x.rate)} of ${x.n} vs Tracer ${pct(y.rate)}, dashes ${sum(rows, r => r.hunt.dashes)}`; }).join(''));
     }
     if (ECHO) { // S-74b: the same seeds with hunters on and an Auto Echo along (reported, not gated; no hull debt)
-      const ec = []; for (let k = 1; k <= seeds; k++) ec.push(run(k * 7919, mode, ringKey, true, true));
+      const ec = []; for (let k = 1; k <= seeds; k++) if (!ONLY || k === ONLY) ec.push(run(k * 7919, mode, ringKey, true, true));
       console.log(`${ringKey} ${mode} + Auto Echo: time cost ${pct(sum(off, r => r.raw) / Math.max(1e-9, sum(ec, r => r.haul)) - 1)}, ` +
         `Defend share ${(100 * sum(ec, r => r.defend) / Math.max(1, sum(ec, r => r.ticks))).toFixed(1)} % (report)`);
     }
@@ -293,5 +295,5 @@ if (FEINT) { // S-78b2 (D-230): pooled per mode; a mode with no Feint spawned ha
     return `${m} Feint ${pct(fr)} of ${p.fn} vs Tracer ${pct(tr)} of ${p.tn} ${v === null ? 'n/a (no Feint)' : v ? 'ok' : 'FAIL'}`; });
   console.log(`feint (${rings.join(' + ')}): pooled kill rate > 0 and ≤ the Tracer's + ${pct(FEINT_KILL_SLACK)}: ${parts.join('; ')}; slot rule ${SLOT} (S-78b2, D-230)`);
 }
-if (seeds < GATE_SEEDS) console.log(`gate: no verdict (${seeds} seeds < ${GATE_SEEDS}, B-092)`);
+if (N < GATE_SEEDS) console.log(`gate: no verdict (${N} seeds < ${GATE_SEEDS}, B-092${ONLY ? `; --seed=${ONLY}, B-125` : ''})`);
 else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}${feintPass === null ? '' : `; feint ${feintPass} (S-78d, D-234)`}${weavePass === null ? '' : `; weave ${weavePass ? 'PASS' : 'FAIL'} (S-79c report)`}`);
