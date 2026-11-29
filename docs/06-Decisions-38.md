@@ -48,3 +48,25 @@ alternatives). D-249 on.
   so they read apart from rock; faceted, the Spire core's fill rose 52 → 159 and its hexagon lost the S-19 contrast.
 - Rejected: a multi-rect clip or composite modes (measured slower), facets only in the top colour (the spec gives each
   cell its own colour), a fixed 3 ms check (load-flaky beside the gates), fewer alpha levels (no gain measured: 1 fill or 8 cost the same; area is the cost).
+
+## D-253 — Q-053 / Q-052: the Deep's 8-seed floor reads noise; S-79d1b2 retunes on a 32-seed read (Design 208)
+- Measured (Deep, `--no-echo`, 32 seeds, per seed `--v`): main Surge cost 0.6 % (sd 11 % a seed; 8-seed blocks
+  +3.2 / +0.2 / +1.2 / −1.7 %), main Drift 3.8 % (sd 16 %; one block −0.6 %), hunter-only fix + tier 3 + Pincer 9
+  −0.4 % (sd 8 %; seeds 1–8 −3.0, 9–16 +2.1), the same with kill loot 0 +0.9 %. A standard error at 8 seeds is 3–5 %.
+- So (Q-053): hunters do not raise the Deep Surge haul; they cost about nothing there, and the floor's sign at 8 seeds is
+  a draw: main passes seeds 1–8 by luck. Every D-250 Deep try (−1.7…−6.3 %) sits inside that noise. The real gap is the
+  Deep Surge hunter cost itself (it was near 0 before the fix too; B-123's pins carried Shoal and Kiln, not the Deep).
+- S-79d1b2 (`07-…-26`): hunter-only fix, tier 3 + Pincer 9, then knobs read at 32 seeds until Deep Surge ≥ 4 % (2 SE),
+  then the 16-seed gate run and full smoke; every gate it reaches is named. huntrun prints sd and ± per row (report).
+- Q-052: the Kiln Surge loss was B-123's pins (D-248); what is left is S-79d2's 32-seed read and one-knob list. Both
+  questions close; nothing is loosened. Rejected: moving the Deep floor to 16 / 32 seeds now (the check stays as
+  written; a retune must pass it honestly), loot 0 (+1.3 points, inside the noise), a Deep-only hunter rule (games the
+  gate), more 8-seed tries (they read noise).
+
+## D-254 — The Guide and map zoom specced (S-81, S-82; owner, session 207)
+- Guide: a dialog from the title screen (≡ reaches it in game), one card per function button with the live key, Drift /
+  Surge as equals, resources as the HUD shows them; locked buttons dim, "Unlocks later". Read when wanted, never forced.
+- Map: zoom 160 → 32 cells (pinch / wheel), drag pans, ⌖ resets; a tap closes, a drag or pinch never does; reset on open.
+- Rejected: a forced tutorial or first-time labels now (owner: "not always on"), a bigger map canvas instead of zoom
+  (a new 256 world's explored blob is ~30 px of 358), saving the zoom (one more save field for little), zooming the HUD
+  minimap (it is the aim corner, D-252).

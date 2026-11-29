@@ -40,6 +40,16 @@ Continues `09-Implementation-Log-27.md` (near the 8 KB cap). Newest last.
 - Workflow: too little: S-79d1b's spec named one gate run; the smoke runs four hunter / Surge gates. A retune spec should
   list every gate its change reaches (here: Lens, Burrower, Deep 8-seed, the 16-seed run). Noted for Design 207.
 
+## Session 208 — Design: Q-053 / Q-052 closed, S-79d1b2 / S-81 / S-82 specced (v1.14.149, D-253 / D-254)
+- Measured Deep `huntrun --no-echo --seeds=32 --v` per seed (scratch copies, ~2 min each): main Surge 0.6 % (sd 11 %),
+  main Drift 3.8 % (sd 16 %), hunter-only B-123 fix + tier 3 + Pincer 9 Surge −0.4 % (sd 8 %), + loot 0 +0.9 %. 8-seed
+  blocks swing ±3 % (Drift too: one block −0.6 %), so the Deep floor at 8 seeds is a draw; D-250's tries were noise.
+  The fix's seeds 1–16 Deep Surge rows read −0.5 % here (D-250 logged the 16-seed run's floor as passing: the build
+  re-reads it). Deep Surge hunters cost ~0 on main too: S-79d1b2 retunes on a 32-seed read (≥ 4 %, 2 SE).
+- Play-test (390 × 844, new 256 world, map open): 358 px map for 160 cells, the explored blob ~30 px: zoom, not size (S-82).
+- Docs: `02` trimmed under its cap (hunters line → new `08-…-3`); `07-…-26` new. Workflow: too little: a gate floor
+  without its noise; huntrun prints ± per row in S-79d1b2. Too much: 23 knob tries at 8 / 16 seeds before one 32-seed read.
+
 ## Session 207 — Inbox (owner chat): minimap swipe-through (v1.14.148, D-252)
 - Owner: a swipe from the minimap should aim (it blocked the right thumb, unlike the left HUD); only a tap opens the map;
   the map should zoom / pan; the top-left info "doesn't look quite right": wants mockups to pick from; a guide to the

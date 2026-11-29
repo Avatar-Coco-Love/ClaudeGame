@@ -14,19 +14,19 @@ Debt lives in `04-Roadmap-4.md`.
   worse), floor + sealed arrivals ok; `WEAVE_LIFE_S` 30 / 60 tried, neither in band (Q-052).
 - ~~**S-79d1**~~ built (Build 203, v1.14.144, D-248): `huntrun --why` (+ `--seed=k`). Cause: B-123, a foe on the core is unbeamable
   (half of Shoal / Kiln Surge contacts are pins); its fix drops Surge's hunter cost out of band, so it is split out.
-- **S-79d1b** B-123 fix + Surge retune: measured, not merged (Build 205, D-250). Fixed for every foe it breaks the Lens and
-  Burrower gates; fixed for hunters only, with tier cap 3 + Pincer 9, the 16-seed hunter gate passes but the 8-seed Deep
-  Surge floor fails (−1.7…−6.3 %) under every knob. Design 207 (Q-053) re-specs it.
-- **S-79d2** the Weave bounds join smoke on the hunter gate run, once Q-052 (Design 207) brings Surge's saving in band. **M20 done → v1.15.**
+- ~~**S-79d1b**~~ measured, not merged (Build 205, D-250); Design 208 (D-253): the Deep's 8-seed floor reads noise
+  (sd 8–16 % a seed). Replaced by **S-79d1b2** (`07-Build-Specs-26.md`): hunter-only fix, knobs read at 32 seeds until
+  Deep Surge costs ≥ 4 %, every gate named; huntrun prints ± per row.
+- **S-79d2** the Weave bounds join smoke on the hunter gate run, after a 32-seed Weave read (D-253 add-on). **M20 done → v1.15.**
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## Owner feedback, session 207 (D-252; the minimap swipe-through shipped). In this order, each ≤ 1 PR:
 - **HUD mockups** (top-left): a page with 4–5 variations at real phone size (compact icon row, thin cargo / integrity
   bars, a grouped card, minimal show-on-change, an arc around the core), each in Drift and Surge. The owner picks one
   (Q-054); it becomes a spec. No HUD code changes until then.
-- **Guide** in the menu: one card per function button (icon, name, what it does, its key) plus Drift / Surge and the
+- **Guide** in the menu (**S-81**, D-254): one card per function button (icon, name, what it does, its key) plus Drift / Surge and the
   resources. Read when wanted, never forced; optional first-time labels later.
-- **Map zoom + pan**: pinch / drag on touch, wheel / drag on desktop, a re-centre button; a tap after zoom or pan
+- **Map zoom + pan** (**S-82**, D-254): pinch / drag on touch, wheel / drag on desktop, a re-centre button; a tap after zoom or pan
   must not close the map by accident.
 
 ## After M20: owner ideas (session 199, D-243)
