@@ -24,11 +24,13 @@
   <canvas id="game"></canvas>
 
   <div id="hud" class="hidden">
-    <div class="panel top-left">
-      <div class="bank"><span class="shard">◆ <b id="bank-shard">0</b></span><span class="prism">▲ <b id="bank-prism">0</b></span><span class="lumen hidden">● <b id="bank-lumen">0</b></span><span class="tide hidden">≈ <b id="bank-tide">0</b></span><span class="calx hidden">⬟ <b id="bank-calx">0</b></span></div>
-      <div class="bar-row"><label>Cargo</label><div class="bar"><div id="cargo-fill"></div></div><span id="cargo-text">0/20</span></div>
+    <div class="panel top-left" id="hud-card"> <!-- S-83 (D-255): a card with ring gauges; quiet when nothing changes -->
+      <div class="bank"><span class="shard">◆ <b id="bank-shard">0</b><i class="delta" id="delta-shard"></i></span><span class="prism">▲ <b id="bank-prism">0</b><i class="delta" id="delta-prism"></i></span><span class="lumen hidden">● <b id="bank-lumen">0</b><i class="delta" id="delta-lumen"></i></span><span class="tide hidden">≈ <b id="bank-tide">0</b><i class="delta" id="delta-tide"></i></span><span class="calx hidden">⬟ <b id="bank-calx">0</b><i class="delta" id="delta-calx"></i></span></div>
+      <div class="gauges">
+        <div class="gauge" id="cargo-row" role="img" aria-label="Cargo"><div class="ring" id="cargo-fill"><span id="cargo-text">0</span></div><label>Cargo</label></div>
+        <div class="gauge hidden" id="integrity-row" role="img" aria-label="Hull"><div class="ring" id="integrity-fill"><span id="integrity-text">100</span></div><label>Hull</label></div>
+      </div>
       <div class="chips"><span id="echo-chip" class="chip echo hidden" style="--c:216,251,255"><span class="chip-glyph">◇</span><span class="chip-name" id="echo-name"> Mine</span></span><div id="buffs"></div></div>
-      <div class="bar-row hidden" id="integrity-row"><label>Integrity</label><div class="bar"><div id="integrity-fill"></div></div><span id="integrity-text">100</span></div>
     </div>
     <div class="top-right">
       <canvas id="minimap" width="140" height="140" title="Map (N)" aria-label="Open the map"></canvas>
@@ -93,6 +95,7 @@
       <div class="set-row"><span>Mute <kbd data-key="mute">M</kbd></span><button data-setting="muted" role="switch"></button></div>
       <div class="set-row"><span>Screen shake</span><button data-setting="shake" role="switch"></button></div>
       <div class="set-row"><span>Reduced motion<small>No shake, no glow pulses</small></span><button data-setting="reducedMotion" role="switch"></button></div>
+      <div class="set-row"><span>Always show HUD<small>Off: the top-left card fades when nothing changes</small></span><button data-setting="hudAlways" role="switch"></button></div>
       <div class="set-row"><span>Large text<small>All text ×1.2</small></span><button data-setting="largeText" role="switch"></button></div>
       <div class="set-row"><span>Graphics<small id="set-graphics-note">Auto lowers detail on slow devices</small></span><button id="set-graphics" class="set-cycle"></button></div>
       <div class="set-row" id="keys-row"><span>Keys<small>Rebind the keyboard</small></span><button id="keys-open">Edit</button></div>

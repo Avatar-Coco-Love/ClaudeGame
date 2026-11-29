@@ -10,7 +10,7 @@ const LEGACY_MUTED = 'lumencore.muted'; // pre-S-3 mute pref, folded in on first
 function defaults() {
   let reduced = false;
   try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* no matchMedia */ }
-  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, graphics: 'auto', keys: defaultKeys() };
+  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, graphics: 'auto', keys: defaultKeys() };
 }
 
 // Keep only known keys with the right types, so a damaged or hand-edited entry can't break the game.
@@ -25,6 +25,7 @@ function clean(s) {
     shake: typeof s.shake === 'boolean' ? s.shake : d.shake,
     reducedMotion: typeof s.reducedMotion === 'boolean' ? s.reducedMotion : d.reducedMotion,
     largeText: typeof s.largeText === 'boolean' ? s.largeText : d.largeText, // S-40: text ×1.2 (style.css --ts)
+    hudAlways: typeof s.hudAlways === 'boolean' ? s.hudAlways : d.hudAlways, // S-83: the HUD card never fades
     graphics: GRAPHICS.includes(s.graphics) ? s.graphics : d.graphics, // S-41: Auto / High / Low
     keys: cleanKeys(s.keys), // S-39: action -> KeyboardEvent.code; a bad entry falls back to its default
   };

@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.149';
+export const VERSION = '1.14.150';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -383,6 +383,9 @@ export const QUALITY_GAIN = 0.85;
 
 // S-44 (D-114): ambient music, synthesized (music.js). Bus gain = MUSIC_GAIN × settings.music / 100, under master.
 export const DEFAULT_MUSIC = 50;
+// S-83 (D-255): the top-left HUD card fades this long after its last change, unless pinned (hull at or under this share in Surge pins it).
+export const HUD_QUIET_S = 4;
+export const HUD_HULL_PIN = 0.5;
 export const MUSIC_GAIN = 0.5;
 export const MUSIC_ROOT_HZ = 146.83; // D3 in Hearth; drops RING_PITCH_STEP semitones per ring, like the beam hum
 export const MUSIC_SCALES = [[0, 2, 4, 7, 9], [0, 2, 3, 5, 7, 9, 10], [0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 6, 7, 9, 11], [0, 1, 3, 5, 7, 8, 10]]; // Hearth pentatonic / Veil dorian / Deep aeolian / Shoal lydian (S-47b) / Kiln phrygian (S-48a)
