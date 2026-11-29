@@ -2,7 +2,7 @@
 // Weave runs can be compared contact by contact. A contact is a hunter's re-hit clock jumping up (touch() resets it), seen
 // after each frame and, for a contact that ends the core, inside destabilize() before the hunter list is cleared (B-107).
 // Each contact keeps: the kind, seconds since the hunter was last `sealed` (null = never), hunters that touched in the
-// STACK_S before (itself not counted), hull taken (Surge: the frame's integrity drop split over its contacts; a lethal one
+// STACK_S before or in the same frame (distinct, itself not counted; B-124), hull taken (Surge: the frame's integrity drop split over its contacts; a lethal one
 // takes what was left), items taken (Drift), its hp share, whether the beam was on it (B-123), and the bot's state (heal retreat / fight / bank / mine) with the beam heat.
 import { GLITCH_HIT_CD_S } from '../src/config.js';
 
@@ -22,9 +22,10 @@ export function whyTrace() {
     if (!now.length) return;
     const p = g.player, drop = lethal ? Math.max(0, hull) : Math.max(0, (hull ?? p.integrity) - p.integrity);
     const items = g.hunt.taken - taken;
+    for (const e of now) if (!ids.has(e)) ids.set(e, ++n);
+    const near = [...out.filter(c => t - c.t <= STACK_S).map(c => c.id), ...now.map(e => ids.get(e))]; // B-124: other hunters, this frame too
     for (const e of now) {
-      const before = out.filter(c => t - c.t <= STACK_S).length;
-      if (!ids.has(e)) ids.set(e, ++n);
+      const before = new Set(near.filter(id => id !== ids.get(e))).size;
       out.push({ t, id: ids.get(e), kind: e.hunter, since: last.has(e) ? t - last.get(e) : null, before, hull: drop / now.length,
         items: items / now.length, lethal: !!lethal, hp: e.hp / e.maxHp, beamed: g.beam.enemy === e, ...state });
     }

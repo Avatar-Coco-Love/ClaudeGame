@@ -118,6 +118,28 @@ async function nodeChecks(check) {
   const why = out.split('\n').filter(l => /^deep (drift|surge) why (plain|Weave): contacts \d+, hull \d+ .*stacked .*after a seal .*beam off the toucher .*bot time .*cells mined \d+/.test(l));
   check('S-79d1 weave: huntrun --why prints plain + Weave contact rows for Drift and Surge and a haul row each',
     why.length === 4 && (out.match(/^deep (drift|surge) why haul: raw with \d+ \/ Weave \d+/gm) || []).length === 2, why.map(l => l.slice(0, 60)).join(' | ') || out.slice(-200));
+
+  // Audit 204, B-124: 'stacked' counts OTHER hunters touching in the 2 s before or in the same frame. One hunter re-hitting
+  // every 0.9 s is not a stack; two touching in one frame both are.
+  {
+  const { whyTrace } = await import('../tools/whytrace.mjs');
+  const { GLITCH_HIT_CD_S } = await import('../src/config.js');
+  const fake = hs => ({ hunters: hs, player: { integrity: 1 }, hunt: { taken: 0 }, beam: {}, stats: { mined: 0 }, destabilize() {} });
+  const mk = () => ({ hunter: 'tracer', hitCd: 0, hp: 1, maxHp: 1 });
+  const a = mk(), b = mk(), tr = whyTrace(), g1 = fake([a]);
+  tr.setup(g1);
+  for (let i = 0; i < 20; i++) { a.hitCd = Math.max(0, a.hitCd - 0.1); if (i === 2 || i === 11) a.hitCd = GLITCH_HIT_CD_S; tr.tick(g1, 0.1); }
+  const tr2 = whyTrace(), g2 = fake([a, b]); a.hitCd = 0; tr2.setup(g2); tr2.tick(g2, 0.1); a.hitCd = b.hitCd = GLITCH_HIT_CD_S; tr2.tick(g2, 0.1);
+  check('audit 204 B-124: whytrace "stacked" ignores a hunter\'s own re-hits and counts two hunters in one frame',
+    tr.out.length === 2 && tr.out.every(c => c.before === 0) && tr2.out.length === 2 && tr2.out.every(c => c.before === 1),
+    JSON.stringify([tr.out.map(c => c.before), tr2.out.map(c => c.before)]));
+  }
+
+  // Audit 204, B-125: --seed=k is one run per row, so no gate verdict (B-092), and a k outside the set is refused.
+  const one = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--mode=drift', '--no-echo', '--seed=2', '--minutes=1']);
+  const bad = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--seed=9']).then(() => 'ran', () => 'refused');
+  check('audit 204 B-125: huntrun --seed=k prints no gate verdict (one seed), --seed past --seeds is refused',
+    /^gate: no verdict \(1 seeds < 8, B-092; --seed=2, B-125\)/m.test(one) && bad === 'refused', `${(one.match(/^gate: .*/m) || ['—'])[0]} / ${bad}`);
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
