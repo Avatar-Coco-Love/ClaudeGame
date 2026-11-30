@@ -468,12 +468,13 @@ function applySettings() {
   document.body.classList.toggle('reduce-motion', settings.reducedMotion);
   document.documentElement.classList.toggle('text-large', settings.largeText); // S-40: --ts 1.2 in style.css
   quality.setMode(settings.graphics); renderer.setQuality(quality.level); // S-41
+  renderer.setFacets(settings.facets); // S-84 (D-256)
   $('set-graphics').textContent = { auto: 'Auto', high: 'High', low: 'Low' }[settings.graphics];
   $('mute-btn').textContent = settings.muted ? '♪̸' : '♪';
   $('set-volume').value = settings.volume;
   $('set-volume-val').textContent = settings.volume;
   $('set-music').value = settings.music; $('set-music-val').textContent = settings.music;
-  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText', 'hudAlways']) { // S-83: hudAlways
+  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText', 'hudAlways', 'facets']) { // S-83: hudAlways, S-84: facets
     const b = document.querySelector(`#settings [data-setting="${k}"]`);
     b.setAttribute('aria-checked', settings[k]); b.textContent = settings[k] ? 'On' : 'Off';
   }

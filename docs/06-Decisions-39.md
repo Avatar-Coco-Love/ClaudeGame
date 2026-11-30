@@ -15,3 +15,11 @@ alternatives). D-255 on.
 - Rejected: "+n" inline (5 kinds × 4 digits ran the card under ◎ ⟂ at 568×320) or as chips (a tall column in
   portrait); a dim instead of a fade (owner: "shows on change"); hiding hull until a hit (E: D shows it in Surge, and
   a hit wakes the card anyway); a new save field (it is a setting, not world state); Always show on by default.
+
+## D-256 — Settings → Faceted rock switch (owner idea, session 210; S-84)
+- Owner: "that faceted shader … an on/off option in the settings?". A switch `settings.facets` (default on, old
+  settings load on) in Settings; `renderer.facetsOn()` = switch on and graphics not Low (D-251 unchanged: Low never
+  facets). A change repaints every chunk once (`setFacets`). Settings only, no save change.
+- No subtitle on the row and rows 44 px under 600 px tall: eleven rows fit 320×568 with no scroll (531 / 531 px).
+- Rejected: a fourth Graphics step (mixes look with speed; Auto would have to pick it); a facet strength slider
+  (S-80 cut tuning knobs from the player); off by default (the owner picked the look in S-80).

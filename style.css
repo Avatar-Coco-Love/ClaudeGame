@@ -171,7 +171,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #settings .sheet { width: min(420px, 100%); }
 #settings-close { width: 40px; height: 40px; }
 .set-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid rgba(90,120,255,.15); }
-@media (max-height: 600px) { .set-row { min-height: 46px; } } /* S-83: the tenth row (Always show HUD) still fits 320×568 without a scroll */
+@media (max-height: 600px) { .set-row { min-height: 44px; } } /* S-83 / S-84: eleven rows (Always show HUD, Faceted rock) fit 320×568 without a scroll */
 .set-row > span { flex: 1; min-width: 0; } .set-row small { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); }
 .set-row input[type=range] { flex: 1.4; min-width: 0; height: 40px; accent-color: var(--cyan); }
 .set-row output { min-width: 3.2ch; flex: none; text-align: right; font-variant-numeric: tabular-nums; }

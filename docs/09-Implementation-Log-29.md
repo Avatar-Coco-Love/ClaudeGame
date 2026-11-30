@@ -17,3 +17,10 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - `hudcard.cjs` (4 checks) proven against the old HUD: no `window.__lumen.hudCard`, no `#hud-card` → all fail.
 - The tenth Settings row scrolled the sheet at 320×568 (550 > 534): rows are 46 px under 600 px tall (501 now).
 - Screenshots viewed: 568×320 (five kinds, "+120" each, Hull ring, Mine chip), 1280×800 shown (D) and quiet (gone).
+## Session 210 — Owner chat: Faceted rock switch (v1.14.151, D-256, S-84)
+- Owner asked for an on/off option for the S-80 facets: the task again (Audit moves to 211). `settings.facets`,
+  `renderer.setFacets` / `facetsOn()`; `setQuality` now clears chunks only when `facetsOn()` changes.
+- The eleventh row scrolled the sheet at 320×568 (552 px content in 536); no subtitle + 44 px rows: 531 / 531.
+- `facets.cjs`: the switch saves, survives a reload, paints facets-off pixels at High, on again paints facets (fails
+  on v1.14.150: no switch). The D-247 paint-time check failed once at 3.30 ms under load, passed on rerun (watch).
+- Screenshot viewed: Settings at 320×568, all eleven rows, no scroll.

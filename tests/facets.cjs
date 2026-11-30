@@ -77,6 +77,27 @@ async function browserChecks(browser, url, check, errors, shot) {
   // D-247's budget is 3 ms beside a 1.2 ms facets-off paint; a slower (loaded) machine scales it by its own off time.
   const cap = 3 * Math.max(1, r.msOff / 1.2);
   check('S-80 facets: chunk paint median ≤ 3 ms (D-247 budget, scaled by off / 1.2 ms when slower)', r.msOn <= cap, `on ${r.msOn.toFixed(2)} ms, off ${r.msOff.toFixed(2)} ms, cap ${cap.toFixed(2)}`);
+  // S-84 (D-256): Settings → Faceted rock. Clicking the switch off saves `facets: false`, the renderer's chunk then paints
+  // facets-off pixels at High; a reload keeps it off; on again paints facets.
+  const sw = () => pg.evaluate(async () => {
+    const { CHUNK } = await import('/src/config.js'), { paintChunk } = await import('/src/terrain.js');
+    const L = window.__lumen, w = L.game.world, R = L.renderer, cx = Math.floor(w.cx / CHUNK) + 3, cy = Math.floor(w.cy / CHUNK);
+    const hash = c => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i++) h = (Math.imul(h, 31) + d[i]) | 0; return h; };
+    const ref = on => { const c = document.createElement('canvas'); c.width = c.height = R.chunkPx; paintChunk(w, c, cx, cy, R.chunkK, on); return hash(c); };
+    R.setQuality(0); const b = document.querySelector('#settings [data-setting="facets"]');
+    return { saved: JSON.parse(localStorage.getItem('lumencore.settings.v1') || '{}').facets, label: b.textContent, got: hash(R.getChunk(cx, cy)), on: ref(true), off: ref(false) };
+  });
+  const s0 = await sw();
+  await pg.evaluate(() => document.querySelector('#settings [data-setting="facets"]').click());
+  const s1 = await sw();
+  await pg.reload(); await pg.waitForTimeout(200); await newWorld(pg); await pg.waitForTimeout(300);
+  const s2 = await sw();
+  await pg.evaluate(() => document.querySelector('#settings [data-setting="facets"]').click());
+  const s3 = await sw();
+  check('S-84 Faceted rock switch: on by default; off saves, survives a reload and paints flat rock at High; on again paints facets',
+    s0.got === s0.on && s0.label === 'On' && s1.saved === false && s1.got === s1.off && s1.label === 'Off'
+    && s2.saved === false && s2.got === s2.off && s3.saved === true && s3.got === s3.on && s0.on !== s0.off,
+    JSON.stringify({ s0, s1, s2, s3 }));
   if (shot) {
     for (const [name, d] of [['deep', 60], ['kiln', 110]]) {
       await pg.evaluate(d => { const L = window.__lumen; L.renderer.chunks.clear(); L.game.spawnTimer = 1e9; L.game.enemies = []; L.dev.teleport(d); }, d);
