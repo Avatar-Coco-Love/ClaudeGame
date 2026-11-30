@@ -35,3 +35,22 @@ alternatives). D-255 on.
 - Seen: hp × 1.5 raises the per-seed sd (11 → 15 %), so 4 % is ~1.5 SE, not the 2 SE the spec assumed (sd 8 %).
 - Rejected: shipping the 3.7 % stack (under the bar the spec set; Design decides the bar, not Build), more knobs
   past the list (D-253: one list, then Design), keeping the B-123 `beam.cjs` check alone (it fails without the fix).
+
+## D-258 — Q-053: the Deep Surge face is priced in hull near home; the floor reads "no face pays", not a sign (Design 212)
+- Read (no echo; Deep 32 / 64 seeds, full run 16): main Deep Surge 0.6 ± 2.0 % (32), 0.4 ± 3.3 (16; pooled Surge 12.7,
+  Drift 11.5, all gates pass). D-257's stack: Deep Surge 4.4 ± 1.8 at 64 seeds (2.4 SE), but the full run fails the
+  Drift ceiling (Shoal 23 %, Kiln 40 %), the Decoy band (0.787) and the Drift Feint bound. hp × 1.5 in Surge only:
+  Deep Surge +1.5 points, Kiln Surge 17 → 38 %, Drift / Surge 0.485 (FAIL). `--why` (8 seeds): 47 contacts, 614 hull,
+  end hull 0.69 vs 1.00, but a 15 s trip home: 7 s owed a run. Kill loot 0 moved nothing (D-253).
+- So: the Surge face costs hull, and hull costs a trip; the Deep is next to the Nexus, so its Surge time cost is ~0 by
+  geometry, not a tuning gap. Every ring-agnostic lever lifts Shoal / Kiln Surge 5–15× more than the Deep. No knob
+  reaches an honest 4 %, and a Deep-only rule games the gate (D-253). The 4 % bar is retired with the knob list.
+- The floor (D-200, "a free face fails") meant: hunters never pay you. Its 8-seed sign reads noise (D-253), so it
+  becomes "every face's cost > −2 SE" (no face is a net gain beyond noise) plus a power check where a sign is real:
+  each mode's pooled cost over the three rings ≥ 2 SE (16 seeds). Supersedes D-253's "the check stays as written".
+- S-79d1b3 (`07-…-27`) ships the hunter-only B-123 fix on D-250's base (tier 3, Pincer 9) under those checks; every
+  gate named (D-253 list). The bug is real: a Tracer parked on the core took 70 hull in 9 s, unbeamable (Design 212).
+- Rejected: shipping the stack (breaks 3 gates), Surge-only hp (band 0.485), a Surge cargo spill per hit (the
+  Attractor pulls it straight back, and it copies Drift's face), deleting the floor (no-pay still matters), a 64-seed
+  smoke floor (> 10 min, and main fails a sign test there too), leaving B-123 open (players meet it).
+- Reach at 32 seeds: main 79 % of 117 (< 80; the 8 / 16-seed gate passes), the stack 90 %. Q-055 (report, not gated).

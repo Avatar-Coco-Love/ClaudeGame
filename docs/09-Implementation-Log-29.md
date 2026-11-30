@@ -35,3 +35,13 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - At 32 seeds the base (tier 3, Pincer 9) reach line reads 74 % of 47 (< 80, FAIL); main's 8-seed smoke reach passes.
   Not a gate here, but Design 212 should read reach at 32 seeds too.
 - `huntrun` cost rows: `± se (sd a seed)` via `tools/huntstat.mjs`; `tracer.cjs` asserts it (known input + row shape).
+## Session 212 — Design: Q-053 closed, S-79d1b3 specced (v1.14.153, D-258)
+- Rebuilt Build 211's stack locally (fix + tier 3 + hp × 1.5 + Tracer 12 + Pincer 12; not committed). Deep 32 seeds:
+  Drift 3.8 → 11.3 %, Surge 3.7 ± 2.6; Deep Surge 64 seeds 4.4 ± 1.8. Full 16-seed run: Drift ceiling FAIL (Shoal 23,
+  Kiln 40), Decoy band 0.787 FAIL, Drift Feint FAIL; reach ok (93 %).
+- Same with hp × 1.5 in Surge only: Drift back in bounds, but Kiln Surge 17 → 38 %, pooled Drift / Surge 0.485 FAIL.
+- Main, full 16-seed run: all four gates PASS; Deep Surge 0.4 ± 3.3 %. Main Deep 32 seeds: Surge 0.6 ± 2.0, reach 79 %
+  of 117 (< 80, FAIL at 32; Q-055). `--why` Deep Surge 8 seeds: 47 contacts, 614 hull, owed 7 s a run (15 s trip).
+- Play-test (Playwright, 1280×800, Surge, Deep, max build, idle): a Tracer parked on the core (d 1 px), hidden under
+  it, took hull 280 → 210 in 9 s; Focus can't touch it (B-123 as a player meets it). Screenshot viewed.
+- Decision D-258: the Deep Surge face is ~0 by geometry; floor → "> −2 SE" + a pooled 2 SE power check; S-79d1b3.
