@@ -21,9 +21,7 @@ Debt lives in `04-Roadmap-4.md`.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## Owner feedback, session 207 (D-252; the minimap swipe-through shipped). In this order, each ≤ 1 PR:
-- **HUD mockups** (top-left): a page with 4–5 variations at real phone size (compact icon row, thin cargo / integrity
-  bars, a grouped card, minimal show-on-change, an arc around the core), each in Drift and Surge. The owner picks one
-  (Q-054); it becomes a spec. No HUD code changes until then.
+- ~~**HUD mockups**~~ owner picked D + E (Q-054, D-255): ~~**S-83** HUD card~~ built (session 209, v1.14.150).
 - **Guide** in the menu (**S-81**, D-254): one card per function button (icon, name, what it does, its key) plus Drift / Surge and the
   resources. Read when wanted, never forced; optional first-time labels later.
 - **Map zoom + pan** (**S-82**, D-254): pinch / drag on touch, wheel / drag on desktop, a re-centre button; a tap after zoom or pan

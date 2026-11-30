@@ -3,6 +3,7 @@ import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixC
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
+import { createHudCard } from './hudcard.js';
 import { burrowerRumble } from './burrower.js';
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
@@ -57,6 +58,7 @@ let lastHud = ''; // updateHud's change key (S-39: cleared when a key is rebound
 const quality = new Quality(); // S-41 (D-109): Settings → Graphics; Auto steps the renderer's level from frame time
 quality.skip1 = (window.devicePixelRatio || 1) <= 1; // audit 79: L1 is L0 on such a screen
 const settings = loadSettings(); // shared live object: Game reads shake/reducedMotion from it (S-3)
+const hudCard = createHudCard(settings); // S-83 (D-255): the top-left card
 $('version').textContent = 'v' + VERSION;
 applySettings();
 const keys = setupKeys({ settings, saveSettings, input, changed() { lastHud = ''; } }); // S-39: rebinding redraws the hint
@@ -98,6 +100,7 @@ function start(save, carry = null) {
   $('title').classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
+  hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
   toastQ.length = 0; toastTimer = 0; $('toast').classList.remove('show'); // a world's toasts never carry into the next
   paused = false;
   persist();
@@ -178,6 +181,7 @@ let nameTimer = 0; // S-75: on touch the beam mode's name shows 1 s below ⟂ (D
 function flashModeName() { const b = $('mode-btn'); b.classList.add('named'); clearTimeout(nameTimer); nameTimer = setTimeout(() => b.classList.remove('named'), 1000); }
 function updateHud() {
   const g = game;
+  hudCard.update(g, performance.now() / 1000, g.buffs.join() + orderLabel(g)); // S-83: gauges, "+n", quiet (every frame: the fade is timed)
   const cap = g.stat('cargo'), total = g.cargoTotal();
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
@@ -192,17 +196,11 @@ function updateHud() {
     $('bank-lumen').parentElement.classList.toggle('hidden', !lumenSeen);
     ['tide', 'calx'].forEach((k, i) => { $('bank-' + k).textContent = g.bank[k]; $('bank-' + k).parentElement.classList.toggle('hidden', !oreSeen[i]); });
     document.documentElement.classList.toggle('ores', oreSeen[0] || oreSeen[1]); // B-089 (audit 104): phones wrap the bank 3 + 2 (style.css)
-    $('cargo-text').textContent = `${total}/${cap}`;
-    $('cargo-fill').style.width = `${Math.min(100, total / cap * 100)}%`;
-    $('cargo-fill').classList.toggle('full', total >= cap);
     renderBuffs(g); // S-35
     const echo = !!g.research.echo, ol = orderLabel(g); // S-43: the order chip and ◇ show once the Echo is researched
     $('echo-chip').classList.toggle('hidden', !echo); $('echo-btn').classList.toggle('hidden', !echo);
     $('echo-name').textContent = ' ' + ol; $('echo-chip').title = `Echo order: ${ol} (${keys.K('echoOrder')} to switch)`;
     $('echo-btn').title = `Echo order: ${ol} (${keys.K('echoOrder')})`;
-    const hull = g.stat('hull');
-    $('integrity-fill').style.width = `${Math.max(0, g.player.integrity / hull * 100)}%`;
-    $('integrity-text').textContent = `${Math.max(0, Math.ceil(g.player.integrity))}/${hull}`;
     $('matrix-btn').classList.toggle('hidden', !g.inNexus());
     $('scan-btn').classList.toggle('hidden', !g.research.scanner); // S-11: shown once unlocked, dim while cooling down
     $('scan-btn').classList.toggle('cooling', !scanReady);
@@ -475,7 +473,7 @@ function applySettings() {
   $('set-volume').value = settings.volume;
   $('set-volume-val').textContent = settings.volume;
   $('set-music').value = settings.music; $('set-music-val').textContent = settings.music;
-  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText']) {
+  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText', 'hudAlways']) { // S-83: hudAlways
     const b = document.querySelector(`#settings [data-setting="${k}"]`);
     b.setAttribute('aria-checked', settings[k]); b.textContent = settings[k] ? 'On' : 'Off';
   }
@@ -554,4 +552,4 @@ const dev = createDev({ game: () => game, persist, modeChanged() {
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   if (panelOpen) renderPanel();
 } });
-window.__lumen = { get game() { return game; }, renderer, input, settings, audio, music, dev, quality, mapView }; // debug handle for tests + bots
+window.__lumen = { get game() { return game; }, renderer, input, settings, audio, music, dev, quality, mapView, hudCard }; // S-83: hudCard // debug handle for tests + bots

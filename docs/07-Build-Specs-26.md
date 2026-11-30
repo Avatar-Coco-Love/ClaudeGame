@@ -52,3 +52,9 @@ read below. S-81 and S-82 are the owner's session-207 asks (`04-Roadmap-6.md`), 
 - **Smoke (`mapzoom.cjs`):** a pinch out halves the window; a drag moves its centre and closes nothing; a tap closes;
   ⌖ resets; the window never leaves the world; wheel on desktop; reopen = default view. Fails on old code.
 - Cut: a saved zoom, zoom on the HUD minimap, map pins / notes.
+
+## S-83 — HUD card (D-255, Q-054; built in session 209)
+- Card: bank (2 columns desktop, 3 phones) | Cargo ring (cyan, amber full) + Hull ring (orange, Surge), chips under.
+- Quiet after `HUD_QUIET_S` with no change unless pinned (Always show, full, hull ≤ ½ in Surge, Nexus); "+n" badges.
+- Checks (`hudcard.cjs`): the rules on stub states, the live fade and wake, the setting saved, phones 568×320 /
+  844×390 / 390×844 with Large: five 4-digit kinds, "+120" each and the hull ring clear every button and the minimap.

@@ -16,15 +16,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #hud { position: fixed; inset: 0; pointer-events: none; }
 #hud button { pointer-events: auto; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; backdrop-filter: blur(4px); }
-.top-left { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); padding: 10px 12px; min-width: 210px; }
-.bank { display: flex; gap: 16px; font-size: calc(18px * var(--ts)); margin-bottom: 6px; text-shadow: 0 0 8px currentColor; }
+.top-left { position: absolute; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); padding: 8px 10px; border-radius: 12px; transition: opacity .6s; }
+/* S-83 (D-255): the card. Bank in two columns | ring gauges (cargo; hull in Surge), chips under; .quiet fades it out
+   HUD_QUIET_S after its last change (hudcard.js; pinned by Settings → Always show HUD, full cargo, low hull, the Nexus ring). */
+.top-left.quiet { opacity: 0; }
+.top-left { display: grid; grid-template-areas: "bank gauges" "chips chips"; grid-template-columns: auto auto; align-items: center; column-gap: 10px; }
+.bank { grid-area: bank; } .gauges { grid-area: gauges; } .chips { grid-area: chips; width: 0; min-width: 100%; } /* chips wrap inside the card, never widen it */
+
+.bank { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 14px; row-gap: 2px; font-size: calc(17px * var(--ts)); text-shadow: 0 0 8px currentColor; }
 .bank b { font-weight: 700; }
-.bar-row { display: flex; align-items: center; gap: 8px; font-size: calc(12px * var(--ts)); color: var(--dim); margin-top: 4px; }
-.bar-row label { width: calc(72px * var(--ts)); flex: none; white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; } /* B-035: INTEGRITY is 64 px (+ trailing letter-spacing: 70) */
-.bar-row span { width: calc(54px * var(--ts)); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-.bar { flex: 1; height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
-#cargo-fill { height: 100%; width: 0; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); transition: width .1s; }
-#cargo-fill.full { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+/* S-83: "+n" floats just above each count the last run of changes raised (no width taken; .rising makes room above) */
+.bank > span { position: relative; }
+.delta { position: absolute; right: 0; bottom: calc(100% - 5px); font-style: normal; font-weight: 700; font-size: calc(12px * var(--ts)); line-height: 1; text-shadow: none; white-space: nowrap; }
+.bank.rising { padding-top: calc(7px * var(--ts)); row-gap: calc(8px * var(--ts)); }
+.gauges { display: flex; gap: 8px; padding-left: 10px; border-left: 1px solid rgba(90,120,255,.35); }
+.gauge { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.gauge label { font-size: calc(12px * var(--ts)); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.ring { --p: 0; --rc: 46,242,255; width: calc(40px * var(--ts)); height: calc(40px * var(--ts)); border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(rgb(var(--rc)) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); box-shadow: 0 0 8px rgba(var(--rc), .4); }
+.ring span { width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; background: #080c20; display: grid; place-items: center;
+  font-size: calc(12px * var(--ts)); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+#cargo-fill.full { --rc: 255,210,61; } /* amber when full */
 #cargo-fill.bit { animation: bit .6s ease-out; } /* S-53c: a Burrower bite flashes the bar Calx lilac */
 @keyframes bit { 0%, 30% { background: rgb(200, 160, 255); box-shadow: 0 0 14px rgb(200, 160, 255); } }
 #cargo-fill.mote { animation: mote .5s ease-out; } /* S-54: a mote took an item: a mint flash */
@@ -33,12 +45,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* S-43: the Echo order chip leads the S-35 buff chips in one wrapping row */
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 #buffs { display: contents; }
-.chips:has(> .chip:not(.hidden)), .chips:has(#buffs > *) { margin-top: 5px; }
+.chips:has(> .chip:not(.hidden)), .chips:has(#buffs > *) { margin-top: 6px; }
 .chip { font-size: calc(12px * var(--ts)); padding: 1px 7px; border-radius: 9px; border: 1px solid rgb(var(--c)); color: rgb(var(--c)); box-shadow: 0 0 6px rgba(var(--c), .5); white-space: nowrap; }
 .chip.gone { animation: chip-gone .6s forwards; }
 @keyframes chip-gone { 0% { background: rgba(var(--c), .8); color: #fff; } 100% { opacity: 0; } }
 @media (max-width: 700px) { .chip:not(.echo) .chip-name { display: none; } } /* the order chip keeps its word: ◇ alone says nothing */
-#integrity-fill { height: 100%; width: 100%; background: #ff7a3d; box-shadow: 0 0 8px #ff7a3d; }
+/* Phones: one column, bank (three columns) / rings with their labels beside them (34 px) / chips: as wide as the old bank
+   panel and about as tall, so the landscape toast band and the portrait ◇ ❖ row stay clear (touch.cjs, hudcard.cjs). */
+@media (max-width: 480px), (pointer: coarse) {
+  .top-left { grid-template-areas: "bank" "gauges" "chips"; grid-template-columns: auto; row-gap: 4px; }
+  .top-left .bank { grid-template-columns: repeat(3, max-content); }
+  .top-left .gauges { border-left: 0; padding-left: 0; gap: 10px; }
+  .top-left .gauge { flex-direction: row; gap: 5px; }
+  .ring { width: 34px; height: 34px; } .ring span, .top-left .gauge label { font-size: 12px; } /* not scaled by Large, like the 15 px phone bank */
+  .top-left .chips:has(> .chip:not(.hidden)), .top-left .chips:has(#buffs > *) { margin-top: 0; }
+  .top-left .chips:not(:has(> .chip:not(.hidden))):not(:has(#buffs > *)) { display: none; }
+  .delta { font-size: 12px; } .bank.rising { padding-top: 5px; row-gap: 6px; }
+}
+#integrity-fill { --rc: 255,122,61; }
 .top-right { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 #minimap { width: 140px; height: 140px; border: 1px solid var(--line); border-radius: 10px; image-rendering: pixelated; pointer-events: none; } /* D-252: touches pass to the canvas (a swipe aims); input.js tells a tap */
 #mapview { position: fixed; inset: 0; z-index: 30; background: rgba(2,3,10,.82); display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; cursor: zoom-out; }
@@ -147,6 +171,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #settings .sheet { width: min(420px, 100%); }
 #settings-close { width: 40px; height: 40px; }
 .set-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid rgba(90,120,255,.15); }
+@media (max-height: 600px) { .set-row { min-height: 46px; } } /* S-83: the tenth row (Always show HUD) still fits 320×568 without a scroll */
 .set-row > span { flex: 1; min-width: 0; } .set-row small { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); }
 .set-row input[type=range] { flex: 1.4; min-width: 0; height: 40px; accent-color: var(--cyan); }
 .set-row output { min-width: 3.2ch; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
@@ -164,7 +189,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .controls { font-size: calc(12px * var(--ts)); color: var(--dim); margin-top: 16px; line-height: 1.6; }
 .foot { font-size: calc(11px * var(--ts)); /* S-40: the only 11 px text (title footer) */ color: #4d5680; margin-top: 10px; }
 @media (max-width: 480px) {
-  .top-left { min-width: 0; padding: 8px 10px; } .bank { font-size: 15px; } /* S-40: the phone bank stays 15 px at Large, so the panel fits */
+  .bank { font-size: 15px; } /* S-40: the phone bank stays 15 px at Large, so the panel fits */
   #minimap { width: 96px; height: 96px; }
   .sheet header { flex-wrap: wrap; row-gap: 6px; } #matrix-bank { order: 3; flex-basis: 100%; } /* B-031: ✕ stays on the sheet */
 }
@@ -178,7 +203,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* S-17 touch pass: under 380 px the hint wraps to at most 2 lines instead of an ellipsis. B-039 (S-27): an 8 px bank gap
    keeps a whole world's supply (2750◆ 1470▲ 141●) clear of the minimap at 320 px. (Audit 44: the two 380 px blocks merged.) */
 @media (max-width: 380px) {
-  .bank { gap: 8px; }
+  .bank { column-gap: 8px; }
   .sheet h2 { font-size: calc(15px * var(--ts)); letter-spacing: .06em; }
   #matrix-bank { gap: 8px; font-size: calc(14px * var(--ts)); }
   .sheet header { gap: 8px; }
@@ -221,7 +246,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
   #beacon-btn { right: 108px; }
   #call-btn { right: 246px; } /* S-63: left of ◇ */
   #echo-btn { position: absolute; top: 52px; right: 194px; } /* S-43: no room in the row at 568 px: under it, left of ✦ */
-  .top-left { min-width: 0; } .bank { font-size: 15px; gap: 10px; } /* S-40: not scaled by Large (already ≥ 15 px) */
+  .bank { font-size: 15px; column-gap: 10px; } /* S-40: not scaled by Large (already ≥ 15 px) */
 }
 /* Audit 54 (T1): on phones the toast keeps to a band no HUD control uses. At top 30% it covered ◎ ⟂ in the portrait column
    (320×568) and the minimap + ✦ by the landscape row (568×320). Portrait: just below the core (it sits ≤ 32 px from the
@@ -237,7 +262,6 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Audit 104 (B-089): with ≈ / ⬟ (S-49) the bank is up to five chips, which ran under the minimap (portrait) or ◎ ⟂ ◇
    (landscape). Phones lay it out 3 + 2, so the panel is as wide as the three-kind bank B-034 / B-039 pin, one row taller;
    the landscape toast moves down by that row. tests/touch.cjs checks both with the five kinds shown. */
-@media (max-width: 480px), (pointer: coarse) { .ores .bank { display: grid; grid-template-columns: repeat(3, max-content); row-gap: 2px; } }
 @media (max-width: 380px) { .ores .bank { column-gap: 6px; } .text-large .chip { padding: 1px 5px; } } /* the columns take their widest chip: 6 keeps ≥ 6 px to the minimap at 320; Large's Echo + 3 buff chips touched it (0 px) */
 @media (max-height: 480px) and (min-width: 701px) and (pointer: coarse) { .text-large .bank { font-size: 18px; } } /* audit 104: Large's 21.6 px bank ran under ◎ at 740×360 (any 4-digit bank); not scaled, like the 15 px ≤ 700 */
 @media (max-height: 480px) and (pointer: coarse) {

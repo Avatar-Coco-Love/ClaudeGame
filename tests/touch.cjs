@@ -98,13 +98,14 @@ async function browserChecks(browser, url, check, errors, shots) {
     const res = await pg.evaluate(() => {
       const over = [...document.querySelectorAll('#hud *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && e.clientWidth > 0)
         .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `${e.id || e.tagName}:${e.textContent.trim().slice(0, 12)} ${e.scrollWidth}>${e.clientWidth}`);
-      const into = [...document.querySelectorAll('.bar-row')].filter(r => r.offsetParent).map(r => {
+      const card = document.getElementById('hud-card').getBoundingClientRect(); // S-83: the gauges' labels stay inside the card
+      const into = [...document.querySelectorAll('.gauge')].filter(r => r.offsetParent).map(r => {
         const rg = document.createRange(); rg.selectNodeContents(r.querySelector('label'));
-        return [r.querySelector('label').textContent, Math.round(rg.getBoundingClientRect().right), Math.round(r.querySelector('.bar').getBoundingClientRect().left)]; });
+        return [r.querySelector('label').textContent, Math.round(rg.getBoundingClientRect().right), Math.round(card.right)]; });
       return { over, into };
     });
     const hits = res.into.filter(([, ink, bar]) => ink > bar - 4);
-    check(`${vp.width}×${vp.height}: no HUD text overflows its box; bar labels end ≥ 4 px before their bar (B-035)`,
+    check(`${vp.width}×${vp.height}: no HUD text overflows its box; the Cargo / Hull gauge labels end ≥ 4 px inside the card (B-035, S-83)`,
       res.over.length === 0 && hits.length === 0 && res.into.length === 2, JSON.stringify(res));
     await ctx.close();
   }
@@ -320,7 +321,7 @@ async function browserChecks(browser, url, check, errors, shots) {
         if (!/matrix|hint/.test(k) && hit(pan, r[k])) bad.push(`${large ? 'L ' : ''}panel×${k}`);
         if (r['#toast'] && hit(r['#toast'], r[k])) bad.push(`${large ? 'L ' : ''}toast×${k}`);
       }
-      if (hit(r['#toast'], pan)) bad.push(`${large ? 'L ' : ''}toast×panel`);
+      if (hit(r['#toast'], pan)) bad.push(`${large ? 'L ' : ''}toast×panel (panel ends ${Math.round(pan.b)}, toast ${Math.round(r['#toast'].t)}–${Math.round(r['#toast'].b)}, ⊕ ${r['#matrix-btn'] ? Math.round(r['#matrix-btn'].t) : '-'})`);
       if (vp.height > 480 && r['#minimap'].l - pan.r < 6) bad.push(`${large ? 'L ' : ''}minimap gap ${Math.round(r['#minimap'].l - pan.r)}`);
       if (r.rows !== 2) bad.push(`${large ? 'L ' : ''}bank rows ${r.rows}`);
       if (shots && vp.width === 320 && !large) await pg.screenshot({ path: `${shots}/ores-320x568.png` });
