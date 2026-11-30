@@ -69,3 +69,9 @@ alternatives). D-261 on.
   click has no time limit. ⌖ resets on its own still pointerup (B-130). The legend key adds the window.
 - Rejected: scaling the canvas (marks would grow), closing on pointerup (the tap's click then lands on the game canvas),
   ⌖ on click only (B-130).
+
+## D-267 — The map's wheel zoom follows the wheel's distance, not its event count (Audit 219, B-131)
+- `MapGesture.wheel`: the window scales by 2^(Δ/100) with Δ in px (lines × 100/3, pages × 800), at most one step
+  (× 2 / ÷ 2) per event. A 100 px notch stays × 2 exactly (S-82's tests unchanged); a trackpad's −4 px stream zooms
+  smoothly (25 of them = one notch, `mapzoom.cjs`). Rejected: a step per event with a 120 ms cooldown (momentum still
+  steps several times, jerky); summing to a 100 px threshold (a small-delta mouse would need several notches).

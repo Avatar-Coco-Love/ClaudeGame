@@ -76,7 +76,12 @@ async function browserChecks(browser, url, check, errors, shot) {
     const c = await st(pg);
     check('S-82 map (desktop): a wheel notch up halves the window about the cursor (the cell under it stays); down twice stops at 160',
       Math.abs(b.cells - 80) < 0.01 && Math.hypot(ua.x - ub.x, ua.y - ub.y) < 0.5 && c.cells === 160 && b.open && c.open, JSON.stringify({ a, b, c, ua, ub }));
-    await pg.mouse.wheel(0, -100); await pg.waitForTimeout(50);
+    for (let i = 0; i < 25; i++) await pg.mouse.wheel(0, -4);
+    await pg.waitForTimeout(100);
+    const t = await st(pg);
+    check('B-131 map (desktop): 25 trackpad-sized wheel deltas (−4 px each, 100 in all) zoom like one notch (≈ 80 cells), not to the floor',
+      t.open && t.cells > 70 && t.cells < 90, JSON.stringify(t));
+    await pg.mouse.wheel(0, 100); await pg.mouse.wheel(0, -100); await pg.waitForTimeout(50);
     const d0 = await st(pg);
     await pg.mouse.move(m.l + m.w / 2, m.t + m.w / 2); await pg.mouse.down();
     await pg.mouse.move(m.l + m.w / 2, m.t + m.w / 2 - 120, { steps: 6 }); await pg.mouse.up(); await pg.waitForTimeout(100);
