@@ -15,4 +15,5 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
   gaps: B-089's worst case (5 kinds, rising, Echo + 3 buffs) ends at 145 vs the toast at 148. Tabular digits on the
   bank cost 1 px into the minimap at 320 (removed). `touch.cjs` B-035 now checks the gauge labels; B-089 prints sizes.
 - `hudcard.cjs` (4 checks) proven against the old HUD: no `window.__lumen.hudCard`, no `#hud-card` → all fail.
+- The tenth Settings row scrolled the sheet at 320×568 (550 > 534): rows are 46 px under 600 px tall (501 now).
 - Screenshots viewed: 568×320 (five kinds, "+120" each, Hull ring, Mine chip), 1280×800 shown (D) and quiet (gone).
