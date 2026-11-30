@@ -137,6 +137,13 @@ async function nodeChecks(check) {
     check(`S-74b2b hunters: a tier-3 Tracer hits for ${want} (tier step capped at ${C.HUNTER_TIER_MAX}), hp ${hp.toFixed(1)} (full tier)`,
       e.tier === 3 && Math.abs(e.dmg - want) < 1e-6 && Math.abs(e.hp - hp) < 1e-6, JSON.stringify({ tier: e.tier, dmg: e.dmg, hp: e.hp }));
   }
+  { // S-86 (D-265): past the Deep each ring step of the core's cell takes HUNTER_FAR_DMG off a hunter's Surge contact (Shoal −4, Kiln −8)
+    const L = lab('surge'), g = L.g, w = g.world, k = w.idx(Math.floor(g.player.x / CELL), Math.floor(g.player.y / CELL)), r0 = w.rings[k];
+    const at = ring => { w.rings[k] = ring; const t = makeTracer(g, L.ox, L.oy), p = makeTracer(g, L.ox, L.oy, 'lead'); return [t.dmg, p.dmg, t.far]; };
+    const deep = at(2), shoal = at(3), kiln = at(4); w.rings[k] = r0;
+    check(`S-86 hunters: a hunter made with the core in the Shoal / Kiln hits ${C.HUNTER_FAR_DMG} / ${2 * C.HUNTER_FAR_DMG} less than in the Deep (Tracer and Pincer); Deep unchanged`,
+      C.HUNTER_FAR_DMG === 4 && deep[2] === 0 && kiln[2] === 2 && [0, 1].every(i => deep[i] - shoal[i] === 4 && deep[i] - kiln[i] === 8), JSON.stringify({ deep, shoal, kiln }));
+  }
   { // the field: rebuilt on a break; a mode switch keeps the Tracer; core death clears it; never saved
     const L = lab('surge'), g = L.g, f = coreField(g), b0 = f.builds, wall = [L.ox + 2, L.oy + 4];
     coreField(g); const same = f.builds === b0, before = fieldAt(f, wall[0], wall[1]);
@@ -189,11 +196,23 @@ async function nodeChecks(check) {
     const P = powerCheck(0.21, [0.1, 0.3]), P2 = powerCheck(0.1, [0.1, 0.3]), P1 = powerCheck(0.1, [0.1]);
     check('S-79d1b3 huntstat: floor passes a face at −1 SE, fails one at −3 SE and a one-seed face at 0 (needs > 0); worst = the lowest cost + 2 SE; power 0.21 vs 2 SE 0.2 ok, 0.1 fails, one seed no verdict',
       F.fails.join() === 'b,c' && F.worst.name === 'b' && Math.abs(F.worst.bar + 0.02) < 1e-12 && P.ok === true && P2.ok === false && P1.ok === null, JSON.stringify({ F, P, P2, P1 }));
+    // S-86 (D-265): the pooled band's bootstrap 90 % interval over seeds, on fixed inputs and on the Deep line
+    const { bandInterval } = await import('../tools/huntstat.mjs');
+    const eq = Array.from({ length: 8 }, () => ({ drift: { on: 100, off: 110 }, surge: { on: 100, off: 110 } })); // every seed 1.0
+    const mix = Array.from({ length: 16 }, (_, i) => ({ drift: { on: 100, off: 100 + (i % 2 ? 4 : 8) }, surge: { on: 100, off: 112 } })); // pooled 0.5
+    const B1 = bandInterval(eq), B2 = bandInterval(mix), B2b = bandInterval(mix), B0 = bandInterval(eq.slice(0, 1));
+    check('S-86 huntstat: bandInterval = 1.00–1.00 all in band on equal seeds; 0.33–0.67 seeds (pooled 0.5) miss the band, the same line twice (fixed salt); one seed none; huntrun prints it on the pooled line',
+      B1.lo === 1 && B1.hi === 1 && B1.inBand === 1 && B1.overlaps && B2.lo >= 1 / 3 && B2.hi <= 2 / 3 && B2.lo < B2.hi && B2.inBand === 0 && B2.overlaps === false &&
+      B2.lo === B2b.lo && B2.hi === B2b.hi && Number.isNaN(B0.lo) && /Drift \/ Surge [^[]*\[90 % interval [\d.]+–[\d.∞]+, [\d.]+ % of 4000 draws in band, (meets|misses) it; report, S-86\] \(0\.8–1\.25\)/.test(pool),
+      JSON.stringify({ B1, B2 }) + ' | ' + pool.slice(0, 200));
     // S-74b2b2 (D-206): the full cost gate, pooled over Deep + Shoal + Kiln: band, floor and Drift ceiling pass (M17 done)
     const full = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--feint', '--seeds=16']); // S-77b / S-78d: the same run adds the Decoy and Feint rows; S-78b2b (D-236): 16 seeds
-    const fl = full.split('\n').find(l => l.startsWith('pooled (deep + shoal + kiln)')) || '', fg = full.split('\n').find(l => l.startsWith('gate:')) || '';
-    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, every face > 0, Drift ≤ 18 % per ring; S-79d1b3: every face > −2 SE, power each mode ≥ 2 SE; huntrun.mjs, 16 seeds)',
-      /cost PASS/.test(fg) && / ok; floor .* ok; ceiling .* ok; power \(pooled cost ≥ 2 SE: drift -?[\d.]+ % vs [\d.]+ %, surge -?[\d.]+ % vs [\d.]+ %\) ok$/.test(fl), fl.slice(0, 320));
+    const fg = full.split('\n').find(l => l.startsWith('gate:')) || '';
+    // S-86 (D-265): the pooled band / floor / ceiling / power read a 32-seed all-ring run (16 seeds were a draw); Decoy / Feint stay on 16
+    const all32 = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--seeds=32']);
+    const fl = all32.split('\n').find(l => l.startsWith('pooled (deep + shoal + kiln)')) || '', cg = all32.split('\n').find(l => l.startsWith('gate:')) || '';
+    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, Drift ≤ 18 % per ring; S-79d1b3: every face > −2 SE, power each mode ≥ 2 SE; S-86: huntrun.mjs, 32 seeds)',
+      /cost PASS/.test(cg) && / ok; floor .* ok; ceiling .* ok; power \(pooled cost ≥ 2 SE: drift -?[\d.]+ % vs [\d.]+ %, surge -?[\d.]+ % vs [\d.]+ %\) ok$/.test(fl), fl.slice(0, 320));
     // S-77b2 (D-218): the Decoy gate (replaces S-77b's report row): a + Decoys row per ring and mode, Decoy runs change no
     // other row, and pooled per mode saving ≥ 25 %, Drift / Surge saving 0.8–1.25, pooled cost with Decoys > 0.
     const dr = full.split('\n').filter(l => / \+ Decoys: time cost -?[\d.]+ % \(without Decoys -?[\d.]+ %\), Decoys used \d+ .* lured [\d.]+ hunter-s per Decoy/.test(l));

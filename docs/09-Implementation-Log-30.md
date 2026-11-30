@@ -69,3 +69,5 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
   ring and mode (6.4 / 2.5, 13.4 / 11.1, 11.3 / 23.7 %); sealed-then-reached 42 / 94 / 82 > 0. The bot still lays
   ~28 cells a run, mostly in open caves (D-264), so the refund barely moves the bot's saving; it is the player's price.
 - Noted: a death keeps woven cells (since S-79a), so they refund into the fresh cargo later (D-268, kept).
+
+Continued in `09-Implementation-Log-31.md`.

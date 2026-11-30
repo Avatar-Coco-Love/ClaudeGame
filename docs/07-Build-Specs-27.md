@@ -35,6 +35,7 @@ Continues `07-Build-Specs-26.md`. S-79d1b3 replaces S-79d1b2 (`07-…-26`; its f
 - Cut: refunding to the bank (it was carried), a refund on the cap retire (a free reposition).
 
 ## S-86 — The far rings' Surge price; the hunter band reads 32 seeds (D-265)
+- **Built** (Build 221, v1.15.162, D-269): the damage −4 knob passed; take +6 failed the 16-seed Decoy line.
 - **Tool first:** `huntrun` prints the pooled band's bootstrap 90 % interval over seeds (4000 draws, a fixed salt;
   report), beside `Drift / Surge`. `tracer.cjs`: its shape on a fixed input; fails on today's huntrun.
 - **Knobs, one at a time, 32 seeds, all rings** (scratch copies, 4 rings / modes side by side), in this order: a Drift

@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.15.161';
+export const VERSION = '1.15.162';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -513,6 +513,9 @@ export const TRACER_SPEED = 0.8, TRACER_STEER = 8, TRACER_LINE = 3, TRACER_DMG =
 export const TRACER_FLEE_NODES = 2000; // B-109: the flee's A* budget (to the farthest field cell on its side; else uphill)
 // S-74b2b (D-205): the tier step of a hunter's Surge damage stops at HUNTER_TIER_MAX (the Deep's tier); hp and speed keep the full tier.
 export const HUNTER_TIER_MAX = 3; // S-79d1b3 (D-250, D-258): 1 → 3 with the B-123 fix
+// S-86 (D-265): past the Deep (ring HUNTER_DEEP_RING) each ring step of the core's cell (at the hunter's spawn) adds HUNTER_FAR_TAKE to its Drift take
+// and takes HUNTER_FAR_DMG off its Surge contact damage (the far rings' Surge price; the knobs S-86 tries, 0 = none).
+export const HUNTER_DEEP_RING = 2, HUNTER_FAR_TAKE = 0, HUNTER_FAR_DMG = 4;
 // S-74b2b2 (D-206): a thief killed drops back only TRACER_RETURN of what it carries (the cheapest part; it keeps
 // floor(n × (1 − TRACER_RETURN)) of its best), so a Drift theft costs something even when the core kills it back.
 export const TRACER_RETURN = 0.85;
