@@ -81,7 +81,7 @@
         <div class="mode-card" data-mode="surge"><h3>Surge</h3><p>Glitches hunt in the dark. Same rewards, more heartbeat.</p></div>
       </div>
       <button id="new-world" class="big">New World</button>
-      <button id="settings-btn" class="big secondary">Settings</button>
+      <div class="title-row"><button id="settings-btn" class="big secondary">Settings</button><button id="guide-btn" class="big secondary">Guide</button></div> <!-- S-81: the Guide beside Settings -->
       <p class="controls">Desktop: <span data-key="move">WASD</span> move · mouse aim · click/<span data-key="mine">Space</span> mine · <span data-key="matrix">E</span> Core Matrix<br>Touch: left thumb move · right thumb aim + mine</p>
       <p class="foot">Designed &amp; built by Claude. You can switch modes any time at the Nexus. <span id="version"></span></p>
     </div>
@@ -104,6 +104,13 @@
         <div id="keys-list"></div>
         <div class="keys-foot"><small>Arrows, Esc and Enter stay fixed.</small><button id="keys-reset">Reset keys</button><button id="keys-back">Back</button></div>
       </div>
+    </div>
+  </div>
+
+  <div id="guide" class="hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title"> <!-- S-81 (D-254): cards from guide.js -->
+    <div class="sheet">
+      <header><h2 id="guide-title">Guide</h2><button id="guide-close" aria-label="Close">✕</button></header>
+      <div id="guide-body"></div>
     </div>
   </div>
 

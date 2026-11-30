@@ -27,3 +27,12 @@ alternatives). D-261 on.
   and VERSION stays 1.14. Design 217 takes Q-052 again with these rows. The queue's S-81 / S-82 go first (Build 216).
 - Rejected: gating the floor + sealed parts only (the saving is the point of the bound), `WEAVE_COST` 0 (a free wall,
   D-237 prices it), a smarter bot rule in this slice (a new skill; Design decides), closing M20 anyway.
+
+## D-263 — S-81 Guide built: beside Settings, unlocks from the live world or the save (Build 216)
+- `guide.js` (text in JS), `#guide` built like Settings. Guide sits **beside** Settings in one title row, not under it
+  (the spec's "under"): the title stays as tall as before on short landscape phones (`touch.cjs` reads that title).
+- Unlocks: `guideState(src)` reads a live Game, else the stored save, else nothing (a fresh player: five dim cards).
+  ✦ counts as unlocked once anything placeable was carried, placed, or the Lure built. Later ores: the HUD's own rule.
+- Guide text is 13 px × `--ts` (Large on: 15.6), so the spec's "Large ≥ 15" holds; 12 px × 1.2 would read 14.4.
+- Rejected: static HTML cards (rebinds and unlocks need code anyway), a Guide row inside Settings (one more row on a
+  sheet D-256 already filled at 320 × 568), naming where a button unlocks (the spec: no spoilers).

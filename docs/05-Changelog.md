@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.157 — 2026-11-30
+- New: a **Guide** button beside Settings on the title (≡ in play leads there). One card per button (♪ ≡ map ◎ ◇ ❖ ⟂ ✦
+  Core Matrix) with what it does and its key (your own binding), Drift and Surge, and the resources you have found.
+  Buttons you have not unlocked show dim with "Unlocks later".
+
 ## v1.14.156 — 2026-11-30
 - No change in play. The Weave was measured against hunters over 32 worlds a mode: as laid by the test bot it does not
   yet save time, so its balance goes back to design before the milestone closes (the version stays 1.14).

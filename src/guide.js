@@ -1,0 +1,59 @@
+// S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
+// one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
+// is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
+import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST } from './config.js';
+
+export const GUIDE_CARDS = [
+  { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
+  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Back to this title: Continue, Settings, Guide.', key: null },
+  { id: 'map', glyph: '▣', name: 'Map', line: 'Tap the minimap for the full map; tap again to close.', key: 'map' },
+  { id: 'scan', glyph: '◎', name: 'Scanner', line: 'Ping: nearby ore and caches show for a few seconds.', key: 'scan', unlock: 'scanner' },
+  { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },
+  { id: 'call', glyph: '❖', name: 'Call a rift', line: `Spend ${RIFT_CALL_COST} ▲ to open a rift where you stand.`, key: 'call', unlock: 'lens' },
+  { id: 'beamMode', glyph: '⟂', name: 'Beam mode', line: 'Cycle the beam modes you have researched.', key: 'beamMode', unlock: 'modes' },
+  { id: 'place', glyph: '✦', name: 'Place', line: 'Set down what you carry; on a placed one, pick it up.', key: 'place', unlock: 'place' },
+  { id: 'matrix', glyph: '⬡', name: 'Core Matrix', line: 'At the Nexus: upgrades, Nexus, Research, Craft.', key: 'matrix' },
+];
+const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
+  tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
+const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
+const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];
+
+/** What the player has unlocked, from a live Game or a stored save (null: a fresh player, nothing yet). Pure. */
+export function guideState(src) {
+  const s = { scanner: false, echo: false, lens: false, modes: false, place: false, lumen: false, tide: false, calx: false };
+  if (!src || typeof src !== 'object') return s;
+  const r = src.research || {}, nx = src.nexusLevels || src.nexus || {}, c = src.craft || {}, st = src.stats || {}, b = src.bank || {};
+  s.scanner = !!r.scanner; s.echo = !!r.echo; s.lens = !!nx.lens;
+  s.modes = Object.values(BEAM_MODES).some(m => m.research && r[m.research]);
+  s.place = ['beacon', 'relay', 'sink', 'ward', 'decoy'].some(k => c[k] > 0) || PLACED.some(l => Array.isArray(src[l]) && src[l].length > 0) || !!nx.lure;
+  for (const k of LATER) s[k] = st[k] > 0 || b[k] > 0;
+  return s;
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/** Fill `body` with the cards. `keyFor(action)` names the bound key; `touch` hides keys. */
+export function renderGuide(body, state, keyFor, touch) {
+  body.replaceChildren();
+  const list = el('div', 'guide-list');
+  for (const c of GUIDE_CARDS) {
+    const locked = !!c.unlock && !state[c.unlock];
+    const card = el('div', 'guide-card' + (locked ? ' locked' : '')); card.dataset.card = c.id;
+    const main = el('div', 'g-main');
+    main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : c.line));
+    card.append(el('span', 'g-glyph', c.glyph), main);
+    if (c.key && !touch) { const k = el('kbd', null, keyFor(c.key)); k.dataset.guideKey = c.key; card.append(k); }
+    list.append(card);
+  }
+  const modes = el('div', 'guide-modes');
+  for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
+  const ores = el('div', 'guide-ores');
+  for (const k of Object.keys(RESOURCE)) {
+    if (LATER.includes(k) && !state[k]) continue;
+    const row = el('p', 'g-ore'); row.dataset.ore = k;
+    const g = el('span', 'g-glyph', RESOURCE[k].glyph); g.style.color = RESOURCE[k].color;
+    row.append(g, el('b', null, RESOURCE[k].name), ' ' + ORE_LINE[k]); ores.append(row);
+  }
+  body.append(list, el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
+}

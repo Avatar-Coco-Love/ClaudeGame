@@ -30,6 +30,7 @@ import { setupKeys } from './keysui.js';
 import { Quality, GRAPHICS } from './quality.js';
 import { MapView } from './mapview.js';
 import { worldNote } from './worldnote.js';
+import { guideState, renderGuide } from './guide.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -486,6 +487,14 @@ function closeSettings() { settingsOpen = false; keys.closed(); $('settings').cl
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
+// S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
+let guideOpen = false;
+function openGuide() { guideOpen = true; renderGuide($('guide-body'), guideState(game ? game : store.read()), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
+function closeGuide() { guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }
+$('guide-btn').addEventListener('click', openGuide);
+$('guide-close').addEventListener('click', closeGuide);
+$('guide').addEventListener('click', e => { if (e.target.id === 'guide') closeGuide(); });
+addEventListener('keydown', e => { if (guideOpen && e.key === 'Escape') { e.preventDefault(); closeGuide(); } });
 $('set-volume').addEventListener('input', e => { audio.unlock(); setSetting('volume', Number(e.target.value)); });
 $('set-music').addEventListener('input', e => { audio.unlock(); setSetting('music', Number(e.target.value)); });
 document.querySelectorAll('#settings [data-setting]').forEach(b => b.addEventListener('click', () => {

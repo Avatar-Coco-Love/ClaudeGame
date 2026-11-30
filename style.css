@@ -116,7 +116,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
   background: var(--panel); border-radius: 10px; pointer-events: none; } /* T3: not capped at half the screen by left: 50%. Audit 99: a backing plate, so a ring toast reads over lit terrain */
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-#matrix, #settings, #ending { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#matrix, #settings, #ending, #guide { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .sheet { width: min(560px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; background: rgba(8, 12, 32, .95); border: 1px solid var(--line);
   border-radius: 14px; padding: 16px; box-shadow: 0 0 40px rgba(46,242,255,.12); }
 .sheet header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -126,7 +126,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .tabs button { flex: 1; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; font-size: calc(13px * var(--ts)); }
 .tabs button.selected { border-color: var(--cyan); background: rgba(46,242,255,.14); color: #fff; box-shadow: 0 0 10px rgba(46,242,255,.2); }
-#matrix-close, #settings-close { flex: none; background: none; border: 1px solid var(--line); border-radius: 8px; width: 32px; height: 32px; }
+#matrix-close, #settings-close, #guide-close { flex: none; background: none; border: 1px solid var(--line); border-radius: 8px; width: 32px; height: 32px; }
 .upgrade { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(90,120,255,.15); }
 .u-main { flex: 1; min-width: 0; }
 .u-name { font-weight: 600; } .u-desc { font-size: calc(12px * var(--ts)); color: var(--dim); }
@@ -169,7 +169,18 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Settings (S-3): sits above the title screen; every control >= 40 px tall. */
 #settings { z-index: 5; }
 #settings .sheet { width: min(420px, 100%); }
-#settings-close { width: 40px; height: 40px; }
+#settings-close, #guide-close { width: 40px; height: 40px; }
+/* S-81 (D-254): the Guide, cards from guide.js; Settings and Guide share one title row */
+.title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
+#guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
+.guide-card { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); }
+.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-ore { font-size: calc(13px * var(--ts)); color: var(--dim); }
+.guide-card small { display: block; } .g-mode b, .g-ore b { color: var(--ink); margin-right: 4px; } .g-mode, .g-ore { margin: 4px 0; }
+.g-glyph { flex: none; width: 32px; text-align: center; font-size: calc(20px * var(--ts)); color: var(--cyan); }
+.g-ore .g-glyph { display: inline-block; width: 24px; font-size: calc(16px * var(--ts)); }
+.guide-card.locked .g-glyph, .guide-card.locked b { opacity: .35; }
+#guide kbd { flex: none; font-size: calc(13px * var(--ts)); }
+#guide h3 { margin: 12px 0 4px; font-size: calc(13px * var(--ts)); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
 .set-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid rgba(90,120,255,.15); }
 @media (max-height: 600px) { .set-row { min-height: 44px; } } /* S-83 / S-84: eleven rows (Always show HUD, Faceted rock) fit 320×568 without a scroll */
 .set-row > span { flex: 1; min-width: 0; } .set-row small { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); }
@@ -293,7 +304,7 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
    the bank + ✕ join the tab row (they wrap under it when the bank is long), rows put the value beside the name, and
    Settings runs in two columns. tests/touch.cjs measures 568×320 and 667×375. */
 @media (max-height: 480px) and (pointer: coarse) {
-  #matrix, #settings { padding: 8px; }
+  #matrix, #settings, #guide { padding: 8px; }
   .sheet { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 10px 14px; }
   #matrix .sheet { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: 10px; }
   #matrix .sheet > * { flex: 0 0 100%; order: 4; }
