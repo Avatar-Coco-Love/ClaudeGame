@@ -168,10 +168,10 @@ async function nodeChecks(check) {
     check('B-118 tracer: a hunter beamed to 0 hp counts as killed; one cleared alive by a core death or one that faded does not',
       killA && !lostB && !fadeC && !g.hunters.length, JSON.stringify({ killA, lostB, fadeC }));
   }
-  { // S-74a (D-200): the reach half of the Hunters gate, tools/huntrun.mjs in the Deep on GATE_SEEDS (8) seeds; the cost half is reported (S-74b)
-    const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo']);
+  { // S-74a (D-200): the reach half of the Hunters gate, tools/huntrun.mjs in the Deep; audit 214 (D-261, Q-055): 32 seeds, not 8 (a lucky draw)
+    const out = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--seeds=32']);
     const line = out.split('\n').find(l => l.startsWith('reach')) || '', gate = out.split('\n').find(l => l.startsWith('gate')) || '';
-    check('S-74a hunters: where a ghost Glitch from the spawn gives up, Tracers still reach the core on ≥ 80 % (huntrun.mjs, Deep, 8 seeds)',
+    check('S-74a hunters: where a ghost Glitch from the spawn gives up, Tracers still reach the core on ≥ 80 % (huntrun.mjs, Deep, 32 seeds, D-261)',
       / ok$/.test(line) && /reach PASS/.test(gate), line.slice(0, 220));
     // S-74b2a (D-202): the cost half is pooled with a per-ring floor, and a Surge run below full hull pays hull debt
     const pool = out.split('\n').find(l => l.startsWith('pooled (deep)')) || '', sl = out.split('\n').find(l => l.startsWith('deep surge:')) || '';

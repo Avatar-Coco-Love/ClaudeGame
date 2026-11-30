@@ -25,6 +25,8 @@ async function browserChecks(browser, url, check, errors, shot) {
       out.wake = run({ bank: { shard: 106 } }, 0.1); out.plus = el('delta-shard').textContent;
       run({ bank: { shard: 109 } }, 0.1); out.plus2 = el('delta-shard').textContent; // the same run: +9
       out.after = run({ bank: { shard: 109 } }, Q + 1); out.plusGone = el('delta-shard').textContent;
+      run({ bank: { shard: 115 } }, 0.1); run({ bank: { shard: 65 } }, 0.1); run({ bank: { shard: 69 } }, 0.1); // B-129: +6, spend 50, +4
+      out.plusSpend = el('delta-shard').textContent; run({ bank: { shard: 69 } }, Q + 1);
       out.full = run({ cargo: 20 }, Q + 1); out.fullCls = el('cargo-fill').classList.contains('full');
       out.p = el('cargo-fill').style.getPropertyValue('--p');
       out.hullLow = run({ mode: 'surge', hp: 20 }, Q + 1); out.hullShown = !el('integrity-row').classList.contains('hidden');
@@ -36,8 +38,8 @@ async function browserChecks(browser, url, check, errors, shot) {
       L.game.player.y = L.game.nexus.y + 400; c.reset(L.game, performance.now() / 1000);
       return out;
     }, HUD_QUIET_S);
-    check('S-83 card: quiet only after HUD_QUIET_S idle; a bank rise wakes it with "+6" → "+9" in one run, cleared after',
-      !r.idleEarly && r.idleLate && !r.wake && r.plus === '+6' && r.plus2 === '+9' && r.after && r.plusGone === '', JSON.stringify(r));
+    check('S-83 card: quiet only after HUD_QUIET_S idle; a bank rise wakes it with "+6" → "+9" in one run, cleared after; a spend mid-run keeps the gains (+6 −50 +4 → "+10", B-129)',
+      !r.idleEarly && r.idleLate && !r.wake && r.plus === '+6' && r.plus2 === '+9' && r.after && r.plusGone === '' && r.plusSpend === '+10', JSON.stringify(r));
     check('S-83 card: full cargo (amber ring), Surge hull ≤ half, the Nexus ring and Always show pin it; hull ring Surge only, rings fill to the share',
       !r.full && r.fullCls && r.p === '100.0' && !r.hullLow && r.hullShown && r.hullP === '50.0' && r.hullText === '20' && r.hullOk && !r.nexus && !r.always && r.alwaysOff && r.driftHull, JSON.stringify(r));
     const a = await pg.evaluate(() => document.getElementById('hud-card').classList.contains('quiet'));
