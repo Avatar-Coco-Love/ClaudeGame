@@ -4,6 +4,7 @@ Continues `07-Build-Specs-26.md`. S-79d1b3 replaces S-79d1b2 (`07-…-26`; its f
 4 % bar are retired). Queue after it: S-79d2 (`07-…-24` + the `07-…-26` add-on), then S-81 Guide, S-82 map zoom (`07-…-26`).
 
 ## S-79d1b3 — B-123 fix for hunters, the floor reads "no face pays" (D-258)
+- **Built** (Build 213, v1.14.154, D-259): every gate below passed; main passes the power check too, so it gates.
 - **Fix (as S-79d1b2):** `beam.js` castBeam and pulseFoe: a hunter (in `game.hunters`) with t0 ∈ [−NOSE, 0) is hit at
   the nose (t = max(0, t0)); every other foe keeps t ≥ 0. The `beam.cjs` check from Build 211 (a hunter 1 / 6 px ahead
   takes Focus and a full Pulse, one 14 px behind neither, a Glitch on the core neither). Fails on today's code.

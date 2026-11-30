@@ -54,3 +54,13 @@ alternatives). D-255 on.
   Attractor pulls it straight back, and it copies Drift's face), deleting the floor (no-pay still matters), a 64-seed
   smoke floor (> 10 min, and main fails a sign test there too), leaving B-123 open (players meet it).
 - Reach at 32 seeds: main 79 % of 117 (< 80; the 8 / 16-seed gate passes), the stack 90 %. Q-055 (report, not gated).
+
+## D-259 — S-79d1b3 built: B-123 fixed for hunters on D-250's base; floor > −2 SE, power ≥ 2 SE (Build 213)
+- `beam.js` `rayT`: a hunter whose centre is on the core (t0 ∈ [−NOSE, 0)) is hit at the nose by Focus / Wide / Arc rays
+  and the Pulse; every other foe keeps t ≥ 0. `HUNTER_TIER_MAX` 1 → 3, `PINCER_DMG` 6 → 9; no other knob.
+- `huntstat.mjs` `floorCheck` / `powerCheck`; huntrun's pooled line prints the floor with the worst face and, with all three
+  rings, `power (pooled cost ≥ 2 SE …)`, part of `cost` in the gate line. Main passes power (Drift 11.5 vs 5.3 %, Surge
+  12.7 vs 3.8 %), so it is a gate, not a report line. This build: Drift 10.1 vs 4.9, Surge 10.5 vs 4.6, band 0.955,
+  worst face Deep Surge 0.5 % (−2 SE −4.7 %), Decoy 1.054, Feint ok. Deep 8 seeds: Surge −2.5 % vs −2 SE −4.6 % (ok).
+- Rejected: a power check at fewer than three rings (the Deep alone has no real sign, D-258), printing "−2 SE" as a sign
+  test on one-seed rows (no SE: those keep > 0), a pooled SE from summed ring SEs (seeds share a world; per-seed pools).

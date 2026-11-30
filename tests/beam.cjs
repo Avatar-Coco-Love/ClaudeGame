@@ -58,6 +58,25 @@ async function nodeChecks(check) {
   check('Wide locked until 25●; Q cycles only unlocked modes: focus → wide → focus (S-13)', before.mode === 'focus' && !before.ev && !poor && bought
     && g.bank.lumen === 0 && seq.join() === 'wide,focus,wide' && g.events.includes('beam-mode'), JSON.stringify({ before, poor, bought, seq }));
 
+  { // B-123 (S-79d1b3, D-258): a hunter on the core (its centre 1 / 6 px ahead of the core's centre, inside the nose) takes
+    // Focus and a full Pulse; one 14 px behind takes neither; a Glitch on the core takes neither (D-250: other foes keep t >= 0).
+    const { makeTracer } = await import('../src/hunter.js'), { releasePulse } = await import('../src/beam.js');
+    const hit = (dx, glitch) => {
+      const g = new Game({ seed: 77, mode: 'surge', audio }), w = g.world, gx = w.cx + 2, gy = w.cy + 6;
+      for (let y = gy - 3; y <= gy + 3; y++) for (let x = gx - 4; x <= gx + 4; x++) w.cells[w.idx(x, y)] = T.EMPTY;
+      Object.assign(g.player, { x: (gx + 0.5) * CELL, y: (gy + 0.5) * CELL, vx: 0, vy: 0, angle: 0 });
+      g.hunt.off = true; g.spawnTimer = Infinity;
+      const e = glitch ? { x: 0, y: 0, r: 10, hp: 50, maxHp: 50 } : makeTracer(g, gx, gy);
+      Object.assign(e, { x: g.player.x + dx, y: g.player.y, hp: 50 });
+      (glitch ? g.enemies : g.hunters).push(e);
+      castBeam(g, 1 / 60); const focus = 50 - e.hp; e.hp = 50;
+      g.beam.charge = 1; releasePulse(g); return { focus: +focus.toFixed(3), pulse: +(50 - e.hp).toFixed(3) };
+    };
+    const a1 = hit(1), a6 = hit(6), b14 = hit(-14), gl = hit(1, true);
+    check('B-123 beam: a hunter 1 / 6 px ahead of the core\'s centre takes Focus and a full Pulse; 14 px behind neither; a Glitch on the core neither (S-79d1b3)',
+      a1.focus > 0 && a1.pulse > 0 && a6.focus > 0 && a6.pulse > 0 && !b14.focus && !b14.pulse && !gl.focus && !gl.pulse, JSON.stringify({ a1, a6, b14, gl }));
+  }
+
   // Save: Wide survives reload; a format-6 save loads as Focus; a saved mode that isn't unlocked loads as Focus.
   const h = new Game({ seed: 77, mode: 'drift', audio, save: upgradeSave(JSON.parse(JSON.stringify(g.toSave()))) });
   const old = new Game({ seed: 77, mode: 'drift', audio, size: 160 }).toSave(); old.v = 6; delete old.beamMode;

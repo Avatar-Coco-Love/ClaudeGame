@@ -38,7 +38,7 @@ import { decoyAt } from '../src/decoy.js';
 import { moveBody } from '../src/body.js';
 import { fieldAt } from '../src/flow.js';
 import { echoDoing } from '../src/echo.js';
-import { spread } from './huntstat.mjs';
+import { spread, floorCheck, powerCheck } from './huntstat.mjs';
 import { wasKilled } from '../src/hunter.js';
 import { layWoven, weaveRefusal } from '../src/weave.js';
 import { whyTrace, whyRow } from './whytrace.mjs';
@@ -167,7 +167,7 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
 const sum = (rows, f) => rows.reduce((x, y) => x + f(y), 0);
 const ends = rows => { const o = {}; for (const r of rows) for (const k in r.ends) o[k] = (o[k] || 0) + r.ends[k]; return Object.keys(o).sort().map(k => `${k} ${o[k]}`).join(' / '); };
 const pct = c => `${(100 * c).toFixed(1)} %`;
-const tot = { tracers: 0, met: 0, ghost: 0, blind: 0, blindMet: 0 }, cost = {}, pool = {};
+const tot = { tracers: 0, met: 0, ghost: 0, blind: 0, blindMet: 0 }, cost = {}, pool = {}, costSe = {};
 // S-74b2 (D-202) hull debt: a Surge run that ends below full hull has not paid its retreat yet. It owes the hull deficit
 // / (1 − RETREAT) heal trips, each priced at the ring's mean trip (s, over its Surge runs with and without hunters; a ring
 // with no trip takes the mean over all rings run), and its haul is scaled by run time / (run time + owed).
@@ -188,7 +188,7 @@ for (const ringKey of rings) for (const mode of modes) {
 const surge = rings.flatMap(k => runs[`${k} surge`] ? [...runs[`${k} surge`].on, ...runs[`${k} surge`].off] : []);
 const tripAll = sum(surge, r => r.healS) / Math.max(1, sum(surge, r => r.trips));
 for (const ringKey of rings) {
-  cost[ringKey] = {};
+  cost[ringKey] = {}; costSe[ringKey] = {};
   for (const mode of modes) {
     const { on, off, dec, tr, wv, fb } = runs[`${ringKey} ${mode}`];
     let note = '';
@@ -203,6 +203,7 @@ for (const ringKey of rings) {
     pool[mode] = pool[mode] || { on: 0, off: 0 }; pool[mode].on += sum(on, r => r.haul); pool[mode].off += sum(off, r => r.haul);
     for (const k in tot) tot[k] += sum(on, r => r[k]);
     const sp = spread(on.map((r, i) => off[i].haul / Math.max(1e-9, r.haul) - 1)); // S-79d1b2: per-seed sd and the standard error
+    costSe[ringKey][mode] = sp.se; // S-79d1b3: the floor reads it
     console.log(`${ringKey} ${mode}: time cost ${pct(cost[ringKey][mode])} ± ${pct(sp.se)} (sd ${pct(sp.sd)} a seed) (◆-eq/min with ${(sum(on, r => r.haul) / N / minutes).toFixed(1)}, without ${(sum(off, r => r.haul) / N / minutes).toFixed(1)}), ` +
       `hunters ${sum(on, r => r.hunt.spawned)} (pairs ${sum(on, r => r.hunt.pairs)}), reached ${sum(on, r => r.hunt.reached)}, gave up ${sum(on, r => r.hunt.gaveUp)}, kills ${sum(on, r => r.hunt.kills)}, taken ${sum(on, r => r.hunt.taken)}, ` +
       `Tracers met ${sum(on, r => r.met)}/${sum(on, r => r.tracers)} (ghost Glitch ${sum(on, r => r.ghost)}), ends ${ends(on)}, deaths with ${sum(on, r => r.deaths)} / without ${sum(off, r => r.deaths)}, stuck ${sum(on, r => r.stuck) + sum(off, r => r.stuck)}${note}`);
@@ -247,19 +248,30 @@ for (const ringKey of rings) {
   const c = cost[ringKey];
   if (c.drift !== undefined && c.surge !== undefined) console.log(`${ringKey}: Drift / Surge time cost ${c.surge > 0 && c.drift > 0 ? (c.drift / c.surge).toFixed(3) : 'n/a (a cost ≤ 0)'} (report; the gate is pooled, D-202)`);
 }
-// D-202: the cost gate is pooled over the rings run (sum of hauls), Drift / Surge in 0.8–1.25; floor: each face costs > 0
-// in every ring (a free face fails, D-200). A cost ≤ 0 has no ratio. D-206: ceiling, no ring's Drift cost past DRIFT_CEIL.
+// D-202: the cost gate is pooled over the rings run (sum of hauls), Drift / Surge in 0.8–1.25. D-206: ceiling, no ring's
+// Drift cost past DRIFT_CEIL. S-79d1b3 (D-258, supersedes D-200's "a free face fails" sign): floor, every face's cost > −2 SE
+// (no face pays beyond noise; a one-seed row needs > 0); power, with all three rings each mode's pooled cost ≥ 2 SE, the SE
+// from per-seed pooled hauls (sum over the rings per seed). A cost ≤ 0 has no ratio.
 const DRIFT_CEIL = 0.18;
 let costPass = null;
 if (pool.drift && pool.surge) {
   const pd = pool.drift.off / Math.max(1e-9, pool.drift.on) - 1, ps = pool.surge.off / Math.max(1e-9, pool.surge.on) - 1;
   const q = pd > 0 && ps > 0 ? pd / ps : NaN, band = q >= 0.8 && q <= 1.25;
-  const free = rings.flatMap(k => modes.filter(m => !(cost[k][m] > 0)).map(m => `${k} ${m}`));
+  const fl = floorCheck(rings.flatMap(k => modes.map(m => ({ name: `${k} ${m}`, cost: cost[k][m], se: costSe[k][m] }))));
   const hot = rings.filter(k => cost[k].drift > DRIFT_CEIL);
-  costPass = band && !free.length && !hot.length;
+  const all3 = ['deep', 'shoal', 'kiln'].every(k => rings.includes(k)), pooled = { drift: pd, surge: ps };
+  const pw = all3 ? Object.fromEntries(modes.map(m => {
+    const rows = rings.map(k => runs[`${k} ${m}`]), per = rows[0].on.map((_, i) => sum(rows, x => x.off[i].haul) / Math.max(1e-9, sum(rows, x => x.on[i].haul)) - 1);
+    return [m, powerCheck(pooled[m], per)];
+  })) : null;
+  const pwFail = pw ? modes.filter(m => pw[m].ok === false) : [];
+  costPass = band && !fl.fails.length && !hot.length && !pwFail.length;
+  const w = fl.worst, worst = w ? `; worst ${w.name} ${pct(w.cost)} (${Number.isFinite(w.se) ? `−2 SE ${pct(w.bar)}` : 'one seed: > 0'})` : '';
   console.log(`pooled (${rings.join(' + ')}): Drift ${pct(pd)}, Surge ${pct(ps)}, Drift / Surge ${Number.isNaN(q) ? 'n/a (a cost ≤ 0)' : q.toFixed(3)} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; ` +
-    `floor (every face > 0 in every ring) ${free.length ? `FAIL: ${free.join(', ')}` : 'ok'}; ` +
-    `ceiling (Drift ≤ ${pct(DRIFT_CEIL)} in every ring) ${hot.length ? `FAIL: ${hot.join(', ')}` : 'ok'}`);
+    `floor (every face > −2 SE in every ring${worst}) ${fl.fails.length ? `FAIL: ${fl.fails.join(', ')}` : 'ok'}; ` +
+    `ceiling (Drift ≤ ${pct(DRIFT_CEIL)} in every ring) ${hot.length ? `FAIL: ${hot.join(', ')}` : 'ok'}` +
+    (pw ? `; power (pooled cost ≥ 2 SE: ${modes.map(m => `${m} ${pct(pooled[m])} vs ${Number.isFinite(pw[m].se) ? pct(2 * pw[m].se) : 'n/a'}`).join(', ')}) ` +
+      `${pwFail.length ? `FAIL: ${pwFail.join(', ')}` : modes.every(m => pw[m].ok === null) ? 'n/a (one seed)' : 'ok'}` : ''));
 }
 // S-77b (D-208, D-213): the Decoy gate. Saving = 1 − cost with / cost without, pooled per mode, ≥ DECOY_SAVE in each;
 // Drift / Surge saving in 0.8–1.25; floor (S-77b2, D-218): pooled cost with Decoys > 0 in each mode (hunters still matter).
