@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.151 — 2026-11-30
+- **Settings → Faceted rock** (your idea): switch the cut-crystal rock shading off for flat rock, or back on. On by
+  default; it remembers your choice. Graphics Low still draws flat rock either way.
+
 ## v1.14.150 — 2026-11-29
 - **New top-left HUD card** (your pick of the mockups): your bank on the left, round gauges for **Cargo** and, in Surge,
   **Hull**, with chips below. It fades out when nothing has changed for 4 s and comes back the moment something does,

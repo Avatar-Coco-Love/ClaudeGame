@@ -171,7 +171,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #settings .sheet { width: min(420px, 100%); }
 #settings-close { width: 40px; height: 40px; }
 .set-row { display: flex; align-items: center; gap: 12px; min-height: 52px; border-top: 1px solid rgba(90,120,255,.15); }
-@media (max-height: 600px) { .set-row { min-height: 46px; } } /* S-83: the tenth row (Always show HUD) still fits 320×568 without a scroll */
+@media (max-height: 600px) { .set-row { min-height: 44px; } } /* S-83 / S-84: eleven rows (Always show HUD, Faceted rock) fit 320×568 without a scroll */
 .set-row > span { flex: 1; min-width: 0; } .set-row small { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); }
 .set-row input[type=range] { flex: 1.4; min-width: 0; height: 40px; accent-color: var(--cyan); }
 .set-row output { min-width: 3.2ch; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
@@ -310,7 +310,7 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
   #settings .sheet { width: min(680px, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-content: start; }
   #settings .sheet > header, #settings .sheet > #keys-view, #settings .sheet > :not(.set-row) { grid-column: 1 / -1; }
   #settings header { margin-bottom: 4px; }
-  #settings .set-row { min-height: 50px; }
+  #settings .set-row { min-height: 44px; } /* S-84: the ninth touch row (Faceted rock) makes 5 grid rows */
 }
 /* D-235 (owner, session 192): the S-75 thumb arc sat in the bottom-right, where the aim thumb works. Touch keeps the
    actions glyph-only 44 × 44 up in the top-right: landscape phones in the row above; portrait and tablets as a row under

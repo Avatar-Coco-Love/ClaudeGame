@@ -48,6 +48,7 @@ export class Renderer {
     this.time = 0;
     this.beaconGlow = BEACON_GLOW; // S-25 floor-glow centre alpha (tests set 0 to compare)
     this.lightSets = [[]]; // S-26: lists of world-space lights {x, y, r} beyond the core, Nexus and beam (light.js)
+    this.facets = true; // S-84: Settings → Faceted rock
     this.quality = 0; // S-41 (D-109): 0 DPR ≤ 2; 1 DPR 1; 2 DPR 1 + half the particles + pickups without glow
     this.resize();
     addEventListener('resize', () => this.resize());
@@ -60,9 +61,19 @@ export class Renderer {
   /** S-41: drawing level from quality.js. Changes only how frames are drawn, never the game. */
   setQuality(level) {
     if (level === this.quality) return;
-    if ((level >= 2) !== (this.quality >= 2)) this.chunks.clear(); // S-80: facets on / off repaints every chunk
-    this.quality = level; this.resize();
+    const was = this.facetsOn();
+    this.quality = level; if (this.facetsOn() !== was) this.chunks.clear(); // S-80: facets on / off repaints every chunk
+    this.resize();
   }
+
+  /** S-84 (D-256): the Settings switch; off paints flat rock (Low draws none either way). */
+  setFacets(on) {
+    const was = this.facetsOn(); this.facets = !!on;
+    if (this.facetsOn() !== was) this.chunks.clear();
+  }
+
+  /** S-80 facets are painted: the setting is on and graphics aren't Low (quality 2). */
+  facetsOn() { return this.facets && this.quality < 2; }
 
   resize() {
     this.dpr = this.quality > 0 ? 1 : Math.min(2, window.devicePixelRatio || 1);
@@ -113,7 +124,7 @@ export class Renderer {
     const w = this.game.world;
     const key = cy * w.chunksW + cx;
     let ch = this.chunks.get(key);
-    if (ch && w.dirtyChunks.has(key)) { paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.quality < 2); w.dirtyChunks.delete(key); }
+    if (ch && w.dirtyChunks.has(key)) { paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.facetsOn()); w.dirtyChunks.delete(key); }
     if (!ch) {
       while (this.chunks.size >= this.maxChunks) {
         let oldest = null;
@@ -123,7 +134,7 @@ export class Renderer {
       }
       if (!ch) ch = { canvas: document.createElement('canvas') };
       if (ch.canvas.width !== this.chunkPx) ch.canvas.width = ch.canvas.height = this.chunkPx;
-      paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.quality < 2);
+      paintChunk(w, ch.canvas, cx, cy, this.chunkK, this.facetsOn());
       w.dirtyChunks.delete(key);
       this.chunks.set(key, ch);
     }
