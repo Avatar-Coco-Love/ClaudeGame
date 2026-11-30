@@ -25,3 +25,13 @@ alternatives). D-255 on.
   (S-80 cut tuning knobs from the player); off by default (the owner picked the look in S-80).
 - B-128 (owner, session 210): merged with `S-80 facets ≤ 3 ms` red, as main is red on it in the same container;
   Audit 214 replaces the cap with S-80's frame-time measure (`perf.cjs` mining p95 +10 %). The only such exception.
+
+## D-257 — S-79d1b2: no knob reaches 4 % at 32 seeds; only the ± tool line ships (Build 211)
+- Read (`huntrun --rings=deep --mode=surge --no-echo --seeds=32`, hunter-only B-123 fix + tier 3 + Pincer 9): base
+  −0.4 %; + `HUNTER_HP_MUL` 1.5 → 2.1 ± 2.7 %; + `TRACER_DMG` 12 → 3.4 ± 2.6; + `PINCER_DMG` 12 → 3.7 ± 2.6 (sd ~15 %
+  a seed). Single knobs on the base: Tracer 12 0.9 ± 1.8, Pincer 12 0.2 ± 1.8. Main today: 0.6 ± 2.0 (sd 11 %).
+- So, per the spec's last line: the fix and retune stay out; `huntrun` prints `± se (sd a seed)` per cost row
+  (`tools/huntstat.mjs`, smoke asserts it on a known input, D-249 rule). Q-053 reopens for Design 212.
+- Seen: hp × 1.5 raises the per-seed sd (11 → 15 %), so 4 % is ~1.5 SE, not the 2 SE the spec assumed (sd 8 %).
+- Rejected: shipping the 3.7 % stack (under the bar the spec set; Design decides the bar, not Build), more knobs
+  past the list (D-253: one list, then Design), keeping the B-123 `beam.cjs` check alone (it fails without the fix).
