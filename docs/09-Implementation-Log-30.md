@@ -24,3 +24,13 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
 - `guide.cjs` (in smoke): state from a save and a Game alike, opens from title and ≡, a rebind (scan → G) shows, five
   dim cards for a fresh player, Escape + focus, phones 320×568 / 844×390 / 390×844 × Large: no overflow, text ≥ 12 / 15,
   no keys on touch. Fails on v1.14.156 (no `#guide-btn`). Measured: Large 12 px text was 14.4 px, so Guide text is 13 px.
+
+## Session 217 — Design: Q-052 / Q-056 closed, S-85 / S-86 specced (v1.14.158, D-264 / D-265)
+- Q-056: `huntrun --no-echo --seeds=32 --v` per ring (3 side by side), then a bootstrap over seeds (scratch script):
+  pooled 0.653, 90 % interval 0.48–0.91, seeds 1–16 0.998 vs 17–32 0.421. The smoke pass is a draw; Kiln Surge
+  (24.9 %, 275 contacts × 25.7 hull, 52 heal trips) is the gap. S-86: a far-ring knob at 32 seeds, then the gate moves.
+- Q-052: the Weave bot sealing close (≤ 3 cells, scratch copy, 32 seeds a ring): fewer cells, no better (Surge Shoal /
+  Kiln +2.6 / +3.6 pts of cost). Free cells: Drift saves 14–32 %, Surge ≤ 0. Play-test (Playwright, Kiln Surge, max
+  build, a Tracer + 3 woven cells; screenshot viewed): in an open cave two cells seal nothing, the HUD shows "Weave Q".
+  So the saving is a report (D-264); the rule change is a refund on self-opening (S-85), which closes M20.
+- Docs only: `06-…-40`, `07-…-27`, `03`, `04-…-6`, `02`. No code; smoke run for docs checks.

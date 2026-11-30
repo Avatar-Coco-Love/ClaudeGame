@@ -36,3 +36,28 @@ alternatives). D-261 on.
 - Guide text is 13 px × `--ts` (Large on: 15.6), so the spec's "Large ≥ 15" holds; 12 px × 1.2 would read 14.4.
 - Rejected: static HTML cards (rebinds and unlocks need code anyway), a Guide row inside Settings (one more row on a
   sheet D-256 already filled at 320 × 568), naming where a button unlocks (the spec: no spoilers).
+
+## D-264 — Q-052 closed: the Weave refunds a cell that opens by itself; its hunter saving is a report, not M20's gate (Design 217)
+- Read (32 seeds a ring, `--weave`, a scratch copy): sealing *close* (hunter ≤ 3 cells, not first sight ≤ 8) lays fewer
+  cells (~16 a run vs ~27) and saves less: per ring Drift +0.5 / −0.2 / +0.5 pts of cost, Surge −0.1 / +2.6 / +3.6 pts.
+  With the cells' ◆ given back, Drift saves 14–32 % a ring, Surge ≤ 0. Seen in play (Kiln, screenshot): in an open cave
+  two woven cells seal nothing; a wall pays only at a choke, and finding chokes is a skill the bot has not got.
+- So three bot rules (first sight, close, more cells) and four knobs (D-262) are spent; the saving measures the bot.
+  The price is the part the rule can fix: **a woven cell that opens by itself returns its 1 ◆ to cargo** (if there is
+  room; else it is lost). A cell broken by a beam is not refunded. The ◆ is still held for 45 s and lost if you dig through.
+- M20 closes on S-85 (`07-…-27`): the refund + lab checks (`weave.cjs`); the Weave line in `huntrun` stays a report.
+  D-245 / S-79c's bounds (saving > 0, Drift / Surge saving 0.8–1.25) are superseded as gates: Drift and Surge stay equals
+  by one rule, and Surge's beam already answers a hunter (kills), so a wall's worth differs by mode by design.
+- Rejected: cutting the Weave (built, lab-proven seals, D-237's reasons stand), a choke-finding bot (measures a new AI,
+  not the game), `WEAVE_COST` 0 (D-262), a longer life (more held ◆, D-262 rows), a Surge-only bonus (one rule).
+
+## D-265 — Q-056 closed: the hunter band's 16-seed pass is a draw; the true Drift / Surge is ~0.65 (Design 217)
+- Read (main v1.14.157, `huntrun --no-echo --seeds=32 --v`, per ring): pooled Drift 7.8 %, Surge 11.9 %, 0.653.
+  Seeds 1–16 read 0.998, seeds 17–32 0.421; 8-seed blocks 1.17 / 0.87 / 0.29 / 0.57. Bootstrap over seeds (4000):
+  90 % interval 0.48–0.91, 15 % in band; random 16-of-32 subsets: 15 % in band. Main is out of band, not unlucky.
+- Cause: Kiln Surge 24.9 % vs Drift 10.3 % (Shoal 11.3 / 8.2, Deep −0.4 / 4.2). `--why` Kiln: Surge 275 contacts ×
+  25.7 hull, 52 heal trips (the far ring's retreat is the price); Drift 3404 items taken and re-mined near by.
+- So band verdicts read 32 seeds (as D-261 for reach). Smoke cannot gate at 32 yet (main fails; D-258: no gate main
+  fails). S-86 (`07-…-27`) retunes the far rings, then moves the band to 32 seeds.
+- Rejected: a wider band (weakens a check), keeping 16 seeds (a draw), a Kiln-only rule, more seeds before a tune (the
+  90 % interval already excludes the band).

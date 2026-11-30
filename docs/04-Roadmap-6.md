@@ -21,8 +21,13 @@ Debt lives in `04-Roadmap-4.md`.
   no knob lifts it without breaking the outer rings. ~~**S-79d1b3**~~ built (Build 213, v1.14.154, D-259): the fix on
   D-250's base, the floor reads "no face pays" (> −2 SE) plus a pooled 2 SE power check; all gates pass.
 - ~~**S-79d2**~~ read (Build 215, v1.14.156, D-262): the Weave bounds fail at 32 seeds (Drift −32 %, Surge −25 %) and on
-  every add-on knob; they stay a report (+ a ◆-refunded saving: 7 / 3 %). **Design 217 takes Q-052**; M20 → v1.15 after.
+  every add-on knob; they stay a report (+ a ◆-refunded saving: 7 / 3 %). Design 217 (D-264): a close seal is worse
+  too; the saving measures the bot, so it stays a report.
+- **S-85** the Weave refund (a cell that opens by itself gives its ◆ back; `07-…-27`): closes M20 → v1.15.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
+
+## Balance (D-265): the hunter band's 16-seed pass was a draw (32 seeds: 0.65, Kiln Surge)
+- **S-86** a far-ring price knob read at 32 seeds + the band's bootstrap interval; smoke's band moves to 32 seeds (`07-…-27`).
 
 ## Owner feedback, session 207 (D-252; the minimap swipe-through shipped). In this order, each ≤ 1 PR:
 - ~~**HUD mockups**~~ owner picked D + E (Q-054, D-255): ~~**S-83** HUD card~~ built (session 209, v1.14.150).
