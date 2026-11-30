@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-30_ · **Session counter: 213** · **Version: v1.14.154**
+_Last updated: 2026-11-30_ · **Session counter: 214** · **Version: v1.14.155**
 **Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
@@ -11,7 +11,7 @@ _Last updated: 2026-11-30_ · **Session counter: 213** · **Version: v1.14.154**
 - Cargo limit, auto-deposit inside the Nexus ring, and a Core Matrix with 6 upgrades (beam, range, thrust, cargo, attractor, integrity).
   Overdrive (S-50, D-140): a 256 world adds 2 levels past each max (`over`, `OVERDRIVE_COST` ◆ + ≈ + ⬟, `Game.topLevel`).
 - Nexus tab: Radiance (5 levels, ▲, D-009): +96 px light / level. Chart (S-52, D-143, `chart.js`, 256 only): L1 ≈24 ▲10 minimap current arrows (explored Shoal chunks), L2 ⬟24 ▲10 seen vents, bright in the tell.
-  Lens (S-63, D-176, ▲ 40, all sizes): C / ❖ (D-177) calls a rift for ▲ 30 (150 s cooldown, unsaved; own site stream). Gate S-64 PASS (D-178, `eventrun --call`). `08-…-2`.
+  Lens (S-63, D-176, ▲ 40, all sizes): C / ❖ (D-177) calls a rift for ▲ 30 (150 s cooldown, unsaved; own site stream). Gate S-64 PASS (D-178). `08-…-2`.
   Rings (S-65, D-179, `nexusview.js`): a hexagon per structure built (`08-…-2`).
 - Modes: Drift (calm) and Surge (Glitches that chase you, contact damage, cargo scatters where you fall and can be recovered, the Nexus repels Glitches and heals you).
   A Glitch stuck 6 s fades out (D-017); kills drop a Prism half the time (D-018).
@@ -33,7 +33,7 @@ _Last updated: 2026-11-30_ · **Session counter: 213** · **Version: v1.14.154**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 29, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 39 from D-255; last D-260), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-29`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 40 from D-261; last D-261), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-29`, near cap: next is `-30`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d1 built (D-248), S-79d1b / b2 not merged (D-250, D-257), S-79d1b3 built (D-259, B-123), S-80 built (D-251), S-83 HUD card (D-255), S-84 facets switch (D-256; gate D-260, B-128 fixed); S-81 Guide, S-82 map zoom (`07-…-26`), S-79d2 (`07-…-24`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -42,5 +42,5 @@ _Last updated: 2026-11-30_ · **Session counter: 213** · **Version: v1.14.154**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 214: `hudcard.js`, facets, Q-055 (reach at 32 seeds), the new huntrun
-floor / power lines (D-259). Then Build 215: S-79d2 (`07-…-24` + `07-…-26` add-on), then S-81 Guide, S-82 map zoom.
+Build 215: S-79d2 (`07-…-24` + `07-…-26` add-on), then S-81 Guide, S-82 map zoom.
+Audit 214 done (B-129, D-261: reach gate at 32 seeds).

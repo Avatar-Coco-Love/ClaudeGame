@@ -18,7 +18,11 @@ export function createHudCard(settings) {
       const k = [bank.join(), total, cap, hp, hull, g.mode, extra].join('|');
       if (k !== key) {
         key = k; changedAt = now;
-        if (prev && bank.some((v, i) => v !== prev[i])) { if (now - bankAt > HUD_QUIET_S || !base) base = prev; bankAt = now; }
+        if (prev && bank.some((v, i) => v !== prev[i])) {
+          if (now - bankAt > HUD_QUIET_S || !base) base = prev.slice();
+          bank.forEach((v, i) => { if (v < prev[i]) base[i] -= prev[i] - v; }); // B-129: a spend lowers the base, so it never eats the run's "+n"
+          bankAt = now;
+        }
         prev = bank;
         const cf = $('cargo-fill'), inf = $('integrity-fill');
         cf.style.setProperty('--p', Math.min(100, total / cap * 100).toFixed(1)); cf.classList.toggle('full', total >= cap);

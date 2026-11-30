@@ -15,3 +15,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   on placed items, D-244). Open: none new.
 - **Audit 204 leftovers** (sweep in-session: `whytrace.mjs`, `huntrun --why / --seed`; fixed: B-124 stacked counted
   a hunter's own re-hits, B-125 `--seed=k` means / verdict off one seed, D-249). Open: none new.
+- **Audit 214 leftovers** (sweep in-session: `hudcard.js`, the facets switch, `huntstat` floor / power, Q-055; fixed:
+  B-129 a spend ate the HUD "+n"; the reach gate reads 32 seeds, D-261). Open: none new.
