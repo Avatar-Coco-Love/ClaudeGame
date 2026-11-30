@@ -86,6 +86,23 @@ async function nodeChecks(check) {
   check('S-79a weave: a woven cell stands 45 s, then opens (breaks moves)', at449 === T.WOVEN && l.at(2) === T.EMPTY && l.w.breaks === b2 + 1
     && l.h.weave.live.length === 0, JSON.stringify({ at449, after: l.at(2), breaks: l.w.breaks - b2 }));
 
+  // S-85 (D-264): a cell that opens by itself gives its ◆ back to cargo if there is room; one beamed open, one the cap
+  // retires, or one opening on full cargo gives none. Drift = Surge.
+  const refund = (m2 = 'drift') => {
+    const x = lab(m2); x.run(1 / 60); const laid = x.h.cargo.shard; x.run(45.3, idle);
+    return { laid, back: x.h.cargo.shard, cell: x.at(2) };
+  };
+  const rd = refund('drift'), rs = refund('surge');
+  const beamed = lab(); beamed.run(1 / 60); beamed.h.beamMode = 'focus'; beamed.run(1 / 60); const bc = beamed.h.cargo.shard; beamed.run(46, idle);
+  const full = lab(); full.run(1 / 60); const cap = full.h.stat('cargo'); full.h.cargo.shard = cap - full.h.cargoTotal() + full.h.cargo.shard; full.run(45.3, idle);
+  const capr = lab('drift', 40);
+  for (let k = 0; k <= WEAVE_MAX; k++) layWoven(capr.h, capr.gx - 3 + (k % 13), capr.gy + 2 + Math.floor(k / 13));
+  const afterRetire = capr.h.cargo.shard;
+  const sum85 = { rd, rs, beamed: [bc, beamed.h.cargo.shard], full: [full.h.cargoTotal(), cap], retire: [afterRetire, 40 - WEAVE_MAX - 1] };
+  check('S-85 weave: a cell left 45 s gives 1 ◆ back to cargo; beamed open, cap-retired or on full cargo gives none (cargo stays at the cap); Drift = Surge',
+    rd.laid === 9 && rd.back === 10 && rd.cell === T.EMPTY && JSON.stringify(rd) === JSON.stringify(rs) && bc === beamed.h.cargo.shard
+    && full.h.cargoTotal() === cap && afterRetire === 40 - WEAVE_MAX - 1, JSON.stringify(sum85));
+
   // The 25th retires the oldest.
   const m = lab('drift', 40);
   for (let k = 0; k <= WEAVE_MAX; k++) layWoven(m.h, m.gx - 3 + (k % 13), m.gy + 2 + Math.floor(k / 13));
@@ -171,6 +188,13 @@ async function browserChecks(browser, url, check, errors, shot) {
   if (shot) await pg.screenshot({ path: shot });
   check('S-79a weave: bought in the Research tab, Q → Weave, the ⟂ button shows ⊠ Weave, a hold lays woven cells in play',
     r.mode === 'weave' && r.glyph === '⊠' && r.name === 'Weave' && live >= 2, JSON.stringify({ ...r, live }));
+  // S-85 (D-264): in play, the cells' time runs out: each gives its ◆ back to cargo with a Shard glint, no toast.
+  const before = await pg.evaluate(() => { const g = window.__lumen.game; for (const c of g.weave.live) c.age = 44.98; return { shard: g.cargo.shard, n: g.weave.live.length, toast: document.getElementById('toast').textContent }; });
+  await pg.waitForTimeout(120);
+  const after = await pg.evaluate(() => { const g = window.__lumen.game; return { shard: g.cargo.shard, n: g.weave.live.length, glint: g.particles.filter(q => q.color === '#2ef2ff').length, toast: document.getElementById('toast').textContent }; });
+  if (shot) await pg.screenshot({ path: shot.replace(/(\.png)?$/, '-refund.png') });
+  check('S-85 weave: in play, cells that open by themselves give their ◆ back to cargo, with a Shard glint and no toast',
+    after.n === 0 && after.shard === before.shard + before.n && after.glint > 0 && after.toast === before.toast, JSON.stringify({ before, after }));
   await pg.close();
 }
 

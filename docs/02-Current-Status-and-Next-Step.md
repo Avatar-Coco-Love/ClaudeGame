@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-30_ · **Session counter: 219** · **Version: v1.14.160**
-**Scope (D-119, `01`):** M1–M19 ✅ (v1.0 = M5 … v1.9 = M14 bosses, v1.10 = M15 Lens, v1.11 = M16 Echo minds, v1.12 = M17 Hunters, v1.13 = M18 Feats, v1.14 = M19 Feint, D-226…D-234). Now: M20 the Weave (D-237) → v1.15. Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
+_Last updated: 2026-11-30_ · **Session counter: 220** · **Version: v1.15.161**
+**Scope (D-119, `01`):** M1–M20 ✅ (v1.0 = M5 … v1.15 = M20 Weave; milestones in `04`). Now: Balance (S-86, D-265). Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -22,7 +22,7 @@ _Last updated: 2026-11-30_ · **Session counter: 219** · **Version: v1.14.160**
 - Music (S-44, D-115, `music.js`): pad by ring + Drift bell / Surge pulse (equal RMS); slider `settings.music` 50.
 - Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape: 2 columns (D-118).
 - Feel (S-4, D-021), depth rings (S-8, D-028): `08-…-2`.
-- Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc / Weave (S-13, S-14, S-21, S-55 `arc.js`, D-151; S-79a `weave.js`, D-240: `T.WOVEN`, 1 ◆, 45 s, ≤ 24, unsaved; S-79b, D-242: a sealed hunter waits (`f.w`), a lay waits for the aim). `08`, `08-…-2`.
+- Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc / Weave (S-13, S-14, S-21, S-55 `arc.js`, D-151; S-79a `weave.js`, D-240: `T.WOVEN`, 1 ◆, 45 s, ≤ 24, unsaved; S-85: self-opened = ◆ back; S-79b, D-242: a sealed hunter waits (`f.w`), a lay waits for the aim). `08`, `08-…-2`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). `08`.
@@ -34,14 +34,14 @@ _Last updated: 2026-11-30_ · **Session counter: 219** · **Version: v1.14.160**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; S-82 zoom, D-266; wheel by distance, D-267; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 29, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 40 from D-261; last D-267), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-30`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 41 from D-268; last D-268), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-30`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d1 built (D-248), S-79d1b / b2 not merged (D-250, D-257), S-79d1b3 built (D-259, B-123), S-80 built (D-251), S-83 HUD card (D-255), S-84 facets switch (D-256; gate D-260, B-128 fixed); S-79d2 read, out of band (D-262); S-81 / S-82 built; S-85 / S-86 (`07-…-27`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d built (gate run 16 seeds, D-236); S-79a/b/c built (D-245), S-79d1 built (D-248), S-79d1b / b2 not merged (D-250, D-257), S-79d1b3 built (D-259, B-123), S-80 built (D-251), S-83 HUD card (D-255), S-84 facets switch (D-256; gate D-260, B-128 fixed); S-79d2 read, out of band (D-262); S-81 / S-82 / S-85 built; S-86 (`07-…-27`). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack` = hunters + a Pincer pair, 1.00× of `deep`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 220: S-85 (closes M20, `07-…-27`). Then S-86.
-Audit 219 done (D-267, B-131).
+Build 221: S-86 (far rings' Surge price, `07-…-27`). Then Design 222.
+Build 220: S-85, M20 closed (D-268).

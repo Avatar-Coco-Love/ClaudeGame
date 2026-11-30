@@ -2,9 +2,9 @@
 // ray's first hit (or the ray's end cell at full range). Realized: every WEAVE_LAY_S that cell becomes T.WOVEN, only if the
 // rules allow it (open floor, no body on it, outside the Nexus ring + 1 cell, not in a vault / Spire / boss lair, ◆ carried).
 // A woven cell is plain solid rock to bodies, the beam and light; any beam hit opens it with no yield; it opens by itself
-// after WEAVE_LIFE_S. Same in Drift and Surge. `game.weave` is never saved (a save reads every woven cell as open).
+// after WEAVE_LIFE_S, and then (S-85, D-264) gives its WEAVE_COST ◆ back to cargo if there is room. Same in Drift and Surge. `game.weave` is never saved (a save reads every woven cell as open).
 import { T, CELL, NEXUS_RADIUS, VAULT_HALF, LAIR_HALF, WEAVE_LAY_S, WEAVE_COST, WEAVE_LIFE_S, WEAVE_BLINK_S, WEAVE_MAX,
-  WEAVE_RGB, WEAVE_AIM_DEG } from './config.js';
+  WEAVE_RGB, WEAVE_AIM_DEG, RESOURCE } from './config.js';
 import { SPIRE_HALF } from './spire.js';
 import { beamFoes } from './spitter.js';
 
@@ -62,12 +62,17 @@ export function layWoven(game, x, y) {
   while (W.live.length > WEAVE_MAX) openWoven(game, W.live.shift());
 }
 
-/** A woven cell opens (its time is up, or it was retired); one already broken is left alone. */
-function openWoven(game, c) {
+/** A woven cell opens (its time is up, or it was retired); one already broken is left alone. S-85 (D-264): one whose
+ *  time is up (`expired`) refunds WEAVE_COST ◆ to cargo if it has room (a Shard glint, no toast); a retired one does not. */
+function openWoven(game, c, expired = false) {
   const w = game.world, i = w.idx(c.x, c.y);
   if (w.cells[i] !== T.WOVEN) return;
   w.cells[i] = T.EMPTY; w.damage[i] = 0;
   changed(w, c.x, c.y);
+  if (!expired || game.cargoRoom() < WEAVE_COST) return;
+  game.cargo.shard += WEAVE_COST;
+  game.burst((c.x + 0.5) * CELL, (c.y + 0.5) * CELL, 6, RESOURCE.shard.color, 60);
+  game.audio.pickup('shard');
 }
 
 /** castOnce (game.js) in Weave mode, fire held (a release resets the clock there): the realized ray for drawing, and one lay per WEAVE_LAY_S while held. */
@@ -106,7 +111,7 @@ export function updateWeave(game, dt) {
   for (const c of W.live) c.age += dt;
   W.live = W.live.filter(c => {
     if (w.cells[w.idx(c.x, c.y)] !== T.WOVEN) return false;
-    if (c.age >= WEAVE_LIFE_S) { openWoven(game, c); return false; }
+    if (c.age >= WEAVE_LIFE_S) { openWoven(game, c, true); return false; }
     return true;
   });
 }
