@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.14.158';
+export const VERSION = '1.14.159';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -21,6 +21,7 @@ export const WORLD_SIZE_OLD = 160;
 export const MINIMAP_WINDOW_CELLS = 160; // S-46b: the minimap shows this many cells per side around the core (clamped to the world)
 export const MAP_TAP_MS = 300; // D-252: a touch on the minimap opens the map only if it lifts within this many ms ...
 export const MAP_TAP_PX = 12;  // ... and never moved farther than this (CSS px); anything else is an aim swipe
+export const MAP_MIN_CELLS = 32; // S-82: the map view zooms in to a window this many cells wide (out: MINIMAP_WINDOW_CELLS)
 export const MAP_MAX_PX = 560; // D-191: the map view's largest side (CSS px, drawn 1:1 so marks keep their size; audit 154 moved it here)
 // rings: how many of RINGS the world uses; vaults: vaultSites count; anomalies: Anomaly sites per ring (ANOMALY_D).
 // 160 = the pre-M10 numbers word for word (tests/worldsize.cjs pins the result). 256 (S-46a, D-122): 5 rings, 4 more vaults

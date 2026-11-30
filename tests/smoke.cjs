@@ -433,6 +433,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('lens', () => require('./lens.cjs').browserChecks(browser, url, check, errors, process.env.LENS_SHOT).catch(e => check('S-63 Lens browser checks ran', false, e.message)));
     await T('feats', () => require('./feats.cjs').browserChecks(browser, url, check, errors, process.env.FEATS_SHOT).catch(e => check('S-66a Feats browser checks ran', false, e.message)));
     await T('mapview', () => require('./mapview.cjs').browserChecks(browser, url, check, errors, process.env.MAP_SHOT).catch(e => check('D-191 map view browser checks ran', false, e.message)));
+    await T('mapzoom', () => require('./mapzoom.cjs').browserChecks(browser, url, check, errors, process.env.MAPZOOM_SHOT).catch(e => check('S-82 map zoom browser checks ran', false, e.message)));
     await T('hudcard', () => require('./hudcard.cjs').browserChecks(browser, url, check, errors, process.env.HUDCARD_SHOT).catch(e => check('S-83 HUD card browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('nexusview', () => require('./nexusview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-65 Nexus rings browser checks ran', false, e.message)));

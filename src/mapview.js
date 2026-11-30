@@ -2,9 +2,12 @@
 // drawn 3-4x larger in the middle of the screen, so its marks stop overlapping. D-252: the minimap lets touches through
 // (a swipe from it aims, like under the left HUD); input.js opens the map on a short still tap or a click there. While the map is open the world holds still (like the ending card): reading it in
 // Surge should never cost Integrity. A tap anywhere, the key again or Escape closes it.
+// S-82 (owner, session 207): one finger or a mouse drag pans, two fingers pinch, the wheel zooms about the cursor; a drag
+// or pinch never closes. ⌖ re-centres. The view (`mapgesture.js`) resets on every open and is never saved.
 import { drawMinimap } from './hud.js';
 import { MAP_MAX_PX } from './config.js';
 import { fillLegend } from './maplegend.js';
+import { MapGesture } from './mapgesture.js';
 
 const LEGEND_RESERVE = 100; // S-76: portrait keeps this much height under the map for the legend (≤ 4 lines)
 
@@ -15,11 +18,12 @@ export class MapView {
     // S-76: the legend, under the map in portrait (in the flow) or in a column each side of it in landscape
     this.legend = [0, 1].map(i => { const d = document.createElement('div'); d.className = 'maplegend'; d.id = 'maplegend' + (i || ''); return d; });
     canvas.after(this.legend[0]); root.append(this.legend[1]);
-    root.addEventListener('click', () => this.close());
+    this.gesture = new MapGesture(this); // S-82: pan / pinch / wheel and the ⌖ button; a click closes unless it was a drag
+    root.addEventListener('click', e => { if (!this.gesture.eatClick(e)) this.close(); });
   }
   /** The side that fits: 92 % of the width, the height less 40 px for the close line (portrait: and the legend), at most MAP_MAX_PX. */
   side() { return Math.max(140, Math.min(MAP_MAX_PX, Math.floor(innerWidth * 0.92), innerHeight - 40 - (innerWidth > innerHeight ? 0 : LEGEND_RESERVE))); }
-  show() { this.open = true; this.legendKey = null; this.root.classList.remove('hidden'); this.draw(); }
+  show() { this.open = true; this.legendKey = null; this.gesture.reset(); this.root.classList.remove('hidden'); this.draw(); }
   /** Audit 154: re-fit on every draw, so a phone turned while the map is open never pushes it off screen. */
   fit() {
     const s = this.side();
@@ -32,10 +36,13 @@ export class MapView {
   draw() {
     if (!this.open || !this.renderer.game) return;
     this.fit();
-    const key = innerWidth + 'x' + innerHeight + (document.documentElement.classList.contains('text-large') ? 'L' : '');
-    if (key === this.legendKey) { drawMinimap(this.renderer, this.canvas, this.ctx); return; }
+    const view = this.gesture.view(), z = this.gesture.zoomed(view);
+    this.gesture.showReset(z);
+    const key = innerWidth + 'x' + innerHeight + (document.documentElement.classList.contains('text-large') ? 'L' : '') +
+      (z ? `@${Math.round(view.x / 32)},${Math.round(view.y / 32)},${Math.round(view.cells)}` : ''); // S-82: and when the window moves
+    if (key === this.legendKey) { drawMinimap(this.renderer, this.canvas, this.ctx, null, view); return; }
     this.kinds = new Map(); // S-76: built on open and on a resize, from what this draw puts on the map
-    drawMinimap(this.renderer, this.canvas, this.ctx, this.kinds);
+    drawMinimap(this.renderer, this.canvas, this.ctx, this.kinds, view);
     this.buildLegend(this.kinds); this.legendKey = key;
   }
   /** S-76: one entry per kind drawn. Landscape: a column right of the map, overflow to a column left of it. Portrait: under it. */

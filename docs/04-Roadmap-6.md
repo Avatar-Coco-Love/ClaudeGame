@@ -33,8 +33,7 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**HUD mockups**~~ owner picked D + E (Q-054, D-255): ~~**S-83** HUD card~~ built (session 209, v1.14.150).
 - ~~**S-84** Settings → Faceted rock switch~~ (owner idea, D-256) built (session 210, v1.14.151).
 - ~~**Guide** in the menu (**S-81**)~~ built (session 216, v1.14.157, D-263, `guide.js`, `guide.cjs`). First-time labels: later, if asked.
-- **Map zoom + pan** (**S-82**, D-254): pinch / drag on touch, wheel / drag on desktop, a re-centre button; a tap after zoom or pan
-  must not close the map by accident.
+- ~~**Map zoom + pan** (**S-82**)~~ built (session 218, v1.14.159, D-266, `mapgesture.js`, `mapzoom.cjs`).
 
 ## After M20: owner ideas (session 199, D-243)
 - ~~**S-80 faceted rock**~~ built (Build 206, v1.14.147, D-251, `facets.js`): a hashed world-space lattice of lit triangles

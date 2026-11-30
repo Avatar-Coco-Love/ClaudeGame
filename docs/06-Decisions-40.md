@@ -61,3 +61,11 @@ alternatives). D-261 on.
   fails). S-86 (`07-…-27`) retunes the far rings, then moves the band to 32 seeds.
 - Rejected: a wider band (weakens a check), keeping 16 seeds (a draw), a Kiln-only rule, more seeds before a tune (the
   90 % interval already excludes the band).
+
+## D-266 — S-82 map zoom + pan as built (Build 218)
+- `mapgesture.js` (Pointer Events on `#mapview`, `touch-action: none`): window `{x, y, cells}`, `MAP_MIN_CELLS` 32 to
+  the minimap's 160, clamped inside the world; the world point under the fingers' midpoint (or the cursor) stays put.
+  The map's click closes unless the gesture moved > `MAP_TAP_PX`, pinched, or (touch) lasted > `MAP_TAP_MS`; a mouse
+  click has no time limit. ⌖ resets on its own still pointerup (B-130). The legend key adds the window.
+- Rejected: scaling the canvas (marks would grow), closing on pointerup (the tap's click then lands on the game canvas),
+  ⌖ on click only (B-130).
