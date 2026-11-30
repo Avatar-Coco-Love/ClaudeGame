@@ -1,7 +1,7 @@
 // S-82 (owner, session 207; D-254): zoom and pan on the map view. The window is {x, y, cells}: its centre in world px and
 // its side in cells, from the minimap's own (MINIMAP_WINDOW_CELLS, clamped to the world) down to MAP_MIN_CELLS, and it
 // never leaves the world. Touch: one finger pans, two pinch about their midpoint (continuous). Desktop: a drag pans, each
-// wheel notch zooms × 2 / ÷ 2 about the cursor. A tap (one finger, ≤ MAP_TAP_MS, ≤ MAP_TAP_PX, no pinch) or a still
+// wheel notch zooms × 2 / ÷ 2 about the cursor (smaller deltas in proportion, B-131). A tap (one finger, ≤ MAP_TAP_MS, ≤ MAP_TAP_PX, no pinch) or a still
 // click still closes the map; a drag or a pinch never does. ⌖ (top-right of the map, ≥ 44 px) shows only when zoomed or
 // panned and puts the view back; its tap never closes the map. Every open starts from today's view; nothing is saved.
 import { CELL, MINIMAP_WINDOW_CELLS, MAP_MIN_CELLS, MAP_TAP_MS, MAP_TAP_PX } from './config.js';
@@ -98,7 +98,10 @@ export class MapGesture {
   wheel(e) {
     if (!this.mv.open || !e.deltaY) return;
     e.preventDefault();
-    const v = this.view();
-    this.place(this.at(e.clientX, e.clientY, v), e.clientX, e.clientY, e.deltaY > 0 ? v.cells * 2 : v.cells / 2);
+    // B-131: zoom by how far the wheel turned, not per event: a notch (100 px, or 3 lines) is × 2 / ÷ 2, and a trackpad's
+    // stream of small deltas zooms smoothly instead of a whole step per event. One event moves at most one step.
+    const v = this.view(), px = e.deltaY * (e.deltaMode === 1 ? 100 / 3 : e.deltaMode === 2 ? 800 : 1);
+    const k = 2 ** Math.max(-1, Math.min(1, px / 100));
+    this.place(this.at(e.clientX, e.clientY, v), e.clientX, e.clientY, v.cells * k);
   }
 }

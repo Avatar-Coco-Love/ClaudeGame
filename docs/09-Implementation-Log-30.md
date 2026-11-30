@@ -43,3 +43,17 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
   v1.14.158 (no `gesture`). Screenshot (zoomed ×2, phone) viewed: the explored blob reads at twice the size.
 - **B-130** (found by the corner check, fixed): after a drag that began on ⌖, Chromium sent no click for the next tap on
   it, so ⌖ did nothing. ⌖ now answers its own still pointerup; the check drags from ⌖ first.
+
+## Session 219 — Audit: B-131 trackpad wheel zoomed the map to the floor, 09 archive (v1.14.160, D-267)
+- No subagent tool: sweep in-session, newest code first (D-232): `mapgesture.js` (pointers, pinch rebase, ⌖ B-130,
+  close-on-click, wheel), `guide.js` (`guideState` from a live Game and a raw save, card / ore rows). No open debt
+  carried twice (D-144).
+- **B-131** (fixed): every wheel event was a whole × 2 step, so a trackpad's stream of small deltas (or its pinch,
+  sent as ctrl+wheel) jumped 160 → 32 in one swipe. Now 2^(Δ/100) per event, capped at one step. New `mapzoom.cjs`
+  check (25 × −4 px ≈ 80 cells) reads 32 on v1.14.159, passes after.
+- Checked, no bug: a gesture cut by closing the map is cleared on the next open (`show` → `reset`; `up` rewrites
+  `noClose` before any click); `guideState` reads `nexusLevels` live and `nexus` from a save, old saves missing
+  `lens` / `stats.lumen` read as locked / banked. D-261…D-266 match the code (reach gate 32 seeds in `gates.cjs`).
+- Archived 09 sessions 204–213 word for word (`archive/2026-11-30-09-sessions-204-213.md`); 05 is 5 KB, kept.
+- Workflow review: the S-82 build tested the wheel with exact 100 px notches only. Too little: input tests at one
+  device's values; too much: none seen. Noted (first case): input checks should include a second device's shape.

@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.160 — 2026-11-30
+- Fix: scrolling on a **trackpad** zoomed the map all the way in at once. It now zooms smoothly with the swipe; a mouse
+  wheel notch still doubles or halves the view.
+
 ## v1.14.159 — 2026-11-30
 - New: the **map zooms and pans**. Pinch or scroll the wheel to zoom in (down to 32 cells across), drag with a finger or
   the mouse to move around; ⌖ in its corner puts it back. A drag or pinch never closes the map; a tap still does.
