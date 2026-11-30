@@ -4,6 +4,7 @@ Continues `07-Build-Specs-25.md`. S-79d1b2 replaces S-79d1b (`07-…-25`); S-79d
 read below. S-81 and S-82 are the owner's session-207 asks (`04-Roadmap-6.md`), in that order after M20.
 
 ## S-79d1b2 — B-123 fix for hunters, Surge retune read at 32 seeds (D-253)
+- Superseded by **S-79d1b3** (`07-…-27`, D-258): Build 211 found no knob at 4 %; the text below is the record.
 - **Fix:** `beam.js` castBeam and pulseFoe: a *hunter* (in `game.hunters`) on the core is hit at the nose (t0 ≥ −NOSE,
   t = max(0, t0)); every other foe keeps t ≥ 0 (D-250: the all-foe fix breaks Lens and Burrower). `beam.cjs`: a hunter
   1 / 6 px ahead of the centre takes Focus and a full Pulse, one 14 px behind takes neither, a Glitch on the core takes

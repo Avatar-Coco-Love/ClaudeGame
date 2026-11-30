@@ -17,7 +17,9 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-79d1b**~~ measured, not merged (Build 205, D-250); Design 208 (D-253): the Deep's 8-seed floor reads noise
   (sd 8–16 % a seed). Replaced by **S-79d1b2** (`07-Build-Specs-26.md`): hunter-only fix, knobs read at 32 seeds until
   Deep Surge costs ≥ 4 %, every gate named; huntrun prints ± per row. Build 211 (D-257): best 3.7 ± 2.6 %, not
-  merged; only the ± line shipped (v1.14.152). Design 212 takes Q-053.
+  merged; only the ± line shipped (v1.14.152). Design 212 (D-258): the Deep Surge face is priced in hull near home;
+  no knob lifts it without breaking the outer rings. Replaced by **S-79d1b3** (`07-Build-Specs-27.md`): the fix on D-250's
+  base, the floor reads "no face pays" (> −2 SE) plus a pooled 2 SE power check.
 - **S-79d2** the Weave bounds join smoke on the hunter gate run, after a 32-seed Weave read (D-253 add-on). **M20 done → v1.15.**
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
