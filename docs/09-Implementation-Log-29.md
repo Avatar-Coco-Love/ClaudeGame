@@ -73,3 +73,5 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
   D-250…D-260 match the code. Archived 09 sessions 200–203 and 05 v1.13.131–v1.14.140 word for word (`archive/`).
 - Workflow review: Q-055 waited 3 sessions for a 53 s run. Too little: running the cheap read when a question names
   one; too much: none seen. Noted, no rule yet (first case).
+
+Continued in `09-Implementation-Log-30.md`.

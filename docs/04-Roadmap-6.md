@@ -20,7 +20,8 @@ Debt lives in `04-Roadmap-4.md`.
   merged; only the ± line shipped (v1.14.152). Design 212 (D-258): the Deep Surge face is priced in hull near home;
   no knob lifts it without breaking the outer rings. ~~**S-79d1b3**~~ built (Build 213, v1.14.154, D-259): the fix on
   D-250's base, the floor reads "no face pays" (> −2 SE) plus a pooled 2 SE power check; all gates pass.
-- **S-79d2** the Weave bounds join smoke on the hunter gate run, after a 32-seed Weave read (D-253 add-on). **M20 done → v1.15.**
+- ~~**S-79d2**~~ read (Build 215, v1.14.156, D-262): the Weave bounds fail at 32 seeds (Drift −32 %, Surge −25 %) and on
+  every add-on knob; they stay a report (+ a ◆-refunded saving: 7 / 3 %). **Design 217 takes Q-052**; M20 → v1.15 after.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## Owner feedback, session 207 (D-252; the minimap swipe-through shipped). In this order, each ≤ 1 PR:

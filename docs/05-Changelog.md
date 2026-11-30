@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.14.156 — 2026-11-30
+- No change in play. The Weave was measured against hunters over 32 worlds a mode: as laid by the test bot it does not
+  yet save time, so its balance goes back to design before the milestone closes (the version stays 1.14).
+
 ## v1.14.155 — 2026-11-30
 - The HUD card's "+n" no longer vanishes when you spend while items are still banking (crafting, a Lens call or a
   purchase mid-deposit): it keeps counting what came in during that run (B-129).
