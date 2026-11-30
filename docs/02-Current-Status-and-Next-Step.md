@@ -42,4 +42,4 @@ _Last updated: 2026-11-30_ · **Session counter: 210** · **Version: v1.14.151**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 211 (deferred from 209 and 210: owner chat took both, D-255 / D-256; sweep `hudcard.js`, the facets switch, and the flaky D-247 paint-time check). Then Build: S-79d1b2 (`07-Build-Specs-26.md`, D-253), then S-79d2, S-81, S-82.
+Build 211: S-79d1b2 (`07-Build-Specs-26.md`, D-253); then S-79d2, S-81, S-82. Audit 209 was deferred twice by owner asks and D-235 allows one step, so it falls to Audit 214: sweep `hudcard.js`, the facets switch, B-128.
