@@ -27,3 +27,11 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - `facets.cjs`: the switch saves, survives a reload, paints facets-off pixels at High, on again paints facets (fails
   on v1.14.150: no switch).
 - Screenshot viewed: Settings at 320×568, all eleven rows, no scroll.
+## Session 211 — Build: S-79d1b2 read, retune held back (v1.14.152, D-257)
+- Hunter-only B-123 fix (`rayT`: a hunter t ∈ [−NOSE, 0) is hit at the nose) + its `beam.cjs` check: passed on the
+  fix, failed on main (all four zero). Kept out with the retune.
+- 32-seed Deep Surge reads (each ~35 s): base −0.4; hp × 1.5 2.1 ± 2.7; + Tracer 12 3.4 ± 2.6; + Pincer 12 3.7 ± 2.6;
+  alone Tracer 12 0.9, Pincer 12 0.2. Main 0.6 ± 2.0. None ≥ 4 %: per spec, the tool line ships alone.
+- At 32 seeds the base (tier 3, Pincer 9) reach line reads 74 % of 47 (< 80, FAIL); main's 8-seed smoke reach passes.
+  Not a gate here, but Design 212 should read reach at 32 seeds too.
+- `huntrun` cost rows: `± se (sd a seed)` via `tools/huntstat.mjs`; `tracer.cjs` asserts it (known input + row shape).

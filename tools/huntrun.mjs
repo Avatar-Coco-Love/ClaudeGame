@@ -38,6 +38,7 @@ import { decoyAt } from '../src/decoy.js';
 import { moveBody } from '../src/body.js';
 import { fieldAt } from '../src/flow.js';
 import { echoDoing } from '../src/echo.js';
+import { spread } from './huntstat.mjs';
 import { wasKilled } from '../src/hunter.js';
 import { layWoven, weaveRefusal } from '../src/weave.js';
 import { whyTrace, whyRow } from './whytrace.mjs';
@@ -201,7 +202,8 @@ for (const ringKey of rings) {
     cost[ringKey][mode] = sum(off, r => r.haul) / Math.max(1e-9, sum(on, r => r.haul)) - 1;
     pool[mode] = pool[mode] || { on: 0, off: 0 }; pool[mode].on += sum(on, r => r.haul); pool[mode].off += sum(off, r => r.haul);
     for (const k in tot) tot[k] += sum(on, r => r[k]);
-    console.log(`${ringKey} ${mode}: time cost ${pct(cost[ringKey][mode])} (◆-eq/min with ${(sum(on, r => r.haul) / N / minutes).toFixed(1)}, without ${(sum(off, r => r.haul) / N / minutes).toFixed(1)}), ` +
+    const sp = spread(on.map((r, i) => off[i].haul / Math.max(1e-9, r.haul) - 1)); // S-79d1b2: per-seed sd and the standard error
+    console.log(`${ringKey} ${mode}: time cost ${pct(cost[ringKey][mode])} ± ${pct(sp.se)} (sd ${pct(sp.sd)} a seed) (◆-eq/min with ${(sum(on, r => r.haul) / N / minutes).toFixed(1)}, without ${(sum(off, r => r.haul) / N / minutes).toFixed(1)}), ` +
       `hunters ${sum(on, r => r.hunt.spawned)} (pairs ${sum(on, r => r.hunt.pairs)}), reached ${sum(on, r => r.hunt.reached)}, gave up ${sum(on, r => r.hunt.gaveUp)}, kills ${sum(on, r => r.hunt.kills)}, taken ${sum(on, r => r.hunt.taken)}, ` +
       `Tracers met ${sum(on, r => r.met)}/${sum(on, r => r.tracers)} (ghost Glitch ${sum(on, r => r.ghost)}), ends ${ends(on)}, deaths with ${sum(on, r => r.deaths)} / without ${sum(off, r => r.deaths)}, stuck ${sum(on, r => r.stuck) + sum(off, r => r.stuck)}${note}`);
     if (DECOY) { // S-77b: the same seeds with Decoys (S-77b2: no per-use price)
