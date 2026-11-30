@@ -41,4 +41,4 @@ _Last updated: 2026-11-29_ · **Session counter: 209** · **Version: v1.14.150**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 210 (moved from 209: owner chat took it, D-255; sweep `hudcard.js` too). Then Build: S-79d1b2 (`07-Build-Specs-26.md`, D-253), then S-79d2, S-81, S-82.
+Audit 210 (deferred from 209: owner chat took it, D-235 / D-255; sweep `hudcard.js` too). Then Build: S-79d1b2 (`07-Build-Specs-26.md`, D-253), then S-79d2, S-81, S-82.
