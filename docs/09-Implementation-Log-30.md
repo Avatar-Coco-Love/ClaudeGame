@@ -57,3 +57,15 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
 - Archived 09 sessions 204–213 word for word (`archive/2026-11-30-09-sessions-204-213.md`); 05 is 5 KB, kept.
 - Workflow review: the S-82 build tested the wheel with exact 100 px notches only. Too little: input tests at one
   device's values; too much: none seen. Noted (first case): input checks should include a second device's shape.
+
+## Session 220 — Build: S-85 the Weave refund; M20 closes (v1.15.161, D-268)
+- `weave.js`: a woven cell that opens by its age gives `WEAVE_COST` ◆ back to cargo if there is room (Shard-colour
+  burst + the pickup sound, no toast); beamed open, cap-retired or full cargo: nothing. `huntrun`'s Weave comment and
+  gate word now say "report (D-264)". New `weave.cjs` checks (node: 45 s refund, beamed / full / retired none, Drift =
+  Surge; browser: in play, ◆ back with a glint, no toast); the node one fails on v1.14.160 (back 9, not 10).
+- Seen (screenshot): cyan dots where the cells stood, cargo ring back to 10.
+- Read, `huntrun --no-echo --weave --seeds=32`, a ring each (report, D-264). Saving Drift / Surge: Deep −55 % / n/a
+  (Surge cost without −0.4 %), Shoal −63 % / +2.1 %, Kiln −9.4 % / +4.6 %. Floor (cost with the Weave > 0) ok every
+  ring and mode (6.4 / 2.5, 13.4 / 11.1, 11.3 / 23.7 %); sealed-then-reached 42 / 94 / 82 > 0. The bot still lays
+  ~28 cells a run, mostly in open caves (D-264), so the refund barely moves the bot's saving; it is the player's price.
+- Noted: a death keeps woven cells (since S-79a), so they refund into the fresh cargo later (D-268, kept).

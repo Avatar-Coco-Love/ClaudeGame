@@ -7,7 +7,7 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-78b2b**~~ built (Build 195, v1.14.136, D-236 / D-239): slot 'alt' default, 16-seed gate run, `TRACER_TAKE` 34,
   a lured Feint still reads, `DECOY_HOLD_S` 3.
 
-## M20 — The Weave: the beam lays short-lived rock (D-237, `07-Build-Specs-24.md`) → v1.15
+## M20 ✅ — The Weave: the beam lays short-lived rock (D-237, `07-Build-Specs-24.md`) → v1.15
 - ~~**S-79a**~~ built (Build 196, v1.14.137, D-240). Research `weave` ● 45: a beam mode that lays `T.WOVEN` cells (1 ◆ carried each, 45 s, ≤ 24, unsaved, not in the Nexus ring).
 - ~~**S-79b**~~ built (Build 198, v1.14.139, D-242): a sealed hunter waits at the wall (B-120), a lay waits for the aim (B-121); `weaveseal.cjs`.
 - ~~**S-79c**~~ built (Build 201, v1.14.142, D-245): `huntrun --weave` report. 16 seeds: Drift saving 20 %, Surge −2 % (Kiln Surge
@@ -23,7 +23,7 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-79d2**~~ read (Build 215, v1.14.156, D-262): the Weave bounds fail at 32 seeds (Drift −32 %, Surge −25 %) and on
   every add-on knob; they stay a report (+ a ◆-refunded saving: 7 / 3 %). Design 217 (D-264): a close seal is worse
   too; the saving measures the bot, so it stays a report.
-- **S-85** the Weave refund (a cell that opens by itself gives its ◆ back; `07-…-27`): closes M20 → v1.15.
+- ~~**S-85**~~ built (Build 220, v1.15.161, D-268): a cell that opens by itself gives its ◆ back to cargo. M20 closed.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## Balance (D-265): the hunter band's 16-seed pass was a draw (32 seeds: 0.65, Kiln Surge)

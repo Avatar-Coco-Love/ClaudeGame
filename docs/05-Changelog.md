@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.161 — 2026-11-30 — M20 the Weave complete
+- Changed: a **woven** cell that opens by itself after 45 s now gives its 1 ◆ back to your cargo (a small Shard glint
+  where it stood), if you have room. A cell you beam open, or the oldest one a 25th replaces, gives nothing back.
+
 ## v1.14.160 — 2026-11-30
 - Fix: scrolling on a **trackpad** zoomed the map all the way in at once. It now zooms smoothly with the swipe; a mouse
   wheel notch still doubles or halves the view.
