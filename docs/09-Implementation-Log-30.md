@@ -15,3 +15,12 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
   16-seed run reads 0.955. Same pattern as the reach (D-261): Q-056 for Design 217, no change here.
 - Check: `weave.cjs` S-79c row now needs the "◆ refunded … (report, not gated: D-262)" part (the old line has none, so
   it fails on v1.14.155). M20 not closed; VERSION 1.14.156. Full smoke 812 / 812.
+
+## Session 216 — Build: S-81 Guide (v1.14.157, D-263)
+- `guide.js`: nine cards (glyph, name, one line, the bound key via `keys.K`), Drift / Surge from `MODES`, resources
+  (● ≈ ⬟ once held). `#guide` dialog, Escape / ✕ / backdrop close, focus returns to the title's Guide button.
+- Unlocks read the live game (≡ → title) or the save (`store.read()`), so a Continue player sees theirs before playing.
+- Seen (390 × 844 screenshot, viewed): fits without horizontal scroll; dim cards read as locked, glyphs still legible.
+- `guide.cjs` (in smoke): state from a save and a Game alike, opens from title and ≡, a rebind (scan → G) shows, five
+  dim cards for a fresh player, Escape + focus, phones 320×568 / 844×390 / 390×844 × Large: no overflow, text ≥ 12 / 15,
+  no keys on touch. Fails on v1.14.156 (no `#guide-btn`). Measured: Large 12 px text was 14.4 px, so Guide text is 13 px.
