@@ -38,7 +38,7 @@ import { decoyAt } from '../src/decoy.js';
 import { moveBody } from '../src/body.js';
 import { fieldAt } from '../src/flow.js';
 import { echoDoing } from '../src/echo.js';
-import { spread, floorCheck, powerCheck } from './huntstat.mjs';
+import { spread, floorCheck, powerCheck, bandInterval, BAND_DRAWS } from './huntstat.mjs';
 import { wasKilled } from '../src/hunter.js';
 import { layWoven, weaveRefusal } from '../src/weave.js';
 import { whyTrace, whyRow } from './whytrace.mjs';
@@ -265,9 +265,12 @@ if (pool.drift && pool.surge) {
     return [m, powerCheck(pooled[m], per)];
   })) : null;
   const pwFail = pw ? modes.filter(m => pw[m].ok === false) : [];
+  const bi = N >= 2 ? bandInterval(runs[`${rings[0]} drift`].on.map((_, i) => Object.fromEntries(['drift', 'surge'].map(m => [m, // S-86 (D-265)
+    { on: sum(rings, k => runs[`${k} ${m}`].on[i].haul), off: sum(rings, k => runs[`${k} ${m}`].off[i].haul) }])))) : null;
+  const iv = bi && Number.isFinite(bi.lo) ? ` [90 % interval ${bi.lo.toFixed(2)}–${Number.isFinite(bi.hi) ? bi.hi.toFixed(2) : '∞'}, ${pct(bi.inBand)} of ${BAND_DRAWS} draws in band, ${bi.overlaps ? 'meets' : 'misses'} it; report, S-86]` : '';
   costPass = band && !fl.fails.length && !hot.length && !pwFail.length;
   const w = fl.worst, worst = w ? `; worst ${w.name} ${pct(w.cost)} (${Number.isFinite(w.se) ? `−2 SE ${pct(w.bar)}` : 'one seed: > 0'})` : '';
-  console.log(`pooled (${rings.join(' + ')}): Drift ${pct(pd)}, Surge ${pct(ps)}, Drift / Surge ${Number.isNaN(q) ? 'n/a (a cost ≤ 0)' : q.toFixed(3)} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; ` +
+  console.log(`pooled (${rings.join(' + ')}): Drift ${pct(pd)}, Surge ${pct(ps)}, Drift / Surge ${Number.isNaN(q) ? 'n/a (a cost ≤ 0)' : q.toFixed(3)}${iv} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; ` +
     `floor (every face > −2 SE in every ring${worst}) ${fl.fails.length ? `FAIL: ${fl.fails.join(', ')}` : 'ok'}; ` +
     `ceiling (Drift ≤ ${pct(DRIFT_CEIL)} in every ring) ${hot.length ? `FAIL: ${hot.join(', ')}` : 'ok'}` +
     (pw ? `; power (pooled cost ≥ 2 SE: ${modes.map(m => `${m} ${pct(pooled[m])} vs ${Number.isFinite(pw[m].se) ? pct(2 * pw[m].se) : 'n/a'}`).join(', ')}) ` +

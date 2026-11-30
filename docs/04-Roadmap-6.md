@@ -27,7 +27,8 @@ Debt lives in `04-Roadmap-4.md`.
 - Cut (D-237): permanent rock, a Crafting wall, an Echo that weaves, Weave upgrades, a second woven kind, a fourth hunter.
 
 ## Balance (D-265): the hunter band's 16-seed pass was a draw (32 seeds: 0.65, Kiln Surge)
-- **S-86** a far-ring price knob read at 32 seeds + the band's bootstrap interval; smoke's band moves to 32 seeds (`07-…-27`).
+- ~~**S-86**~~ built (Build 221, v1.15.162, D-269): Surge hunters −4 contact a ring past the Deep; band 0.968 at 32
+  seeds (interval 0.71–1.30); smoke's band gate reads 32 seeds.
 
 ## Owner feedback, session 207 (D-252; the minimap swipe-through shipped). In this order, each ≤ 1 PR:
 - ~~**HUD mockups**~~ owner picked D + E (Q-054, D-255): ~~**S-83** HUD card~~ built (session 209, v1.14.150).
