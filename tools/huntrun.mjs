@@ -24,8 +24,8 @@
 // S-79c (M20, D-245) --weave: a fourth run per seed with hunters on, where the bot (no new skill) weaves the first time
 // each hunter is in sight and ≤ WEAVE_SEE cells: ≤ WEAVE_BOT woven cells on the line to it, nearest its middle first
 // (layWoven, paid from cargo like the beam). Rows per ring and mode: cells laid, ◆ spent, hunter cost with / without the
-// Weave, hunters sealed (`e.sealed` seen) and how many of those later reached the core. Bounds (reported here; smoke's in
-// S-79d2): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
+// Weave, hunters sealed (`e.sealed` seen) and how many of those later reached the core. Bounds (reported, not gated:
+// S-79d2 read them out of band at 32 seeds, D-262; '◆ refunded' adds the saving with the cells' ◆ given back): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
 // sealed hunters that later reach the core > 0 (a delay, not a delete).
 // S-79d1 (D-248) --why: per-contact trace rows (whytrace.mjs) for the plain and the Weave runs, and a haul row; --seed=k one seed.
 // Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--why] [--seed=k] [--v]
@@ -216,7 +216,7 @@ for (const ringKey of rings) {
     }
     if (WEAVE) { // S-79c: the same seeds with the bot weaving at each hunter's first sight
       const cw = sum(off, r => r.haul) / Math.max(1e-9, sum(wv, r => r.haul)) - 1, laid = sum(wv, r => r.laid);
-      const wp = wpool[mode] || (wpool[mode] = { haul: 0, sealed: 0, met: 0 }); wp.haul += sum(wv, r => r.haul); wp.sealed += sum(wv, r => r.sealed); wp.met += sum(wv, r => r.sealedMet);
+      const wp = wpool[mode] || (wpool[mode] = { haul: 0, free: 0, sealed: 0, met: 0 }); wp.haul += sum(wv, r => r.haul); wp.free += sum(wv, r => r.haul) + laid * WEAVE_COST * WEIGHT.shard; wp.sealed += sum(wv, r => r.sealed); wp.met += sum(wv, r => r.sealedMet);
       console.log(`${ringKey} ${mode} + Weave: time cost ${pct(cw)} (without the Weave ${pct(cost[ringKey][mode])}), cells laid ${laid} (${(laid / N).toFixed(1)}/run), ` +
         `◆ spent ${laid * WEAVE_COST}, hunters ${sum(wv, r => r.hunt.spawned)}, sealed ${sum(wv, r => r.sealed)} (later reached the core ${sum(wv, r => r.sealedMet)}), ` +
         `taken ${sum(wv, r => r.hunt.taken)} (without ${sum(on, r => r.hunt.taken)}), deaths ${sum(wv, r => r.deaths)}`);
@@ -286,17 +286,17 @@ if (DECOY && pool.drift && pool.surge) {
   console.log(`decoy (${rings.join(' + ')}): saving Drift ${pct(sd)}, Surge ${pct(ss)} (≥ ${pct(DECOY_SAVE)} each) ${big ? 'ok' : 'FAIL'}; ` +
     `Drift / Surge saving ${Number.isNaN(q) ? 'n/a' : q.toFixed(3)} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; floor (pooled cost with Decoys > 0: Drift ${pct(left('drift'))}, Surge ${pct(left('surge'))}) ${neg.length ? `FAIL: ${neg.join(', ')}` : 'ok'}; Lure ▲ ${LURE_COST} once (not charged)`);
 }
-// S-79c (D-245): the Weave bounds, pooled per mode (reported; smoke's verdict is S-79d2's). Saving = 1 − cost with / without.
+// S-79c (D-245): the Weave bounds, pooled per mode (reported; S-79d2 found them out of band at 32 seeds, D-262: not gated). Saving = 1 − cost with / without.
 let weavePass = null;
 if (WEAVE && pool.drift && pool.surge) {
-  const sv = m => { const c0 = pool[m].off / Math.max(1e-9, pool[m].on) - 1, c1 = pool[m].off / Math.max(1e-9, wpool[m].haul) - 1; return c0 > 0 ? 1 - c1 / c0 : NaN; };
+  const sv = (m, k = 'haul') => { const c0 = pool[m].off / Math.max(1e-9, pool[m].on) - 1, c1 = pool[m].off / Math.max(1e-9, wpool[m][k]) - 1; return c0 > 0 ? 1 - c1 / c0 : NaN; };
   const left = m => pool[m].off / Math.max(1e-9, wpool[m].haul) - 1;
   const sd = sv('drift'), ss = sv('surge'), q = sd > 0 && ss > 0 ? sd / ss : NaN, saves = sd > 0 && ss > 0, band = q >= 0.8 && q <= 1.25;
   const neg = modes.filter(m => !(left(m) > 0)), sealed = sum(modes, m => wpool[m].sealed), later = sum(modes, m => wpool[m].met);
   weavePass = saves && band && !neg.length && later > 0;
   console.log(`weave (${rings.join(' + ')}): saving Drift ${pct(sd)}, Surge ${pct(ss)} (> 0 each) ${saves ? 'ok' : 'FAIL'}; ` +
     `Drift / Surge saving ${Number.isNaN(q) ? 'n/a' : q.toFixed(3)} (0.8–1.25) ${band ? 'ok' : 'FAIL'}; floor (pooled cost with the Weave > 0: Drift ${pct(left('drift'))}, Surge ${pct(left('surge'))}) ${neg.length ? `FAIL: ${neg.join(', ')}` : 'ok'}; ` +
-    `sealed ${sealed}, later reached the core ${later} (> 0) ${later > 0 ? 'ok' : 'FAIL'} (S-79c report; smoke in S-79d)`);
+    `sealed ${sealed}, later reached the core ${later} (> 0) ${later > 0 ? 'ok' : 'FAIL'}; ◆ refunded (S-79d2 report: the saving if the cells were free) Drift ${pct(sv('drift', 'free'))}, Surge ${pct(sv('surge', 'free'))} (report, not gated: D-262)`);
 }
 const pc = (a, b) => (100 * a / Math.max(1, b)).toFixed(0), blind = tot.blindMet / Math.max(1, tot.blind), rok = blind >= 0.8;
 console.log(`reach: Tracers ${pc(tot.met, tot.tracers)} % of ${tot.tracers} that met or gave up, a ghost Glitch from the same spots ${pc(tot.ghost, tot.tracers)} % (report); ` +
@@ -310,4 +310,4 @@ if (FEINT) { // S-78b2 (D-230): pooled per mode; a mode with no Feint spawned ha
   console.log(`feint (${rings.join(' + ')}): pooled kill rate > 0 and ≤ the Tracer's + ${pct(FEINT_KILL_SLACK)}: ${parts.join('; ')}; slot rule ${SLOT} (S-78b2, D-230)`);
 }
 if (N < GATE_SEEDS) console.log(`gate: no verdict (${N} seeds < ${GATE_SEEDS}, B-092${ONLY ? `; --seed=${ONLY}, B-125` : ''})`);
-else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}${feintPass === null ? '' : `; feint ${feintPass} (S-78d, D-234)`}${weavePass === null ? '' : `; weave ${weavePass ? 'PASS' : 'FAIL'} (S-79c report)`}`);
+else console.log(`gate: reach ${rok ? 'PASS' : 'FAIL'}; cost ${costPass === null ? 'n/a (one mode)' : costPass ? 'PASS' : 'FAIL'}${rings.length < 3 ? ` (pooled over ${rings.join(' + ')} only)` : ''} (S-74b2 tunes it, D-202)${decoyPass === null ? '' : `; decoy ${decoyPass ? 'PASS' : 'FAIL'} (S-77b2, D-218)`}${feintPass === null ? '' : `; feint ${feintPass} (S-78d, D-234)`}${weavePass === null ? '' : `; weave ${weavePass ? 'PASS' : 'FAIL'} (report, D-262)`}`);
