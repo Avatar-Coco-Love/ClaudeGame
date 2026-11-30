@@ -175,19 +175,25 @@ async function nodeChecks(check) {
       / ok$/.test(line) && /reach PASS/.test(gate), line.slice(0, 220));
     // S-74b2a (D-202): the cost half is pooled with a per-ring floor, and a Surge run below full hull pays hull debt
     const pool = out.split('\n').find(l => l.startsWith('pooled (deep)')) || '', sl = out.split('\n').find(l => l.startsWith('deep surge:')) || '';
-    check('S-74b2a hunters: huntrun.mjs prints the pooled cost line (ratio + per-ring floor + Drift ceiling) and Surge hull debt (trip s, owed s); S-74b2b2 (D-206): Deep floor + ceiling ok',
-      /Drift \/ Surge .*\(0\.8–1\.25\) (ok|FAIL); floor \(every face > 0 in every ring\) ok; ceiling \(Drift ≤ 18\.0 % in every ring\) ok/.test(pool) && /hull debt: end hull with [\d.]+ \/ without [\d.]+, trip \d+ s/.test(sl),
+    check('S-74b2a hunters: huntrun.mjs prints the pooled cost line (ratio + per-ring floor + Drift ceiling) and Surge hull debt (trip s, owed s); S-74b2b2 (D-206): Deep floor + ceiling ok; S-79d1b3 (D-258): the floor is > −2 SE, worst face named',
+      /Drift \/ Surge .*\(0\.8–1\.25\) (ok|FAIL); floor \(every face > −2 SE in every ring; worst deep (drift|surge) -?[\d.]+ % \(−2 SE -?[\d.]+ %\)\) ok; ceiling \(Drift ≤ 18\.0 % in every ring\) ok$/.test(pool) && /hull debt: end hull with [\d.]+ \/ without [\d.]+, trip \d+ s/.test(sl),
       `${pool.slice(0, 160)} | ${(sl.match(/hull debt.*/) || [''])[0].slice(0, 120)}`);
     // S-79d1b2 (D-253, D-249 rule): each cost row prints ± the standard error and the per-seed sd; the helper on a known input
     const { spread } = await import('../tools/huntstat.mjs'), k = spread([0.1, 0.3]), one = spread([0.2]);
     check('S-79d1b2 huntrun: a cost row prints "± x % (sd y % a seed)"; spread([0.1, 0.3]) = sd 0.1414, se 0.1; one seed has none',
       /time cost -?[\d.]+ % ± [\d.]+ % \(sd [\d.]+ % a seed\)/.test(sl) && Math.abs(k.sd - Math.SQRT2 / 10) < 1e-9 && Math.abs(k.se - 0.1) < 1e-9 && Number.isNaN(one.se),
       `${(sl.match(/time cost[^(]*\([^)]*\)/) || [''])[0]} | ${JSON.stringify(k)}`);
+    // S-79d1b3 (D-258): the floor on a fixed input (−1 SE passes, −3 SE fails, a one-seed row needs > 0), the worst face, and power
+    const { floorCheck, powerCheck } = await import('../tools/huntstat.mjs');
+    const F = floorCheck([{ name: 'a', cost: -0.01, se: 0.01 }, { name: 'b', cost: -0.03, se: 0.01 }, { name: 'c', cost: 0, se: NaN }, { name: 'd', cost: 0.001, se: NaN }, { name: 'e', cost: 0.2, se: 0.05 }]);
+    const P = powerCheck(0.21, [0.1, 0.3]), P2 = powerCheck(0.1, [0.1, 0.3]), P1 = powerCheck(0.1, [0.1]);
+    check('S-79d1b3 huntstat: floor passes a face at −1 SE, fails one at −3 SE and a one-seed face at 0 (needs > 0); worst = the lowest cost + 2 SE; power 0.21 vs 2 SE 0.2 ok, 0.1 fails, one seed no verdict',
+      F.fails.join() === 'b,c' && F.worst.name === 'b' && Math.abs(F.worst.bar + 0.02) < 1e-12 && P.ok === true && P2.ok === false && P1.ok === null, JSON.stringify({ F, P, P2, P1 }));
     // S-74b2b2 (D-206): the full cost gate, pooled over Deep + Shoal + Kiln: band, floor and Drift ceiling pass (M17 done)
     const full = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--feint', '--seeds=16']); // S-77b / S-78d: the same run adds the Decoy and Feint rows; S-78b2b (D-236): 16 seeds
     const fl = full.split('\n').find(l => l.startsWith('pooled (deep + shoal + kiln)')) || '', fg = full.split('\n').find(l => l.startsWith('gate:')) || '';
-    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, every face > 0, Drift ≤ 18 % per ring; huntrun.mjs, 16 seeds)',
-      /cost PASS/.test(fg) && / ok; floor .* ok; ceiling .* ok$/.test(fl), fl.slice(0, 220));
+    check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, every face > 0, Drift ≤ 18 % per ring; S-79d1b3: every face > −2 SE, power each mode ≥ 2 SE; huntrun.mjs, 16 seeds)',
+      /cost PASS/.test(fg) && / ok; floor .* ok; ceiling .* ok; power \(pooled cost ≥ 2 SE: drift -?[\d.]+ % vs [\d.]+ %, surge -?[\d.]+ % vs [\d.]+ %\) ok$/.test(fl), fl.slice(0, 320));
     // S-77b2 (D-218): the Decoy gate (replaces S-77b's report row): a + Decoys row per ring and mode, Decoy runs change no
     // other row, and pooled per mode saving ≥ 25 %, Drift / Surge saving 0.8–1.25, pooled cost with Decoys > 0.
     const dr = full.split('\n').filter(l => / \+ Decoys: time cost -?[\d.]+ % \(without Decoys -?[\d.]+ %\), Decoys used \d+ .* lured [\d.]+ hunter-s per Decoy/.test(l));

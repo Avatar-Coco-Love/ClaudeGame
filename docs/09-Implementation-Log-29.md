@@ -45,3 +45,17 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - Play-test (Playwright, 1280×800, Surge, Deep, max build, idle): a Tracer parked on the core (d 1 px), hidden under
   it, took hull 280 → 210 in 9 s; Focus can't touch it (B-123 as a player meets it). Screenshot viewed.
 - Decision D-258: the Deep Surge face is ~0 by geometry; floor → "> −2 SE" + a pooled 2 SE power check; S-79d1b3.
+## Session 213 — Build: S-79d1b3, B-123 fixed for hunters (v1.14.154, D-259)
+- `beam.js` `rayT` (hunter-only, t0 ∈ [−NOSE, 0) → 0), `HUNTER_TIER_MAX` 3, `PINCER_DMG` 9. `beam.cjs` B-123 check: Focus
+  0.027 / Pulse 2.16 at 1 and 6 px, 0 at −14 px and for a Glitch; on main all zero (FAIL). Screenshot viewed: a Tracer
+  4 px under the core, Focus ends at the nose with hit sparks, `beam.enemy` set.
+- huntrun floor "> −2 SE" (worst face named) + power (all three rings, per-seed pooled SE). Main, 16 seeds: power ok
+  (Drift 11.5 vs 5.3, Surge 12.7 vs 3.8), so it gates. `tracer.cjs`: fixed-input floor / power check; regexes follow.
+- Gates (D-253 list): full 16-seed run band 0.955, floor (worst Deep Surge 0.5 % vs −4.7 %), ceiling, power (Drift 10.1
+  vs 4.9, Surge 10.5 vs 4.6), Decoy 1.054, Feint ok; Deep 8 seeds Surge −2.5 % (−2 SE −4.6 %) floor ok, reach ok;
+  `eventrun --call`, `biomefoe` ×3, `echobot --orders`, Deep 16, `--why`, `--seed`, `bossrun` ×2: in smoke (below).
+- Q-055 read: Deep reach at 32 seeds, this build 82 % of 110 (ok), main 79 % of 117. Deep Surge 32 seeds −0.4 ± 1.4 %.
+- Smoke 811/812 twice: only B-128 (`S-80 facets ≤ 3 ms`, 3.2–3.3 ms; alone 3.4 / 3.6) is red, as on main here. D-256 made
+  session 210 the only exception, so this PR waits unmerged for Audit 214's B-128 fix (or the owner's call).
+- B-128 fixed (owner: fix, then merge; D-260): the `≤ 3 ms` chunk cap became a mining-frame ratio vs facets off in the same
+  run, ≤ 1.6× (reads 1.39–1.46, also under load; facets painted twice: 2.05× FAIL, reverted). Chunk ms logged only.

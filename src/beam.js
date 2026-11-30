@@ -11,6 +11,9 @@ import { heatHit } from './heat.js';
 import { arcFoes, arcCells } from './arc.js';
 
 const NOSE = 12; // px from the core's centre to its nose; rays are cast from the centre so the wall at the nose is hit first
+/** B-123 (S-79d1b3, D-258): a foe's distance along a ray from the nose, or -1 when behind it. A hunter whose centre is on
+ *  the core (t0 in [-NOSE, 0)) is hit at the nose (t = 0); every other foe keeps t >= 0 (D-250: Lens and Burrower gates). */
+function rayT(game, e, t0) { return t0 >= 0 ? t0 : t0 >= -NOSE && game.hunters && game.hunters.includes(e) ? 0 : -1; }
 
 /** Modes this game can use now, in Q / ⟂ cycle order. Focus is always there; the rest need their Research node. */
 export function unlockedModes(game) { return Object.keys(BEAM_MODES).filter(m => !BEAM_MODES[m].research || game.research[BEAM_MODES[m].research]); }
@@ -40,7 +43,7 @@ export function castBeam(game, dt) {
     let dist = hit ? hit.dist : range, best = null;
     for (const e of beamFoes(game)) { // Glitches (and S-32 bolts) along the ray, if closer than the wall
       if (e.fade !== undefined) continue; // a Glitch that gave up can't be targeted (S-6)
-      const ex = e.x - ox, ey = e.y - oy, t = ex * dx + ey * dy;
+      const ex = e.x - ox, ey = e.y - oy, t = rayT(game, e, ex * dx + ey * dy);
       if (t < 0 || t > dist) continue;
       if (Math.abs(ex * dy - ey * dx) < e.r + 4 && (!best || t < best.t)) best = { e, t };
     }
@@ -137,7 +140,7 @@ function pulseFoe(game, ox, oy, dx, dy, range) {
   let foe = null;
   for (const e of beamFoes(game)) {
     if (e.fade !== undefined) continue;
-    const ex = e.x - ox, ey = e.y - oy, t = ex * dx + ey * dy;
+    const ex = e.x - ox, ey = e.y - oy, t = rayT(game, e, ex * dx + ey * dy);
     if (t < 0 || t > range || Math.abs(ex * dy - ey * dx) >= e.r + 4) continue;
     if (!foe || t < foe.t) foe = { e, t };
   }

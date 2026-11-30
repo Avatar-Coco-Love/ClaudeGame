@@ -1,9 +1,10 @@
 // S-80 faceted rock checks (D-247, facets.js). smoke.cjs calls nodeChecks + browserChecks. Node: the facet function is
 // pure; two chunks sharing a border compute the same triangles across it; bedrock / open / woven cells get none.
 // Browser: paint a chunk with a dug tunnel facets on and off: no pixel differs over an open cell, rock pixels do; a border
-// chunk's bedrock is untouched; Low (quality 2) paints exactly today's fill; chunk paint median (logged, ≤ 3 ms budget).
+// chunk's bedrock is untouched; Low (quality 2) paints exactly today's fill; a mining frame ≤ 1.6× its facets-off twin (D-260).
 // FACETS_SHOT=dir writes a Deep and a Kiln screenshot.
 const { newWorld } = require('./pinworld.cjs');
+const FACET_FRAME_MAX = 1.6; // D-260
 
 async function nodeChecks(check) {
   const { facetTriangles, faceted, latticePoint } = await import('../src/facets.js');
@@ -55,28 +56,36 @@ async function browserChecks(browser, url, check, errors, shot) {
     const ref = on2 => { const c = document.createElement('canvas'); c.width = c.height = R.chunkPx; paintChunk(w, c, cx, cy, R.chunkK, on2); return hash(c); };
     R.setQuality(0); R.chunks.clear(); const high = hash(R.getChunk(cx, cy));
     R.setQuality(2); const low = hash(R.getChunk(cx, cy)), lowRef = ref(false), highRef = (R.setQuality(0), hash(R.getChunk(cx, cy)));
-    // Paint cost: 24 Hearth chunks around the Nexus (the most mixed materials), 1× scale, getImageData flushing the raster.
-    // On and off interleaved per chunk, each the best of 5 (load noise), then the median of each over the chunks.
+    // Paint cost, logged only (D-260): 24 Hearth chunks around the Nexus, 1× scale, on / off interleaved, best of 5, median.
     const c = document.createElement('canvas'); c.width = c.height = P; const gc = c.getContext('2d');
     const time = (X, Y, f) => { let best = 1e9; for (let rep = 0; rep < 5; rep++) { const s = performance.now(); paintChunk(w, c, X, Y, 1, f); gc.getImageData(0, 0, 1, 1); best = Math.min(best, performance.now() - s); } return best; };
-    const med = t => t.sort((p, q) => p - q)[12];
-    // Up to 3 rounds (a load spike beside the gates can cover one); the first within the budget, else the last.
-    let msOn = 0, msOff = 0, rounds = 0;
-    while (rounds++ < 3) {
-      const tOn = [], tOff = [];
-      for (let k = 0; k < 24; k++) { const X = cx - 6 + (k % 6) * 2, Y = cy - 3 + Math.floor(k / 6) * 2; time(X, Y, true); tOn.push(time(X, Y, true)); tOff.push(time(X, Y, false)); }
-      msOn = med(tOn); msOff = med(tOff);
-      if (msOn <= 3 * Math.max(1, msOff / 1.2)) break;
-    }
-    return { overOpen, overRock, overBed, bed, low, lowRef, high, highRef, msOn, msOff, rounds: Math.min(rounds, 3) };
+    const med = t => t.sort((p, q) => p - q)[t.length >> 1];
+    const tOn = [], tOff = [];
+    for (let k = 0; k < 24; k++) { const X = cx - 6 + (k % 6) * 2, Y = cy - 3 + Math.floor(k / 6) * 2; time(X, Y, true); tOn.push(time(X, Y, true)); tOff.push(time(X, Y, false)); }
+    const msOn = med(tOn), msOff = med(tOff);
+    // B-128 fix (D-260): the gate is frame time against a baseline from the same run, not absolute ms. A mining frame =
+    // one on-screen chunk repainted (a broken cell dirties it) + the whole renderer frame at High, raster flushed. Facets
+    // on / off alternate ABBA per frame (load hits both), 4 warm-up frames, 160 measured, median of each.
+    R.setQuality(0); R.chunks.clear();
+    const seen = new Set(), gk = R.getChunk; R.getChunk = function (X, Y) { seen.add(Y * w.chunksW + X); return gk.call(this, X, Y); };
+    R.draw(1 / 60, L.input); R.getChunk = gk; const keys = [...seen];
+    let fi = 0; const was = R.facets;
+    const frame = on => { R.facets = on; w.dirtyChunks.add(keys[fi++ % keys.length]); const s = performance.now(); R.draw(1 / 60, L.input); R.ctx.getImageData(0, 0, 1, 1); return performance.now() - s; };
+    const fOn = [], fOff = []; for (let k = 0; k < 4; k++) { frame(true); frame(false); }
+    for (let k = 0; k < 40; k++) { fOn.push(frame(true)); fOff.push(frame(false)); fOff.push(frame(false)); fOn.push(frame(true)); }
+    R.facets = was; R.chunks.clear();
+    const frOn = med(fOn), frOff = med(fOff);
+    return { overOpen, overRock, overBed, bed, low, lowRef, high, highRef, msOn, msOff, frOn, frOff, keys: keys.length };
   });
   check('S-80 facets: a painted chunk has no facet pixel over an open cell; rock pixels carry facets', r.overOpen === 0 && r.overRock > 2000, `open ${r.overOpen}, rock ${r.overRock}`);
   check('S-80 facets: bedrock (the world border) stays flat', r.bed > 0 && r.overBed === 0, `${r.bed} bedrock cells, ${r.overBed} px differ`);
   check('S-80 facets: graphics Low paints the same pixels as facets off; High does not', r.low === r.lowRef && r.high !== r.lowRef && r.high === r.highRef, JSON.stringify({ low: r.low, lowRef: r.lowRef, high: r.high }));
-  console.log(`TIME facets chunk paint median: on ${r.msOn.toFixed(2)} ms, off ${r.msOff.toFixed(2)} ms (round ${r.rounds})`);
-  // D-247's budget is 3 ms beside a 1.2 ms facets-off paint; a slower (loaded) machine scales it by its own off time.
-  const cap = 3 * Math.max(1, r.msOff / 1.2);
-  check('S-80 facets: chunk paint median ≤ 3 ms (D-247 budget, scaled by off / 1.2 ms when slower)', r.msOn <= cap, `on ${r.msOn.toFixed(2)} ms, off ${r.msOff.toFixed(2)} ms, cap ${cap.toFixed(2)}`);
+  console.log(`TIME facets chunk paint median: on ${r.msOn.toFixed(2)} ms, off ${r.msOff.toFixed(2)} ms; mining frame median on ${r.frOn.toFixed(1)} ms, off ${r.frOff.toFixed(1)} ms`);
+  // D-260 (B-128): a mining frame with facets costs ≤ FACET_FRAME_MAX × the same frame without (measured 1.39–1.46 here;
+  // the facet path made 2× slower reads ~1.9). Both sides come from this run, so a slow or loaded machine scales both.
+  const ratio = r.frOn / r.frOff;
+  check(`S-80 facets: a mining frame (one chunk repainted) costs ≤ ${FACET_FRAME_MAX}× the same frame facets off (D-260)`, r.keys > 0 && ratio <= FACET_FRAME_MAX,
+    `on ${r.frOn.toFixed(1)} ms, off ${r.frOff.toFixed(1)} ms, ${ratio.toFixed(2)}×, ${r.keys} chunks on screen`);
   // S-84 (D-256): Settings → Faceted rock. Clicking the switch off saves `facets: false`, the renderer's chunk then paints
   // facets-off pixels at High; a reload keeps it off; on again paints facets.
   const sw = () => pg.evaluate(async () => {
