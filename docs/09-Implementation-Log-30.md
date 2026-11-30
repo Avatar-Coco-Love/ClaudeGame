@@ -34,3 +34,12 @@ Continues `09-Implementation-Log-29.md` (near the 8 KB cap). Newest last.
   build, a Tracer + 3 woven cells; screenshot viewed): in an open cave two cells seal nothing, the HUD shows "Weave Q".
   So the saving is a report (D-264); the rule change is a refund on self-opening (S-85), which closes M20.
 - Docs only: `06-…-40`, `07-…-27`, `03`, `04-…-6`, `02`. No code; smoke run for docs checks.
+
+## Session 218 — Build: S-82 map zoom + pan (v1.14.159, D-266)
+- `mapgesture.js` (new): pan / pinch / wheel on the map view, ⌖ re-centre; `miniWindow` and `drawMinimap` take a view.
+- `mapzoom.cjs` (smoke, real CDP touches, 390×844 + desktop): pinch 160 → 80 about the middle, a drag moves the centre
+  ≈ 100 px of map and closes nothing, 32-cell floor dragged to all four corners stops at the edge, ⌖ resets and hides,
+  tap closes, reopen = default, wheel keeps the cell under the cursor, mouse drag pans, still click closes. Fails on
+  v1.14.158 (no `gesture`). Screenshot (zoomed ×2, phone) viewed: the explored blob reads at twice the size.
+- **B-130** (found by the corner check, fixed): after a drag that began on ⌖, Chromium sent no click for the next tap on
+  it, so ⌖ did nothing. ⌖ now answers its own still pointerup; the check drags from ⌖ first.
