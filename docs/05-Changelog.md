@@ -6,6 +6,7 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.14.154 — 2026-11-30
 - A hunter that slips under your core can now be beamed: Focus and a Pulse hit it at the core's nose instead of passing
   over it. To keep hunters a real threat in the outer rings, their hits there land a little harder (Pincers most).
+- Behind the scenes: the faceted-rock speed check now compares whole frames with facets on and off (B-128).
 
 ## v1.14.153 — 2026-11-30
 - Nothing changes in play yet. Design pass on the hunters: the fix for a hunter that parks on your core where the beam

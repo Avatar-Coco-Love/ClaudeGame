@@ -57,3 +57,5 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - Q-055 read: Deep reach at 32 seeds, this build 82 % of 110 (ok), main 79 % of 117. Deep Surge 32 seeds −0.4 ± 1.4 %.
 - Smoke 811/812 twice: only B-128 (`S-80 facets ≤ 3 ms`, 3.2–3.3 ms; alone 3.4 / 3.6) is red, as on main here. D-256 made
   session 210 the only exception, so this PR waits unmerged for Audit 214's B-128 fix (or the owner's call).
+- B-128 fixed (owner: fix, then merge; D-260): the `≤ 3 ms` chunk cap became a mining-frame ratio vs facets off in the same
+  run, ≤ 1.6× (reads 1.39–1.46, also under load; facets painted twice: 2.05× FAIL, reverted). Chunk ms logged only.

@@ -64,3 +64,11 @@ alternatives). D-255 on.
   worst face Deep Surge 0.5 % (−2 SE −4.7 %), Decoy 1.054, Feint ok. Deep 8 seeds: Surge −2.5 % vs −2 SE −4.6 % (ok).
 - Rejected: a power check at fewer than three rings (the Deep alone has no real sign, D-258), printing "−2 SE" as a sign
   test on one-seed rows (no SE: those keep > 0), a pooled SE from summed ring SEs (seeds share a world; per-seed pools).
+
+## D-260 — B-128 fixed: the facets gate is a frame-time ratio from the same run (supersedes D-248's 3 ms cap, D-256 note)
+- `facets.cjs`: a mining frame (one on-screen chunk dirtied, as a broken cell does, then the whole High frame, raster
+  flushed) with facets on vs off, ABBA per frame, 160 frames, medians: on ≤ `FACET_FRAME_MAX` 1.6× off. Measured 1.39–1.46
+  (also beside 4 busy cores); the facet path painted twice reads 2.05× (FAIL). Chunk paint ms stays a TIME line only.
+- Rejected: the absolute 3 ms cap scaled by off / 1.2 (red at 3.2–3.6 ms here, on main too); `perf.cjs` real mining mean
+  +10 % (rAF-free in page: 1.02–1.13 by beam level and how many cells break; too few breaks to be stable); p95 (noisy at
+  160 frames); a looser ms cap or a skip (hard rule).
