@@ -23,7 +23,7 @@ Continues `09-Implementation-Log-28.md` (near the 8 KB cap). Newest last.
 - The eleventh row scrolled the sheet at 320×568 (552 px content in 536); no subtitle + 44 px rows: 531 / 531.
 - 568×320 touch: Settings' ninth row went below the sheet (2 columns, 5 rows); landscape rows 50 → 44 px: all fit.
 - B-128: `S-80 facets ≤ 3 ms` fails in this container on v1.14.150 too (3.2–3.5 ms vs off 0.9–1.3): fills ~1.4 ms,
-  strokes ~0.6 ms of the facet cost, triangle maths ~0. Not loosened (hard rule); owner asked how to proceed.
+  strokes ~0.6 ms of the facet cost, triangle maths ~0. Not loosened (hard rule); owner: merge, recalibrate later (D-256).
 - `facets.cjs`: the switch saves, survives a reload, paints facets-off pixels at High, on again paints facets (fails
   on v1.14.150: no switch).
 - Screenshot viewed: Settings at 320×568, all eleven rows, no scroll.

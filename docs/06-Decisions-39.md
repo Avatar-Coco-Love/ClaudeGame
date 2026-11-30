@@ -23,3 +23,5 @@ alternatives). D-255 on.
 - No subtitle on the row and rows 44 px under 600 px tall: eleven rows fit 320×568 with no scroll (531 / 531 px).
 - Rejected: a fourth Graphics step (mixes look with speed; Auto would have to pick it); a facet strength slider
   (S-80 cut tuning knobs from the player); off by default (the owner picked the look in S-80).
+- B-128 (owner, session 210): merged with `S-80 facets ≤ 3 ms` red, as main is red on it in the same container;
+  Audit 214 replaces the cap with S-80's frame-time measure (`perf.cjs` mining p95 +10 %). The only such exception.
