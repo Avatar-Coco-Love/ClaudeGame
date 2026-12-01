@@ -52,12 +52,12 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-87c2** a Ripple on the core is beamable (B-134), its wounds last between surfacings (beam 0 can win), beads 6 px.~~
   Built 228 (D-276).
 - ~~**S-87d** `gelrun` gate: gel ▲ / min Drift / Surge 0.8–1.25 at 32 seeds; M21 ✅.~~ Built 230 (D-278): 1.019, M21 ✅.
-- ~~Design picks M22~~ (Design 231, D-280). `gelrun --start` weighed (D-279): stays a report (the build, not the mode).
+- ~~Design picks M22~~ (Design 231, D-280); ~~refine S-88a…c~~ (Design 232, D-281). `gelrun --start` weighed (D-279): stays a report (the build, not the mode).
 - Cut (D-270): gel in the Shoal / Kiln, foes slowed, gel upgrades, a new currency, a cuttable gel.
 
 ## M22 — The Geode: ore you grow in rock you choose (D-280, `07-Build-Specs-30.md`) → v1.17
-- **S-88a** craft (● 2 ▲ 6 ◆ 30), place (Hearth / Veil / Deep, ≤ 3), grow 1 ROCK neighbour into the ring's ore a 60 s
-  of play (≤ 8), mine as ore, save (format + 1).
+- **S-88a** craft (● 2 ▲ 4 ◆ 20), place (Hearth / Veil / Deep, ≤ 3), grow 1 ROCK neighbour into the ring's ore at
+  3 worth / min (Crystal 40 s, Prism 90 s; ≤ 8 standing), mined cells re-crust to ROCK and regrow, save (format + 1). D-281.
 - **S-88b** map mark, legend row, Guide card, growth toast and chime (`audio.cjs` row).
-- **S-88c** `geoderun` gate: Drift / Surge 0.8–1.25, share ≤ 20 % of banked worth, pay back ≤ 15 min; M22 ✅.
+- **S-88c** `geoderun` gate: Drift / Surge 0.8–1.25, share ≤ 20 % of banked worth, pay back (grown) ≤ 15 min; M22 ✅.
 - Cut (D-280): Shoal / Kiln Geodes, upgrades, growth into DENSE or open floor, ● growth, foes that drain it, light needs.
