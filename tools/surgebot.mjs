@@ -50,9 +50,9 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
     if (d > maxCost) return null;
     const x = i % w.w, y = (i / w.w) | 0;
     for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
-      const t = w.get(nx, ny);
-      if (WALL.has(t)) continue;
-      const j = ny * w.w + nx, c = cross + (t === T.EMPTY ? 0 : Math.max(0, w.hpAt(nx, ny, t) - w.damage[j]) / dps);
+      const t = w.get(nx, ny), j = ny * w.w + nx;
+      if (WALL.has(t) || (g.keepCells && t !== T.EMPTY && g.keepCells.has(j))) continue; // S-88c: geoderun never digs a Geode's slots
+      const c = cross + (t === T.EMPTY ? 0 : Math.max(0, w.hpAt(nx, ny, t) - w.damage[j]) / dps);
       if (d + c < dist[j]) { dist[j] = d + c; prev[j] = i; push(d + c + h(j), j); }
     }
   }
@@ -199,7 +199,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     }
     Object.assign(out, { down: !!(B && B.down), toDown: B && B.down ? t / 60 : null, plates: B ? platesLeft(g, B) : 0 });
   } else if (route === 'hook') { // S-87d (gelrun): the caller's `brain(api)` picks each step with the driver's own parts
-    const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell };
+    const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell, end: () => (plan ? plan.end : -1) }; // S-88c: end = the skipped goal's cell
     while (t < capT) { if (retreat()) continue; const t0 = t; if (brain(api) === 'stop') break; if (t === t0) tick(g.player); }
   } else if (route === 'spire') {
     const H = SPIRE_HALF - 1, inSpire = (s, i) => Math.abs((i % W) - s.x) <= H && Math.abs(((i / W) | 0) - s.y) <= H && w.cells[i] === T.EMPTY;

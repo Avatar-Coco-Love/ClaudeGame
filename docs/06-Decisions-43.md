@@ -61,3 +61,17 @@ alternatives). D-281 on.
 - **Legend gap 9 → 7 px** (supersedes D-271's 12 → 9 line): 16 kinds made 5 portrait lines at 320 with Large text;
   7 px keeps 4 (8 px fits with no slack). `mapview.cjs` now counts `LEGEND.length`, not a pinned 15.
 - **Chime** `audio.geode()`: sines 659 + 880 Hz, vol 0.045: peak −36 dBFS vs the pickup tick's −28, 0 % > 2 kHz.
+
+## D-285 — S-88c as built: the Geode gate passes at GEODE_RATE 3, diagonals grow only beside open floor (Build 236)
+- **Gate** (`tools/geoderun.mjs`, 32 seeds × 20 min, mid, hunters on; smoke via `gates.cjs`): Drift / Surge Geode
+  worth / min 8.27 / 7.19 = 1.149 (90 % interval 1.10–1.21), share 18.9 / 15.0 % of banked worth (≤ 20), pay back median
+  13.9 / 13.9 min (≤ 15). PASS at `GEODE_RATE` 3, no knob turned. Q-007 settles: renewable near-home ore in both modes.
+- **B-138 rule** (supersedes D-281's "any of its 8 neighbours"): a beam from the Geode's cell to a diagonal crosses one of
+  the two side cells (`world.raycast` steps y on a corner tie), so boxed in a Geode grew corners a player could reach
+  only by breaking a slot. Now a diagonal grows only when a side cell beside it is open floor (mined from there).
+  Rejected: sides only (an open-floor Geode loses 4 fair slots), a raycast corner rule (changes every beam).
+- **Placement:** generated dead ends are mostly DENSE- or ore-walled (0 slots), so the bot digs a one-cell alcove into
+  ROCK off open floor, as a player carves one: two in the Veil, one in the Deep (the spec's "first 3" were all Veil).
+  Its paths never dig a Geode's neighbours (`g.keepCells` in `surgebot.search`). Rejected: natural dead ends (≤ 1 placed a seed).
+- **Seen, not gated:** slots lost to the core's own beam fighting Glitches by a Geode: Surge 81 / Drift 9 over 96
+  Geodes; 18 / 96 Surge Geodes never pay back in 20 min (0 in Drift). Q-059.

@@ -3,7 +3,8 @@
 // the Veil and Prism in the Deep, one per GEODE_RATE-derived period (40 s / 90 s), none with no ROCK neighbour; Drift = Surge;
 // a mined grown cell yields, is unbroken ROCK again (its yield lifted onto the Geode) and regrows; same cells after save +
 // load at the edge (a full Geode, one a frame short of a growth); no wall-clock catch-up on load; pickup refunds and its
-// cells stay; format 32 → 33 loads with none; junk loads as none; a Geode on the Veil / Deep line (B-136). Browser: Craft row, B places, 3 grown cells; screenshot.
+// cells stay; format 32 → 33 loads with none; junk loads as none; a Geode on the Veil / Deep line (B-136); a diagonal grows only beside open floor (B-138);
+// the S-88c gate line (geoderun.mjs). Browser: Craft row, B places, 3 grown cells; screenshot.
 // Usage: node tests/geode.cjs [--browser]   (GEODE_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -60,9 +61,9 @@ async function nodeChecks(check) {
     const P = G.growS(T.CRYSTAL);
     run(g, P - F); const before = s.grown.length; run(g, 2 * F); const after = s.grown.length;
     run(g, 10 * P);
-    const into = s.grown.every(q => n.slice(4).includes(q) && w.cells[q] === T.CRYSTAL);
-    check('S-88a geode: a Veil Geode grows one Crystal per 40 s (◆2 worth at 3 / min), only into plain ROCK, ≤ the ROCK it has',
-      Math.abs(P - 40) < 1e-9 && before === 0 && after === 1 && s.grown.length === 4 && into && w.cells[n[0]] === T.DENSE, JSON.stringify({ P, before, after, grown: s.grown.length }));
+    const into = s.grown.every(q => [n[4], n[6]].includes(q) && w.cells[q] === T.CRYSTAL); // B-138: the boxed diagonals n[5], n[7] never grow
+    check('S-88a geode: a Veil Geode grows one Crystal per 40 s (◆2 worth at 3 / min), only into plain ROCK, ≤ the ROCK it can reach (B-138)',
+      Math.abs(P - 40) < 1e-9 && before === 0 && after === 1 && s.grown.length === 2 && into && w.cells[n[0]] === T.DENSE, JSON.stringify({ P, before, after, grown: s.grown.length }));
     const t0 = s.t; run(g, 5);
     check('S-88a geode: with no ROCK neighbour its clock holds at 0', s.t === 0 && t0 === 0, JSON.stringify({ t0, t: s.t }));
   }
@@ -88,6 +89,14 @@ async function nodeChecks(check) {
       JSON.stringify({ drops, cell, broken, slots, lifted, after: s.grown.length }));
   }
   {
+    // B-138 (D-285): a beam from the Geode's cell to a diagonal crosses a side cell, so a diagonal grows only beside open floor.
+    const g = make(), w = g.world, c = site(g, 1, 30), n = nb(w, c); w.cells[n[3]] = T.EMPTY; w.broken[n[3]] = 1; place(g, c);
+    const s = g.geodes[0]; run(g, GEODE_HOLD * G.growS(T.CRYSTAL) + 5);
+    const want = [n[0], n[1], n[4], n[5], n[6]], ok = s.grown.length === 5 && want.every(q => s.grown.includes(q));
+    check('B-138 geode: with its left side open a boxed Geode grows its 3 other sides and the 2 diagonals beside the open cell, never the 2 behind rock',
+      ok && w.cells[n[2]] === T.ROCK && w.cells[n[7]] === T.ROCK, JSON.stringify({ grown: s.grown.map(q => n.indexOf(q)) }));
+  }
+  {
     const g = make(), w = g.world, a = site(g, 1, 30), b = site(g, 2, 50); place(g, a); place(g, b);
     const [A, B] = g.geodes, P = G.growS(T.PRISM);
     run(g, GEODE_HOLD * P + 5); B.t = 0; B.n = 0; B.grown.forEach(q => w.retype(q % w.w, Math.floor(q / w.w), T.ROCK)); B.grown = [];
@@ -95,10 +104,10 @@ async function nodeChecks(check) {
     const s = JSON.parse(JSON.stringify(g.toSave()));
     const h = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(s) });
     const same = (x, y) => x.grown.length === y.grown.length && x.grown.every(q => y.grown.includes(q) && h.world.cells[q] === w.cells[q]) && x.n === y.n;
-    const full = A.grown.length === GEODE_HOLD, kept = h.geodes.length === 2 && same(A, h.geodes[0]) && same(B, h.geodes[1]);
+    const full = A.grown.length === 4 && !G.rockNbrs(w, A).length, kept = h.geodes.length === 2 && same(A, h.geodes[0]) && same(B, h.geodes[1]);
     const len0 = B.grown.length; G.updateGeodes(g, F); G.updateGeodes(h, F);
     const next = len0 >= 2 && B.grown.length === len0 + 1 && JSON.stringify(B.grown) === JSON.stringify(h.geodes[1].grown);
-    check('S-88a geode: placed Geodes and their grown cells survive save + load (a full one; one a frame short of growing grows the same cell)',
+    check('S-88a geode: placed Geodes and their grown cells survive save + load (a full one, its 4 sides boxed in; one a frame short of growing grows the same cell)',
       full && kept && next, JSON.stringify({ full, kept, next, A: A.grown.length, B: B.grown, hB: h.geodes[1] && h.geodes[1].grown }));
     const now = Date.now, s2 = JSON.parse(JSON.stringify(g.toSave())); Date.now = () => now() + 600000;
     let k; try { k = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(s2) }); } finally { Date.now = now; }
@@ -142,6 +151,15 @@ async function nodeChecks(check) {
     const back = grown.every(q => l.world.cells[q] === T.CRYSTAL);
     check('S-88a geode: on the Veil / Deep line a Veil Geode grows only Veil Crystal; picked up, every cell stays ore after a reload (B-136)',
       c >= 0 && veil && kept && back, JSON.stringify({ c, grown: grown.map(q => [R(q), w.cells[q]]), kept, back }));
+  }
+
+  // S-88c (D-285): the Geode gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build, hunters on.
+  {
+    const out = await require('./gates.cjs').run('geoderun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-88c Geode gate: Drift / Surge Geode worth/min in 0.8–1.25 (90 % interval meets it), share ≤ 20 % of banked worth, median pay back ≤ 15 min each mode (geoderun.mjs, 32 seeds × 20 min)',
+      /gate: geode PASS \(S-88c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; .* ok; .* ok$/.test(band) && rows.every(r => /Geode worth\/min [\d.]+ .*share [\d.]+ %, pay back median [\d.]+ min .*Geodes placed 96 \(Deep 32\)/.test(r)),
+      band.slice(0, 260));
   }
 }
 
