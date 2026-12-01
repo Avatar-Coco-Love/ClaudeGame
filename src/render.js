@@ -17,6 +17,7 @@ import { spitterSprite, drawSpitterTells } from './spitter.js';
 import { drawAurora } from './weather.js';
 import { drawRift } from './rift.js';
 import { drawUndertow } from './undertow.js';
+import { drawGel } from './gel.js';
 import { drawShatter } from './shatter.js';
 import { drawHeat } from './heat.js';
 import { drawAnomalies } from './anomaly.js';
@@ -185,6 +186,7 @@ export class Renderer {
     }
     ctx.restore();
 
+    drawGel(this, ctx, left, top, vw, vh); // S-87a: the gel's slow shimmer
     drawUndertow(this, ctx, left, top, vw, vh); // S-47: dashes moving with the Shoal currents
     drawAurora(this, ctx); // S-33: ore in the core's light shimmers during an aurora
     drawRift(this, ctx); // S-57a: an open rift's pocket shimmers
@@ -472,7 +474,7 @@ export class Renderer {
   drawPulse(ctx, b, p) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
     if (b.charge > 0) {
-      const dx = Math.cos(p.angle), dy = Math.sin(p.angle), reach = this.game.stat('range') * PULSE_RANGE;
+      const dx = Math.cos(p.angle), dy = Math.sin(p.angle), reach = this.game.beamRange() * PULSE_RANGE;
       const full = b.charge >= 1 - 1e-9; // S-21: a full charge waiting for a target draws its reach solid at 60 % (static line)
       ctx.setLineDash(full ? [] : [3, 7]); ctx.lineWidth = 1.5 + b.charge; ctx.strokeStyle = `rgba(46,242,255,${full ? 0.6 : 0.2 + 0.5 * b.charge})`;
       ctx.beginPath(); ctx.moveTo(p.x + dx * 14, p.y + dy * 14); ctx.lineTo(p.x + dx * (12 + reach), p.y + dy * (12 + reach)); ctx.stroke();

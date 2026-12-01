@@ -1,6 +1,6 @@
 // Terrain chunk painting (S-26, split out of render.js): one CHUNK×CHUNK-cell canvas of fills, ore glyphs and neon edges.
 // The Renderer's chunk cache (render.js `getChunk`) calls this when a chunk is first seen or was mined (dirty).
-import { CELL, CHUNK, T, MATERIAL, ORE_KIND } from './config.js';
+import { CELL, CHUNK, T, MATERIAL, ORE_KIND, GEL_RGB, GEL_ALPHA } from './config.js';
 import { paintFacets } from './facets.js';
 
 let blur = 1; // shadowBlur ignores the transform: × the chunk's scale
@@ -30,6 +30,17 @@ function paintSpires(g, w, x0, y0) {
   g.shadowBlur = 0;
 }
 
+/** S-87a: a gel cell: a translucent lime fill and a 1 px rim on each side next to rock. */
+function paintGel(g, w, gx, gy, px, py) {
+  g.fillStyle = `rgba(${GEL_RGB}, ${GEL_ALPHA})`; g.fillRect(px, py, CELL, CELL);
+  g.strokeStyle = `rgba(${GEL_RGB}, 0.9)`; g.lineWidth = 1.5; g.beginPath();
+  if (w.solid(gx, gy - 1)) { g.moveTo(px, py + 0.5); g.lineTo(px + CELL, py + 0.5); }
+  if (w.solid(gx, gy + 1)) { g.moveTo(px, py + CELL - 0.5); g.lineTo(px + CELL, py + CELL - 0.5); }
+  if (w.solid(gx - 1, gy)) { g.moveTo(px + 0.5, py); g.lineTo(px + 0.5, py + CELL); }
+  if (w.solid(gx + 1, gy)) { g.moveTo(px + CELL - 0.5, py); g.lineTo(px + CELL - 0.5, py + CELL); }
+  g.stroke();
+}
+
 /** `k` (audit 84): the canvas is pre-scaled by zoom·dpr, so draw through k and scale the (transform-free) shadow blurs.
  *  `facets` (S-80): faceted rock over the fills; off on graphics Low (quality 2), where a mined chunk's repaint costs most. */
 export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
@@ -53,6 +64,10 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
     }
   }
   if (facets) paintFacets(g, w, x0, y0);
+  if (w.gel) for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) { // S-87a: after the facets (they clear open cells)
+    const gx = x0 + x, gy = y0 + y;
+    if (w.inBounds(gx, gy) && w.gel[gy * w.w + gx] && w.get(gx, gy) === T.EMPTY) paintGel(g, w, gx, gy, x * CELL, y * CELL);
+  }
   paintSpires(g, w, x0, y0);
   // Pass 2: ore gems (glowing).
   g.shadowBlur = 10 * blur;

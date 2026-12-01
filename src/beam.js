@@ -33,7 +33,7 @@ export function validMode(game, m) { return unlockedModes(game).includes(m) ? m 
 
 export function castBeam(game, dt) {
   const p = game.player, b = game.beam, mode = BEAM_MODES[game.beamMode] || BEAM_MODES.focus;
-  const range = game.stat('range') * mode.range, dps = game.stat('beam') * mode.dmg;
+  const range = game.beamRange() * mode.range, dps = game.stat('beam') * mode.dmg;
   const dx = Math.cos(p.angle), dy = Math.sin(p.angle), nx = -dy, ny = dx;
   const cells = new Map(), foes = new Set();
   b.rays = mode.offsets.map(o => {
@@ -131,7 +131,7 @@ export function updatePulse(game, dt, held, cancel = false) {
 /** The aim ray's first cell (within Pulse reach) is facet `f` = { s, k }. */
 function aimsAtFacet(game, f) {
   const p = game.player, dx = Math.cos(p.angle), dy = Math.sin(p.angle);
-  const h = game.world.raycast(p.x, p.y, dx, dy, game.stat('range') * PULSE_RANGE + NOSE), g = h && facetAt(game, h.x, h.y);
+  const h = game.world.raycast(p.x, p.y, dx, dy, game.beamRange() * PULSE_RANGE + NOSE), g = h && facetAt(game, h.x, h.y);
   return !!g && g.s === f.s && g.k === f.k;
 }
 
@@ -151,7 +151,7 @@ function pulseFoe(game, ox, oy, dx, dy, range) {
  *  Bedrock, a Spire core or facet (and the map's edge) never counts: a burst there does nothing, so a full charge keeps waiting
  *  (B-036). A primed Spire's facet does count: a burst toggles it (S-28), once per aim (B-043: not the latched facet). */
 function pulseInReach(game) {
-  const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.stat('range') * PULSE_RANGE;
+  const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.beamRange() * PULSE_RANGE;
   if (pulseFoe(game, p.x + dx * NOSE, p.y + dy * NOSE, dx, dy, range)) return true;
   const h = w.raycast(p.x, p.y, dx, dy, range + NOSE);
   if (!h) return false;
@@ -166,7 +166,7 @@ export function releasePulse(game) {
   b.charge = 0; b.recover = PULSE_RECOVER_S;
   if (charge < PULSE_MIN) { game.audio.pulseFizzle(); return null; }
   const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle);
-  const ox = p.x + dx * NOSE, oy = p.y + dy * NOSE, range = game.stat('range') * PULSE_RANGE;
+  const ox = p.x + dx * NOSE, oy = p.y + dy * NOSE, range = game.beamRange() * PULSE_RANGE;
   let amount = game.stat('beam') * PULSE_CHARGE_S * charge * PULSE_MUL, foe = pulseFoe(game, ox, oy, dx, dy, range);
   let end = foe ? foe.t : range, cells = 0, broken = 0, hitFoe = null;
   while (amount > 1e-9 && cells < PULSE_PIERCE) {

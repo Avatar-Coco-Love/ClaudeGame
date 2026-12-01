@@ -41,3 +41,16 @@ alternatives). D-268 on.
 - Rejected: a new cell type (every solid / raycast / BFS read changes), gel in the Shoal or Kiln, foes slowed by gel (a
   Surge refuge), a new currency (▲ already has recurring sinks: Lens, Lure, Overdrive), beads the beam mines (that is
   ore again), a Ripple drawn as a body (seen only by its ripples is the owner's idea), a Drift face that harms.
+
+## D-271 — S-87a as built: jade gel, blob radius 4–5.5, painted after the facets (Build 223)
+- Built per S-87a with three measured changes. Colour: lime '184, 255, 90' failed `colours.cjs` (Lumen ΔE 6 under
+  deuteranopia, Tide 11 under tritanopia); a scan for a bright green-side colour ≥ 25 from the 2 Deep edges, 5 ores and
+  Overclock amber under all 4 visions found jade '55, 160, 130' (lowest 33). Fill 0.3 (0.18 unreadable in a 390×844
+  frame), rim 0.9 at 1.5 px. Radius top `GEL_R` 6 → 5.5: at 6 blobs reached 121–130 cells in 6 of 512 worlds (spec
+  band 40–120); at 5.5, 42–119, all 4 pockets fit in every world.
+- Pocket cells are clipped to the Deep ring (the Shoal keeps the Undertow alone); the gel pass paints after the facets
+  (they clear open cells). Core light is the visual hole only: Anomaly "near" and aurora reads keep `LIGHT_RADIUS`.
+- Bots: `runBot` clears the gel unless `gel: 'on'` (`clearGel`, as `clearBosses`): with pockets the Kiln Burrower gate
+  (modes 0.076 apart) and the Decoy gate (ratio 1.36) drifted; they measure their creature, S-87d's gelrun the gel.
+- Map legend gap 12 → 9 px: 15 kinds keep ≤ 4 portrait lines at 320 with Large text.
+- Rejected: widening the test band (the spec's number is the check), keeping lime with a shape (a fill has no shape).

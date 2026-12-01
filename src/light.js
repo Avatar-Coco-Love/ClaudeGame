@@ -2,7 +2,7 @@
 // The Renderer keeps `r.lightSets`, a list of arrays of world-space lights `{x, y, r}` (+ optional `glow`, an "R, G, B"
 // string for the floor glow; default beacon cyan). It holds `game.beacons` (S-16), `game.relays` (S-22) and the lit
 // Spires (`game.spireLights`, S-28). Both passes iterate the sets in place: no per-frame concat or allocation.
-import { LIGHT_RADIUS, BEACON_RGB } from './config.js';
+import { BEACON_RGB } from './config.js';
 import { darkAlpha } from './ending.js';
 import { darkRGB } from './weather.js';
 
@@ -40,7 +40,7 @@ export function drawLight(r, ctx) {
     const sp = holeSprite(r, rr), h = sp.width / 2;
     l.globalAlpha = strength; l.drawImage(sp, x - h, y - h); l.globalAlpha = 1;
   };
-  hole(g.player.x, g.player.y, LIGHT_RADIUS);
+  hole(g.player.x, g.player.y, g.coreLight()); // S-87a: × 0.6 in gel
   for (const set of r.lightSets) for (const e of set) hole(e.x, e.y, e.r); // S-15: tools/perf.cjs prices the beacon holes
   hole(g.nexus.x, g.nexus.y, g.nexusLight());
   if (g.beam.on) {

@@ -86,7 +86,10 @@ function groups() {
   for (const m of src.matchAll(/name: '(\w+)',\s+r0:.*?rockEdge: '(#[0-9a-f]{6})'.*?denseEdge: '(#[0-9a-f]{6})'/g))
     walls.push({ id: `${m[1]} rock`, c: m[2], shape: 'cell' }, { id: `${m[1]} dense`, c: m[3], shape: 'cell' });
   if (woven) for (const o of walls) pairs.push([woven, o]);
-  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0 } };
+  // S-87a: the gel's lime vs the Deep edges round it, every ore and the Anomaly amber (colour alone: a fill, no shape).
+  const gel = rgbOf('GEL') && { id: 'gel', c: rgbOf('GEL'), shape: 'cell' }, near = [...under.slice(0, 2), ...res.map(o => ({ ...o, shape: 'cell' })), { ...amber, shape: 'cell' }];
+  if (gel) for (const o of near) pairs.push([gel, o]);
+  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0 } };
 }
 
 function run() {
@@ -96,6 +99,7 @@ function run() {
   out.push({ name: 'colours: read the Decoy (S-77a) and the Ward, Tracer and Pincer it must read apart from', ok: counts.decoy === 3, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the Feint (S-78a) and the Tracer, Pincer, Decoy and Ward it must read apart from', ok: counts.feint === 4, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the woven lattice (S-79a) and the 10 ring edges it must read apart from', ok: counts.woven === 10, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the gel (S-87a) and the 2 Deep edges, 5 ores and Anomaly amber it must read apart from', ok: counts.gel === 8, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',
     ok: !missing.length, detail: missing.join(', ') });

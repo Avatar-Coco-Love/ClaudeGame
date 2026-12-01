@@ -46,7 +46,7 @@ Debt lives in `04-Roadmap-4.md`.
   (a Surge ambush, a Drift tracking puzzle, same reward). Must cost and pay for real, unlike the cut Current Anchor (D-134).
 
 ## M21 — The Gel: four Deep pockets you push through (D-270, `07-Build-Specs-28.md`) → v1.16
-- **S-87a** pockets: drag + cling (realized only), beam range and light × 0.6, look, map legend, `gelSkip` save.
+- ~~**S-87a** pockets: drag + cling (realized only), beam range and light × 0.6, look, map legend, `gelSkip` save.~~ Built 223 (D-271).
 - **S-87b** beads: 6 a pocket, 1 ▲ by touch, regrow 1 / 120 s of play, saved counts.
 - **S-87c** the Ripple: Surge ambush, Drift tracking, same reward (refill + 3 ▲), back after 300 s.
 - **S-87d** `gelrun` gate: gel ▲ / min Drift / Surge 0.8–1.25 at 32 seeds; M21 ✅.
