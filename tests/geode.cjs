@@ -3,7 +3,7 @@
 // the Veil and Prism in the Deep, one per GEODE_RATE-derived period (40 s / 90 s), none with no ROCK neighbour; Drift = Surge;
 // a mined grown cell yields, is unbroken ROCK again (its yield lifted onto the Geode) and regrows; same cells after save +
 // load at the edge (a full Geode, one a frame short of a growth); no wall-clock catch-up on load; pickup refunds and its
-// cells stay; format 32 → 33 loads with none; junk loads as none. Browser: Craft row, B places, 3 grown cells; screenshot.
+// cells stay; format 32 → 33 loads with none; junk loads as none; a Geode on the Veil / Deep line (B-136). Browser: Craft row, B places, 3 grown cells; screenshot.
 // Usage: node tests/geode.cjs [--browser]   (GEODE_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -123,6 +123,25 @@ async function nodeChecks(check) {
     check('S-88a geode: junk Geodes / grown cells / stock in a save load as none / clamped (B-037)',
       j.geodes.length === 1 && j.geodes[0].grown.length === 0 && j.geodes[0].t === 0 && j.geodes[0].n === 0 && j.craft.geode === 2 && j.geodeLoose.length === 0,
       JSON.stringify({ geodes: j.geodes.map(q => ({ i: q.i, grown: q.grown, t: q.t, n: q.n })), stock: j.craft.geode }));
+  }
+  {
+    // B-136 (D-283): a Veil Geode on the Deep line. Before, it grew Crystal into Deep cells too; picked up, `geodeLoose` (keyed
+    // by the cell's own ring) dropped those cells after one frame, so a reload took that ore back to plain ROCK.
+    const g = make(), w = g.world, R = q => w.ring(q % w.w, Math.floor(q / w.w));
+    let c = -1;
+    for (let q = 0; q < w.cells.length && c < 0; q++) {
+      if (R(q) !== 1 || w.cells[q] !== T.ROCK || Math.hypot(q % w.w - w.cx, Math.floor(q / w.w) - w.cy) < 20) continue;
+      const n = nb(w, q); if (n.every(m => w.cells[m] === T.ROCK) && n.filter(m => R(m) === 2).length >= 2 && n.filter(m => R(m) === 1).length >= 2) c = q;
+    }
+    w.cells[c] = T.EMPTY; w.broken[c] = 1; place(g, c); const s = g.geodes[0];
+    run(g, GEODE_HOLD * G.growS(T.CRYSTAL) + 5);
+    const grown = s.grown.slice(), veil = grown.every(q => R(q) === 1 && w.cells[q] === T.CRYSTAL);
+    at(g, c); g.craft.geode = 0; tryPlace(g); G.updateGeodes(g, F);
+    const kept = grown.length > 0 && grown.every(q => g.geodeLoose.includes(q));
+    const l = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(JSON.parse(JSON.stringify(g.toSave()))) });
+    const back = grown.every(q => l.world.cells[q] === T.CRYSTAL);
+    check('S-88a geode: on the Veil / Deep line a Veil Geode grows only Veil Crystal; picked up, every cell stays ore after a reload (B-136)',
+      c >= 0 && veil && kept && back, JSON.stringify({ c, grown: grown.map(q => [R(q), w.cells[q]]), kept, back }));
   }
 }
 

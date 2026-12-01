@@ -1,8 +1,9 @@
 // S-88a (D-280, D-281) Geode: ore you grow in rock you choose. Crafted at the Nexus (Craft tab) into a carried stock, placed
 // with B / ✦ (craft.js `tryPlace` asks here) on open Hearth / Veil / Deep floor outside the Nexus disc, ≥ GEODE_GAP cells from
 // another Geode, never on gel. Every growS(kind) s of play it turns one of its 8 neighbours that is plain T.ROCK into its
-// ring's ore (Crystal in the Hearth / Veil, Prism in the Deep); the pick is a fresh seededStream per growth (salt: the
-// Geode's cell and its growth count), so a reload grows the same cells. No ROCK neighbour: its clock holds at 0.
+// ring's ore (Crystal in the Hearth / Veil, Prism in the Deep; a neighbour across that line never grows, B-136); the pick
+// is a fresh seededStream per growth (salt: the Geode's cell and its growth count), so a reload grows the same cells. No
+// ROCK neighbour: its clock holds at 0.
 // Mining a grown cell re-crusts it (a world listener): it yields as its ore, then is the unbroken T.ROCK it was, so the
 // slot grows again; the yield lands on the Geode's own cell (pickups never sit inside rock). Same in Drift and Surge.
 // A placed Geode is { i, x, y, kind, t, n, grown, pulse }: `pulse` is never saved. Picked up, its grown cells stay as
@@ -76,8 +77,10 @@ export function pickUpGeode(game, s) {
 }
 
 const nbrs = (w, i) => NBR.map(([dx, dy]) => [i % w.w + dx, Math.floor(i / w.w) + dy]).filter(([x, y]) => w.inBounds(x, y)).map(([x, y]) => y * w.w + x);
-/** The Geode's neighbours that are plain ROCK now (not DENSE, ore, shell, woven, gel or bedrock): where it can grow. */
-export const rockNbrs = (w, s) => nbrs(w, s.i).filter(c => w.cells[c] === T.ROCK && !(w.gel && w.gel[c]));
+/** The Geode's neighbours that are plain ROCK now (not DENSE, ore, shell, woven, gel or bedrock) in its own ore's rings: where
+ *  it can grow. B-136 (D-283): a cell across the Veil / Deep line never grows, so every grown cell is its own ring's ore and
+ *  stays tracked as loose ore after a pickup (`geodeLoose` keys the ore by the cell's ring). */
+export const rockNbrs = (w, s) => nbrs(w, s.i).filter(c => w.cells[c] === T.ROCK && !(w.gel && w.gel[c]) && geodeKind(w, c) === s.kind);
 
 /** World listener (Game constructor): a grown cell that broke is the unbroken ROCK it was, its slot free to grow again. */
 export function recrust(game, x, y) {
@@ -137,7 +140,7 @@ export function loadGeodes(game, list, loose) {
     s.t = Number.isFinite(e.t) ? Math.min(Math.max(0, e.t), growS(s.kind)) : 0;
     const ok = nbrs(w, i);
     for (const c of Array.isArray(e.grown) ? e.grown : []) {
-      if (s.grown.length >= GEODE_HOLD || !ok.includes(c) || !rock(c)) continue;
+      if (s.grown.length >= GEODE_HOLD || !ok.includes(c) || !rock(c) || geodeKind(w, c) !== s.kind) continue; // B-136
       taken.add(c); s.grown.push(c); w.cells[c] = s.kind;
     }
     game.geodes.push(s);

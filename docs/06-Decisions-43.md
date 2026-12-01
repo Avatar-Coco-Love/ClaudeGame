@@ -36,3 +36,15 @@ alternatives). D-281 on.
   the player grew).
 - Refusal keys `gap` / `ring` / `gel`, their toasts in `geode.js` (`GEODE_TOAST`), so `main.js` (568) grows 3 lines.
 - A boss lair new to a save refunds a Geode in it at `GEODE_COST` like the other crafts.
+
+## D-283 — Audit 234: a Geode grows only its own ring's ore; a test site on a ring line beside the clean one
+- **B-136:** a Veil Geode on the Deep line grew Crystal into Deep cells (and a Deep one Prism into Veil cells).
+  `geodeLoose` keys a loose cell's ore by the cell's own ring, so after a pickup those cells fell off the list in one
+  frame and a reload made them plain ROCK. Now `rockNbrs` (and `loadGeodes` for grown cells) takes only neighbours
+  whose ring grows the Geode's ore. A format-33 save holding such a cell loads it as ROCK (one cell at most per slot).
+  Rejected: saving each loose cell's ore (a format bump and an upgrade step for a line case); keying loose cells by
+  "any ore" (a load would still have to guess the ore).
+- **Rule (workflow):** a test that picks a site with a "clean" filter (every neighbour in one ring, one type) also
+  runs one site on the line the filter avoids. S-88a's `site()` excluded the ring line, so B-136 shipped green.
+- Seen, not fixed: a boss lair new to a save refunds a Geode but not its grown cells as loose ore. Unreachable today
+  (Geode saves are format 33, which already has lairs); logged in `04-Roadmap-4.md`.

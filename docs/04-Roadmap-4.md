@@ -21,3 +21,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   Audit 219's Mac-mouse wheel watch carried once (close at 229 if quiet). Open: none new.
 - **Audit 229 leftovers** (sweep in-session: `ripple.js`, `gel.js` beads; fixed: B-135 a Ripple killed as the core
   falls, D-277). Audit 219's Mac-mouse wheel watch closed (carried once, quiet), archived. Open: none new.
+- **Audit 234 leftovers** (sweep in-session: `geode.js` S-88a, its hooks in `craft.js` / `boss.js` / `weave.js` / the
+  world listeners; fixed: B-136 a Geode across the Veil / Deep line, D-283). Watch: a lair refund drops a Geode's grown
+  cells from tracking (unreachable now; close at 239 if still so). Open: none new.
