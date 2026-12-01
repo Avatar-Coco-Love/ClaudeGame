@@ -40,6 +40,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   beam modes matter; its counters are tools you already have.
 - **M20 (D-237): the Weave.** A beam mode that lays short-lived rock, the same in both modes, so the tunnels
   and chokes the hunters ask for can be shaped, not only dug.
+- **M21 (D-270): the Gel.** Deep pockets you push through (a drag, a shorter beam), beads that regrow (renewable ▲
+  in both modes) and the Ripple, an ambush in Surge and a chase in Drift, same reward.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry or analytics, a standalone puzzle mode,
   accounts or cloud saves, monetisation, story text or characters.
 - **New milestones:** an item outside M1–M14 needs a design-session D-xxx that names the pillar it serves and what it replaces.

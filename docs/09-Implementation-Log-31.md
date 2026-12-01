@@ -16,3 +16,14 @@ Continues `09-Implementation-Log-30.md` (near the 8 KB cap). Newest last.
   so the 16-seed Deep run stays. New `tracer.cjs` checks: `bandInterval` on fixed inputs + the line; Shoal / Kiln −4 / −8
   for a Tracer and a Pincer lead. Both fail on v1.15.161 (no export, no `far`).
 - Noted: a first smoke run had 2 browser FAILs (S-38 cache name, S-29) from bumping `VERSION` while it ran; re-run clean.
+
+## Session 222 — Design: Surge play-test in the Shoal / Kiln; M21 the Gel specced (v1.15.163, D-270)
+- Play-test (Playwright, `?dev`, max build, Surge, 20 s a ring, beam swept but not aimed at foes, a Tracer + Pincer pair
+  called; screenshot viewed): Kiln hull 280 → 21. By source: Glitches 160, hunters 91 (contacts 18 / 19, as D-269's
+  Kiln −8), Spitter 8. So after S-86 the Kiln's Surge price sits mostly in tier-3 Glitches, which a player answers by
+  aiming (Q-029 stays leaning no). Shoal: 0 damage; the dev room was sealed, so neither hunter found a field cell to
+  spawn on (expected: `spawnTracer` needs a reachable cell 16–24 steps out; not a bug).
+- Q-051 closed (D-270): M21 is the Gel, S-87a…d in `07-…-28`. Probe (scratch, `vaultSites` + `chooseSpires`): 4 pockets
+  at d 54–76, ≥ 12 cells from every vault / Spire centre and 10 inside the edge, fit in all 128 worlds (64 seeds × 2 sizes).
+- Supply read for the header rule: beads ≤ 2 ▲/min with all 4 pockets farmed vs ~2 ▲/min from a parked kill farm
+  (Q-007, D-018); S-87d's gelrun measures the real rate per mode. Q-057 (Ripple on Scanner / Chart) opened.
