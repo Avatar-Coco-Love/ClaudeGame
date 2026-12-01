@@ -11,9 +11,9 @@ import { heatHit } from './heat.js';
 import { arcFoes, arcCells } from './arc.js';
 
 const NOSE = 12; // px from the core's centre to its nose; rays are cast from the centre so the wall at the nose is hit first
-/** B-123 (S-79d1b3, D-258): a foe's distance along a ray from the nose, or -1 when behind it. A hunter whose centre is on
+/** B-123 (S-79d1b3, D-258): a foe's distance along a ray from the nose, or -1 when behind it. A hunter or (B-134) a Ripple whose centre is on
  *  the core (t0 in [-NOSE, 0)) is hit at the nose (t = 0); every other foe keeps t >= 0 (D-250: Lens and Burrower gates). */
-function rayT(game, e, t0) { return t0 >= 0 ? t0 : t0 >= -NOSE && game.hunters && game.hunters.includes(e) ? 0 : -1; }
+function rayT(game, e, t0) { return t0 >= 0 ? t0 : t0 >= -NOSE && (e.ripple || (game.hunters && game.hunters.includes(e))) ? 0 : -1; }
 
 /** Modes this game can use now, in Q / ⟂ cycle order. Focus is always there; the rest need their Research node. */
 export function unlockedModes(game) { return Object.keys(BEAM_MODES).filter(m => !BEAM_MODES[m].research || game.research[BEAM_MODES[m].research]); }

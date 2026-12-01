@@ -12,7 +12,7 @@ async function nodeChecks(check) {
   const { wardTarget } = await import('../src/ward.js');
   const { beadCount } = await import('../src/gel.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
-  const { CELL, RIPPLE_DMG, RIPPLE_BACK_S, RIPPLE_PRISMS, GEL_BEADS } = await import('../src/config.js');
+  const { CELL, RIPPLE_HP, RIPPLE_DMG, RIPPLE_BACK_S, RIPPLE_PRISMS, GEL_BEADS } = await import('../src/config.js');
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
   const make = (mode, seed = 4242) => {
     const g = new Game({ seed, mode, audio: quiet, size: 256 });
@@ -63,6 +63,40 @@ async function nodeChecks(check) {
   check('S-87c Ripple reward equal in both modes: kill or tag → the pocket full (6) + 3 ▲ pickups',
     surge.beads === GEL_BEADS && drift.beads === GEL_BEADS && surge.prisms === RIPPLE_PRISMS && drift.prisms === RIPPLE_PRISMS,
     JSON.stringify({ surge: [surge.beads, surge.prisms], drift: [drift.beads, drift.prisms] }));
+
+  // S-87c2 (B-134): a core sitting on the surfaced Ripple's centre still beams it (hit at the nose, as a hunter, D-259).
+  {
+    const g = make('surge'), rp = g.gel.ripples[0], p = g.player;
+    g.upgrades.beam = 1; Object.assign(rp, { state: 'up', t: 2.5 }); Object.assign(p, { x: rp.x - 3, y: rp.y, vx: 0, vy: 0, invuln: 1 });
+    for (let k = 0; k < 30; k++) { p.x = rp.x - 3; p.y = rp.y; p.vx = p.vy = 0; frame(g, { move: { x: 0, y: 0 }, fire: true, aim: { x: 1, y: 0 } }); }
+    check('S-87c2 B-134: a core on the surfaced Ripple\'s centre beams it (on-core hit at the nose)', rp.hp < RIPPLE_HP, JSON.stringify({ hp: rp.hp, state: rp.state }));
+  }
+  // S-87c2 wounds last: beam 0 (too weak for one 2.5 s surfacing) kills it on the 2nd, the hp kept across the dive.
+  const wound = (() => {
+    const g = make('surge'), rp = g.gel.ripples[0], ok = place(g), p = g.player, ups = [], dives = [];
+    g.upgrades.beam = 0; drain(g);
+    let last = rp.state, t = 0;
+    for (; t < 30 && rp.state !== 'gone'; t += 1 / 60) {
+      const dx = rp.x - p.x, dy = rp.y - p.y, d = Math.hypot(dx, dy) || 1, up = rp.state === 'up';
+      p.invuln = 1; frame(g, { move: d > 30 ? { x: dx / d, y: dy / d } : { x: 0, y: 0 }, fire: up, aim: { x: dx / d, y: dy / d } });
+      if (rp.state !== last) { if (rp.state === 'up') ups.push(rp.hp); if (last === 'up' && rp.state === 'under') dives.push(rp.hp); last = rp.state; }
+    }
+    return { ok, ups, dives, kills: rp.kills, t: Math.round(t * 10) / 10 };
+  })();
+  check('S-87c2 Ripple wounds last: at beam 0 it survives the 1st surfacing, keeps that hp across the dive and dies on the 2nd',
+    wound.ok && wound.kills === 1 && wound.ups.length === 2 && wound.dives.length === 1 && wound.ups[0] === RIPPLE_HP && wound.dives[0] < RIPPLE_HP && wound.ups[1] === wound.dives[0],
+    JSON.stringify(wound));
+  // The Echo on Defend still shoots a surfaced, wounded Ripple.
+  {
+    const g = make('surge'), rp = g.gel.ripples[0], p = g.player;
+    g.research.echo = true; g.echoOrder = 'guard';
+    for (let i = 0; i < 30; i++) frame(g);
+    Object.assign(rp, { state: 'up', t: 2.5, hp: 3 }); Object.assign(p, { x: rp.x + 40, y: rp.y, vx: 0, vy: 0, invuln: 1 });
+    Object.assign(g.echo, { x: rp.x + 30, y: rp.y }); g.echo.guardT = 0;
+    const shots = g.echo.shots;
+    for (let i = 0; i < 20; i++) { p.x = rp.x + 40; p.y = rp.y; g.echo.x = rp.x + 30; g.echo.y = rp.y; p.invuln = 1; frame(g); }
+    check('S-87c2 Ripple: the Echo on Defend shoots a surfaced, wounded Ripple', g.echo.shots > shots && rp.hp < 3, JSON.stringify({ shots: g.echo.shots - shots, hp: rp.hp }));
+  }
 
   // Back after 300 s of play (a 600 s gap counts 0.1 s); a save keeps the timer; an old-format save loads it home.
   {
