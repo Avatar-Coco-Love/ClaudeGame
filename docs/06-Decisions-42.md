@@ -57,3 +57,19 @@ alternatives). D-274 on.
 - Nothing is specced after M21 (no Debt open): session 231 runs as a Design pass (pick M22, spec it), not an empty Build.
 - Rejected: a cached report (the run fits a spare core); gating the start row (the spec gates the mid build); a
   copy of the driver in gelrun (two bots drift apart).
+
+## D-279 — Design 231: `gelrun --start` stays a report; the start build's gap is the build, not the mode
+- 8 seeds × 15 min at the start build: Drift / Surge gel ▲ 1.159 (interval 1.03–1.32, in band); Ripple taken 41 % /
+  37 %: both modes miss it at beam 0 / thrust 0, so the take rate measures the build. Surge deaths 54, 27 of them in
+  gel: a start build dies as often in the open Deep as in a pocket, the Deep's price for going early. Mid stays gated.
+- Rejected: gating the start row (it would tune the Gel for a core the rings already tell to go home); a softer Ripple
+  at low beam (S-87c2's kept wound already lets beam 0 win).
+
+## D-280 — M22 is the Geode: ore you grow in rock you choose (Design 231, `07-Build-Specs-30.md`) → v1.17
+- Pillars: 2 (a renewable near-home income in both modes, Q-007's open part), 3 (you carve the alcove it grows into),
+  4 (craft → place → wait → mine → bank closes). Replaces nothing; Crafting's 6th item, the only one that pays.
+- Lesson from M20 (D-264): a tool that pays nothing gates on a bot's saving, which measures the bot. M22 pays, so its
+  gate is income parity plus a share cap (≤ 20 %: a supplement, not a farm). Slices S-88a / b / c.
+- Rejected: mirror cells that bend the beam (a toy with no pay: M20's gate problem again); fault lines that break in a
+  chain (overlaps brittle glass, which chose no chains, D-128); a late-world probe as the milestone (a measure, not a
+  system; S-88c measures); first-time labels (Guide: only if asked); renewable biome ore (Q-028 leaning no).
