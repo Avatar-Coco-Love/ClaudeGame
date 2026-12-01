@@ -100,6 +100,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./echolevels.cjs').nodeChecks(check).catch(e => check('S-70 echo level checks ran', false, e.message));
   await require('./undertow.cjs').nodeChecks(check).catch(e => check('S-47 undertow checks ran', false, e.message));
   await require('./gel.cjs').nodeChecks(check).catch(e => check('S-87a gel checks ran', false, e.message));
+  await require('./ripple.cjs').nodeChecks(check).catch(e => check('S-87c ripple checks ran', false, e.message));
   await require('./shatter.cjs').nodeChecks(check).catch(e => check('S-47b shatter checks ran', false, e.message));
   await require('./heat.cjs').nodeChecks(check).catch(e => check('S-48a heat checks ran', false, e.message));
   await require('./vent.cjs').nodeChecks(check).catch(e => check('S-48b vent checks ran', false, e.message));

@@ -18,6 +18,7 @@ import { drawAurora } from './weather.js';
 import { drawRift } from './rift.js';
 import { drawUndertow } from './undertow.js';
 import { drawGel } from './gel.js';
+import { drawRipples } from './ripple.js';
 import { drawShatter } from './shatter.js';
 import { drawHeat } from './heat.js';
 import { drawAnomalies } from './anomaly.js';
@@ -223,6 +224,7 @@ export class Renderer {
     this.drawEnemies(ctx, true);
     drawSpitterTells(this, ctx); // S-32: the shot tell and bolts read through the dark
     drawBurrowerTell(this, ctx); // S-53: the surfacing tell reads through the dark
+    drawRipples(this, ctx, left, top, vw, vh); // S-87c: its rings read through the dark too
     drawMotes(this, ctx); // S-54: motes glow, so they read through the dark
     drawHunters(this, ctx); // S-72: Tracers + their trail, likewise
     this.drawScan(ctx);
