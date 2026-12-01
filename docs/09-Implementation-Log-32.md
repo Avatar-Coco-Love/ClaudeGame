@@ -16,3 +16,13 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
   Ripple rings; 6 px reads as a hexagon. A bead under the zone toast is hidden for its 2 s (fine: toasts fade).
 - Docs: `07-Build-Specs-29.md` (S-87c2, S-87d rewritten: bot stances, mid build, deaths rule); Q-057 closed no;
   `05` entries v1.14.141–150 moved word for word to `archive/changelog-v1.14.141-v1.14.150.md` (cap).
+
+## Session 228 — Build: S-87c2 the Ripple fight at any beam (v1.15.169, D-276)
+- **B-134** fixed: `rayT` gives a Ripple the on-core nose hit (as hunters, B-123). Hp kept across dives, death and mode
+  switch; reset only on its return / a new game / a load. `GEL_BEAD_PX` 5 → 6.
+- `ripple.cjs` +3: a core 3 px behind the surfaced centre beams it (hp 5 → 3.76 in 0.5 s at beam 1); beam 0 survives
+  surfacing 1 (hp 1.03 after the dive), keeps it, dies on surfacing 2 at 8.5 s (spec probe: 8.6 s); the Echo on
+  Defend shoots a wounded surfaced Ripple. The first two fail on v1.15.168 (stashed: hp stays 5; beam 0 resurfaced
+  5 times at hp 5). Noted: my first on-core test put the core 3 px *past* the centre (t0 = −15 < −NOSE), outside the
+  fix's window by design; the window is "centre between the core's centre and its nose".
+- Screenshot 390×844 (`GEL_SHOT`, viewed): 6 px beads read as hexagons beside the rings; bead counts unchanged.

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.169 — 2026-12-01
+- Fix: the Ripple now takes beam hits even when it surfaces right on top of your core.
+- The Ripple's wounds last between surfacings (until it returns after 5 minutes), so even a starting beam
+  wins in Surge over two lunges. Gel beads draw a little larger, so they read as hexagons.
+
 ## v1.15.168 — 2026-12-01
 - No change in play. Play-test of the Gel: next, the Ripple will take beam hits even when it is right on top of
   your core, and keep its wounds between surfacings, so a fresh core in Surge can still win; beads will draw a bit larger.

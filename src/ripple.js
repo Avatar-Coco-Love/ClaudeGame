@@ -2,7 +2,8 @@
 // from it instead. It moves cell to cell along 4-neighbour gel cells of its own pocket (a straight segment between two
 // adjacent cell centres never leaves them), so it never leaves the gel. Two faces, one reward (pillar 3):
 //  Surge (ambush): the core ≤ RIPPLE_NEAR cells in its pocket → a RIPPLE_TELL_S tell (rings tighten, a low cue), a lunge
-//   (stops at the gel's edge; contact RIPPLE_DMG), then surfaced RIPPLE_UP_S: beamable (`beamFoes`), RIPPLE_HP hp, the
+//   (stops at the gel's edge; contact RIPPLE_DMG), then surfaced RIPPLE_UP_S: beamable (`beamFoes`), RIPPLE_HP hp (S-87c2: a
+//   wound lasts across dives; only its return, a new game or a load resets it), the
 //   Echo may shoot it, a Ward never (`ripple` flag). Else it dives, RIPPLE_COOL_S before it may lunge again.
 //  Drift (tracking): never touches. The core near → it flees to its pocket's far cell leaving a ring trail, then surfaces
 //   RIPPLE_SHOW_S there; the core touching it tags it. Else it dives (the same cool).
@@ -116,10 +117,10 @@ export function updateRipples(game, dt) {
         if (p.invuln <= 0) game.hurtPlayer(RIPPLE_DMG, rp.dx, rp.dy);
         if (rp.state !== 'lunge') return; // the hit destabilized the core (resetRipples)
       }
-      if (rp.hit || !inside || (rp.t -= dt) <= 0) { rp.state = 'up'; rp.t = RIPPLE_UP_S; rp.hp = RIPPLE_HP; }
+      if (rp.hit || !inside || (rp.t -= dt) <= 0) { rp.state = 'up'; rp.t = RIPPLE_UP_S; }
     } else if (rp.state === 'flee') {
       if ((rp.ringT -= dt) <= 0) { rp.ringT += RIPPLE_TRAIL_S; ring(rp, false); }
-      if (follow(w, rp, RIPPLE_FLEE, dt)) { rp.state = 'up'; rp.t = RIPPLE_SHOW_S; rp.hp = RIPPLE_HP; }
+      if (follow(w, rp, RIPPLE_FLEE, dt)) { rp.state = 'up'; rp.t = RIPPLE_SHOW_S; }
     } else { // 'up': surfaced
       if (surge && rp.hp <= 0) { reward(game, rp, 'kill'); return; }
       if (!surge && d < rp.r + p.r) { reward(game, rp, 'tag'); return; }

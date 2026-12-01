@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.15.168';
+export const VERSION = '1.15.169';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -551,7 +551,7 @@ export const GEL_ACCEL = 0.3, GEL_SPEED = 0.5, GEL_BEAM = 0.6, GEL_LIGHT = 0.6, 
 // S-87b Beads: GEL_BEADS a pocket at seeded cells (seededStream 'gelbead' + id); the core's edge within GEL_BEAD_TOUCH px
 // takes one as 1 ▲ into cargo (needs room). One regrows per GEL_REGROW_S of play while a pocket holds fewer; a frame
 // adds at most GEL_DT_MAX (a long gap grows nothing). Drawn GEL_BEAD_PX hexagons in GEL_BEAD_RGB.
-export const GEL_BEADS = 6, GEL_REGROW_S = 120, GEL_BEAD_TOUCH = 10, GEL_DT_MAX = 0.1, GEL_BEAD_PX = 5, GEL_BEAD_RGB = '150, 255, 205';
+export const GEL_BEADS = 6, GEL_REGROW_S = 120, GEL_BEAD_TOUCH = 10, GEL_DT_MAX = 0.1, GEL_BEAD_PX = 6, GEL_BEAD_RGB = '150, 255, 205';
 export const GEL_RGB = '55, 160, 130', GEL_ALPHA = 0.3, GEL_GLINTS = 12; // jade (colours.cjs: ≥ 33 ΔE from Deep edges, ores, amber; lime failed: Lumen 6 under deuteranopia)
 // S-87c the Ripple (D-274, ripple.js): one a pocket, under the gel, shown by rings (one per RIPPLE_RING_S, ≤ RIPPLE_RINGS,
 // RIPPLE_RING_LIFE s; Drift's flee trail one per RIPPLE_TRAIL_S). Wanders cell to cell at RIPPLE_SPEED px/s, never off gel.

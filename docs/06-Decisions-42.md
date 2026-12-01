@@ -26,3 +26,11 @@ alternatives). D-274 on.
 - Rejected: `RIPPLE_HP` 5 → 3.5 (beam 0 kills in 2.2 of 2.5 s, no room for aim; changes every build's fight), a longer
   `RIPPLE_UP_S` (a beam-0 core still takes the same lunge count; longer Surge window only), a beam-level floor to fight
   (a hidden rule), leaving beam 0 out (Drift's face has no build floor, so Surge's must not either: pillar 3).
+
+## D-276 — Build 228: S-87c2 as specified; a wound also survives a death or a mode switch
+- `rayT` (beam.js): `e.ripple || hunter` gets the nose hit for a centre on the core (B-134 fixed). The lunge / flee
+  end no longer sets `RIPPLE_HP`; only `makeRipples` (new game, load) and the return after `RIPPLE_BACK_S` do.
+- A core death or a mode switch (`resetRipples`) dives the Ripple but keeps its hp: the wound is the Ripple's state,
+  not the fight's, and Drift ignores hp (a tag pays the same). `GEL_BEAD_PX` 6.
+- Rejected: reset hp on a core death (a weak core that dies mid-fight would start over, the exact wall S-87c2 removes);
+  save hp (spec: unsaved; a load is a clean slate like the return).
