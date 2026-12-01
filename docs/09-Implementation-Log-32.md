@@ -59,3 +59,14 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
 - Picked M22 (D-280): the Geode (Crafting, pays), over mirrors, fault chains, a probe-only milestone. Specs S-88a…c
   in `07-Build-Specs-30.md`; Q-058 (foes drain it?) leaning no; Q-007 waits on S-88c's gate.
 
+
+## Session 232 — Design: M22's S-88a…c refined (v1.16.173, D-281)
+- Play-test (320×568 phone, 2× DPR, the pinned 256 world, Deep at d 56, a Decoy carried): beside the Decoy's `◈`
+  button, the spec's `◇` reads as the same glyph; `⬢` is plain at a glance, in Crystal cyan and Prism magenta.
+- Mid miner baseline (`surgebot mine`, 6 seeds × 20 min): Drift 42.1, Surge 45.3 worth / min, 0 deaths.
+- Found in the spec (none built yet): mining a grown cell left open floor that never regrows, so a Geode paid
+  16–36 worth for a 56 cost; one 60 s clock paid the Veil 2 / min and the Deep 4.5; share ≤ 20 % and pay back ≤ 15
+  min had no common rate at cost 56; a `game.rng` stream would not reproduce after a reload; pale lime sat 2 ΔE from
+  the Ward. Colour grid (L ≥ 70, 4 visions): nothing clears 25 ΔE from the placed items.
+- Fixed in `07-Build-Specs-30.md` (D-281): re-crust to ROCK, `GEODE_RATE` 3 worth / min (Crystal 40 s, Prism 90 s),
+  cost ● 2 ▲ 4 ◆ 20, pay back on grown worth, a per-growth seeded stream, ore colour + `⬢`. Q-058 settled no.

@@ -1,0 +1,26 @@
+# 06 — Decisions log, part 43
+
+Continues `06-Decisions-42.md` (part 42 neared the 8 KB cap at D-280; same rules: supersede, never edit; list rejected
+alternatives). D-281 on.
+
+## D-281 — M22's Geode refined: re-crust, a worth rate, a lower cost, its ore's colour (Design 232; refines D-280)
+- **Re-crust:** a mined grown cell yields, then turns back into the `T.ROCK` it was (its `broken` bit stays clear), so
+  the slot grows again. As D-280 wrote it, mining left open floor that can never regrow: a Geode grew ≤ 8 cells ever
+  (16–36 worth) against a 56-worth cost, and the loop did not close. Rejected: growth into open floor (new rock, cut
+  in D-280), making the player move a spent Geode (a chore, not a choice), a larger hold.
+- **One worth rate:** `GEODE_RATE` 3 worth / min per Geode; a growth's period is the cell's mean worth / rate
+  (Crystal 2 → 40 s, Prism 4.5 → 90 s). One 60 s clock paid the Veil 2 / min and the Deep 4.5 / min: a Veil Geode
+  paid back in 28 min, and the S-88c gate could not pass. Rejected: per-ring clocks hand-tuned (two knobs, drift).
+- **Cost ● 2 ▲ 4 ◆ 20 (worth 40, was 56):** measured the mid miner (`surgebot mine`, 6 seeds × 20 min): Drift 42.1,
+  Surge 45.3 worth / min. With 3 Geodes at rate r, share ≤ 20 % needs r ≤ 3.5 and a 56 cost paid back in 15 min needs
+  r ≥ 3.73: no knob met both. At 40: r = 3 gives share 17–18 %, pay back 13.3 min. Rejected: lifting the share cap
+  (a farm, D-280), dropping the pay-back bar (a Geode that never pays back is a tax).
+- **Pay back on grown worth**, not banked: the bot's detour rule (≥ 4 cells held) would add up to 6 min a Prism Geode.
+- **Seeding:** a fresh `seededStream(seed, 'geode:' + cell + ':' + n)` per growth; a `game.rng` stream's state is not
+  saved, so a reload would grow other cells (D-025's rule held only with a per-draw salt).
+- **Look:** no colour with Lab L ≥ 70 clears 25 ΔE from the Ward, Decoy, Heat Sink, Beacon, Relay and hunters under
+  the 3 colour-blind sims (grid search, best 24.5 vs Ward, tritanopia). So a Geode takes its ore's edge colour (it
+  says what it grows) and a shape: glyph `⬢`, map mark a filled hexagon. `◇` was dropped: at 320 px beside the
+  Decoy's `◈` the two read alike (screenshot). Rejected: a dark blue that passes (unreadable on the dark field).
+- **Q-058 settled no:** no foe drains a Geode, in either mode (one rule, D-152; a Surge-only cost breaks the parity gate).
+  The growth pulse and S-88b's toast answer "reads as idle", not a defence face.
