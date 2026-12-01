@@ -32,7 +32,7 @@ import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
-import { makeGel, updateGel, gelAt, validGelSkip } from './gel.js';
+import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from './gel.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -508,7 +508,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, mode: this.mode,
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip],
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), // S-87b: [count, timer] a pocket
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29
@@ -549,6 +549,7 @@ export class Game {
     this.craft.decoy = Math.min(DECOY_STOCK, Math.max(0, Math.floor(Number(s.craft && s.craft.decoy)) || 0)); // S-77a
     loadDecoys(this, s.decoys);
     loadAnomalies(this, s.anomalies, s.buffs); // S-35
+    loadBeads(this, s.gel); // S-87b
     this.echoOrder = validOrder(s.echoOrder); // S-43: anything else loads as Gather (B-037)
     this.echoLevels = validEchoLevels(s.echoLevels); // S-70: clamped 0…2, malformed -> 0 (B-037)
     this.weather.cancel = Number.isInteger(s.weatherCancel) && s.weatherCancel >= 0 ? s.weatherCancel : -1; // B-081

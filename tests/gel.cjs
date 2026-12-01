@@ -4,16 +4,16 @@
 // 0 over 2.5 s; beam range (and the beam's reach) × 0.6 inside, back after; Drift = Surge; a respawn clears cling, a mode
 // switch keeps it; pickups in gel move at half; a new world saves gelSkip []; an old-format save with an explored site
 // loads with that site skipped and its cells as generated. Browser: a 390×844 frame in a pocket (glints ≤ 12 at High,
-// none at Low), the minimap's gel colour, the map legend's Gel row. Usage: node tests/gel.cjs   (GEL_SHOT=path.png)
+// none at Low; S-87b beads drawn at both), the minimap's gel colour, the map legend's Gel row. Usage: node tests/gel.cjs   (GEL_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { World, vaultSites, packBits } = await import('../src/world.js');
-  const { gelSites, clearGel, noteGel } = await import('../src/gel.js');
+  const { gelSites, clearGel, noteGel, beadCount, updateGel } = await import('../src/gel.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
-  const { CELL, T, GEL_GAP, GEL_COUNT, GEL_CLING_S, PICKUP_SETTLE_S } = await import('../src/config.js');
+  const { CELL, T, GEL_GAP, GEL_COUNT, GEL_CLING_S, PICKUP_SETTLE_S, GEL_BEADS, GEL_REGROW_S } = await import('../src/config.js');
   const make = (mode = 'drift', seed = 4242, size) => new Game({ seed, mode, audio: quiet, ...(size ? { size } : {}) });
   const step = (g, s, intent) => { for (let t = 0; t < s - 1e-9; t += 1 / 60) { g.update(1 / 60, intent); g.events.length = 0; } };
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
@@ -24,7 +24,7 @@ async function nodeChecks(check) {
     for (const size of [160, 256]) for (let s = 1; s <= 8; s++) {
       const seed = s * 7919, g = make('drift', seed, size), w = g.world, sites = g.gel.sites, again = gelSites(seed, size, g.spires);
       if (sites.length !== GEL_COUNT) bad.push(`${size}/${seed} count ${sites.length}`);
-      if (JSON.stringify(again) !== JSON.stringify(sites.map(({ on, ...q }) => q))) bad.push(`${size}/${seed} not seed-only`);
+      if (JSON.stringify(again) !== JSON.stringify(sites.map(({ on, spots, ...q }) => q))) bad.push(`${size}/${seed} not seed-only`);
       const blocks = [...vaultSites(seed, size), ...g.spires];
       sites.forEach((q, i) => {
         n++; mn = Math.min(mn, q.cells.length); mx = Math.max(mx, q.cells.length);
@@ -98,6 +98,31 @@ async function nodeChecks(check) {
     check('S-87a gel: clearGel (tools) restores every pocket cell as generated and drops the overlay',
       carved && cells.every(c => g.world.cells[c] === gen.cells[c] && !g.world.gel[c]) && g.gel.sites.every(q => !q.on), `carved before ${carved}`);
   }
+  // S-87b beads: a touch takes 1 ▲ (Drift = Surge); full cargo leaves it; 120 s of play regrows one, a long gap does not;
+  // a save / load keeps counts and timers; an old save loads full.
+  {
+    const at = (g, id, k) => { const w = g.world, c = g.gel.sites[id].spots[k]; g.player.x = (c % w.w + 0.5) * CELL; g.player.y = (Math.floor(c / w.w) + 0.5) * CELL; };
+    const take = mode => { const g = make(mode, 4242, 256); g.god = true; g.hunt.off = true; const home = [g.player.x, g.player.y];
+      at(g, 0, 0); g.update(1 / 60, still); g.events.length = 0; return { g, home, prism: g.cargo.prism, n: beadCount(g, 0) }; };
+    const d = take('drift'), su = take('surge'), g = d.g, spots = g.gel.sites.map(q => q.spots.length);
+    for (const k of Object.keys(g.cargo)) g.cargo[k] = 0;
+    g.cargo.shard = g.stat('cargo'); at(g, 0, 1); g.update(1 / 60, still); const fullLeft = beadCount(g, 0), fullPrism = g.cargo.prism;
+    g.cargo.shard = 0; g.player.x = d.home[0]; g.player.y = d.home[1];
+    updateGel(g, 600); const gap = beadCount(g, 0);
+    step(g, GEL_REGROW_S - 1, still); const before = beadCount(g, 0);
+    step(g, 1.2, still); const after = beadCount(g, 0);
+    at(g, 0, 2); g.update(1 / 60, still); at(g, 1, 0); g.update(1 / 60, still); g.player.x = d.home[0]; g.player.y = d.home[1];
+    step(g, 30, still);
+    const sv = JSON.parse(JSON.stringify(g.toSave())), back = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(JSON.parse(JSON.stringify(sv))) });
+    const old = JSON.parse(JSON.stringify(sv)); delete old.gel; old.v = STEPS.findIndex(f => String(f).includes('GEL_BEADS')) + 1;
+    const fresh = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(old) });
+    const kept = [0, 1].every(i => beadCount(back, i) === beadCount(g, i) && Math.abs(back.gel.beads[i][1] - g.gel.beads[i][1]) < 0.02);
+    check('S-87b beads: 6 a pocket; a touch takes 1 ▲ into cargo (Drift = Surge); full cargo leaves it; 120 s of play regrows one, a 600 s gap grows none; a save keeps counts and timers; an old save loads full',
+      spots.every(n => n === GEL_BEADS) && d.prism === 1 && d.n === GEL_BEADS - 1 && su.prism === 1 && su.n === d.n && fullLeft === GEL_BEADS - 1 && fullPrism === 0
+        && gap === GEL_BEADS - 1 && before === GEL_BEADS - 1 && after === GEL_BEADS && kept && beadCount(back, 0) === GEL_BEADS - 1 && beadCount(back, 1) === GEL_BEADS - 1
+        && back.gel.beads[0][1] > 29 && fresh.gel.sites.every((q, i) => beadCount(fresh, i) === GEL_BEADS),
+      JSON.stringify({ spots, prism: d.prism, n: d.n, surge: su.n, fullLeft, fullPrism, gap, before, after, kept, saved: sv.gel }));
+  }
   // Saves: a new world saves gelSkip [] and keeps it; an old-format save with site 0 explored skips it, cells as generated.
   {
     const g = make('drift', 4242, 256), s = JSON.parse(JSON.stringify(g.toSave())), gen = new World(s.seed, s.vaultSkip, 256);
@@ -132,16 +157,16 @@ async function browserChecks(browser, url, check, errors, shot) {
     const out = await pg.evaluate(c => {
       const L = window.__lumen, r = L.renderer, d = r.miniData.data, o = c * 4, g = L.game;
       L.mapView.close(); L.mapView.show(); const legend = [...document.querySelectorAll('.maplegend .lg')].map(e => e.dataset.kind); L.mapView.close();
-      return { glints: r.gelGlints, cling: g.gel.cling, px: [d[o], d[o + 1], d[o + 2]], explored: g.world.explored[c], legend };
+      return { glints: r.gelGlints, beads: r.gelBeads, cling: g.gel.cling, px: [d[o], d[o + 1], d[o + 2]], explored: g.world.explored[c], legend };
     }, mini);
     if (shot && graphics === 'high') await pg.screenshot({ path: shot });
     await pg.close();
     return out;
   };
   const hi = await frame('high'), lo = await frame('low');
-  check('S-87a gel: in a pocket at 390×844 the core clings; 1–12 glints at High, none at Low; the minimap paints seen gel jade; the map legend lists Gel',
-    hi.cling === 1 && hi.glints > 0 && hi.glints <= 12 && lo.glints === 0 && hi.explored && hi.px[1] > hi.px[2] && hi.px[1] > hi.px[0] && hi.legend.includes('gel'),
-    JSON.stringify({ hi, lo: lo.glints }));
+  check('S-87a gel: in a pocket at 390×844 the core clings; 1–12 glints at High, none at Low; beads drawn at both; the minimap paints seen gel jade; the map legend lists Gel',
+    hi.cling === 1 && hi.beads > 0 && lo.beads > 0 && hi.glints > 0 && hi.glints <= 12 && lo.glints === 0 && hi.explored && hi.px[1] > hi.px[2] && hi.px[1] > hi.px[0] && hi.legend.includes('gel'),
+    JSON.stringify({ hi, lo: [lo.glints, lo.beads] }));
 }
 
 module.exports = { nodeChecks, browserChecks };

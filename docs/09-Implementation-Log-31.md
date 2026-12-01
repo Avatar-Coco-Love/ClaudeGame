@@ -56,3 +56,11 @@ Continues `09-Implementation-Log-30.md` (near the 8 KB cap). Newest last.
 - Workflow review: S-87a's legend check stood the core at the pocket centre only. Too little: a map mark tested at one
   window position (kin to audit 219's one-device wheel, a different slip: placement, not input). Too much: none seen.
   Rule (D-272): a map / legend check also places the window off-centre on what it marks.
+
+## Session 225 — Build: S-87b Gel beads (v1.15.166, D-273)
+- `gel.js`: `beadSpots` (6 seeded cells a pocket), `updateBeads` (touch → 1 ▲ into cargo, regrow on play time capped
+  0.1 s a frame), `loadBeads` / `saveBeads`, `drawBeads` (5 px hexagon, slow bob, still under reduced motion). Save 31.
+- `gel.cjs`: new S-87b row (touch, Drift = Surge, full cargo, 120 s regrow, a 600 s gap grows none, save keeps counts and
+  timers, an old save loads full); the browser row counts beads at High and Low (12 / 12 in view). Fails on v1.15.165
+  (`beadCount` missing). Screenshot 390×844 viewed: beads read as small jade hexagons in the lit pocket; dim but clear.
+- Observed: beads at 5 px are small on a phone; watch in S-87d's play-test whether 6 px reads better (no change now).

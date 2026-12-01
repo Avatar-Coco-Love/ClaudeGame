@@ -65,3 +65,13 @@ alternatives). D-268 on.
 - Audit 219's Mac-mouse wheel watch: carried once, no play-test report; close at 229 if still quiet (D-144).
 - D-268…D-271 checked against the code: refund only on `expired` with room, `HUNTER_FAR_DMG` 4 / `HUNTER_FAR_TAKE` 0,
   gel constants and `runBot`'s `clearGel` as written.
+
+## D-273 — S-87b as built: beads by touch, regrow on play time, saved as [count, timer] (Build 225)
+- Each pocket has `GEL_BEADS` 6 spots, drawn from its own stream (`'gelbead' + id`), so one pocket's draw never moves
+  another's. Touch = the core's edge within `GEL_BEAD_TOUCH` 10 px; 1 ▲ into cargo with room, else it stays (cargo-full
+  toast off a deposit). Regrow one per `GEL_REGROW_S` 120 s of play into the lowest empty spot; a frame adds at most
+  `GEL_DT_MAX` 0.1 s, so a long gap (hidden page, raw dt) grows nothing. Beads draw on every graphics level (income).
+- Save format 31: `gel: [[count, timer], …]` per site (all 4, skipped ones too, so the index is the site id); upgrade
+  step: all full. A load fills the first `count` spots, so a bead taken mid-row may reappear one spot over: harmless.
+- Rejected: saving the spot mask (the spec's shape is the count; the spot is cosmetic), an Attractor pull (the spec: you
+  move through the gel to gather), wall-clock regrow (a closed tab would farm).

@@ -3,7 +3,8 @@
 // is the overlay. Cling (realized only, pillar 5): 1 while the core's centre cell is gel, then → 0 over GEL_CLING_S; it
 // scales accel, the move step, beam range and core light by gelMul. Same in Drift and Surge; foes are not slowed.
 // Sites depend on the seed, the size and the Spires alone, so the save upgrade finds them too (`gelSkip`, D-023's way).
-import { CELL, RINGS, worldProfile, GEL_COUNT, GEL_D, GEL_GAP, GEL_EDGE, GEL_TRIES, GEL_R, GEL_CLING_S, GEL_RGB, GEL_GLINTS, T } from './config.js';
+import { CELL, RINGS, worldProfile, GEL_COUNT, GEL_D, GEL_GAP, GEL_EDGE, GEL_TRIES, GEL_R, GEL_CLING_S, GEL_RGB, GEL_GLINTS, T,
+  GEL_BEADS, GEL_REGROW_S, GEL_BEAD_TOUCH, GEL_DT_MAX, GEL_BEAD_PX, GEL_BEAD_RGB } from './config.js';
 import { seededStream, vaultSites, needSize, insideBorder } from './world.js';
 
 const DEEP = 2;
@@ -53,9 +54,57 @@ export function makeGel(game, skip) {
   w.gel = new Uint8Array(w.w * w.h);
   sites.forEach((s, id) => {
     s.on = !skip.includes(id);
+    s.spots = beadSpots(w.seed, id, s); // S-87b
     if (s.on) for (const c of s.cells) if (w.cells[c] !== T.BEDROCK && w.cells[c] !== T.SPIRE && w.cells[c] !== T.FACET) { w.cells[c] = T.EMPTY; w.damage[c] = 0; w.gel[c] = id + 1; }
   });
-  return { sites, cling: 0 };
+  return { sites, cling: 0, beads: fullBeads() };
+}
+
+// S-87b Beads (D-273): GEL_BEADS seeded spots a pocket (their own stream per pocket, so one pocket's draw never moves
+// another's). `gel.beads[id]` = [mask of the spots holding a bead, regrow timer]; the save keeps [count, timer] and a load
+// fills the first `count` spots. Same in Drift and Surge; Glitches and hunters ignore beads.
+const FULL = (1 << GEL_BEADS) - 1;
+const fullBeads = () => Array.from({ length: GEL_COUNT }, () => [FULL, 0]);
+const bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n; };
+
+/** The bead spots of site `id` (cell indices, distinct; fewer only if the blob has fewer cells). */
+export function beadSpots(seed, id, site) {
+  const rand = seededStream(seed, 'gelbead' + id), pool = [...site.cells], out = [];
+  while (out.length < GEL_BEADS && pool.length) out.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
+  return out;
+}
+
+/** A save's `gel`: [[count, timer], …] per site, clamped (B-037); anything missing or malformed loads full. */
+export function loadBeads(game, v) {
+  const b = fullBeads();
+  if (Array.isArray(v)) v.slice(0, GEL_COUNT).forEach((e, i) => {
+    if (!Array.isArray(e)) return;
+    const n = Number.isInteger(e[0]) ? Math.min(GEL_BEADS, Math.max(0, e[0])) : GEL_BEADS, t = Number(e[1]);
+    b[i] = [(1 << n) - 1, n < GEL_BEADS && Number.isFinite(t) ? Math.min(GEL_REGROW_S, Math.max(0, t)) : 0];
+  });
+  game.gel.beads = b;
+}
+export const saveBeads = game => game.gel.beads.map(([m, t]) => [bits(m), Math.round(t * 100) / 100]);
+/** Beads held by site `id` now (tests and the HUD read it). */
+export const beadCount = (game, id) => bits(game.gel.beads[id][0]);
+
+/** Regrow (play time, ≤ GEL_DT_MAX a frame) and the core's touch: 1 ▲ into cargo when there is room, else the bead stays. */
+function updateBeads(game, dt) {
+  const g = game.gel, p = game.player, w = game.world, step = Math.min(dt, GEL_DT_MAX);
+  g.sites.forEach((s, id) => {
+    if (!s.on) return;
+    const b = g.beads[id], spots = s.spots;
+    if (b[0] === FULL) b[1] = 0;
+    else if ((b[1] += step) >= GEL_REGROW_S) { b[1] -= GEL_REGROW_S; for (let k = 0; k < spots.length; k++) if (!(b[0] & (1 << k))) { b[0] |= 1 << k; break; } }
+    for (let k = 0; k < spots.length; k++) {
+      if (!(b[0] & (1 << k))) continue;
+      const x = (spots[k] % w.w + 0.5) * CELL, y = (Math.floor(spots[k] / w.w) + 0.5) * CELL;
+      if (Math.hypot(p.x - x, p.y - y) > p.r + GEL_BEAD_TOUCH) continue;
+      if (game.cargoRoom() <= 0) { if (!game.atDeposit()) game.notify('cargo-full'); continue; }
+      b[0] &= ~(1 << k); game.cargo.prism++;
+      game.audio.pickup('prism'); game.burst(x, y, 6, `rgb(${GEL_BEAD_RGB})`, 60);
+    }
+  });
 }
 
 /** Tools only (runBot `gel: 'off'`, as clearBosses): the pockets go back to generated terrain, so a bot gate measured
@@ -73,10 +122,11 @@ export function gelAt(world, px, py) {
   return !!(world.gel && world.inBounds(x, y) && world.gel[y * world.w + x]);
 }
 
-/** Cling: 1 while the core's centre cell is gel, else falls to 0 over GEL_CLING_S. */
+/** Cling: 1 while the core's centre cell is gel, else falls to 0 over GEL_CLING_S; then the beads (S-87b). */
 export function updateGel(game, dt) {
   const g = game.gel, p = game.player;
   g.cling = gelAt(game.world, p.x, p.y) ? 1 : Math.max(0, g.cling - dt / GEL_CLING_S);
+  updateBeads(game, dt); // S-87b
 }
 
 /** Map view legend: a 'gel' entry once a pocket has an explored cell in the window. Every seen cell is offered (≤ 4 × 120;
@@ -93,6 +143,7 @@ const hash = n => { let h = Math.imul(n ^ 0x2545f491, 0x85ebca6b); h = Math.imul
 export function drawGel(r, ctx, left, top, vw, vh) {
   const g = r.game, w = g.world;
   r.gelGlints = 0;
+  if (g.gel) drawBeads(r, ctx, left, top, vw, vh); // S-87b: on every graphics level (they are income)
   if (!g.gel || r.quality >= 2 || (g.settings && g.settings.reducedMotion)) return;
   let n = 0;
   ctx.save(); ctx.strokeStyle = `rgb(${GEL_RGB})`; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
@@ -110,4 +161,25 @@ export function drawGel(r, ctx, left, top, vw, vh) {
   });
   ctx.restore();
   r.gelGlints = n; // tests read the count
+}
+
+/** S-87b: each bead a GEL_BEAD_PX hexagon outline with a slow bob (still under reduced motion). `r.gelBeads` counts them. */
+function drawBeads(r, ctx, left, top, vw, vh) {
+  const g = r.game, w = g.world, still = g.settings && g.settings.reducedMotion;
+  let n = 0;
+  ctx.save(); ctx.strokeStyle = `rgb(${GEL_BEAD_RGB})`; ctx.fillStyle = `rgba(${GEL_BEAD_RGB}, 0.25)`; ctx.lineWidth = 1.5;
+  g.gel.sites.forEach((s, id) => {
+    if (!s.on) return;
+    const m = g.gel.beads[id][0];
+    s.spots.forEach((c, k) => {
+      if (!(m & (1 << k))) return;
+      const x = (c % w.w + 0.5) * CELL, y = (Math.floor(c / w.w) + 0.5) * CELL + (still ? 0 : Math.sin(r.time * 1.6 + k * 1.7 + id) * 2);
+      if (x < left - 8 || y < top - 8 || x > left + vw + 8 || y > top + vh + 8) return;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; ctx.lineTo(x + Math.cos(a) * GEL_BEAD_PX, y + Math.sin(a) * GEL_BEAD_PX); }
+      ctx.closePath(); ctx.fill(); ctx.stroke(); n++;
+    });
+  });
+  ctx.restore();
+  r.gelBeads = n;
 }
