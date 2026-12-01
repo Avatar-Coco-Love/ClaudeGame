@@ -48,3 +48,16 @@ alternatives). D-281 on.
   runs one site on the line the filter avoids. S-88a's `site()` excluded the ring line, so B-136 shipped green.
 - Seen, not fixed: a boss lair new to a save refunds a Geode but not its grown cells as loose ore. Unreachable today
   (Geode saves are format 33, which already has lairs); logged in `04-Roadmap-4.md`.
+
+## D-284 — S-88b as built: a deposit arms the toast, the mark dims empty, the Guide gets a Craft group (Build 235)
+- **Toast:** a deposit (hold empties, `game.js` → `armGeodes`) arms every placed Geode; its next growth toasts
+  "Geode grew ◆ / ▲" if none did in the last `GEODE_TOAST_S` 60 s of play (`game.geodeToastAgo`, unsaved: a reload
+  may toast once sooner). Rejected: toasting every growth (3 Geodes = one every 13 s), a wall-clock limit (hidden
+  page time would count).
+- **Mark:** filled hexagon r 3 in `MATERIAL[kind].edge`, alpha 0.5 with nothing grown, 1 with ≥ 1 (the spec's
+  "brighter"). Drawn after the Decoys, before Anomalies. Rejected: a size change (r 3 is already the Spire's size).
+- **Guide:** the cards are one per HUD button (D-254), so the Geode card sits in a new "Craft" group below them
+  (`CRAFT_CARDS`), unlocked by `lumen` (held or banked: the S-10 rule). Rejected: a ninth HUD-button card (no button).
+- **Legend gap 9 → 7 px** (supersedes D-271's 12 → 9 line): 16 kinds made 5 portrait lines at 320 with Large text;
+  7 px keeps 4 (8 px fits with no slack). `mapview.cjs` now counts `LEGEND.length`, not a pinned 15.
+- **Chime** `audio.geode()`: sines 659 + 880 Hz, vol 0.045: peak −36 dBFS vs the pickup tick's −28, 0 % > 2 kHz.

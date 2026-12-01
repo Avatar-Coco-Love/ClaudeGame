@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.16.175';
+export const VERSION = '1.16.176';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -426,6 +426,7 @@ export const WARD_RGB = '190, 255, 120'; // lime: the Ward's ring, ticks, shot a
 // S-88a (D-280, D-281) Geode (geode.js): crafted for GEODE_COST, GEODE_STOCK carried, GEODE_MAX placed, on open Hearth / Veil / Deep floor
 // ≥ GEODE_GAP cells apart. It grows one ROCK neighbour into its ring's ore every growS (the ore's mean worth / GEODE_RATE a minute), ≤ GEODE_HOLD standing.
 export const GEODE_COST = { lumen: 2, prism: 4, shard: 20 }, GEODE_STOCK = 2, GEODE_MAX = 3, GEODE_GAP = 4, GEODE_PICK_R = 1.5, GEODE_RATE = 3, GEODE_HOLD = 8;
+export const GEODE_TOAST_S = 60; // S-88b: at most one "Geode grew" toast a minute of play
 // S-77a (D-208, D-212) Decoy (decoy.js): DECOY_STOCK carried, DECOY_MAX placed, on open floor outside the Nexus disc; S-77b2
 // (D-218): no craft price, the Nexus Lure level refills the stock at every deposit. A hunter not fleeing within DECOY_R cells
 // of one with a clear line steers to it; within DECOY_NEAR cells it circles it (DECOY_ORBIT cells out), never touching the

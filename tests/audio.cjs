@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -125,6 +125,9 @@ async function browserChecks(browser, url, check, errors) {
   check('Kiln vent tell swell: peak ≤ -28 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (audit 109)', vt && vt.peakDb <= -28 && vt.above2k < 1 && vt.loudS <= 0.5, JSON.stringify(vt));
   const rt = await pg.evaluate(renderSfx, ['a.rippleTell()', 1.5]); // S-87c: a Ripple's tell (no hunter cue exists, so the vent tell's ceiling)
   check('Ripple tell swell: peak ≤ -28 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-87c)', rt.peakDb <= -28 && rt.peakDb > -60 && rt.above2k < 1 && rt.loudS <= 0.5, JSON.stringify(rt));
+  const ge = shots['geode()'], pk = shots["pickup('prism')"]; // S-88b: a Geode grew (every 40–90 s per Geode), under the pickup ceiling
+  check('Geode growth chime: two soft notes, peak under the pickup tick, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-88b)',
+    ge && ge.peakDb > -60 && ge.peakDb < pk.peakDb && ge.above2k < 1 && ge.loudS <= 0.5, JSON.stringify({ ge, pk }));
   const cr = shots['crunch()']; // S-53c: the Burrower bite crunch, a short low noise burst
   check('Burrower bite crunch: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.3 s (S-53c)', cr && cr.peakDb <= -24 && cr.peakDb > -60 && cr.above2k < 1 && cr.loudS <= 0.3, JSON.stringify(cr));
   const ro = shots['riftOpen()'], rc = shots['riftClose()']; // S-57b: once per rift (every 4–6 min), soft sines like the Anomaly set

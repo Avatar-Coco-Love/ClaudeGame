@@ -19,13 +19,15 @@ async function nodeChecks(check) {
 }
 
 const read = pg => pg.evaluate(() => {
-  const g = document.getElementById('guide'), cards = [...g.querySelectorAll('.guide-card')];
+  const g = document.getElementById('guide'), lists = g.querySelectorAll('.guide-list'), cards = lists[0] ? [...lists[0].querySelectorAll('.guide-card')] : [];
+  const craft = lists[1] ? [...lists[1].querySelectorAll('.guide-card')] : []; // S-88b: the Craft group
   return { open: !g.classList.contains('hidden'), ids: cards.map(c => c.dataset.card),
     locked: cards.filter(c => c.classList.contains('locked')).map(c => c.dataset.card),
     later: cards.filter(c => c.querySelector('small').textContent === 'Unlocks later').map(c => c.dataset.card),
     keys: Object.fromEntries([...g.querySelectorAll('kbd')].map(k => [k.dataset.guideKey, k.textContent])),
     ores: [...g.querySelectorAll('.g-ore')].map(o => o.dataset.ore), modes: g.querySelectorAll('.g-mode').length,
-    focus: document.activeElement && document.activeElement.id };
+    focus: document.activeElement && document.activeElement.id,
+    craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
 });
 
 async function browserChecks(browser, url, check, errors, shot) {
@@ -43,6 +45,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
+  check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));
   check('S-81 Guide: keys shown on desktop (map N, scan F, Core Matrix E)', a.keys.map === 'N' && a.keys.scan === 'F' && a.keys.matrix === 'E', JSON.stringify(a.keys));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   const b = await read(pg);
@@ -55,6 +58,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   const c = await read(pg);
   check('S-81 Guide opens from ≡: unlocked buttons lit, a rebind shows (scan G), ● once held',
     c.open && !c.locked.includes('scan') && !c.locked.includes('beamMode') && c.locked.includes('echo') && c.keys.scan === 'G' && c.ores.includes('lumen'), JSON.stringify(c));
+  check('S-88b Guide: the Geode card lights once ● is held', c.craft.join() === 'geode:lit', JSON.stringify(c.craft));
   await pg.click('#guide-close'); await pg.waitForTimeout(100);
   check('S-81 Guide: ✕ closes', !(await read(pg)).open);
   await pg.close();

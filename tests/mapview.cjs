@@ -90,7 +90,7 @@ async function legendChecks(browser, url, check, errors, shot) {
   for (const [w, h] of [[320, 568], [568, 320]]) for (const large of [false, true]) {
     await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(100);
     const r = await pg.evaluate(async large => {
-      const { allKinds } = await import('./src/maplegend.js'), L = window.__lumen;
+      const { allKinds, LEGEND } = await import('./src/maplegend.js'), L = window.__lumen;
       document.documentElement.classList.toggle('text-large', large);
       L.mapView.close(); L.mapView.show(); L.mapView.buildLegend(allKinds());
       const m = document.getElementById('bigmap').getBoundingClientRect(), es = [...document.querySelectorAll('.maplegend .lg')].map(e => e.getBoundingClientRect());
@@ -99,13 +99,13 @@ async function legendChecks(browser, url, check, errors, shot) {
       const clear = es.every(e => !hit(e, m)), apart = es.every((e, i) => es.every((f, j) => i === j || !hit(e, f)));
       const close = document.querySelector('#mapview small').getBoundingClientRect(), smallOk = close.bottom <= innerHeight && es.every(e => !hit(e, close));
       const lines = new Set(es.map(e => Math.round(e.top))).size, se = document.scrollingElement;
-      return { n: es.length, on, clear, apart, smallOk, lines, scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight };
+      return { n: es.length, want: LEGEND.length, on, clear, apart, smallOk, lines, scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight };
     }, large);
-    const ok = r.n === 15 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= 4);
+    const ok = r.n === r.want && r.want >= 16 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= 4);
     fit.push(ok ? '' : `${w}x${h}${large ? 'L' : ''} ${JSON.stringify(r)}`);
     if (shot && !large) await pg.screenshot({ path: shot.replace(/(\.png)?$/, `-legend-${w}x${h}.png`) });
   }
-  check('S-76 legend: all 15 kinds at 320×568 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 4 lines',
+  check('S-76 legend: all kinds (16 with S-88b Geode; column gap 7 px) at 320×568 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 4 lines',
     fit.every(f => !f), fit.filter(Boolean).join(' | '));
   await pg.close();
 }
