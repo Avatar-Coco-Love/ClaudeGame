@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-11-30_ · **Session counter: 221** · **Version: v1.15.162**
-**Scope (D-119, `01`):** M1–M20 ✅ (v1.0 = M5 … v1.15 = M20 Weave; milestones in `04`). Balance: S-86 built (D-269). Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
+_Last updated: 2026-12-01_ · **Session counter: 222** · **Version: v1.15.163**
+**Scope (D-119, `01`):** M1–M20 ✅ (v1.0 = M5 … v1.15 = M20 Weave; milestones in `04`). Balance: S-86 built (D-269). M21 Gel next (D-270). Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -43,5 +43,5 @@ _Last updated: 2026-11-30_ · **Session counter: 221** · **Version: v1.15.162**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Design 222: play-test Surge in the Shoal / Kiln (D-269); spec the next 3–5 build items in `07` (none queued).
-Build 221: S-86, the band gates at 32 seeds (D-269).
+Build 223: S-87a Gel pockets: drag, beam / light × 0.6, `gelSkip` save (`07-Build-Specs-28.md`, D-270).
+Design 222: Kiln Surge hull loss is mostly Glitches now.

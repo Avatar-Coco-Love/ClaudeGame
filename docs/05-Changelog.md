@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.163 — 2026-12-01
+- No change in play. Design notes: the next milestone is the **Gel**, glowing pockets in the Deep you push through,
+  with beads that grow back and a creature seen only by its ripples (an ambush in Surge, a chase in Drift).
+
 ## v1.15.162 — 2026-11-30
 - Changed: in **Surge**, hunters (Tracers and Pincer pairs) hit softer past the Deep: 4 less in the Shoal, 8 less in
   the Kiln. The far rings were costing Surge players about half again what Drift players paid; now the two match.
