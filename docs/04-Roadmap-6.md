@@ -56,7 +56,7 @@ Debt lives in `04-Roadmap-4.md`.
 - Cut (D-270): gel in the Shoal / Kiln, foes slowed, gel upgrades, a new currency, a cuttable gel.
 
 ## M22 — The Geode: ore you grow in rock you choose (D-280, `07-Build-Specs-30.md`) → v1.17
-- **S-88a** craft (● 2 ▲ 4 ◆ 20), place (Hearth / Veil / Deep, ≤ 3), grow 1 ROCK neighbour into the ring's ore at
+- ~~**S-88a**~~ (Build 233, D-282) craft (● 2 ▲ 4 ◆ 20), place (Hearth / Veil / Deep, ≤ 3), grow 1 ROCK neighbour into the ring's ore at
   3 worth / min (Crystal 40 s, Prism 90 s; ≤ 8 standing), mined cells re-crust to ROCK and regrow, save (format + 1). D-281.
 - **S-88b** map mark, legend row, Guide card, growth toast and chime (`audio.cjs` row).
 - **S-88c** `geoderun` gate: Drift / Surge 0.8–1.25, share ≤ 20 % of banked worth, pay back (grown) ≤ 15 min; M22 ✅.

@@ -70,3 +70,13 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
   the Ward. Colour grid (L ≥ 70, 4 visions): nothing clears 25 ΔE from the placed items.
 - Fixed in `07-Build-Specs-30.md` (D-281): re-crust to ROCK, `GEODE_RATE` 3 worth / min (Crystal 40 s, Prism 90 s),
   cost ● 2 ▲ 4 ◆ 20, pay back on grown worth, a per-growth seeded stream, ore colour + `⬢`. Q-058 settled no.
+
+
+## Session 233 — Build: S-88a, the Geode (v1.16.174, D-282)
+- New `geode.js` (craft, place, grow, re-crust, save, draw); wired through `craft.js`, `game.js`, `main.js` (Craft
+  row, button, hint, toasts), `render.js`, `weave.js` (no lay on a Geode), `boss.js` (lair refund). Format 33.
+- `tests/geode.cjs` (11 node + 1 browser, in smoke): cost / caps, 4 refusals, ROCK-only growth, 40 s / 90 s periods,
+  Drift = Surge, mine → ROCK unbroken → regrow, save + load at the edge, no wall-clock catch-up, pickup, old save, junk.
+- Observed: the first test assumed 3 growths in 3 × 90 s of 1/60 frames; float sums give 2 (the edge the spec asked
+  for). 390×844 frame: the cyan hexagon reads in its rock pocket beside 3 grown Crystals; small but plain.
+- No sound or map mark yet (S-88b).

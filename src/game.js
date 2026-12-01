@@ -1,6 +1,6 @@
 // Simulation: the core (player), beam, pickups, deposit, particles. Glitches: glitch.js; grid movement: body.js.
 // State flow mirrors the old movement lab lesson: intent -> target velocity -> collision-resolved realized velocity.
-import { WORLD_SIZE_NEW, CELL, NEXUS_RADIUS, NEXUS_HEAL, GLITCH_FIRST_SPAWN_S, HITSTOP_S, HITSTOP_GAP_S, PICKUP_CAP, CORE_RING_S, NEXUS_FLASH_S, MATERIAL, RINGS, UPGRADES, NEXUS_UPGRADES, matrixCost, T, VAULT_LOOT, KINDS, emptyKinds, RESOURCE, BEAM_MODES, BEACON_STOCK, RELAY_STOCK, HEATSINK_STOCK, WARD_STOCK, DECOY_STOCK, RELAY_STREAK_PX,
+import { WORLD_SIZE_NEW, CELL, NEXUS_RADIUS, NEXUS_HEAL, GLITCH_FIRST_SPAWN_S, HITSTOP_S, HITSTOP_GAP_S, PICKUP_CAP, CORE_RING_S, NEXUS_FLASH_S, MATERIAL, RINGS, UPGRADES, NEXUS_UPGRADES, matrixCost, T, VAULT_LOOT, KINDS, emptyKinds, RESOURCE, BEAM_MODES, BEACON_STOCK, RELAY_STOCK, HEATSINK_STOCK, WARD_STOCK, DECOY_STOCK, GEODE_STOCK, RELAY_STREAK_PX,
   PLAYER_ACCEL, PLAYER_R, PARTICLE_CAP, CORE_REVEAL, SPAWN_OFFSET, ATTRACT_PULL, PICKUP_SETTLE_S, DEPOSIT_TICK_S, HURT_INVULN_S, HURT_KNOCKBACK,
   RESPAWN_INVULN_S, RESPAWN_CLEAR_PX, NEXUS_HUES, LIGHT_RADIUS, GEL_ACCEL, GEL_SPEED, GEL_BEAM, GEL_LIGHT, GEL_PICKUP } from './config.js';
 import { World, packBits, unpackBits, seededStream } from './world.js';
@@ -28,6 +28,7 @@ import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
 import { loadDecoys, updateDecoys, refillDecoys } from './decoy.js';
+import { loadGeodes, updateGeodes, saveGeodes, recrust } from './geode.js';
 import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
@@ -78,11 +79,12 @@ export class Game {
     this.stats = { mined: 0, glitches: 0, time: 0, upgrades: 0, lumen: 0, tide: 0, calx: 0, kinds: 0, rifts: 0 }; // lumen / tide / calx: ever picked up (the HUD shows a chip after the first)
     this.research = {};      // S-11: one-time unlocks, e.g. { scanner: true }
     this.scan = emptyScan(); // S-11: the live ping (never saved)
-    this.craft = { beacon: 0, relay: 0, sink: 0, ward: 0, decoy: 0, last: 'beacon' }; // S-16, S-22: crafted, not yet placed; `last` = what B / ✦ places
+    this.craft = { beacon: 0, relay: 0, sink: 0, ward: 0, decoy: 0, geode: 0, last: 'beacon' }; // S-16, S-22: crafted, not yet placed; `last` = what B / ✦ places
     this.beacons = [];          // S-16: placed, [{ i, x, y, r }] (craft.js); also the Renderer's lightSets[0] (light.js)
     this.sinks = [];            // S-51: placed Heat Sinks, [{ i, x, y }] (heatsink.js)
     this.wards = [];            // S-56: placed Wards, [{ i, x, y, t, shot }] (ward.js)
     this.decoys = [];           // S-77a: placed Decoys, [{ i, x, y, hold }] (decoy.js)
+    this.geodes = []; this.geodeLoose = []; this.world.listeners.push((x, y) => recrust(this, x, y)); // S-88a (geode.js)
     this.relays = [];           // S-22: placed, [{ i, x, y, r, glow }]; the Renderer's lightSets[1]
     this.placeResult = null;    // S-16: last placement outcome, read by the HUD toast
     this.player = {
@@ -277,6 +279,7 @@ export class Game {
     updateDecoys(this, dt); // S-77a: a held Decoy's clock, before the hunters steer
     updateHunters(this, dt); // S-72: both modes, after the beam (a kill this frame pays first)
     updateEcho(this, dt); // S-42: after the beam, so it knows whether the core is mining
+    updateGeodes(this, dt); // S-88a: after every beam, before the pickups move (a re-crusted cell's yield is lifted out)
     this.updatePickups(dt);
     this.updateDeposit(dt);
     updateAnomalies(this, dt); // S-35: after the deposit, so a buff taken this frame is never ended by it
@@ -509,7 +512,7 @@ export class Game {
   toSave() {
     return {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, mode: this.mode,
-      bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), stats: { ...this.stats },
+      bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
       broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), // S-87b: [count, timer] a pocket
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
@@ -551,6 +554,7 @@ export class Game {
     loadWards(this, s.wards);
     this.craft.decoy = Math.min(DECOY_STOCK, Math.max(0, Math.floor(Number(s.craft && s.craft.decoy)) || 0)); // S-77a
     loadDecoys(this, s.decoys);
+    this.craft.geode = Math.min(GEODE_STOCK, Math.max(0, Math.floor(Number(s.craft && s.craft.geode)) || 0)); loadGeodes(this, s.geodes, s.geodeLoose); // S-88a
     loadAnomalies(this, s.anomalies, s.buffs); // S-35
     loadBeads(this, s.gel); // S-87b
     this.echoOrder = validOrder(s.echoOrder); // S-43: anything else loads as Gather (B-037)

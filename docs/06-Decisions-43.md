@@ -24,3 +24,15 @@ alternatives). D-281 on.
   Decoy's `◈` the two read alike (screenshot). Rejected: a dark blue that passes (unreadable on the dark field).
 - **Q-058 settled no:** no foe drains a Geode, in either mode (one rule, D-152; a Surge-only cost breaks the parity gate).
   The growth pulse and S-88b's toast answer "reads as idle", not a defence face.
+
+## D-282 — S-88a as built: re-crust by a world listener, yield lifted out, a lifted Geode's cells kept (Build 233)
+- **Re-crust at once:** `geode.js` `recrust` is a world listener: a grown cell that breaks is ROCK again inside the
+  same `destroy` (broken bit cleared), so no creature or core ever stands in it. Its yield (spawned at the cell centre
+  just after) is moved onto the Geode's own open cell by `updateGeodes`, which runs after every beam and before the
+  pickups move. Rejected: re-crust in the frame update (a frame of open floor a hunter can step into), spawning the
+  yield elsewhere (`onCellBroken` would need a Geode branch in `game.js`, 567 lines).
+- **A lifted Geode's grown cells stay** (as the spec says) and are saved as `geodeLoose` (ordinary ore, never
+  re-crust); without it a reload turned them back into rock. Rejected: reverting them to ROCK on pickup (takes ore
+  the player grew).
+- Refusal keys `gap` / `ring` / `gel`, their toasts in `geode.js` (`GEODE_TOAST`), so `main.js` (568) grows 3 lines.
+- A boss lair new to a save refunds a Geode in it at `GEODE_COST` like the other crafts.
