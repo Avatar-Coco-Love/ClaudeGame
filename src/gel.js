@@ -79,10 +79,11 @@ export function updateGel(game, dt) {
   g.cling = gelAt(game.world, p.x, p.y) ? 1 : Math.max(0, g.cling - dt / GEL_CLING_S);
 }
 
-/** Map view legend: a 'gel' entry once a pocket has an explored cell in the window. */
+/** Map view legend: a 'gel' entry once a pocket has an explored cell in the window. Every seen cell is offered (≤ 4 × 120;
+ *  `note` drops those outside the window): B-133, the first seen cell alone missed a window over the pocket's lower part. */
 export function noteGel(game, note) {
   const w = game.world;
-  game.gel.sites.forEach(s => { if (!s.on) return; const c = s.cells.find(i => w.explored[i]); if (c !== undefined) note('gel', (c % w.w + 0.5) * CELL, (Math.floor(c / w.w) + 0.5) * CELL); });
+  for (const s of game.gel.sites) if (s.on) for (const c of s.cells) if (w.explored[c]) note('gel', (c % w.w + 0.5) * CELL, (Math.floor(c / w.w) + 0.5) * CELL);
 }
 
 const hash = n => { let h = Math.imul(n ^ 0x2545f491, 0x85ebca6b); h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };

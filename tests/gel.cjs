@@ -11,7 +11,7 @@ const quiet = new Proxy({}, { get: () => () => {} });
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { World, vaultSites, packBits } = await import('../src/world.js');
-  const { gelSites, clearGel } = await import('../src/gel.js');
+  const { gelSites, clearGel, noteGel } = await import('../src/gel.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
   const { CELL, T, GEL_GAP, GEL_COUNT, GEL_CLING_S, PICKUP_SETTLE_S } = await import('../src/config.js');
   const make = (mode = 'drift', seed = 4242, size) => new Game({ seed, mode, audio: quiet, ...(size ? { size } : {}) });
@@ -83,6 +83,13 @@ async function nodeChecks(check) {
     const slow = drift(true), fast = drift(false);
     check('S-87a gel: core light × 0.6 in gel; a mode switch keeps cling, a respawn clears it; a pickup in gel moves at half',
       Math.abs(light - 0.6 * 260) < 1e-9 && kept === 1 && cleared === 0 && Math.abs(slow / fast - 0.5) < 0.01, `light ${light}, kept ${kept}, cleared ${cleared}, pickup step ${slow.toFixed(3)} vs ${fast.toFixed(3)}; y0 ${y0}`);
+  }
+  // B-133 (audit 224): the legend noted only a pocket's first seen cell, so a map window over its lower half had no Gel row.
+  {
+    const g = make('drift', 4242, 256), w = g.world, q = g.gel.sites[0], cut = (q.y + 1) * CELL, got = [];
+    for (const c of q.cells) w.explored[c] = 1;
+    noteGel(g, (k, x, y) => { if (y >= cut) got.push(k); }); // a window whose top edge crosses the pocket
+    check('S-87a gel legend: a map window over only the lower half of a seen pocket still lists Gel (B-133)', got.includes('gel'), `noted ${got.length}`);
   }
   // Tools: clearGel puts every pocket back to generated terrain (runBot's default, D-271), so older bot gates keep their numbers.
   {

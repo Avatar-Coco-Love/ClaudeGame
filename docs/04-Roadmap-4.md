@@ -19,3 +19,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   B-129 a spend ate the HUD "+n"; the reach gate reads 32 seeds, D-261). Open: none new.
 - **Audit 219 leftovers** (sweep in-session: `mapgesture.js`, `guide.js`; fixed: B-131 trackpad wheel zoom, D-267).
   Watch: a Mac mouse with small notch deltas now zooms less than × 2 per notch; change only if a play-test minds.
+- **Audit 224 leftovers** (sweep in-session: `gel.js`, the S-87a hooks, S-86; fixed: B-133 the gel legend row, D-272).
+  Audit 219's Mac-mouse wheel watch carried once (close at 229 if quiet). Open: none new.
