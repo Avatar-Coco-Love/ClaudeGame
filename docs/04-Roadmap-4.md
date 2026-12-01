@@ -17,7 +17,7 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   a hunter's own re-hits, B-125 `--seed=k` means / verdict off one seed, D-249). Open: none new.
 - **Audit 214 leftovers** (sweep in-session: `hudcard.js`, the facets switch, `huntstat` floor / power, Q-055; fixed:
   B-129 a spend ate the HUD "+n"; the reach gate reads 32 seeds, D-261). Open: none new.
-- **Audit 219 leftovers** (sweep in-session: `mapgesture.js`, `guide.js`; fixed: B-131 trackpad wheel zoom, D-267).
-  Watch: a Mac mouse with small notch deltas now zooms less than × 2 per notch; change only if a play-test minds.
 - **Audit 224 leftovers** (sweep in-session: `gel.js`, the S-87a hooks, S-86; fixed: B-133 the gel legend row, D-272).
   Audit 219's Mac-mouse wheel watch carried once (close at 229 if quiet). Open: none new.
+- **Audit 229 leftovers** (sweep in-session: `ripple.js`, `gel.js` beads; fixed: B-135 a Ripple killed as the core
+  falls, D-277). Audit 219's Mac-mouse wheel watch closed (carried once, quiet), archived. Open: none new.

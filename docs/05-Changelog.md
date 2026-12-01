@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.170 — 2026-12-01
+- Fix: a Ripple you finish off in the same instant your core falls or you switch modes now still pays out
+  (its pocket refills and it drops 3 ▲) instead of diving and lunging again with no health left.
+
 ## v1.15.169 — 2026-12-01
 - Fix: the Ripple now takes beam hits even when it surfaces right on top of your core.
 - The Ripple's wounds last between surfacings (until it returns after 5 minutes), so even a starting beam

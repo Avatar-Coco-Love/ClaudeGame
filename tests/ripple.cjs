@@ -98,6 +98,21 @@ async function nodeChecks(check) {
     check('S-87c2 Ripple: the Echo on Defend shoots a surfaced, wounded Ripple', g.echo.shots > shots && rp.hp < 3, JSON.stringify({ shots: g.echo.shots - shots, hp: rp.hp }));
   }
 
+  // B-135: a Ripple brought to hp 0 this frame (by the Echo, after its own pass) and then a mode switch or a death
+  // before its next pass still pays the kill (it used to dive at hp 0 and lunge again as a dead foe).
+  {
+    const rows = ['mode', 'death'].map(how => {
+      const g = make('surge'), rp = g.gel.ripples[0];
+      drain(g); for (let i = 0; i < 5; i++) frame(g);
+      Object.assign(rp, { state: 'up', t: 2, hp: 0 });
+      const pz = prisms(g);
+      if (how === 'mode') g.setMode('drift'); else g.destabilize();
+      return { how, state: rp.state, kills: rp.kills, beads: beadCount(g, 0), prisms: prisms(g) - pz };
+    });
+    check('B-135 Ripple: killed this frame, then a mode switch or a death before its pass → the kill still pays (gone, pocket full, +3 ▲)',
+      rows.every(r => r.state === 'gone' && r.kills === 1 && r.beads === GEL_BEADS && r.prisms === RIPPLE_PRISMS), JSON.stringify(rows));
+  }
+
   // Back after 300 s of play (a 600 s gap counts 0.1 s); a save keeps the timer; an old-format save loads it home.
   {
     const g = drift.g, rp = g.gel.ripples[0];

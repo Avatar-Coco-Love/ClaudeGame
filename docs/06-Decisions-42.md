@@ -34,3 +34,13 @@ alternatives). D-274 on.
   not the fight's, and Drift ignores hp (a tag pays the same). `GEL_BEAD_PX` 6.
 - Rejected: reset hp on a core death (a weak core that dies mid-fight would start over, the exact wall S-87c2 removes);
   save hp (spec: unsaved; a load is a clean slate like the return).
+
+## D-277 — Audit 229: a Ripple at hp 0 pays on a reset; a kept value is tested at its edge through every reset
+- B-135: `resetRipples` (a core death, a mode switch) pays the kill for a Ripple already at hp 0 (the beam or the
+  Echo killed it this frame before its own pass) instead of diving it. Supersedes D-276's "keeps its hp" for hp ≤ 0
+  only; a wounded Ripple (hp > 0) still dives and keeps its wound.
+- Rule (workflow review): when a value now survives a reset (S-87c2's wound), a test drives the reset with the value
+  at its edge (hp 0, an empty hold, a full bar), not only mid-range.
+- Rejected: pay on its next Surge pass, any state (a dead Ripple would still lunge and hurt first in a later
+  surfacing); reset hp to full at hp 0 (the earned kill lost: the wall S-87c2 removed); drop the Echo shot after
+  `updateRipples` (the order is shared by every creature; the gap is the reset, not the order).

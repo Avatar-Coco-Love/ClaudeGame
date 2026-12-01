@@ -26,3 +26,18 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
   5 times at hp 5). Noted: my first on-core test put the core 3 px *past* the centre (t0 = −15 < −NOSE), outside the
   fix's window by design; the window is "centre between the core's centre and its nose".
 - Screenshot 390×844 (`GEL_SHOT`, viewed): 6 px beads read as hexagons beside the rings; bead counts unchanged.
+
+## Session 229 — Audit: B-135 a Ripple killed as the core falls, 09 archive (v1.15.170, D-277)
+- No subagent tool: sweep in-session, newest code first (D-232): `ripple.js` (route / follow / lunge edge, the reset
+  path, the reward, draw culling), `gel.js` S-87b beads (regrow, touch, save clamp), the frame order around
+  `updateRipples`. No open debt carried twice (D-144).
+- **B-135** (fixed): the Echo (after `updateRipples`) or the beam brought a Ripple to hp 0, then a Glitch / boss / Burrower
+  hit killed the core (or the mode switched) before its pass: `resetRipples` dived it at hp 0 (S-87c2 keeps hp), so
+  the kill never paid and it lunged again as a dead foe. Now it pays there. New `ripple.cjs` row (mode switch + death)
+  fails on v1.15.169 (state under, kills 0, beads 0), passes after.
+- Checked, no bug: a route from a cell under it with no gel path returns [] and re-rolls; a lunge never leaves its
+  gel; D-271…D-276 numbers match `config.js`. Noted: a pocket with < 6 cells would keep a bead timer running (none seen).
+- Closed audit 219's Mac-mouse wheel watch (carried once, quiet). Archived 09 sessions 219–223 word for word
+  (`archive/2026-12-01-09-sessions-219-223.md`); 05 at 6 KB, kept.
+- Workflow review: too little: S-87c2 made hp outlive a reset and tested the reset only with a wound mid-range. Too
+  much: none seen. Rule (D-277): a value that survives a reset is tested through it at its edge.
