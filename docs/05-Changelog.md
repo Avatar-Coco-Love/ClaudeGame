@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.16.171 — 2026-12-01
+- Milestone M21, the Gel, is complete: the pockets were play-tested by a bot over 32 worlds × 15 minutes, and
+  gathering beads and taking the Ripple pays the same in Drift and Surge (within 2 %). Nothing changes on screen.
+
 ## v1.15.170 — 2026-12-01
 - Fix: a Ripple you finish off in the same instant your core falls or you switch modes now still pays out
   (its pocket refills and it drops 3 ▲) instead of diving and lunging again with no health left.

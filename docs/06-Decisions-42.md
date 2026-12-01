@@ -44,3 +44,16 @@ alternatives). D-274 on.
 - Rejected: pay on its next Surge pass, any state (a dead Ripple would still lunge and hurt first in a later
   surfacing); reset hp to full at hp 0 (the earned kill lost: the wall S-87c2 removed); drop the Echo shot after
   `updateRipples` (the order is shared by every creature; the gap is the reset, not the order).
+
+## D-278 — S-87d as built: the Gel gate passes at 32 seeds, M21 closes → v1.16 (Build 230)
+- `tools/gelrun.mjs` (runBot route `hook`: the caller's `brain(api)` steps with the driver's parts; the Surge retreat
+  stays the bot's). Mid build, hunters / Glitches / weather on, Anomalies off. A Ripple not taken 40 s into a visit is
+  left 90 s. ▲ from gel = beads touched + 3 a take. Interval: `bandInterval` with on = 1, off = 1 + ▲ a seed (its pooled
+  cost is then Σ ▲ / n, so the ratio is Drift / Surge).
+- 32 seeds × 15 min: Drift 9.35 / Surge 9.17 ▲/min, ratio 1.019 (interval 1.01–1.03); Ripple taken 90 % / 89 % of
+  visits; deaths in gel 0 / 0; crossing × 2.62 the open time. No knob moved. Smoke reads it on a spare core
+  (`gates.cjs`, ~3 min, `ripple.cjs`). Deaths rule: neither mode's > 2 × the other's; both ≤ 1 passes (noise).
+- `--start` (report): 1.196, taken 41 % / 35 %, Surge 105 deaths in gel: beam 0 pays less in Surge; Design weighs it.
+- Nothing is specced after M21 (no Debt open): session 231 runs as a Design pass (pick M22, spec it), not an empty Build.
+- Rejected: a cached report (the run fits a spare core); gating the start row (the spec gates the mid build); a
+  copy of the driver in gelrun (two bots drift apart).

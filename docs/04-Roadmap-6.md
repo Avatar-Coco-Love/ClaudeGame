@@ -45,11 +45,13 @@ Debt lives in `04-Roadmap-4.md`.
   Suspended crystals gathered by moving through (the first income not mined), one creature seen only by its ripples
   (a Surge ambush, a Drift tracking puzzle, same reward). Must cost and pay for real, unlike the cut Current Anchor (D-134).
 
-## M21 — The Gel: four Deep pockets you push through (D-270, `07-Build-Specs-28.md`) → v1.16
+## M21 ✅ — The Gel: four Deep pockets you push through (D-270, `07-Build-Specs-28.md`) → v1.16
 - ~~**S-87a** pockets: drag + cling (realized only), beam range and light × 0.6, look, map legend, `gelSkip` save.~~ Built 223 (D-271).
 - ~~**S-87b** beads: 6 a pocket, 1 ▲ by touch, regrow 1 / 120 s of play, saved counts.~~ Built 225 (D-273).
 - ~~**S-87c** the Ripple: Surge ambush, Drift tracking, same reward (refill + 3 ▲), back after 300 s.~~ Built 226 (D-274).
 - ~~**S-87c2** a Ripple on the core is beamable (B-134), its wounds last between surfacings (beam 0 can win), beads 6 px.~~
   Built 228 (D-276).
-- **S-87d** `gelrun` gate: gel ▲ / min Drift / Surge 0.8–1.25 at 32 seeds; M21 ✅.
+- ~~**S-87d** `gelrun` gate: gel ▲ / min Drift / Surge 0.8–1.25 at 32 seeds; M21 ✅.~~ Built 230 (D-278): 1.019, M21 ✅.
+- Next: a Design session picks M22 (owner ideas or a new Q). Watch: `gelrun --start` (beam 0) Surge dies in gel 105×
+  in 32 runs, Ripple taken 35 % / 41 % of visits (report, not gated; Design weighs it).
 - Cut (D-270): gel in the Shoal / Kiln, foes slowed, gel upgrades, a new currency, a cuttable gel.

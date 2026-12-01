@@ -2,7 +2,7 @@
 // (16 damage), surfaced and beamable (the beam kills it; the Echo's foe list has it, a Ward's never); Drift: flee to the far
 // side, surface, a touch tags it, never a hit. Both pay the same: the pocket full + 3 ▲. Gone 300 s of play (a long gap
 // grows nothing); never off its pocket's gel over 600 s of wander (8 seeds); a death mid-lunge sends it under; a save keeps
-// its timer and an old-format save loads every Ripple home. Usage: node tests/ripple.cjs
+// its timer and an old-format save loads every Ripple home. S-87d: the Gel gate line (gelrun.mjs). Usage: node tests/ripple.cjs
 const quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
@@ -151,6 +151,15 @@ async function nodeChecks(check) {
     for (let t = 0; t < 3 && !died; t += 1 / 60) { frame(g); died = Math.hypot(g.player.x - g.nexus.x, g.player.y - g.nexus.y) < 4 * CELL; }
     check('S-87c Ripple: a death mid-lunge respawns the core at the Nexus and sends the Ripple under (cooling), no lunge in flight',
       died && rp.state === 'under' && rp.cool > 0 && rp.lunges === 1, JSON.stringify({ died, state: rp.state, cool: rp.cool, lunges: rp.lunges }));
+  }
+
+  // S-87d (D-278): the Gel gate, on a spare core (gates.cjs). 32 seeds × 15 min a mode, the mid build, hunters on.
+  {
+    const out = await require('./gates.cjs').run('gelrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-87d Gel gate: Drift / Surge ▲/min from gel in 0.8–1.25 (90 % interval meets it), Ripple taken ≥ 50 % of visits each mode, deaths in gel within 2× (gelrun.mjs, 32 seeds × 15 min)',
+      /gate: gel PASS \(S-87d, 32 seeds × 15 min\)/.test(out) && /\(0\.8–1\.25\) ok; .* ok; .* ok$/.test(band) && rows.every(r => /▲\/min from gel [\d.]+ .*Ripple taken \d+ \/ visits \d+/.test(r)) && /^crossing .* × [\d.]+/m.test(out),
+      band.slice(0, 260));
   }
 }
 

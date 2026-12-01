@@ -41,3 +41,11 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
   (`archive/2026-12-01-09-sessions-219-223.md`); 05 at 6 KB, kept.
 - Workflow review: too little: S-87c2 made hp outlive a reset and tested the reset only with a wound mid-range. Too
   much: none seen. Rule (D-277): a value that survives a reset is tested through it at its edge.
+
+## Session 230 — Build: S-87d the Gel gate, M21 closes (v1.16.171, D-278)
+- `tools/gelrun.mjs` + runBot route `hook`. Mid, 32 seeds × 15 min: Drift 9.35 / Surge 9.17 ▲/min, 1.019
+  [1.01–1.03]; Ripple taken 384 / 425 visits Drift, 384 / 433 Surge; hull lost in gel Surge 11386, deaths in gel 0 / 0,
+  1 Surge death elsewhere; stuck 0. Crossing (8 seeds, each pocket's longest route) 152 s gel vs 58 s open (× 2.62).
+- Start build (report): 6.77 / 5.66 (1.196, interval 1.11–1.29), taken 41 % / 35 %, Surge 216 deaths (105 in gel):
+  the Ripple fight at beam 0 still costs Surge hull and time. Not gated (spec: mid); left for Design (`04`).
+- Gate on main first: passed, no knob. Smoke: `ripple.cjs` reads the gate line (prestarted, ~3 min a core).

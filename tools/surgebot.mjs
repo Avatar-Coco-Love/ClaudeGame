@@ -59,9 +59,10 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
   return null;
 }
 
+// S-87d: route 'hook' hands each step to `brain(api)` (drive / tick / setGoal / bankRun; the Surge retreat stays the bot's).
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null }) {
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null }) {
   const g = new Game({ seed, mode, audio }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
@@ -197,6 +198,9 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
       else if (drive() === 'skip') { skipped++; setGoal('', null); tick(g.player); }
     }
     Object.assign(out, { down: !!(B && B.down), toDown: B && B.down ? t / 60 : null, plates: B ? platesLeft(g, B) : 0 });
+  } else if (route === 'hook') { // S-87d (gelrun): the caller's `brain(api)` picks each step with the driver's own parts
+    const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell };
+    while (t < capT) { if (retreat()) continue; const t0 = t; if (brain(api) === 'stop') break; if (t === t0) tick(g.player); }
   } else if (route === 'spire') {
     const H = SPIRE_HALF - 1, inSpire = (s, i) => Math.abs((i % W) - s.x) <= H && Math.abs(((i / W) | 0) - s.y) <= H && w.cells[i] === T.EMPTY;
     const first = search(g, cellOf(g.player.x, g.player.y), i => g.spires.some(s => inSpire(s, i)));
