@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.167 — 2026-12-01
+- New: **the Ripple**: each gel pocket hides one creature you only see by the rings it spreads. In Surge, come close
+  and it tightens its rings, then lunges (16 damage) and stays surfaced for a moment: beam it down. In Drift it flees
+  through the gel leaving a trail of rings and surfaces briefly at the far side: touch it to tag it. Either way the
+  pocket refills to six beads and drops three Prisms ▲; the Ripple returns after five minutes of play.
+
 ## v1.15.166 — 2026-12-01
 - New: **Gel beads**: each gel pocket holds six small jade hexagons. Touch one to take a Prism ▲ into cargo (it waits
   if cargo is full). A pocket grows one back every two minutes of play while it holds fewer than six; a closed tab grows

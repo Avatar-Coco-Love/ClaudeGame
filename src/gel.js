@@ -4,7 +4,7 @@
 // scales accel, the move step, beam range and core light by gelMul. Same in Drift and Surge; foes are not slowed.
 // Sites depend on the seed, the size and the Spires alone, so the save upgrade finds them too (`gelSkip`, D-023's way).
 import { CELL, RINGS, worldProfile, GEL_COUNT, GEL_D, GEL_GAP, GEL_EDGE, GEL_TRIES, GEL_R, GEL_CLING_S, GEL_RGB, GEL_GLINTS, T,
-  GEL_BEADS, GEL_REGROW_S, GEL_BEAD_TOUCH, GEL_DT_MAX, GEL_BEAD_PX, GEL_BEAD_RGB } from './config.js';
+  GEL_BEADS, GEL_REGROW_S, GEL_BEAD_TOUCH, GEL_DT_MAX, GEL_BEAD_PX, GEL_BEAD_RGB, RIPPLE_BACK_S } from './config.js';
 import { seededStream, vaultSites, needSize, insideBorder } from './world.js';
 
 const DEEP = 2;
@@ -74,17 +74,22 @@ export function beadSpots(seed, id, site) {
   return out;
 }
 
-/** A save's `gel`: [[count, timer], …] per site, clamped (B-037); anything missing or malformed loads full. */
+/** A save's `gel`: [[count, timer, rippleBack], …] per site, clamped (B-037); anything missing or malformed loads full,
+ *  its Ripple home (S-87c: a back timer > 0 = gone that many more seconds of play). */
 export function loadBeads(game, v) {
   const b = fullBeads();
   if (Array.isArray(v)) v.slice(0, GEL_COUNT).forEach((e, i) => {
     if (!Array.isArray(e)) return;
-    const n = Number.isInteger(e[0]) ? Math.min(GEL_BEADS, Math.max(0, e[0])) : GEL_BEADS, t = Number(e[1]);
+    const n = Number.isInteger(e[0]) ? Math.min(GEL_BEADS, Math.max(0, e[0])) : GEL_BEADS, t = Number(e[1]), r = Number(e[2]), rp = game.gel.ripples && game.gel.ripples[i];
     b[i] = [(1 << n) - 1, n < GEL_BEADS && Number.isFinite(t) ? Math.min(GEL_REGROW_S, Math.max(0, t)) : 0];
+    if (rp && Number.isFinite(r) && r > 0) { rp.state = 'gone'; rp.back = Math.min(RIPPLE_BACK_S, r); }
   });
   game.gel.beads = b;
 }
-export const saveBeads = game => game.gel.beads.map(([m, t]) => [bits(m), Math.round(t * 100) / 100]);
+export const saveBeads = game => game.gel.beads.map(([m, t], i) => {
+  const rp = game.gel.ripples && game.gel.ripples[i];
+  return [bits(m), Math.round(t * 100) / 100, rp && rp.state === 'gone' ? Math.round(rp.back * 100) / 100 : 0];
+});
 /** Beads held by site `id` now (tests and the HUD read it). */
 export const beadCount = (game, id) => bits(game.gel.beads[id][0]);
 

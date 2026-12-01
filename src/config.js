@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.15.166';
+export const VERSION = '1.15.167';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -553,3 +553,11 @@ export const GEL_ACCEL = 0.3, GEL_SPEED = 0.5, GEL_BEAM = 0.6, GEL_LIGHT = 0.6, 
 // adds at most GEL_DT_MAX (a long gap grows nothing). Drawn GEL_BEAD_PX hexagons in GEL_BEAD_RGB.
 export const GEL_BEADS = 6, GEL_REGROW_S = 120, GEL_BEAD_TOUCH = 10, GEL_DT_MAX = 0.1, GEL_BEAD_PX = 5, GEL_BEAD_RGB = '150, 255, 205';
 export const GEL_RGB = '55, 160, 130', GEL_ALPHA = 0.3, GEL_GLINTS = 12; // jade (colours.cjs: ≥ 33 ΔE from Deep edges, ores, amber; lime failed: Lumen 6 under deuteranopia)
+// S-87c the Ripple (D-274, ripple.js): one a pocket, under the gel, shown by rings (one per RIPPLE_RING_S, ≤ RIPPLE_RINGS,
+// RIPPLE_RING_LIFE s; Drift's flee trail one per RIPPLE_TRAIL_S). Wanders cell to cell at RIPPLE_SPEED px/s, never off gel.
+// Surge: core ≤ RIPPLE_NEAR cells in its pocket → RIPPLE_TELL_S tell, a RIPPLE_LUNGE px/s lunge ≤ RIPPLE_LUNGE_S (contact
+// RIPPLE_DMG), surfaced RIPPLE_UP_S with RIPPLE_HP hp. Drift: flees at RIPPLE_FLEE px/s to the pocket's far cell, surfaces
+// RIPPLE_SHOW_S; a touch tags it. Kill or tag: pocket full + RIPPLE_PRISMS ▲, gone RIPPLE_BACK_S of play. RIPPLE_COOL_S after a dive.
+export const RIPPLE_SPEED = 40, RIPPLE_NEAR = 3, RIPPLE_TELL_S = 0.6, RIPPLE_LUNGE = 260, RIPPLE_LUNGE_S = 0.5, RIPPLE_DMG = 16;
+export const RIPPLE_UP_S = 2.5, RIPPLE_HP = 5, RIPPLE_COOL_S = 4, RIPPLE_FLEE = 150, RIPPLE_SHOW_S = 1.5, RIPPLE_PRISMS = 3;
+export const RIPPLE_BACK_S = 300, RIPPLE_R = 9, RIPPLE_RING_S = 0.8, RIPPLE_TRAIL_S = 0.4, RIPPLE_RINGS = 3, RIPPLE_RING_LIFE = 0.6;

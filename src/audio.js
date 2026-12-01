@@ -133,6 +133,7 @@ export class Audio {
   riftOpen() { [784, 1175].forEach((f, i) => this.tone(f, 0.35, { type: 'sine', vol: 0.06, delay: i * 0.12 })); }
   riftClose() { [1175, 784].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.035, delay: i * 0.12 })); }
   ventTell() { this.tone(110, 0.45, { type: 'sine', vol: 0.06, slide: 110, throttle: 0.4, key: 'vent' }); } // audit 109: a Kiln vent's tell, a soft low rising swell
+  rippleTell() { this.tone(98, 0.5, { type: 'sine', vol: 0.05, slide: 40, throttle: 0.4, key: 'ripple' }); } // S-87c: a Ripple's tell, a low soft swell (vent tell's ceiling)
   pulseFizzle() { this.tone(360, 0.05, { type: 'sine', vol: 0.025 }); }
   // B-018: these two were square waves, the only buzzy (odd-harmonic-rich) sounds in the kit. Triangle keeps the pitch drop.
   hurt() { this.tone(160, 0.25, { type: 'triangle', vol: 0.16, slide: -90 }); }

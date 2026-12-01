@@ -123,6 +123,8 @@ async function browserChecks(browser, url, check, errors) {
   check('Kiln overheat hiss: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-48a)', oh.peakDb <= -24 && oh.above2k < 1 && oh.loudS <= 0.5, JSON.stringify(oh));
   const vt = shots['ventTell()']; // audit 109: plays every 8 s per nearby vent, so held to the Spire tone's ceiling
   check('Kiln vent tell swell: peak ≤ -28 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (audit 109)', vt && vt.peakDb <= -28 && vt.above2k < 1 && vt.loudS <= 0.5, JSON.stringify(vt));
+  const rt = await pg.evaluate(renderSfx, ['a.rippleTell()', 1.5]); // S-87c: a Ripple's tell (no hunter cue exists, so the vent tell's ceiling)
+  check('Ripple tell swell: peak ≤ -28 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-87c)', rt.peakDb <= -28 && rt.peakDb > -60 && rt.above2k < 1 && rt.loudS <= 0.5, JSON.stringify(rt));
   const cr = shots['crunch()']; // S-53c: the Burrower bite crunch, a short low noise burst
   check('Burrower bite crunch: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.3 s (S-53c)', cr && cr.peakDb <= -24 && cr.peakDb > -60 && cr.above2k < 1 && cr.loudS <= 0.3, JSON.stringify(cr));
   const ro = shots['riftOpen()'], rc = shots['riftClose()']; // S-57b: once per rift (every 4–6 min), soft sines like the Anomaly set

@@ -33,6 +33,7 @@ import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
 import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from './gel.js';
+import { makeRipples, updateRipples, resetRipples } from './ripple.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -57,7 +58,7 @@ export class Game {
     // S-19 (D-049): the saved Spires, or chosen now from the seed (+ what an old/malformed save has seen, D-024).
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
-    this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); // S-87a: Deep pockets carved open before the Spire stamp
+    this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
     this.vents = makeVents(this.world, this.anomaly.sites); // S-48b: Kiln flare vents (seed-only, never saved)
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
     makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
@@ -114,7 +115,7 @@ export class Game {
     this.lastHitstop = -Infinity;
     this.coreRing = 0;   // 1 -> 0 after a Core Matrix purchase (ring on the core, render.js)
     // S-5 / D-025: gameplay randomness is seeded per draw; visual-only effects (particles, shake) stay on Math.random.
-    this.rng = Object.fromEntries(['yield', 'pickup', 'glitch-spawn', 'glitch-wander', 'glitch-loot', 'burrower', 'burrower-loot', 'swarm', 'swarm-loot', 'crucible', 'gyre', 'gyre-swarm', 'tracer', 'pincer', 'feint'].map(k => [k, seededStream(seed, k)]));
+    this.rng = Object.fromEntries(['yield', 'pickup', 'glitch-spawn', 'glitch-wander', 'glitch-loot', 'burrower', 'burrower-loot', 'swarm', 'swarm-loot', 'crucible', 'gyre', 'gyre-swarm', 'tracer', 'pincer', 'feint', 'ripple'].map(k => [k, seededStream(seed, k)]));
     this.undertow = makeUndertow(this.world); // S-47: Shoal currents from the seed (never saved)
     this.burrow = makeBurrow(); // S-53: the Kiln Burrower (never saved)
     this.swarm = makeSwarm(); // S-54: the Shoal mote swarm (never saved)
@@ -210,6 +211,7 @@ export class Game {
     if (mode === 'drift') { this.enemies = []; this.bolts = []; }
     clearBurrower(this); // S-53: it hunts by mode, so a switch sends it away
     clearSwarm(this); // S-54: likewise
+    resetRipples(this); // S-87c: a tell, lunge, flee or surface is called off
     this.player.integrity = this.stat('hull');
   }
 
@@ -269,6 +271,7 @@ export class Game {
     updateLocks(this); // S-58: the same, for a Flare Lock's window flare
     updateBosses(this, dt); // S-60a: the boss core's flare (S-60b: awake in Surge, embers)
     updateBurrower(this, dt); // S-53: after the beam, so a kill on its last surfaced frame pays
+    updateRipples(this, dt); // S-87c: likewise
     updateSwarm(this, dt); // S-54: after the beam, so a mote beamed this frame pays before it touches anything
     updateWeave(this, dt); // S-79a: woven cells age and open
     updateDecoys(this, dt); // S-77a: a held Decoy's clock, before the hunters steer
@@ -458,7 +461,7 @@ export class Game {
     this.cargo = emptyKinds();
     this.burst(p.x, p.y, 50, '#ffffff', 300);
     p.x = this.nexus.x; p.y = this.nexus.y + SPAWN_OFFSET; p.vx = p.vy = 0;
-    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0; this.gel.cling = 0; // S-87a
+    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0; this.gel.cling = 0; resetRipples(this); // S-87a, S-87c
     this.heat = 0; this.heatState.over = 0; this.heatState.flash = 0; // B-087 (audit 99): a respawn at the Nexus never starts overheated
     this.enemies = this.enemies.filter(e => Math.hypot(e.x - this.nexus.x, e.y - this.nexus.y) > RESPAWN_CLEAR_PX);
     this.bolts = [];

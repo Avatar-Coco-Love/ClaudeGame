@@ -48,6 +48,6 @@ Debt lives in `04-Roadmap-4.md`.
 ## M21 — The Gel: four Deep pockets you push through (D-270, `07-Build-Specs-28.md`) → v1.16
 - ~~**S-87a** pockets: drag + cling (realized only), beam range and light × 0.6, look, map legend, `gelSkip` save.~~ Built 223 (D-271).
 - ~~**S-87b** beads: 6 a pocket, 1 ▲ by touch, regrow 1 / 120 s of play, saved counts.~~ Built 225 (D-273).
-- **S-87c** the Ripple: Surge ambush, Drift tracking, same reward (refill + 3 ▲), back after 300 s.
+- ~~**S-87c** the Ripple: Surge ambush, Drift tracking, same reward (refill + 3 ▲), back after 300 s.~~ Built 226 (D-274).
 - **S-87d** `gelrun` gate: gel ▲ / min Drift / Surge 0.8–1.25 at 32 seeds; M21 ✅.
 - Cut (D-270): gel in the Shoal / Kiln, foes slowed, gel upgrades, a new currency, a cuttable gel.

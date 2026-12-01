@@ -11,3 +11,6 @@ per system; update it here when the system changes). Started in Design 208 for `
 
 ## Gel beads (S-87b, D-273)
 - `gel.js`: 6 beads a pocket (seeded spots), touch → 1 ▲ into cargo with room; 1 regrows / 120 s of play (≤ 0.1 s a frame); saved `gel: [[count, timer], …]` (format 31).
+
+## The Ripple (S-87c, D-274)
+- `ripple.js`: one a pocket under the gel (rings only). Surge: tell 0.6 s → lunge 16 → surfaced 2.5 s, hp 5, beamable. Drift: flees to the far cell, surfaces 1.5 s, touch tags. Either: pocket full + 3 ▲, gone 300 s of play; saved as the third `gel` number (format 32).
