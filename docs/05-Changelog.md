@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.16.174 — 2026-12-01
+- New craft: the Geode ⬢ (● 2 ▲ 4 ◆ 20, Craft tab). Set it on open floor in the Hearth, Veil or Deep and it slowly
+  grows crystals (Prisms in the Deep) into the plain rock around it. Mine one and the rock closes up and grows again.
+  Carry 2, place up to 3; B / ✦ on one picks it up. Same in Drift and Surge.
+
 ## v1.16.173 — 2026-12-01
 - Planning: the Geode's plan is tightened before it is built. It will cost less (● 2 ▲ 4 ◆ 20), grow at the same
   worth in every ring, and a grown crystal you mine closes back to rock and grows again. Nothing changes on screen yet.

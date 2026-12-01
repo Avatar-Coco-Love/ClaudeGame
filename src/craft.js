@@ -9,10 +9,11 @@ import { SPIRE_HALF } from './spire.js';
 import { sinkRefusal, sinkAt, pickUpSink, makeSink, SINK_COLOR } from './heatsink.js';
 import { wardRefusal, wardAt, pickUpWard, makeWard, WARD_COLOR } from './ward.js';
 import { decoyRefusal, decoyAt, pickUpDecoy, makeDecoy, DECOY_COLOR } from './decoy.js';
+import { geodeRefusal, geodeAt, pickUpGeode, makeGeode, geodeColor } from './geode.js';
 
 export const BEACON_COLOR = `rgb(${BEACON_RGB})`; // white-cyan, on the map and in the world
 export const RELAY_COLOR = `rgb(${RELAY_RGB})`;   // S-22: cyan-white
-export const PLACE_GLYPH = { beacon: '✦', relay: '⊕', sink: '⬠', ward: '⌖', decoy: '◈' }; // S-51: the Heat Sink's outline pentagon; S-56: the Ward's sight; S-77a: the Decoy
+export const PLACE_GLYPH = { beacon: '✦', relay: '⊕', sink: '⬠', ward: '⌖', decoy: '◈', geode: '⬢' }; // S-88a: the Geode's filled hexagon; S-51: the Heat Sink's outline pentagon; S-56: the Ward's sight; S-77a: the Decoy
 
 function makeBeacon(world, i) {
   const x = i % world.w, y = Math.floor(i / world.w);
@@ -52,7 +53,7 @@ export function makeRelay(world, i) {
   return { i, x: (x + 0.5) * CELL, y: (y + 0.5) * CELL, r: RELAY_LIGHT, glow: RELAY_RGB };
 }
 
-export const PLACE_KINDS = ['beacon', 'relay', 'sink', 'ward', 'decoy']; // S-51, S-56, S-77a: every placeable; `craft.last` is one of these
+export const PLACE_KINDS = ['beacon', 'relay', 'sink', 'ward', 'decoy', 'geode']; // S-51, S-56, S-77a, S-88a: every placeable; `craft.last` is one of these
 /** What B / ✦ places: the item crafted most recently, if still carried, else the first other one carried (S-22, S-51). */
 export function placeKind(game) {
   const c = game.craft, last = PLACE_KINDS.includes(c.last) ? c.last : 'beacon';
@@ -65,11 +66,12 @@ export function placeRefusal(game, kind = placeKind(game)) {
   const cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL), i = cy * w.w + cx;
   const relay = kind === 'relay', list = relay ? game.relays : game.beacons;
   if (game.craft[kind] < 1) return 'none';
-  if (kind !== 'sink' && kind !== 'ward' && kind !== 'decoy' && list.length >= (relay ? RELAY_MAX : BEACON_MAX)) return 'max';
-  if (!w.inBounds(cx, cy) || w.cells[i] !== T.EMPTY || [game.beacons, game.relays, game.sinks, game.wards, game.decoys].some(l => l.some(b => b.i === i))) return 'blocked';
+  if (kind !== 'sink' && kind !== 'ward' && kind !== 'decoy' && kind !== 'geode' && list.length >= (relay ? RELAY_MAX : BEACON_MAX)) return 'max';
+  if (!w.inBounds(cx, cy) || w.cells[i] !== T.EMPTY || [game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes].some(l => l.some(b => b.i === i))) return 'blocked';
   if (kind === 'sink') return sinkRefusal(game, cx, cy); // S-51: Kiln floor only, HEATSINK_GAP apart
   if (kind === 'ward') return wardRefusal(game, cx, cy); // S-56: outside the Nexus disc, WARD_GAP apart
   if (kind === 'decoy') return decoyRefusal(game, cx, cy); // S-77a: outside the Nexus disc
+  if (kind === 'geode') return geodeRefusal(game, cx, cy); // S-88a: Hearth / Veil / Deep floor, not gel, GEODE_GAP apart
   const dn = Math.hypot((cx + 0.5) * CELL - game.nexus.x, (cy + 0.5) * CELL - game.nexus.y);
   if (dn < (relay ? RELAY_MIN_D * CELL : NEXUS_RADIUS)) return 'nexus';
   const cellsTo = b => Math.hypot(b.i % w.w - cx, Math.floor(b.i / w.w) - cy);
@@ -91,6 +93,8 @@ export function tryPlace(game) {
   if (ward) return pickUpWard(game, ward); // S-56: and on a Ward
   const decoy = decoyAt(game);
   if (decoy) return pickUpDecoy(game, decoy); // S-77a: and on a Decoy
+  const geode = geodeAt(game);
+  if (geode) return pickUpGeode(game, geode); // S-88a: and on a Geode
   const kind = placeKind(game), why = placeRefusal(game, kind);
   game.placeKind = kind;
   game.placeResult = why || 'placed';
@@ -115,6 +119,12 @@ export function tryPlace(game) {
     const s = makeDecoy(w, i);
     game.decoys.push(s);
     if (game.motionOn()) game.burst(s.x, s.y, PLACE_BURST.n, DECOY_COLOR, PLACE_BURST.speed);
+    return true;
+  }
+  if (kind === 'geode') {
+    const s = makeGeode(w, i);
+    game.geodes.push(s);
+    if (game.motionOn()) game.burst(s.x, s.y, PLACE_BURST.n, geodeColor(s.kind), PLACE_BURST.speed);
     return true;
   }
   if (kind === 'relay') {

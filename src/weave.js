@@ -44,7 +44,7 @@ export function weaveRefusal(game, x, y) {
   if (game.echo) bodies.push(game.echo);
   if (bodies.some(e => touches(e, x, y))) return 'body';
   const i = w.idx(x, y); // B-122: a placed item keeps its cell open (Crafting places only on open floor, craft.js)
-  if ([game.beacons, game.relays, game.sinks, game.wards, game.decoys].some(l => l.some(b => b.i === i))) return 'body';
+  if ([game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes].some(l => l.some(b => b.i === i))) return 'body';
   if (game.cargo.shard < WEAVE_COST) return 'shards';
   return null;
 }

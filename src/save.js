@@ -9,7 +9,7 @@ import { chooseSpires, loadSpires } from './spire.js';
 import { gelSites, seenGel } from './gel.js';
 import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 32;
+export const SAVE_FORMAT = 33;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -44,6 +44,7 @@ export const STEPS = [
   s => ({ ...s, gelSkip: seenGelSites(s) }), // 29 -> 30: S-87a gel pockets never carve where this save has already looked (D-023)
   s => ({ ...s, gel: Array.from({ length: GEL_COUNT }, () => [GEL_BEADS, 0]) }), // 30 -> 31: S-87b gel beads: every pocket full
   s => ({ ...s, gel: (Array.isArray(s.gel) ? s.gel : []).map(e => Array.isArray(e) ? [e[0], e[1], 0] : e) }), // 31 -> 32: S-87c every pocket's Ripple home
+  s => ({ ...s, craft: { ...s.craft, geode: 0 }, geodes: [], geodeLoose: [] }), // 32 -> 33: S-88a Geodes: none crafted, none placed
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
