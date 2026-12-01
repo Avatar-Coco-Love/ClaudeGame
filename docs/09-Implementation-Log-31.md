@@ -42,3 +42,17 @@ Continues `09-Implementation-Log-30.md` (near the 8 KB cap). Newest last.
   pocket is new ground; the hash reads a gel cell as generated, so the pins hold); feint.cjs's old save found the
   format by `STEPS.length` (B-114 again: now the step that adds `feintSeen`); legend 15 kinds; two bot gates → D-271.
 - Read once: `perf.cjs VP=phone ONLY=base,gel` (new `gel` run, first pocket): mean 45.0 vs 44.2 ms, p95 66.7 vs 66.6.
+
+## Session 224 — Audit: B-133 the gel legend row, 09 archive (v1.15.165, D-272)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `gel.js` (sites, carve order vs vaults /
+  Spires / Anomalies, `clearGel`, glints), the S-87a hooks (`beamRange` / `coreLight` readers, the move-kill divide,
+  chunk rims vs dirty neighbours, the 29 → 30 step's Spire choice = Game's), S-86 `HUNTER_FAR_DMG` (contact stays > 0),
+  which gate tools build a Game without `runBot`. No open debt carried twice (D-144).
+- **B-133** (fixed): the legend noted only a pocket's first seen cell, so a zoomed / panned map over its lower part had
+  jade cells and no Gel row. New `gel.cjs` row fails on v1.15.164 (noted 0), passes after.
+- Checked, no bug: blob reach 6.6 + vault half 3 < `GEL_GAP` 12 (no vault wall opened); a Weave cell in gel keeps the
+  overlay; Anomaly / aurora reads keep `LIGHT_RADIUS` as D-271 says; `featrun` builds its own Game with pockets (passes).
+- Archived 09 sessions 214–218 word for word (`archive/2026-12-01-09-sessions-214-218.md`); 05 is 7 KB, kept.
+- Workflow review: S-87a's legend check stood the core at the pocket centre only. Too little: a map mark tested at one
+  window position (kin to audit 219's one-device wheel, a different slip: placement, not input). Too much: none seen.
+  Rule (D-272): a map / legend check also places the window off-centre on what it marks.

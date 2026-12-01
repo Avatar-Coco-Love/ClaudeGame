@@ -54,3 +54,14 @@ alternatives). D-268 on.
   (modes 0.076 apart) and the Decoy gate (ratio 1.36) drifted; they measure their creature, S-87d's gelrun the gel.
 - Map legend gap 12 → 9 px: 15 kinds keep ≤ 4 portrait lines at 320 with Large text.
 - Rejected: widening the test band (the spec's number is the check), keeping lime with a shape (a fill has no shape).
+
+## D-272 — B-133: the map legend offers every seen gel cell; the Mac-wheel watch carried once (Audit 224)
+- `noteGel` offered `note` only each pocket's first seen cell (its top row), so a map window (S-82 zoom / pan) over the
+  pocket's lower part drew jade cells with no Gel row. Now every seen cell of a live pocket is offered (≤ 4 × 120 calls,
+  map view only); `note` keeps dropping those outside the window. Check: `gel.cjs` B-133 row (fails on v1.15.164).
+- Rejected: noting the pocket centre (often unseen or outside the window), passing the window into `noteGel` (a second
+  window test beside `note`'s own).
+- Rule (workflow review): a map / legend check also places the window off-centre on what it marks, not only centred.
+- Audit 219's Mac-mouse wheel watch: carried once, no play-test report; close at 229 if still quiet (D-144).
+- D-268…D-271 checked against the code: refund only on `expired` with room, `HUNTER_FAR_DMG` 4 / `HUNTER_FAR_TAKE` 0,
+  gel constants and `runBot`'s `clearGel` as written.

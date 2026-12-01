@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.165 — 2026-12-01
+- Fix: the map's legend now lists **Gel** whenever any seen part of a pocket is on screen (zoomed or panned so only its
+  lower part showed, the row was missing).
+
 ## v1.15.164 — 2026-12-01
 - New: **Gel pockets**: four pools of jade gel hide in the Deep of every world. Inside, the core drags (it builds speed
   slowly and moves at half pace), the beam reaches less far and your light shrinks; both come back over a couple of
