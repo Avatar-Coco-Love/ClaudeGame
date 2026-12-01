@@ -10,6 +10,7 @@ import { drawBossMarks } from './boss.js';
 import { drawSinkMarks } from './heatsink.js';
 import { drawWardMarks } from './ward.js';
 import { drawDecoyMarks } from './decoy.js';
+import { drawGeodeMarks } from './geode.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
@@ -90,6 +91,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawSinkMarks(m, g, sc); // S-51: placed Heat Sinks, a lilac pentagon, always shown
   drawWardMarks(m, g, sc); // S-56: placed Wards, a lime ring, always shown
   drawDecoyMarks(m, g, sc); // S-77a: placed Decoys, a peach diamond, always shown
+  drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown
   drawAnomalyMarks(m, g, sc, note); // S-37: seen sites, filled when charged, hollow while recharging
   drawRiftMark(m, g, sc); // S-57a: an open rift's pocket
   if (note && g.rift && g.rift.open) note('rift', (g.rift.open.x + 0.5) * CELL, (g.rift.open.y + 0.5) * CELL);

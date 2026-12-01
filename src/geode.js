@@ -6,10 +6,11 @@
 // ROCK neighbour: its clock holds at 0.
 // Mining a grown cell re-crusts it (a world listener): it yields as its ore, then is the unbroken T.ROCK it was, so the
 // slot grows again; the yield lands on the Geode's own cell (pickups never sit inside rock). Same in Drift and Surge.
-// A placed Geode is { i, x, y, kind, t, n, grown, pulse }: `pulse` is never saved. Picked up, its grown cells stay as
+// S-88b (D-284): a map mark, a growth chime, and a toast on each Geode's first growth after a deposit (≤ 1 per GEODE_TOAST_S).
+// A placed Geode is { i, x, y, kind, t, n, grown, pulse, armed }: `pulse` / `armed` are never saved. Picked up, its grown cells stay as
 // `game.geodeLoose` (saved; ordinary ore, never re-crusted).
-import { CELL, T, NEXUS_RADIUS, MATERIAL, ORE_WORTH, GEODE_COST, GEODE_STOCK, GEODE_MAX, GEODE_GAP, GEODE_PICK_R,
-  GEODE_RATE, GEODE_HOLD, PLACE_BURST } from './config.js';
+import { CELL, T, NEXUS_RADIUS, MATERIAL, ORE_WORTH, ORE_KIND, RESOURCE, GEODE_COST, GEODE_STOCK, GEODE_MAX, GEODE_GAP, GEODE_PICK_R,
+  GEODE_RATE, GEODE_HOLD, GEODE_TOAST_S, PLACE_BURST } from './config.js';
 import { seededStream } from './world.js';
 
 const NBR = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
@@ -96,6 +97,7 @@ export function recrust(game, x, y) {
 /** Once a frame, after every beam (core, Echo) and before the pickups move: grow, and lift yield out of re-crusted rock. */
 export function updateGeodes(game, dt) {
   const gs = game.geodes, w = game.world;
+  game.geodeToastAgo = (game.geodeToastAgo ?? GEODE_TOAST_S) + dt;
   if (game.geodeLoose.length) game.geodeLoose = game.geodeLoose.filter(c => w.cells[c] === geodeKind(w, c));
   if (!gs.length) return;
   for (const q of game.pickups) {
@@ -118,9 +120,16 @@ export function updateGeodes(game, dt) {
     s.grown.push(c);
     w.retype(c % w.w, Math.floor(c / w.w), s.kind);
     s.pulse = PULSE_S;
+    game.audio.geode();
+    if (s.armed) { s.armed = false; if (game.geodeToastAgo >= GEODE_TOAST_S) { game.geodeToastAgo = 0; game.geodeGrew = growText(s.kind); game.notify('geode-grew'); } }
     if (game.motionOn()) game.burst((c % w.w + 0.5) * CELL, (Math.floor(c / w.w) + 0.5) * CELL, PLACE_BURST.n, geodeColor(s.kind), PLACE_BURST.speed);
   }
 }
+
+/** S-88b: "Geode grew ◆" / "▲", the HUD toast (main.js 'geode-grew'). */
+export const growText = kind => `Geode grew ${RESOURCE[ORE_KIND[kind]].glyph}`;
+/** A deposit (game.js, once the hold is empty) arms each Geode: its next growth may toast. */
+export function armGeodes(game) { for (const s of game.geodes) s.armed = true; }
 
 export const saveGeodes = game => game.geodes.map(s => ({ i: s.i, t: s.t, n: s.n, grown: [...s.grown] }));
 
@@ -172,4 +181,15 @@ export function drawGeodes(r, ctx, left, top, vw, vh) {
     if (k > 0) { ctx.globalAlpha = 0.8 * k; ctx.lineWidth = 2; hexagon(ctx, s.x, s.y, 11 + (1 - k) * 12); ctx.stroke(); }
   }
   ctx.restore();
+}
+
+/** Minimap + map view: a filled hexagon r 3 in its ore's colour (the Spire's is outlined), full once it holds a grown cell. */
+export function drawGeodeMarks(m, g, sc, note) {
+  for (const s of g.geodes) {
+    const col = geodeColor(s.kind);
+    m.fillStyle = col; m.globalAlpha = s.grown.length ? 1 : 0.5;
+    hexagon(m, s.x * sc, s.y * sc, 3); m.fill();
+    if (note) note('geode', s.x, s.y, col);
+  }
+  m.globalAlpha = 1;
 }

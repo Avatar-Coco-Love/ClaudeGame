@@ -14,3 +14,9 @@ per system; update it here when the system changes). Started in Design 208 for `
 
 ## The Ripple (S-87c, D-274)
 - `ripple.js`: one a pocket under the gel (rings only). Surge: tell 0.6 s → lunge 16 → surfaced 2.5 s, hp 5, beamable. Drift: flees to the far cell, surfaces 1.5 s, touch tags. Either: pocket full + 3 ▲, gone 300 s of play; saved as the third `gel` number (format 32).
+
+## Gel (S-87a, D-271; moved from `02` in Build 235)
+- `gel.js`: 4 Deep pockets, `world.gel` over `T.EMPTY`; cling scales accel / step, `beamRange()` / `coreLight()` × 0.6; `gelSkip` saved. Beads (S-87b, D-273): 6 a pocket, touch = 1 ▲, regrow 120 s of play. Ripple (S-87c, D-274, `ripple.js`; S-87c2, D-276: wounds last). Gate: `gelrun` (D-278).
+
+## Geode (S-88a/b, D-282…284; moved from `02` in Build 235)
+- `geode.js`: ⬢ ●2 ▲4 ◆20, grows ROCK beside it into ore, 3 worth / min (own ring, B-136); mined, re-crusts. S-88b: map mark (filled hexagon, ore colour, dim until grown), legend row, Guide Craft card, chime, "Geode grew" toast after a deposit (≤ 1 / min).

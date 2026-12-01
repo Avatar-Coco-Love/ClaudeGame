@@ -68,3 +68,14 @@ Continues `09-Implementation-Log-31.md`; sessions 227–228 archived in audit 23
   grown cells. Archived 09 sessions 224–228 and 05 v1.14.151–160 word for word.
 - Workflow review: too little: S-88a's test `site()` kept only clean interior sites, so the ring line never ran. Too
   much: none seen. Rule (D-283): a clean-filter test site gets a sibling on the line it avoids.
+
+## Session 235 — Build: S-88b Geode map mark, legend, Guide card, toast, chime (v1.16.176, D-284)
+- `geode.js`: `drawGeodeMarks` (minimap + map view, notes the legend kind `geode`), `armGeodes` (called by the
+  deposit), the toast and `audio.geode()` in the growth step. `maplegend.js` Geode row; `guide.js` `CRAFT_CARDS`.
+- Tests: new `geodemap.cjs` (mark colour / alpha, toast rate limit, deposit arms, legend iff placed, minimap pixel);
+  `guide.cjs` (S-81 reads the first list only now; Geode dim / lit); `audio.cjs` chime row (peak −36.1 dBFS < pickup
+  −27.6). All new rows need code absent on v1.16.175.
+- Smoke caught it: a 16th legend kind wrapped to 5 lines at 320 Large; column gap 9 → 7 px (D-284).
+- **B-137** (open, flaky): `drawcost` "20 light holes ≤ 2×" read 2.30× once in a full smoke (1.63–1.75× alone,
+  1.67× in the run before; no light code touched). Timing under load; logged in `04` Debt if it repeats.
+- Seen at 390×844: the map legend shows "Nexus · ⬢ Geode" (cyan); the mark is small but clear beside the Nexus.

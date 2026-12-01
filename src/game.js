@@ -28,7 +28,7 @@ import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
 import { loadDecoys, updateDecoys, refillDecoys } from './decoy.js';
-import { loadGeodes, updateGeodes, saveGeodes, recrust } from './geode.js';
+import { loadGeodes, updateGeodes, saveGeodes, recrust, armGeodes } from './geode.js';
 import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
@@ -439,7 +439,7 @@ export class Game {
       this.depositKinds.add(kind);
       refillDecoys(this); // S-77b2 (D-218, D-220): Lure refills the Decoy stock whenever an item banks (Nexus or Relay)
       this.particles.push({ type: 'streak', x: this.player.x, y: this.player.y, tx, ty, life: 0.4, max: 0.4, color: RESOURCE[kind].color, size: 3 });
-      if (this.cargoTotal() === 0) { this.audio.depositDone(this.depositKinds.size); this.depositKinds.clear(); this.notify('deposited'); endBuffs(this); } // S-35: a deposit that banked ≥ 1 item ends every buff
+      if (this.cargoTotal() === 0) { this.audio.depositDone(this.depositKinds.size); this.depositKinds.clear(); this.notify('deposited'); endBuffs(this); armGeodes(this); } // S-35: a deposit that banked ≥ 1 item ends every buff
     }
   }
 

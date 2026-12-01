@@ -14,6 +14,10 @@ export const GUIDE_CARDS = [
   { id: 'place', glyph: '✦', name: 'Place', line: 'Set down what you carry; on a placed one, pick it up.', key: 'place', unlock: 'place' },
   { id: 'matrix', glyph: '⬡', name: 'Core Matrix', line: 'At the Nexus: upgrades, Nexus, Research, Craft.', key: 'matrix' },
 ];
+// S-88b: crafted things that grow the game past the HUD buttons, dim until their price can first be met (● banked).
+export const CRAFT_CARDS = [
+  { id: 'geode', glyph: '⬢', name: 'Geode', line: 'Craft at the Nexus; set it in a rock alcove and ore grows beside it.', key: 'place', unlock: 'lumen' },
+];
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
@@ -36,16 +40,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 /** Fill `body` with the cards. `keyFor(action)` names the bound key; `touch` hides keys. */
 export function renderGuide(body, state, keyFor, touch) {
   body.replaceChildren();
-  const list = el('div', 'guide-list');
-  for (const c of GUIDE_CARDS) {
-    const locked = !!c.unlock && !state[c.unlock];
-    const card = el('div', 'guide-card' + (locked ? ' locked' : '')); card.dataset.card = c.id;
-    const main = el('div', 'g-main');
-    main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : c.line));
-    card.append(el('span', 'g-glyph', c.glyph), main);
-    if (c.key && !touch) { const k = el('kbd', null, keyFor(c.key)); k.dataset.guideKey = c.key; card.append(k); }
-    list.append(card);
-  }
+  const cards = list => { const box = el('div', 'guide-list'); for (const c of list) box.append(card(c, state, keyFor, touch)); return box; };
   const modes = el('div', 'guide-modes');
   for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
   const ores = el('div', 'guide-ores');
@@ -55,5 +50,15 @@ export function renderGuide(body, state, keyFor, touch) {
     const g = el('span', 'g-glyph', RESOURCE[k].glyph); g.style.color = RESOURCE[k].color;
     row.append(g, el('b', null, RESOURCE[k].name), ' ' + ORE_LINE[k]); ores.append(row);
   }
-  body.append(list, el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
+  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
+}
+
+function card(c, state, keyFor, touch) {
+  const locked = !!c.unlock && !state[c.unlock];
+  const card = el('div', 'guide-card' + (locked ? ' locked' : '')); card.dataset.card = c.id;
+  const main = el('div', 'g-main');
+  main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : c.line));
+  card.append(el('span', 'g-glyph', c.glyph), main);
+  if (c.key && !touch) { const k = el('kbd', null, keyFor(c.key)); k.dataset.guideKey = c.key; card.append(k); }
+  return card;
 }

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.16.176 — 2026-12-01
+- Geodes read from afar: a filled hexagon on the minimap and map in its ore's colour (dim until it has grown
+  something), a "Geode" row in the map legend, a Geode card in the Guide's new Craft group, a soft two-note chime
+  when one grows, and a "Geode grew ◆" toast on the first growth after you deposit (at most one a minute).
+
 ## v1.16.175 — 2026-12-01
 - Fix: a Geode set on the line between the Veil and the Deep now grows only its own ring's crystals, and the ore it
   grew stays put after you pick it up and reload (before, some of it turned back into plain rock).
