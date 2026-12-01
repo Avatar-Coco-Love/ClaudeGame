@@ -49,3 +49,13 @@ Continues `09-Implementation-Log-31.md` (at the 8 KB cap). Newest last.
 - Start build (report): 6.77 / 5.66 (1.196, interval 1.11–1.29), taken 41 % / 35 %, Surge 216 deaths (105 in gel):
   the Ripple fight at beam 0 still costs Surge hull and time. Not gated (spec: mid); left for Design (`04`).
 - Gate on main first: passed, no knob. Smoke: `ripple.cjs` reads the gate line (prestarted, ~3 min a core).
+
+## Session 231 — Design: M22 picked, the Geode (v1.16.172, D-279, D-280)
+- Play-test (390×844, a new 256 world, Surge, start build, dropped into a Deep pocket): the Ripple lunged after 5 s for
+  16 hull and dived; beads and rings read at 1× and 2×. A faint dark row across the pocket at 1× DPR is gone at 2×
+  (canvas scaling, not a bug; watch it in S-88a's shot).
+- `gelrun --start` (8 seeds): 1.159 in band, taken 41 % / 37 % (both modes miss at beam 0), Surge deaths 54 (27 in
+  gel): the build's gap, not the mode's (D-279). Mid re-read: 1.019, gate PASS.
+- Picked M22 (D-280): the Geode (Crafting, pays), over mirrors, fault chains, a probe-only milestone. Specs S-88a…c
+  in `07-Build-Specs-30.md`; Q-058 (foes drain it?) leaning no; Q-007 waits on S-88c's gate.
+

@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.16.172 — 2026-12-01
+- Planning: the next milestone is the Geode, a crafted seed you set in a rock alcove that slowly grows crystals
+  (Prisms in the Deep) into the walls around it, the same in Drift and Surge. Nothing changes on screen yet.
+
 ## v1.16.171 — 2026-12-01
 - Milestone M21, the Gel, is complete: the pockets were play-tested by a bot over 32 worlds × 15 minutes, and
   gathering beads and taking the Ripple pays the same in Drift and Surge (within 2 %). Nothing changes on screen.
