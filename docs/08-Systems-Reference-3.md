@@ -8,3 +8,6 @@ per system; update it here when the system changes). Started in Design 208 for `
 
 ## Feats (S-66; moved from `02` in Build 223)
 - Feats (S-66a/b, D-216/217, `feats.js`): Nexus tab list, toast once, ending row; 160 = 4. S-67 (D-222): Charted per size, `featrun.mjs`. S-68 (D-223): a dot per feat on the outer Nexus ring.
+
+## Gel beads (S-87b, D-273)
+- `gel.js`: 6 beads a pocket (seeded spots), touch → 1 ▲ into cargo with room; 1 regrows / 120 s of play (≤ 0.1 s a frame); saved `gel: [[count, timer], …]` (format 31).

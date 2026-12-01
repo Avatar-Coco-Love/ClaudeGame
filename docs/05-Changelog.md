@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.15.166 — 2026-12-01
+- New: **Gel beads**: each gel pocket holds six small jade hexagons. Touch one to take a Prism ▲ into cargo (it waits
+  if cargo is full). A pocket grows one back every two minutes of play while it holds fewer than six; a closed tab grows
+  none. Same in Drift and Surge; the gel's drag is the price of gathering them.
+
 ## v1.15.165 — 2026-12-01
 - Fix: the map's legend now lists **Gel** whenever any seen part of a pocket is on screen (zoomed or panned so only its
   lower part showed, the row was missing).
