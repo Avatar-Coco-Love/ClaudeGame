@@ -19,7 +19,7 @@ export function feintCalm(e) { if (e.feint) { e.feint.tell = 0; e.feint.dash = 0
 function lines(game) {
   const b = game.beam, out = b.rays && b.rays.length ? b.rays.map(r => [r.ox, r.oy, r.ex, r.ey]) : [];
   if (!out.length && game.beamMode === 'pulse' && b.charge > 0) {
-    const p = game.player, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.stat('range') * PULSE_RANGE;
+    const p = game.player, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.beamRange() * PULSE_RANGE;
     const hit = game.world.raycast(p.x, p.y, dx, dy, range + NOSE), len = hit ? Math.max(0, hit.dist - NOSE) : range;
     out.push([p.x + dx * NOSE, p.y + dy * NOSE, p.x + dx * (NOSE + len), p.y + dy * (NOSE + len)]);
   }

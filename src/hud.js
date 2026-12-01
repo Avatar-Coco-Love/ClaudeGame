@@ -1,6 +1,7 @@
 // Screen-space HUD drawing (S-18 split out of render.js; behaviour unchanged): the explored-only minimap, the Nexus pointer,
 // and the touch sticks. Each takes the Renderer `r` (its canvases, camera, time and game).
-import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS, RIFT_RGB } from './config.js';
+import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS, RIFT_RGB, GEL_RGB } from './config.js';
+import { noteGel } from './gel.js';
 import { markAlpha } from './research.js';
 import { BEACON_COLOR, RELAY_COLOR } from './craft.js';
 import { drawSpireMarks } from './spire.js';
@@ -28,10 +29,12 @@ const MINI_RING = RINGS.map(r => ({
   [T.ROCK]: mix(rgb(r.rockFill), rgb(r.rockEdge), 0.22), [T.DENSE]: mix(rgb(r.denseFill), rgb(r.denseEdge), 0.3),
 }));
 
+const MINI_GEL = mix([10, 16, 44], GEL_RGB.split(',').map(Number), 0.55); // S-87a: gel cells, a dim jade
+
 /** Write one explored cell's colour into the minimap's pixel buffer (pushed to the canvas when `miniDirty`). */
 export function paintMiniCell(r, i) {
   const w = r.game.world, t = w.cells[i];
-  const c = (t === T.ROCK || t === T.DENSE) ? MINI_RING[w.rings[i]][t] : MINI_COLORS[t];
+  const c = (t === T.ROCK || t === T.DENSE) ? MINI_RING[w.rings[i]][t] : t === T.EMPTY && w.gel && w.gel[i] ? MINI_GEL : MINI_COLORS[t]; // S-87a
   const d = r.miniData.data, o = i * 4;
   d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
 }
@@ -76,6 +79,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
     if (note) note('ping', (q.x + 0.5) * CELL, (q.y + 0.5) * CELL, m.fillStyle);
   }
   m.globalAlpha = 1;
+  if (note && g.gel) noteGel(g, note); // S-87a: the legend's Gel row once a pocket is seen
   drawChartMarks(m, g, sc, mw); // S-52: charted currents / seen vents (Nexus Chart), under the placed marks
   if (note && g.chartArrows && g.nexusLevels.chart) note('current', g.nexus.x, g.nexus.y); // chart lists hold in-window chunks only
   if (note && g.chartVents && (g.nexusLevels.chart || 0) >= 2) note('vent', g.nexus.x, g.nexus.y);

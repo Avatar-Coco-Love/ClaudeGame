@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.15.163';
+export const VERSION = '1.15.164';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -542,3 +542,10 @@ export const PINCER_PIP = '255, 255, 255', PINCER_PIP_R = 3; // S-73b (D-197): t
 export const FEINT_LUNGE = 0.35; // Build 188 (D-231): of 0.3–0.7 only 0.35 kept D-206 with slot alt
 export const FEINT_READ = 0.6, FEINT_TELL_S = 0.15, FEINT_DASH = 2.2, FEINT_DASH_S = 0.35, FEINT_CD_S = 1.6;
 export const FEINT_RGB = '150, 0, 255'; // electric violet (colours.cjs: ≥ 25 ΔE from Tracer / Pincer / Decoy / Ward)
+// S-87a Gel (M21, D-270, gel.js): GEL_COUNT pockets in the Deep (every size), centre d GEL_D cells, ≥ GEL_GAP from every
+// vault / Spire centre and each other, GEL_TRIES per pocket (seededStream 'gel'). Blob radius GEL_R × (0.8 + 0.4 noise),
+// carved open, only Deep cells. Cling 1 in gel, → 0 over GEL_CLING_S; ×(1 − (1 − X)·cling) on accel, step, beam range,
+// core light; pickups in gel move × GEL_PICKUP. Fill GEL_RGB at GEL_ALPHA; ≤ GEL_GLINTS glints on screen.
+export const GEL_COUNT = 4, GEL_D = [54, 76], GEL_GAP = 12, GEL_EDGE = 10, GEL_TRIES = 40, GEL_R = [4, 5.5], GEL_CLING_S = 2.5;
+export const GEL_ACCEL = 0.3, GEL_SPEED = 0.5, GEL_BEAM = 0.6, GEL_LIGHT = 0.6, GEL_PICKUP = 0.5;
+export const GEL_RGB = '55, 160, 130', GEL_ALPHA = 0.3, GEL_GLINTS = 12; // jade (colours.cjs: ≥ 33 ΔE from Deep edges, ores, amber; lime failed: Lumen 6 under deuteranopia)

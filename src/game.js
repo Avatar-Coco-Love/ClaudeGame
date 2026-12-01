@@ -2,7 +2,7 @@
 // State flow mirrors the old movement lab lesson: intent -> target velocity -> collision-resolved realized velocity.
 import { WORLD_SIZE_NEW, CELL, NEXUS_RADIUS, NEXUS_HEAL, GLITCH_FIRST_SPAWN_S, HITSTOP_S, HITSTOP_GAP_S, PICKUP_CAP, CORE_RING_S, NEXUS_FLASH_S, MATERIAL, RINGS, UPGRADES, NEXUS_UPGRADES, matrixCost, T, VAULT_LOOT, KINDS, emptyKinds, RESOURCE, BEAM_MODES, BEACON_STOCK, RELAY_STOCK, HEATSINK_STOCK, WARD_STOCK, DECOY_STOCK, RELAY_STREAK_PX,
   PLAYER_ACCEL, PLAYER_R, PARTICLE_CAP, CORE_REVEAL, SPAWN_OFFSET, ATTRACT_PULL, PICKUP_SETTLE_S, DEPOSIT_TICK_S, HURT_INVULN_S, HURT_KNOCKBACK,
-  RESPAWN_INVULN_S, RESPAWN_CLEAR_PX, NEXUS_HUES } from './config.js';
+  RESPAWN_INVULN_S, RESPAWN_CLEAR_PX, NEXUS_HUES, LIGHT_RADIUS, GEL_ACCEL, GEL_SPEED, GEL_BEAM, GEL_LIGHT, GEL_PICKUP } from './config.js';
 import { World, packBits, unpackBits, seededStream } from './world.js';
 import { SAVE_FORMAT } from './save.js';
 import { tryScan, updateScan, emptyScan } from './research.js';
@@ -32,6 +32,7 @@ import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
+import { makeGel, updateGel, gelAt, validGelSkip } from './gel.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -56,6 +57,7 @@ export class Game {
     // S-19 (D-049): the saved Spires, or chosen now from the seed (+ what an old/malformed save has seen, D-024).
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
+    this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); // S-87a: Deep pockets carved open before the Spire stamp
     this.vents = makeVents(this.world, this.anomaly.sites); // S-48b: Kiln flare vents (seed-only, never saved)
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
     makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
@@ -198,6 +200,11 @@ export class Game {
     return true;
   }
 
+  /** S-87a: 1 − (1 − x)·cling: a gel factor at today's cling; beam range and core light read through these. */
+  gelMul(x) { return 1 - (1 - x) * this.gel.cling; }
+  beamRange() { return this.stat('range') * this.gelMul(GEL_BEAM); }
+  coreLight() { return LIGHT_RADIUS * this.gelMul(GEL_LIGHT); }
+
   setMode(mode) {
     this.mode = mode;
     if (mode === 'drift') { this.enemies = []; this.bolts = []; }
@@ -215,16 +222,17 @@ export class Game {
     const speed = this.stat('thrust');
     p.targetVx = intent.move.x * speed;
     p.targetVy = intent.move.y * speed;
-    const k = Math.min(1, PLAYER_ACCEL * dt);
+    updateGel(this, dt); // S-87a: the gel's cling scales accel and step only (intent and target untouched)
+    const k = Math.min(1, PLAYER_ACCEL * dt) * this.gelMul(GEL_ACCEL), gm = this.gelMul(GEL_SPEED);
     p.vx += (p.targetVx - p.vx) * k;
     p.vy += (p.targetVy - p.vy) * k;
     const u = updateUndertow(this, dt); // S-47: the Shoal current joins the realized move only (intent untouched)
-    const moved = moveBody(this.world, p, (p.vx + u.vx) * dt, (p.vy + u.vy) * dt, true);
+    const moved = moveBody(this.world, p, (p.vx + u.vx) * dt * gm, (p.vy + u.vy) * dt * gm, true);
     p.realizedVx = moved.x / dt; p.realizedVy = moved.y / dt;
     // Kill velocity into walls so we don't "charge up" against them (the core's own part; never flipped by a current).
-    const ownX = p.realizedVx - u.vx, ownY = p.realizedVy - u.vy;
-    if (Math.abs(p.realizedVx) < Math.abs(p.vx + u.vx) * 0.5) p.vx = u.vx && p.vx * ownX <= 0 ? 0 : ownX;
-    if (Math.abs(p.realizedVy) < Math.abs(p.vy + u.vy) * 0.5) p.vy = u.vy && p.vy * ownY <= 0 ? 0 : ownY;
+    const rx = p.realizedVx / gm, ry = p.realizedVy / gm, ownX = rx - u.vx, ownY = ry - u.vy; // S-87a: the gel's step share is no wall
+    if (Math.abs(rx) < Math.abs(p.vx + u.vx) * 0.5) p.vx = u.vx && p.vx * ownX <= 0 ? 0 : ownX;
+    if (Math.abs(ry) < Math.abs(p.vy + u.vy) * 0.5) p.vy = u.vy && p.vy * ownY <= 0 ? 0 : ownY;
     if (Math.hypot(p.realizedVx, p.realizedVy) > 40 && Math.random() < dt * 30) {
       const a = Math.atan2(-p.realizedVy, -p.realizedVx) + (Math.random() - 0.5) * 0.6;
       this.particle(p.x, p.y, Math.cos(a) * 60, Math.sin(a) * 60, 0.35, '#5ad8ff', 2);
@@ -393,7 +401,8 @@ export class Game {
       }
       // Pickups respect walls but are allowed to drift on top of the core.
       const [ux, uy] = pickupDrift(this, it.x, it.y); // S-47: Shoal pickups drift at half the current
-      const nx = it.x + (it.vx + ux) * dt, ny = it.y + (it.vy + uy) * dt;
+      const gs = gelAt(this.world, it.x, it.y) ? dt * GEL_PICKUP : dt; // S-87a: pickups in gel move at half
+      const nx = it.x + (it.vx + ux) * gs, ny = it.y + (it.vy + uy) * gs;
       if (!this.world.solidAtPx(nx, it.y)) it.x = nx; else it.vx *= -0.4;
       if (!this.world.solidAtPx(it.x, ny)) it.y = ny; else it.vy *= -0.4;
       if (d < p.r + 6 && it.age > PICKUP_SETTLE_S) {
@@ -449,7 +458,7 @@ export class Game {
     this.cargo = emptyKinds();
     this.burst(p.x, p.y, 50, '#ffffff', 300);
     p.x = this.nexus.x; p.y = this.nexus.y + SPAWN_OFFSET; p.vx = p.vy = 0;
-    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0;
+    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0; this.gel.cling = 0; // S-87a
     this.heat = 0; this.heatState.over = 0; this.heatState.flash = 0; // B-087 (audit 99): a respawn at the Nexus never starts overheated
     this.enemies = this.enemies.filter(e => Math.hypot(e.x - this.nexus.x, e.y - this.nexus.y) > RESPAWN_CLEAR_PX);
     this.bolts = [];
@@ -499,7 +508,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, mode: this.mode,
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip],
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip],
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29

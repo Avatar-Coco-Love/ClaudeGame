@@ -27,3 +27,18 @@ Continues `09-Implementation-Log-30.md` (near the 8 KB cap). Newest last.
   at d 54–76, ≥ 12 cells from every vault / Spire centre and 10 inside the edge, fit in all 128 worlds (64 seeds × 2 sizes).
 - Supply read for the header rule: beads ≤ 2 ▲/min with all 4 pockets farmed vs ~2 ▲/min from a parked kill farm
   (Q-007, D-018); S-87d's gelrun measures the real rate per mode. Q-057 (Ripple on Scanner / Chart) opened.
+
+## Session 223 — Build: S-87a Gel pockets (v1.15.164, D-271)
+- `gel.js`: `gelSites(seed, size, spires)` (stream 'gel', 11 draws a try), blobs clipped to the Deep, carved in `Game`
+  after the Anomalies, before the Spire stamp; `world.gel` overlay. Cling → `gelMul`; `beamRange()` replaces every
+  `stat('range')` read (beam, weave, feint, the Pulse aim line), `coreLight()` the core's light hole. Save format 30,
+  `gelSkip` (step: sites touching explored / broken cells, the save's own Spires). Minimap jade, legend row "Gel".
+- B-132 (caught before merge): the gel fill was painted in pass 1, then `paintFacets` cleared every open cell, so no
+  gel showed with Faceted rock on; the screenshot showed it, now painted after the facets.
+- Observed: seed 4242's first pocket sits wholly in open cave (0 rock cells carved), so the save test picks the site
+  with most rock. Crossing 6 gel cells: 2.37 s vs 1.10 s open (2.15×); the move-kill check divides out the gel's step
+  share (else a 0.5 step read as a wall). `gel.cjs` (5 node + 1 browser checks), colours +1 group (8 pairs).
+- First smoke 833/841: tests pinning "nothing else changes" (format-17 hash, Spire, lair) now skip gel cells (the
+  pocket is new ground; the hash reads a gel cell as generated, so the pins hold); feint.cjs's old save found the
+  format by `STEPS.length` (B-114 again: now the step that adds `feintSeen`); legend 15 kinds; two bot gates → D-271.
+- Read once: `perf.cjs VP=phone ONLY=base,gel` (new `gel` run, first pocket): mean 45.0 vs 44.2 ms, p95 66.7 vs 66.6.

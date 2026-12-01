@@ -5,10 +5,11 @@
 //      `tests/saveformat.cjs` fails on a pinned format and on a missing step).
 // Saves written before formats were tracked have no `v`; they are format 1.
 import { vaultSites, unpackBits } from './world.js';
-import { chooseSpires } from './spire.js';
+import { chooseSpires, loadSpires } from './spire.js';
+import { gelSites, seenGel } from './gel.js';
 import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS } from './config.js';
 
-export const SAVE_FORMAT = 29;
+export const SAVE_FORMAT = 30;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -40,6 +41,7 @@ export const STEPS = [
   s => ({ ...s, stats: { ...s.stats, kinds: 0, rifts: 0 } }), // 26 -> 27: S-66a feats' counters: no kind taken, no pocket emptied
   s => ({ ...s, nexus: { ...s.nexus, lure: (s.craft && s.craft.decoy > 0) || (Array.isArray(s.decoys) && s.decoys.length) ? 1 : 0 } }), // 27 -> 28: S-77b2 Lure: built if the save holds a Decoy (D-218)
   s => ({ ...s, feintSeen: false }), // 28 -> 29: S-78c first Feint seen: unseen (its toast plays once on the next sight)
+  s => ({ ...s, gelSkip: seenGelSites(s) }), // 29 -> 30: S-87a gel pockets never carve where this save has already looked (D-023)
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
@@ -47,6 +49,17 @@ function seenVaults(s) {
   const sites = vaultSites(s.seed, WORLD_SIZE_OLD), n = WORLD_SIZE_OLD * WORLD_SIZE_OLD; // format 3 predates size
   const ex = unpackBits(s.explored, n), br = unpackBits(s.broken, n);
   return sites.map((v, i) => v.cells.some(c => ex[c] || br[c]) ? i : -1).filter(i => i >= 0);
+}
+
+// S-87a: gel sites (Game's own: the save's Spires, else the choice Game makes) whose cells touch an explored / broken
+// cell. A save Game will refuse (bad size or map) gets [] and is refused by saneSave anyway.
+function seenGelSites(s) {
+  try {
+    const W = s.size, n = W * W;
+    if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
+    const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
+    return seenGel(gelSites(s.seed, W, spires), unpackBits(s.explored, n), unpackBits(s.broken, n));
+  } catch { return []; }
 }
 
 export function upgradeSave(save) {

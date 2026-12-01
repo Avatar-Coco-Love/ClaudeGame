@@ -137,7 +137,7 @@ async function nodeChecks(check) {
       const f = makeTracer(h, L.ox + 5, L.oy + L.mid, 'feint'); f.hp = f.maxHp = 1e9; h.hunters.push(f);
       return { seen: h.feintSeen, n: toasts(M, 30) }; };
     const reload = again('surge'), swap = again('drift');
-    const old = { ...JSON.parse(JSON.stringify(sv)), v: STEPS.length }; delete old.feintSeen; // the format before S-78c's step
+    const old = { ...JSON.parse(JSON.stringify(sv)), v: STEPS.findIndex(f => String(f).includes('feintSeen')) + 1 }; delete old.feintSeen; // the format before S-78c's step (S-87a added one after it)
     const up = upgradeSave(old), junk = new Game({ seed: 4242, mode: 'surge', audio: quiet, size: 256, save: upgradeSave({ ...JSON.parse(JSON.stringify(sv)), feintSeen: 'yes' }) });
     check('S-78c feint: the first Feint in sight toasts once ("feint-seen", saved flag); none behind rock, none again after a reload or a mode switch; an old save loads unseen',
       behind === 0 && !early && first === 1 && sv.feintSeen === true && reload.seen && !reload.n && swap.seen && !swap.n && up.feintSeen === false && junk.feintSeen === false,

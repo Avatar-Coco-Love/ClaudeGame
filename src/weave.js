@@ -20,7 +20,7 @@ export const WEAVE_REFUSAL = {
 
 /** The intent cell for the core's current aim: { x, y } in cells, plus the ray's end in px (for drawing). */
 export function weaveAim(game) {
-  const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.stat('range') + NOSE;
+  const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle), range = game.beamRange() + NOSE;
   const hit = w.raycast(p.x, p.y, dx, dy, range), dist = hit ? Math.max(0, hit.dist - 0.5) : range;
   const ex = p.x + dx * dist, ey = p.y + dy * dist;
   return { x: Math.floor(ex / CELL), y: Math.floor(ey / CELL), ox: p.x + dx * NOSE, oy: p.y + dy * NOSE, ex, ey };
