@@ -61,9 +61,10 @@ function follow(w, rp, speed, dt) {
 const ring = (rp, tight) => { rp.rings.push({ x: rp.x, y: rp.y, t: 0, tight }); if (rp.rings.length > RIPPLE_RINGS) rp.rings.shift(); };
 const dive = rp => { rp.state = 'under'; rp.cool = RIPPLE_COOL_S; rp.path = []; rp.hit = false; };
 
-/** Mode switch, death, respawn: every live Ripple dives (a tell, lunge, flee or surface is called off). */
+/** Mode switch, death, respawn: every live Ripple dives (a tell, lunge, flee or surface is called off). B-135: one
+ *  already at hp 0 (the beam or Echo killed it this frame, before its own pass) pays its kill now instead of diving. */
 export function resetRipples(game) {
-  for (const rp of (game.gel && game.gel.ripples) || []) if (rp && rp.state !== 'gone') dive(rp);
+  for (const rp of (game.gel && game.gel.ripples) || []) if (rp && rp.state !== 'gone') { if (rp.hp <= 0) reward(game, rp, 'kill'); else dive(rp); }
 }
 
 /** Kill (Surge) or tag (Drift): the pocket full at once + RIPPLE_PRISMS ▲ pickups; gone RIPPLE_BACK_S of play. */
