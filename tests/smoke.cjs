@@ -417,6 +417,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('echolevels', () => require('./echolevels.cjs').browserChecks(browser, url, check, errors, process.env.ECHO_LEVELS_SHOT).catch(e => check('S-70 echo level browser checks ran', false, e.message)));
     await T('undertow', () => require('./undertow.cjs').browserChecks(browser, url, check, errors, process.env.UNDERTOW_SHOT).catch(e => check('S-47 undertow browser checks ran', false, e.message)));
     await T('gel', () => require('./gel.cjs').browserChecks(browser, url, check, errors, process.env.GEL_SHOT).catch(e => check('S-87a gel browser checks ran', false, e.message)));
+    await T('ripple', () => require('./ripple.cjs').browserChecks(browser, url, check, errors, process.env.RIPPLE_SHOT).catch(e => check('S-87c ripple browser checks ran', false, e.message)));
     await T('heat', () => require('./heat.cjs').browserChecks(browser, url, check, errors, process.env.HEAT_SHOT).catch(e => check('S-48a heat browser checks ran', false, e.message)));
     await T('vent', () => require('./vent.cjs').browserChecks(browser, url, check, errors, process.env.VENT_SHOT).catch(e => check('S-48b vent browser checks ran', false, e.message)));
     await T('ore', () => require('./ore.cjs').browserChecks(browser, url, check, errors, process.env.ORE_SHOT).catch(e => check('S-49 ore browser checks ran', false, e.message)));
