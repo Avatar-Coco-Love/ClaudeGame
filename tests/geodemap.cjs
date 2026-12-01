@@ -31,7 +31,7 @@ async function nodeChecks(check) {
     if (x < 2 || y < 2 || x > w.w - 3 || y > w.h - 3 || w.ring(x, y) !== 1 || w.cells[i] !== T.ROCK) continue;
     if ([-1, 0, 1].every(dy => [-1, 0, 1].every(dx => w.cells[i + dy * w.w + dx] === T.ROCK && w.ring(x + dx, y + dy) === 1))) c = i;
   }
-  w.cells[c] = T.EMPTY; w.broken[c] = 1;
+  w.cells[c] = T.EMPTY; w.broken[c] = 1; w.cells[c - 1] = T.EMPTY; w.broken[c - 1] = 1; // its left side open: 5 slots (B-138), room for 5 growths
   g.geodes.push(G.makeGeode(w, c));
   const s = g.geodes[0], P = G.growS(s.kind), toasts = [];
   const run = sec => { for (let t = 0; t < sec - 1e-9; t += F) { G.updateGeodes(g, F); if (g.events.includes('geode-grew')) toasts.push(g.geodeGrew); g.events.length = 0; } };

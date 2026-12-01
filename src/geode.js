@@ -1,7 +1,8 @@
 // S-88a (D-280, D-281) Geode: ore you grow in rock you choose. Crafted at the Nexus (Craft tab) into a carried stock, placed
 // with B / ✦ (craft.js `tryPlace` asks here) on open Hearth / Veil / Deep floor outside the Nexus disc, ≥ GEODE_GAP cells from
 // another Geode, never on gel. Every growS(kind) s of play it turns one of its 8 neighbours that is plain T.ROCK into its
-// ring's ore (Crystal in the Hearth / Veil, Prism in the Deep; a neighbour across that line never grows, B-136); the pick
+// ring's ore (Crystal in the Hearth / Veil, Prism in the Deep; a neighbour across that line never grows, B-136; a diagonal
+// only beside open floor, B-138); the pick
 // is a fresh seededStream per growth (salt: the Geode's cell and its growth count), so a reload grows the same cells. No
 // ROCK neighbour: its clock holds at 0.
 // Mining a grown cell re-crusts it (a world listener): it yields as its ore, then is the unbroken T.ROCK it was, so the
@@ -81,7 +82,13 @@ const nbrs = (w, i) => NBR.map(([dx, dy]) => [i % w.w + dx, Math.floor(i / w.w) 
 /** The Geode's neighbours that are plain ROCK now (not DENSE, ore, shell, woven, gel or bedrock) in its own ore's rings: where
  *  it can grow. B-136 (D-283): a cell across the Veil / Deep line never grows, so every grown cell is its own ring's ore and
  *  stays tracked as loose ore after a pickup (`geodeLoose` keys the ore by the cell's ring). */
-export const rockNbrs = (w, s) => nbrs(w, s.i).filter(c => w.cells[c] === T.ROCK && !(w.gel && w.gel[c]) && geodeKind(w, c) === s.kind);
+export const rockNbrs = (w, s) => nbrs(w, s.i).filter(c => w.cells[c] === T.ROCK && !(w.gel && w.gel[c]) && geodeKind(w, c) === s.kind && reach(w, s.i, c));
+/** B-138 (D-285): a beam from the Geode's cell to a diagonal neighbour crosses one of the two cells beside it, so a diagonal
+ *  grows only when one of those is open floor (mined from there, as its side neighbour); boxed in, a Geode grows its 4 sides. */
+function reach(w, i, c) {
+  const dx = c % w.w - i % w.w, dy = Math.floor(c / w.w) - Math.floor(i / w.w);
+  return !dx || !dy || w.cells[i + dx] === T.EMPTY || w.cells[i + dy * w.w] === T.EMPTY;
+}
 
 /** World listener (Game constructor): a grown cell that broke is the unbroken ROCK it was, its slot free to grow again. */
 export function recrust(game, x, y) {

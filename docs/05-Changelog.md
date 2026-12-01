@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.17.177 — 2026-12-01
+- The Geode milestone is complete (v1.17). Measured over 32 worlds × 20 minutes in each mode: three Geodes add about
+  a sixth of a miner's income and pay back their cost in about 14 minutes, the same in Drift and Surge.
+- Fix: a Geode boxed in by rock no longer grows the corner cells you could only reach by breaking its other rock.
+  A corner cell grows only beside open floor, so every crystal it grows can be mined without losing a slot.
+
 ## v1.16.176 — 2026-12-01
 - Geodes read from afar: a filled hexagon on the minimap and map in its ore's colour (dim until it has grown
   something), a "Geode" row in the map legend, a Geode card in the Guide's new Craft group, a soft two-note chime
