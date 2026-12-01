@@ -15,3 +15,14 @@ alternatives). D-274 on.
   (peak ≤ -28 dBFS, < 1 % > 2 kHz, loud ≤ 0.5 s). Save format 32: `gel` entries `[count, timer, rippleBack]`; upgrade: 0.
 - Rejected: free-floating movement with a gel test per step (it can slide along a concave edge and stall), saving the
   Ripple's position (it is seed-placed and wanders; only the back timer matters), a Ward hitting it (spec: it is under).
+
+## D-275 — Design 227: the Surge face opens at any beam (B-134 fix, wounds last), beads 6 px, the gate bot defined; Q-057 closed
+- Play-test probe (8 seeds × 4 pockets): Surge killed 0 / 32 at beam 0 and 0 / 32 at beams 1–3 when the core sat on the
+  surfaced Ripple (B-134: `rayT` hits only hunters on the core); Drift tagged 32 / 32 at thrust 0 with a 0.5 s lag. With
+  both fixes in a scratch copy: Surge 32 / 32 at every beam (beam 0: 2 surfacings, 8.6 s, 32 hull; beam ≥ 1: 1 lunge).
+- S-87c2 (`07-Build-Specs-29.md`): on-core Ripple hit at the nose; hp kept across dives (reset on its return / load);
+  `GEL_BEAD_PX` 6 (5 read as a dot beside the round rings in a 390×844 pair). S-87d's bot and gate are written out there.
+- Q-057 closed **no**: the Drift bot found and tagged every Ripple by its rings; a Scanner / Chart mark is cut.
+- Rejected: `RIPPLE_HP` 5 → 3.5 (beam 0 kills in 2.2 of 2.5 s, no room for aim; changes every build's fight), a longer
+  `RIPPLE_UP_S` (a beam-0 core still takes the same lunge count; longer Surge window only), a beam-level floor to fight
+  (a hidden rule), leaving beam 0 out (Drift's face has no build floor, so Surge's must not either: pillar 3).
