@@ -60,7 +60,7 @@ usable end to end (D-139). Logic in a new `gel.js` (`game.js` is 550 lines). Num
 - **Tests (`ripple.cjs`):** Surge tell then lunge then beamable; Drift flee, surface, tag; reward equal across modes;
   back after 300 s; never leaves gel cells over 600 s seeded wander (8 seeds); a death mid-lunge; save / load.
 
-## S-87d — The Gel gate: Drift and Surge pay the same in a pocket; M21 closes → v1.16
+## S-87d — The Gel gate (superseded by `07-Build-Specs-29.md`, D-275)
 - **Tool `tools/gelrun.mjs`** (headless, as `huntrun`): a bot that flies Nexus → each pocket → gathers beads, takes
   its Ripple (Surge: beam on surface; Drift: steers for the surface point), banks; 32 seeds, 15 min, both modes.
 - **Gate (smoke, from a 32-seed run on a spare core):** ▲ per minute from gel (beads + Ripple) Drift / Surge in
