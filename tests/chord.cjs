@@ -12,11 +12,11 @@ const quiet = new Proxy({}, { get: () => () => {} });
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { World, vaultSites } = await import('../src/world.js');
-  const { chooseSpires } = await import('../src/spire.js');
+  const { chooseSpires, SPIRE_HALF } = await import('../src/spire.js');
   const { gelSites } = await import('../src/gel.js');
   const { chordSites, CHORD_MAX } = await import('../src/chord.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
-  const { T, RINGS, ORE_KIND, CHORD_HP, CHORD_GAP, CHORD_COUNT, CHORD_WINDOW_S, CHORD_PAY } = await import('../src/config.js');
+  const { T, RINGS, ORE_KIND, SPIRE_LANE, CHORD_HP, CHORD_GAP, CHORD_COUNT, CHORD_WINDOW_S, CHORD_PAY } = await import('../src/config.js');
   const make = (mode = 'drift', seed = 4242, size, save) => new Game({ seed, mode, audio: quiet, ...(size ? { size } : {}), ...(save ? { save } : {}) });
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
   const step = (g, s) => { for (let t = 0; t < s - 1e-9; t += 1 / 60) { g.update(1 / 60, still); g.events.length = 0; } };
@@ -27,12 +27,16 @@ async function nodeChecks(check) {
 
   // Sites over 64 seeds × both sizes (the world as generated + the seed's Spires).
   {
-    const bad = [], low = { veil: 99, deep: 99 };
+    const bad = [], low = { veil: 99, deep: 99 }, lane = { sites: 0, touched: 0, whole: 0 };
     for (const size of [160, 256]) for (let s = 1; s <= 64; s++) {
       const seed = s * 7919, w = new World(seed, [], size), spires = chooseSpires(seed, null, null, size), sites = chordSites(w, spires);
       if (s <= 4 && JSON.stringify(chordSites(new World(seed, [], size), spires)) !== JSON.stringify(sites)) bad.push(`${size}/${seed} not stable`);
       const gel = gelSites(seed, size, spires), gelCells = new Set(gel.flatMap(q => q.cells)), blocks = [...vaultSites(seed, size), ...spires, ...gel];
       for (const k of Object.keys(CHORD_COUNT)) low[k] = Math.min(low[k], sites.filter(q => q.key === k).length);
+      const lanes = new Set(); // audit 239 (D-289): every cell a Wake lane could clear (wake.js clearLanes, before its stops)
+      for (const p of spires) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) for (let k = 1; k <= SPIRE_LANE.len; k++) for (let o = -SPIRE_LANE.half; o <= SPIRE_LANE.half; o++)
+        lanes.add((p.y + dy * (SPIRE_HALF + k) + (dy ? 0 : o)) * size + p.x + dx * (SPIRE_HALF + k) + (dx ? 0 : o));
+      for (const q of sites) { const n = q.cells.filter(c => lanes.has(c)).length; lane.sites++; if (n) lane.touched++; if (n === q.cells.length) lane.whole++; }
       sites.forEach((q, i) => {
         if (q.cells.length < 3 || q.cells.length > 4) bad.push(`${size}/${seed} site ${i} ${q.cells.length} cells`);
         if ([...blocks, ...sites.filter(o => o !== q)].some(b => Math.hypot(b.x - q.x, b.y - q.y) < CHORD_GAP)) bad.push(`${size}/${seed} site ${i} too close`);
@@ -47,6 +51,10 @@ async function nodeChecks(check) {
     }
     check('S-89a chord: sites seeded and stable; 3–4 cells on the distance-2 ring, none touching, each generated ROCK / DENSE, never gel, in the site\'s ring; ≥ 8 from vaults / Spires / gel / each other; 64 seeds × both sizes fit ≥ 5 a ring',
       !bad.length && low.veil >= 5 && low.deep >= 5, `fewest ${JSON.stringify(low)}; ${bad.slice(0, 4).join('; ')}`);
+    // Audit 239 (D-289): D-288 lets a Wake lane spend a chord (a lane break opens its window); that stays rare: ≤ 5 % of
+    // sites touched by a lane, ≤ 1 % wholly inside one (a lane resolving a chord pays it free).
+    check('Audit 239 chord: Wake lanes touch ≤ 5 % of chord sites and hold ≤ 1 % whole (64 seeds × both sizes; D-288 / D-289)',
+      lane.touched <= 0.05 * lane.sites && lane.whole <= 0.01 * lane.sites, JSON.stringify(lane));
   }
 
   // A live game: cells stamped, hp as rock × ring, no ore kind (the Echo's Mine), not dug by the Burrower.

@@ -24,3 +24,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 234 leftovers** (sweep in-session: `geode.js` S-88a, its hooks in `craft.js` / `boss.js` / `weave.js` / the
   world listeners; fixed: B-136 a Geode across the Veil / Deep line, D-283). Watch: a lair refund drops a Geode's grown
   cells from tracking (unreachable now; close at 239 if still so). Open: none new.
+- **Audit 239 leftovers** (sweep in-session: `chord.js` S-89a, every cell writer vs `T.CHORD`, `geoderun.mjs`; no bug;
+  D-288's Wake lane cost measured and bounded, D-289). Audit 234's Geode lair-refund watch closed (unreachable). Watch:
+  B-137 `drawcost` (once, not since 235). Open: none new.
