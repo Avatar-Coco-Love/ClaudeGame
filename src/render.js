@@ -21,6 +21,7 @@ import { drawRift } from './rift.js';
 import { drawUndertow } from './undertow.js';
 import { drawGel } from './gel.js';
 import { drawChords } from './chord.js';
+import { drawSeeps } from './seepview.js';
 import { drawRipples } from './ripple.js';
 import { drawShatter } from './shatter.js';
 import { drawHeat } from './heat.js';
@@ -194,6 +195,7 @@ export class Renderer {
     drawUndertow(this, ctx, left, top, vw, vh); // S-47: dashes moving with the Shoal currents
     drawAurora(this, ctx); // S-33: ore in the core's light shimmers during an aurora
     drawRift(this, ctx); // S-57a: an open rift's pocket shimmers
+    drawSeeps(this, ctx, left, top, vw, vh); // S-91b: the flood's soft fill, steeped ore's inner line, a dormant spring's dot
     drawAnomalies(this, ctx, left, top, vw, vh); // S-35: hexagrams, faint in rock, full once open
     drawVents(this, ctx, left, top, vw, vh); // S-48b: Kiln flare vents
     drawLocks(this, ctx, left, top, vw, vh); // S-58: a Flare Lock's warm shell edge

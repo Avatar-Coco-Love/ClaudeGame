@@ -64,3 +64,13 @@ Continues `09-Implementation-Log-32.md`; sessions 236–238 archived in audit 24
   40, BFS order, Drift = Surge, woven cell frees volume, steeped +1 / off-flood 0, save, old save skip. No bugs.
 - World-diff checks (`spire`, `worldsize` pin, `boss` lair + clearBosses) read a spring's 3×3 as generated (`seepStamped`).
 - Not drawn yet (S-91b): a flood is only visible as open floor; no screenshot (no visual change this PR).
+
+## Session 246 — Build: S-91b Seeps read (v1.18.187, D-297)
+- New `seepview.js` (`drawSeeps`, `drawSeepMarks`, `steepedCells`, `seepDot`); one call each in `render.js` / `hud.js`;
+  legend row "Seep", Guide `.g-seep` after Chord, `audio.seepDrip` / `seepFull` called from `updateSeeps`.
+- Measured: aqua-white #bff6ff is 24 vs the Veil edge and 7 vs Shard (all visions); #c8f8c0 ≥ 28 vs every ring edge.
+  Legend at 320: 5 lines with 18 kinds; 5 / 3 px gaps → 4 lines normal, Large still 5 (width-bound, D-297).
+- Checks: new `seepmap.cjs` (node: drip count 39 + 1 settle near, 0 far; inner line = seepBonus ore; map dot + pale
+  cells only once seen; browser: dormant dot, every flooded cell filled + 1 front, legend Seep once seen), `colours`
+  (17 seep pairs), `guide` (Seep row), `audio` (drip / settle levels), `mapview` (Large ≤ 5 lines).
+- Screenshot 390×844 viewed: the cross tunnel fills pale green, front brighter, 3 steeped ores outlined. No bugs.

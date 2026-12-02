@@ -101,11 +101,11 @@ async function legendChecks(browser, url, check, errors, shot) {
       const lines = new Set(es.map(e => Math.round(e.top))).size, se = document.scrollingElement;
       return { n: es.length, want: LEGEND.length, on, clear, apart, smallOk, lines, scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight };
     }, large);
-    const ok = r.n === r.want && r.want >= 16 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= 4);
+    const ok = r.n === r.want && r.want >= 16 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= (large ? 5 : 4)); // D-297: 18 kinds at Large are wider than 4 × 304 px in any order
     fit.push(ok ? '' : `${w}x${h}${large ? 'L' : ''} ${JSON.stringify(r)}`);
     if (shot && !large) await pg.screenshot({ path: shot.replace(/(\.png)?$/, `-legend-${w}x${h}.png`) });
   }
-  check('S-76 legend: all kinds (17 with S-89b Chord; column gap 7 px, glyph 14 px, portrait to the 8 px gutters) at 320×568 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 4 lines',
+  check('S-76 legend: all kinds (18 with S-91b Seep; column gap 5 px, glyph 14 px + 3, portrait to the 8 px gutters) at 320×568 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 4 lines (Large ≤ 5)',
     fit.every(f => !f), fit.filter(Boolean).join(' | '));
   await pg.close();
 }

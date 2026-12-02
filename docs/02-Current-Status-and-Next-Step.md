@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-02_ · **Session counter: 245** · **Version: v1.18.186**
-**Scope (D-119, `01`):** M1–M23 ✅ (v1.0 = M5 … v1.16 = M21 Gel, v1.17 = M22 Geode, v1.18 = M23 Chord; milestones in `04`). Balance: S-86 built (D-269). M21 Gel: S-87a…d (D-271…278). M22 Geode ✅: S-88a…c (D-280…285). M23 Chord ✅: S-89a…c (D-286…291). M24 Seep: S-90, S-91a ✅ (D-296), S-91b/c (`07-…-32`). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
+_Last updated: 2026-12-02_ · **Session counter: 246** · **Version: v1.18.187**
+**Scope (D-119, `01`):** M1–M23 ✅ (v1.0 = M5 … v1.16 = M21 Gel, v1.17 = M22 Geode, v1.18 = M23 Chord; milestones in `04`). Balance: S-86 built (D-269). M21 Gel: S-87a…d (D-271…278). M22 Geode ✅: S-88a…c (D-280…285). M23 Chord ✅: S-89a…c (D-286…291). M24 Seep: S-90, S-91a/b ✅ (D-296/297), S-91c (`07-…-32`). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -26,7 +26,7 @@ _Last updated: 2026-12-02_ · **Session counter: 245** · **Version: v1.18.186**
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). `08`.
-- Seeps (S-91a, D-296, `seep.js`): 6 sealed springs; a carve wakes a 40-cell flood; ore by it +1. `08-…-3`.
+- Seeps (S-91a/b, D-296/297, `seep.js`, `seepview.js`): 6 sealed springs; a carve wakes a 40-cell flood. `08-…-3`.
 - Chords (S-89a…c, D-286…291, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites of 3–4 `T.CHORD` cells; all broken in 4 s pays, else rock; pulse, blink, notes, map triad: `08-…-3`.
 - Gel (S-87a…d, `gel.js`; D-271…278) and Geode (S-88a/b, `geode.js`; D-280…284): `08-…-3`.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
@@ -36,13 +36,13 @@ _Last updated: 2026-12-02_ · **Session counter: 245** · **Version: v1.18.186**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; zoom D-266 / D-267; legend S-76, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 35, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 45 from D-292; last D-296), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-33`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 45 from D-292; last D-297), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-33`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d (D-236), S-79a/b/c (D-245), S-79d1 (D-248), S-79d1b3 (D-259; b / b2 not merged, D-250 / D-257), S-80 (D-251), S-81…S-86, S-87a…d, S-88a…c, S-89a…c, S-90, S-91a built (S-84 gate D-260); S-79d2 read, out of band (D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d (D-236), S-79a/b/c (D-245), S-79d1 (D-248), S-79d1b3 (D-259; b / b2 not merged, D-250 / D-257), S-80 (D-251), S-81…S-86, S-87a…d, S-88a…c, S-89a…c, S-90, S-91a/b built (S-84 gate D-260); S-79d2 read, out of band (D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack` = hunters + a Pincer pair, 1.00× of `deep`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 246: S-91b Seeps read: look, map, Guide, sound (`07-Build-Specs-32.md`, D-293 / D-296).
+Design 247: play-test Seeps; specs past S-91c in `07` (S-91c is Build 248).

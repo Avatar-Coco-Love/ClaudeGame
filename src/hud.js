@@ -12,6 +12,7 @@ import { drawWardMarks } from './ward.js';
 import { drawDecoyMarks } from './decoy.js';
 import { drawGeodeMarks } from './geode.js';
 import { drawChordMarks } from './chord.js';
+import { drawSeepMarks } from './seepview.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
@@ -93,6 +94,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawWardMarks(m, g, sc); // S-56: placed Wards, a lime ring, always shown
   drawDecoyMarks(m, g, sc); // S-77a: placed Decoys, a peach diamond, always shown
   drawChordMarks(m, g, sc, note); // S-89b: a seen live chord, a lime triad
+  drawSeepMarks(m, g, sc, note); // S-91b: a seen spring a pale dot, its explored flood pale cells
   drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown
   drawAnomalyMarks(m, g, sc, note); // S-37: seen sites, filled when charged, hollow while recharging
   drawRiftMark(m, g, sc); // S-57a: an open rift's pocket

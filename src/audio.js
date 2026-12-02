@@ -130,6 +130,10 @@ export class Audio {
   chordNote(k) { this.tone(CHORD_NOTES[k % CHORD_NOTES.length], 0.3, { type: 'sine', vol: 0.06 }); }
   chordResolve(n) { CHORD_NOTES.slice(0, n).forEach(f => this.tone(f, 0.45, { type: 'sine', vol: 0.025 })); }
   chordSilence() { this.tone(82, 0.3, { type: 'sine', vol: 0.07, slide: -30 }); }
+  // S-91b: a seep floods a cell (≤ SEEP_RATE a second): a soft rising drip, its pitch stepping with the flood; one low settle
+  // when the volume is used. Both under the chord note's peak (audio.cjs).
+  seepDrip(n) { this.tone(620 + (n % 5) * 60, 0.08, { type: 'sine', vol: 0.03, slide: 160, throttle: 0.12, key: 'seep' }); }
+  seepFull() { [587, 440].forEach((f, i) => this.tone(f, 0.35, { type: 'sine', vol: 0.035, delay: i * 0.14 })); }
   weave() { this.tone(880, 0.07, { type: 'sine', vol: 0.05, slide: -220 }); } // S-79a: a short soft knit as a cell is laid
   modeSwitch() { this.tone(520, 0.06, { type: 'sine', vol: 0.06 }); } // S-13: a short soft click when Q / ⟂ changes the beam
   // S-14: Pulse release, a soft low thump (sine, pitch drops) that grows with the charge; a fizzle is a faint short tick.

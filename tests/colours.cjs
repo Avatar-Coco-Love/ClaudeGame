@@ -33,7 +33,7 @@ const deltaE = (a, b, vision) => { const A = lab(sim(a, vision)), B = lab(sim(b,
 // MIN_DE (S-40: "a pair that fails gets a shape difference, not a new colour"). Each shape is proved from the draw code.
 function groups() {
   const read = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
-  const src = read('config.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js');
+  const src = read('config.js'), seepv = read('seepview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js');
   const list = name => JSON.parse(src.match(new RegExp(`${name} = (\\[[^\\]]*\\])`))[1].replace(/'/g, '"'));
   const shapes = {
     // world: every Anomaly site is the same hexagram (two triangles), so the kinds rest on colour alone
@@ -46,6 +46,7 @@ function groups() {
     pentagon: /kind === 'calx'\) \{ pentagon\(g,/.test(render) && /else \{[^}]*pentagon\(g,/.test(terr),
     star: /const spikes = 3 \+ tier;/.test(render), // tier t: a (3 + t)-point star
     bars: /t === T\.CHORD\) \{[^}]*for \(const dx of \[-5, 0, 5\]\)/.test(terr), // S-89a: a chord cell's three upright bars
+    pool: /ctx\.fillRect\(p\[0\], p\[1\], CELL, CELL\)/.test(seepv), // S-91b: a flooded cell is a whole-cell fill, no glyph
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
@@ -94,7 +95,11 @@ function groups() {
   // 15 at ΔE 25 under the four visions, best 24; Lumen is 7 under deuteranopia, D-288).
   const chordM = src.match(/CHORD_EDGE = '(#[0-9a-f]{6})'/), chord = chordM && { id: 'chord', c: chordM[1], shape: 'bars' };
   if (chord) for (const o of [...walls, ...res]) pairs.push([chord, o]);
-  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-91b: the seep flood (a whole-cell fill) vs every ring edge and the gel by colour alone; vs the ores and chord by shape
+  // (their glyphs / bars; aqua-white failed the Veil edge at 24 and Shard at 7, D-297).
+  const seepM = src.match(/SEEP_HUE = '(#[0-9a-f]{6})'/), seep = seepM && { id: 'seep', c: seepM[1], shape: 'pool' };
+  if (seep) for (const o of [...walls.map(x => ({ ...x, shape: 'cell' })), gel, ...res, chord].filter(Boolean)) pairs.push([seep, o]);
+  return { pairs, shapes, counts: { seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -106,6 +111,7 @@ function run() {
   out.push({ name: 'colours: read the woven lattice (S-79a) and the 10 ring edges it must read apart from', ok: counts.woven === 10, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the gel (S-87a) and the 2 Deep edges, 5 ores and Anomaly amber it must read apart from', ok: counts.gel === 8, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the chord (S-89a) and the 10 ring edges + 5 ores it must read apart from', ok: counts.chord === 15, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',
     ok: !missing.length, detail: missing.join(', ') });
