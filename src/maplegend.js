@@ -1,7 +1,8 @@
 // S-76 map legend: beside the big map (D-191), the kinds of mark drawn on it this open, each as its own glyph in its
 // colour + one word, in a fixed order. Only kinds present show (a full legend would list things not met yet). The kinds
 // come from drawMinimap's `kinds` Map (kind → colours drawn), so there is no second scan of the world.
-import { BEACON_RGB, RELAY_RGB, HEATSINK_RGB, WARD_RGB, DECOY_RGB, RIFT_RGB, UNDERTOW_RGB, VENT_RGB, SPIRE_MARK_COLOR, ANOMALY_KINDS, BOSS_RGB, FEINT_RGB, GEL_RGB, T, MATERIAL, CHORD_EDGE } from './config.js';
+import { BEACON_RGB, RELAY_RGB, HEATSINK_RGB, WARD_RGB, DECOY_RGB, RIFT_RGB, UNDERTOW_RGB, VENT_RGB, SPIRE_MARK_COLOR, ANOMALY_KINDS, BOSS_RGB, FEINT_RGB, GEL_RGB, T, MATERIAL, CHORD_EDGE, SEEP_HUE } from './config.js';
+import { seepDot } from './seepview.js';
 import { triad } from './chord.js';
 
 const rgb = s => `rgb(${s})`;
@@ -26,11 +27,12 @@ const GLYPH = {
   feint: (m, x, y) => { m.fillStyle = rgb(FEINT_RGB); m.beginPath(); m.moveTo(x, y - 3); m.lineTo(x + 3, y); m.lineTo(x, y + 3); m.lineTo(x - 3, y); m.closePath(); m.fill(); },
   gel: (m, x, y) => { m.fillStyle = `rgba(${GEL_RGB}, 0.5)`; m.strokeStyle = rgb(GEL_RGB); m.lineWidth = 1; disc(m, x, y, 3.5); m.fill(); m.stroke(); },
   chord: (m, x, y) => { m.fillStyle = CHORD_EDGE; triad(m, x, y); }, // S-89b
+  seep: (m, x, y) => { m.fillStyle = SEEP_HUE; m.globalAlpha = 0.5; m.fillRect(x - 4, y - 4, 8, 8); m.globalAlpha = 1; seepDot(m, x, y); }, // S-91b: pale flood + spring dot
   spire: (m, x, y) => { m.strokeStyle = SPIRE_MARK_COLOR; m.lineWidth = 1.25; poly(m, x, y, 3.5, 6, Math.PI / 6); m.stroke(); },
 };
 /** The legend's kinds, in order, with their one word. */
 export const LEGEND = [['nexus', 'Nexus'], ['ping', 'Ping'], ['current', 'Current'], ['vent', 'Vent'], ['beacon', 'Beacon'],
-  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord']];
+  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord'], ['seep', 'Seep']];
 const GLYPH_PX = 14, GLYPH_SCALE = 1.6, MAX_DOTS = 4, STEP = { lair: 15 }; // px between side-by-side colours (an octagon is wide)
 
 /** Every kind with sample colours: what the legend shows in a world that has them all (tests). */

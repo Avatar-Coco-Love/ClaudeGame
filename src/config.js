@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.18.186';
+export const VERSION = '1.18.187';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -581,3 +581,6 @@ export const CHORD_PULSE_S = 1.6, CHORD_BLINK_HZ = 4, CHORD_NOTES = [523, 659, 7
 // ≥ SEEP_GAP from every vault, Spire, gel pocket, chord centre and each other, its 5×5 all natural rock / ore (SEEP_TRIES a site).
 // Woken by an open 4-neighbour, it floods SEEP_RATE cells / s up to SEEP_REACH; ore beside the flood yields SEEP_BONUS more.
 export const SEEP_COUNT = { veil: 3, deep: 3 }, SEEP_GAP = 10, SEEP_TRIES = 200, SEEP_RATE = 3, SEEP_REACH = 40, SEEP_BONUS = 1;
+// S-91b (D-297, seepview.js): flood fill SEEP_HUE at SEEP_ALPHA (front × 2), pale sea-glass: aqua-white failed the Veil edge (colours.cjs).
+// A flooded cell drips (audio) only while the core is within SEEP_HEAR cells of its spring.
+export const SEEP_HUE = '#c8f8c0', SEEP_ALPHA = 0.2, SEEP_HEAR = 14;

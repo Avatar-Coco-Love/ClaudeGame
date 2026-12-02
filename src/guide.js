@@ -1,7 +1,7 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
-import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S } from './config.js';
+import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS } from './config.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -52,7 +52,9 @@ export function renderGuide(body, state, keyFor, touch) {
   }
   const ch = el('p', 'g-chord'), cg = el('span', 'g-glyph', '∴'); cg.style.color = CHORD_EDGE; // S-89b: after the ores, always
   ch.append(cg, el('b', null, 'Chord'), ` Lime rock in the Veil and Deep. Break every cell within ${CHORD_WINDOW_S} s and it pays; too slow and it falls silent. Carve in first. Arc and Pulse help.`);
-  ores.append(ch);
+  const sp = el('p', 'g-seep'), sg = el('span', 'g-glyph', '∘'); sg.style.color = SEEP_HUE; // S-91b: after the Chord, always
+  sp.append(sg, el('b', null, 'Seep'), ` A sealed spring in the Veil and Deep. Open it and light floods the tunnels you carve, so carve where you want it. Ore beside the flood yields +${SEEP_BONUS}.`);
+  ores.append(ch, sp);
   body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
 }
 

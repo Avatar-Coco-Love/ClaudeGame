@@ -65,3 +65,15 @@ alternatives). D-292 on.
 - Tools: `runBot` gets `seep: 'off'` (default), `clearSeeps` puts springs back as generated, so older gates keep numbers.
 - Rejected: stamping old saves everywhere (would retype rock the player has seen); sites picked after the gel carve
   (the upgrade would need the carve too); a per-site stream with no draws to make.
+
+## D-297 — S-91b as built: the seep read; the legend tightens (Build 246)
+- Hue: the spec's aqua-white failed `colours.cjs` (best aqua-white 24 vs the Veil edge, 7 vs Shard); `SEEP_HUE`
+  '#c8f8c0' (pale sea-glass) clears all 10 ring edges and the gel at ≥ 28 by colour; ores and chord by shape (a flooded
+  cell is a whole-cell fill, they carry glyphs / bars). Fill 0.2, front 0.4; no light (Beacons own light).
+- Sound: a drip a cell the flood reaches past the spring (≤ 3 / s, throttled 0.12 s), only within `SEEP_HEAR` 14 cells;
+  one two-note settle at 40. Both under the chord note's peak (audio.cjs).
+- Legend: 18 kinds overflowed 4 portrait lines at 320. Column gap 7 → 5 px, glyph-to-word 4 → 3: normal text fits 4.
+  Large text: its entries alone are 1135 px + 14 gaps > 4 × 304 in any order, so Large may take 5 lines (supersedes
+  D-211's "Large text too"); on screen, clear of the map and close line, no scroll all still checked.
+- Rejected: a darker aqua (Shard ≤ 7); renaming "Heat Sink" or re-ordering the legend to pack (fits by < 4 px, breaks
+  with the next kind or another phone font); a 12 px glyph (every mark smaller to fit one more).

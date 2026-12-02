@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.18.187 — 2026-12-02
+- Seeps now show: a sealed spring is a dim dot in the rock; a woken one's flood is a soft pale-green fill, its leading
+  cell brighter, and steeped ore gets a thin inner outline. The map marks a seen spring and the flood you have explored
+  ("Seep" in the legend), the Guide explains them, and a flood drips softly nearby, settling once it is full.
+
 ## v1.18.186 — 2026-12-02
 - Seeps: six springs of light now lie sealed in the Veil and the Deep. Carve into one and it wakes, flooding the open
   cells nearest it, three a second, up to forty. Ore beside the flood is steeped and gives one more of its kind when

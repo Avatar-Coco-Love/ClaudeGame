@@ -5,7 +5,7 @@
 // turns solid (a Weave, a re-crusted Geode) drops out and frees its volume. Ore 4-adjacent to the flood is steeped: it
 // yields SEEP_BONUS more of its kind when it breaks (any beam, the Echo too). One rule in Drift and Surge; creatures ignore
 // it. Saved: `seeps` (per site its flooded cells, in order; [] = unwoken) and `seepSkip` (D-023, D-296).
-import { RINGS, T, SEEP_COUNT, SEEP_GAP, SEEP_TRIES, SEEP_RATE, SEEP_REACH, SEEP_BONUS } from './config.js';
+import { RINGS, T, SEEP_COUNT, SEEP_GAP, SEEP_TRIES, SEEP_RATE, SEEP_REACH, SEEP_BONUS, SEEP_HEAR, CELL } from './config.js';
 import { seededStream, vaultSites, insideBorder } from './world.js';
 import { gelSites } from './gel.js';
 import { chordSites } from './chord.js';
@@ -118,12 +118,14 @@ export function updateSeeps(game, dt) {
     if (s.flood[0] !== s.spring) { s.flood.unshift(s.spring); w.seep[s.spring] = id + 1; if (s.flood.length === 1) s.t = 0; } // wakes (or reopens)
     if (s.flood.length > SEEP_REACH) { const c = s.flood.pop(); w.seep[c] = 0; }
     s.t = Math.min(s.t + dt, 1); // a long frame floods 3 cells at most
+    const p = game.player, hear = !!(p && game.audio) && Math.hypot(p.x / CELL - s.x - 0.5, p.y / CELL - s.y - 0.5) <= SEEP_HEAR;
     while (s.t >= 1 / SEEP_RATE) {
       s.t -= 1 / SEEP_RATE;
       if (s.flood.length >= SEEP_REACH) continue;
       const k = nextSeepCell(w, s);
       if (k < 0) continue;
       s.flood.push(k); w.seep[k] = id + 1;
+      if (hear) { game.audio.seepDrip(s.flood.length); if (s.flood.length === SEEP_REACH) game.audio.seepFull(); } // S-91b
     }
   });
 }
