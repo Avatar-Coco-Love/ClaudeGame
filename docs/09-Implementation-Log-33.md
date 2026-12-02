@@ -62,4 +62,5 @@ Continues `09-Implementation-Log-32.md`; sessions 236–238 archived in audit 24
 - Measured: `SEEP_TRIES` 40 left 1–2 Veil springs on some seeds; 200 fits 6 on 512 worlds (D-296).
 - Checks (`seep.cjs`, in smoke): placement 64 seeds × both sizes, stamp, sleep / wake, rate 4,7,10,13 at 1–4 s, reach
   40, BFS order, Drift = Surge, woven cell frees volume, steeped +1 / off-flood 0, save, old save skip. No bugs.
+- World-diff checks (`spire`, `worldsize` pin, `boss` lair + clearBosses) read a spring's 3×3 as generated (`seepStamped`).
 - Not drawn yet (S-91b): a flood is only visible as open floor; no screenshot (no visual change this PR).
