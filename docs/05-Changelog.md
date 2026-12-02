@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.18.186 — 2026-12-02
+- Seeps: six springs of light now lie sealed in the Veil and the Deep. Carve into one and it wakes, flooding the open
+  cells nearest it, three a second, up to forty. Ore beside the flood is steeped and gives one more of its kind when
+  it breaks. Where you dig before the flood arrives decides where it goes. (They show up properly next update.)
+
 ## v1.18.185 — 2026-12-02
 - Health check: no change on screen. The Pulse outline now matches the burst even in an odd spot (starting inside rock),
   and chord pay was measured against a whole world: twelve chords are a find worth about a third of 20 minutes' mining.

@@ -3,11 +3,11 @@
 let check = () => {};
 
 /** FNV-1a over the cells and the site lists (vaults, Spires, Anomaly sites) of a Game's world. */
-function worldHash(g) {
+function worldHash(g, seep = new Set()) {
   let h = 0x811c9dc5;
   const mix = v => { h ^= v & 0xff; h = Math.imul(h, 0x01000193) >>> 0; };
   const gen = g.world.gel && new g.world.constructor(g.world.seed, g.vaultSkip, g.world.w); // S-87a: a gel cell hashes as generated (the pocket is new ground)
-  g.world.cells.forEach((c, i) => mix(gen && (g.world.gel[i] || (g.world.chord && g.world.chord[i])) ? gen.cells[i] : c)); // S-89a: a chord cell too
+  g.world.cells.forEach((c, i) => mix(gen && (g.world.gel[i] || (g.world.chord && g.world.chord[i]) || seep.has(i)) ? gen.cells[i] : c)); // S-89a: a chord cell too; S-91a: a spring's 3×3
   const sites = JSON.stringify([g.world.w, g.world.vaults.map(v => [v.x, v.y, v.kind]), g.spires.map(s => [s.x, s.y]),
     g.anomaly.sites.map(s => [s.x, s.y, s.ring, s.kind])]);
   for (let i = 0; i < sites.length; i++) mix(sites.charCodeAt(i));
@@ -30,11 +30,12 @@ async function sizeChecks() {
   const { Game } = await import('../src/game.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { packBits } = await import('../src/world.js');
+  const { seepStamped } = await import('../src/seep.js');
   const audio = new Proxy({}, { get: () => () => {} });
   const got = {}, ups = {};
   for (const seed of Object.keys(PINNED).map(Number)) {
     const up = ups[seed] = upgradeSave(oldSave(Game, audio, seed));
-    got[seed] = up ? worldHash(new Game({ seed, mode: 'drift', audio, save: up })) : 'no save';
+    got[seed] = up ? (g => worldHash(g, seepStamped(g)))(new Game({ seed, mode: 'drift', audio, save: up })) : 'no save';
   }
   const bad = Object.keys(PINNED).filter(k => got[k] !== PINNED[k]);
   check('a format-17 save loads at 160 with the same cells, vaults, Spires and Anomaly sites (S-45, pinned)',

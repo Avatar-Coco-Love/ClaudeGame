@@ -54,3 +54,14 @@ alternatives). D-292 on.
   risk. Rule: a report-only line names what bounds it (supply, cap) in the decision that keeps it. Too much: none.
 - Rejected: lowering `CHORD_PAY` (the bot's share is a chase-everything upper bound, and Pulse is on par); a hard
   ≤ 10 % gate on the bot share (seed-noisy: 4.7–21 % per run, would flake).
+
+## D-296 — Seeps as built (Build 245, S-91a)
+- Sites are chosen on the world as generated, before the gel is carved, with gel cells read as open, so Game and the
+  save upgrade pick the same springs. `SEEP_TRIES` 40 → 200: at 40 / 80 some worlds held 1–2 Veil springs (the 5×5 must
+  be natural rock / ore of the ring); 120 was the first to fit 6 on 128 worlds; 200 fits 512 (both sizes). No per-site
+  stream: a site has no shape draws, so `'seep'` alone (2 draws a try) moves nothing else (D-025 holds).
+- Old saves (format 35): `seepSkip` = sites whose 5×5 has an explored / broken cell (D-023's way, as `chordSkip`); the
+  rest stamp sealed and unwoken. A woven spring stops the flow until it opens; a long frame floods ≤ 3 cells.
+- Tools: `runBot` gets `seep: 'off'` (default), `clearSeeps` puts springs back as generated, so older gates keep numbers.
+- Rejected: stamping old saves everywhere (would retype rock the player has seen); sites picked after the gel carve
+  (the upgrade would need the carve too); a per-site stream with no draws to make.

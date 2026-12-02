@@ -118,6 +118,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./geodemap.cjs').nodeChecks(check).catch(e => check('S-88b geodemap checks ran', false, e.message));
   await require('./chord.cjs').nodeChecks(check).catch(e => check('S-89a chord checks ran', false, e.message));
   await require('./chordmap.cjs').nodeChecks(check).catch(e => check('S-89b chordmap checks ran', false, e.message));
+  await require('./seep.cjs').nodeChecks(check).catch(e => check('S-91a seep checks ran', false, e.message));
   await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
   await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));
   await require('./tracer.cjs').nodeChecks(check).catch(e => check('S-72 tracer checks ran', false, e.message));
