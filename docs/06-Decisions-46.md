@@ -39,3 +39,12 @@ alternatives). D-298 on.
   plan: the width is the point); the Echo towing (the ally stays a miner); creatures that chase or block it (a Surge-
   only effect); Shoal / Kiln bolides (they own the Undertow and heat, as Q-060 / Q-061); a bolide that is a world cell
   (pillar 3: every solid cell carves); mirror cells (D-280).
+
+## D-301 — Seep gate: `SEEP_BONUS` 2 (D-299's tune order), M24 ✅ (Build 248, S-91c)
+- `tools/seeprun.mjs` (mid build, hunters on, Anomalies / gel / chords off): mine; a spring whose 5×5 is explored → carve
+  to it, cut a line to beside the nearest seen ore ≤ 20 cells, wait while the flood grows, mine the site's steeped ore.
+- At `SEEP_BONUS` 1 (32 seeds × 20 min): share 1.8 / 1.7 % (Drift / Surge), below 3 % → the order's one step, bonus 2:
+  share 3.4 / 3.2 %, steeped worth/min 1.24 / 1.27, Surge ÷ Drift 1.03 (90 % 0.93–1.13), ~73 of 192 springs woken a
+  mode, 0 deaths. Gate in smoke (`seep.cjs`): ratio band, springs woken and steeped both modes, share 3–10 %.
+- Rejected: `SEEP_REACH` up (the order says bonus first; more volume favours rooms over lines); a bot that hunts
+  springs (players find them while mining; the gate measures that); ratio by steeped breaks (worth is what banks).
