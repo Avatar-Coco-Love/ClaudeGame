@@ -64,3 +64,15 @@ alternatives). D-286 on.
   portrait legend's max width from the map's (294) to the screen less 8 px gutters (304); gap stays 7 px. Rejected: a
   smaller Large font (a11y), 5 lines (the 100 px reserve), dropping multi-colour dots (they say which ore / boss).
 - **Guide:** the Chord row shows from the start (rule, not a reward: no unlock), glyph ∴ in lime, after the ores.
+
+## D-291 — S-89c as built: `CHORD_HP` 0.7 → 0.55; the gate's bot and reads (Build 241)
+- **Miss:** solvable failed at 0.7: a 4-cell Veil site at L0 is 3 × (0.98 / 1 + 0.25) = 3.69 s, 92 % of the 4 s window
+  (bar 80 %). Read at 32 seeds (D-253): `CHORD_HP` 0.55 → 76.5 %, Surge ÷ Drift 0.913 [0.83–0.99], share 7.9 / 6.1 %;
+  `CHORD_WINDOW_S` 5 → 73.8 %, 0.982, share 10.0 % (over the ≤ 10 % expectation). Chose 0.55: chord hp = rock hp, the
+  4 s the S-89b arc and Guide show stays, the share stays a find. Rejected: window 5 (share at the cap), 0.6 (81.8 %).
+- **Bot:** mines as surgebot; a chord with an explored cell and cargo room for its pay → carve to the centre (paths never
+  dig chord cells), open the 8 distance-1 cells, strike the cell nearest the aim; an open window skips the carving (a
+  Pulse pierce opened windows early: 0 / 6 resolved before). Seed k beams Focus / Wide / Pulse / Arc by k % 4.
+- **Read:** resolves by mode, drift + surge: Focus 76 / 78, Arc 68 / 71, Wide 37 / 62, Pulse 26 / 89. Pulse's charge /
+  recover cadence is slow per cell; the spec says no mode is needed, so it stands, weighed in Design 242.
+- The gate's struck count is every window opened (stray hits too): a miss is a miss whoever opened it.

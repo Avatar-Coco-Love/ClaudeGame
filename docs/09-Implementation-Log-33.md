@@ -46,3 +46,11 @@ Continues `09-Implementation-Log-32.md`. Newest last.
 - Observed: resolve peak -30.4, note -33.6, thud -32.9 dBFS (pickup -27.6). Screenshot 390×844 viewed: window arcs
   read clearly around the standing cells. No new bugs. Smoke 900 / 900 on the second run; the first failed only the
   `bigworld` d 100 / d 30 draw ratio (1.64×) in a 1044 s loaded run; alone it read 0.90× / 1.02× (watch).
+
+## Session 241 — Build: S-89c Chord gate; M23 ✅ (v1.18.182, D-291)
+- New `tools/chordrun.mjs`: `solvable()` (64 seeds × both sizes, 1536 sites) + the bot (32 seeds × 20 min × 2 modes,
+  ~70 s); in smoke via `gates.cjs` SMOKE and a `chord.cjs` row (fails on v1.17.181: no tool; and at `CHORD_HP` 0.7).
+- Observed: at 0.7 solvable FAIL (92.3 %), fair already ok (0.930). Tuned `CHORD_HP` 0.55 (D-291). Bot: 0 deaths,
+  0 stuck; ~150 struck a mode, 66–72 % resolved; Pulse resolves least (26 / 89), Arc / Focus nearly all.
+- First bot cut carved all 8 distance-1 cells even after a Pulse pierce opened the window (every Pulse try silenced);
+  fixed in the bot (strike first once open). No game bugs found.

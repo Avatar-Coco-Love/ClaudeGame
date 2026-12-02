@@ -3,7 +3,7 @@
 // the Veil and Deep bands; 64 seeds × both sizes fit ≥ 5 a ring. Cell hp = CHORD_HP × ring hpMul. Breaking every cell
 // within the window pays once, CHORD_PAY a cell in the ring's ore (also when the last two break in one frame); a lapse
 // turns the rest to ROCK and pays nothing; a mode switch keeps the window; untouched cells heal; save / load keeps the
-// states, a mid-window save loads silenced; an old save skips a seen site; Echo / Burrower ignore chords; colours.
+// states, a mid-window save loads silenced; an old save skips a seen site; Echo / Burrower ignore chords; colours; the S-89c gate (chordrun.mjs).
 // Usage: node tests/chord.cjs
 const fs = require('fs');
 const path = require('path');
@@ -139,6 +139,16 @@ async function nodeChecks(check) {
   {
     const r = require('./colours.cjs').run(), row = r.find(x => /chord/.test(x.name));
     check('S-89a chord: colours.cjs reads the chord\'s lime against the 10 ring edges and the 5 ores', !!row && row.ok, row ? row.detail : 'no chord row');
+  }
+
+  // S-89c (D-291): the Chord gate, on a spare core (gates.cjs). Solvable for every site of 64 seeds × both sizes (strike
+  // ≤ 80 % of the window at L0 Veil / L2 Deep, every cell in L0 reach); fair: resolved / struck Surge ÷ Drift in 0.8–1.25.
+  {
+    const out = await require('./gates.cjs').run('chordrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-89c Chord gate: every site solvable (64 seeds × both sizes), resolved / struck Surge ÷ Drift in 0.8–1.25 with its 90 % interval meeting it, chords struck in both modes (chordrun.mjs, 32 seeds × 20 min)',
+      /gate: chord PASS \(S-89c, 32 seeds × 20 min/.test(out) && /^solvable: 1536 sites, .* ok$/.test(line('solvable:')) && / \(0\.8–1\.25\) ok; /.test(line('mid band:')) &&
+        rows.every(r => /struck ([1-9]\d+), resolved [1-9]\d* /.test(r)), [line('solvable:'), line('mid band:')].join(' | ').slice(0, 300));
   }
 }
 

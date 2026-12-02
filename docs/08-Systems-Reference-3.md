@@ -29,4 +29,5 @@ per system; update it here when the system changes). Started in Design 208 for `
 - Read (S-89b, D-290): `drawChords` (render, after Geodes) insets each standing cell at `chordAlpha` (one clock, 0.6–1
   over 1.6 s; window: 4 Hz blink + a draining arc; reduced motion: still, no blink). Audio `chordNote(k)` / `chordResolve(n)`
   / `chordSilence()`, C5 E5 G5 D6. Map: `drawChordMarks` triad once a cell is explored (`s.seen`), live only; legend Chord.
+- Gate (S-89c, D-291): `tools/chordrun.mjs`, cell hp `CHORD_HP` 0.55 (= rock) × hpMul; `tests/chord.cjs` reads it in smoke.
 
