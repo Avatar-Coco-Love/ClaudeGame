@@ -1,0 +1,41 @@
+# 06 — Decisions log, part 46
+
+Continues `06-Decisions-45.md` (part 45 neared the 8 KB cap at D-297; same rules: supersede, never edit; list rejected
+alternatives). D-298 on.
+
+## D-298 — The map legend keeps 5 Large-text lines at 320 px; D-297 confirmed on numbers (Design 247)
+- Re-measured (Playwright, all 18 kinds, a pinned New World): at 320×568 normal text takes 4 lines (entries 960 px),
+  Large text 5 (1078 px + 17 × 5 px gaps against 4 × 304 = 1216; the wrap loses the slack). The 5th line costs 24 px:
+  the map side stays 294 px either way and 62 px stay free below the close line. 360×640 and 375×667 fit 4 in both.
+- So the loosening stands: Large text only, 320 px only, ≤ 5 lines, with every fit check (on screen, clear of the map,
+  the close line and each other, no scroll) unchanged. Headroom measured with placeholder kinds: normal text holds 4
+  lines to 20 kinds and takes 5 at the 21st; Large stays 5 at 19 and 20. The PR that adds the 21st kind owns a layout
+  decision (a Design item then, not now).
+- Rejected: "Heat Sink" → "Sink" (restores 4 Large lines at 18 kinds, but the 19th kind breaks it again: a rename for
+  one release); a 4 px gap (still 5); grouping kinds under one word (the legend's job is glyph → word, a group hides
+  which mark is which); fewer colour dots on Ping / Anomaly / Lair (drops what the dots tell apart); a smaller Large
+  font in the legend (Large exists to be large).
+
+## D-299 — Seep play-test: a line pays twice a room; S-91c gets a tune order (Design 247)
+- Sim (32 seeds × 6 springs, 256 worlds, Drift; `updateSeeps` 20 s): a 25-cell straight tunnel from the spring floods
+  37.8 cells and steeps 5.6 ore on average (max 30, 19 % steep none); a 7×7 room steeps 2.8 (max 10, 21 % none).
+  Full reach (40 cells) in 13.0 s. Shape matters as D-293 meant: the flood pays along a line cut toward ore.
+- Screenshot (390×844, a Veil spring, a cross tunnel): the pale fill, brighter front and steeped outlines read under
+  the core's light; the flood also ran into a cave the tunnel met (volume spent where you did not plan; pillar 5).
+- S-91c keeps its band (share 3–10 %, Surge ÷ Drift 0.8–1.25) and gains an order if it misses: share < 3 % → raise
+  `SEEP_BONUS` to 2 once; > 10 % → `SEEP_REACH` 30. The bot carves lines toward seen ore (rooms halve the pay).
+- Rejected: steeping 8-neighbours (a room would then pay like a line, losing the shape read); a hint toward ore from
+  the spring (the Scanner already is that tool; a second would make the carve a formality).
+
+## D-300 — M25 is the Bolide: a heavy crystal you tow home through tunnels wide enough (Design 247, `07-Build-Specs-33.md`) → v1.20
+- Picked now so Builds 250–251 have specs; it starts only after S-91c closes M24 (D-181 holds: one loop at a time).
+- Pillars: 1 (a neon hexagon and a line, no object), 2 (one rule; creatures ignore it, D-152), 3 (a bolide wider than a
+  cell needs a road 2 cells wide: the *width* of a tunnel matters after it is cut, which the Seep did for direction),
+  4 (find → free → tow → bank; no layer or currency), 5 (the core's intent vs the bolide's lag, snag and a taut line
+  that holds the core back). It is the game's opening line, "haul crystal light back to the Nexus", made literal.
+- Numbers start at: 2 Veil + 2 Deep a world (every size), radius 0.7 cell, line 1.5 cells, taut at 3, thrust × 0.8
+  while towing, ≈ 60 / 90 worth each (≈ 300 a world, like Chords): a find with a road to build, not a farm.
+- Rejected: a drop key (a new input for one object; it banks or stays, Q-062); towing through 1-wide tunnels (no
+  plan: the width is the point); the Echo towing (the ally stays a miner); creatures that chase or block it (a Surge-
+  only effect); Shoal / Kiln bolides (they own the Undertow and heat, as Q-060 / Q-061); a bolide that is a world cell
+  (pillar 3: every solid cell carves); mirror cells (D-280).

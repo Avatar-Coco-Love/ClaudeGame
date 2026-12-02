@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.18.188 — 2026-12-02
+- Design pass: no change in play. Seeps were play-tested (a straight tunnel toward ore steeps about twice what a
+  room does). Next after M24: M25 the Bolide, a heavy crystal you free from the rock and tow home along a road you
+  carve wide enough for it.
+
 ## v1.18.187 — 2026-12-02
 - Seeps now show: a sealed spring is a dim dot in the rock; a woken one's flood is a soft pale-green fill, its leading
   cell brighter, and steeped ore gets a thin inner outline. The map marks a seen spring and the flood you have explored

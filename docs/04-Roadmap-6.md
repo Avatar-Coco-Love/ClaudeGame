@@ -74,5 +74,7 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-90**~~ ✅ Build 243 (v1.18.184, D-294): break mark while charging; `chordrun` Pulse 42 / 46 resolved (Drift).
 - ~~**S-91a**~~ ✅ Build 245 (v1.18.186, D-296): springs (3 Veil, 3 Deep), wake, 40-cell flood at 3 / s, steeped +1, save 35.
 - ~~**S-91b**~~ ✅ Build 246 (v1.18.187, D-297): flood fill + front, steeped line, dormant dot, map + legend, Guide, drip.
-- **S-91c** `seeprun` gate: steeped share 3–10 %, Surge ÷ Drift 0.8–1.25; M24 ✅.
+- **S-91c** `seeprun` gate: steeped share 3–10 %, Surge ÷ Drift 0.8–1.25; tune order D-299; M24 ✅.
+- ~~Design 247~~: Seeps play-tested (a line steeps twice a room, D-299); legend kept at 5 Large lines (D-298); M25 the
+  Bolide picked (D-300), next in `04-Roadmap-7.md`.
 - Cut (D-293): a tap that pays alone, flood light, creature effects, Hearth / Shoal / Kiln springs (Q-061), regrowth, upgrades.

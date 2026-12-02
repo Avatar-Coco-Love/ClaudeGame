@@ -1,0 +1,12 @@
+# 04 — Roadmap, part 7: M25 on
+
+Continues `04-Roadmap-6.md` (M20–M24; part 6 neared the 8 KB cap at Design 247). One milestone closes its loop before
+the next starts (D-181): M25 starts after S-91c. Debt lives in `04-Roadmap-4.md`.
+
+## M25 — The Bolide: a heavy crystal you tow home through tunnels wide enough (D-300, `07-Build-Specs-33.md`) → v1.20
+- **S-92a** sites (2 Veil, 2 Deep, sealed 3×3 pockets), a 0.7-cell body (needs 2-wide roads), latch on touch, line
+  1.5 / taut 3 cells, thrust × 0.8, bank at the Nexus once, save (format + 1, `bolideSkip`).
+- **S-92b** read: hexagon + line (brighter taut), map mark + legend row "Bolide", Guide card, hum / knock / chime.
+- **S-92c** `bolidrun` gate: worth a minute vs the mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25 at 32 seeds; M25 ✅.
+- Cut (D-300): a drop key (Q-062), 1-wide towing, the Echo towing, creatures that chase or block it, Shoal / Kiln
+  bolides, a bolide as a world cell, mirror cells.
