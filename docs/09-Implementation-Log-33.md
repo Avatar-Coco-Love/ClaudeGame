@@ -12,3 +12,11 @@ Continues `09-Implementation-Log-32.md`. Newest last.
 - Spec gap: "dead-end ROCK alcoves" barely exist (most dead ends are DENSE / ore walled), so the bot digs one; and
   nearest-first put all 3 in the Veil, so it takes 2 Veil + 1 Deep.
 - Observed: Surge loses slots to fights by a Geode (81 vs 9; 18 / 96 never pay back). Gate passes; Q-059 for Design.
+
+## Session 237 — Design: M23 the Chord picked and specced (v1.17.178, D-286 / D-287)
+- Play-test (Playwright 390×844, `?dev` New World, max build): Deep in Surge, the Kiln in Drift. Rings and HUD read; no
+  errors. Every cell pays the same whichever beam mode cuts it, so the four researched modes earn nothing apart.
+- M23 = the Chord (D-286), specs S-89a…c in `07-Build-Specs-31.md`; Q-059 settled as a fair Surge cost (D-287); Q-060
+  opened (outer-ring chords). `06-Decisions-44.md` started (part 43 near the cap).
+- Spec facts checked in code: Beam Range L0 96 px (a distance-2 diagonal is 90.5 px), Burrower `DIG` and Echo `ORE_KIND`
+  sets skip a new cell type by construction, `T` ends at WOVEN 16.
