@@ -48,3 +48,23 @@ alternatives). D-298 on.
   mode, 0 deaths. Gate in smoke (`seep.cjs`): ratio band, springs woken and steeped both modes, share 3–10 %.
 - Rejected: `SEEP_REACH` up (the order says bonus first; more volume favours rooms over lines); a bot that hunts
   springs (players find them while mining; the gate measures that); ratio by steeped breaks (worth is what banks).
+
+### D-302 — Grow an older world in place: a 160 world gains the 256 rings, progress kept (session 249, owner inbox)
+- Owner (inbox 2026-12-02): a player shouldn't lose their work to see an update. The only update a save can't reach is
+  the 256 world (Shoal, Kiln, outer vaults, Overdrive); everything else already arrives by format upgrades (D-022).
+- **Decision:** an opt-in "Grow this world" on the title (S-93a): the 160 world becomes the centre of a 256 world
+  (offset 48 cells, `frame` 160 saved), its bedrock edge opens, and the outer band is the 256 world's own generation.
+  Every save field with a coordinate is shifted once (`growSave`); bank, Core Matrix, Nexus, Research, map, Spires,
+  records and the ending carry. Supersedes D-228's note text (it gains the button); New World / New Cycle unchanged.
+- **Measured feasibility (session 249):** a composite world builds in 27 ms (fresh 256: 19). Spires, inner vaults and
+  ring 0–2 anomalies match the naive 256 draw; gel (36 / 100 seeds), chords (12) and seeps (17) don't, so all inner
+  sites are placed on the 160 world and shifted (one rule). Outer vaults land on the old square 99 / 400 unfiltered;
+  refused there, all 4 place in 1000 / 1000 seeds. Shoal / Kiln content needs no change: it reads `world.rings`.
+- The old 2-cell bedrock edge becomes generated rock (ring Deep): a deliberate change to seen ground, the one D-022
+  exception, because it is the door. The square's Deep corners (d 80…113) stay Deep, so explored ground never toughens.
+- Opt-in, not automatic: it is one-way; a finished small world may be kept; a bug would hit one chosen save, not all.
+- Rejected: carrying Core Matrix + Research into a fresh world (the early rings' economy, ~2750◆, has nothing to buy;
+  breaks "never unlock twice" and D-062); keeping only knowledge layers (Research, Nexus) in a fresh world (loses map,
+  Spires and the ending for no reason now that growing works); an automatic grow on load (see above); regenerating the
+  old square from 256 noise (moves explored ground, D-022 / D-023); a lopsided annex on one side (rings are distance
+  from the Nexus); re-ringing the old corners as Shoal (×2.2 hp on mined ground, Q-063).

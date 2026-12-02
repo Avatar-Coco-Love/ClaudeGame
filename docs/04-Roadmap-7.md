@@ -3,6 +3,12 @@
 Continues `04-Roadmap-6.md` (M20–M24; part 6 neared the 8 KB cap at Design 247). One milestone closes its loop before
 the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt lives in `04-Roadmap-4.md`.
 
+## Owner ask, ahead of M25 — Grow an older world (D-302, `07-Build-Specs-34.md`; patch versions, no milestone)
+- **S-93a** grow: title "Grow this world" on a 160 save; `World` frame (160 inside 256 at +48), inner sites from the
+  160 world, outer vaults off the old square, `growSave` shifts every coordinate, format + 1, `grow.cjs` gate.
+- **S-93b** the edge reads: one toast on first load, the old edge dashed on the map + legend, Guide line, perf `grown`.
+- Cut (D-302): carrying upgrades into a fresh world, knowledge-only carry, an automatic grow, Shoal corners (Q-063).
+
 ## M25 — The Bolide: a heavy crystal you tow home through tunnels wide enough (D-300, `07-Build-Specs-33.md`) → v1.20
 - **S-92a** sites (2 Veil, 2 Deep, sealed 3×3 pockets), a 0.7-cell body (needs 2-wide roads), latch on touch, line
   1.5 / taut 3 cells, thrust × 0.8, bank at the Nexus once, save (format + 1, `bolideSkip`).
