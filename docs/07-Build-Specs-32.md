@@ -46,3 +46,5 @@ draw hook there at most; logic in `beam.js` (S-90) and a new `seep.js` (S-91); a
 - Bot (surgebot's mine route + "carve toward the nearest seen ore from a woken spring"): steeped worth share of banked
   (report, expect 3–10 %), Surge ÷ Drift steeped worth a minute 0.8–1.25 at 32 seeds (90 % interval meets the band).
   Fails on S-91b's code if the share is 0 (the bot must find springs). Then M24 ✅, VERSION minor + 1.
+- Design 247 (D-299): the bot carves lines toward seen ore (a room steeps half). Out of band: share < 3 % →
+  `SEEP_BONUS` 2 once; > 10 % → `SEEP_REACH` 30. Specs past it: `07-Build-Specs-33.md` (M25).
