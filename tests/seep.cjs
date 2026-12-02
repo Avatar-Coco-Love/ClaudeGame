@@ -3,7 +3,7 @@
 // its ring as generated; a game stamps the spring open in a ROCK ring, the same sites before and after the gel carve. Flow: a
 // sealed spring sleeps; an open 4-neighbour wakes it; SEEP_RATE cells / s; SEEP_REACH; BFS order (ties by index); Drift =
 // Surge; a woven flooded cell drops out and frees its volume. Steeped ore yields SEEP_BONUS more, none off the flood. Save
-// round trip; an old save skips a seen site (seepSkip) and loads the rest unwoken.
+// round trip; an old save skips a seen site (seepSkip) and loads the rest unwoken. S-91c: the gate line (seeprun.mjs).
 // Usage: node tests/seep.cjs
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -111,6 +111,15 @@ async function nodeChecks(check) {
     check('S-91a seep: an old-format save skips a spring it has already looked at (seepSkip, D-296), cells as generated; the rest stamped, unwoken',
       JSON.stringify(up.seepSkip) === '[2]' && JSON.stringify(up.seeps) === '[]' && !hs.on && asGen && others && JSON.stringify(h.toSave().seepSkip) === '[2]',
       JSON.stringify({ skip: up.seepSkip, on: hs.on, asGen, others }));
+  }
+
+  // S-91c (D-299 / D-301): the Seep gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build, hunters on.
+  {
+    const out = await require('./gates.cjs').run('seeprun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-91c Seep gate: Surge / Drift steeped worth/min in 0.8–1.25 (90 % interval meets it), springs woken and steeped in both modes, share in 3–10 % (seeprun.mjs, 32 seeds × 20 min)',
+      /gate: seep PASS \(S-91c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; springs found and steeped in both modes ok; share [\d.]+–[\d.]+ % \(expect 3–10 %\) ok$/.test(band) && rows.every(r => /share [\d.]+ %, springs seen \d+ woken [1-9]\d*/.test(r)),
+      band.slice(0, 260));
   }
 }
 

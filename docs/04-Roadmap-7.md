@@ -1,7 +1,7 @@
 # 04 — Roadmap, part 7: M25 on
 
 Continues `04-Roadmap-6.md` (M20–M24; part 6 neared the 8 KB cap at Design 247). One milestone closes its loop before
-the next starts (D-181): M25 starts after S-91c. Debt lives in `04-Roadmap-4.md`.
+the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt lives in `04-Roadmap-4.md`.
 
 ## M25 — The Bolide: a heavy crystal you tow home through tunnels wide enough (D-300, `07-Build-Specs-33.md`) → v1.20
 - **S-92a** sites (2 Veil, 2 Deep, sealed 3×3 pockets), a 0.7-cell body (needs 2-wide roads), latch on touch, line

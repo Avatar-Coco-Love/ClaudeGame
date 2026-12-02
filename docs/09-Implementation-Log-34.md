@@ -15,3 +15,13 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
   parts started: `06-Decisions-46.md`, `04-Roadmap-7.md`, `09-Implementation-Log-34.md`.
 - Workflow note: a Design that comes before its milestone's gate can still pick the next one if the build slots after
   the gate would otherwise have no spec; the start waits for the gate (D-181).
+
+## Session 248 — Build: S-91c `seeprun` gate, `SEEP_BONUS` 2, M24 ✅ (v1.19.189, D-301)
+- `tools/seeprun.mjs` (route 'hook', seeps on): mine; a seen spring → carve to it, a line to beside the nearest seen ore
+  ≤ 20 cells, wait for the flood, mine the site's steeped ore. Steeped worth counted by wrapping `onCellBroken` with
+  `seepBonus` (the same rule the game pays by). 32 seeds × 20 min runs in ~85 s on a spare core (gates.cjs SMOKE).
+- Bonus 1: share 1.8 / 1.7 %, ratio 1.08 (PASS on the band, low share) → D-299's order: bonus 2 → share 3.4 / 3.2 %,
+  ratio 1.03 [0.93–1.13]; springs woken 75 / 70 of 192 a mode; 0 deaths, 0 stuck. ~4.6 steeped breaks a line (D-299's
+  sim: 5.6 for a 25-cell tunnel; our lines are shorter, ≤ 20 cells to the nearest ore).
+- New check fails on the old code: with seeps off the same bot prints share 0 and `gate: seep FAIL`. Guide check reads +2.
+- No bugs.

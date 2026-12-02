@@ -34,7 +34,7 @@ per system; update it here when the system changes). Started in Design 208 for `
 ## Seeps (S-91a, D-293 / D-296, `seep.js`)
 - 3 Veil + 3 Deep springs ('seep' stream), a T.EMPTY cell in a ring of T.ROCK, 5×5 natural rock at generation, ≥ 10 from
   vaults / Spires / gel / chords. An open 4-neighbour wakes it; 3 cells / s by BFS through the flood (ties by index), ≤ 40.
-- `world.seep` (site + 1) marks flooded cells; solid ones drop out. Steeped ore (4-adjacent) +1 in `onCellBroken`.
+- `world.seep` (site + 1) marks flooded cells; solid ones drop out. Steeped ore (4-adjacent) +`SEEP_BONUS` 2 (D-301) in `onCellBroken`.
   Saved `seeps` (flood in order) and `seepSkip` (D-023).
 - Read (S-91b, D-297, `seepview.js`): flood fill `SEEP_HUE` #c8f8c0 at 0.2 (front × 2 while < 40), steeped ore a 1 px
   inner line, a dormant spring a dim dot; map: seen 3×3 → dot + explored flood cells pale, legend "Seep"; Guide row

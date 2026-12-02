@@ -47,8 +47,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
   check('S-89b Guide: a Chord row under Resources, after the ores (break every cell within 4 s, carve in, Arc and Pulse)',
     !!a.chord && a.chord.after && /^∴Chord Lime rock in the Veil and Deep\. Break every cell within 4 s and it pays; too slow and it falls silent\. Carve in first\. Arc and Pulse help\.$/.test(a.chord.text), JSON.stringify(a.chord));
-  check('S-91b Guide: a Seep row after the Chord row (sealed spring, the flood follows your carving, ore beside it +1)',
-    !!a.seep && a.seep.after && /^∘Seep A sealed spring in the Veil and Deep\. Open it and light floods the tunnels you carve, so carve where you want it\. Ore beside the flood yields \+1\.$/.test(a.seep.text), JSON.stringify(a.seep));
+  check('S-91b Guide: a Seep row after the Chord row (sealed spring, the flood follows your carving, ore beside it +SEEP_BONUS 2, D-301)',
+    !!a.seep && a.seep.after && /^∘Seep A sealed spring in the Veil and Deep\. Open it and light floods the tunnels you carve, so carve where you want it\. Ore beside the flood yields \+2\.$/.test(a.seep.text), JSON.stringify(a.seep));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));
