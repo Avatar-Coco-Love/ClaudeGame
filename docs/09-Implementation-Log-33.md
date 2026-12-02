@@ -54,3 +54,11 @@ Continues `09-Implementation-Log-32.md`. Newest last.
   0 stuck; ~150 struck a mode, 66–72 % resolved; Pulse resolves least (26 / 89), Arc / Focus nearly all.
 - First bot cut carved all 8 distance-1 cells even after a Pulse pierce opened the window (every Pulse try silenced);
   fixed in the bot (strike first once open). No game bugs found.
+
+## Session 242 — Design: M23 play-test, Pulse weighed, M24 the Seep (v1.18.183, D-292, D-293)
+- Real-mouse play-test (Playwright 390×844, `?dev` New World, a Deep chord, inner ring carved, Drift and Surge, Focus
+  and Pulse): the lime cells and the draining arc read in both modes; Pulse held to full silenced every time.
+- Perfect-hands sim (12 seeds × Veil L0 / L4, Deep L2 / L4): Pulse at full charge 0 / 48 resolved (it fires itself at
+  1.2 s), released at the breaking charge 34 / 48, Focus 42 / 48. D-292: rule stands, S-90 marks the breaking release.
+- M24 = the Seep (D-293), specs S-90, S-91a…c in `07-Build-Specs-32.md`; Q-061 opened. `06-Decisions-45.md` started.
+- Observed: in the dark Deep at Radiance 0 a carved site is near-invisible beyond the core's light (expected; no bug).

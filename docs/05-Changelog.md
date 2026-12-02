@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.18.183 — 2026-12-02
+- Design pass: no change in play. Next up: the Pulse beam will mark the cells a release would break, then M24 the Seep,
+  springs of light that flood the tunnels you carve and make the ore beside them richer.
+
 ## v1.18.182 — 2026-12-02
 - M23 The Chord is complete (v1.18). Chord cells are a little softer (as plain rock), so every chord can be struck whole
   in its 4 seconds even with a starting beam in the Veil; resolving one is as fair in Surge as in Drift.

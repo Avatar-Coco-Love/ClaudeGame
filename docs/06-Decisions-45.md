@@ -1,0 +1,31 @@
+# 06 — Decisions log, part 45
+
+Continues `06-Decisions-44.md` (part 44 neared the 8 KB cap at D-291; same rules: supersede, never edit; list rejected
+alternatives). D-292 on.
+
+## D-292 — Pulse's chord rate: the rule stands; S-90 shows when a release is enough (Design 242)
+- **Read (perfect hands, 12 seeds, the first live site, inner ring carved, 0.25 s turn a cell):** resolved — Veil L0:
+  Focus 10, Pulse full charge 0, at 0.75 charge 8, at the charge that breaks the cell 8; Veil L4: 12 / 0 / 10 / 10; Deep
+  L2: 8 / 0 / 7 / 8; Deep L4: 12 / 0 / 8 / 8. A held Pulse fires itself at full charge (S-21), 1.5 s a cell + turn: the
+  remaining 2–3 cells never fit 4 s. Released early it resolves two thirds, near Focus. So D-291's 26 % is the bot's
+  habit, not the mode's ceiling.
+- **Chosen:** no new chord or Pulse number (D-152 one rule; Pulse keeps its burst and pierce). The gap is a read: the
+  dotted line says how charged, not whether that breaks the cell. S-90 marks the cells the release would break, from the
+  same walk as the burst (pillar 5: intent charge, realized break), so early release is learnable everywhere, not only
+  at chords. A real-mouse play-test (390×844, both modes; harness lag slows the
+  hands) read the same in Drift and Surge: full holds silenced, 0.65 s holds broke cells 3.0 s apart in each.
+- **Rejected:** a longer window for Pulse (a beam-specific rule); faster charge on chord cells (a hidden exception);
+  Pulse pierce reaching chord-to-chord (cells are ≥ 2 apart by design, D-286); leaving it unread (players hold to full).
+
+## D-293 — M24 is the Seep: a spring of light you steer by carving (Design 242, `07-Build-Specs-32.md`) → v1.19
+- Pillars: 3 (the flood follows the tunnels you cut; carving before it arrives decides where it goes), 2 (one rule, no
+  creature effect, D-152), 4 (find → wake → carve → steeped ore → bank; a site list and a flood, no new layer or
+  currency), 5 (where you carved vs where the fixed volume actually reached). Gives the Weave (S-79) a second use:
+  sealing a channel frees volume.
+- Play-test (Design 242, 390×844, a `?dev` New World, a Deep chord in Drift and Surge with Focus and Pulse): chords
+  read and pay; the world still has no system where the *shape* of a tunnel matters after it is cut.
+- Numbers start at 3 + 3 springs (Veil, Deep), 40 cells, 3 cells / s, +1 a steeped ore: a find with a plan, not a farm
+  (gate share 3–10 %). Finite like Chords; the Geode stays the renewable (Q-028).
+- Rejected: a seep that pays by itself (a tap, no plan); flood as a light source (Beacons own light, Crafting layer);
+  flood that slows or harms Glitches (a Surge-only effect); springs in the Hearth (the first minutes stay plain) or
+  the Shoal / Kiln (Q-061); renewable or upgradable springs; a Pulse retune instead (D-292).

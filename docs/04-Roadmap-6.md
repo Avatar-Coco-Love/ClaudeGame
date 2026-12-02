@@ -67,5 +67,12 @@ Debt lives in `04-Roadmap-4.md`.
 - ~~**S-89a**~~ ✅ Build 238 (v1.17.179, D-288): sites (6 Veil, 6 Deep; 3–4 cells round a rock centre), the 4 s window, pay / silence, heal, save (format + 1).
 - ~~**S-89b**~~ ✅ Build 240 (v1.17.181, D-290): synced pulse, window blink + countdown arc, notes / resolve / thud, map triad + legend, Guide row.
 - ~~**S-89c**~~ ✅ Build 241 (v1.18.182, D-291): `chordrun` PASS (solvable 76.5 %, Surge ÷ Drift 0.913), `CHORD_HP` 0.55; M23 ✅.
-- Design 242: play-test M23, weigh Pulse's chord rate (D-291), pick M24.
+- ~~Design 242~~: play-tested; Pulse stands, S-90 marks a release that breaks (D-292); M24 picked (D-293).
 - Cut (D-286): Hearth / Shoal / Kiln chords (Q-060), ● pay, regrowth, refunds on a miss, Echo strikes, chord upgrades.
+
+## M24 — The Seep: a spring of light you steer by carving (D-293, `07-Build-Specs-32.md`) → v1.19
+- **S-90** (first, D-292) Pulse break mark: the cells a release would break, outlined while charging.
+- **S-91a** springs (3 Veil, 3 Deep), wake, a 40-cell flood at 3 / s along open cells, steeped ore +1, save (format + 1).
+- **S-91b** look (flood fill, dormant dot), map + legend, Guide card, trickle sound.
+- **S-91c** `seeprun` gate: steeped share 3–10 %, Surge ÷ Drift 0.8–1.25; M24 ✅.
+- Cut (D-293): a tap that pays alone, flood light, creature effects, Hearth / Shoal / Kiln springs (Q-061), regrowth, upgrades.
