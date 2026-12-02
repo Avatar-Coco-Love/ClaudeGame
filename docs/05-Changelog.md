@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.17.178 — 2026-12-02
+- Next milestone planned: the Chord. Lime clusters of resonant rock in the Veil and the Deep pay out only if you break
+  every cell of one within a few seconds, in Drift and Surge alike; carve in first and pick your beam. No change in play yet.
+
 ## v1.17.177 — 2026-12-01
 - The Geode milestone is complete (v1.17). Measured over 32 worlds × 20 minutes in each mode: three Geodes add about
   a sixth of a miner's income and pay back their cost in about 14 minutes, the same in Drift and Surge.

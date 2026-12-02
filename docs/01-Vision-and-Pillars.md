@@ -44,6 +44,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   in both modes) and the Ripple, an ambush in Surge and a chase in Drift, same reward. Shipped v1.16 (D-278).
 - **M22 (D-280): the Geode.** A crafted seed that grows its ring's ore into rock you choose, one rule in both modes,
   so a late world near home still pays and Surge's kills are not the only renewable income.
+- **M23 (D-286): the Chord.** Resonant rock clusters that pay only when every cell breaks within a few seconds, one
+  rule in both modes, so carving ahead, aim and the beam modes earn, not only fight.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry or analytics, a standalone puzzle mode,
   accounts or cloud saves, monetisation, story text or characters.
 - **New milestones:** an item outside M1–M14 needs a design-session D-xxx that names the pillar it serves and what it replaces.

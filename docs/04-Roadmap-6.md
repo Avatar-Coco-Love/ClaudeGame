@@ -60,5 +60,11 @@ Debt lives in `04-Roadmap-4.md`.
   3 worth / min (Crystal 40 s, Prism 90 s; ≤ 8 standing), mined cells re-crust to ROCK and regrow, save (format + 1). D-281.
 - ~~**S-88b**~~ (Build 235, D-284) map mark, legend row, Guide card (Craft group), growth toast (≤ 1 / min after a deposit) and chime.
 - ~~**S-88c**~~ (Build 236, D-285) `geoderun` gate PASS: 1.149, share 18.9 / 15.0 %, pay back 13.9 min; B-138 diagonals; M22 ✅.
-- Next: Design 237 picks M23.
+- ~~Design 237 picks M23~~ (D-286, below); Q-059 settled: a fair Surge cost (D-287).
 - Cut (D-280): Shoal / Kiln Geodes, upgrades, growth into DENSE or open floor, ● growth, foes that drain it, light needs.
+
+## M23 — The Chord: resonant rock that pays only when struck whole (D-286, `07-Build-Specs-31.md`) → v1.18
+- **S-89a** sites (6 Veil, 6 Deep; 3–4 cells round a rock centre), the 4 s window, pay / silence, heal, save (format + 1).
+- **S-89b** the look (synced pulse, window countdown), notes and thud, map mark + legend row, Guide row.
+- **S-89c** `chordrun` gate: solvable at Focus L0 (Veil) / L2 (Deep) on 64 seeds, Surge ÷ Drift resolve rate 0.8–1.25; M23 ✅.
+- Cut (D-286): Hearth / Shoal / Kiln chords (Q-060), ● pay, regrowth, refunds on a miss, Echo strikes, chord upgrades.
