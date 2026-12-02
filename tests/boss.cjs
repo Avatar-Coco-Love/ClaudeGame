@@ -15,6 +15,7 @@ async function nodeChecks(check) {
   const { ventSites } = await import('../src/vent.js');
   const { lairSite, PLATES, nextPlate, platesLeft, clearBosses } = await import('../src/boss.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
+  const { seepStamped } = await import('../src/seep.js');
   const C = await import('../src/config.js');
   const { CELL, T, KILN_RING, VAULT_HALF, LAIR_HALF, LAIR_CLEAR, VENT_PERIOD_S, VENT_FLARE_S, VENT_HEAT, HURT_KNOCKBACK, MATERIAL, BOSS_LOOT, BEACON_COST } = C;
   const make = (mode = 'drift', seed = 4242, save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
@@ -32,8 +33,8 @@ async function nodeChecks(check) {
       if ([...an, ...vs].some(s => cheb(s, B) - H - 1 < LAIR_CLEAR.site)) bad.push(`${seed}: vent / Anomaly`);
       if (chooseSpires(seed, null, null, 256).some(s => cheb(s, B) - H - SPIRE_HALF - 1 < LAIR_CLEAR.spire)) bad.push(`${seed}: Spire`);
       stampSpires(plain, g.spires);
-      let diff = 0;
-      for (let c = 0; c < w.cells.length; c++) if (w.cells[c] !== plain.cells[c] && !w.gel[c] && !w.chord[c] && !g.bosses.list.some(L => Math.abs(c % 256 - L.x) <= H && Math.abs(Math.floor(c / 256) - L.y) <= H)) diff++; // S-61a: the Gyre's lair too; S-87a: gel pockets are carved on purpose
+      let diff = 0; const seep = seepStamped(g); // S-91a: springs stamped on purpose
+      for (let c = 0; c < w.cells.length; c++) if (w.cells[c] !== plain.cells[c] && !w.gel[c] && !w.chord[c] && !seep.has(c) && !g.bosses.list.some(L => Math.abs(c % 256 - L.x) <= H && Math.abs(Math.floor(c / 256) - L.y) <= H)) diff++; // S-61a: the Gyre's lair too; S-87a: gel pockets are carved on purpose
       if (diff) bad.push(`${seed}: ${diff} cells changed outside the lair`);
       if (JSON.stringify(lairSite(plain, KILN_RING, an, vs)) !== JSON.stringify({ x: B.x, y: B.y, ring: B.ring, t: B.t })) bad.push(`${seed}: not seed-only`);
     }

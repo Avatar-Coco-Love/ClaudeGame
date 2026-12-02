@@ -54,3 +54,12 @@ Continues `09-Implementation-Log-32.md`; sessions 236–238 archived in audit 24
   chords hold 307 worth mean, 345 max: a find, bounded by supply. New `chord.cjs` row ≤ 360 (D-295).
 - B-137 closed (carried twice, quiet since 235). Archived 09 sessions 234–238 and 05 v1.16.171–v1.17.180 word for word.
 - Workflow review: too little: a report-only gate line with no stated ceiling. Too much: none. Rule in D-295.
+
+## Session 245 — Build: S-91a Seep springs, flood, steeped ore, save (v1.18.186, D-296)
+- New `seep.js` (`seepSites`, `makeSeeps`, `updateSeeps`, `nextSeepCell`, `seepBonus`, `loadSeeps`, `clearSeeps`);
+  `game.js` picks sites before the gel carve, stamps after the chords, updates after them, +1 in `onCellBroken`.
+  `SAVE_FORMAT` 35 (`seeps`, `seepSkip`); `runBot` `seep: 'off'`.
+- Measured: `SEEP_TRIES` 40 left 1–2 Veil springs on some seeds; 200 fits 6 on 512 worlds (D-296).
+- Checks (`seep.cjs`, in smoke): placement 64 seeds × both sizes, stamp, sleep / wake, rate 4,7,10,13 at 1–4 s, reach
+  40, BFS order, Drift = Surge, woven cell frees volume, steeped +1 / off-flood 0, save, old save skip. No bugs.
+- Not drawn yet (S-91b): a flood is only visible as open floor; no screenshot (no visual change this PR).

@@ -72,7 +72,7 @@ Debt lives in `04-Roadmap-4.md`.
 
 ## M24 — The Seep: a spring of light you steer by carving (D-293, `07-Build-Specs-32.md`) → v1.19
 - ~~**S-90**~~ ✅ Build 243 (v1.18.184, D-294): break mark while charging; `chordrun` Pulse 42 / 46 resolved (Drift).
-- **S-91a** springs (3 Veil, 3 Deep), wake, a 40-cell flood at 3 / s along open cells, steeped ore +1, save (format + 1).
+- ~~**S-91a**~~ ✅ Build 245 (v1.18.186, D-296): springs (3 Veil, 3 Deep), wake, 40-cell flood at 3 / s, steeped +1, save 35.
 - **S-91b** look (flood fill, dormant dot), map + legend, Guide card, trickle sound.
 - **S-91c** `seeprun` gate: steeped share 3–10 %, Surge ÷ Drift 0.8–1.25; M24 ✅.
 - Cut (D-293): a tap that pays alone, flood light, creature effects, Hearth / Shoal / Kiln springs (Q-061), regrowth, upgrades.

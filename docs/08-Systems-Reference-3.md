@@ -31,3 +31,8 @@ per system; update it here when the system changes). Started in Design 208 for `
   / `chordSilence()`, C5 E5 G5 D6. Map: `drawChordMarks` triad once a cell is explored (`s.seen`), live only; legend Chord.
 - Gate (S-89c, D-291): `tools/chordrun.mjs`, cell hp `CHORD_HP` 0.55 (= rock) × hpMul; `tests/chord.cjs` reads it in smoke.
 
+## Seeps (S-91a, D-293 / D-296, `seep.js`)
+- 3 Veil + 3 Deep springs ('seep' stream), a T.EMPTY cell in a ring of T.ROCK, 5×5 natural rock at generation, ≥ 10 from
+  vaults / Spires / gel / chords. An open 4-neighbour wakes it; 3 cells / s by BFS through the flood (ties by index), ≤ 40.
+- `world.seep` (site + 1) marks flooded cells; solid ones drop out. Steeped ore (4-adjacent) +1 in `onCellBroken`.
+  Saved `seeps` (flood in order) and `seepSkip` (D-023). Not drawn until S-91b.

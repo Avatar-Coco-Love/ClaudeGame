@@ -8,9 +8,10 @@ import { World, vaultSites, unpackBits } from './world.js';
 import { chooseSpires, loadSpires } from './spire.js';
 import { gelSites, seenGel } from './gel.js';
 import { chordSites, seenChords } from './chord.js';
+import { seepTaken, seepSites, seenSeeps } from './seep.js';
 import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 34;
+export const SAVE_FORMAT = 35;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -47,6 +48,7 @@ export const STEPS = [
   s => ({ ...s, gel: (Array.isArray(s.gel) ? s.gel : []).map(e => Array.isArray(e) ? [e[0], e[1], 0] : e) }), // 31 -> 32: S-87c every pocket's Ripple home
   s => ({ ...s, craft: { ...s.craft, geode: 0 }, geodes: [], geodeLoose: [] }), // 32 -> 33: S-88a Geodes: none crafted, none placed
   s => ({ ...s, chordSkip: seenChordSites(s), chords: [] }), // 33 -> 34: S-89a chords never stamp where this save has looked (D-023); the rest live
+  s => ({ ...s, seepSkip: seenSeepSites(s), seeps: [] }), // 34 -> 35: S-91a springs never stamp where this save has looked (D-296); the rest unwoken
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
@@ -75,6 +77,17 @@ function seenChordSites(s) {
     const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
     const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W);
     return seenChords(chordSites(world, spires), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
+  } catch { return []; }
+}
+
+// S-91a: seep sites (the world as generated, the save's Spires) whose 5×5 footprint has an explored / broken cell.
+function seenSeepSites(s) {
+  try {
+    const W = s.size, n = W * W;
+    if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
+    const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
+    const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W), t = seepTaken(world, spires);
+    return seenSeeps(seepSites(world, t.taken, t.gel), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
   } catch { return []; }
 }
 
