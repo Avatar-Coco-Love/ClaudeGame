@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.191 — 2026-12-02
+- Health check: a seep you had sealed shut with a Weave keeps its flood when you reload, instead of draining and
+  refilling from the spring.
+
 ## v1.19.190 — 2026-12-02
 - Planning only, no change in play. Coming next: a world from before the big map update will be able to grow in place
   from the title screen, opening its edge onto the Shoal and Kiln while keeping your bank, upgrades, Research, map and
@@ -27,25 +31,4 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
   cells nearest it, three a second, up to forty. Ore beside the flood is steeped and gives one more of its kind when
   it breaks. Where you dig before the flood arrives decides where it goes. (They show up properly next update.)
 
-## v1.18.185 — 2026-12-02
-- Health check: no change on screen. The Pulse outline now matches the burst even in an odd spot (starting inside rock),
-  and chord pay was measured against a whole world: twelve chords are a find worth about a third of 20 minutes' mining.
-
-## v1.18.184 — 2026-12-02
-- Pulse shows its shot: while you charge, the cells a release would break now get a thin outline (the first bright,
-  the rest dimmer), so you can let go the moment it is enough instead of waiting for a full charge. The Guide says so.
-
-## v1.18.183 — 2026-12-02
-- Design pass: no change in play. Next up: the Pulse beam will mark the cells a release would break, then M24 the Seep,
-  springs of light that flood the tunnels you carve and make the ore beside them richer.
-
-## v1.18.182 — 2026-12-02
-- M23 The Chord is complete (v1.18). Chord cells are a little softer (as plain rock), so every chord can be struck whole
-  in its 4 seconds even with a starting beam in the Veil; resolving one is as fair in Surge as in Drift.
-
-## v1.17.181 — 2026-12-02
-- Chords now read from afar: live ones pulse together, and once you strike one its other cells blink with a ring that
-  drains over the 4 seconds. Each cell rings a note as it breaks, a resolved chord sounds whole, a silenced one thuds.
-  A seen chord gets a lime three-dot mark on the map (legend: Chord), and the Guide explains them under Resources.
-
-Older entries: `archive/changelog-*.md` (latest: `changelog-v1.16.171-v1.17.180.md`).
+Older entries: `archive/changelog-*.md` (latest: `changelog-v1.17.181-v1.18.185.md`).

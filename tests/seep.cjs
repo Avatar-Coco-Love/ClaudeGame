@@ -97,6 +97,15 @@ async function nodeChecks(check) {
     check('S-91a seep: save / load keeps each site\'s flood in order (unwoken sites [])',
       JSON.stringify(h.seeps.sites[0].flood) === JSON.stringify(save.seeps[0]) && save.seeps[0].length === SEEP_REACH && save.seeps.slice(1).every(a => a.length === 0) && h.seeps.sites[0].flood.every(c => h.world.seep[c] === 1),
       JSON.stringify(save.seeps.map(a => a.length)));
+
+    // Audit 250 (B-140): a flood saved while a Weave seals its spring (Weaves are never saved) loads whole; the spring
+    // goes back in front on the first update (it was dropped and refilled from nothing).
+    w.cells[s.spring] = T.WOVEN; g.update(1 / 60, still);
+    const ws = JSON.parse(JSON.stringify(g.toSave())), wh = make('drift', 4242, 256, upgradeSave(ws)), wq = wh.seeps.sites[0], n0 = wq.flood.length;
+    wh.update(1 / 60, still);
+    check('S-91a seep: a flood saved with its spring woven shut loads whole; the open spring rejoins it in front (B-140)',
+      ws.seeps[0][0] !== s.spring && ws.seeps[0].length === SEEP_REACH - 1 && n0 === SEEP_REACH - 1 && wq.flood[0] === wq.spring && JSON.stringify(wq.flood.slice(1)) === JSON.stringify(ws.seeps[0]),
+      JSON.stringify({ saved: ws.seeps[0].length, loaded: n0, after: wq.flood.length }));
   }
 
   // An old-format save: a site whose 5×5 was explored is skipped (its cells as generated); the rest stamped and unwoken.

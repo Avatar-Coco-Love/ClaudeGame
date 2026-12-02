@@ -24,3 +24,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 244 leftovers** (sweep in-session: `beam.js` S-90, `world.raycast`, `chordrun.mjs`; fixed: B-139 the raycast's
   `skip` at its origin, D-295). Chord share measured vs supply (bounded in `chord.cjs`). B-137 closed (carried twice,
   quiet); audits 234 / 239 archived. Open: none new.
+- **Audit 250 leftovers** (sweep in-session: `seep.js`, `seepview.js`, `seeprun.mjs`, the S-91 save step; fixed: B-140
+  a flood saved with its spring woven shut, D-303). Watch: an Anomaly inside a seep's 3×3 (34 / 2400 springs, one on the
+  spring: reads open through rock); close at 260 if no play-test minds. Open: none new.
