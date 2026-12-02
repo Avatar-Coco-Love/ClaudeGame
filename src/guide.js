@@ -5,7 +5,7 @@ import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
-  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Back to this title: Continue, Settings, Guide.', key: null },
+  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Back to this title: Continue, Settings, Guide; an older world can Grow there.', key: null },
   { id: 'map', glyph: '▣', name: 'Map', line: 'Tap the minimap for the full map; tap again to close.', key: 'map' },
   { id: 'scan', glyph: '◎', name: 'Scanner', line: 'Ping: nearby ore and caches show for a few seconds.', key: 'scan', unlock: 'scanner' },
   { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },

@@ -16,6 +16,7 @@ import { drawSeepMarks } from './seepview.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
+import { frameOffset } from './world.js';
 
 const MINI_COLORS = {
   [T.EMPTY]: [10, 16, 44],
@@ -71,6 +72,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   m.imageSmoothingEnabled = false;
   m.drawImage(r.mini, ox / CELL, oy / CELL, win / CELL, win / CELL, 0, 0, size, size);
   m.translate(-ox * sc, -oy * sc); // every mark below draws at x * sc as before; those outside the window fall off the canvas
+  if (view && w.frame) drawOldEdge(m, w, sc, ox, oy, win, kinds); // S-93b: the big map only (1 px dashes are noise on the minimap)
   m.fillStyle = '#ffffff'; // the Nexus (D-123: a 160 window in a 256 world always holds it, so no edge arrow)
   m.beginPath(); m.arc(g.nexus.x * sc, g.nexus.y * sc, 3, 0, Math.PI * 2); m.fill();
   for (const q of g.scan.marks) { // S-11 ping blips, same lifetime as the glyphs
@@ -105,6 +107,18 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   m.fillStyle = '#ffd23d';
   m.beginPath(); m.arc(g.player.x * sc, g.player.y * sc, 2.5, 0, Math.PI * 2); m.fill();
   m.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/** S-93b (D-305): a grown world's old 160 square, a dashed 1 px line over the cells and under the marks, explored or not.
+ *  Noted as 'edge' (the legend's "Old edge") when the line crosses the window (not when the window sits wholly inside). */
+export const EDGE_STROKE = 'rgba(255,255,255,0.35)';
+function drawOldEdge(m, w, sc, ox, oy, win, kinds) {
+  const a = frameOffset(w.w, w.frame) * CELL, b = a + w.frame * CELL;
+  if (b < ox || a > ox + win || b < oy || a > oy + win || (a < ox && b > ox + win && a < oy && b > oy + win)) return;
+  if (kinds && !kinds.has('edge')) kinds.set('edge', new Set());
+  m.save(); m.strokeStyle = EDGE_STROKE; m.lineWidth = 1; m.setLineDash([4, 4]);
+  m.strokeRect(Math.round(a * sc) + 0.5, Math.round(a * sc) + 0.5, Math.round((b - a) * sc) - 1, Math.round((b - a) * sc) - 1);
+  m.restore();
 }
 
 // T1 (audit 49): the HUD boxes the pointer must stay clear of, read from the DOM at most twice a second (a layout read

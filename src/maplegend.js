@@ -28,11 +28,12 @@ const GLYPH = {
   gel: (m, x, y) => { m.fillStyle = `rgba(${GEL_RGB}, 0.5)`; m.strokeStyle = rgb(GEL_RGB); m.lineWidth = 1; disc(m, x, y, 3.5); m.fill(); m.stroke(); },
   chord: (m, x, y) => { m.fillStyle = CHORD_EDGE; triad(m, x, y); }, // S-89b
   seep: (m, x, y) => { m.fillStyle = SEEP_HUE; m.globalAlpha = 0.5; m.fillRect(x - 4, y - 4, 8, 8); m.globalAlpha = 1; seepDot(m, x, y); }, // S-91b: pale flood + spring dot
+  edge: (m, x, y) => { m.strokeStyle = 'rgba(255,255,255,0.6)'; m.lineWidth = 1; m.setLineDash([2.5, 2]); m.beginPath(); m.moveTo(x - 4.5, y); m.lineTo(x + 4.5, y); m.stroke(); m.setLineDash([]); }, // S-93b: the old edge, a short dash
   spire: (m, x, y) => { m.strokeStyle = SPIRE_MARK_COLOR; m.lineWidth = 1.25; poly(m, x, y, 3.5, 6, Math.PI / 6); m.stroke(); },
 };
 /** The legend's kinds, in order, with their one word. */
 export const LEGEND = [['nexus', 'Nexus'], ['ping', 'Ping'], ['current', 'Current'], ['vent', 'Vent'], ['beacon', 'Beacon'],
-  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord'], ['seep', 'Seep']];
+  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord'], ['seep', 'Seep'], ['edge', 'Old edge']];
 const GLYPH_PX = 14, GLYPH_SCALE = 1.6, MAX_DOTS = 4, STEP = { lair: 15 }; // px between side-by-side colours (an octagon is wide)
 
 /** Every kind with sample colours: what the legend shows in a world that has them all (tests). */
