@@ -1,11 +1,11 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-02_ · **Session counter: 248** · **Version: v1.19.189**
-**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 built (D-269). M21–M23: D-271…291. M24 Seep: S-90, S-91a…c ✅ (D-296/297/301, `seeprun`). M25 Bolide: S-92a…c (D-300, `07-…-33`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
+_Last updated: 2026-12-02_ · **Session counter: 249** · **Version: v1.19.190**
+**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 built (D-269). M21–M23: D-271…291. M24 Seep: S-90, S-91a…c ✅ (D-296/297/301, `seeprun`). First the owner's Grow (old 160 world in place): S-93a/b (D-302, `07-…-34`); then M25 Bolide S-92a…c (D-300, `07-…-33`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
 
 ## What's real right now
-- Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
-- 256×256-cell procedurally generated world (seeded). Size is saved data (S-45, D-120): `World(seed, skip, size)`, `WORLD_PROFILES[size]` = rings / vaults / Anomaly counts; `WORLD_SIZE_NEW` 256 (S-46b2), old saves `_OLD` 160; size is required everywhere (D-125). Rings (S-46a, D-122): Hearth / Veil / Deep; a 256 world adds Shoal (d 80, ×2.2) / Kiln (d 104, ×2.6), 4 outer vaults, Anomalies [3,5,8,6,6]. Perf budget: `bigworld.cjs`. Cell types: `08-…-2`.
+- Static web game (vanilla JS, no build), Pages from `main`. Share image `og.png` (D-044).
+- 256×256-cell procedurally generated world (seeded). Size is saved data (S-45, D-120): `World(seed, skip, size)`, `WORLD_PROFILES[size]` = rings / vaults / Anomaly counts; `WORLD_SIZE_NEW` 256 (S-46b2), old saves `_OLD` 160; size is required everywhere (D-125). Rings (S-46a, D-122): Hearth / Veil / Deep; a 256 world adds Shoal (d 80, ×2.2) / Kiln (d 104, ×2.6), 4 outer vaults, Anomalies [3,5,8,6,6]. Perf: `bigworld.cjs`. Cell types: `08-…-2`.
 - Core movement: analog intent → target velocity → acceleration → axis-separated collision → realized velocity, plus corner assist so the core slides into 1-cell tunnels.
 - Mining beam: grid raycast from the core's centre, damage over time, crack overlay, particles, and pickups that the Attractor pulls in.
 - Cargo limit, auto-deposit inside the Nexus ring, and a Core Matrix with 6 upgrades (beam, range, thrust, cargo, attractor, integrity).
@@ -18,9 +18,9 @@ _Last updated: 2026-12-02_ · **Session counter: 248** · **Version: v1.19.189**
 - Ring foes, events and bosses (detail: `08-…-2`): Spitters (S-32), Rift (S-57), Locks (S-58/59), Crucible (S-60), Gyre (S-61), Burrower (S-53), Motes (S-54); M17 hunters (`game.hunters`: Tracer, Pincer pair, Feint; detail `08-…-3`).
 - Weather (S-33), Anomalies (S-35…37), Echo (S-42/43, `echo.js`; S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js`; S-71 gate `echobot --orders` in smoke, D-187 / D-189): `08-…-2`.
 - Shoal / Kiln (S-47a/b, S-48a/b): Undertow, brittle glass, Kiln heat, flare vents (D-144). `08`.
-- PWA (S-38), Graphics (S-41), rebindable Keys (S-39), Large text + colour-blind pairs (S-40): `08`.
+- PWA (S-38), Graphics (S-41), Keys (S-39), Large text + colour-blind (S-40): `08`.
 - Music (S-44, D-115, `music.js`): pad by ring + Drift bell / Surge pulse (equal RMS); slider `settings.music` 50.
-- Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape: 2 columns (D-118).
+- Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape 2 columns (D-118).
 - Feel (S-4, D-021), depth rings (S-8, D-028): `08-…-2`.
 - Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc / Weave (S-13, S-14, S-21, S-55 `arc.js`, D-151; Weave S-79a/b, S-85 `weave.js`, D-240 / D-242). `08`, `08-…-2`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
@@ -36,13 +36,13 @@ _Last updated: 2026-12-02_ · **Session counter: 248** · **Version: v1.19.189**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; zoom D-266 / D-267; legend S-76, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 35, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 46 from D-298; last D-301), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-34`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 46 from D-298; last D-302), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-34`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d (D-236), S-79a/b/c (D-245), S-79d1 (D-248), S-79d1b3 (D-259; b / b2 not merged, D-250 / D-257), S-80 (D-251), S-81…S-86, S-87a…d, S-88a…c, S-89a…c, S-90, S-91a/b built (S-84 gate D-260); S-79d2 read, out of band (D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-91c built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack` = hunters + a Pincer pair, 1.00× of `deep`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 249 (counter % 5 == 4; `CLAUDE.md`); then Build 250: S-92a Bolide sites (`07-Build-Specs-33.md`, D-300).
+Audit 250 (deferred from 249: inbox); then Build 251: S-93a Grow (`07-…-34`, D-302); Design 252; S-93b; S-92a.

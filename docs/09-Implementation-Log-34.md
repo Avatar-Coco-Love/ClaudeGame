@@ -25,3 +25,16 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
   sim: 5.6 for a 25-cell tunnel; our lines are shorter, ≤ 20 cells to the nearest ore).
 - New check fails on the old code: with seeps off the same bot prints share 0 and `gate: seep FAIL`. Guide check reads +2.
 - No bugs.
+
+## Session 249 — Inbox (owner ask): grow an older world in place, specs S-93a/b (v1.19.190, D-302)
+- Inbox `2026-12-02-owner-keep-progress-on-new-content.md` (owner: don't lose progress to see an update) took the
+  Audit slot; archived to `docs/archive/`. Audit deferred to 250 (D-235). No gameplay code.
+- Feasibility measured with a throwaway composite (160 world pasted into a 256 world at +48, its bedrock edge replaced
+  by 256 terrain): 27 ms to build vs 19 fresh. Spires, inner vaults, ring 0–2 anomalies identical to the naive 256
+  draw over 100 seeds; gel / chords / seeps differ in 36 / 12 / 17 → inner sites from the 160 world (one rule).
+  Outer vaults hit the old square 99 / 400; refused there, all 4 placed in 1000 / 1000 seeds (44 % Shoal). Shoal /
+  Kiln anomalies 12 / 12, both lairs, ~125 vents (fresh 126): they read `world.rings`, no change needed. Shoal shrinks
+  to 8 736 cells (fresh 13 884): the old square's corners stay Deep. Bitsets 4.3 → 10.9 KB each.
+- Decision D-302 (opt-in Grow, rejected: carry into a fresh world, knowledge-only carry, automatic grow, regenerate
+  the square, annex, Shoal corners → Q-063). Specs S-93a/b in `07-Build-Specs-34.md`; roadmap `04-Roadmap-7.md`.
+- No bugs.
