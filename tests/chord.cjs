@@ -16,7 +16,7 @@ async function nodeChecks(check) {
   const { gelSites } = await import('../src/gel.js');
   const { chordSites, CHORD_MAX } = await import('../src/chord.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
-  const { T, RINGS, ORE_KIND, SPIRE_LANE, CHORD_HP, CHORD_GAP, CHORD_COUNT, CHORD_WINDOW_S, CHORD_PAY } = await import('../src/config.js');
+  const { T, RINGS, ORE_KIND, SPIRE_LANE, CHORD_HP, CHORD_GAP, CHORD_COUNT, CHORD_WINDOW_S, CHORD_PAY, ORE_WORTH } = await import('../src/config.js');
   const make = (mode = 'drift', seed = 4242, size, save) => new Game({ seed, mode, audio: quiet, ...(size ? { size } : {}), ...(save ? { save } : {}) });
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
   const step = (g, s) => { for (let t = 0; t < s - 1e-9; t += 1 / 60) { g.update(1 / 60, still); g.events.length = 0; } };
@@ -27,7 +27,7 @@ async function nodeChecks(check) {
 
   // Sites over 64 seeds × both sizes (the world as generated + the seed's Spires).
   {
-    const bad = [], low = { veil: 99, deep: 99 }, lane = { sites: 0, touched: 0, whole: 0 };
+    const bad = [], low = { veil: 99, deep: 99 }, lane = { sites: 0, touched: 0, whole: 0 }, supply = { max: 0, sum: 0, n: 0 };
     for (const size of [160, 256]) for (let s = 1; s <= 64; s++) {
       const seed = s * 7919, w = new World(seed, [], size), spires = chooseSpires(seed, null, null, size), sites = chordSites(w, spires);
       if (s <= 4 && JSON.stringify(chordSites(new World(seed, [], size), spires)) !== JSON.stringify(sites)) bad.push(`${size}/${seed} not stable`);
@@ -36,6 +36,8 @@ async function nodeChecks(check) {
       const lanes = new Set(); // audit 239 (D-289): every cell a Wake lane could clear (wake.js clearLanes, before its stops)
       for (const p of spires) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) for (let k = 1; k <= SPIRE_LANE.len; k++) for (let o = -SPIRE_LANE.half; o <= SPIRE_LANE.half; o++)
         lanes.add((p.y + dy * (SPIRE_HALF + k) + (dy ? 0 : o)) * size + p.x + dx * (SPIRE_HALF + k) + (dx ? 0 : o));
+      const worth = sites.reduce((a, q) => a + Object.entries(CHORD_PAY[q.key]).reduce((b, [k, n]) => b + n * ORE_WORTH[k], 0) * q.cells.length, 0);
+      supply.max = Math.max(supply.max, worth); supply.sum += worth; supply.n++; // audit 244 (D-295): a world's whole chord pay
       for (const q of sites) { const n = q.cells.filter(c => lanes.has(c)).length; lane.sites++; if (n) lane.touched++; if (n === q.cells.length) lane.whole++; }
       sites.forEach((q, i) => {
         if (q.cells.length < 3 || q.cells.length > 4) bad.push(`${size}/${seed} site ${i} ${q.cells.length} cells`);
@@ -55,6 +57,10 @@ async function nodeChecks(check) {
     // sites touched by a lane, ≤ 1 % wholly inside one (a lane resolving a chord pays it free).
     check('Audit 239 chord: Wake lanes touch ≤ 5 % of chord sites and hold ≤ 1 % whole (64 seeds × both sizes; D-288 / D-289)',
       lane.touched <= 0.05 * lane.sites && lane.whole <= 0.01 * lane.sites, JSON.stringify(lane));
+    // Audit 244 (D-295): chords are a find, not a farm: 12 one-shot sites, so a world's whole chord pay is bounded (max 345,
+    // mean 307 worth at v1.18.184; chordrun's mid-build bot banks ~950–1040 worth in 20 min and resolves ~30 % of it there).
+    check('Audit 244 chord: a world\'s whole chord pay ≤ 360 worth (64 seeds × both sizes; D-295)',
+      supply.max <= 360, `max ${supply.max}, mean ${(supply.sum / supply.n).toFixed(1)}`);
   }
 
   // A live game: cells stamped, hp as rock × ring, no ore kind (the Echo's Mine), not dug by the Burrower.

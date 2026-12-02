@@ -38,3 +38,19 @@ alternatives). D-292 on.
   gate still PASS (0.963). Chord share 9.9 % (report ≤ 10 %): watch it in the M24 gate.
 - Rejected: a copy of the walk on a cloned world (memory each frame, two paths to keep in step); marking only the
   first cell (hides the pierce); drawing in `render.js` (577 lines; one hook there only).
+
+## D-295 — Audit 244: chord share stays a report, now with its supply bound; B-139 the raycast's `skip` at the origin
+- Measured (`chordrun`, 32 seeds × 20 min, mid build): chord pay is 9.9 % (Drift) / 8.0 % (Surge) of banked worth; per
+  run median 11.3 %, max 21.3 %; by beam Focus 11.2, Pulse 10.3, Arc 9.5, Wide 4.7 %. Pulse sits with Focus, so S-90
+  did not make a Pulse farm; the share is high because the bot chases every explored site and counts pay as it spawns.
+- Supply is the real ceiling: 12 one-shot sites, a world's whole chord pay 307 worth mean, 345 max (64 seeds × both
+  sizes), about a third of one 20-min mid-build bank (~950–1040). Kept: no retune. `chord.cjs` bounds it ≤ 360 (D-289's
+  rule: a measured side effect gets a bound). A guard, not a fix: it passes on v1.18.184 too.
+- B-139: `world.raycast` ignored `skip` at its origin cell, so a dry Pulse walk from inside rock listed that cell once
+  per pierce while the burst broke it once (D-294's "cannot drift" broke). Unreachable in play (the core never sits in a
+  solid cell); fixed for the contract, `pulse.cjs` row fails on v1.18.184.
+- B-137 (`drawcost` 2.30× once in 235) closed on numbers: carried twice (D-144), not seen in the smokes of 236–244.
+- Workflow (D-138): too little: a gate's report-only line ("expect ≤ 10 %") had no ceiling, so a near miss read as a
+  risk. Rule: a report-only line names what bounds it (supply, cap) in the decision that keeps it. Too much: none.
+- Rejected: lowering `CHORD_PAY` (the bot's share is a chase-everything upper bound, and Pulse is on par); a hard
+  ≤ 10 % gate on the bot share (seed-noisy: 4.7–21 % per run, would flake).
