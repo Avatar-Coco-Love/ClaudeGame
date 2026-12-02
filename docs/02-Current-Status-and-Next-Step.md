@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
 _Last updated: 2026-12-02_ · **Session counter: 253** · **Version: v1.19.194**
-**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 built (D-269). M21–M23: D-271…291. M24 Seep: S-90, S-91a…c ✅ (D-296/297/301, `seeprun`). Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`, `growui.js`); next M25 Bolide S-92a…c (D-300, `07-…-33`, grown-world note `07-…-34`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
+**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 built (D-269). M21–M23: D-271…291. M24 Seep: S-90, S-91a…c ✅ (D-296/297/301, `seeprun`). Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`); next M25 Bolide S-92a…c (D-300, `07-…-33`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -45,4 +45,4 @@ _Last updated: 2026-12-02_ · **Session counter: 253** · **Version: v1.19.194**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 254 (counter % 5 == 4): health check per `CLAUDE.md` (newest code first: `grow.js`, `growui.js`, `hud.js` edge); then Build 255: S-92a (`07-…-33`, D-300; bolides via `framed()`, note `07-…-34`). (Build 253: S-93b, D-306.)
+Audit 254 (counter % 5 == 4): per `CLAUDE.md`, newest code first (`grow.js`, `growui.js`, `hud.js` edge); then Build 255: S-92a (D-300; `framed()`, note `07-…-34`).
