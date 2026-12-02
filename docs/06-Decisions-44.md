@@ -53,3 +53,14 @@ alternatives). D-286 on.
   effect gives its measured rate, and an audit that measures one adds a bound to a test. Too much: none seen.
 - Rejected: `T.CHORD` in Wake's STOPS (shortens or kills lanes, a Spire-side cost for a chord-side rule); moving sites off
   lanes (re-draws every site, needs a save step for format-34 saves' `chords` / `chordSkip`).
+
+## D-290 — S-89b as built: the chord read; the legend widens to the gutters (Build 240)
+- **Look:** an inset lime square over the chunk paint (cells stay painted as ore), alpha from one clock so every site
+  pulses in sync. The window blinks 1 / 0.2 at 4 Hz and a 0.72-cell arc drains. Reduced motion: pulse still (0.8) and
+  **no blink** (the spec only stilled the pulse; a 4 Hz flash is what reduced motion exists to stop), the arc still drains.
+- **Sound:** notes C5 E5 G5 D6 (triad + 9th), 0.06 each; the resolve sums its notes at 0.025 (peak -30.4 dBFS vs the
+  pickup's -27.6); thud 82 Hz falling. The resolve replaces the vault cache chord it borrowed in S-89a.
+- **Legend:** 17 kinds made 5 portrait lines at 320 Large. Fix: glyph box 16 → 14 px (the widest mark is 12.8 px) and the
+  portrait legend's max width from the map's (294) to the screen less 8 px gutters (304); gap stays 7 px. Rejected: a
+  smaller Large font (a11y), 5 lines (the 100 px reserve), dropping multi-colour dots (they say which ore / boss).
+- **Guide:** the Chord row shows from the start (rule, not a reward: no unlock), glyph ∴ in lime, after the ores.

@@ -49,7 +49,7 @@ export class MapView {
   buildLegend(kinds) {
     const [a, b] = this.legend, land = innerWidth > innerHeight;
     for (const d of this.legend) { d.textContent = ''; d.removeAttribute('style'); d.classList.toggle('col', land); }
-    if (!land) { a.style.maxWidth = this.canvas.width + 'px'; fillLegend(a, kinds); return; } // wraps under the map
+    if (!land) { a.style.maxWidth = Math.max(this.canvas.width, innerWidth - 16) + 'px'; fillLegend(a, kinds); return; } // wraps under the map, to the 8 px gutters (S-89b)
     const m = this.canvas.getBoundingClientRect(), colW = Math.max(60, (innerWidth - m.width) / 2 - 16); // measured while empty
     a.style.cssText = `position:absolute;left:${m.right + 12}px;top:${m.top}px;width:${colW}px`;
     b.style.cssText = `position:absolute;right:${innerWidth - m.left + 12}px;top:${m.top}px;width:${colW}px`;

@@ -38,3 +38,10 @@ Continues `09-Implementation-Log-32.md`. Newest last.
   (≤ 5 % / ≤ 1 %); a guard, not a fix, so it passes on v1.17.179 too. Geode lair-refund watch closed (unreachable).
 - Archived 09 sessions 229–233 and 05 v1.15.161–170 word for word. B-137 not seen since 235 (watch).
 - Workflow review: too little: D-288 took a side effect on without its rate. Too much: none. Rule in D-289.
+
+## Session 240 — Build: S-89b Chords read (v1.17.181, D-290)
+- `chord.js`: `chordAlpha` / `drawChords` (pulse, blink, countdown arc), `drawChordMarks` + `triad` (map, legend);
+  sounds in `audio.js`; Guide row (`guide.js`, CSS `.g-chord`). New `tests/chordmap.cjs` (6 checks), rows in `audio.cjs`,
+  `guide.cjs`; `mapview.cjs`'s fit row failed with Chord added (5 lines at 320 Large) until D-290's legend fix.
+- Observed: resolve peak -30.4, note -33.6, thud -32.9 dBFS (pickup -27.6). Screenshot 390×844 viewed: window arcs
+  read clearly around the standing cells. No new bugs.

@@ -19,6 +19,7 @@ import { drawAurora } from './weather.js';
 import { drawRift } from './rift.js';
 import { drawUndertow } from './undertow.js';
 import { drawGel } from './gel.js';
+import { drawChords } from './chord.js';
 import { drawRipples } from './ripple.js';
 import { drawShatter } from './shatter.js';
 import { drawHeat } from './heat.js';
@@ -205,6 +206,7 @@ export class Renderer {
     drawWards(this, ctx, left, top, vw, vh); // S-56
     drawDecoys(this, ctx, left, top, vw, vh); // S-77a
     drawGeodes(this, ctx, left, top, vw, vh); // S-88a
+    drawChords(this, ctx, left, top, vw, vh); // S-89b: live chords pulse, an open window blinks + drains
     drawWoven(this, ctx, left, top, vw, vh); // S-79a: the lattice is per frame (it blinks), not in the chunk
     this.drawCrack(ctx);
     drawShatter(this, ctx); // S-47b: a faint line from a broken Shoal cell into the one it cracked

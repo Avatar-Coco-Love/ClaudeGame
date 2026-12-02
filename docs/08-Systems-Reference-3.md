@@ -26,4 +26,7 @@ per system; update it here when the system changes). Started in Design 208 for `
   Spires, gel centres and each other; 3–4 `T.CHORD` cells on the distance-2 ring ('chord:' + k), generated ROCK / DENSE only.
 - First break opens 4 s of play; all broken → `CHORD_PAY` a cell forced at the last one; lapse → standing cells ROCK.
   A cell unhit 1 s heals at its hp a second. Saved `chords` (0 / 1 / 2, an open window as 2) and `chordSkip` (D-023).
+- Read (S-89b, D-290): `drawChords` (render, after Geodes) insets each standing cell at `chordAlpha` (one clock, 0.6–1
+  over 1.6 s; window: 4 Hz blink + a draining arc; reduced motion: still, no blink). Audio `chordNote(k)` / `chordResolve(n)`
+  / `chordSilence()`, C5 E5 G5 D6. Map: `drawChordMarks` triad once a cell is explored (`s.seen`), live only; legend Chord.
 

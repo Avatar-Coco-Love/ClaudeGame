@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.17.181 — 2026-12-02
+- Chords now read from afar: live ones pulse together, and once you strike one its other cells blink with a ring that
+  drains over the 4 seconds. Each cell rings a note as it breaks, a resolved chord sounds whole, a silenced one thuds.
+  A seen chord gets a lime three-dot mark on the map (legend: Chord), and the Guide explains them under Resources.
+
 ## v1.17.180 — 2026-12-02
 - Health check: no change on screen. Chords were checked against everything else that cuts rock; a Spire's Wake lane
   crosses a chord in about 1 site of 37, as designed (its break starts that chord's window).

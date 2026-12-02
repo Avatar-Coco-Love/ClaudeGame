@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.17.180';
+export const VERSION = '1.17.181';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -574,3 +574,6 @@ export const RIPPLE_BACK_S = 300, RIPPLE_R = 9, RIPPLE_RING_S = 0.8, RIPPLE_TRAI
 // CHORD_HEAL_DELAY s loses CHORD_HEAL × its hp a second.
 export const CHORD_COUNT = { veil: 6, deep: 6 }, CHORD_GAP = 8, CHORD_TRIES = 40, CHORD_WINDOW_S = 4, CHORD_HEAL_DELAY = 1, CHORD_HEAL = 1;
 export const CHORD_PAY = { veil: { shard: 6 }, deep: { prism: 3 } };
+// S-89b (D-290): live cells pulse together over CHORD_PULSE_S (alpha 0.6–1, still under reduced motion); an open window
+// blinks its standing cells at CHORD_BLINK_HZ. Notes: a major triad + 9th (C5 E5 G5 D6), one a struck cell in break order.
+export const CHORD_PULSE_S = 1.6, CHORD_BLINK_HZ = 4, CHORD_NOTES = [523, 659, 784, 1175];
