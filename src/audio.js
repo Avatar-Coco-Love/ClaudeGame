@@ -1,5 +1,5 @@
 // Tiny synthesized sound kit. No asset files; everything is oscillators (and one seeded noise burst, S-53c crunch, D-148).
-import { DEFAULT_VOLUME, MASTER_GAIN_MAX, RING_PITCH_STEP, BEAM_HUM, DEPOSIT_TICK } from './config.js';
+import { DEFAULT_VOLUME, MASTER_GAIN_MAX, RING_PITCH_STEP, BEAM_HUM, DEPOSIT_TICK, CHORD_NOTES } from './config.js';
 
 export class Audio {
   constructor() {
@@ -125,6 +125,11 @@ export class Audio {
   anomalyEnd() { [784, 659, 523].forEach((f, i) => this.tone(f, 0.14, { type: 'sine', vol: 0.045, slide: -80, delay: 0.35 + i * 0.06 })); } // S-37: the take tone falling, after the deposit chime
   beacon() { this.tone(660, 0.22, { type: 'sine', vol: 0.07, slide: 220 }); } // S-16: a soft rising placement tone
   geode() { [659, 880].forEach((f, i) => this.tone(f, 0.22, { type: 'sine', vol: 0.045, delay: i * 0.11 })); } // S-88b: a Geode grew, a soft two-note rise
+  // S-89b: a struck chord cell rings one note (break order), a resolve all of the site's at once, a silence a low damped thud.
+  // Every one under the pickup tick's peak (audio.cjs): the resolve's notes sum, so each is quiet.
+  chordNote(k) { this.tone(CHORD_NOTES[k % CHORD_NOTES.length], 0.3, { type: 'sine', vol: 0.06 }); }
+  chordResolve(n) { CHORD_NOTES.slice(0, n).forEach(f => this.tone(f, 0.45, { type: 'sine', vol: 0.025 })); }
+  chordSilence() { this.tone(82, 0.3, { type: 'sine', vol: 0.07, slide: -30 }); }
   weave() { this.tone(880, 0.07, { type: 'sine', vol: 0.05, slide: -220 }); } // S-79a: a short soft knit as a cell is laid
   modeSwitch() { this.tone(520, 0.06, { type: 'sine', vol: 0.06 }); } // S-13: a short soft click when Q / ⟂ changes the beam
   // S-14: Pulse release, a soft low thump (sine, pitch drops) that grows with the charge; a fizzle is a faint short tick.

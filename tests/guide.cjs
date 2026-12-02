@@ -26,6 +26,7 @@ const read = pg => pg.evaluate(() => {
     later: cards.filter(c => c.querySelector('small').textContent === 'Unlocks later').map(c => c.dataset.card),
     keys: Object.fromEntries([...g.querySelectorAll('kbd')].map(k => [k.dataset.guideKey, k.textContent])),
     ores: [...g.querySelectorAll('.g-ore')].map(o => o.dataset.ore), modes: g.querySelectorAll('.g-mode').length,
+    chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
     craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
 });
@@ -43,6 +44,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   const a = await read(pg);
   check('S-81 Guide opens from the title: one card per button, Drift and Surge, ◆ ▲ only (nothing held yet)',
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
+  check('S-89b Guide: a Chord row under Resources, after the ores (break every cell within 4 s, carve in, Arc and Pulse)',
+    !!a.chord && a.chord.after && /^∴Chord Lime rock in the Veil and Deep\. Break every cell within 4 s and it pays; too slow and it falls silent\. Carve in first\. Arc and Pulse help\.$/.test(a.chord.text), JSON.stringify(a.chord));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));

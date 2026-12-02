@@ -65,6 +65,6 @@ Debt lives in `04-Roadmap-4.md`.
 
 ## M23 — The Chord: resonant rock that pays only when struck whole (D-286, `07-Build-Specs-31.md`) → v1.18
 - ~~**S-89a**~~ ✅ Build 238 (v1.17.179, D-288): sites (6 Veil, 6 Deep; 3–4 cells round a rock centre), the 4 s window, pay / silence, heal, save (format + 1).
-- **S-89b** the look (synced pulse, window countdown), notes and thud, map mark + legend row, Guide row.
+- ~~**S-89b**~~ ✅ Build 240 (v1.17.181, D-290): synced pulse, window blink + countdown arc, notes / resolve / thud, map triad + legend, Guide row.
 - **S-89c** `chordrun` gate: solvable at Focus L0 (Veil) / L2 (Deep) on 64 seeds, Surge ÷ Drift resolve rate 0.8–1.25; M23 ✅.
 - Cut (D-286): Hearth / Shoal / Kiln chords (Q-060), ● pay, regrowth, refunds on a miss, Echo strikes, chord upgrades.

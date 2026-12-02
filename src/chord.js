@@ -3,7 +3,7 @@
 // opens CHORD_WINDOW_S of play; the rest broken inside it resolves the chord (CHORD_PAY a cell, forced, at the last one),
 // a lapse silences it (standing cells → T.ROCK, no pay). Untouched cells heal, so pre-cracking is no shortcut. One rule in
 // Drift and Surge (D-152). Saved: `chords` (0 live, 1 resolved, 2 silenced; an open window saves as 2), `chordSkip`.
-import { CELL, RINGS, T, RESOURCE, CHORD_COUNT, CHORD_GAP, CHORD_TRIES, CHORD_WINDOW_S, CHORD_HEAL_DELAY, CHORD_HEAL, CHORD_PAY } from './config.js';
+import { CELL, RINGS, T, RESOURCE, CHORD_COUNT, CHORD_GAP, CHORD_TRIES, CHORD_WINDOW_S, CHORD_HEAL_DELAY, CHORD_HEAL, CHORD_PAY, CHORD_EDGE, CHORD_PULSE_S, CHORD_BLINK_HZ } from './config.js';
 import { seededStream, vaultSites, insideBorder } from './world.js';
 import { gelSites } from './gel.js';
 import { SPIRE_HALF } from './spire.js';
@@ -96,7 +96,9 @@ function chordBroken(game, ch, x, y) {
   const s = ch.sites[id];
   if (!s.on || s.state !== 0) return;
   if (s.open === null) s.open = 0; // the first cell opens the window
-  if (s.cells.every(c => w.cells[c] === T.EMPTY)) resolve(game, s, x, y);
+  const n = s.cells.filter(c => w.cells[c] === T.EMPTY).length;
+  if (n === s.cells.length) resolve(game, s, x, y);
+  else game.audio.chordNote(n - 1); // S-89b: one note a struck cell, in break order
 }
 
 function resolve(game, s, x, y) {
@@ -108,7 +110,7 @@ function resolve(game, s, x, y) {
     glyph = RESOURCE[kind].glyph;
   }
   game.burst(cx, cy, 36, game.world.look(x, y, T.CHORD).edge, 240);
-  game.audio.cache();
+  game.audio.chordResolve(s.cells.length); // S-89b: the site's notes at once
   game.chords.toast = `Chord resolved +${total} ${glyph}`; game.notify('chord');
 }
 
@@ -116,7 +118,7 @@ function silence(game, s, tell = true) {
   s.state = 2; s.open = null;
   const w = game.world;
   for (const c of s.cells) if (w.cells[c] === T.CHORD) w.retype(c % w.w, Math.floor(c / w.w), T.ROCK);
-  if (tell) { game.chords.toast = 'The chord fell silent'; game.notify('chord'); }
+  if (tell) { game.chords.toast = 'The chord fell silent'; game.notify('chord'); game.audio.chordSilence(); }
 }
 
 /** Play time: an open window runs (a mode switch or death keeps it; a hidden page never calls update); standing cells heal. */
@@ -142,4 +144,60 @@ export function clearChords(game) {
   const w = game.world, gen = new w.constructor(w.seed, game.vaultSkip, w.w);
   for (const s of game.chords.sites) { if (s.on) for (const c of s.cells) if (w.cells[c] !== T.EMPTY) w.cells[c] = gen.cells[c]; s.on = false; }
   w.chord.fill(0);
+}
+
+/** S-89b: a live chord cell's alpha. Closed: every site pulses on one clock (in sync), 0.6–1 over CHORD_PULSE_S; still (0.8)
+ *  under reduced motion. Open (`open` s into its window): a CHORD_BLINK_HZ blink, 1 / 0.2 (steady 1 under reduced motion). */
+export function chordAlpha(time, open, still) {
+  if (open !== null) return still || Math.floor(open * CHORD_BLINK_HZ * 2) % 2 === 0 ? 1 : 0.2;
+  return still ? 0.8 : 0.8 + 0.2 * Math.sin(time * Math.PI * 2 / CHORD_PULSE_S);
+}
+
+/** S-89b: over the chunk paint, each standing cell of a live site: a lime inset square at chordAlpha, and while its window
+ *  is open a thin arc round it that drains over CHORD_WINDOW_S (the countdown). Silenced cells are rock, resolved ones floor.
+ *  `r.chordCells` counts the cells drawn (tests). */
+export function drawChords(r, ctx, left, top, vw, vh) {
+  const g = r.game, w = g.world, still = !!(g.settings && g.settings.reducedMotion);
+  let n = 0;
+  ctx.save(); ctx.strokeStyle = CHORD_EDGE; ctx.fillStyle = CHORD_EDGE; ctx.lineWidth = 2;
+  for (const s of g.chords.sites) {
+    const sx = (s.x + 0.5) * CELL, sy = (s.y + 0.5) * CELL, R = 3 * CELL;
+    if (!s.on || s.state !== 0 || sx + R < left || sy + R < top || sx - R > left + vw || sy - R > top + vh) continue;
+    const a = chordAlpha(r.time, s.open, still), left01 = s.open === null ? 0 : Math.max(0, 1 - s.open / CHORD_WINDOW_S);
+    for (const c of s.cells) {
+      if (w.cells[c] !== T.CHORD) continue;
+      const x = (c % w.w) * CELL, y = Math.floor(c / w.w) * CELL;
+      ctx.globalAlpha = a; ctx.strokeRect(x + 3, y + 3, CELL - 6, CELL - 6);
+      ctx.globalAlpha = a * 0.25; ctx.fillRect(x + 3, y + 3, CELL - 6, CELL - 6);
+      if (left01 > 0) {
+        ctx.globalAlpha = 0.9; ctx.lineWidth = 1.5; ctx.beginPath();
+        ctx.arc(x + CELL / 2, y + CELL / 2, CELL * 0.72, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left01); ctx.stroke(); ctx.lineWidth = 2;
+      }
+      n++;
+    }
+  }
+  ctx.restore();
+  r.chordCells = n;
+}
+
+/** S-89b: minimap + map: a small lime triad (three dots) at a live chord once any of its cells is explored (`s.seen`, kept:
+ *  exploring never undoes); resolved / silenced chords leave no mark. Notes the legend's Chord row. */
+export function drawChordMarks(m, g, sc, note) {
+  const w = g.world;
+  if (!g.chords) return;
+  m.fillStyle = CHORD_EDGE;
+  for (const s of g.chords.sites) {
+    if (!s.on || s.state !== 0 || !(s.seen || (s.seen = s.cells.some(c => w.explored[c])))) continue;
+    const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
+    triad(m, x * sc, y * sc);
+    if (note) note('chord', x, y);
+  }
+}
+
+/** Three dots in a triangle centred on (x, y): the map mark and its legend glyph. */
+export function triad(m, x, y) {
+  for (let k = 0; k < 3; k++) {
+    const t = -Math.PI / 2 + k * Math.PI * 2 / 3;
+    m.beginPath(); m.arc(x + Math.cos(t) * 2.5, y + Math.sin(t) * 2.5, 1.4, 0, Math.PI * 2); m.fill();
+  }
 }
