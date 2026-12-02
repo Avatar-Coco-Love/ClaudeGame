@@ -72,14 +72,16 @@ export function makeSeeps(game, sites, skip) {
   return { sites };
 }
 
-/** After a save's broken cells: each site's saved flood (`raw`: the save's `seeps`), kept in order while its cells are open. */
+/** After a save's broken cells: each site's saved flood (`raw`: the save's `seeps`), kept in order while its cells are open.
+ *  A flood saved while its spring was sealed (a Weave on it, never saved) has no spring first: kept, and updateSeeps puts the
+ *  spring back in front once it is open (Audit 250, B-140: such a flood was dropped and refilled from nothing). */
 export function loadSeeps(game, raw) {
   const w = game.world, n = w.w * w.h;
   game.seeps.sites.forEach((s, id) => {
     const list = Array.isArray(raw) && Array.isArray(raw[id]) ? raw[id] : [];
     s.flood = [];
-    if (!s.on || list[0] !== s.spring) return;
-    for (const c of list) if (Number.isInteger(c) && c >= 0 && c < n && w.cells[c] === T.EMPTY && !w.seep[c] && s.flood.length < SEEP_REACH) { s.flood.push(c); w.seep[c] = id + 1; }
+    if (!s.on) return;
+    for (const c of list) if (Number.isInteger(c) && c >= 0 && c < n && w.cells[c] === T.EMPTY && !w.seep[c] && (c !== s.spring || !s.flood.length) && s.flood.length < SEEP_REACH) { s.flood.push(c); w.seep[c] = id + 1; }
   });
 }
 

@@ -1,0 +1,22 @@
+# Changelog archive: v1.17.181–v1.18.185 (moved word for word from `05` in audit 250)
+
+## v1.18.185 — 2026-12-02
+- Health check: no change on screen. The Pulse outline now matches the burst even in an odd spot (starting inside rock),
+  and chord pay was measured against a whole world: twelve chords are a find worth about a third of 20 minutes' mining.
+
+## v1.18.184 — 2026-12-02
+- Pulse shows its shot: while you charge, the cells a release would break now get a thin outline (the first bright,
+  the rest dimmer), so you can let go the moment it is enough instead of waiting for a full charge. The Guide says so.
+
+## v1.18.183 — 2026-12-02
+- Design pass: no change in play. Next up: the Pulse beam will mark the cells a release would break, then M24 the Seep,
+  springs of light that flood the tunnels you carve and make the ore beside them richer.
+
+## v1.18.182 — 2026-12-02
+- M23 The Chord is complete (v1.18). Chord cells are a little softer (as plain rock), so every chord can be struck whole
+  in its 4 seconds even with a starting beam in the Veil; resolving one is as fair in Surge as in Drift.
+
+## v1.17.181 — 2026-12-02
+- Chords now read from afar: live ones pulse together, and once you strike one its other cells blink with a ring that
+  drains over the 4 seconds. Each cell rings a note as it breaks, a resolved chord sounds whole, a silenced one thuds.
+  A seen chord gets a lime three-dot mark on the map (legend: Chord), and the Guide explains them under Resources.

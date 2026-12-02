@@ -38,3 +38,17 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
 - Decision D-302 (opt-in Grow, rejected: carry into a fresh world, knowledge-only carry, automatic grow, regenerate
   the square, annex, Shoal corners → Q-063). Specs S-93a/b in `07-Build-Specs-34.md`; roadmap `04-Roadmap-7.md`.
 - No bugs.
+
+## Session 250 — Audit: B-140 a woven spring's flood on reload, seep vs Anomaly sites, 09 / 05 archive (v1.19.191, D-303)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `seep.js`, `seepview.js`, the 34 → 35
+  save step, `seeprun.mjs` (its `bandInterval` slots swap so the ratio is Surge ÷ Drift: checked, right), `clearSeeps`.
+- **B-140** (fixed): `loadSeeps` kept a saved flood only if its spring led it; a Weave on the spring at save time (never
+  saved) dropped the whole flood. Repro: 39 saved → 0 loaded; now 39, spring back in front on the next update. New
+  `seep.cjs` check, failed on the old code.
+- Measured, not fixed: Anomalies are not in `seepTaken` (34 / 2400 springs over 200 seeds × both sizes hold one in
+  their 3×3, 1 on the spring). Debt watch (D-303). Lairs (Shoal / Kiln only) and vents (Kiln) can't meet a seep.
+- D-xxx vs code: D-296, D-297, D-301 numbers match `config.js` (`SEEP_TRIES` 200, `#c8f8c0`, 0.2, 14, `SEEP_BONUS` 2).
+- Workflow review (D-138): too little: placement tests list the sites they avoid but not the ones they ignore (rule in
+  D-303). Too much: nothing new; the sweep found its bug at a save edge, as the CLAUDE.md edge list says.
+- Archived word for word: 09 sessions 239–243, 05 v1.17.181–v1.18.185.
+
