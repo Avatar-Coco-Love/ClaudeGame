@@ -6,7 +6,7 @@
 // and weather on, as a real run) mines as surgebot's mine route, and once a chord cell has been explored and its cargo has
 // room for the pay, it carves to the site's centre (paths never dig a chord cell: `g.keepCells`), settles, opens the
 // distance-1 cells (unless a stray hit opened the window), then strikes the standing chord cells, the one nearest its aim first. Seed k beams with
-// BEAM[k % 4] (Focus / Wide / Pulse / Arc researched), the same in both modes.
+// BEAM[k % 4] (Focus / Wide / Pulse / Arc researched), the same in both modes. Pulse releases on the break mark (S-90).
 // Prints per mode: struck (windows opened), resolved, silenced, chord worth / banked worth, resolves by beam mode.
 // Gate (smoke, 32 seeds × 20 min): resolved / struck, Surge ÷ Drift, in 0.8–1.25 with its 90 % interval meeting the band
 // (huntstat.bandInterval over seeds); the chord share of banked worth is reported (expect ≤ 10 %: a find, not a farm).
@@ -16,6 +16,7 @@ import { CELL, T, RINGS, UPGRADES, ORE_WORTH, CHORD_HP, CHORD_WINDOW_S, CHORD_PA
 import { World } from '../src/world.js';
 import { chooseSpires } from '../src/spire.js';
 import { chordSites } from '../src/chord.js';
+import { pulseBreaks } from '../src/beam.js';
 import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
@@ -92,6 +93,7 @@ export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES) {
           if (a < ba) { ba = a; aim = c; }
         }
       }
+      if (aim !== null && pulseBreaks(g) > 0) { api.tick(p); return; } // S-90: Pulse lets go on the break mark (the aim held, fire off)
       api.tick(mid, aim === null ? null : { x: api.cx(aim), y: api.cy(aim) });
       return;
     }

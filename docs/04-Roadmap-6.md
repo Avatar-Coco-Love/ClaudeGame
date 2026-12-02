@@ -71,7 +71,7 @@ Debt lives in `04-Roadmap-4.md`.
 - Cut (D-286): Hearth / Shoal / Kiln chords (Q-060), ● pay, regrowth, refunds on a miss, Echo strikes, chord upgrades.
 
 ## M24 — The Seep: a spring of light you steer by carving (D-293, `07-Build-Specs-32.md`) → v1.19
-- **S-90** (first, D-292) Pulse break mark: the cells a release would break, outlined while charging.
+- ~~**S-90**~~ ✅ Build 243 (v1.18.184, D-294): break mark while charging; `chordrun` Pulse 42 / 46 resolved (Drift).
 - **S-91a** springs (3 Veil, 3 Deep), wake, a 40-cell flood at 3 / s along open cells, steeped ore +1, save (format + 1).
 - **S-91b** look (flood fill, dormant dot), map + legend, Guide card, trickle sound.
 - **S-91c** `seeprun` gate: steeped share 3–10 %, Surge ÷ Drift 0.8–1.25; M24 ✅.

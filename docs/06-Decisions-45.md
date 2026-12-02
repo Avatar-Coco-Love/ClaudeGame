@@ -29,3 +29,12 @@ alternatives). D-292 on.
 - Rejected: a seep that pays by itself (a tap, no plan); flood as a light source (Beacons own light, Crafting layer);
   flood that slows or harms Glitches (a Surge-only effect); springs in the Hearth (the first minutes stay plain) or
   the Shoal / Kiln (Q-061); renewable or upgradable springs; a Pulse retune instead (D-292).
+
+## D-294 — The Pulse mark is the burst's own walk (Build 243, S-90)
+- `beam.js` `pulseWalk(game, charge, live)` is the one walk: live breaks cells (`releasePulse`), dry lists them
+  (`pulseMarks` / `pulseBreaks`, `drawPulseMarks`). Dry skips its "broken" cells via an optional `skip` Set on
+  `world.raycast` and asks `dryHit` (same `hitMul`, no damage), so the mark cannot drift from the burst (D-292).
+- The `chordrun` bot's Pulse releases on the mark: Pulse resolved 17 / 47 → 42 / 46 (Drift), 9 / 42 → 36 / 41 (Surge);
+  gate still PASS (0.963). Chord share 9.9 % (report ≤ 10 %): watch it in the M24 gate.
+- Rejected: a copy of the walk on a cloned world (memory each frame, two paths to keep in step); marking only the
+  first cell (hides the pierce); drawing in `render.js` (577 lines; one hook there only).
