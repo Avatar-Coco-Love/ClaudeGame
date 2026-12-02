@@ -158,6 +158,15 @@ async function nodeChecks(check) {
     }
     check('S-90 Pulse break mark: pulseBreaks / pulseMarks list exactly the cells releasePulse then breaks (20 charges × 3 rings, 0…3 cells seen), and the read changes nothing (D-292)',
       same === 60 && pure === 60 && [0, 1, 2, 3].every(n => seen.has(n)), JSON.stringify({ same, pure, seen: [...seen], bad: bad.slice(0, 3) }));
+    // Audit 244 (B-139): the raycast's origin cell honours `skip` too; a core inside rock (not reachable in play) once read
+    // [0, 0, 0] (the origin listed per pierce) while the burst broke cells 0, 1, 2.
+    const g = new Game({ seed: 77, mode: 'drift', audio }), w = g.world, gx = w.cx + 30, gy = w.cy;
+    for (let y = gy - 2; y <= gy + 2; y++) for (let x = gx - 4; x <= gx + 24; x++) { const i = w.idx(x, y); w.cells[i] = y === gy && x >= gx && x < gx + 4 ? T.ROCK : T.EMPTY; w.damage[i] = 0; }
+    Object.assign(g.player, { x: (gx + 0.5) * CELL, y: (gy + 0.5) * CELL, vx: 0, vy: 0, angle: 0 });
+    g.upgrades.beam = 4; g.research.pulse = true; g.beamMode = 'pulse'; g.beam.charge = 1;
+    const m = pulseMarks(g).map(c => c.x - gx).join(); releasePulse(g);
+    const broke = [0, 1, 2, 3].filter(d => w.cells[w.idx(gx + d, gy)] === T.EMPTY).join();
+    check('B-139 Pulse break mark from inside rock: dry walk = burst (raycast skip holds at the origin cell)', m === broke && m === '0,1,2', `marks ${m}, broke ${broke}`);
   }
 }
 

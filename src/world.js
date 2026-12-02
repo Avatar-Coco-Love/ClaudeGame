@@ -243,8 +243,9 @@ export class World {
     const tDeltaY = dy !== 0 ? Math.abs(CELL / dy) : Infinity;
     let tMaxX = dx !== 0 ? ((dx > 0 ? (cx + 1) * CELL - ox : ox - cx * CELL) / Math.abs(dx)) : Infinity;
     let tMaxY = dy !== 0 ? ((dy > 0 ? (cy + 1) * CELL - oy : oy - cy * CELL) / Math.abs(dy)) : Infinity;
-    // The origin cell counts: a beam that starts inside a wall hits that wall, not the one behind it.
-    if (this.solid(cx, cy)) return { x: cx, y: cy, dist: 0 };
+    // The origin cell counts: a beam that starts inside a wall hits that wall, not the one behind it. `skip` holds here too
+    // (B-139: else the Pulse mark's dry walk listed an origin cell once per pierce while the burst broke it once).
+    if (this.solid(cx, cy) && !(skip && skip.has(cy * this.w + cx))) return { x: cx, y: cy, dist: 0 };
     let t = 0;
     while (t <= maxDist) {
       if (tMaxX < tMaxY) { t = tMaxX; tMaxX += tDeltaX; cx += stepX; }
