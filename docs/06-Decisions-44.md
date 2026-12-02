@@ -19,6 +19,21 @@ alternatives). D-286 on.
   cells (no cost to a miss); chords in the Hearth (the first minutes stay plain) or the Shoal / Kiln (they own the
   Undertow and heat; Q-060); chords that regrow (the Geode is the renewable, Q-028's lean); a strike the Echo can start.
 
+## D-288 — S-89a as built: chord sites read the generated world; the lime is told from ores by three bars (Build 238)
+- `chordSites(world, spires)` takes the world as generated (cells, seed, size), not `(seed, size, spires)`: the spec's
+  "only ROCK or DENSE" shape needs terrain. A try whose shape has < 3 cells is refused (64 seeds × both sizes: 6 a ring
+  every time). The save upgrade builds the World once for it; `chordSkip` reads a site's 5×5 footprint (no terrain).
+- Spires also need Chebyshev ≥ SPIRE_HALF + 3 (a 9×9 footprint 8 cells off diagonally would overlap a chord cell).
+- Colour: no hex clears ΔE 25 against all 10 ring edges and 5 ores under the four visions (best 24); lime #c6ff5a clears
+  the edges (36) but not Lumen (7, deuteranopia). S-40's rule: a shape, not a new colour. Chord cells draw three upright
+  bars; `colours.cjs` pairs the chord with every edge (colour) and every ore (shape `bars`, proved from `terrain.js`).
+- An open window saves as silenced (2); a loaded live site with a broken cell is silenced (`settleChords`). `runBot`
+  clears chords unless `chord: 'on'` (as the gel, D-271), so older bot gates keep their numbers.
+- A Wake lane (D-071) clears a chord cell as rock: its break opens the window, so the lane spends that chord. `world.chord`
+  marks stamped cells (as `world.gel`) so the cell-diff tests set them aside.
+- Rejected: a duller lime or yellow-green (loses the pick's read and still fails Lumen or Tide); shape-free terrain
+  sites (sites on ore or open floor shrink to 0–2 cells); saving the window (a reload would pause it).
+
 ## D-287 — Q-059 settled: a Geode's slots broken in a Surge fight are a fair Surge cost (Design 237)
 - The core's own beam breaks the rock; the Geode gate passes with it (D-285: Surge ÷ Drift 1.149, pay back 13.9 min in
   both). A Surge player can fight away from a Geode, lean on the Nexus repel, or place it off the routes Glitches come by;

@@ -33,13 +33,13 @@ async function nodeChecks(check) {
       if (chooseSpires(seed, null, null, 256).some(s => cheb(s, B) - H - SPIRE_HALF - 1 < LAIR_CLEAR.spire)) bad.push(`${seed}: Spire`);
       stampSpires(plain, g.spires);
       let diff = 0;
-      for (let c = 0; c < w.cells.length; c++) if (w.cells[c] !== plain.cells[c] && !w.gel[c] && !g.bosses.list.some(L => Math.abs(c % 256 - L.x) <= H && Math.abs(Math.floor(c / 256) - L.y) <= H)) diff++; // S-61a: the Gyre's lair too; S-87a: gel pockets are carved on purpose
+      for (let c = 0; c < w.cells.length; c++) if (w.cells[c] !== plain.cells[c] && !w.gel[c] && !w.chord[c] && !g.bosses.list.some(L => Math.abs(c % 256 - L.x) <= H && Math.abs(Math.floor(c / 256) - L.y) <= H)) diff++; // S-61a: the Gyre's lair too; S-87a: gel pockets are carved on purpose
       if (diff) bad.push(`${seed}: ${diff} cells changed outside the lair`);
       if (JSON.stringify(lairSite(plain, KILN_RING, an, vs)) !== JSON.stringify({ x: B.x, y: B.y, ring: B.ring, t: B.t })) bad.push(`${seed}: not seed-only`);
     }
     { // B-094: bots run without lairs unless asked (surgebot boss: 'off'), so older gates keep their numbers
       const g = make('drift', 4242), plain = new World(4242, [], 256); stampSpires(plain, g.spires); clearBosses(g);
-      if (g.bosses.list.length || g.world.cells.some((c, i) => c !== plain.cells[i] && !g.world.gel[i])) bad.push('clearBosses left the lair'); // S-87a: gel cells aside
+      if (g.bosses.list.length || g.world.cells.some((c, i) => c !== plain.cells[i] && !g.world.gel[i] && !g.world.chord[i])) bad.push('clearBosses left the lair'); // S-87a: gel cells aside; S-89a: chord cells
     }
     const small = make('drift', 4242, null), g160 = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160 });
     check('S-60a lair: a seed-only 9 × 9 site in the Kiln on 30 / 30 seeds, clear of vaults (2) / vents + Anomalies (3) / Spires (6); nothing else moves; none in a 160 world',

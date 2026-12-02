@@ -73,12 +73,17 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   g.shadowBlur = 10 * blur;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
-    if (!(t in ORE_KIND) && t !== T.CACHE) continue;
+    if (!(t in ORE_KIND) && t !== T.CACHE && t !== T.CHORD) continue;
     const m = MATERIAL[t], px = x * CELL + CELL / 2, py = y * CELL + CELL / 2;
     if (t === T.CACHE) { // S-9: a square-in-square glyph, upright, so it never reads as ore
       g.shadowColor = m.edge; g.strokeStyle = m.edge; g.lineWidth = 2;
       g.strokeRect(px - 9, py - 9, 18, 18); g.fillStyle = m.edge; g.fillRect(px - 4, py - 4, 8, 8);
       continue;
+    }
+    if (t === T.CHORD) { // S-89a: three upright bars (a struck chord), so its lime never rests on colour against the ores
+      g.shadowColor = m.edge; g.strokeStyle = m.edge; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath();
+      for (const dx of [-5, 0, 5]) { g.moveTo(px + dx, py - 7); g.lineTo(px + dx, py + 7); }
+      g.stroke(); continue;
     }
     if (t === T.LUMEN) { // S-10: a round gold bead with a halo ring; the only round ore, so it never reads as ◆ or ▲
       g.shadowColor = m.edge; g.fillStyle = m.edge; g.strokeStyle = m.edge; g.lineWidth = 1.5;

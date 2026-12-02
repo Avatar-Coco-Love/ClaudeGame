@@ -60,7 +60,7 @@ async function nodeChecks(check) {
       enter(g, i);
       const k = g.wake; if (!k) { bad.push(`${seed}:${i} no wake`); continue; }
       if (i === 0) { stopped += k.lanes[0].len === 1 ? 1 : 0; }
-      for (let j = 0; j < w.cells.length; j++) if (before[j] !== w.cells[j] && (w.cells[j] !== T.EMPTY || ![T.ROCK, T.DENSE, T.CRYSTAL, T.PRISM, T.LUMEN].includes(before[j]))) bad.push(`${seed}:${i} cell ${j}`);
+      for (let j = 0; j < w.cells.length; j++) if (before[j] !== w.cells[j] && (w.cells[j] !== T.EMPTY || ![T.ROCK, T.DENSE, T.CRYSTAL, T.PRISM, T.LUMEN, T.CHORD].includes(before[j]))) bad.push(`${seed}:${i} cell ${j}`);
       if (w.cells[ore] === T.EMPTY && before[ore] === T.CRYSTAL && k.lanes[2].len >= 2) loot += g.pickups.length > p0 ? 1 : 0;
       const ends = k.lanes.filter(l => l.len >= SPIRE_LANE.min), seen = new Set();
       for (let t = 0; t < 12; t += DT) {
@@ -69,6 +69,7 @@ async function nodeChecks(check) {
         if (!g.wake) break;
       }
     }
+    // S-89a (D-288): a chord cell is rock to a lane (its break opens the window; the lane spends that chord)
     check('S-23: lanes clear only rock/ore, stop at bedrock (that lane spawns nothing), ore drops loot; Glitches spawn only at usable lane ends',
       bad.length === 0 && stopped === 3 && loot >= 12 && spawns > 50, JSON.stringify({ bad: bad.slice(0, 5), stopped, loot, spawns }));
   }

@@ -233,6 +233,7 @@ function updateHud() {
     if (ev === 'deposited') { toast('Deposited'); persist(); if (panelOpen) renderPanel(); } // B-025: buy buttons follow the new bank
     if (ev === 'ring') toast(`Entering the ${g.ringName()}`, 2600, KEEP);
     if (ev === 'cache') toast('Vault cache opened', 2600, KEEP);
+    if (ev === 'chord') toast(g.chords.toast, 2600, KEEP); // S-89a: resolved +n / fell silent
     if (ev === 'geode-grew') toast(g.geodeGrew, 2200, KEEP); // S-88b: ≤ 1 a minute (geode.js)
     if (ev === 'feint-seen') { toast('A Feint reads your beam: pin it in a tunnel', 3800, KEEP); persist(); } // S-78c: once per world (saved)
     if (ev === 'feat' && g.featNew) toast(`Feat: ${g.featNew.name} (${g.featNew.done} / ${g.featNew.total})`, 3200, KEEP); // S-66b

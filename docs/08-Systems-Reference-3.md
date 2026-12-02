@@ -20,3 +20,10 @@ per system; update it here when the system changes). Started in Design 208 for `
 
 ## Geode (S-88a/b, D-282…284; moved from `02` in Build 235)
 - `geode.js`: ⬢ ●2 ▲4 ◆20, grows ROCK beside it into ore, 3 worth / min (own ring, B-136; a diagonal only beside open floor, B-138); mined, re-crusts. S-88c gate `geoderun` (D-285). S-88b: map mark (filled hexagon, ore colour, dim until grown), legend row, Guide Craft card, chime, "Geode grew" toast after a deposit (≤ 1 / min).
+
+## Chords (S-89a, D-286 / D-288, `chord.js`)
+- `chordSites(world, spires)`: 6 Veil + 6 Deep (stream 'chord'), centre ≥ 3 cells inside the band, ≥ 8 from vaults,
+  Spires, gel centres and each other; 3–4 `T.CHORD` cells on the distance-2 ring ('chord:' + k), generated ROCK / DENSE only.
+- First break opens 4 s of play; all broken → `CHORD_PAY` a cell forced at the last one; lapse → standing cells ROCK.
+  A cell unhit 1 s heals at its hp a second. Saved `chords` (0 / 1 / 2, an open window as 2) and `chordSkip` (D-023).
+

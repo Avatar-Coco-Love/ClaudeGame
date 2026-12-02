@@ -4,12 +4,13 @@
 //   3. a smoke check that a save in the old format still loads, comparing with SAVE_FORMAT, never a number (D-075:
 //      `tests/saveformat.cjs` fails on a pinned format and on a missing step).
 // Saves written before formats were tracked have no `v`; they are format 1.
-import { vaultSites, unpackBits } from './world.js';
+import { World, vaultSites, unpackBits } from './world.js';
 import { chooseSpires, loadSpires } from './spire.js';
 import { gelSites, seenGel } from './gel.js';
+import { chordSites, seenChords } from './chord.js';
 import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 33;
+export const SAVE_FORMAT = 34;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -45,6 +46,7 @@ export const STEPS = [
   s => ({ ...s, gel: Array.from({ length: GEL_COUNT }, () => [GEL_BEADS, 0]) }), // 30 -> 31: S-87b gel beads: every pocket full
   s => ({ ...s, gel: (Array.isArray(s.gel) ? s.gel : []).map(e => Array.isArray(e) ? [e[0], e[1], 0] : e) }), // 31 -> 32: S-87c every pocket's Ripple home
   s => ({ ...s, craft: { ...s.craft, geode: 0 }, geodes: [], geodeLoose: [] }), // 32 -> 33: S-88a Geodes: none crafted, none placed
+  s => ({ ...s, chordSkip: seenChordSites(s), chords: [] }), // 33 -> 34: S-89a chords never stamp where this save has looked (D-023); the rest live
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
@@ -62,6 +64,17 @@ function seenGelSites(s) {
     if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
     const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
     return seenGel(gelSites(s.seed, W, spires), unpackBits(s.explored, n), unpackBits(s.broken, n));
+  } catch { return []; }
+}
+
+// S-89a: chord sites (the world as generated, the save's Spires) whose 5×5 footprint has an explored / broken cell.
+function seenChordSites(s) {
+  try {
+    const W = s.size, n = W * W;
+    if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
+    const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
+    const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W);
+    return seenChords(chordSites(world, spires), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
   } catch { return []; }
 }
 

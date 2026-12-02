@@ -45,6 +45,7 @@ function groups() {
     wave: /kind === 'tide'\) \{[^}]*waves\(g,/.test(render) && /t === T\.TIDE\) \{[^}]*waves\(g,/.test(terr),
     pentagon: /kind === 'calx'\) \{ pentagon\(g,/.test(render) && /else \{[^}]*pentagon\(g,/.test(terr),
     star: /const spikes = 3 \+ tier;/.test(render), // tier t: a (3 + t)-point star
+    bars: /t === T\.CHORD\) \{[^}]*for \(const dx of \[-5, 0, 5\]\)/.test(terr), // S-89a: a chord cell's three upright bars
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
@@ -89,7 +90,11 @@ function groups() {
   // S-87a: the gel's lime vs the Deep edges round it, every ore and the Anomaly amber (colour alone: a fill, no shape).
   const gel = rgbOf('GEL') && { id: 'gel', c: rgbOf('GEL'), shape: 'cell' }, near = [...under.slice(0, 2), ...res.map(o => ({ ...o, shape: 'cell' })), { ...amber, shape: 'cell' }];
   if (gel) for (const o of near) pairs.push([gel, o]);
-  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0 } };
+  // S-89a: the chord's lime vs every ring edge (colour alone: a cell outline) and every ore (by its bars: no hex clears all
+  // 15 at ΔE 25 under the four visions, best 24; Lumen is 7 under deuteranopia, D-288).
+  const chordM = src.match(/CHORD_EDGE = '(#[0-9a-f]{6})'/), chord = chordM && { id: 'chord', c: chordM[1], shape: 'bars' };
+  if (chord) for (const o of [...walls, ...res]) pairs.push([chord, o]);
+  return { pairs, shapes, counts: { anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -100,6 +105,7 @@ function run() {
   out.push({ name: 'colours: read the Feint (S-78a) and the Tracer, Pincer, Decoy and Ward it must read apart from', ok: counts.feint === 4, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the woven lattice (S-79a) and the 10 ring edges it must read apart from', ok: counts.woven === 10, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the gel (S-87a) and the 2 Deep edges, 5 ores and Anomaly amber it must read apart from', ok: counts.gel === 8, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the chord (S-89a) and the 10 ring edges + 5 ores it must read apart from', ok: counts.chord === 15, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',
     ok: !missing.length, detail: missing.join(', ') });

@@ -120,10 +120,10 @@ export class World {
 
   /** S-8: depth ring index (0 Hearth, 1 Veil, 2 Deep; S-46a 3 Shoal, 4 Kiln in a 256 world) of a cell; out-of-bounds counts as the outermost ring. */
   ring(x, y) { return this.inBounds(x, y) ? this.rings[y * this.w + x] : this.profile.rings - 1; }
-  /** Hit points of a cell type at (x, y): rings toughen only ROCK and DENSE (D-022). */
+  /** Hit points of a cell type at (x, y): rings toughen only ROCK and DENSE (D-022) and CHORD. */
   hpAt(x, y, type) {
     const hp = MATERIAL[type].hp;
-    return type === T.ROCK || type === T.DENSE ? hp * RINGS[this.ring(x, y)].hpMul : hp;
+    return type === T.ROCK || type === T.DENSE || type === T.CHORD ? hp * RINGS[this.ring(x, y)].hpMul : hp; // S-89a: a chord cell as rock
   }
   /** Fill + edge colour of a cell: ROCK/DENSE take their ring's palette; ore and bedrock look the same everywhere. */
   look(x, y, type) {
