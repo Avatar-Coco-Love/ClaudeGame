@@ -41,3 +41,15 @@ alternatives). D-286 on.
 - Rejected: the beam spares a Geode's neighbours (an exception to pillar 3 and to "the beam hits what it hits"); a
   broken slot regrows as rock (fills a tunnel the player cut, can box the core in); a Surge growth bonus (a Surge-only
   reward, Q-001's lean no). Revisit only if a gate run shows Surge pay back past 15 min.
+
+## D-289 — Audit 239: D-288's Wake lane cost kept, now bounded by a check; the Geode lair watch closed
+- Measured (64 seeds × both sizes, the cells `clearLanes` could clear): Wake lanes touch 42 of 1536 chord sites (2.7 %);
+  none lies wholly in a lane (a lane resolving a chord would pay it free; 1 of 1536 on another seed set). D-288 stands:
+  the player chose the Wake, a lane cut is a strike, and a cell the lane can't clear would shorten 22 of 39 hit lanes
+  below `SPIRE_LANE.min`. `chord.cjs` keeps it rare: ≤ 5 % touched, ≤ 1 % whole.
+- Audit 234's watch (a lair refund drops a Geode's grown cells) closed: refunds run only for saves older than S-60a,
+  which upgrade with no Geodes, so it stays unreachable.
+- Workflow (D-138): too little: D-288 accepted a side effect without its rate. Rule: a decision that accepts a side
+  effect gives its measured rate, and an audit that measures one adds a bound to a test. Too much: none seen.
+- Rejected: `T.CHORD` in Wake's STOPS (shortens or kills lanes, a Spire-side cost for a chord-side rule); moving sites off
+  lanes (re-draws every site, needs a save step for format-34 saves' `chords` / `chordSkip`).

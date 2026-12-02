@@ -29,3 +29,12 @@ Continues `09-Implementation-Log-32.md`. Newest last.
 - Spec gaps: the shape needs terrain, so sites read the world (D-288); lime fails Lumen under deuteranopia by colour,
   fixed by a shape (D-288). Observed: 64 seeds × both sizes always fit 6 + 6.
 
+## Session 239 — Audit: chords vs every cell writer, D-288 bounded, 09 / 05 archive (v1.17.180, D-289)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `chord.js` (sites, shape, window, heal,
+  save / settle, `clearChords`), every writer of `world.cells` (rift pockets need ROCK / DENSE, lairs are Shoal / Kiln,
+  Lock is outer vaults, Weave lays on EMPTY, Geodes grow ROCK only, gel carves first), the 33 → 34 upgrade (same world
+  as the Game builds), New Cycle (fresh game), `geoderun.mjs`. No bug found; no debt carried twice (D-144).
+- Measured: Wake lanes touch 42 / 1536 chord sites, none wholly (D-288's accepted cost). New `chord.cjs` row bounds it
+  (≤ 5 % / ≤ 1 %); a guard, not a fix, so it passes on v1.17.179 too. Geode lair-refund watch closed (unreachable).
+- Archived 09 sessions 229–233 and 05 v1.15.161–170 word for word. B-137 not seen since 235 (watch).
+- Workflow review: too little: D-288 took a side effect on without its rate. Too much: none. Rule in D-289.
