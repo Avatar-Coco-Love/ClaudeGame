@@ -136,6 +136,29 @@ async function nodeChecks(check) {
       && switched.mode === 'focus' && switched.charge === 0 && g.beamMode === 'pulse' && h.beamMode === 'pulse',
       JSON.stringify({ afterWide, poor, bought, seq, charged, cancelled, switched, saved: h.beamMode }));
   }
+  // S-90 (D-292): the break mark's dry walk lists exactly the cells the burst then breaks: 20 charges × Hearth / Veil / Deep,
+  // a mixed line (rock, dense, crystal, a cracked rock) at Beam 2, the world untouched by the read.
+  {
+    const { pulseMarks, pulseBreaks, releasePulse } = await import('../src/beam.js');
+    const LINE = [T.ROCK, T.CRYSTAL, T.ROCK, T.DENSE, T.ROCK, T.PRISM, T.ROCK, T.ROCK];
+    let same = 0, pure = 0, bad = []; const seen = new Set();
+    for (const off of [2, 30, 56]) for (let k = 1; k <= 20; k++) {
+      const g = new Game({ seed: 77, mode: 'drift', audio }), w = g.world, gx = w.cx + off, gy = w.cy;
+      for (let y = gy - 2; y <= gy + 2; y++) for (let x = gx - 4; x <= gx + 24; x++) { const i = w.idx(x, y); w.cells[i] = y === gy && x >= gx + 2 && x < gx + 2 + LINE.length ? LINE[x - gx - 2] : T.EMPTY; w.damage[i] = 0; }
+      w.damage[w.idx(gx + 4, gy)] = 0.5 * w.hpAt(gx + 4, gy, T.ROCK);
+      Object.assign(g.player, { x: (gx + 0.5) * CELL, y: (gy + 0.5) * CELL, vx: 0, vy: 0, angle: 0 });
+      g.upgrades.beam = 2; g.research.pulse = true; g.beamMode = 'pulse'; g.beam.charge = k / 20;
+      const before = Array.from(w.cells.slice(w.idx(gx, gy), w.idx(gx + 12, gy))), dmg = Array.from(w.damage.slice(w.idx(gx, gy), w.idx(gx + 12, gy)));
+      const marks = pulseMarks(g).map(c => c.x - gx + ',' + (c.y - gy)), n = pulseBreaks(g);
+      if (Array.from(w.cells.slice(w.idx(gx, gy), w.idx(gx + 12, gy))).join() === before.join() && Array.from(w.damage.slice(w.idx(gx, gy), w.idx(gx + 12, gy))).join() === dmg.join()) pure++;
+      releasePulse(g);
+      const broke = before.map((t, d) => t !== T.EMPTY && w.cells[w.idx(gx + d, gy)] === T.EMPTY ? d + ',0' : null).filter(Boolean);
+      if (marks.join() === broke.join() && n === broke.length) same++; else bad.push({ off, k, marks, broke });
+      seen.add(n);
+    }
+    check('S-90 Pulse break mark: pulseBreaks / pulseMarks list exactly the cells releasePulse then breaks (20 charges × 3 rings, 0…3 cells seen), and the read changes nothing (D-292)',
+      same === 60 && pure === 60 && [0, 1, 2, 3].every(n => seen.has(n)), JSON.stringify({ same, pure, seen: [...seen], bad: bad.slice(0, 3) }));
+  }
 }
 
 // In the page: unlock Pulse, select it, park the core facing a rock wall. Returns the damage summary of the 3 cells east.
@@ -193,6 +216,24 @@ async function browserChecks(browser, url, check, errors, shots) {
     const end = await wallState(pg);
     check('Pulse (touch): the aim stick held charges, lifted fires (S-14)', mid.charge > 0.2 && mid.broken === 0 && end.broken >= 1, JSON.stringify({ mid, end }));
     await ctx.close();
+  }
+  // S-90 (D-292): at 390×844 the drawn break marks match pulseBreaks: none at 0.3 charge (0.36 < one Hearth rock), 2 at full.
+  {
+    const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    pg.on('pageerror', e => errors.push('pulse mark: ' + e.message));
+    await pg.goto(url); await setup(pg, false);
+    const at = c => pg.evaluate(async c => {
+      const { pulseBreaks } = await import('./src/beam.js'), L = window.__lumen, g = L.game;
+      g.beam.charge = c; g.beam.recover = 0; L.renderer.draw(0, L.input);
+      const r = { drawn: L.renderer.pulseMarks, breaks: pulseBreaks(g) };
+      return r;
+    }, c);
+    const low = await at(0.3), full = await at(1);
+    if (shots) await pg.screenshot({ path: `${shots}/pulse-mark.png` });
+    await pg.evaluate(() => { window.__lumen.game.beam.charge = 0; });
+    check('S-90 Pulse break mark (390×844): drawn marks = pulseBreaks, 0 at 0.3 charge, 2 at full (Beam 0, Hearth rock)',
+      low.drawn === 0 && low.breaks === 0 && full.drawn === 2 && full.breaks === 2, JSON.stringify({ low, full }));
+    await pg.close();
   }
 }
 

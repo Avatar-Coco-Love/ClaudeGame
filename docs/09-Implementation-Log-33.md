@@ -62,3 +62,12 @@ Continues `09-Implementation-Log-32.md`. Newest last.
   1.2 s), released at the breaking charge 34 / 48, Focus 42 / 48. D-292: rule stands, S-90 marks the breaking release.
 - M24 = the Seep (D-293), specs S-90, S-91a…c in `07-Build-Specs-32.md`; Q-061 opened. `06-Decisions-45.md` started.
 - Observed: in the dark Deep at Radiance 0 a carved site is near-invisible beyond the core's light (expected; no bug).
+
+## Session 243 — Build: S-90 Pulse break mark (v1.18.184, D-294)
+- `beam.js`: one `pulseWalk` (live / dry); `pulseMarks`, `pulseBreaks`, `drawPulseMarks`; `world.raycast` takes an
+  optional `skip` Set. `render.js` calls the draw in `drawPulse` and keeps `renderer.pulseMarks` (count drawn).
+- Checks (`pulse.cjs`): dry = live at 20 charges × Hearth / Veil / Deep on a mixed line, 0…3 cells seen, the read
+  changes nothing (fails on v1.18.183: no function); 390×844 drawn marks 0 at 0.3 charge, 2 at full.
+- Guide Beam-mode row: "Pulse: release when the cell is marked". `chordrun` bot releases on the mark: Pulse 42 / 46
+  and 36 / 41 resolved (was 17 / 47, 9 / 42); band 0.963 PASS; chord share 9.9 % (near its 10 % report line).
+- Observed (screenshot 390×844, Beam 2 at 0.83 charge): 3 outlines, the first bright, readable on Hearth rock. No bugs.

@@ -1,6 +1,7 @@
 // World drawing (terrain chunk cache, entities, beam, Scanner). Screen-space HUD drawing (minimap, Nexus pointer, touch
 // sticks) is in hud.js; darkness, light holes and floor glow in light.js; painting one terrain chunk in terrain.js (S-26).
 // Terrain is cached per chunk and only redrawn when mined.
+import { drawPulseMarks } from './beam.js';
 import { CELL, CHUNK, T, RESOURCE, ORE_KIND, NEXUS_RADIUS, LIGHT_RADIUS, GLITCH_FADE_S, GLITCH_R, GLITCH_COLORS, SCAN_RADIUS, SCAN_SPEED, SCAN_RING_GLOW, PULSE_RANGE, BEACON_GLOW, WAKE_FRAME_PX, ANOMALY_KINDS, PICKUP_FRAMES } from './config.js';
 import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
@@ -450,7 +451,7 @@ export class Renderer {
 
   drawBeam(ctx) {
     const b = this.game.beam, p = this.game.player;
-    if (b.charge > 0 || b.flash > 0) this.drawPulse(ctx, b, p);
+    this.pulseMarks = 0; if (b.charge > 0 || b.flash > 0) this.drawPulse(ctx, b, p);
     if (!b.on) return;
     // S-13: Wide draws each of its parallel rays at 0.6× width, joined by a thin emitter bar across the nose.
     const rays = b.rays.length ? b.rays : [{ ox: p.x + Math.cos(p.angle) * 12, oy: p.y + Math.sin(p.angle) * 12, ex: b.ex, ey: b.ey, enemy: b.enemy }];
@@ -485,6 +486,7 @@ export class Renderer {
       ctx.setLineDash(full ? [] : [3, 7]); ctx.lineWidth = 1.5 + b.charge; ctx.strokeStyle = `rgba(46,242,255,${full ? 0.6 : 0.2 + 0.5 * b.charge})`;
       ctx.beginPath(); ctx.moveTo(p.x + dx * 14, p.y + dy * 14); ctx.lineTo(p.x + dx * (12 + reach), p.y + dy * (12 + reach)); ctx.stroke();
       ctx.setLineDash([]);
+      this.pulseMarks = drawPulseMarks(ctx, this.game); // S-90 (D-292): the cells a release now would break
     }
     if (b.flash > 0 && b.flashLine) {
       const r = b.flashLine, a = b.flash / b.flashMax, col = r.enemy ? '255,122,61' : '46,242,255';

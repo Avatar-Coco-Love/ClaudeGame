@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.18.184 — 2026-12-02
+- Pulse shows its shot: while you charge, the cells a release would break now get a thin outline (the first bright,
+  the rest dimmer), so you can let go the moment it is enough instead of waiting for a full charge. The Guide says so.
+
 ## v1.18.183 — 2026-12-02
 - Design pass: no change in play. Next up: the Pulse beam will mark the cells a release would break, then M24 the Seep,
   springs of light that flood the tunnels you carve and make the ore beside them richer.

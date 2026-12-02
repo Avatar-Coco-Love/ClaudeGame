@@ -234,8 +234,9 @@ export class World {
     return this.damage[this.idx(x, y)] / this.hpAt(x, y, type);
   }
 
-  /** Grid DDA raycast. Returns the first solid cell and the distance to it, or null within maxDist. */
-  raycast(ox, oy, dx, dy, maxDist) {
+  /** Grid DDA raycast. Returns the first solid cell and the distance to it, or null within maxDist. `skip` (optional Set of
+   *  cell indices) counts those cells as open (S-90: the Pulse mark's dry walk). */
+  raycast(ox, oy, dx, dy, maxDist, skip = null) {
     let cx = Math.floor(ox / CELL), cy = Math.floor(oy / CELL);
     const stepX = dx > 0 ? 1 : -1, stepY = dy > 0 ? 1 : -1;
     const tDeltaX = dx !== 0 ? Math.abs(CELL / dx) : Infinity;
@@ -249,7 +250,7 @@ export class World {
       if (tMaxX < tMaxY) { t = tMaxX; tMaxX += tDeltaX; cx += stepX; }
       else { t = tMaxY; tMaxY += tDeltaY; cy += stepY; }
       if (t > maxDist) break;
-      if (this.solid(cx, cy)) return { x: cx, y: cy, dist: t };
+      if (this.solid(cx, cy) && !(skip && skip.has(cy * this.w + cx))) return { x: cx, y: cy, dist: t };
     }
     return null;
   }

@@ -160,37 +160,70 @@ function pulseInReach(game) {
   return !!f && !(L && L.s === f.s && L.k === f.k);
 }
 
-/** Fire (or fizzle) the current charge. Returns what it did: { cells broken, damage dealt, enemy } or null for a fizzle. */
-export function releasePulse(game) {
-  const b = game.beam, charge = b.charge;
-  b.charge = 0; b.recover = PULSE_RECOVER_S;
-  if (charge < PULSE_MIN) { game.audio.pulseFizzle(); return null; }
-  const p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle);
-  const ox = p.x + dx * NOSE, oy = p.y + dy * NOSE, range = game.beamRange() * PULSE_RANGE;
+/** S-90 (D-292): the one Pulse walk, shared by the burst and its break mark. Live, it breaks cells; dry (`live` false) it
+ *  only lists the cells a burst at `charge` would break: pure, broken cells are skipped by the raycast, nothing is damaged. */
+function pulseWalk(game, charge, live) {
+  const b = game.beam, p = game.player, w = game.world, dx = Math.cos(p.angle), dy = Math.sin(p.angle);
+  const ox = p.x + dx * NOSE, oy = p.y + dy * NOSE, range = game.beamRange() * PULSE_RANGE, gone = live ? null : new Set(), marks = [];
   let amount = game.stat('beam') * PULSE_CHARGE_S * charge * PULSE_MUL, foe = pulseFoe(game, ox, oy, dx, dy, range);
-  let end = foe ? foe.t : range, cells = 0, broken = 0, hitFoe = null;
+  let end = foe ? foe.t : range, cells = 0;
   while (amount > 1e-9 && cells < PULSE_PIERCE) {
-    const h = w.raycast(p.x, p.y, dx, dy, end + NOSE);
+    const h = w.raycast(p.x, p.y, dx, dy, end + NOSE, gone);
     if (!h) break;
     const dist = Math.max(0, h.dist - NOSE), type = w.get(h.x, h.y), i = h.y * w.w + h.x;
     const left = w.hpAt(h.x, h.y, type) - w.damage[i];
-    const res = w.hit(h.x, h.y, amount);
-    if (res) heatHit(game, h.x, h.y, Math.min(amount, left)); // S-48a
+    const res = live ? w.hit(h.x, h.y, amount) : dryHit(w, h.x, h.y, type, amount);
+    if (live && res) heatHit(game, h.x, h.y, Math.min(amount, left)); // S-48a
     cells++;
     if (!res || !res.broken) { // unbreakable, or cracked but standing: the burst ends on its face
       end = dist; foe = null; amount = 0;
+      if (!live) break;
       const f = !res && facetAt(game, h.x, h.y); // S-28 (D-080): a burst that stops on a primed facet toggles it once
       if (f) { toggleFacet(game, f.s, f.k); b.facetLatch = f; } // B-043: one toggle per aim
       if (res) for (let k = 0; k < 8; k++) game.particle(ox + dx * dist, oy + dy * dist, (-dx + (Math.random() - 0.5) * 1.6) * 130, (-dy + (Math.random() - 0.5) * 1.6) * 130, 0.35, w.look(h.x, h.y, type).edge, 2);
       break;
     }
-    amount -= left; broken++;
-    game.onCellBroken(h.x, h.y, res.type);
+    amount -= left; marks.push({ x: h.x, y: h.y });
+    if (live) game.onCellBroken(h.x, h.y, res.type); else gone.add(i);
     if (cells >= PULSE_PIERCE) { end = dist + 16; foe = null; } // the cap: the burst stops in the last cell it broke
   }
-  if (foe && amount > 1e-9) { foe.e.hp -= amount * PULSE_GLITCH; foe.e.flash = 0.15; hitFoe = foe.e; }
+  return { ox, oy, dx, dy, end, cells, marks, foe, amount };
+}
+
+/** What `world.hit` would answer, without touching the cell (the same shell multiplier, S-58). */
+function dryHit(w, x, y, type, amount) {
+  if (type === T.EMPTY || UNBREAKABLE.has(type)) return null;
+  const mul = w.hitMul ? w.hitMul(x, y, type) : 1;
+  return { broken: w.damage[w.idx(x, y)] + amount * mul >= w.hpAt(x, y, type), type };
+}
+
+/** S-90 (D-292): the cells a release now would break, in ray order (none below PULSE_MIN: that release fizzles). */
+export function pulseMarks(game) {
+  const c = game.beam.charge;
+  return c < PULSE_MIN ? [] : pulseWalk(game, c, false).marks;
+}
+/** S-90: how many cells a release now would break (0…PULSE_PIERCE). Read only; the mark draws exactly these. */
+export const pulseBreaks = game => pulseMarks(game).length;
+
+/** S-90: the break mark, a thin square in the beam colour on each cell a release would break (the first brightest). No blur,
+ *  never blinks (reduced motion the same). Returns how many it drew. */
+export function drawPulseMarks(ctx, game) {
+  const m = pulseMarks(game);
+  ctx.lineWidth = 1.5;
+  m.forEach((c, k) => { ctx.strokeStyle = `rgba(46,242,255,${k ? 0.45 : 0.95})`; ctx.strokeRect(c.x * CELL + 2, c.y * CELL + 2, CELL - 4, CELL - 4); });
+  return m.length;
+}
+
+/** Fire (or fizzle) the current charge. Returns what it did: { cells broken, damage dealt, enemy } or null for a fizzle. */
+export function releasePulse(game) {
+  const b = game.beam, charge = b.charge;
+  b.charge = 0; b.recover = PULSE_RECOVER_S;
+  if (charge < PULSE_MIN) { game.audio.pulseFizzle(); return null; }
+  const r = pulseWalk(game, charge, true);
+  let hitFoe = null;
+  if (r.foe && r.amount > 1e-9) { r.foe.e.hp -= r.amount * PULSE_GLITCH; r.foe.e.flash = 0.15; hitFoe = r.foe.e; }
   b.flash = b.flashMax = game.motionOn() ? PULSE_FLASH_S : PULSE_FLASH_S / 2;
-  b.flashLine = { ox, oy, ex: ox + dx * end, ey: oy + dy * end, enemy: !!hitFoe };
+  b.flashLine = { ox: r.ox, oy: r.oy, ex: r.ox + r.dx * r.end, ey: r.oy + r.dy * r.end, enemy: !!hitFoe };
   game.audio.pulse(charge);
-  return { cells, broken, enemy: hitFoe };
+  return { cells: r.cells, broken: r.marks.length, enemy: hitFoe };
 }
