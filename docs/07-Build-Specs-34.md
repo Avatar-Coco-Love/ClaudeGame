@@ -41,9 +41,28 @@ logic in a new `grow.js`. Measured numbers below are from session 249 (`node`, s
   Reload round trip; the button only on a 160 save; a throw leaves the save. Generation: 27 ms vs 19 ms fresh 256
   (one-off on load); bitsets 4.3 → 10.9 KB each. Fails on v1.19.190 (no `frame`).
 
-## S-93b — Grow: the opened edge reads
-- First load of a grown world: one toast "The edge has opened: the Shoal lies beyond" (saved `grownSeen`, format + 1).
-- Map view: the old square's edge as a faint dashed outline (legend row "Old edge"), only in a grown world.
-- Guide: the title card names Grow. `tools/perf.cjs` gets a `grown` scenario: frame time ≤ 1.05× fresh 256 at `VP=phone`.
-- Rejected here: a cut-scene or camera pan (the toast + the open wall are enough); re-ringing unexplored old corners
-  as Shoal (Q-063).
+## S-93b — Grow: the opened edge reads (refined at Design 252, D-305)
+- **Toast, on the grow:** `growui.js`, right after `start(grown)`: "The edge has opened: the Shoal lies beyond"
+  (5 s, the ring toast's tier). Not saved: no `grownSeen`, no format bump (the grow is one click; the map outline below
+  stays for good). A reload of a grown world shows nothing new.
+- **Map view only:** in a grown world (`world.frame`), `drawMinimap` with a `view` (the big map) strokes the old
+  square [48, 208) cells as a dashed line, `rgba(255,255,255,0.35)`, 1 px, dash 4 / 4 map px, under the marks and over
+  the cells, drawn whether explored or not (it is knowledge the player had). The minimap skips it (1 px dashes at its
+  scale read as noise). `kinds.set('edge')` → legend row "Old edge" (a short dashed line glyph), last in the order.
+- **Guide:** the Menu card line becomes "Back to this title: Continue, Settings, Guide; an older world can Grow there."
+  (one line at 320 px: measure it; else drop "there").
+- **Perf:** `tools/perf.cjs` `grown`: a 160 save grown, the core at d 78 east (Deep, the old edge) with the map shut;
+  median frame ≤ 1.05× `far` at `VP=phone`. Not in smoke (perf is a tool).
+- **Checks (`grow.cjs`):** the toast fires once on the grow and not on a reload; the map's `kinds` holds 'edge' in a
+  grown world only (a fresh 256 and a 160 never); the legend row shows; Guide line fits 320×568. Screenshot the map.
+- Play-test (Design 252, seed 77, 40 seeds measured): the band just outside the square is Shoal 82 %, Kiln 18 % (the
+  corners, d > 104); half of it rock. "Entering the Kiln" already fires when a corner steps Deep → Kiln, so no extra
+  warning. In play nothing marked where the old world ended: the outline is the one fix.
+- Rejected here: a cut-scene or camera pan; a saved first-load flag (format + 1 for one toast); the outline on the
+  minimap; a world-space line on the ground (the edge opened, D-302); re-ringing old corners (Q-063, closed by D-305).
+
+## S-92a in a grown world (note for Build, D-305)
+- Bolide sites sit in the Veil / Deep, all inside a grown world's square: place them with `framed()` (as gel / chords
+  / seeps), so a 160 save that grows later keeps its bolides. `bolides` x, y go in `growSave`'s SHIFTED list (+48),
+  `bolideSkip` in FREE (indices); the key-list check in `grow.cjs` fails until they do. Add 16 grown seeds to
+  `bolide.cjs`'s placement check.

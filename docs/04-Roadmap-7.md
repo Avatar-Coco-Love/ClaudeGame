@@ -6,8 +6,9 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 ## Owner ask, ahead of M25 — Grow an older world (D-302, `07-Build-Specs-34.md`; patch versions, no milestone)
 - ✅ **S-93a** grow (Build 251, v1.19.192, D-304): title "Grow this world" on a 160 save; `World` frame (160 inside 256 at +48), inner sites from the
   160 world, outer vaults off the old square, `growSave` shifts every coordinate, format + 1, `grow.cjs` gate.
-- **S-93b** the edge reads: one toast on first load, the old edge dashed on the map + legend, Guide line, perf `grown`.
-- Cut (D-302): carrying upgrades into a fresh world, knowledge-only carry, an automatic grow, Shoal corners (Q-063).
+- **S-93b** the edge reads (refined Design 252, D-305): a toast on the grow (unsaved), the old edge dashed on the big
+  map + legend row "Old edge", Guide Menu line, perf `grown`. Then S-92a places bolides with `framed()`.
+- Cut (D-302): carrying upgrades into a fresh world, knowledge-only carry, an automatic grow, Shoal corners (Q-063, closed no by D-305).
 
 ## M25 — The Bolide: a heavy crystal you tow home through tunnels wide enough (D-300, `07-Build-Specs-33.md`) → v1.20
 - **S-92a** sites (2 Veil, 2 Deep, sealed 3×3 pockets), a 0.7-cell body (needs 2-wide roads), latch on touch, line

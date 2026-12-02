@@ -62,3 +62,14 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
 - Screenshots: 320×568 title (note, Grow button, all fits); 800×600 at the old west edge of a grown world: no wall,
   Deep rock inside, Shoal rock beyond. Edge cases: old 35 save → frame 0; grown reload = same save; a 256 / grown
   save can't grow; a throw keeps the stored save (note says so). No bugs.
+
+## Session 252 — Design: a grown world play-tested, S-93b refined, Q-063 closed (v1.19.193, D-305)
+- Play-test: seed 77 at 160, ~70 cells revealed, grown from the title (confirm stubbed); 800×600 and 360×640 shots at
+  start, at d 78 east (Deep, "Entering the Deep" toast, no wall) and the big map. Nothing marks the old edge in the
+  view or on the map: S-93b's outline is the one fix. No page errors.
+- Measured (40 grown seeds, node): the band outside the square is Shoal 82 % / Kiln 18 % (corners), 51 % rock; old
+  corners past d 80: 5 531 cells a world, 50 % open; grown build 25 ms.
+- S-93b refined (`07-…-34`): toast on the grow, unsaved (no format bump); outline on the big map only + legend row;
+  Guide Menu line; perf `grown` ≤ 1.05× `far`. S-92a note: bolides via `framed()`, shifted in `growSave`.
+- Q-063 closed no (D-305); `01` gains the "nobody starts over" line. No bugs.
+
