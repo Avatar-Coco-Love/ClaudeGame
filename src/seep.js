@@ -6,7 +6,7 @@
 // yields SEEP_BONUS more of its kind when it breaks (any beam, the Echo too). One rule in Drift and Surge; creatures ignore
 // it. Saved: `seeps` (per site its flooded cells, in order; [] = unwoken) and `seepSkip` (D-023, D-296).
 import { RINGS, T, SEEP_COUNT, SEEP_GAP, SEEP_TRIES, SEEP_RATE, SEEP_REACH, SEEP_BONUS, SEEP_HEAR, CELL } from './config.js';
-import { seededStream, vaultSites, insideBorder } from './world.js';
+import { seededStream, insideBorder } from './world.js';
 import { gelSites } from './gel.js';
 import { chordSites } from './chord.js';
 
@@ -24,7 +24,7 @@ function band(world, ring) {
  *  (read as open, so the choice is the same before and after the gel is carved). World as generated (chordSites reads it). */
 export function seepTaken(world, spires) {
   const gs = gelSites(world.seed, world.w, spires);
-  return { taken: [...vaultSites(world.seed, world.w), ...(spires || []), ...gs, ...chordSites(world, spires)], gel: new Set(gs.flatMap(g => g.cells)) };
+  return { taken: [...world.allVaults, ...(spires || []), ...gs, ...chordSites(world, spires)], gel: new Set(gs.flatMap(g => g.cells)) };
 }
 
 /** Seep sites: [{ x, y, ring, key, spring }]. Veil first, then Deep, from its own stream ('seep', 2 draws a try; a site has

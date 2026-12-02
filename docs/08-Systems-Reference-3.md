@@ -39,3 +39,8 @@ per system; update it here when the system changes). Started in Design 208 for `
 - Read (S-91b, D-297, `seepview.js`): flood fill `SEEP_HUE` #c8f8c0 at 0.2 (front × 2 while < 40), steeped ore a 1 px
   inner line, a dormant spring a dim dot; map: seen 3×3 → dot + explored flood cells pale, legend "Seep"; Guide row
   after Chord; `seepDrip` a cell flooded while the core is ≤ `SEEP_HEAR` 14 cells, `seepFull` at 40.
+
+## Grow (S-93a, D-302 / D-304, `grow.js`, `growui.js`)
+- A grown world: `size` 256, `frame` 160 (saved); `world.inner` the 160 world at +48 cells (cells bar its old border,
+  rings), outer terrain / rings / ores and 4 outer vaults off the square. Inner-ring sites via `framed()`; Shoal / Kiln
+  content from the grown world. `growSave` shifts every coordinate (`SHIFTED` / `FREE` lists); title button on a 160 save.

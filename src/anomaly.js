@@ -5,8 +5,9 @@
 // Saved: `anomalies` (site index -> recharge time, taken ones only) and `buffs` (active kind ids).
 import { CELL, T, VAULT_HALF, ANOMALY_D, ANOMALY_GAP, ANOMALY_CLEAR, ANOMALY_TRIES, ANOMALY_TAKE, ANOMALY_RECHARGE_S,
   ANOMALY_KINDS, LIGHT_RADIUS } from './config.js';
-import { seededStream, vaultSites, insideBorder } from './world.js';
-import { chooseSpires, SPIRE_HALF } from './spire.js';
+import { seededStream, insideBorder } from './world.js';
+import { SPIRE_HALF } from './spire.js';
+import { framed, freeSpires } from './grow.js';
 import { kindBit } from './feats.js';
 
 const KIND_IDS = Object.keys(ANOMALY_KINDS); // overclock, lodestone, ballast
@@ -15,10 +16,12 @@ const KIND_IDS = Object.keys(ANOMALY_KINDS); // overclock, lodestone, ballast
  *  draw order (Hearth, Veil, Deep, then Shoal, Kiln in a 256 world). Depends on the seed alone: the generated terrain, vaultSites and the save-less Spire choice. */
 export function anomalySites(world) {
   const { w, h, seed } = world, rand0 = seededStream(seed, 'anomaly'), kindRand0 = seededStream(seed, 'anomaly-kind'), cx = w / 2, cy = h / 2;
-  const blocks = [...vaultSites(seed, w, h).map(v => ({ x: v.x, y: v.y, r: VAULT_HALF + ANOMALY_CLEAR })),
-    ...chooseSpires(seed, null, null, w, h).map(s => ({ x: s.x, y: s.y, r: SPIRE_HALF + ANOMALY_CLEAR }))];
-  const out = [], outer = [seededStream(seed, 'anomaly-outer'), seededStream(seed, 'anomaly-outer-kind')];
+  const blocks = [...world.allVaults.map(v => ({ x: v.x, y: v.y, r: VAULT_HALF + ANOMALY_CLEAR })),
+    ...freeSpires(world).map(s => ({ x: s.x, y: s.y, r: SPIRE_HALF + ANOMALY_CLEAR }))];
+  const inner = world.inner ? framed(world, null, anomalySites) : []; // S-93a: a grown world's old rings are its frame's, shifted
+  const out = [...inner], outer = [seededStream(seed, 'anomaly-outer'), seededStream(seed, 'anomaly-outer-kind')];
   world.profile.anomalies.forEach((count, ring) => {
+    if (ring < world.inner?.profile.rings) return;
     const [d0, d1] = ANOMALY_D[ring];
     // S-46a (D-122): Shoal / Kiln sites (a 256 world) draw from their own salts, after the old rings' lists
     const [rand, kindRand] = ring >= 3 ? outer : [rand0, kindRand0];

@@ -52,3 +52,13 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
   D-303). Too much: nothing new; the sweep found its bug at a save edge, as the CLAUDE.md edge list says.
 - Archived word for word: 09 sessions 239–243, 05 v1.17.181–v1.18.185.
 
+## Session 251 — Build: S-93a Grow (v1.19.192, D-304)
+- `World(seed, skip, 256, 160)`: `inner` = the 160 world; rings pasted before `generate` (so no Tide / Calx in the
+  square), cells pasted after (bar the old 2-cell border, which opens). `allVaults` / `freeSpires` replace each
+  module's own `vaultSites` / save-less `chooseSpires` call; `framed()` places gel, chords, seeps and Anomalies 0–2 on
+  `inner` and shifts them. `growSave` + `SHIFTED` / `FREE` key lists; format 36 (`frame`); title button (`growui.js`).
+- Measured: outer vaults all 4 placed in 200 / 200 seeds with the square refused; grown build 31 ms vs 62 ms for the
+  first fresh 256 (warm-up) in node. `grow.cjs` (8 checks; 64 seeds 2.9 s) fails on v1.19.191 (no `grow.js`). Smoke 930 / 930 (~1170 s); the pin check caught my first `SAVE_FORMAT - 1` (now the step found by text).
+- Screenshots: 320×568 title (note, Grow button, all fits); 800×600 at the old west edge of a grown world: no wall,
+  Deep rock inside, Shoal rock beyond. Edge cases: old 35 save → frame 0; grown reload = same save; a 256 / grown
+  save can't grow; a throw keeps the stored save (note says so). No bugs.

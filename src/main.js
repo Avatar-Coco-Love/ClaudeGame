@@ -31,6 +31,7 @@ import { setupKeys } from './keysui.js';
 import { Quality, GRAPHICS } from './quality.js';
 import { MapView } from './mapview.js';
 import { worldNote } from './worldnote.js';
+import { setupGrow } from './growui.js';
 import { guideState, renderGuide } from './guide.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
@@ -77,7 +78,7 @@ function showTitle() {
       `${MODES[save.mode]?.name ?? 'Drift'} · ${save.bank.shard}${RESOURCE.shard.glyph} ${save.bank.prism}${RESOURCE.prism.glyph}${['lumen', 'tide', 'calx'].map(k => save.bank[k] ? ` ${save.bank[k]}${RESOURCE[k].glyph}` : '').join('')} banked`;
   }
   const note = worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
-  $('world-note').classList.toggle('hidden', !note); $('world-note').textContent = note;
+  $('world-note').classList.toggle('hidden', !note); $('world-note').textContent = note; showGrow(save); // S-93a
   selectMode(save?.mode || 'drift');
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
@@ -109,6 +110,7 @@ function start(save, carry = null) {
 }
 
 $('continue').addEventListener('click', () => start(store.read()));
+const showGrow = setupGrow({ $, store, start }); // S-93a (D-302): the title's Grow button
 /** S-29 (D-062): confirm, then a fresh random world one cycle on. Carries cycle, records, mode; resets everything else. */
 function newCycle(save) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1;

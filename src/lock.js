@@ -10,13 +10,13 @@
 // so it is cut from downstream while the Undertow pushes the core away. Upstream shell cells carry mint chevrons.
 import { CELL, CHUNK, T, VAULT_HALF, KILN_RING, TIDE_RING, HURT_KNOCKBACK, VENT_PERIOD_S, VENT_TELL_S, VENT_R, VENT_HEAT,
   LOCK_SOFT_S, LOCK_SOFT_MUL, LOCK_RGB, LOCK_TIDE_DOT, UNDERTOW_RGB } from './config.js';
-import { seededStream, vaultSites } from './world.js';
+import { seededStream } from './world.js';
 import { overheat } from './heat.js';
 
 /** The locks of a World: [{ x, y, i (vault index), phase, fired }]. Depends on the seed (and which vaults were stamped). */
 export function lockSites(world) {
   const { w, h, seed } = world, inner = world.profile.vaults, rand = seededStream(seed, 'lock'), out = [];
-  vaultSites(seed, w, h).forEach((v, i) => {
+  world.allVaults.forEach((v, i) => {
     const phase = rand() * VENT_PERIOD_S; // one draw per vault index, kept or not, so a skipped vault moves no phase
     if (i < inner || world.ring(v.x, v.y) !== KILN_RING || !world.vaults.some(q => q.x === v.x && q.y === v.y)) return;
     out.push({ x: v.x, y: v.y, i, phase, fired: -1 });
@@ -27,7 +27,7 @@ export function lockSites(world) {
 /** S-59: the Tide Locks of a World: [{ x, y, i, chunk, hx, hy }], (hx, hy) the seeded unit heading a calm chunk takes. */
 export function tideSites(world) {
   const { w, h, seed } = world, inner = world.profile.vaults, rand = seededStream(seed, 'tidelock'), out = [];
-  vaultSites(seed, w, h).forEach((v, i) => {
+  world.allVaults.forEach((v, i) => {
     const a = Math.floor(rand() * 8) * Math.PI / 4; // one draw per vault index, like the Flare phase
     if (i < inner || world.ring(v.x, v.y) !== TIDE_RING || !world.vaults.some(q => q.x === v.x && q.y === v.y)) return;
     out.push({ x: v.x, y: v.y, i, chunk: Math.floor(v.y / CHUNK) * world.chunksW + Math.floor(v.x / CHUNK), hx: Math.cos(a), hy: Math.sin(a) });

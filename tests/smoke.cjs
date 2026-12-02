@@ -120,6 +120,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./chordmap.cjs').nodeChecks(check).catch(e => check('S-89b chordmap checks ran', false, e.message));
   await require('./seep.cjs').nodeChecks(check).catch(e => check('S-91a seep checks ran', false, e.message));
   await require('./seepmap.cjs').nodeChecks(check).catch(e => check('S-91b seepmap checks ran', false, e.message));
+  await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
   await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
   await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));
   await require('./tracer.cjs').nodeChecks(check).catch(e => check('S-72 tracer checks ran', false, e.message));
@@ -414,6 +415,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('anomalyfound', () => require('./anomalyfound.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-37 anomaly-found browser checks ran', false, e.message)));
     await T('worldsize', () => require('./worldsize.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-46b world-size browser checks ran', false, e.message)));
     await T('worldnote', () => require('./worldnote.cjs').browserChecks(browser, url, check, errors, process.env.WORLDNOTE_SHOT).catch(e => check('D-228 world-note browser checks ran', false, e.message)));
+    await T('grow', () => require('./grow.cjs').browserChecks(browser, url, check, errors, process.env.GROW_SHOT).catch(e => check('S-93a grow browser checks ran', false, e.message)));
     await T('bigworld', () => require('./bigworld.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-46b2 big-world browser checks ran', false, e.message)));
     await T('hud.toastChecks', () => require('./hud.cjs').toastChecks(browser, url, check, errors));
     await T('quality', () => require('./quality.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-41 graphics quality browser checks ran', false, e.message)));

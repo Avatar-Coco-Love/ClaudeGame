@@ -4,7 +4,7 @@ Continues `04-Roadmap-6.md` (M20–M24; part 6 neared the 8 KB cap at Design 247
 the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt lives in `04-Roadmap-4.md`.
 
 ## Owner ask, ahead of M25 — Grow an older world (D-302, `07-Build-Specs-34.md`; patch versions, no milestone)
-- **S-93a** grow: title "Grow this world" on a 160 save; `World` frame (160 inside 256 at +48), inner sites from the
+- ✅ **S-93a** grow (Build 251, v1.19.192, D-304): title "Grow this world" on a 160 save; `World` frame (160 inside 256 at +48), inner sites from the
   160 world, outer vaults off the old square, `growSave` shifts every coordinate, format + 1, `grow.cjs` gate.
 - **S-93b** the edge reads: one toast on first load, the old edge dashed on the map + legend, Guide line, perf `grown`.
 - Cut (D-302): carrying upgrades into a fresh world, knowledge-only carry, an automatic grow, Shoal corners (Q-063).

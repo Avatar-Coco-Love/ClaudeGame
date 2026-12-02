@@ -9,9 +9,9 @@ import { chooseSpires, loadSpires } from './spire.js';
 import { gelSites, seenGel } from './gel.js';
 import { chordSites, seenChords } from './chord.js';
 import { seepTaken, seepSites, seenSeeps } from './seep.js';
-import { WORLD_SIZE_OLD, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
+import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 35;
+export const SAVE_FORMAT = 36;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -49,6 +49,7 @@ export const STEPS = [
   s => ({ ...s, craft: { ...s.craft, geode: 0 }, geodes: [], geodeLoose: [] }), // 32 -> 33: S-88a Geodes: none crafted, none placed
   s => ({ ...s, chordSkip: seenChordSites(s), chords: [] }), // 33 -> 34: S-89a chords never stamp where this save has looked (D-023); the rest live
   s => ({ ...s, seepSkip: seenSeepSites(s), seeps: [] }), // 34 -> 35: S-91a springs never stamp where this save has looked (D-296); the rest unwoken
+  s => ({ ...s, frame: 0 }), // 35 -> 36: S-93a Grow (D-302): no world so far was grown
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
@@ -107,6 +108,8 @@ const count = x => (Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
 function saneSave(s) {
   if (!Number.isInteger(s.seed)) return null;
   if (!Number.isInteger(s.size) || !Object.hasOwn(WORLD_PROFILES, s.size)) return null;
+  s.frame ??= 0; // S-93a: 0, or 160 grown to 256; anything else is no save (its map can't be placed)
+  if (s.frame !== 0 && !(s.frame === WORLD_SIZE_OLD && s.size === WORLD_SIZE_NEW)) return null;
   const bytes = Math.ceil(s.size * s.size / 8);
   for (const k of ['explored', 'broken']) {
     if (typeof s[k] !== 'string' || !B64_RE.test(s[k])) return null;

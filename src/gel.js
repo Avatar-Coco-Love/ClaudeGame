@@ -6,6 +6,7 @@
 import { CELL, RINGS, worldProfile, GEL_COUNT, GEL_D, GEL_GAP, GEL_EDGE, GEL_TRIES, GEL_R, GEL_CLING_S, GEL_RGB, GEL_GLINTS, T,
   GEL_BEADS, GEL_REGROW_S, GEL_BEAD_TOUCH, GEL_DT_MAX, GEL_BEAD_PX, GEL_BEAD_RGB, RIPPLE_BACK_S } from './config.js';
 import { seededStream, vaultSites, needSize, insideBorder } from './world.js';
+import { framed } from './grow.js';
 
 const DEEP = 2;
 /** True when cell (x, y) of a `size` world is in the Deep ring (by distance, as World.rings). */
@@ -50,7 +51,7 @@ export const validGelSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteg
 
 /** Carves the sites not in `skip` into the generated world (before the Spire stamp and a save's broken cells). */
 export function makeGel(game, skip) {
-  const w = game.world, sites = gelSites(w.seed, w.w, game.spires);
+  const w = game.world, sites = framed(w, game.spires, (iw, sp) => gelSites(iw.seed, iw.w, sp));
   w.gel = new Uint8Array(w.w * w.h);
   sites.forEach((s, id) => {
     s.on = !skip.includes(id);
