@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-02_ · **Session counter: 237** · **Version: v1.17.178**
-**Scope (D-119, `01`):** M1–M21 ✅ (v1.0 = M5 … v1.15 = M20 Weave, v1.16 = M21 Gel, v1.17 = M22 Geode; milestones in `04`). Balance: S-86 built (D-269). M21 Gel: S-87a…d (D-271…278). M22 Geode ✅: S-88a…c (D-280…285). M23 Chord: S-89a…c specced (D-286, `07-…-31`). Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
+_Last updated: 2026-12-02_ · **Session counter: 238** · **Version: v1.17.179**
+**Scope (D-119, `01`):** M1–M21 ✅ (v1.0 = M5 … v1.15 = M20 Weave, v1.16 = M21 Gel, v1.17 = M22 Geode; milestones in `04`). Balance: S-86 built (D-269). M21 Gel: S-87a…d (D-271…278). M22 Geode ✅: S-88a…c (D-280…285). M23 Chord: S-89a built (D-288), S-89b/c next (D-286, `07-…-31`). Patch = PRs since 1.0.0 (D-105). 02 ≤ 7 KB (D-199): detail goes to `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS modules, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -26,6 +26,7 @@ _Last updated: 2026-12-02_ · **Session counter: 237** · **Version: v1.17.178**
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). `08`.
+- Chords (S-89a, D-286 / D-288, `chord.js`): 6 Veil + 6 Deep sites of 3–4 `T.CHORD` cells; break all within 4 s → pay, else silenced to rock: `08-…-3`.
 - Gel (S-87a…d, `gel.js`: pockets, beads, Ripple; D-271…278) and Geode (S-88a/b, `geode.js`: craft, grow, map mark, toast; D-280…284): `08-…-3`.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
 - HUD card top-left (S-83, D-255, `hudcard.js`): bank | Cargo / Hull rings, "+n", fades 4 s after a change unless pinned (Settings → Always show HUD).
@@ -33,8 +34,8 @@ _Last updated: 2026-12-02_ · **Session counter: 237** · **Version: v1.17.178**
 - Settings → Faceted rock (S-84, D-256): `settings.facets`, `renderer.facetsOn()` (off on Low too); 11 rows fit 320×568.
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; S-82 zoom, D-266; wheel by distance, D-267; legend of the kinds drawn, S-76, D-211, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
-- Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 33, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 44 from D-286; last D-287), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-33`). Bare "continue": `10` (D-136).
+- Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 34, old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
+- History: `05` changelog, `06` decisions (D-xxx, part 44 from D-286; last D-288), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-33`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-65, S-69…S-76, S-77a/b/b2, S-66a/b, S-67, S-68, S-78a…d (D-236), S-79a/b/c (D-245), S-79d1 (D-248), S-79d1b3 (D-259; b / b2 not merged, D-250 / D-257), S-80 (D-251), S-81…S-86, S-87a…d, S-88a…c built (S-84 gate D-260); S-79d2 read, out of band (D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -43,4 +44,4 @@ _Last updated: 2026-12-02_ · **Session counter: 237** · **Version: v1.17.178**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 238: S-89a Chords (`07-Build-Specs-31.md`): sites, the 4 s window, pay / silence, heal, save (format + 1), `chord.cjs`.
+Audit 239 (counter % 5 == 4, `CLAUDE.md`): health check; then Build 240: S-89b Chords read (`07-Build-Specs-31.md`).

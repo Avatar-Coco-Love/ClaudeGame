@@ -20,3 +20,12 @@ Continues `09-Implementation-Log-32.md`. Newest last.
   opened (outer-ring chords). `06-Decisions-44.md` started (part 43 near the cap).
 - Spec facts checked in code: Beam Range L0 96 px (a distance-2 diagonal is 90.5 px), Burrower `DIG` and Echo `ORE_KIND`
   sets skip a new cell type by construction, `T` ends at WOVEN 16.
+
+## Session 238 — Build: S-89a Chords (v1.17.179, D-288, save format 34)
+- New `src/chord.js` (sites, shape, window, pay / silence, heal, save, `clearChords`), `T.CHORD` 17 + `MATERIAL`, hp × ring
+  in `World.hpAt`, terrain three-bar glyph, minimap lime, toast; `game.js` 570 lines. Step 33 → 34 (`chordSkip`, `chords`).
+- New `tests/chord.cjs` (8 node rows + 1 browser row, screenshot viewed: two lime-bar cells beside the carved centre);
+  `colours.cjs` adds 15 chord pairs. All fail on v1.17.178 (no `chord.js`).
+- Spec gaps: the shape needs terrain, so sites read the world (D-288); lime fails Lumen under deuteranopia by colour,
+  fixed by a shape (D-288). Observed: 64 seeds × both sizes always fit 6 + 6.
+

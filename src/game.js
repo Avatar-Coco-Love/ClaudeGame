@@ -34,6 +34,7 @@ import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
 import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from './gel.js';
+import { makeChords, updateChords, settleChords, saveChords, validChordSkip } from './chord.js';
 import { makeRipples, updateRipples, resetRipples } from './ripple.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
@@ -60,6 +61,7 @@ export class Game {
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
     this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
+    this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
     this.vents = makeVents(this.world, this.anomaly.sites); // S-48b: Kiln flare vents (seed-only, never saved)
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
     makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
@@ -126,7 +128,7 @@ export class Game {
     this.weather = makeWeather(seed); // S-33: schedule from seed + stats.time (weather.js); only `cancel` is saved (B-081)
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
-    if (save) { this.load(save); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
+    if (save) { this.load(save); settleChords(this); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
     stampBosses(this, save && save.bosses, !!save); // S-60a: every plate restored; a lair new to an old save refunds what is in it
     this.player.integrity = this.stat('hull');
     if (save && save.integrity != null) this.player.integrity = Math.min(save.integrity, this.stat('hull'));
@@ -279,6 +281,7 @@ export class Game {
     updateDecoys(this, dt); // S-77a: a held Decoy's clock, before the hunters steer
     updateHunters(this, dt); // S-72: both modes, after the beam (a kill this frame pays first)
     updateEcho(this, dt); // S-42: after the beam, so it knows whether the core is mining
+    updateChords(this, dt); // S-89a: windows and heal, after every beam
     updateGeodes(this, dt); // S-88a: after every beam, before the pickups move (a re-crusted cell's yield is lifted out)
     this.updatePickups(dt);
     this.updateDeposit(dt);
@@ -514,7 +517,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, mode: this.mode,
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), // S-87b: [count, timer] a pocket
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29

@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.17.178';
+export const VERSION = '1.17.179';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -87,7 +87,8 @@ export const DEPOSIT_TICK_S = 0.035; // one cargo item banked per tick inside th
 export const HURT_INVULN_S = 0.5, HURT_KNOCKBACK = 320; // after a hit: grace seconds, push speed (px/s)
 export const RESPAWN_INVULN_S = 2, RESPAWN_CLEAR_PX = 900; // after a death: grace seconds; Glitches within this of the Nexus vanish
 
-export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16 };
+export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16, CHORD: 17 };
+export const CHORD_HP = 0.7, CHORD_EDGE = '#c6ff5a'; // S-89a (D-286): × the ring's hpMul, as rock; lime (colours.cjs: vs ring edges by colour, vs ores by its bars)
 
 export const MATERIAL = {
   [T.ROCK]:    { hp: 0.55, yield: null }, // ROCK/DENSE colours come from their depth ring (RINGS, world.look)
@@ -106,6 +107,7 @@ export const MATERIAL = {
   [T.BOSS_CORE]: { hp: 40, fill: '#3a1a08', edge: '#ffa040', yield: null }, // S-60a boss core (BOSS_CORE_HP): × 0 while a plate stands (boss.js)
   [T.BOSS_PLATE]: { hp: 16, fill: '#3a1024', edge: '#ff8aa8', yield: null }, // S-60a boss plate (BOSS_PLATE_HP): no ring multiplier, no yield
   [T.WOVEN]: { hp: 0.001, fill: '#0a1a24', edge: '#ebffff', yield: null }, // S-79a Weave: any beam hit breaks it; drawn per frame (weave.js)
+  [T.CHORD]: { hp: CHORD_HP, fill: '#223a10', edge: CHORD_EDGE, yield: null }, // S-89a Chord: pays only when its site resolves (chord.js)
 };
 
 // S-10 Lumen (D-033): re-types ROCK/DENSE at d >= LUMEN_D cells where its own noise (seed ^ LUMEN_SALT, at x/5, y/5) > LUMEN_CUT.
@@ -565,3 +567,10 @@ export const GEL_RGB = '55, 160, 130', GEL_ALPHA = 0.3, GEL_GLINTS = 12; // jade
 export const RIPPLE_SPEED = 40, RIPPLE_NEAR = 3, RIPPLE_TELL_S = 0.6, RIPPLE_LUNGE = 260, RIPPLE_LUNGE_S = 0.5, RIPPLE_DMG = 16;
 export const RIPPLE_UP_S = 2.5, RIPPLE_HP = 5, RIPPLE_COOL_S = 4, RIPPLE_FLEE = 150, RIPPLE_SHOW_S = 1.5, RIPPLE_PRISMS = 3;
 export const RIPPLE_BACK_S = 300, RIPPLE_R = 9, RIPPLE_RING_S = 0.8, RIPPLE_TRAIL_S = 0.4, RIPPLE_RINGS = 3, RIPPLE_RING_LIFE = 0.6;
+// S-89a Chords (M23, D-286, chord.js): CHORD_COUNT sites a ring (seededStream 'chord', Veil then Deep), centre ≥ 3 cells inside
+// the ring's band, ≥ CHORD_GAP from each other and every vault, Spire and gel centre, CHORD_TRIES a site; 3–4 T.CHORD cells
+// (none touching) on the ring at Chebyshev 2 ('chord:' + k a site). The first break opens CHORD_WINDOW_S of play: all broken
+// inside it pays CHORD_PAY a cell (forced, at the last one); a lapse turns the rest to T.ROCK, no pay. A cell not hit for
+// CHORD_HEAL_DELAY s loses CHORD_HEAL × its hp a second.
+export const CHORD_COUNT = { veil: 6, deep: 6 }, CHORD_GAP = 8, CHORD_TRIES = 40, CHORD_WINDOW_S = 4, CHORD_HEAL_DELAY = 1, CHORD_HEAL = 1;
+export const CHORD_PAY = { veil: { shard: 6 }, deep: { prism: 3 } };

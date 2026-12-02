@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.17.179 — 2026-12-02
+- Chords: six lime clusters of resonant rock in the Veil and six in the Deep, 3–4 cells (marked with three bars) round a
+  rock centre. Break the first and you have 4 seconds to break the rest: do it and the chord pays 6 ◆ a cell in the Veil
+  or 3 ▲ a cell in the Deep; too slow and it falls silent and turns to plain rock. Cracks you leave alone heal after a
+  second, so carve in first. Same rule in Drift and Surge. Old saves keep every chord they had not seen yet.
+
 ## v1.17.178 — 2026-12-02
 - Next milestone planned: the Chord. Lime clusters of resonant rock in the Veil and the Deep pay out only if you break
   every cell of one within a few seconds, in Drift and Surge alike; carve in first and pick your beam. No change in play yet.
