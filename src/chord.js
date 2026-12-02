@@ -69,12 +69,13 @@ export const validChordSkip = v => Array.isArray(v) ? v.filter(i => Number.isInt
  *  as T.ROCK. `states`: the save's `chords` (anything but 0 / 1 / 2 loads live). Hooks the world's break listener. */
 export function makeChords(game, skip, states) {
   const w = game.world, sites = chordSites(w, game.spires), at = new Map();
+  w.chord = new Uint8Array(w.w * w.h); // site id + 1 on each stamped cell (tests set a chord cell aside as the gel's)
   sites.forEach((s, id) => {
     const v = Array.isArray(states) ? states[id] : 0;
     s.on = !skip.includes(id); s.state = v === 1 || v === 2 ? v : 0; s.open = null;
     s.last = s.cells.map(() => 0); s.quiet = s.cells.map(() => 0);
     if (!s.on) return;
-    for (const c of s.cells) { w.cells[c] = s.state === 2 ? T.ROCK : T.CHORD; w.damage[c] = 0; at.set(c, id); }
+    for (const c of s.cells) { w.cells[c] = s.state === 2 ? T.ROCK : T.CHORD; w.damage[c] = 0; w.chord[c] = id + 1; at.set(c, id); }
   });
   const ch = { sites, at, toast: '' };
   w.listeners.push((x, y) => chordBroken(game, ch, x, y));
@@ -140,4 +141,5 @@ export function updateChords(game, dt) {
 export function clearChords(game) {
   const w = game.world, gen = new w.constructor(w.seed, game.vaultSkip, w.w);
   for (const s of game.chords.sites) { if (s.on) for (const c of s.cells) if (w.cells[c] !== T.EMPTY) w.cells[c] = gen.cells[c]; s.on = false; }
+  w.chord.fill(0);
 }

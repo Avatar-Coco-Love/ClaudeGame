@@ -7,7 +7,7 @@ function worldHash(g) {
   let h = 0x811c9dc5;
   const mix = v => { h ^= v & 0xff; h = Math.imul(h, 0x01000193) >>> 0; };
   const gen = g.world.gel && new g.world.constructor(g.world.seed, g.vaultSkip, g.world.w); // S-87a: a gel cell hashes as generated (the pocket is new ground)
-  g.world.cells.forEach((c, i) => mix(gen && g.world.gel[i] ? gen.cells[i] : c));
+  g.world.cells.forEach((c, i) => mix(gen && (g.world.gel[i] || (g.world.chord && g.world.chord[i])) ? gen.cells[i] : c)); // S-89a: a chord cell too
   const sites = JSON.stringify([g.world.w, g.world.vaults.map(v => [v.x, v.y, v.kind]), g.spires.map(s => [s.x, s.y]),
     g.anomaly.sites.map(s => [s.x, s.y, s.ring, s.kind])]);
   for (let i = 0; i < sites.length; i++) mix(sites.charCodeAt(i));

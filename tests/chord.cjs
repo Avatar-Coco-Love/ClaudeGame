@@ -15,7 +15,7 @@ async function nodeChecks(check) {
   const { chooseSpires } = await import('../src/spire.js');
   const { gelSites } = await import('../src/gel.js');
   const { chordSites, CHORD_MAX } = await import('../src/chord.js');
-  const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
+  const { upgradeSave, STEPS } = await import('../src/save.js');
   const { T, RINGS, ORE_KIND, CHORD_HP, CHORD_GAP, CHORD_COUNT, CHORD_WINDOW_S, CHORD_PAY } = await import('../src/config.js');
   const make = (mode = 'drift', seed = 4242, size, save) => new Game({ seed, mode, audio: quiet, ...(size ? { size } : {}), ...(save ? { save } : {}) });
   const still = { move: { x: 0, y: 0 }, fire: false, aim: null };
@@ -117,7 +117,7 @@ async function nodeChecks(check) {
   // An old-format save: a site whose footprint was explored is skipped (its cells as generated); others live.
   {
     const g = make('drift', 4242, 256), w = g.world, s = g.chords.sites[3], save = JSON.parse(JSON.stringify(g.toSave()));
-    delete save.chordSkip; delete save.chords; save.v = SAVE_FORMAT - 1;
+    delete save.chordSkip; delete save.chords; save.v = STEPS.findIndex(f => String(f).includes('chordSkip')) + 1; // the format before chords (B-114's way)
     const ex = new Uint8Array(w.w * w.h); ex[(s.y + 1) * w.w + s.x] = 1;
     save.explored = Buffer.from(Array.from({ length: Math.ceil(ex.length / 8) }, (_, i) => { let v = 0; for (let k = 0; k < 8; k++) if (ex[i * 8 + k]) v |= 1 << k; return v; })).toString('base64');
     const up = upgradeSave(save), h = make('drift', 4242, 256, up), gen = new World(4242, h.vaultSkip, 256);

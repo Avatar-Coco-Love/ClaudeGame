@@ -29,6 +29,8 @@ alternatives). D-286 on.
   bars; `colours.cjs` pairs the chord with every edge (colour) and every ore (shape `bars`, proved from `terrain.js`).
 - An open window saves as silenced (2); a loaded live site with a broken cell is silenced (`settleChords`). `runBot`
   clears chords unless `chord: 'on'` (as the gel, D-271), so older bot gates keep their numbers.
+- A Wake lane (D-071) clears a chord cell as rock: its break opens the window, so the lane spends that chord. `world.chord`
+  marks stamped cells (as `world.gel`) so the cell-diff tests set them aside.
 - Rejected: a duller lime or yellow-green (loses the pick's read and still fails Lumen or Tide); shape-free terrain
   sites (sites on ore or open floor shrink to 0–2 cells); saving the window (a reload would pause it).
 
