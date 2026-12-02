@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.193 — 2026-12-02
+- Planning only, no change in play. Coming next: in a grown world the full map will show where the old edge was, and
+  growing a world will say so with a short message.
+
 ## v1.19.192 — 2026-12-02
 - An older (smaller) world can now grow in place: on the title, "Grow this world" opens its bedrock edge onto the Shoal
   and Kiln, with 4 outer vaults, Overdrive and the Chart, and keeps your bank, upgrades, Research, map, Spires, Beacons

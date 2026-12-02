@@ -25,3 +25,14 @@ alternatives). D-303 on.
   slot (the HUD's is hidden there). `saneSave`: a missing `frame` reads 0; any other value but 160-in-256 is no save.
 - Rejected: a toast on the title (hidden layer); passing `frame` to every site helper (eight signatures, easy to miss);
   re-drawing the 256 world's own inner list (gel / chords / seeps differ in 12–36 % of seeds, D-302).
+
+## D-305 — Design 252: a grown world's edge shows on the map, the toast fires on the grow (S-93b refined; Q-063 no)
+- Play-test (seed 77 grown, 800×600 and 360×640): no wall at the old edge, Deep inside, Shoal rock beyond, as specced;
+  but neither the view nor the map said where the old world ended. The fix is the map outline + legend row (S-93b).
+- The S-93b toast fires on the grow itself, not on a saved first load: no `grownSeen`, no format bump for one toast.
+- Measured over 40 grown seeds: the band outside the square is Shoal 82 % / Kiln 18 % (corners); the ring toast
+  already names the Kiln, so no extra warning. Q-063 closed **no**: the corners stay Deep (one rule, explored ground
+  never toughens; 5 531 corner cells a world, half open already).
+- S-92a in a grown world places bolides with `framed()` and shifts them in `growSave` (frame is the one rule, D-302).
+- Rejected: a saved `grownSeen` flag; the outline on the minimap (noise at 1 px); a ground line in the world; a Kiln
+  warning toast; re-ringing corners as Shoal (Q-063).
