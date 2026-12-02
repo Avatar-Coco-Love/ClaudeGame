@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.17.181';
+export const VERSION = '1.18.182';
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
 export const MASTER_GAIN_MAX = 0.5;
@@ -88,7 +88,7 @@ export const HURT_INVULN_S = 0.5, HURT_KNOCKBACK = 320; // after a hit: grace se
 export const RESPAWN_INVULN_S = 2, RESPAWN_CLEAR_PX = 900; // after a death: grace seconds; Glitches within this of the Nexus vanish
 
 export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16, CHORD: 17 };
-export const CHORD_HP = 0.7, CHORD_EDGE = '#c6ff5a'; // S-89a (D-286): × the ring's hpMul, as rock; lime (colours.cjs: vs ring edges by colour, vs ores by its bars)
+export const CHORD_HP = 0.55, CHORD_EDGE = '#c6ff5a'; // S-89a (D-286): × the ring's hpMul, as rock (S-89c, D-291: 0.7 → 0.55, the 4-cell Veil strike at L0); lime (colours.cjs: vs ring edges by colour, vs ores by its bars)
 
 export const MATERIAL = {
   [T.ROCK]:    { hp: 0.55, yield: null }, // ROCK/DENSE colours come from their depth ring (RINGS, world.look)
