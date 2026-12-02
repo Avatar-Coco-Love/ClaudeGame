@@ -44,4 +44,5 @@ Continues `09-Implementation-Log-32.md`. Newest last.
   sounds in `audio.js`; Guide row (`guide.js`, CSS `.g-chord`). New `tests/chordmap.cjs` (6 checks), rows in `audio.cjs`,
   `guide.cjs`; `mapview.cjs`'s fit row failed with Chord added (5 lines at 320 Large) until D-290's legend fix.
 - Observed: resolve peak -30.4, note -33.6, thud -32.9 dBFS (pickup -27.6). Screenshot 390×844 viewed: window arcs
-  read clearly around the standing cells. No new bugs.
+  read clearly around the standing cells. No new bugs. Smoke 900 / 900 on the second run; the first failed only the
+  `bigworld` d 100 / d 30 draw ratio (1.64×) in a 1044 s loaded run; alone it read 0.90× / 1.02× (watch).
