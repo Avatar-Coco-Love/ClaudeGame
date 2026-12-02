@@ -1,5 +1,5 @@
 // Terrain grid: generation, damage, and destruction. Pure data — rendering lives in render.js.
-import { CELL, worldProfile, CHUNK, T, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES } from './config.js';
+import { CELL, worldProfile, CHUNK, T, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, WORLD_PROFILES, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES } from './config.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -51,18 +51,21 @@ export function needSize(w, who) {
 }
 
 /** S-9: where a seed's vaults go. Depends on the seed alone (not on terrain), so the save upgrade can find them too.
- *  Returns [{ x, y, kind, cells: [cell index, ...] }] where cells are the indices the template writes. */
-export function vaultSites(seed, w, h = w) {
+ *  Returns [{ x, y, kind, cells: [cell index, ...] }] where cells are the indices the template writes.
+ *  S-93a `frame` (a grown world): the inner list is the `frame` world's, shifted; an outer draw near the old square is refused. */
+export function vaultSites(seed, w, h = w, frame = 0) {
   needSize(w, 'vaultSites');
-  const prof = worldProfile(w), sites = [];
+  const prof = worldProfile(w), H = VAULT_HALF;
+  const O = frame ? frameOffset(w, frame) : 0, near = (x, y) => frame && [x, y].every(v => v + H + 2 >= O && v - H - 2 < O + frame);
+  const sites = frame ? vaultSites(seed, frame).map(v => shiftSite(v, O, frame, w)) : [];
+  const lists = [['vault', prof.vaults, VAULT_D], ['vault-outer', prof.outerVaults, VAULT_D_OUTER]].slice(frame ? 1 : 0);
   // S-46a (D-122): a 256 world's outer vaults come after the first list from their own salt, so the first list is unchanged
-  for (const [salt, count, [d0, d1]] of [['vault', prof.vaults, VAULT_D], ['vault-outer', prof.outerVaults, VAULT_D_OUTER]]) {
+  for (const [salt, count, [d0, d1]] of lists) {
     const rand = seededStream(seed, salt), goal = sites.length + count;
     for (let t = 0; t < VAULT_TRIES && sites.length < goal; t++) {
       const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0), kind = Math.floor(rand() * VAULT_TEMPLATES.length);
       const x = Math.floor(w / 2 + Math.cos(a) * d), y = Math.floor(h / 2 + Math.sin(a) * d);
-      const H = VAULT_HALF;
-      if (!insideBorder(x, y, H, w, h)) continue;
+      if (!insideBorder(x, y, H, w, h) || near(x, y)) continue;
       if (sites.some(v => Math.hypot(v.x - x, v.y - y) < VAULT_GAP)) continue;
       const cells = [];
       VAULT_TEMPLATES[kind].forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== ' ') cells.push((y - H + j) * w + (x - H + i)); }));
@@ -70,6 +73,18 @@ export function vaultSites(seed, w, h = w) {
     }
   }
   return sites;
+}
+
+/** S-93a (D-302): a grown world's old square starts at this cell on each axis (derived, never tuned). */
+export const frameOffset = (size, frame) => (size - frame) / 2;
+/** A cell index of a `frame`-wide world, in the grown `size`-wide one. */
+export const remapCell = (i, O, frame, size) => (Math.floor(i / frame) + O) * size + (i % frame) + O;
+/** A site of the frame world in the grown one: x / y shifted, `cells` / `spring` / `keep` (cell indices) remapped. */
+export function shiftSite(s, O, frame, size) {
+  const out = { ...s, x: s.x + O, y: s.y + O };
+  for (const k of ['cells', 'keep']) if (Array.isArray(s[k])) out[k] = s[k].map(i => remapCell(i, O, frame, size));
+  if (Number.isInteger(s.spring)) out.spring = remapCell(s.spring, O, frame, size);
+  return out;
 }
 
 // Cells the beam can never break (it sparks, no crack): the border, and a Spire's core + facets (S-19, D-049).
@@ -80,9 +95,15 @@ export const UNBREAKABLE = new Set([T.BEDROCK, T.SPIRE, T.FACET]);
 
 export class World {
   /** `vaultSkip`: indices into vaultSites(seed) never stamped (D-023: an old save had already seen that ground).
-   *  `size`: cells per side (S-45, a key of WORLD_PROFILES); required (S-46b2: no default, so a forgotten caller throws). */
-  constructor(seed, vaultSkip = [], size) {
+   *  `size`: cells per side (S-45, a key of WORLD_PROFILES); required (S-46b2: no default, so a forgotten caller throws).
+   *  `frame` (S-93a, D-302): a grown world: the `frame` world (`inner`) sits in the centre square, cells and rings, its
+   *  bedrock border taking this world's cells; 0 = an ordinary world. */
+  constructor(seed, vaultSkip = [], size, frame = 0) {
     needSize(size, 'World');
+    this.frame = frame || 0;
+    if (this.frame && !(WORLD_PROFILES[this.frame] && this.frame < size)) throw new Error(`World: bad frame ${frame} for ${size}`);
+    this.inner = this.frame ? new World(seed, vaultSkip, this.frame) : null;
+    this.frameO = this.frame ? frameOffset(size, this.frame) : 0;
     this.seed = seed;
     this.w = size;
     this.h = size;
@@ -103,10 +124,19 @@ export class World {
       while (r + 1 < this.profile.rings && d >= RINGS[r + 1].r0) r++;
       this.rings[y * this.w + x] = r;
     }
+    if (this.inner) this.paste((i, o) => { this.rings[o] = this.inner.rings[i]; }, 0);
     this.generate();
-    this.vaults = vaultSites(seed, this.w, this.h).filter((_, i) => !vaultSkip.includes(i));
+    if (this.inner) this.paste((i, o) => { this.cells[o] = this.inner.cells[i]; }, BORDER); // the old bedrock border opens (D-302)
+    this.allVaults = vaultSites(seed, this.w, this.h, this.frame); // S-93a: every site, skipped or not (one source for anomaly / vent / boss / lock)
+    this.vaults = this.allVaults.filter((_, i) => !vaultSkip.includes(i));
     for (const v of this.vaults) this.stampVault(v);
     this.hitMul = null; // S-58: set by lock.js when the world has Flare Locks
+  }
+
+  /** S-93a: f(inner index, this index) for each inner cell at least `edge` cells inside the inner world's edge. */
+  paste(f, edge) {
+    const F = this.frame, O = this.frameO;
+    for (let y = edge; y < F - edge; y++) for (let x = edge; x < F - edge; x++) f(y * F + x, (y + O) * this.w + x + O);
   }
 
   stampVault(v) {

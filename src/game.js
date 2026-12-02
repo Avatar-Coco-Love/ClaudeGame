@@ -37,6 +37,7 @@ import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from '.
 import { makeChords, updateChords, settleChords, saveChords, validChordSkip } from './chord.js';
 import { seepTaken, seepSites, makeSeeps, loadSeeps, saveSeeps, updateSeeps, seepBonus, validSeepSkip } from './seep.js';
 import { makeRipples, updateRipples, resetRipples } from './ripple.js';
+import { framed } from './grow.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -56,12 +57,12 @@ export class Game {
     this.audio = audio;
     this.mode = mode;
     const skip = save && Array.isArray(save.vaultSkip) ? save.vaultSkip : []; // B-037: a save is never trusted to be well-formed
-    this.world = new World(seed, skip, save && save.size ? save.size : size);
+    this.world = new World(seed, skip, save && save.size ? save.size : size, save && save.frame); // S-93a: a grown world's frame
     const W = this.world.w;
     // S-19 (D-049): the saved Spires, or chosen now from the seed (+ what an old/malformed save has seen, D-024).
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
-    { const t = seepTaken(this.world, this.spires); this.seepSkip = validSeepSkip(save && save.seepSkip); this.seepAt = seepSites(this.world, t.taken, t.gel); } // S-91a: on the world as generated
+    this.seepSkip = validSeepSkip(save && save.seepSkip); this.seepAt = framed(this.world, this.spires, (w, sp) => { const t = seepTaken(w, sp); return seepSites(w, t.taken, t.gel); }); // S-91a: on the world as generated
     this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
     this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
     this.seeps = makeSeeps(this, this.seepAt, this.seepSkip); delete this.seepAt; // S-91a: stamped after the chords, before the Spire stamp
@@ -519,7 +520,7 @@ export class Game {
   // ---------- persistence ----------
   toSave() {
     return {
-      v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, mode: this.mode,
+      v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, frame: this.world.frame, mode: this.mode, // S-93a frame: 0, or 160 when grown
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
       broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site

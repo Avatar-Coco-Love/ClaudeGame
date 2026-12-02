@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.192 — 2026-12-02
+- An older (smaller) world can now grow in place: on the title, "Grow this world" opens its bedrock edge onto the Shoal
+  and Kiln, with 4 outer vaults, Overdrive and the Chart, and keeps your bank, upgrades, Research, map, Spires, Beacons
+  and everything you placed exactly where it was.
+
 ## v1.19.191 — 2026-12-02
 - Health check: a seep you had sealed shut with a Weave keeps its flood when you reload, instead of draining and
   refilling from the spring.

@@ -4,7 +4,8 @@
 // a lapse silences it (standing cells → T.ROCK, no pay). Untouched cells heal, so pre-cracking is no shortcut. One rule in
 // Drift and Surge (D-152). Saved: `chords` (0 live, 1 resolved, 2 silenced; an open window saves as 2), `chordSkip`.
 import { CELL, RINGS, T, RESOURCE, CHORD_COUNT, CHORD_GAP, CHORD_TRIES, CHORD_WINDOW_S, CHORD_HEAL_DELAY, CHORD_HEAL, CHORD_PAY, CHORD_EDGE, CHORD_PULSE_S, CHORD_BLINK_HZ } from './config.js';
-import { seededStream, vaultSites, insideBorder } from './world.js';
+import { seededStream, insideBorder } from './world.js';
+import { framed } from './grow.js';
 import { gelSites } from './gel.js';
 import { SPIRE_HALF } from './spire.js';
 
@@ -41,7 +42,7 @@ function shape(world, x, y, k, gel) {
 export function chordSites(world, spires) {
   const seed = world.seed, size = world.w, rand = seededStream(seed, 'chord'), c = size / 2, out = [];
   const gs = gelSites(seed, size, spires), gel = new Set(gs.flatMap(g => g.cells));
-  const blocks = [...vaultSites(seed, size), ...gs];
+  const blocks = [...world.allVaults, ...gs];
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
     for (let n = 0; n < CHORD_COUNT[key]; n++) for (let t = 0; t < CHORD_TRIES; t++) {
@@ -68,7 +69,7 @@ export const validChordSkip = v => Array.isArray(v) ? v.filter(i => Number.isInt
 /** Stamps the sites not in `skip` (before the Spire stamp and a save's broken cells): live / resolved as T.CHORD, silenced
  *  as T.ROCK. `states`: the save's `chords` (anything but 0 / 1 / 2 loads live). Hooks the world's break listener. */
 export function makeChords(game, skip, states) {
-  const w = game.world, sites = chordSites(w, game.spires), at = new Map();
+  const w = game.world, sites = framed(w, game.spires, chordSites), at = new Map();
   w.chord = new Uint8Array(w.w * w.h); // site id + 1 on each stamped cell (tests set a chord cell aside as the gel's)
   sites.forEach((s, id) => {
     const v = Array.isArray(states) ? states[id] : 0;

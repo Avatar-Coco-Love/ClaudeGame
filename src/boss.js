@@ -15,8 +15,9 @@ import { CELL, T, VAULT_HALF, VENT_PERIOD_S, VENT_HEAT, HURT_KNOCKBACK, VENT_HEA
   WARD_COST, GEODE_COST, DECOY_STOCK, BOSS_WAKE_R, BOSS_SURGE_FLARE_S, BOSS_FLARE_DMG, BOSS_EMBER_S, BOSS_EMBER_R, BOSS_EMBER_OUT, BOLT_SPEED, BOLT_R, BOLT_HP,
   BOLT_LIFE_S, GYRE_RING, GYRE_STEP_S, GYRE_SWARM_S, BOSS_WAKES, BOSS_RGB, BOSS_CHART_ALPHA } from './config.js';
 import { stepGyre, surgeGyre, gyreKeyBroke, drawGyre } from './gyre.js';
-import { World, seededStream, vaultSites, insideBorder } from './world.js';
-import { chooseSpires, SPIRE_HALF } from './spire.js';
+import { World, seededStream, insideBorder } from './world.js';
+import { SPIRE_HALF } from './spire.js';
+import { freeSpires } from './grow.js';
 import { ventPhase } from './vent.js';
 import { collides } from './body.js';
 import { overheat } from './heat.js';
@@ -33,7 +34,7 @@ const gapTo = (x, y, q, r) => Math.max(Math.abs(q.x - x), Math.abs(q.y - y)) - L
 export function lairSite(world, ring, anomalies = [], vents = []) {
   const { w, h, seed } = world, D = LAIR_D[ring], H = LAIR_HALF;
   if (!D || world.profile.rings <= ring) return null;
-  const rand = seededStream(seed, 'lair-' + ring), vaults = vaultSites(seed, w, h), spires = chooseSpires(seed, null, null, w, h);
+  const rand = seededStream(seed, 'lair-' + ring), vaults = world.allVaults, spires = freeSpires(world);
   for (let t = 0; t < LAIR_TRIES; t++) {
     const a = rand() * Math.PI * 2, d = D[0] + rand() * (D[1] - D[0]);
     const x = Math.floor(w / 2 + Math.cos(a) * d), y = Math.floor(h / 2 + Math.sin(a) * d);
@@ -118,7 +119,7 @@ export function stampBosses(game, raw, fromSave) {
 /** Tools only (surgebot `boss: 'off'`, like rifts and weather): the lairs go back to generated terrain and the bosses are
  *  gone, so a bot gate measured before S-60a keeps its numbers. */
 export function clearBosses(game) {
-  const w = game.world, gen = new World(w.seed, game.vaultSkip, w.w), H = LAIR_HALF;
+  const w = game.world, gen = new World(w.seed, game.vaultSkip, w.w, w.frame), H = LAIR_HALF;
   for (const B of game.bosses.list) for (let j = -H; j <= H; j++) for (let i = -H; i <= H; i++) {
     const c = (B.y + j) * w.w + B.x + i;
     w.cells[c] = gen.cells[c]; w.damage[c] = 0; w.broken[c] = 0; w.markDirty(B.x + i, B.y + j);

@@ -6,8 +6,9 @@
 // only those round the core are stepped, only those in view (+ 3 cells) and explored are drawn; none during the Ending.
 import { CELL, CHUNK, VAULT_HALF, KILN_RING, HURT_KNOCKBACK, VENT_PER_CELLS, VENT_GAP, VENT_TRIES, VENT_PERIOD_S, VENT_TELL_S,
   VENT_FLARE_S, VENT_R, VENT_HEAT, VENT_RGB, VENT_HEAR_R } from './config.js';
-import { seededStream, vaultSites, insideBorder } from './world.js';
-import { chooseSpires, SPIRE_HALF } from './spire.js';
+import { seededStream, insideBorder } from './world.js';
+import { SPIRE_HALF } from './spire.js';
+import { freeSpires } from './grow.js';
 import { overheat } from './heat.js';
 
 /** Sites for a World: [{ x, y, phase }]. Depends on the seed alone (rings, vaultSites, the save-less Spire choice, the
@@ -18,8 +19,8 @@ export function ventSites(world, anomalies = []) {
   let kiln = 0;
   for (let i = 0; i < w * h; i++) if (world.rings[i] === KILN_RING) kiln++;
   const count = Math.round(kiln / VENT_PER_CELLS), rand = seededStream(seed, 'vent'), out = [];
-  const blocks = [...vaultSites(seed, w, h).map(v => ({ x: v.x, y: v.y, r: VAULT_HALF })),
-    ...chooseSpires(seed, null, null, w, h).map(s => ({ x: s.x, y: s.y, r: SPIRE_HALF })), ...anomalies.map(a => ({ x: a.x, y: a.y, r: 0 }))];
+  const blocks = [...world.allVaults.map(v => ({ x: v.x, y: v.y, r: VAULT_HALF })),
+    ...freeSpires(world).map(s => ({ x: s.x, y: s.y, r: SPIRE_HALF })), ...anomalies.map(a => ({ x: a.x, y: a.y, r: 0 }))];
   for (let t = 0; t < count * VENT_TRIES && out.length < count; t++) {
     const x = Math.floor(rand() * w), y = Math.floor(rand() * h);
     if (!insideBorder(x, y, 0, w, h) || world.rings[y * w + x] !== KILN_RING) continue;
