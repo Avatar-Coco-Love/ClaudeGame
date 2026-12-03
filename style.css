@@ -178,7 +178,18 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Settings (S-3): sits above the title screen; every control >= 40 px tall. */
 #settings { z-index: 5; }
 #settings .sheet { width: min(420px, 100%); }
-#settings-close, #guide-close { width: 40px; height: 40px; }
+#settings-close, #guide-close, #history-close { width: 40px; height: 40px; }
+/* S-96a (D-326): Version History over Settings; "New" entries carry a cyan left bar */
+#history { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 6; }
+#history .sheet { width: min(480px, 100%); background: rgb(8, 12, 32); } #history-close { flex: none; background: none; border: 1px solid var(--line); border-radius: 8px; }
+#history-now { margin: 0 0 6px; color: var(--ink); } #history-note:empty { display: none; } #history-note { color: var(--dim); }
+#history h3 { margin: 14px 0 4px; font-size: calc(13px * var(--ts)); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.h-entry { padding: 4px 0 4px 10px; border-left: 3px solid transparent; } .h-entry.new { border-left-color: var(--cyan); }
+.h-entry h4 { margin: 6px 0 2px; font-size: calc(14px * var(--ts)); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.h-entry h4 small { color: var(--dim); font-weight: 400; font-size: calc(12px * var(--ts)); }
+.h-new { font-size: calc(12px * var(--ts)); color: var(--cyan); border: 1px solid var(--cyan); border-radius: 6px; padding: 0 5px; }
+.h-entry ul { margin: 0; padding-left: 18px; font-size: calc(13px * var(--ts)); color: var(--ink); } .h-entry li { margin: 2px 0; }
+#history-more { display: block; margin: 12px auto 4px; }
 /* S-81 (D-254): the Guide, cards from guide.js; Settings and Guide share one title row */
 .title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
 #guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
@@ -199,7 +210,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .set-row [role=switch][aria-checked=true] { border-color: var(--cyan); background: rgba(46,242,255,.14); color: #fff; }
 /* S-39 Keys view: replaces the main rows; rows a little shorter so ten fit on a laptop. */
 #settings .sheet.keys-view > .set-row { display: none; }
-#keys-open, .key-row button, .keys-foot button { min-width: 72px; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
+#keys-open, #history-open, #history-more, .key-row button, .keys-foot button { min-width: 72px; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
 .key-row { min-height: 46px; } .key-row button { min-width: 96px; font-family: ui-monospace, monospace; }
 .key-row button.listening { border-color: var(--cyan); background: rgba(46,242,255,.14); color: #fff; font-family: inherit; }
 .keys-foot { display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(90,120,255,.15); flex-wrap: wrap; }
@@ -239,8 +250,8 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Coarse pointers: every HUD/sheet control at least 44 px, ♪ and ≡ 8 px apart. */
 @media (pointer: coarse) {
   .buttons { gap: 8px; }
-  .buttons button, #matrix-close, #settings-close { width: 44px; height: 44px; }
-  .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range] { min-height: 44px; }
+  .buttons button, #matrix-close, #settings-close, #history-close { width: 44px; height: 44px; }
+  .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more { min-height: 44px; }
 }
 /* Audit 79 (B-070, B-071): Large text up to 420 px wide: the four tabs go 2 × 2 and the hint wraps, instead of spilling. */
 @media (max-width: 420px) {

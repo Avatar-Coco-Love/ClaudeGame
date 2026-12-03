@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.212 — 2026-12-03
+- Settings has a new About row at the bottom with your version and a "Version history" button: every update, newest
+  first, grouped by milestone. Updates since you last looked carry a "New" tag; "Older versions" reaches back further.
+  On the smallest phones, Settings now scrolls to show this row.
+
 ## v1.21.211 — 2026-12-03
 - The big map's legend now has a "Temper" row: an ember cross-hatched square for each heat vein you've seen and not
   yet cut. On the smallest phones the legend may take a fifth line.

@@ -48,3 +48,11 @@ edit; list rejected alternatives). D-329 on.
   process step by step, after re-reading Google's current Play Console rules (they change). Recorded in `11`.
 - Rejected: starting the clock with exactly the minimum (one drop-out restarts it); paid tester services (money, and
   testers who don't play).
+
+## D-334 — Version History details: Settings may scroll; an empty seenVersion is set silently (session 271, S-96a)
+- The About row makes Settings 12 rows: at 320×568 it no longer fits (575 vs 534 px), so the sheet scrolls, as S-96a
+  allows. The "fits without scrolling" smoke check becomes "every row reachable by scrolling" (same 40 px controls).
+- `seenVersion` '' (a new player *and* anyone from before S-96a) is set to `VERSION` on load, so no one sees the whole
+  history marked New; "New" works from the next update on. Escape closes only the history panel (capture listener).
+- Rejected: squeezing rows to 40 px to keep 320×568 scroll-free (Large text breaks it again, and S-96b/c add buttons,
+  not rows); marking everything New for old players (noise, D-325's no-nag rule).

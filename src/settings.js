@@ -10,7 +10,7 @@ const LEGACY_MUTED = 'lumencore.muted'; // pre-S-3 mute pref, folded in on first
 function defaults() {
   let reduced = false;
   try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* no matchMedia */ }
-  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, graphics: 'auto', keys: defaultKeys() };
+  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, graphics: 'auto', keys: defaultKeys(), seenVersion: '' };
 }
 
 // Keep only known keys with the right types, so a damaged or hand-edited entry can't break the game.
@@ -28,6 +28,7 @@ function clean(s) {
     hudAlways: typeof s.hudAlways === 'boolean' ? s.hudAlways : d.hudAlways, // S-83: the HUD card never fades
     facets: typeof s.facets === 'boolean' ? s.facets : d.facets, // S-84: faceted rock on / off (old settings: on)
     graphics: GRAPHICS.includes(s.graphics) ? s.graphics : d.graphics, // S-41: Auto / High / Low
+    seenVersion: typeof s.seenVersion === 'string' && /^\d+\.\d+\.\d+$/.test(s.seenVersion) ? s.seenVersion : d.seenVersion, // S-96a: Version History's "New"
     keys: cleanKeys(s.keys), // S-39: action -> KeyboardEvent.code; a bad entry falls back to its default
   };
 }

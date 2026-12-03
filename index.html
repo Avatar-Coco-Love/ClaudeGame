@@ -105,6 +105,7 @@
         <div id="keys-list"></div>
         <div class="keys-foot"><small>Arrows, Esc and Enter stay fixed.</small><button id="keys-reset">Reset keys</button><button id="keys-back">Back</button></div>
       </div>
+      <div class="set-row" id="about-row"><span>About<small id="about-version"></small></span><button id="history-open">Version history</button></div> <!-- S-96a -->
     </div>
   </div>
 
@@ -112,6 +113,16 @@
     <div class="sheet">
       <header><h2 id="guide-title">Guide</h2><button id="guide-close" aria-label="Close">✕</button></header>
       <div id="guide-body"></div>
+    </div>
+  </div>
+
+  <div id="history" class="hidden" role="dialog" aria-modal="true" aria-labelledby="history-title"> <!-- S-96a (D-326): history.js -->
+    <div class="sheet">
+      <header><h2 id="history-title">Version history</h2><button id="history-close" aria-label="Close">✕</button></header>
+      <p id="history-now"></p>
+      <div id="history-body"></div>
+      <p id="history-note"></p>
+      <button id="history-more" class="hidden">Older versions</button>
     </div>
   </div>
 
