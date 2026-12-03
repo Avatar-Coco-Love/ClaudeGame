@@ -110,7 +110,7 @@ function start(save, carry = null) {
 }
 
 $('continue').addEventListener('click', () => start(store.read()));
-const showGrow = setupGrow({ $, store, start }); // S-93a (D-302): the title's Grow button
+const showGrow = setupGrow({ $, store, start, toast }); // S-93a (D-302): the title's Grow button
 /** S-29 (D-062): confirm, then a fresh random world one cycle on. Carries cycle, records, mode; resets everything else. */
 function newCycle(save) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1;

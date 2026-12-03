@@ -73,3 +73,12 @@ Continues `09-Implementation-Log-33.md` (part 33 neared the 8 KB cap at session 
   Guide Menu line; perf `grown` ≤ 1.05× `far`. S-92a note: bolides via `framed()`, shifted in `growSave`.
 - Q-063 closed no (D-305); `01` gains the "nobody starts over" line. No bugs.
 
+
+## Session 253 — Build: S-93b, a grown world's edge reads (v1.19.194, D-306)
+- Grow toast "The edge has opened: the Shoal lies beyond" (5 s, unsaved); the big map's dashed old square
+  (`hud.js` `drawOldEdge`) + legend "Old edge" (19th kind); Guide Menu line names Grow; perf `grown` 1.00× `far`.
+- `grow.cjs` +2 checks (fail on the old code: 2 FAIL): toast on the grow, none on a reload; 'edge' + row in a grown
+  world only (fresh 256 and 160 never); Guide line 3 lines at 320, no overflow. Map screenshot at 320×568 viewed: the
+  line sits just inside the map frame at the default window, legend "Nexus -- Old edge" reads.
+- Test pitfall: a reload with a game running persists it on page hide, overwriting a save put before the reload: put
+  after the reload. No bugs.

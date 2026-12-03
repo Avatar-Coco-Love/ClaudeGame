@@ -36,3 +36,13 @@ alternatives). D-303 on.
 - S-92a in a grown world places bolides with `framed()` and shifts them in `growSave` (frame is the one rule, D-302).
 - Rejected: a saved `grownSeen` flag; the outline on the minimap (noise at 1 px); a ground line in the world; a Kiln
   warning toast; re-ringing corners as Shoal (Q-063).
+
+## D-306 — S-93b as built: the edge noted only when its line crosses the window; the Guide line keeps "there"
+- `drawOldEdge` (`hud.js`, big map only) strokes the old square and notes 'edge' unless the window misses the square or
+  sits wholly inside it (a zoomed view deep inside shows no line, so no legend row): the legend lists only what's drawn.
+- Guide Menu line measured at 320 px: the old line is 2 lines, the new one 3 with or without "there" (one line can't
+  hold it), so the spec's fallback buys nothing: the full sentence stays; the check is ≤ 3 lines, no overflow.
+- Toast via `setupGrow`'s `toast` (after `start()`, which clears a world's toasts), 5 s, the ring toast's tier.
+- Perf `grown` (seed 77, d 78 east, `VP=phone`, 12 s): median 1.00× `far`, mean 41.9 vs 42.5 ms.
+- Rejected: noting 'edge' whenever the world is grown (a legend row for a line not on screen); a shorter Guide line
+  that drops "Settings" (the card names the title's buttons).

@@ -18,7 +18,8 @@
 // rim tell on, 2 tagged swarms kept out by zeroing its swarm clock). drawGyre runs inside drawGrid.
 // S-72: deep (Surge, d 60, a 1-cell tunnel cross, no hunters) and hunt (deep + an Echo + 2 Tracers kept out): median ≤ 1.1×.
 // Audit 159: pack (hunt + a Pincer pair kept out: A* searches every 0.5 s on top of the field): median ≤ 1.1× of deep.
-// Usage: [QUALITY=0] [SECONDS=20] [RATE=4] [VP=phone] [ONLY=home|base|…|gyre|deep|hunt|pack|gel (comma list)] [SKIP=drawLight,drawPickups] [FLUSH=1] node tools/perf.cjs
+// S-93b: grown (seed 77's 160 world grown, d 78 east at the old edge, map shut): median ≤ 1.05× of far.
+// Usage: [QUALITY=0] [SECONDS=20] [RATE=4] [VP=phone] [ONLY=home|base|…|gyre|deep|hunt|pack|gel|grown (comma list)] [SKIP=drawLight,drawPickups] [FLUSH=1] node tools/perf.cjs
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -32,20 +33,30 @@ const VP = process.env.VP === 'phone' ? { viewport: { width: 390, height: 844 },
 const QUALITY = Math.max(0, Math.min(2, Number(process.env.QUALITY) || 0));
 const STEPS = ['drawGrid', 'drawNexus', 'drawCrack', 'drawPickups', 'drawEnemies', 'drawBeam', 'drawPlayer', 'drawParticles', 'drawLight', 'drawScan'];
 
-async function run(browser, url, name, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel }) {
+async function run(browser, url, name, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown }) {
   const pg = await browser.newPage(VP);
   const errors = []; pg.on('pageerror', e => errors.push(e.message));
   await pg.goto(url); await pg.waitForTimeout(200);
   await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
   await pg.reload(); await pg.waitForTimeout(200);
-  await pg.evaluate(() => { window.__rnd = Math.random; Math.random = () => 77.5 / 2 ** 31; }); // New World seed 77
-  await pg.click('#new-world');
-  await pg.evaluate(() => { Math.random = window.__rnd; });
+  if (grown) { // S-93b: seed 77's 160 world grown (D-302), continued
+    await pg.evaluate(async () => {
+      const { Game } = await import('/src/game.js'), { growSave } = await import('/src/grow.js'), { upgradeSave } = await import('/src/save.js');
+      const g = new Game({ seed: 77, mode: 'drift', size: 160, audio: new Proxy({}, { get: () => () => {} }) });
+      localStorage.setItem('lumencore.save.v1', JSON.stringify(upgradeSave(growSave(JSON.parse(JSON.stringify(g.toSave()))))));
+    });
+    await pg.reload(); await pg.waitForTimeout(200); await pg.click('#continue');
+  } else {
+    await pg.evaluate(() => { window.__rnd = Math.random; Math.random = () => 77.5 / 2 ** 31; }); // New World seed 77
+    await pg.click('#new-world');
+    await pg.evaluate(() => { Math.random = window.__rnd; });
+  }
   await pg.waitForTimeout(300);
-  await pg.evaluate(({ loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, STEPS, SKIP, FLUSH, QUALITY }) => {
+  await pg.evaluate(({ loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY }) => {
     const { game: g, renderer: R, dev, quality } = window.__lumen;
     quality.mode = 'fixed'; R.setQuality(QUALITY); // S-41: no Auto steps mid-run
     g.demo = true; dev.god(true); if (!home) dev.teleport(kiln ? 110 : shoal ? 92 : far ? 100 : deep || hunt ? 60 : 30); // S-72: deep / hunt = d 60 (Surge). S-46b2: far = d 100 (deep Shoal of a 256 world); kiln = d 110
+    if (grown) dev.teleport(78, 0); // S-93b: d 78 east, the Deep side of the old edge, the map shut
     if (gel) { const s = g.gel.sites[0], w = g.world; dev.teleport(Math.round(Math.hypot(s.x + 0.5 - w.cx, s.y + 0.5 - w.cy)), Math.atan2(s.y + 0.5 - w.cy, s.x + 0.5 - w.cx)); } // S-87a: in the first pocket
     if (loot) { g.research.wide = true; g.beamMode = 'wide'; }
     if (surge || gyre || deep || hunt) g.mode = 'surge';
@@ -85,7 +96,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
     let last = performance.now();
     const tick = now => { t.frames.push(now - last); last = now; fill(); requestAnimationFrame(tick); };
     fill(); requestAnimationFrame(tick);
-  }, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, STEPS, SKIP, FLUSH, QUALITY });
+  }, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY });
   const cdp = await pg.context().newCDPSession(pg);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: RATE });
   // S-80: aim at the bottom centre of the viewport ((640, 790) was off a phone's 390 px: mined 0).
@@ -115,7 +126,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
   const url = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
   console.log(`S-15 perf: ${VP.viewport.width}×${VP.viewport.height} DSF ${VP.deviceScaleFactor}, L${QUALITY}, CPU ×${RATE}, seed 77, ${SECONDS} s per run${SKIP.length ? ', skipping ' + SKIP : ''}. Budget p95 ≤ 16.7 ms (see header: software canvas).`);
-  const runs = { home: { loot: false, holes: 0, home: true }, base: { loot: false, holes: 0 }, loot: { loot: true, holes: 0 }, holes: { loot: true, holes: 20 }, surge: { loot: false, holes: 0, surge: true }, far: { loot: false, holes: 0, far: true }, kiln: { loot: false, holes: 0, kiln: true }, shoal: { loot: false, holes: 0, shoal: true } , scan: { loot: false, holes: 0, scan: true }, gyre: { loot: false, holes: 0, gyre: true }, deep: { loot: false, holes: 0, deep: true }, hunt: { loot: false, holes: 0, hunt: true }, pack: { loot: false, holes: 0, hunt: true, pack: true }, gel: { loot: false, holes: 0, gel: true } };
+  const runs = { home: { loot: false, holes: 0, home: true }, base: { loot: false, holes: 0 }, loot: { loot: true, holes: 0 }, holes: { loot: true, holes: 20 }, surge: { loot: false, holes: 0, surge: true }, far: { loot: false, holes: 0, far: true }, kiln: { loot: false, holes: 0, kiln: true }, shoal: { loot: false, holes: 0, shoal: true } , scan: { loot: false, holes: 0, scan: true }, gyre: { loot: false, holes: 0, gyre: true }, deep: { loot: false, holes: 0, deep: true }, hunt: { loot: false, holes: 0, hunt: true }, pack: { loot: false, holes: 0, hunt: true, pack: true }, gel: { loot: false, holes: 0, gel: true }, grown: { loot: false, holes: 0, grown: true } };
   const out = {};
   for (const [k, v] of Object.entries(runs)) if (!ONLY || ONLY.split(',').includes(k)) out[k] = await run(browser, url, k, v);
   if (out.base && out.loot) console.log(`loot / base mean frame: ${(out.loot.mean / out.base.mean).toFixed(2)}×`);
@@ -128,6 +139,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
   if (out.shoal && out.gyre) console.log(`gyre / shoal mean frame: ${(out.gyre.mean / out.shoal.mean).toFixed(2)}×`);
   if (out.deep && out.hunt) console.log(`hunt / deep median frame: ${(out.hunt.med / out.deep.med).toFixed(2)}× (S-72 budget ≤ 1.1×)`);
   if (out.deep && out.pack) console.log(`pack / deep median frame: ${(out.pack.med / out.deep.med).toFixed(2)}× (audit 159: ≤ 1.1×)`);
+  if (out.far && out.grown) console.log(`grown / far median frame: ${(out.grown.med / out.far.med).toFixed(2)}× (S-93b: ≤ 1.05×)`);
   if (out.loot && out.holes) console.log(`holes / loot mean frame: ${(out.holes.mean / out.loot.mean).toFixed(2)}×`);
   await browser.close(); server.close();
 })();

@@ -5,7 +5,8 @@
 // a woken seep's flood, a taken Anomaly and a lit Spire kept; Overdrive and the Chart on; a reload round trip. toSave()'s keys
 // are each in growSave's SHIFTED or FREE list. Save: format + 1 (`frame` 0), saneSave refuses a bad frame; growSave refuses a
 // 256 / grown save and never touches its input. Browser: the title's Grow button only on a 160 save; confirm grows it and
-// the stored save is grown; a throw leaves the stored save. Screenshot: env GROW_SHOT.
+// the stored save is grown; a throw leaves the stored save. S-93b: the grow toast (not on a reload), the big map's old edge
+// + legend row in a grown world only, the Guide's Menu line. Screenshot: env GROW_SHOT (+ -map.png).
 // Usage: node tests/grow.cjs
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -117,6 +118,20 @@ async function browserChecks(browser, url, check, errors, shot) {
     return { frame: g && g.world.frame, size: g && g.world.w, saved: s.frame, savedSize: s.size, playing: document.getElementById('title').classList.contains('hidden') };
   });
   check('S-93a grow: confirming grows the world (frame 160, 256 cells), starts it and stores the grown save', ok.frame === 160 && ok.size === 256 && ok.saved === 160 && ok.savedSize === 256 && ok.playing, JSON.stringify(ok));
+  // S-93b (D-305): the toast on the grow, the map's old edge + legend row, none on a reload's toast / a fresh 256 / a 160.
+  const mapRead = () => pg.evaluate(() => { const L = window.__lumen; L.mapView.show(); const k = L.mapView.kinds, row = !!document.querySelector('.maplegend [data-kind="edge"]'); L.mapView.close(); return { edge: !!(k && k.has('edge')), row }; });
+  const t1 = await pg.evaluate(() => { const t = document.getElementById('toast'); return { text: t.textContent, show: t.classList.contains('show') }; });
+  const m1 = await mapRead();
+  if (shot) { await pg.evaluate(() => window.__lumen.mapView.show()); await pg.waitForTimeout(100); await pg.screenshot({ path: shot.replace(/\.png$/, '') + '-map.png' }); await pg.evaluate(() => window.__lumen.mapView.close()); }
+  await pg.reload(); await pg.waitForTimeout(250);
+  await pg.evaluate(() => document.getElementById('continue').click()); await pg.waitForTimeout(400);
+  const t2 = await pg.evaluate(() => ({ text: document.getElementById('toast').textContent, frame: window.__lumen.game.world.frame }));
+  const m2 = await mapRead(), plain = [];
+  for (const size of [256, 160]) { await pg.reload(); await pg.waitForTimeout(150); await put(size); await pg.reload(); await pg.waitForTimeout(250); await pg.evaluate(() => document.getElementById('continue').click()); await pg.waitForTimeout(300); plain.push((await mapRead()).edge); }
+  check('S-93b grow: "The edge has opened" toasts on the grow, not on a reload; the big map holds the old edge + its legend row in a grown world only (never a fresh 256 or a 160)',
+    t1.show && /edge has opened/.test(t1.text) && !/edge has opened/.test(t2.text) && t2.frame === 160 && m1.edge && m1.row && m2.edge && !plain[0] && !plain[1], JSON.stringify({ t1, t2, m1, m2, plain }));
+  const gl = await pg.evaluate(() => { document.getElementById('guide-btn').click(); const e = document.querySelector('[data-card="menu"] small'), lh = parseFloat(getComputedStyle(e).lineHeight) || 16; const r = { text: e.textContent, lines: Math.round(e.getBoundingClientRect().height / lh), sw: document.documentElement.scrollWidth }; document.getElementById('guide-close').click(); return r; });
+  check('S-93b Guide: the Menu card names Grow and fits 320×568 (≤ 3 lines, no overflow)', /can Grow/.test(gl.text) && gl.lines <= 3 && gl.sw <= 320, JSON.stringify(gl));
   await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
   await pg.close();
 }
