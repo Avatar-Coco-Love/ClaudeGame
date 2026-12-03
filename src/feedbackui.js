@@ -44,7 +44,7 @@ export function setupFeedback(snap) {
     $('fb-count').textContent = `${text.value.length} / ${FEEDBACK_TEXT_MAX}`;
     for (const b of [send, copy, email]) { b.disabled = !f.kind; b.classList.toggle('dim', !f.kind); }
     email.classList.toggle('hidden', !FEEDBACK_EMAIL);
-    if (!$('fb-detail-text').classList.contains('hidden')) $('fb-detail-text').textContent = (details() ? [...details().lines, ...details().errors.map(e => 'Error: ' + e)] : ['(not included)']).join('\n');
+    if (!$('fb-detail-text').classList.contains('hidden')) { const d = details(); $('fb-detail-text').textContent = (d ? [...d.lines, ...d.errors.map(e => 'Error: ' + e)] : ['(not included)']).join('\n'); }
   }
   function keep() { try { localStorage.setItem(DRAFT, JSON.stringify(f)); } catch { /* storage unavailable */ } }
   function status(msg) { $('fb-status').textContent = msg; }

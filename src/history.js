@@ -41,7 +41,8 @@ export function setupHistory({ settings, save }) {
   const $ = id => document.getElementById(id);
   const panel = $('history'), body = $('history-body'), more = $('history-more'), note = $('history-note');
   if (!settings.seenVersion) { settings.seenVersion = VERSION; save(settings); } // a first run: nothing is "new"
-  let open = false, next = 0, lastMinor = '', seen = settings.seenVersion, busy = false;
+  // gen: each fill's number; a fetch that returns after a newer fill started is dropped (B-146).
+  let open = false, next = 0, lastMinor = '', seen = settings.seenVersion, busy = false, gen = 0;
   $('about-version').textContent = 'v' + VERSION;
 
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -67,16 +68,18 @@ export function setupHistory({ settings, save }) {
     return parseChangelog(await res.text());
   }
   async function fill() {
-    body.textContent = ''; lastMinor = ''; next = 0; note.textContent = '';
+    const my = ++gen;
+    body.textContent = ''; lastMinor = ''; next = 0; note.textContent = ''; busy = false;
     more.classList.add('hidden');
-    try { add(await load('docs/05-Changelog.md')); more.classList.toggle('hidden', next >= HISTORY_PARTS.length); }
-    catch { note.textContent = 'Version history needs a connection once.'; }
+    try { const es = await load('docs/05-Changelog.md'); if (my !== gen) return; add(es); more.classList.toggle('hidden', next >= HISTORY_PARTS.length); }
+    catch { if (my === gen) note.textContent = 'Version history needs a connection once.'; }
   }
   more.addEventListener('click', async () => {
     if (busy || next >= HISTORY_PARTS.length) return;
     busy = true;
-    try { add(await load('docs/archive/' + HISTORY_PARTS[next])); next++; note.textContent = ''; }
-    catch { note.textContent = 'Older versions need a connection once.'; }
+    const my = gen;
+    try { const es = await load('docs/archive/' + HISTORY_PARTS[next]); if (my !== gen) return; add(es); next++; note.textContent = ''; }
+    catch { if (my !== gen) return; note.textContent = 'Older versions need a connection once.'; }
     busy = false;
     more.classList.toggle('hidden', next >= HISTORY_PARTS.length);
   });

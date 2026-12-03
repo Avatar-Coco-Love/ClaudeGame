@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.215 — 2026-12-03
+- Version history no longer shows stray or doubled entries when you close and reopen it while it is still loading on a
+  slow connection.
+
 ## v1.21.214 — 2026-12-03
 - Feedback: Settings → About → "Feedback" (or the new Feedback card at the end of the Guide). Pick a kind, say what
   happened, and open a prefilled GitHub issue or copy the text. Game details (version, world, device, recent errors) are
