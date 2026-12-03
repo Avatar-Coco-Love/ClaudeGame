@@ -28,7 +28,7 @@ answer hasn't come is skipped, not stubbed: the next unblocked one is built (or 
 - **Delete my data:** button beside the switch → POST `{op:'delete', id}`; "Deleted" then the id is erased, or
   "Couldn't reach the server — try again" and the id is kept. Feedback (S-96b) gains "Send" through the same endpoint
   (default when set; optional downscaled screenshot ≤ 200 KB), GitHub / Copy stay.
-- **Endpoint source** in `tools/endpoint/` (per Q-068's answer, e.g. Apps Script `doPost` writing a Sheet row, never
+- **Endpoint source** in `tools/endpoint/` (per Q-068's answer; leaning a Cloudflare Worker writing D1 / KV, never
   logging IP); the owner deploys it and pastes the URL into a chat / inbox note; the session sets `TELEMETRY_URL`.
 - **Tests:** `telemetry.cjs`: off → no request in a 3-minute play run (route intercept); on → batches only listed
   events + fields; off again → id gone; delete flow both ways (mock 200 / 500). `privacy.cjs`: the page names every

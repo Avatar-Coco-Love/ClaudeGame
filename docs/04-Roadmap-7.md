@@ -25,17 +25,17 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
   button, the Relay row names the 24-cell rule, Beacon / Relay Guide cards (`placepick.cjs`).
 - Cut (D-317): a cycle key, long-press cycling, auto-picking the Relay, a radial menu.
 
-## M26 — Temper: Kiln veins the beam cuts only while the core runs hot (D-312, `07-Build-Specs-35.md`) → v1.21
+## M26 ✅ — Temper: Kiln veins the beam cuts only while the core runs hot (D-312, `07-Build-Specs-35.md`) → v1.21
 - **S-94a** ✅ (v1.20.201, D-315) veins: 6 a 256 world in the Kiln (4–6 `T.TEMPER` cells), damage only at heat ≥ 0.5, last cell pays
   24 ⬟ + 20 ◆ once, save (`tempers`, `temperSkip`), grown worlds get them outside the old square.
 - **S-94b1** ✅ (v1.20.202, D-316) in-play reads: cross-hatch, lit while hot and near (pulse), the arc's key ticks, dull spark.
 - **S-94b2** ✅ (v1.20.206, D-321) map glyph (legend row waits on Q-066, Design 267), Guide card, sound (dull tick cold, ring as the key turns, chime at the pay), the warm-up hint (D-318).
-- **S-94c** `temperrun` gate: worth a minute vs the Kiln mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25, ≤ 3 tries a vein, mid build ≤ 20 s a vein (D-318); M26 ✅.
+- **S-94c** ✅ (v1.21.208, D-328) `temperrun` gate in smoke; pay cut to 1 ⬟ + 8 ◆ (vein ÷ Kiln mine 1.22 / 1.07, Surge ÷ Drift 0.91).
 - Cut (D-312): renewable Calx (Q-028 holds), a Shoal twin now (Q-064), temper on 160 worlds, heat that hurts,
   a timer on the vein (the heat is the clock), a crafted heater.
 
 ## M27 — Store readiness: feedback, opt-in telemetry, Version History, the Play app (owner ask, D-322, `07-Build-Specs-37/38.md`) → v1.22
-Starts after S-94c (M26 ✅) and the deferred Design session (Q-066); no new gameplay milestone before M27 ✅. Owner steps: `11`.
+Starts after the deferred Design session 268 (Q-066; M26 ✅); no new gameplay milestone before M27 ✅. Owner steps: `11`.
 - **S-96a** Version History: Settings About row, `#history` reads `docs/05` + archived parts (D-326), "New" since last seen.
 - **S-96b** Feedback: kinds, Bug fields, game details shown before send, error log, GitHub issue / Copy (no backend).
 - **S-96c** `privacy.html`, Android back (one layer stack with Esc), Delete all game data.

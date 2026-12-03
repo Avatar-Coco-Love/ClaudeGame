@@ -27,7 +27,8 @@ export const BOLIDE_HUE = '#e8a468', BOLIDE_TURN = 0.8, BOLIDE_LINE_A = 0.35, BO
 // ember red (ΔE ≥ 39 under normal vision vs the Kiln fills / edges, Calx, BOLIDE_HUE; under protanopia 13 vs the Kiln rock
 // edge, so S-94b1 adds a cross-hatch and colours.cjs checks it apart by shape, D-316).
 export const TEMPER_COUNT = 6, TEMPER_GAP = 10, TEMPER_TRIES = 1000, TEMPER_INSET = 3, TEMPER_VENT = 3, TEMPER_CELLS = [4, 6];
-export const TEMPER_HEAT = 0.5, TEMPER_HP = 2.4, TEMPER_PAY = { calx: 24, shard: 20 };
+// S-94c (D-328, temperrun.mjs): TEMPER_PAY cut 24 ⬟ + 20 ◆ → 1 ⬟ + 8 ◆ (worth 20): a vein ÷ Kiln mining worth / min 1.2 / 1.1.
+export const TEMPER_HEAT = 0.5, TEMPER_HP = 2.4, TEMPER_PAY = { calx: 1, shard: 8 };
 export const TEMPER_FILL = '#3a0e04', TEMPER_EDGE = '#ff4a1c';
 // S-94b1 (D-316, temperview.js): within TEMPER_NEAR cells of a seen vein the heat arc shows ticks at the key; while the heat
 // is at the key there, each standing cell gets a TEMPER_LIT outline pulsing every TEMPER_PULSE s (steady under reduced motion).

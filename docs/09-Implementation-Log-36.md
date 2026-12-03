@@ -15,3 +15,13 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
   Android back in play reuses it; Settings has 11 rows at 320×568 (D-256), so About is one row of buttons.
 - Open for the owner: Q-067 (domain for asset links + package id), Q-068 (feedback / telemetry endpoint and account).
 - No code change; smoke run for the docs checks.
+
+## Session 267 — Build: S-94c `temperrun` gate, TEMPER_PAY cut; M26 ✅ (v1.21.208, D-328)
+- New `tools/temperrun.mjs` (Kiln pad + Relay, mid build, Kiln mine route, seen veins within 30 cells), in smoke via
+  `temper.cjs` + `gates.cjs` (~4 min on a spare core). Fails on the old pay (vein ÷ mine 15.6) and without the tool.
+- Bot fixes found on the way: a Surge heal trip mid-cut left the bot aiming at the vein from the Nexus for 60 s (now a
+  trip / death leaves the vein); picks from the Nexus after a respawn travelled 107 cells (now `DETOUR` 30); the pay sat
+  on the floor past a 1.5 s wait (now it fetches it, ≤ 5 s).
+- Observed: Drift's held worth while on veins is below the pay (Burrower bites at a parked core); Surge's above (Glitch
+  drops). Surge ÷ Drift 0.83 at 64 seeds, near the band's edge: watch it if Surge or the Burrower changes.
+- Q-068 (owner, chat): owner steps can wait; Sheets + Apps Script quotas may not scale, leaning now a Cloudflare Worker.

@@ -43,7 +43,7 @@ Split (D-316): **b1** ✅ look, lit, arc ticks, dull spark (`temperview.js`, `te
   "broken". Add a hint line (unsaved, `hint()`): near a seen vein, cold, beam on it → "Temper: keep the beam on it
   until the heat arc passes the tick" (touch and desktop alike). The ring as the key turns is the main sound cue.
 
-## S-94c — `temperrun` gate; M26 ✅
+## S-94c ✅ — `temperrun` gate; M26 ✅ (Build 267, D-328: pay cut to 1 ⬟ + 8 ◆)
 - Bot (a 256 world, the Kiln reached at a mid-late build, Heat Sinks off): hold the beam on the vein's nearest
   standing cell (it warms itself, D-318); an attempt = one climb to the key, ended by overheat or the last cell. Bands: vein worth a minute ÷ the Kiln mine route's worth a minute 0.8–1.5; Surge ÷
   Drift 0.8–1.25 at 32 seeds (90 % interval meets the band); median attempts a vein ≤ 3 (the window is learnable,
