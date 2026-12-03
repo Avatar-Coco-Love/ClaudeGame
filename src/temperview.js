@@ -3,8 +3,10 @@
 // is at the key (≥ TEMPER_HEAT) and the core is within TEMPER_NEAR cells of a seen vein, each standing cell gets a bright
 // TEMPER_LIT outline that pulses slowly (steady under reduced motion): the player sees the key turn. The heat arc (heat.js)
 // shows two ticks at the key while near a seen vein. A beam on a cold cell sparks dull grey (beam.js, as a quenched lock).
+// S-94b2 (D-321): a cold hit ticks dull (≤ 1 / 0.3 s) and holds `cold` TEMPER_COLD_HOLD s (the hint, main.js); the heat crossing
+// the key upward near a seen vein rings once (`rings`); a seen live vein is an ember cross-hatch on the map (no legend row yet, Q-066).
 import { CELL, T } from './config.js';
-import { TEMPER_HEAT, TEMPER_NEAR, TEMPER_LIT, TEMPER_PULSE } from './config-2.js';
+import { TEMPER_HEAT, TEMPER_NEAR, TEMPER_LIT, TEMPER_PULSE, TEMPER_EDGE, TEMPER_COLD_HOLD } from './config-2.js';
 
 /** Sticky: a live vein is seen once any of its cells is explored. */
 export function temperSeen(w, s) {
@@ -43,4 +45,41 @@ export function drawTempers(r, ctx, left, top, vw, vh) {
     }
   }
   ctx.restore();
+}
+
+/** S-94b2: the core's beam hit a cold temper cell this frame (beam.js): a dull tick, and the hint's window. */
+export function temperCold(g) {
+  g.tempers.cold = TEMPER_COLD_HOLD;
+  if (g.audio) g.audio.temperDull();
+}
+
+/** Once a frame (heat.js, before the heat moves): the cold window runs down; the key turning near a seen vein rings once. */
+export function temperCues(g, dt) {
+  const t = g.tempers;
+  if (!t || !t.at.size) return;
+  t.cold = Math.max(0, (t.cold || 0) - dt);
+  const hot = temperHot(g);
+  if (hot && !t.wasHot && temperNear(g)) { t.rings = (t.rings || 0) + 1; if (g.audio) g.audio.temperKey(); }
+  t.wasHot = hot;
+}
+
+/** The hint's test: beaming a cold cell of a seen vein close by. */
+export const temperHint = g => !!(g.tempers && g.tempers.cold > 0 && !temperHot(g) && temperNear(g));
+
+/** The map mark and its legend glyph: an ember square, cross-hatched (the cell's own look). */
+export function temperMark(m, x, y) {
+  m.strokeStyle = TEMPER_EDGE; m.lineWidth = 1.1;
+  m.strokeRect(x - 3, y - 3, 6, 6);
+  m.beginPath(); m.moveTo(x - 3, y - 3); m.lineTo(x + 3, y + 3); m.moveTo(x + 3, y - 3); m.lineTo(x - 3, y + 3); m.stroke();
+}
+
+/** On the map: each seen live vein at its centre. */
+export function drawTemperMarks(m, g, sc, note) {
+  if (!g.tempers) return;
+  for (const s of g.tempers.sites) {
+    if (!s.on || s.paid || !temperSeen(g.world, s)) continue;
+    const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
+    temperMark(m, x * sc, y * sc);
+    if (note) note('temper', x, y);
+  }
 }

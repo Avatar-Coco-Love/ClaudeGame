@@ -14,6 +14,7 @@ import { drawGeodeMarks } from './geode.js';
 import { drawChordMarks } from './chord.js';
 import { drawSeepMarks } from './seepview.js';
 import { drawBolideMarks } from './bolideview.js';
+import { drawTemperMarks } from './temperview.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
@@ -99,6 +100,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawChordMarks(m, g, sc, note); // S-89b: a seen live chord, a lime triad
   drawSeepMarks(m, g, sc, note); // S-91b: a seen spring a pale dot, its explored flood pale cells
   drawBolideMarks(m, g, sc, note); // S-92b: a seen live bolide, an outlined hexagon with a centre dot
+  drawTemperMarks(m, g, sc, note); // S-94b2: a seen live temper vein, an ember cross-hatched square
   drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown
   drawAnomalyMarks(m, g, sc, note); // S-37: seen sites, filled when charged, hollow while recharging
   drawRiftMark(m, g, sc); // S-57a: an open rift's pocket

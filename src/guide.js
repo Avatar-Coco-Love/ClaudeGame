@@ -3,7 +3,7 @@
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
 import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY } from './config-2.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY } from './config-2.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -65,7 +65,10 @@ export function renderGuide(body, state, keyFor, touch) {
   const bo = el('p', 'g-bolide'), bg = el('span', 'g-glyph', '⬡'); bg.style.color = BOLIDE_HUE; // S-92b: after the Seep, always
   const pay = k => `${BOLIDE_PAY.veil[k]}–${BOLIDE_PAY.deep[k]} ${RESOURCE[k].glyph}`;
   bo.append(bg, el('b', null, 'Bolide'), ` A heavy crystal sealed in the Veil and Deep. Carve to it and touch it to tow it home; it needs a road 2 wide. At the Nexus it banks ${pay('shard')} and ${pay('prism')}.`);
-  ores.append(ch, sp, bo);
+  const te = el('p', 'g-temper'), tg = el('span', 'g-glyph', '⊠'); tg.style.color = TEMPER_EDGE; // S-94b2: after the Bolide, always
+  const tp = Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${RESOURCE[k].glyph}`).join(' and ');
+  te.append(tg, el('b', null, 'Temper'), ` Ember rock in the Kiln. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick. The last cell pays ${tp}.`);
+  ores.append(ch, sp, bo, te);
   body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
 }
 

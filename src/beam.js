@@ -4,7 +4,7 @@
 import { T, BEAM_MODES, PULSE_CHARGE_S, PULSE_RANGE, PULSE_MIN, PULSE_MUL, PULSE_PIERCE, PULSE_GLITCH, PULSE_RECOVER_S,
   PULSE_FLASH_S, BEAM_GLITCH_MUL, CELL, ARC_MUL, LOCK_SPARK } from './config.js';
 import { quenched } from './lock.js';
-import { temperHot } from './temperview.js';
+import { temperHot, temperCold } from './temperview.js';
 import { UNBREAKABLE } from './world.js';
 import { facetAt, toggleFacet } from './spire.js';
 import { beamFoes } from './spitter.js';
@@ -67,6 +67,7 @@ export function castBeam(game, dt) {
   for (const { hit, rays, arc } of cells.values()) {
     const amt = dps * (arc ? ARC_MUL : 1) * dt, res = game.world.hit(hit.x, hit.y, amt);
     if (res) heatHit(game, hit.x, hit.y, amt); // S-48a: Kiln rock heats the core's beam (S-55: arcs too)
+    if (res && res.type === T.TEMPER && !temperHot(game)) temperCold(game); // S-94b2: a dull tick, the hint
     if (arc) { if (res && res.broken) game.onCellBroken(hit.x, hit.y, res.type); continue; }
     const target = { x: hit.x, y: hit.y, frac: res && !res.broken ? res.frac : 0 };
     for (const r of rays) r.target = target;
