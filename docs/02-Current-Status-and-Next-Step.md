@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-03_ · **Session counter: 261** · **Version: v1.20.202**
-**Scope (D-119, `01`):** M1–M25 ✅ (v1.0 = M5 … v1.18 = M23 Chord, v1.19 = M24 Seep, v1.20 = M25 Bolide; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`; B-141, D-307); M25 Bolide ✅ (D-300…313, `07-…-33`). M26 Temper (D-312, `07-…-35`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
+_Last updated: 2026-12-03_ · **Session counter: 262** · **Version: v1.20.203**
+**Scope (D-119, `01`):** M1–M25 ✅ (v1.0 = M5 … v1.18 = M23 Chord, v1.19 = M24 Seep, v1.20 = M25 Bolide; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`; B-141, D-307); M25 Bolide ✅ (D-300…313, `07-…-33`). M26 Temper (D-312, `07-…-35`); S-95 first (D-317, `07-…-36`). 02 ≤ 7 KB (D-199): detail in `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS, no build), Pages from `main`; `og.png` (D-044).
@@ -20,7 +20,7 @@ _Last updated: 2026-12-03_ · **Session counter: 261** · **Version: v1.20.202**
 - Shoal / Kiln (S-47a/b, S-48a/b): Undertow, brittle glass, Kiln heat, flare vents (D-144). `08`.
 - Music (S-44, D-115, `music.js`): pad by ring + Drift bell / Surge pulse (equal RMS); slider `settings.music` 50.
 - Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape 2 columns (D-118).
-- Feel (S-4), depth rings (S-8): `08-…-2`. PWA (S-38), Graphics (S-41), Keys (S-39), Large text, colour-blind (S-40): `08`.
+- Feel (S-4), depth rings (S-8): `08-…-2`. PWA, Graphics, Keys, Large text, colour-blind (S-38…41): `08`.
 - Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc / Weave (S-13, S-14, S-21, S-55 `arc.js`, D-151; Weave S-79a/b, S-85 `weave.js`, D-240 / D-242). `08`, `08-…-2`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
@@ -37,7 +37,7 @@ _Last updated: 2026-12-03_ · **Session counter: 261** · **Version: v1.20.202**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; zoom D-266 / D-267; legend S-76, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 38 (`tempers`, S-94a), old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 48 from D-310; last D-316), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-35`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 49 from D-317; last D-318), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-35`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a, S-94b1 built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -46,4 +46,4 @@ _Last updated: 2026-12-03_ · **Session counter: 261** · **Version: v1.20.202**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Design 262: play-test Temper; refine S-94b2 / c (`07-…-35`). Build 263: S-94b2.
+Build 263: S-95 place picker (`07-…-36`, D-317). Then S-94b2.

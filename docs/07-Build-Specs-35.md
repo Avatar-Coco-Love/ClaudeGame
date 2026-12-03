@@ -39,9 +39,15 @@ Split (D-316): **b1** ✅ look, lit, arc ticks, dull spark (`temperview.js`, `te
 - Sound: a dull tick on cold temper (≤ 1 / 0.3 s, ≤ the chord note's level), a bright ring as the key turns (once per
   crossing 0.5 upward), the deposit chime at the pay. `audio.cjs` ceilings. Toast "Temper broken +n ⬟ +n ◆".
 - Checks: draw (lit only hot + near), tick on the arc only near a seen vein, map / legend / Guide rows, audio levels.
+- Design 262 (D-318): beaming the vein itself opens it (a cold hit heats, D-315), so the cold first ~4 s reads as
+  "broken". Add a hint line (unsaved, `hint()`): near a seen vein, cold, beam on it → "Temper: keep the beam on it
+  until the heat arc passes the tick" (touch and desktop alike). The ring as the key turns is the main sound cue.
 
 ## S-94c — `temperrun` gate; M26 ✅
-- Bot (a 256 world, the Kiln reached at a mid-late build, Heat Sinks off): mine Kiln rock beside a vein until heat
-  ≥ 0.6, then cut the vein; repeat. Bands: vein worth a minute ÷ the Kiln mine route's worth a minute 0.8–1.5; Surge ÷
+- Bot (a 256 world, the Kiln reached at a mid-late build, Heat Sinks off): hold the beam on the vein's nearest
+  standing cell (it warms itself, D-318); an attempt = one climb to the key, ended by overheat or the last cell. Bands: vein worth a minute ÷ the Kiln mine route's worth a minute 0.8–1.5; Surge ÷
   Drift 0.8–1.25 at 32 seeds (90 % interval meets the band); median attempts a vein ≤ 3 (the window is learnable,
   not a wall). Tune order: `TEMPER_HP`, then `TEMPER_HEAT`, then `TEMPER_PAY`. Then M26 ✅, VERSION minor + 1 (v1.21).
+- Design 262 probe (node, all upgrades at one level, parked 1.5 cells off, 4 seeds × 3 veins): key at 4.0 s from cold;
+  level 2: 11 / 12 cleared, median 13.6 s, 1 overheat a vein; level 4: 12 / 12, 11.6 s, 0–1; level 0: 4 / 12 in 60 s
+  (a base build in the Kiln is not the target). Band added: a mid build clears a vein in ≤ 20 s median.

@@ -1,0 +1,25 @@
+# 06 — Decisions log, part 49
+
+Continues `06-Decisions-48.md` (part 48 neared the 8 KB cap at D-316; same rules: supersede, never edit; list rejected
+alternatives). D-317 on.
+
+## D-317 — Owner ask: the Craft tab chooses what B / ✦ places; the HUD shows every carried kind (Design 262, S-95)
+- Owner: "How do I place a relay? I don't see them anymore." Play-test: with a Relay and Beacons carried and a Beacon
+  crafted last, the HUD shows only ✦ and B places Beacons until none are left; the Relay is on no HUD element, while
+  the Craft tab tells the player to tap ⊕. Placed Relays do not vanish (B inside the ring picks one up, D-092; a lair
+  refunds only on an old save). The fix is choice + feedback: a "Place this next" toggle on carried Craft rows (sets
+  `craft.last`, already saved), a dim strip of the other carried glyphs under the place button, the Relay row naming
+  the 24-cell rule, Beacon / Relay Guide cards. S-95 goes before S-94b2 (owner asks first, as S-93 before M25).
+- Rejected: a cycle key (new input; touch needs a second button in a full corner, D-235); long-press to cycle
+  (hidden, the same discoverability fault); auto-choosing the Relay at full cargo (guesses intent); a radial menu
+  (a new UI system for 6 items); only a toast on craft (gone in 1.4 s, the HUD would still hide the Relay).
+
+## D-318 — Temper after the Design 262 play-test: no rule change; teach the warm-up, the bot beams the vein
+- Probe (node, 4 seeds × 3 veins): from cold the beam on the vein reaches the key in 4.0 s; a mid build (all level 2)
+  clears 11 / 12 veins, median 13.6 s, about one overheat a vein; level 4 11.6 s. The window is learnable, not a wall.
+- The cold 4 s reads as "my beam is broken": S-94b2 adds an unsaved hint line near a seen vein while cold and beaming
+  it ("keep the beam on it until the heat arc passes the tick"). S-94c's bot holds the beam on the vein (it warms
+  itself, D-315) instead of warming on rock beside it; an attempt = one climb to the key. New band: a mid build's
+  median clear ≤ 20 s. Numbers unchanged; S-94c tunes `TEMPER_HP` first if a band misses.
+- Rejected: lowering `TEMPER_HEAT` now (the gate decides, D-312's tune order); a toast instead of a hint (a toast
+  would repeat on each vein or need a saved flag); warming on rock in the bot (the player does not need to).
