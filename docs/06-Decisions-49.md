@@ -23,3 +23,11 @@ alternatives). D-317 on.
   median clear ≤ 20 s. Numbers unchanged; S-94c tunes `TEMPER_HP` first if a band misses.
 - Rejected: lowering `TEMPER_HEAT` now (the gate decides, D-312's tune order); a toast instead of a hint (a toast
   would repeat on each vein or need a saved flag); warming on rock in the bot (the player does not need to).
+
+## D-319 — S-95 as built: the strip is a read inside the button; Guide cards light on "affordable now" (Build 263)
+- The other carried glyphs sit in a 10 px strip absolutely inside the place button's own box, so no HUD layout or
+  `hudzone` box moves; it empties while the button is a pick-up (one meaning at a time). The toggle is a button under
+  the row's value line, 44 px tall on touch (D-050). The Guide's Beacon / Relay cards light when the bank meets the
+  price or anything was ever placed: no saved "first affordable" flag (no save change, as the spec said).
+- Rejected: the strip as a sibling below the button (moves the touch grid row, D-235); a saved "ever affordable" flag
+  (a save bump for a Guide dim state); hiding "Places next" on the only carried row (the label is the confirmation).

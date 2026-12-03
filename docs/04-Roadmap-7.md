@@ -21,7 +21,7 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
   bolides, a bolide as a world cell, mirror cells.
 
 ## Owner ask, ahead of S-94b2 — choose what B places (D-317, `07-Build-Specs-36.md`; patch version, no milestone)
-- **S-95** place picker: a "Place this next" toggle on carried Craft rows, the other carried glyphs under the place
+- **S-95** ✅ (v1.20.204, D-319) place picker: a "Place this next" toggle on carried Craft rows, the other carried glyphs under the place
   button, the Relay row names the 24-cell rule, Beacon / Relay Guide cards (`placepick.cjs`).
 - Cut (D-317): a cycle key, long-press cycling, auto-picking the Relay, a radial menu.
 

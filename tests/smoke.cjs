@@ -134,6 +134,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./weave.cjs').nodeChecks(check).catch(e => check('S-79a weave checks ran', false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
+  await require('./placepick.cjs').nodeChecks(check).catch(e => check('S-95 place picker checks ran', false, e.message));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   times.push(['(node phase)', Date.now() - t0]);
   const tb = Date.now();
@@ -403,6 +404,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('audit39', () => audit39.browserChecks(browser, url, check, errors));
     await T('audit84', () => require('./audit84.cjs').browserChecks(browser, url, check, errors));
     await T('craft', () => craft.browserChecks(browser, url, check, errors, plantSaveAndReload));
+    await T('placepick', () => require('./placepick.cjs').browserChecks(browser, url, check, errors, process.env.PLACEPICK_SHOT).catch(e => check('S-95 place picker browser checks ran', false, e.message)));
     await T('relay', () => relay.browserChecks(browser, url, check, errors, plantSaveAndReload, process.env.RELAY_SHOT));
     await T('glow', () => glow.browserChecks(browser, url, check, errors));
     await T('pwa', () => pwa.browserChecks(browser, url, check, errors));

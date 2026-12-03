@@ -1,5 +1,5 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
-import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS } from './config.js';
+import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS } from './config.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -8,7 +8,7 @@ import { burrowerRumble } from './burrower.js';
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
 import { unlockedModes } from './beam.js';
-import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, relayAt, PLACE_GLYPH } from './craft.js';
+import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, relayAt, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
 import { sinksOn, canCraftSink, craftSink, sinkAt } from './heatsink.js';
 import { canCraftWard, craftWard, wardAt } from './ward.js';
 import { decoyAt } from './decoy.js';
@@ -224,6 +224,7 @@ function updateHud() {
     $('beacon-btn').classList.toggle('hidden', g.craft.beacon + g.craft.relay + g.craft.sink + g.craft.ward + g.craft.decoy + g.craft.geode < 1 && !lift);
     $('place-glyph').textContent = PLACE_GLYPH[lift || pk];
     $('beacon-count').textContent = lift ? '↑' : g.craft[pk];
+    $('place-more').textContent = lift ? '' : otherCarried(g).map(k => PLACE_GLYPH[k]).join(''); // S-95: the other carried kinds, a read
     const why = !lift && pk === 'sink' ? placeRefusal(g, 'sink') : null, off = why === 'kiln'; // S-51: greyed out off Kiln floor, with the reason
     $('beacon-btn').classList.toggle('off', off);
     const lbl = lift ? `Pick up this ${PLACE_NAME[lift]}` : off ? `${pn}: ${placeToast('sink', 'kiln')}` : `Place a ${pn}`;
@@ -321,8 +322,10 @@ function craftRow(id, desc, stock, cost, can, craftIt) {
   row.className = 'upgrade'; row.dataset.id = id;
   row.innerHTML = `
     <div class="u-main"><div class="u-name">${PLACE_NAME[id]}</div><div class="u-desc">${desc} ${input.usingTouch ? `Tap ${PLACE_GLYPH[id]}` : `Press ${keys.K('place')}`} out in the caves</div>
-      <div class="u-val">Carried <b>${g.craft[id]}/${stock}</b> · Placed ${list.length}/${PLACE_MAX[id]}</div></div>
+      <div class="u-val">Carried <b>${g.craft[id]}/${stock}</b> · Placed ${list.length}/${PLACE_MAX[id]}</div>
+      ${g.craft[id] > 0 ? `<button class="pick${placeKind(g) === id ? ' on' : ''}">${placeKind(g) === id ? 'Places next' : 'Place this next'}</button>` : ''}</div>
     <button class="buy" ${can(g) ? '' : 'disabled'}>${costHtml(cost)}</button>`;
+  row.querySelector('.pick')?.addEventListener('click', () => { if (pickPlace(g, id)) { renderPanel(); persist(); } }); // S-95 (D-317)
   row.querySelector('.buy').addEventListener('click', () => {
     if (!craftIt(g)) return;
     renderPanel(); persist();
@@ -397,7 +400,7 @@ function renderPanel() {
   list.innerHTML = '';
   if (panelTab === 'craft') {
     list.appendChild(craftRow('beacon', `Placed light: brightens ${BEACON_LIGHT} px for good and marks the map.`, BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
-    list.appendChild(craftRow('relay', 'Banks your cargo where it stands, like the Nexus ring. No healing.', RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
+    list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
     list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
     list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a

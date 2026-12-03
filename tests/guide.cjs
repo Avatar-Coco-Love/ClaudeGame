@@ -54,20 +54,23 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
-  check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));
+  check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));
   check('S-81 Guide: keys shown on desktop (map N, scan F, Core Matrix E)', a.keys.map === 'N' && a.keys.scan === 'F' && a.keys.matrix === 'E', JSON.stringify(a.keys));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   const b = await read(pg);
   check('S-81 Guide: Escape closes, focus returns to the Guide button', !b.open && b.focus === 'guide-btn', JSON.stringify(b));
   // From ≡ in play, with a rebind and some unlocks.
   await newWorld(pg); await pg.waitForTimeout(300);
-  await pg.evaluate(() => { const L = window.__lumen, g = L.game; g.research.scanner = true; g.research.pulse = true; g.stats.lumen = 1; L.settings.keys.scan = 'KeyG'; });
+  await pg.evaluate(() => { const L = window.__lumen, g = L.game; g.research.scanner = true; g.research.pulse = true; g.stats.lumen = 1; g.bank.prism = 12; g.bank.shard = 40; L.settings.keys.scan = 'KeyG'; });
   await pg.click('#menu-btn'); await pg.waitForTimeout(150);
   await pg.click('#guide-btn'); await pg.waitForTimeout(100);
   const c = await read(pg);
   check('S-81 Guide opens from ≡: unlocked buttons lit, a rebind shows (scan G), ● once held',
     c.open && !c.locked.includes('scan') && !c.locked.includes('beamMode') && c.locked.includes('echo') && c.keys.scan === 'G' && c.ores.includes('lumen'), JSON.stringify(c));
-  check('S-88b Guide: the Geode card lights once ● is held', c.craft.join() === 'geode:lit', JSON.stringify(c.craft));
+  check('S-88b / S-95 Guide: the Geode card lights once ● is held; Beacon / Relay once affordable', c.craft.join() === 'beacon:lit,relay:lit,geode:lit', JSON.stringify(c.craft));
+  const pick = await pg.evaluate(() => ['beacon', 'relay'].map(id => document.querySelector(`#guide [data-card="${id}"] small`).textContent));
+  check('S-95 Guide: the Beacon and Relay lines end "pick which one B places in the Craft tab." (the bound key); the Relay names 24 cells',
+    pick.every(t => t.endsWith('pick which one B places in the Craft tab.')) && /≥ 24 cells from the Nexus/.test(pick[1]), JSON.stringify(pick));
   await pg.click('#guide-close'); await pg.waitForTimeout(100);
   check('S-81 Guide: ✕ closes', !(await read(pg)).open);
   await pg.close();

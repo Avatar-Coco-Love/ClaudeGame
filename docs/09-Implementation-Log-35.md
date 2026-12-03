@@ -62,3 +62,14 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   clears 11 / 12, median 13.6 s, ~1 overheat; level 4 11.6 s; level 0 4 / 12 in 60 s. No rule change; S-94b2 gets a
   warm-up hint, S-94c's bot beams the vein, band mid build ≤ 20 s (D-318). Order: S-95 (263), audit 264, S-94b2.
 - Decisions part 49 started (48 at 7.8 KB). Q-065 (a desktop cycle key) open, leaning no.
+
+## Session 263 — Build: S-95 place picker (v1.20.204, D-319)
+- Craft tab: carried rows get "Places next" / "Place this next" (`pickPlace` sets `craft.last`); place button gets a
+  dim strip of the other carried glyphs (`otherCarried`); Relay row names ≥ 24 cells (`RELAY_MIN_D`); Guide Craft cards
+  Beacon ✦ / Relay ⊕ ending "pick which one B places in the Craft tab." (touch: ✦).
+- `placepick.cjs` (node + browser, smoke): Relay then Beacon → ✦ with ⊕ strip; pick Relay → ⊕ with ✦; B 30 cells out
+  places a Relay; touch 390×844 strip 10 px inside the button box. `guide.cjs` / `hudzone.cjs` (now carries a Relay too)
+  extended. Fails on v1.20.203 (no `#place-more`, no `.pick`). Screenshots: 390×844 HUD (✦2, ⊕ under it; at 10 px the
+  font draws ⊕ like "(+)", still readable) and the Craft tab (toggle rows). Container restarted mid-session; no loss.
+- Smoke: run 1 963 / 965 (S-38, S-29: VERSION bumped mid-run), run 2 964 / 965: B-143 `bigworld` 256 new-Game
+  budget 156 ms median under load (run 1 and alone: 92 ms pass). Timing flake, not this change; audit 264 checks it.

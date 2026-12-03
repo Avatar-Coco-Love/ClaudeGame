@@ -61,3 +61,6 @@ per system; update it here when the system changes). Started in Design 208 for `
   `notify('temper')`. Saved `tempers` (cells left, 0 paid), `temperSkip` (37 → 38). Tools: `clearTempers`.
   S-94b1 (D-316, `temperview.js`): cross-hatch (terrain pass 2); ≤ `TEMPER_NEAR` 6 cells of a seen vein the heat arc ticks at
   3 / 9 o'clock and, heat ≥ 0.5, standing cells get a `TEMPER_LIT` outline (pulse 1.6 s, steady reduced); cold spark grey.
+- S-95 place picker (D-317 / D-319, `craft.js` `otherCarried` / `pickPlace`): a carried Craft row's "Place this next" sets
+  `craft.last` (crafting / pick-up still do); `#place-more` on the place button lists the other carried glyphs (10 px, none
+  while it is a pick-up). Guide Craft cards Beacon / Relay lit once affordable or once anything was placed.

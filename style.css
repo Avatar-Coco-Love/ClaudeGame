@@ -98,6 +98,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: calc(20px * var(--ts)); box-shadow: 0 0 14px rgba(226,208,255,.25); transition: opacity .2s; } /* S-63 Lens: call a rift */
 #call-btn.cooling { opacity: .35; box-shadow: none; }
 @media (pointer: coarse) { #echo-btn, #call-btn { min-width: 44px; width: 44px; padding: 0; } } /* phones: glyph-only, the chip names the order */
+#beacon-btn { position: relative; } /* S-95: holds the strip (landscape phones set absolute later, also a containing block) */
+#place-more { position: absolute; left: 0; right: 0; bottom: 1px; font-size: 10px; line-height: 10px; opacity: .55; letter-spacing: 1px;
+  pointer-events: none; text-align: center; white-space: nowrap; overflow: hidden; } /* S-95 (D-317): the other carried kinds, a read */
+#place-more:empty { display: none; }
 #beacon-count { font-size: calc(14px * var(--ts)); font-weight: 700; margin-left: 5px; font-variant-numeric: tabular-nums; }
 .feats { padding: 10px 0 2px; border-top: 1px solid rgba(90,120,255,.15); }
 .feats h3 { margin: 0 0 6px; font-size: calc(13px * var(--ts)); font-weight: 600; color: var(--dim); letter-spacing: .04em; }
@@ -132,6 +136,10 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .u-main { flex: 1; min-width: 0; }
 .u-name { font-weight: 600; } .u-desc { font-size: calc(12px * var(--ts)); color: var(--dim); }
 .u-val { font-size: calc(12px * var(--ts)); margin-top: 2px; font-variant-numeric: tabular-nums; } .u-val b { color: var(--cyan); }
+.u-main .pick { display: block; margin-top: 5px; min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(46,242,255,.35);
+  background: transparent; color: var(--muted, #9fb4c8); font: inherit; font-size: calc(12px * var(--ts)); cursor: pointer; } /* S-95 (D-317) */
+.u-main .pick.on { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 8px rgba(46,242,255,.3); cursor: default; }
+@media (pointer: coarse) { .u-main .pick { min-height: 44px; } }
 .pips { display: flex; gap: 3px; margin-top: 5px; }
 .pips i { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); }
 .pips i.on { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
@@ -318,7 +326,7 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
   #upgrade-list { margin-top: 4px; }
   .upgrade { padding: 6px 0; }
   .u-main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
-  .u-name { order: 0; } .u-val { order: 1; margin-top: 0; } .u-desc { order: 2; flex-basis: 100%; } .u-main .pips { order: 3; flex-basis: 100%; margin-top: 3px; }
+  .u-name { order: 0; } .u-val { order: 1; margin-top: 0; } .u-desc { order: 2; flex-basis: 100%; } .u-main .pips { order: 3; flex-basis: 100%; margin-top: 3px; } .u-main .pick { order: 4; }
   #settings .sheet { width: min(680px, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-content: start; }
   #settings .sheet > header, #settings .sheet > #keys-view, #settings .sheet > :not(.set-row) { grid-column: 1 / -1; }
   #settings header { margin-bottom: 4px; }
