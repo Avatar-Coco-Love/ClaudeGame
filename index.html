@@ -105,7 +105,7 @@
         <div id="keys-list"></div>
         <div class="keys-foot"><small>Arrows, Esc and Enter stay fixed.</small><button id="keys-reset">Reset keys</button><button id="keys-back">Back</button></div>
       </div>
-      <div class="set-row" id="about-row"><span>About<small id="about-version"></small></span><button id="history-open">Version history</button></div> <!-- S-96a -->
+      <div class="set-row" id="about-row"><span>About <small id="about-version"></small></span><div class="about-btns"><button id="history-open">Version history</button><button id="feedback-open">Feedback</button></div></div> <!-- S-96a; S-96b (D-335): a block, buttons wrap -->
     </div>
   </div>
 
@@ -123,6 +123,26 @@
       <div id="history-body"></div>
       <p id="history-note"></p>
       <button id="history-more" class="hidden">Older versions</button>
+    </div>
+  </div>
+
+  <div id="feedback" class="hidden" role="dialog" aria-modal="true" aria-labelledby="feedback-title"> <!-- S-96b (D-325): feedbackui.js -->
+    <div class="sheet">
+      <header><h2 id="feedback-title">Feedback</h2><button id="feedback-close" aria-label="Close">✕</button></header>
+      <div class="fb-chips" id="fb-kinds" role="group" aria-label="Kind"></div>
+      <label class="fb-field" for="fb-text">What happened?</label>
+      <textarea id="fb-text" rows="4"></textarea><small id="fb-count" class="fb-sub"></small>
+      <div id="fb-bug" class="hidden">
+        <label class="fb-field" for="fb-expect">What did you expect?</label><input id="fb-expect" maxlength="300">
+        <span class="fb-field">Can you make it happen again?</span><div class="fb-chips" id="fb-again"></div>
+      </div>
+      <span class="fb-field">How's the game feeling? <small>optional</small></span><div class="fb-chips" id="fb-feel"></div>
+      <div class="fb-details"><label><input type="checkbox" id="fb-incl" checked> Include game details</label><button id="fb-show" aria-expanded="false">Show</button></div>
+      <pre id="fb-detail-text" class="hidden"></pre>
+      <button id="fb-send">Open GitHub issue</button>
+      <small class="fb-sub">Public on GitHub; needs a free account.</small>
+      <div class="fb-alt"><button id="fb-copy">Copy text</button><a id="fb-email" class="hidden" role="button">Email</a></div>
+      <p id="fb-status" role="status"></p>
     </div>
   </div>
 

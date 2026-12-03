@@ -69,3 +69,13 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
   the 16 px backdrop edge); "v1.20 — M25 Bolide" heads Temper's slices. Both folded into S-96b (D-335).
 - About row measured 254 px inside: Feedback / Privacy can't share the line, so S-96b makes About a button block.
 - No open `feedback` issues (none can exist yet). No code change; S-96c…g unchanged.
+
+## Session 273 — Build: S-96b Feedback (v1.21.214, D-336)
+- `errlog.js` (imported first), `feedback.js` (pure: title / body / `issueUrl` ≤ 7000, `detailLines`, frame median),
+  `feedbackui.js` (`#feedback` form, draft `lumencore.feedbackDraft`, Show, Open issue / Copy / Email when set).
+  About is a wrapping button block; Guide ends with a Feedback card; `#history` / `#feedback` headers sticky (D-335).
+- B-145: a `<textarea>` keystroke reached the game's keys (M muted, Space blocked); `input.js` now skips textareas
+  like inputs. `feedback.cjs` (node + browser, 21 checks); removing the sticky rule fails 3 of them.
+- Observed at 320×568 touch: About buttons 44 px inside the sheet; history scrolled 3426 px keeps ✕ on top; the form
+  fits 320×300 with the keyboard up. Full smoke caught About's block pushing a Settings row below 568×320 /
+  667×375: there the label hides, buttons share one cell (D-336). One shot checked (Bug picked: kinds wrap 3 + 2, Bug fields under the text).

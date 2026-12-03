@@ -35,3 +35,6 @@ export const TEMPER_FILL = '#3a0e04', TEMPER_EDGE = '#ff4a1c';
 export const TEMPER_NEAR = 6, TEMPER_LIT = '#ffc080', TEMPER_PULSE = 1.6;
 // S-94b2 (D-321): a cold hit keeps the hint up TEMPER_COLD_HOLD s after the beam leaves the vein.
 export const TEMPER_COLD_HOLD = 0.4;
+// S-96b (D-325): Feedback opens a prefilled GitHub issue (no backend). The URL stays ≤ FEEDBACK_URL_MAX chars; the text
+// box holds FEEDBACK_TEXT_MAX. FEEDBACK_EMAIL '' hides the Email button until Q-068 names an address.
+export const FEEDBACK_REPO = 'avatar-coco-love/ClaudeGame', FEEDBACK_URL_MAX = 7000, FEEDBACK_TEXT_MAX = 2000, FEEDBACK_EMAIL = '';

@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-03_ · **Session counter: 272** · **Version: v1.21.213**
+_Last updated: 2026-12-03_ · **Session counter: 273** · **Version: v1.21.214**
 **Scope (D-119, `01`):** M1–M26 ✅ (v1.0 = M5 … v1.19 = M24 Seep, v1.20 = M25 Bolide, v1.21 = M26 Temper; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Grow: S-93a / b ✅ (D-304…307). M25 ✅ (D-300…313), M26 ✅ (D-312…328). M27 Store (owner, D-322…327, `07-…-37/38`, owner steps `11`).
 
 ## What's real right now
@@ -16,7 +16,7 @@ _Last updated: 2026-12-03_ · **Session counter: 272** · **Version: v1.21.213**
 - Modes: Drift (calm) and Surge (Glitches that chase you, contact damage, cargo scatters where you fall and can be recovered, the Nexus repels Glitches and heals you).
   A Glitch stuck 6 s fades out (D-017); kills drop a Prism half the time (D-018).
 - Ring foes, events and bosses (detail: `08-…-2`): Spitters (S-32), Rift (S-57), Locks (S-58/59), Crucible (S-60), Gyre (S-61), Burrower (S-53), Motes (S-54); M17 hunters (`game.hunters`: Tracer, Pincer pair, Feint; detail `08-…-3`).
-- Weather (S-33), Anomalies (S-35…37), Echo (S-42/43, `echo.js`; S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js`; S-71 gate `echobot --orders` in smoke, D-187 / D-189): `08-…-2`.
+- Weather (S-33), Anomalies (S-35…37), Echo (S-42/43, `echo.js`; S-69…71, `echolevels.js`, gate `echobot --orders`): `08-…-2`.
 - Shoal / Kiln (S-47a/b, S-48a/b): Undertow, brittle glass, Kiln heat, flare vents (D-144). `08`.
 - Music (S-44, D-115, `music.js`): pad by ring + Drift bell / Surge pulse (equal RMS); slider `settings.music` 50.
 - Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape 2 columns (D-118).
@@ -28,10 +28,11 @@ _Last updated: 2026-12-03_ · **Session counter: 272** · **Version: v1.21.213**
 - Bolides (S-92a/b, `bolide.js`): towed home by 2-wide roads, 2×2 turns (D-311); gate `bolidrun` (D-313). `08-…-3`.
 - Temper (S-94a…d, `temper.js`): 6 Kiln veins, cut at heat ≥ 0.5, map legend row (D-329); gate `temperrun` (D-328; ≥ 10 veins a mode, D-333). `08-…-3`.
 - Seeps (S-91a…c, `seep.js`): 6 sealed springs; a carve wakes a 40-cell flood (ore beside +2). `08-…-3`.
-- Chords (S-89a…c, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites of 3–4 `T.CHORD` cells; all broken in 4 s pays, else rock; pulse, blink, notes, map triad: `08-…-3`.
+- Chords (S-89a…c, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites, all broken in 4 s pays: `08-…-3`.
 - Gel (S-87, `gel.js`), Geode (S-88, `geode.js`): `08-…-3`.
 - Vaults (S-9), Spires (S-19/S-27/S-20/S-28: found, fed, facet puzzle), Wake (S-23/S-31), Ending (S-24), New Cycle (S-29). Detail: `08`.
 - Version history (S-96a, D-334, `history.js`): Settings → About; reads `docs/05` + archive, "New" since `seenVersion`.
+- Feedback (S-96b, D-336, `feedbackui.js`): About / Guide's last card → GitHub issue or Copy, details opt-out: `08-…-3`.
 - HUD card top-left (S-83, D-255, `hudcard.js`): bank | Cargo / Hull rings, "+n", fades 4 s after a change unless pinned (Settings → Always show HUD).
 - Guide (S-81, D-263, `guide.js`): title, beside Settings; a card per HUD button, dim until unlocked.
 - Settings → Faceted rock (S-84, D-256): `settings.facets`, `renderer.facetsOn()` (off on Low too); 11 rows fit 320×568.
@@ -40,11 +41,11 @@ _Last updated: 2026-12-03_ · **Session counter: 272** · **Version: v1.21.213**
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 38 (`tempers`, S-94a), old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
 - History: `05`, `06` (part 51 from D-329; last D-335), `03` (Q-xxx), `08`…`08-…-3` system detail, `09` (tail `09-…-36`). "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a / b built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160; `pack`, audit 159).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 273: S-96b Feedback (`07-…-37`, with D-335).
+Audit 274 (CLAUDE.md); its fixes first, then S-96c Privacy (`07-…-37`) in Build 275.

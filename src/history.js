@@ -34,7 +34,8 @@ export function cmpVersion(a, b) {
 }
 
 export const minorOf = v => v.split('.').slice(0, 2).join('.');
-export const minorTitle = m => 'v' + m + (MINOR_NAMES[m] ? ' — ' + MINOR_NAMES[m] : '');
+// D-335: a minor counts milestones shipped (D-046), so its heading says the milestone is done, not that its slices are in it.
+export const minorTitle = m => 'v' + m + (MINOR_NAMES[m] ? ' · ' + MINOR_NAMES[m] + ' done' : '');
 
 export function setupHistory({ settings, save }) {
   const $ = id => document.getElementById(id);

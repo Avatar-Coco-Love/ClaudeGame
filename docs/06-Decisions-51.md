@@ -65,3 +65,15 @@ edit; list rejected alternatives). D-329 on.
   "v1.20 · M25 Bolide done". Built inside S-96b (same files), not its own PR (D-139).
 - Rejected: a sticky footer with ✕ (eats the 320×300 keyboard view); splitting History into tabs per minor (more
   taps for the common "what's new" look); renumbering minors to the milestone in progress (breaks D-046 / D-105).
+
+## D-336 — Feedback build details: status in the sheet, Guide card last, a text over the cap still sends (session 273, S-96b)
+- "Copied" / "Thanks" show as a status line inside the Feedback sheet, not a toast: the toast sits under the dialog's
+  backdrop on the title. The Guide's Feedback card is the last section (its own heading), a button, not a HUD card.
+- The URL trims errors (oldest first), then detail lines from the end, never the text. Non-ASCII text can still pass
+  7000 chars encoded (9 per CJK char): the URL is sent as is and Copy stays the fallback.
+- Game details are a snapshot when shown / sent (`detailLines`), deaths count this page load; the frame median uses
+  played frames only (the Quality sampler's frames). Typing in a `<textarea>` never reaches the game's keys (`input.js`).
+- Short landscape touch (≤ 480 px tall): About's label hides and its two buttons share one grid cell, so Settings'
+  10 rows still fit 568×320 (`touch.cjs`); the version stays on the title.
+- Rejected: trimming the player's text to fit (D-325 says never); a toast raised above every dialog (one more z-layer
+  rule for two lines); a mailto fallback without `FEEDBACK_EMAIL` (no address to send to until Q-068).

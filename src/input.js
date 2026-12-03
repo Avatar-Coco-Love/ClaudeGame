@@ -21,7 +21,7 @@ export class Input {
     this.bindings = defaultKeys();
     this.capture = null; // Settings "press a key": takes the next keydown's code instead of the game
     addEventListener('keydown', e => {
-      if (e.target instanceof HTMLInputElement) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return; // S-96b: typing feedback is not play
       const code = eventCode(e);
       if (this.capture) { e.preventDefault(); e.stopImmediatePropagation(); const f = this.capture; this.capture = null; f(code); return; }
       if (!this.keys.has(code)) {

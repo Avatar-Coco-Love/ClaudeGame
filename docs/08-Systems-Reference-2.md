@@ -74,3 +74,5 @@ S-65 (D-179, `nexusview.js`): one unblurred hexagon per structure built, the Len
 S-79a (D-237 / D-240, `weave.js`): held fire in Weave lays `T.WOVEN` on the open cell before the ray's first hit (or its end)
 every `WEAVE_LAY_S`; refusals (no cell, a body, the Nexus ring + 1, a vault / Spire / lair, no ◆ carried) tick and hint once
 per hold. Woven: solid, any beam hit opens it (no yield, not mined, `broken` bit kept), opens at 45 s, ≤ 24; drawn per frame.
+- Echo minds (from 02): S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js`; S-71 gate
+  `echobot --orders` in smoke, D-187 / D-189.
