@@ -55,3 +55,16 @@ edit; list rejected alternatives). D-322 on.
   to `main` by a merge PR once smoke passes and no B-xxx from the last five sessions is open.
 - Rejected: a channel now (a lag and a second branch before anyone needs it); feature flags (code paths that rot); a
   second Pages repo for beta (two deploy flows to keep in step).
+
+## D-328 — S-94c as built: `temperrun` gate, TEMPER_PAY cut to 1 ⬟ + 8 ◆; M26 ✅ (Build 267)
+- Bot: biomefoe's Kiln start (a pad mid-Kiln, a Relay), the mid build, hunters / Burrower / weather on, mines Kiln ore;
+  takes a seen vein within `DETOUR` 30 cells, hull ≥ 75 %, cargo room for the pay; parks beside it, holds the beam on the
+  standing cell nearest its aim, then fetches the pay. A heal trip or death leaves the vein (time ends there, picked up
+  again later): one trip in a 15 s vein swung Surge ÷ Drift to 0.69 at 64 seeds; with it 0.83–0.94.
+- Measured at the old pay (24 ⬟ + 20 ◆, worth 308): vein ÷ Kiln mine worth / min 15.6 (Drift). TEMPER_HP / HEAT cannot
+  close a 15× gap inside the attempts ≤ 3 and clear ≤ 20 s bands (med 2, 10 s), so both stay; the pay is cut to worth 20
+  (≈ a Calx cell + a crystal cluster). 32 seeds: 1.22 / 1.07, Surge ÷ Drift 0.91, attempts 2, clear 9.8 s; 64: 1.25 / 0.97, 0.83.
+- Seen, not gated: held worth (bank + cargo) while on a vein runs below the pay in Drift (Burrower bites at a parked
+  core) and above it in Surge (Glitch drops). Design 268 looks at it with Q-064.
+- Rejected: counting held worth as the vein's worth (fails both bands at any pay: no pay meets them); a bigger pay with
+  a longer cut (a wall); counting a heal trip as vein time (a coin flip of the gate).

@@ -54,7 +54,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-92b Guide: a Bolide row after the Seep row (sealed, carve to it, tow it home on a 2-wide road, pays at the Nexus)',
     !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-94b2 Guide: a Temper row after the Bolide row (Kiln, cuts only hot, keep the beam on it to the tick, the last cell pays)',
-    !!a.temper && a.temper.after && /^⊠Temper Ember rock in the Kiln\. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick\. The last cell pays 24 ⬟ and 20 ◆\.$/.test(a.temper.text), JSON.stringify(a.temper));
+    !!a.temper && a.temper.after && /^⊠Temper Ember rock in the Kiln\. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick\. The last cell pays 1 ⬟ and 8 ◆\.$/.test(a.temper.text), JSON.stringify(a.temper));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));

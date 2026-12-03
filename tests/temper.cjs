@@ -3,6 +3,7 @@
 // from vaults / Spires / Anomalies / lairs / bolides / each other, ≥ 3 cells from a vent. The rule: cold (heat < 0.5) the beam
 // does nothing but heat; hot it cuts; an overheat drops below the key. Pay once at the last cell (Drift = Surge), nothing before.
 // Save round trip; an old save skips a seen vein (temperSkip); a grown world gets veins outside the old square.
+// S-94c: the gate line (temperrun.mjs).
 // Usage: node tests/temper.cjs
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -112,6 +113,15 @@ async function nodeChecks(check) {
     const grown = big.world.frame === 160 && big.tempers.sites.length === TEMPER_COUNT && big.tempers.sites.every(q => q.on && q.cells.every(c => !inSq(c) && big.world.cells[c] === T.TEMPER));
     check('S-94a temper: save round trip (cells cut stay cut, a paid vein stays paid, tempers [cells left]); an old save skips a seen vein (temperSkip, cells as generated), the rest stamped; a grown world gets 6 veins outside the old square',
       round && J(up.temperSkip) === '[2]' && asGen && rest && grown, J({ round, skip: up.temperSkip, asGen, rest, grown, left: sv.tempers }));
+  }
+
+  // S-94c (D-328): the Temper gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build from a Kiln pad.
+  {
+    const out = await require('./gates.cjs').run('temperrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-94c Temper gate: vein ÷ Kiln mine worth/min in 0.8–1.5 each mode, Surge / Drift vein worth/min in 0.8–1.25 (90 % interval meets it), median attempts a vein ≤ 3, median clear ≤ 20 s, veins cleared in both modes (temperrun.mjs, 32 seeds × 20 min)',
+      /gate: temper PASS \(S-94c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; worth the trip in both modes ok; attempts a vein med [\d.]+ \(≤ 3\) ok; clear med [\d.]+ s \(≤ 20\) ok; veins cleared in both modes ok$/.test(band) &&
+      rows.every(r => /vein \/ mine [\d.]+ \(0\.8–1\.5\) ok, .* cleared [1-9]\d*/.test(r)), band.slice(0, 300));
   }
 }
 

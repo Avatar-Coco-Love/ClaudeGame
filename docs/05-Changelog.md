@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.208 — 2026-12-03
+- The Temper milestone is complete. A Temper vein now pays 1 ⬟ and 8 ◆ (was 24 ⬟ and 20 ◆): for the time it takes, about
+  the rate of Kiln mining, so a vein is a good detour, not a jackpot. Cutting one is unchanged, the same in Drift and Surge.
+
 ## v1.20.207 — 2026-12-03
 - No change in play yet: a plan for the Google Play Store. Coming after the Temper milestone: a Version History screen
   in Settings, an in-game feedback form, a privacy page, the Android back button closing panels, optional anonymous
