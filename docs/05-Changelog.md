@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.218 — 2026-12-03
+- No change on screen: a design pass over the back button and Settings → About on phones, and the plan for the
+  store listing pictures and text.
+
 ## v1.21.217 — 2026-12-03
 - The back button now steps out of one thing at a time: Keys view to Settings, Version history or Feedback to
   Settings, the full map or the Core panel to play, and in play it saves and returns to the title (as ≡ does). Esc

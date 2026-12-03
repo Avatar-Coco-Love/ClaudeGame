@@ -45,3 +45,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   textarea skip; fixed: B-146 a Version history fetch landing after the panel reopened, D-337). Audit 264's new-Game
   watch closed (carried twice: 80–84 ms median alone, under 110). Watch: Feedback's frame window `shift()`s up to
   4000 samples a frame at worst (fine at 60 fps; recheck if a phone profile shows it). Open: none new.
+- **Design 277 note** (B-147, D-340): a reload with n layers open leaves n stale history entries, so the title needs
+  n extra back presses before it leaves. Audit 279 fixes it first (depth in each entry, one `history.go(-d)` on load).

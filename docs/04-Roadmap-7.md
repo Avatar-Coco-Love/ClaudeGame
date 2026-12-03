@@ -45,6 +45,7 @@ Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone 
 - **S-96d** store package files: manifest fields, `android/twa-manifest.json`, manual `android.yml` (Bubblewrap, D-323).
 - **S-96e** opt-in telemetry + Delete my data; feedback "Send" via the endpoint. **Waits on Q-068.**
 - **S-96f** TWA build + `assetlinks.json` at the domain root. **Waits on Q-067** and the owner's Play account.
-- **S-96g** listing: screenshots, 1024×500 feature graphic, `store/listing.md`; `/beta/` channel when production nears (D-327).
+- **S-96g1** listing: screenshots (2 also in the manifest), 1024×500 feature graphic, `store/listing.md` (D-341).
+- **S-96g2** `/beta/` channel when production nears (D-327). Order (D-341): d → Audit 279 (B-147) → g1 → e / f / g2.
 - Later (not M27): the cosmetic supporter purchase (D-324, Digital Goods API); a yearly wrapper rebuild for Play's
   target-API rule (watch). Cut (D-322…325): Capacitor, ads, a paid app, analytics SDKs, a first-run consent prompt.

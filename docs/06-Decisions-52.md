@@ -33,3 +33,24 @@ alternatives). D-337 on.
 - Rejected: one guard entry re-pushed after each back (a ✕ close leaves it, so title back would not leave the page);
   plain `history.back()` per close (two in one task, e.g. ≡ with the panel open, are not reliable; a push before
   its popstate lands undoes the new layer); Esc also leaving play (keyboard players never had that; ≡ does it).
+
+## D-340 — B-147 (stale back entries after a reload) goes to Debt, fixed in Audit 279 before S-96f (Design 277)
+- Measured (Pixel 5 profile): reload with Settings open → 2 back presses to leave from the title (1 extra); with
+  Guide + Feedback open → 3. Our entries survive the reload, the new page's stack starts empty, so each one is a
+  no-op press. Nothing breaks and no save is touched. On a desktop browser reload is rare; in the Play app
+  (S-96f) Android killing the app in the background and restoring it is the likely trigger, so it is fixed before f.
+- Fix sketch (Debt, `04-Roadmap-4.md`): each pushed entry carries its depth (`{ lumen: true, d }`); on load, a
+  `history.state.lumen` entry means a reload, so `back.js` goes back `d` in one `history.go(-d)` (waiting, as now).
+  `back.cjs` check: reload with 1 and 2 layers open, then one back leaves the page (fails on the old code).
+- Rejected: its own spec and Build session (a ~10-line fix, an audit's top-issue size); `replaceState` on load
+  (cannot remove entries, the extra presses stay); leaving it (the Play app would show it to real players).
+
+## D-341 — S-96g splits: g1 (shots + listing text, unblocked) and g2 (`/beta/`); order while Q-067 / 068 wait (Design 277)
+- S-96g needs no domain and no Play account for its pictures and text; only `/beta/` waits on production being near.
+  g1 also makes the 2 portrait shots S-96d's manifest `"screenshots"` lists (copied into `icons/`, since `store/` is
+  not deployed). Order: Build 278 S-96d, Audit 279 (B-147 first), Build 280 S-96g1. After that, while e / f wait,
+  a Build fixes the oldest Debt item; Design 282 reconsiders if the owner still hasn't answered.
+- Play-test (S-96 layers at 320×568, 568×320, 393×851 touch): no sideways scroll, About buttons wrap cleanly,
+  Version history and Feedback read fine; no change needed.
+- Rejected: building e / f against a guessed endpoint or domain (D-325: skipped, not stubbed); starting M28 gameplay
+  while M27 waits (the roadmap keeps no new milestone before M27 ✅); manifest shots from `store/` (not deployed).
