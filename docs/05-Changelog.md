@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.202 — 2026-12-03
+- Temper veins now show their key: a vein's rock is cross-hatched, and when your core runs hot enough near one its
+  cells light up with a slow pulse (steady with reduced motion). Near a vein the heat arc gets two small ticks at the
+  key, and a cold hit gives off a dull grey spark instead of an ember one.
+
 ## v1.20.201 — 2026-12-03
 - New in the Kiln: six Temper veins, small clusters of dark ember rock with a hot red edge. Your beam bites into them
   only while it runs hot (the heat arc past half); cold, it just warms up. Cut a whole vein before it overheats and it

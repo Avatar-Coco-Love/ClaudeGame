@@ -42,3 +42,13 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
 - D-308…313 match `config-2.js`. Audit 250's Anomaly-in-a-seep watch closed (carried twice, quiet; D-144).
 - Workflow review (D-138): a rule written as prose for the next spec (D-303) was missed one milestone later; rules a
   future placement must meet now land as a check in the same PR (D-314). 09 sessions 250–253 archived.
+
+## Session 261 — Build: S-94b1 Temper in-play reads (v1.20.202, D-316)
+- S-94b split (D-316): b1 ships the in-play reads, b2 (map / legend / Guide / sound) is next Build.
+- `temperview.js`: seen (any cell explored, sticky), near (≤ 6 cells to a standing cell), lit outline only hot + near,
+  pulse 1.6 s (steady reduced motion); `heat.js` key ticks at 3 / 9 o'clock near a seen vein; `beam.js` cold spark grey;
+  `terrain.js` cross-hatch.
+- Measured: `TEMPER_EDGE` vs Kiln rock edge ΔE 39 normal, 13 protanopia, 25 deuteranopia; vs dense 22 tritanopia: the
+  spec's "else by shape" case. `colours.cjs` now has a `hatch` / `plain` shape pair (both proven from `terrain.js`).
+- `temperview.cjs` (node + browser, smoke): lit / near / ticks, pulse vs reduced, real-beam spark colours, the hatch
+  strokes; fails before (no module). Screenshot 390×844: hatched vein lit beside the core, ticks either side.

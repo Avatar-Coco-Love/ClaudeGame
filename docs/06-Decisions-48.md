@@ -57,7 +57,18 @@ alternatives). D-310 on.
 - Rejected: adding Anomalies to `bolideTaken` (moves sites; needs a save step for a ~1 % look); dropping a bolide
   whose 3×3 holds one; resetting `bolides.taut` on unlatch (no effect: read only while towing, a relatch starts slack).
 
-## D-315 — S-94a Temper as built: a cold hit still heats, the key is the core's heat for any beam (Build 260)
+## D-316 — S-94b split; S-94b1 the in-play reads as built (Build 261)
+- S-94b is two slices (D-139): **b1** the in-play reads (cross-hatch, lit outline, the arc's key ticks, the dull spark),
+  **b2** map glyph + legend, Guide card, sound. b1 alone tells the player when the vein will cut.
+- `TEMPER_EDGE` clears ΔE 39 under normal vision, but only 13 vs the Kiln rock edge under protanopia (22 vs dense under
+  tritanopia), so a temper cell gets a diagonal cross-hatch (as the spec allows) and `colours.cjs` checks it apart by shape
+  (`hatch` vs `plain`: pass 2 draws no glyph on rock / dense, proven from the draw code). The edge colour stays.
+- The arc's ticks sit where the arc's two ends reach at heat 0.5 (3 and 9 o'clock: it grows both ways from the bottom), and
+  show near a seen vein even below `KILN_ARC_FROM` (the target is visible before the arc). "Seen" = any cell explored.
+- The cold spark reuses `LOCK_SPARK` grey: one look for "the beam lands, does nothing" (a quenched lock is the same read).
+- Rejected: a new edge hue (none clears the Kiln edges, Calx and the bolide under all four visions); a tick at one fixed
+  angle (the arc grows both ways, a single tick would mark 0.25 or 0.75); lit at any distance (the whole Kiln would blink).
+ — S-94a Temper as built: a cold hit still heats, the key is the core's heat for any beam (Build 260)
 - A beam on cold temper counts as Kiln rock for heat (spec: "counts as Kiln rock"), so a vein can be opened on itself:
   ~4 s of beam from cold, then ~4 s of window. Kiln rock beside it does the same; S-94c measures whether that is a wall.
 - `hitMul` reads `game.heat` for every hit (the Echo's too): one rule, no Echo-only heat. Vein cells only in generated

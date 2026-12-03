@@ -59,3 +59,5 @@ per system; update it here when the system changes). Started in Design 208 for `
 - S-94a Temper (D-312 / D-315, `temper.js`, `config-2.js`): 6 veins in a Kiln (≥ r0 + 3), 4–6 `T.TEMPER` cells (hp 2.4,
   flat); `world.hitMul` × 0 below `game.heat` 0.5 (any beam), the hit still heats; last cell: 24 ⬟ + 20 ◆ forced pickups,
   `notify('temper')`. Saved `tempers` (cells left, 0 paid), `temperSkip` (37 → 38). Tools: `clearTempers`.
+  S-94b1 (D-316, `temperview.js`): cross-hatch (terrain pass 2); ≤ `TEMPER_NEAR` 6 cells of a seen vein the heat arc ticks at
+  3 / 9 o'clock and, heat ≥ 0.5, standing cells get a `TEMPER_LIT` outline (pulse 1.6 s, steady reduced); cold spark grey.

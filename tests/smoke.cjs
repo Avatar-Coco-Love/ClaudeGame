@@ -123,6 +123,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./seepmap.cjs').nodeChecks(check).catch(e => check('S-91b seepmap checks ran', false, e.message));
   await require('./bolidemap.cjs').nodeChecks(check).catch(e => check('S-92b bolidemap checks ran', false, e.message));
   await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
+  await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
   await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
   await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
   await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));
@@ -442,6 +443,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('chordmap', () => require('./chordmap.cjs').browserChecks(browser, url, check, errors, process.env.CHORDMAP_SHOT).catch(e => check('S-89b chordmap browser checks ran', false, e.message)));
     await T('seepmap', () => require('./seepmap.cjs').browserChecks(browser, url, check, errors, process.env.SEEPMAP_SHOT).catch(e => check('S-91b seepmap browser checks ran', false, e.message)));
     await T('bolidemap', () => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
+    await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('burrower', () => require('./burrower.cjs').browserChecks(browser, url, check, errors, process.env.BURROW_SHOT).catch(e => check('S-53 burrower browser checks ran', false, e.message)));
     await T('mote', () => require('./mote.cjs').browserChecks(browser, url, check, errors, process.env.MOTE_SHOT).catch(e => check('S-54 mote browser checks ran', false, e.message)));
     await T('tracer', () => require('./tracer.cjs').browserChecks(browser, url, check, errors, process.env.TRACER_SHOT).catch(e => check('S-72 tracer browser checks ran', false, e.message)));
