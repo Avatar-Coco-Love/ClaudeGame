@@ -51,7 +51,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-91b Guide: a Seep row after the Chord row (sealed spring, the flood follows your carving, ore beside it +SEEP_BONUS 2, D-301)',
     !!a.seep && a.seep.after && /^∘Seep A sealed spring in the Veil and Deep\. Open it and light floods the tunnels you carve, so carve where you want it\. Ore beside the flood yields \+2\.$/.test(a.seep.text), JSON.stringify(a.seep));
   check('S-92b Guide: a Bolide row after the Seep row (sealed, carve to it, tow it home on a 2-wide road, pays at the Nexus)',
-    !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 30–40 ◆ and 6–12 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
+    !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));

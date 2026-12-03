@@ -43,8 +43,9 @@ per system; update it here when the system changes). Started in Design 208 for `
 ## Bolides (S-92a, D-300 / D-308, `bolide.js`, numbers in `config-2.js`)
 - 2 Veil + 2 Deep sites ('bolide:' + k a site, after the Seeps, `framed()`): a 3×3 pocket stamped open, the bolide (r 0.7
   cell) at its centre. Touch latches; a damped spring pulls it 1.5 cells behind the core (`moveBody`, no assist: 2-wide
-  roads); thrust × 0.8; past 3 cells the core is held. Centre in the Nexus ring banks 30 ◆ + 6 ▲ (Veil) / 40 ◆ + 12 ▲
-  (Deep) once. Death unlatches. Saved `bolides` [state, x, y] + `bolideSkip`; bots run without them (`bolide: 'off'`).
+  roads); thrust × 0.8; past 3 cells the core is held. Centre in the Nexus ring banks 6 ◆ + 1 ▲ (Veil) / 9 ◆ + 2 ▲
+  (Deep) once (S-92c, D-313). Death unlatches. Saved `bolides` [state, x, y] + `bolideSkip`; bots run without them
+  (`bolide: 'off'`) except the gate `tools/bolidrun.mjs` (2×2-block road A*, tow, held-press carve; `bolide.cjs`).
 - Read (S-92b, D-310, `bolideview.js`): `BOLIDE_HUE` hexagon, double outline, 3 facet lines, turns while towed (not
   under reduced motion); line brighter taut. Shown once a ring-of-16 cell is open + explored (`bolideSeen`, sticky).
   Map: hexagon + dot ("Bolide"). Hum while towing, knock on going taut, `depositDone` + toast at banking; Guide row.

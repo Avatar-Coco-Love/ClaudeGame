@@ -26,6 +26,16 @@ alternatives). D-310 on.
 - Rejected: the bolide following the core's trail (it would round any corner the core can: the width rule gone);
   corner sliding / assist for the bolide (same); a wider 3-cell road rule (2 is what D-300 tuned).
 
+## D-313 — S-92c: `BOLIDE_PAY` ÷ 5 (Veil 6 ◆ + 1 ▲, Deep 9 ◆ + 2 ▲); the gate passes, M25 ✅ (Build 258)
+- `tools/bolidrun.mjs` (mid build, hunters on, 32 seeds × 20 min): a road home by A* over 2×2 blocks (every turn a full
+  square, D-311), the core leads 4 blocks ahead and digs the road; snagged 3 s (taut or short of it) it carves the cell
+  the bolide presses on. A Veil trip, road and all, is ~12 s: at 30 + 6 it paid 6.3× / 5.6× the mine route's worth a
+  minute (Drift / Surge), a farm. At 6 + 1 / 9 + 2: 1.27 / 1.08 (band 0.8–1.5), Surge ÷ Drift 0.955 (interval
+  0.89–1.00), 47 / 44 banked, 0 misses. Deep keeps ≈ 1.7× Veil (its road is ~1.7× as long).
+- Rejected: `BOLIDE_DRAG` first (the tune order puts pay first, and drag alone cannot take ~5× off a 12 s trip);
+  counting only latched time (the walk and the road are the trip's cost); a held rule only when taut (a bolide snagged
+  short of taut never pulls the line and stalled a run for good).
+
 ## D-312 — M26 is Temper: Kiln veins the beam cuts only while the core runs hot (Design 257, `07-Build-Specs-35.md`) → v1.21
 - Picked now so Builds 259–261 have specs; it starts after S-92c closes M25 (D-181). Replaces: Kiln heat as a brake
   only; it becomes a key too, and the 256 rings' outer band (left out of M23–M25, Q-060 / Q-061) gets a loop.
