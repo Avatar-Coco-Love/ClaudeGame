@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.198 — 2026-12-03
+- Planning only, no change in play. Coming next: towing a bolide home gets its final tuning, then the Kiln's heat
+  becomes a key: veins that the beam only cuts while you run hot.
+
 ## v1.19.197 — 2026-12-03
 - Bolides now have a look: an ember-gold faceted hexagon that turns slowly while you tow it, on a thin line that
   brightens when it pulls taut. A sealed one stays hidden until you carve into its pocket; then the map marks it

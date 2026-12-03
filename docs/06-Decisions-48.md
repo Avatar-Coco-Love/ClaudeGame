@@ -16,3 +16,23 @@ alternatives). D-310 on.
   `bolidemap.cjs` (pixels of every glyph vs the bolide's), not `mapview.cjs`.
 - Rejected: a continuous oscillator for the hum (a new audio path for one sound); a bright cyan / white hue (fails the
   Veil edges and Shard); drawing the bolide whenever its cells are explored (seen through rock).
+
+## D-311 — S-92c's bot turns on full 2×2 corners; a held tow is freed by carving (Design 257, play-test)
+- Play-test (Chromium, keyboard, seed pin, Veil bolide 41 cells out): a 2-wide L road whose arms only overlapped held
+  the tow taut for 90 s (the bolide pressed the inner corner); with the 2×2 corner open it banked in 12 s. The rule
+  works as D-300 meant (width matters, also at turns); the bot must build roads as a player learns to.
+- `bolidrun` carves turns as full 2×2 squares and, held taut 3 s, carves the cell the bolide presses on. Q-062 stays
+  leaning no (carving freed it; no drop key needed).
+- Rejected: the bolide following the core's trail (it would round any corner the core can: the width rule gone);
+  corner sliding / assist for the bolide (same); a wider 3-cell road rule (2 is what D-300 tuned).
+
+## D-312 — M26 is Temper: Kiln veins the beam cuts only while the core runs hot (Design 257, `07-Build-Specs-35.md`) → v1.21
+- Picked now so Builds 259–261 have specs; it starts after S-92c closes M25 (D-181). Replaces: Kiln heat as a brake
+  only; it becomes a key too, and the 256 rings' outer band (left out of M23–M25, Q-060 / Q-061) gets a loop.
+- Pillars: 1 (neon cells, no object), 2 (heat is the same in both modes; one rule), 3 (a small system on systems the
+  game has: heat, vents, Heat Sinks), 4 (find → heat → cut in the window → paid once; no layer), 5 (intent: aim at the
+  vein; realized: the heat state decides whether the beam bites, and overheat ends the window).
+- Numbers start at: 6 veins of 4–6 cells, key at heat 0.5, hp 2.4, pay 24 ⬟ + 20 ◆ once (finite: Q-028 holds).
+- Rejected: renewable Calx from veins (Q-028); a Shoal twin now (one loop at a time, Q-064); temper on 160 worlds
+  (no Kiln; a grow opens it, D-302); heat that damages (heat never hurts, D-130); a vein timer like the Chord (the heat
+  is the clock); a crafted heater (a new item when vents and Kiln rock already heat); a new creature (D-152).

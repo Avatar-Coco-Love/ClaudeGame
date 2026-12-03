@@ -42,3 +42,8 @@ most; logic in a new `bolide.js`, its look in `bolideview.js`.
   tow"): bolide worth a minute of towing ÷ the mine route's worth a minute at the same build 0.8–1.5 (worth the trip,
   not a farm); Surge ÷ Drift bolide worth a minute 0.8–1.25 at 32 seeds (90 % interval meets the band). Tune order if
   it misses: `BOLIDE_PAY`, then `BOLIDE_DRAG`. Fails on S-92b's code if no bolide banks. Then M25 ✅, VERSION minor + 1.
+- Play-test (Design 257, D-311): a 2-wide L road whose arms only overlap (a notched corner: the core fits, the bolide
+  does not) holds the tow taut for good; with the full 2×2 corner open, a Veil bolide 41 cells out banked in 12 s of
+  keyboard towing. So the bot carves each turn as a full 2×2 square (never a notched corner) and, if held taut 3 s,
+  carves the cell the bolide presses on (what a player does). Report holds a run; a run with one still held at
+  60 s counts as a miss (no drop key, Q-062). Distances (32 seeds × both sizes): Veil 28–44 cells, Deep 52–76.

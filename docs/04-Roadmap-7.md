@@ -16,5 +16,15 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 - ✅ **S-92b** (Build 256, v1.19.197, D-310): hexagon + line (brighter taut), seen once carved, map mark + legend row
   "Bolide" (20 kinds), Guide row, hum / knock / chime, toast; `bolidemap.cjs`.
 - **S-92c** `bolidrun` gate: worth a minute vs the mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25 at 32 seeds; M25 ✅.
+  The bot turns on full 2×2 corners (a notched corner holds the tow, Design 257, D-311).
 - Cut (D-300): a drop key (Q-062), 1-wide towing, the Echo towing, creatures that chase or block it, Shoal / Kiln
   bolides, a bolide as a world cell, mirror cells.
+
+## M26 — Temper: Kiln veins the beam cuts only while the core runs hot (D-312, `07-Build-Specs-35.md`) → v1.21
+- **S-94a** veins: 6 a 256 world in the Kiln (4–6 `T.TEMPER` cells), damage only at heat ≥ 0.5, last cell pays
+  24 ⬟ + 20 ◆ once, save (`tempers`, `temperSkip`), grown worlds get them outside the old square.
+- **S-94b** reads: lit while hot and near, a 0.5 tick on the heat arc, dull spark / tick when cold, map glyph + legend
+  "Temper", Guide card, ring as the key turns, toast.
+- **S-94c** `temperrun` gate: worth a minute vs the Kiln mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25, ≤ 3 tries a vein; M26 ✅.
+- Cut (D-312): renewable Calx (Q-028 holds), a Shoal twin now (Q-064), temper on 160 worlds, heat that hurts,
+  a timer on the vein (the heat is the clock), a crafted heater.

@@ -46,6 +46,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   so a late world near home still pays and Surge's kills are not the only renewable income.
 - **M23 (D-286): the Chord.** Resonant rock clusters that pay only when every cell breaks within a few seconds, one
   rule in both modes, so carving ahead, aim and the beam modes earn, not only fight.
+- **M26 (D-312): Temper.** Kiln veins the beam cuts only while the core runs hot, so the Kiln's heat is a key, not
+  only a brake, the same in both modes.
 - **Nobody starts over to see an update (D-302):** an older world grows in place, its edge opening onto the new rings;
   the map shows where it used to end (D-305).
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry or analytics, a standalone puzzle mode,
