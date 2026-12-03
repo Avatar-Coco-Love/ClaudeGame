@@ -2,6 +2,7 @@
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
 import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS } from './config.js';
+import { BOLIDE_HUE, BOLIDE_PAY } from './config-2.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -54,7 +55,10 @@ export function renderGuide(body, state, keyFor, touch) {
   ch.append(cg, el('b', null, 'Chord'), ` Lime rock in the Veil and Deep. Break every cell within ${CHORD_WINDOW_S} s and it pays; too slow and it falls silent. Carve in first. Arc and Pulse help.`);
   const sp = el('p', 'g-seep'), sg = el('span', 'g-glyph', '∘'); sg.style.color = SEEP_HUE; // S-91b: after the Chord, always
   sp.append(sg, el('b', null, 'Seep'), ` A sealed spring in the Veil and Deep. Open it and light floods the tunnels you carve, so carve where you want it. Ore beside the flood yields +${SEEP_BONUS}.`);
-  ores.append(ch, sp);
+  const bo = el('p', 'g-bolide'), bg = el('span', 'g-glyph', '⬡'); bg.style.color = BOLIDE_HUE; // S-92b: after the Seep, always
+  const pay = k => `${BOLIDE_PAY.veil[k]}–${BOLIDE_PAY.deep[k]} ${RESOURCE[k].glyph}`;
+  bo.append(bg, el('b', null, 'Bolide'), ` A heavy crystal sealed in the Veil and Deep. Carve to it and touch it to tow it home; it needs a road 2 wide. At the Nexus it banks ${pay('shard')} and ${pay('prism')}.`);
+  ores.append(ch, sp, bo);
   body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
 }
 

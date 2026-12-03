@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-03_ · **Session counter: 255** · **Version: v1.19.196**
-**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 built (D-269). M21–M23: D-271…291. M24 Seep: S-90, S-91a…c ✅ (D-296/297/301, `seeprun`). Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`; audit 254 B-141, D-307); M25 Bolide (D-300, `07-…-33`): S-92a ✅ (D-308), next S-92b / c. 02 ≤ 7 KB (D-199): detail in `08-…-3`.
+_Last updated: 2026-12-03_ · **Session counter: 256** · **Version: v1.19.197**
+**Scope (D-119, `01`):** M1–M24 ✅ (v1.0 = M5 … v1.17 = M22 Geode, v1.18 = M23 Chord, v1.19 = M24 Seep; milestones in `04`). Balance: S-86 (D-269). M21–M24: D-271…301. Owner's Grow (old 160 world in place): S-93a / b ✅ (D-304 / D-306, `grow.js`; B-141, D-307); M25 Bolide (D-300, `07-…-33`): S-92a / b ✅ (D-308 / D-310), next S-92c. 02 ≤ 7 KB (D-199): detail in `08-…-3`.
 
 ## What's real right now
 - Static web game (vanilla JS, no build), Pages from `main`. Share image `og.png` (D-044).
@@ -26,7 +26,7 @@ _Last updated: 2026-12-03_ · **Session counter: 255** · **Version: v1.19.196**
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). `08`.
-- Bolides (S-92a, D-308, `bolide.js`): tow one home by 2-wide roads; look S-92b. `08-…-3`.
+- Bolides (S-92a/b, D-308/310, `bolide.js`, `bolideview.js`): towed home by 2-wide roads. `08-…-3`.
 - Seeps (S-91a…c, D-296/297/301, `seep.js`, `seepview.js`): 6 sealed springs; a carve wakes a 40-cell flood (ore beside +2). `08-…-3`.
 - Chords (S-89a…c, D-286…291, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites of 3–4 `T.CHORD` cells; all broken in 4 s pays, else rock; pulse, blink, notes, map triad: `08-…-3`.
 - Gel (S-87a…d, `gel.js`; D-271…278) and Geode (S-88a/b, `geode.js`; D-280…284): `08-…-3`.
@@ -37,7 +37,7 @@ _Last updated: 2026-12-03_ · **Session counter: 255** · **Version: v1.19.196**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; zoom D-266 / D-267; legend S-76, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 37 (`bolides`, S-92a), old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05` changelog, `06` decisions (D-xxx, part 47 from D-303; last D-309), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-34`). Bare "continue": `10` (D-136).
+- History: `05` changelog, `06` decisions (D-xxx, part 48 from D-310; last D-310), `03` questions (Q-xxx), `08`, `08-…-2`, `08-…-3` system detail, `09` log (tail: `09-…-34`). Bare "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-91c built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -46,4 +46,4 @@ _Last updated: 2026-12-03_ · **Session counter: 255** · **Version: v1.19.196**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Build 256: S-92b (bolides read: look, map mark, Guide card, sound; `07-…-33`).
+Design 257: play-test a bolide tow + read; specs past M25 in `07`. Then Build 258: S-92c (`bolidrun`, M25 ✅).

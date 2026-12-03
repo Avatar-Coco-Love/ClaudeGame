@@ -27,6 +27,7 @@ const read = pg => pg.evaluate(() => {
     keys: Object.fromEntries([...g.querySelectorAll('kbd')].map(k => [k.dataset.guideKey, k.textContent])),
     ores: [...g.querySelectorAll('.g-ore')].map(o => o.dataset.ore), modes: g.querySelectorAll('.g-mode').length,
     seep: (() => { const c = g.querySelector('.g-seep'), h = g.querySelector('.g-chord'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    bolide: (() => { const c = g.querySelector('.g-bolide'), h = g.querySelector('.g-seep'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
     craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
@@ -49,6 +50,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.chord && a.chord.after && /^∴Chord Lime rock in the Veil and Deep\. Break every cell within 4 s and it pays; too slow and it falls silent\. Carve in first\. Arc and Pulse help\.$/.test(a.chord.text), JSON.stringify(a.chord));
   check('S-91b Guide: a Seep row after the Chord row (sealed spring, the flood follows your carving, ore beside it +SEEP_BONUS 2, D-301)',
     !!a.seep && a.seep.after && /^∘Seep A sealed spring in the Veil and Deep\. Open it and light floods the tunnels you carve, so carve where you want it\. Ore beside the flood yields \+2\.$/.test(a.seep.text), JSON.stringify(a.seep));
+  check('S-92b Guide: a Bolide row after the Seep row (sealed, carve to it, tow it home on a 2-wide road, pays at the Nexus)',
+    !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 30–40 ◆ and 6–12 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b Guide: a Geode card in the Craft group, dim until the first ● is banked', a.craft.join() === 'geode:dim', JSON.stringify(a.craft));

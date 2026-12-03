@@ -128,6 +128,7 @@ export function updateBolides(game, dt) {
     const away = -(p.vx * dx + p.vy * dy) / d;
     if (away > 0) { p.vx += dx / d * away; p.vy += dy / d * away; }
   }
+  if (game.audio) { game.audio.bolideHum(); if (d > taut && !B.taut) game.audio.bolideKnock(); } // S-92b: hum while towing, knock going taut
   B.taut = d > taut;
   if (Math.hypot(b.x - game.nexus.x, b.y - game.nexus.y) < NEXUS_RADIUS) bank(game, s);
 }
@@ -137,6 +138,7 @@ function bank(game, s) {
   for (const k of KINDS) game.bank[k] += pay[k] || 0;
   s.state = 1; s.on = false; game.bolides.latched = -1; game.bolides.taut = false;
   game.bolides.banked = { ...pay };
+  if (game.audio) game.audio.depositDone(Object.keys(pay).length); // S-92b: the bank chime
   game.notify('bolide');
 }
 
