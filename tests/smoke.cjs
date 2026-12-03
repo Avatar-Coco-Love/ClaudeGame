@@ -139,6 +139,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./history.cjs').nodeChecks(check).catch(e => check('S-96a history checks ran', false, e.message));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   await require('./feedback.cjs').nodeChecks(check).catch(e => check('S-96b feedback checks ran', false, e.message));
+  await require('./privacy.cjs').nodeChecks(check).catch(e => check('S-96c privacy checks ran', false, e.message));
   times.push(['(node phase)', Date.now() - t0]);
   const tb = Date.now();
   await new Promise(r => server.listen(0, r));
@@ -467,6 +468,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('history', () => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('feedback', () => require('./feedback.cjs').browserChecks(browser, url, check, errors, process.env.FEEDBACK_SHOT).catch(e => check('S-96b Feedback browser checks ran', false, e.message)));
+    await T('privacy', () => require('./privacy.cjs').browserChecks(browser, url, check, errors, process.env.PRIVACY_SHOT).catch(e => check('S-96c Privacy browser checks ran', false, e.message)));
     await T('nexusview', () => require('./nexusview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-65 Nexus rings browser checks ran', false, e.message)));
     await T('lock', () => require('./lock.cjs').browserChecks(browser, url, check, errors, process.env.LOCK_SHOT).catch(e => check('S-58 lock browser checks ran', false, e.message)));
     await T('tidelock', () => require('./tidelock.cjs').browserChecks(browser, url, check, errors, process.env.TIDE_SHOT).catch(e => check('S-59 tide lock browser checks ran', false, e.message)));

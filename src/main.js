@@ -38,6 +38,7 @@ import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
+import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
@@ -139,7 +140,8 @@ $('new-world').addEventListener('click', () => {
 });
 
 // ---------- HUD ----------
-function persist() { if (game && !game.demo) store.write(game.toSave()); }
+let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
+function persist() { if (game && !game.demo && !wiped) store.write(game.toSave()); }
 
 // C3 (audit 49): one toast slot, but nothing is lost. A toast shows for at least TOAST_MIN unless the new one answers a key
 // or tap (`now`); a milestone (`keep`) holds its whole time. Anything arriving meanwhile waits in a short queue.
@@ -509,6 +511,7 @@ $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
+setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;

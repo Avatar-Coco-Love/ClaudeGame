@@ -13,3 +13,12 @@ alternatives). D-337 on.
   after a newer fill started is dropped.
 - Rejected: shortening the existing lines in place (loses facts, refills in ~10 sessions); raising the `02` cap
   (the cap is what keeps orientation cheap); splitting `02` into a "-2" part (orientation would read two files).
+
+## D-338 — S-96c split: Privacy page + Delete all game data first, Android back next (S-96c2) (Build 275)
+- S-96c held three parts; back touches every layer (Settings, Keys view, Guide + cards, History, Feedback, big map,
+  Core / Craft, play's ≡), so it ships alone as S-96c2 with `back.cjs`. This slice: `privacy.html` (no scripts; names
+  every `lumencore.*` key, checked by `privacy.cjs` against `src/`), About → "Privacy" as a link in a new tab, and
+  "Delete all game data" under the About buttons: the browser's `confirm()` (as New Cycle and Grow, D-062), then
+  every `lumencore.*` key and `lumen-*` cache go and the page reloads; `persist()` is blocked meanwhile.
+- Rejected: a custom confirm card (three confirms would then look two ways); unregistering the service worker
+  (it holds no data; the next load re-caches); building all of S-96c in one PR (one PR each, split when big).
