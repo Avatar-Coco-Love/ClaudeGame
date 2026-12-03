@@ -45,6 +45,9 @@ async function browserChecks(browser, url, c, errors) {
 
   // (1) `new Game` at 256 under a 4× CPU throttle: median of 5 seeds ≤ 150 ms (measured 67 ms, session 92; 84 alone,
   // audit 144). B-096 (2nd use of the ID, session 133): 154 ms once under smoke load; 5 seeds outvote a busy moment.
+  // B-143 (audit 264, D-320): 156 ms under smoke load (92 alone) with the bot gates still running on the 4 cores: the
+  // timing waits for the prestarted gates to exit first (gates.cjs idle; at once when this file runs alone).
+  const w0 = Date.now(); await require('./gates.cjs').idle(); const waited = ((Date.now() - w0) / 1000).toFixed(1);
   const cdp = await pg.context().newCDPSession(pg);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const build = await pg.evaluate(async () => {
@@ -54,7 +57,7 @@ async function browserChecks(browser, url, c, errors) {
     return t.sort((a, b) => a - b);
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-  check('S-46b2 budget: new Game at 256 under a 4× CPU throttle, median of 5 seeds ≤ 150 ms', build[2] <= 150, `${build.map(v => v.toFixed(0)).join(' / ')} ms`);
+  check('S-46b2 budget: new Game at 256 under a 4× CPU throttle, median of 5 seeds ≤ 150 ms', build[2] <= 150, `${build.map(v => v.toFixed(0)).join(' / ')} ms (waited ${waited} s for the gates)`);
 
   // New World is 256; the dev panel shows Ring 90 / 110 there (5 rings) and hides them in a 160 world.
   // B-090 (audit 109): the draw ratio swings by seed (0.45–1.5×), so New World's random seed is pinned for this page.

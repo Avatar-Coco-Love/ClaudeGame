@@ -33,3 +33,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 259 leftovers** (sweep in-session: `bolide.js`, `bolideview.js`, `bolidrun.mjs`; fixed: B-142 the bot caught
   the wrong bolide, D-314; bolide vs Anomaly bounded in `bolide.cjs`). Audit 250's seep watch closed (carried twice,
   quiet). Open: none new.
+- **Audit 264 leftovers** (sweep in-session: `temper.js`, `temperview.js`, S-95 `craft.js` / `guide.js` / `main.js`;
+  fixed: B-143 the build budget under gate load, D-320). Watch: new Game at 256 rose 67 → 84 → 92 ms alone (sessions
+  92 / 144 / 264) as site systems grew; dedupe the repeated site draws if it passes 110. Open: none new.

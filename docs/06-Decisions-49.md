@@ -31,3 +31,11 @@ alternatives). D-317 on.
   price or anything was ever placed: no saved "first affordable" flag (no save change, as the spec said).
 - Rejected: the strip as a sibling below the button (moves the touch grid row, D-235); a saved "ever affordable" flag
   (a save bump for a Guide dim state); hiding "Places next" on the only carried row (the label is the confirmation).
+
+## D-320 — A timed budget waits for the smoke's bot gates (Audit 264, B-143)
+- B-143: `bigworld`'s 256 new-Game budget (median of 5 under a 4× throttle ≤ 150 ms) read 156 ms in smoke, 92 alone;
+  the prestarted bot gates (audit 129) were still running on the 4 cores. The second such flake (B-096): a check, not
+  words. `gates.cjs` `idle()` settles when every started gate has exited; the budget awaits it (its detail prints the
+  wait; 0 s alone). Same threshold, same seeds. Measured: new Game 20 ms (node, no throttle), ~70 % `World.generate`.
+- Rejected: raising the budget (weakens the check); caching the repeated site draws (`gelSites` ×4, `ventSites` ×2 a
+  game; ~7 % and callers mutate the sites they get); a retry on failure (hides a real slowdown half the time).
