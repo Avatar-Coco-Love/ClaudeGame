@@ -41,3 +41,7 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   alone, 101 under smoke load; close at 274 if under 110). Open: none new.
 - **Design 272 note** (Version history play-test): "Older versions" adds one archive part a tap (5–10 entries; 37
   parts to v0.1). Fine for now; if feedback asks, load parts until ≥ 20 entries a tap (no spec yet).
+- **Audit 274 leftovers** (sweep in-session: `history.js`, `feedback.js`, `feedbackui.js`, `errlog.js`, `input.js`
+  textarea skip; fixed: B-146 a Version history fetch landing after the panel reopened, D-337). Audit 264's new-Game
+  watch closed (carried twice: 80–84 ms median alone, under 110). Watch: Feedback's frame window `shift()`s up to
+  4000 samples a frame at worst (fine at 60 fps; recheck if a phone profile shows it). Open: none new.

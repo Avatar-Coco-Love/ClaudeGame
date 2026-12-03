@@ -95,6 +95,29 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-96a offline with nothing cached: "Version history needs a connection once."', f.open && f.n === 0 && f.note === 'Version history needs a connection once.', JSON.stringify(f));
   await oc.close();
 
+  // B-146: a fetch still in flight when the panel closes and reopens must not land in the new fill (slow connection).
+  const sc = await browser.newContext({ serviceWorkers: 'block' }), sp = await sc.newPage();
+  sp.on('pageerror', e => errors.push('history slow: ' + e.message));
+  let slowMain = false;
+  await sp.route('**/docs/**', async r => { const arch = /archive/.test(r.request().url()); if (arch || slowMain) await new Promise(f => setTimeout(f, 700)); r.continue(); });
+  await sp.goto(url); await sp.waitForTimeout(200);
+  await sp.click('#settings-btn'); await sp.waitForTimeout(100);
+  await sp.click('#history-open'); await sp.waitForSelector('#history .h-entry', { timeout: 3000 }).catch(() => {});
+  const n1 = (await read(sp)).n;
+  await sp.click('#history-more'); await sp.waitForTimeout(50);            // an older part starts loading (700 ms)
+  await sp.keyboard.press('Escape'); await sp.waitForTimeout(50);
+  await sp.click('#history-open'); await sp.waitForTimeout(1200);           // reopened: a fresh fill; the old part lands meanwhile
+  const s1 = await read(sp);
+  slowMain = true;                                                           // close and reopen while the main file is still loading
+  await sp.keyboard.press('Escape'); await sp.waitForTimeout(50);
+  await sp.click('#history-open'); await sp.waitForTimeout(50);
+  await sp.keyboard.press('Escape'); await sp.waitForTimeout(50);
+  await sp.click('#history-open'); await sp.waitForTimeout(1800);
+  const s2 = await read(sp);
+  check('B-146 Version history: a part or fill still loading when the panel reopens is dropped (no stray or doubled entries)',
+    s1.n === n1 && s1.first === VERSION && s1.more && s2.n === n1 && s2.first === VERSION, JSON.stringify({ n1, s1: [s1.n, s1.first, s1.more], s2: [s2.n, s2.first] }));
+  await sc.close();
+
   // 320×568 touch: every Settings row reachable by scrolling, About's button ≥ 44 px, the panel's ✕ ≥ 44 px.
   const { userAgent, isMobile, hasTouch } = devices['iPhone SE'];
   const ctx = await browser.newContext({ isMobile, hasTouch, userAgent, deviceScaleFactor: 2, viewport: { width: 320, height: 568 } });
