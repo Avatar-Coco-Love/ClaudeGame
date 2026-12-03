@@ -33,3 +33,15 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 - **S-94c** `temperrun` gate: worth a minute vs the Kiln mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25, ≤ 3 tries a vein, mid build ≤ 20 s a vein (D-318); M26 ✅.
 - Cut (D-312): renewable Calx (Q-028 holds), a Shoal twin now (Q-064), temper on 160 worlds, heat that hurts,
   a timer on the vein (the heat is the clock), a crafted heater.
+
+## M27 — Store readiness: feedback, opt-in telemetry, Version History, the Play app (owner ask, D-322, `07-Build-Specs-37/38.md`) → v1.22
+Starts after S-94c (M26 ✅) and the deferred Design session (Q-066); no new gameplay milestone before M27 ✅. Owner steps: `11`.
+- **S-96a** Version History: Settings About row, `#history` reads `docs/05` + archived parts (D-326), "New" since last seen.
+- **S-96b** Feedback: kinds, Bug fields, game details shown before send, error log, GitHub issue / Copy (no backend).
+- **S-96c** `privacy.html`, Android back (one layer stack with Esc), Delete all game data.
+- **S-96d** store package files: manifest fields, `android/twa-manifest.json`, manual `android.yml` (Bubblewrap, D-323).
+- **S-96e** opt-in telemetry + Delete my data; feedback "Send" via the endpoint. **Waits on Q-068.**
+- **S-96f** TWA build + `assetlinks.json` at the domain root. **Waits on Q-067** and the owner's Play account.
+- **S-96g** listing: screenshots, 1024×500 feature graphic, `store/listing.md`; `/beta/` channel when production nears (D-327).
+- Later (not M27): the cosmetic supporter purchase (D-324, Digital Goods API); a yearly wrapper rebuild for Play's
+  target-API rule (watch). Cut (D-322…325): Capacitor, ads, a paid app, analytics SDKs, a first-run consent prompt.
