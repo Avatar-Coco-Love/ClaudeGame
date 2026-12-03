@@ -69,3 +69,10 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
 - Full smoke caught 3: privacy.cjs clicked New World unpinned (now `newWorld`); delete 32 px < 40 on 320×568 desktop;
   its own line pushed 2 Settings rows below 568×320. Short landscape now keeps About on one line that scrolls
   sideways (Privacy half-shown hints it; delete past it). Shot at 568×320 checked.
+
+## Session 276 — Build: S-96c2 Android back (v1.21.217, D-339)
+- `src/back.js` (stack + popstate + capture Esc); main / history / feedbackui / keysui / mapview call opened/closed.
+  `05` archived to `changelog-v1.19.191-v1.19.198.md` (+ `HISTORY_PARTS`); `history.cjs` checks no patch gap.
+- `back.cjs` (5 checks): Keys → Settings → title; History / Feedback → Settings; Guide's Feedback → Guide; Esc in
+  the same order; 50 open / ✕ cycles keep `history.length`; map, panel, then ≡ from play (saved). The gap check
+  failed on a removed `05` heading (proved). Observed: Playwright starts at `history.length` 2 (about:blank).

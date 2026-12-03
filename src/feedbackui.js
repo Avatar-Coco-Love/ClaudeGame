@@ -3,6 +3,7 @@
 import { FEEDBACK_EMAIL, FEEDBACK_TEXT_MAX } from './config-2.js';
 import { FB_KINDS, FB_AGAIN, issueUrl, issueTitle, issueBody, detailLines, medianFrame } from './feedback.js';
 import { errors } from './errlog.js';
+import { back } from './back.js';
 
 const DRAFT = 'lumencore.feedbackDraft';
 const blank = () => ({ kind: '', text: '', expect: '', again: '', feel: 0 });
@@ -78,14 +79,13 @@ export function setupFeedback(snap) {
   });
 
   function show(opener) {
-    open = true; from = opener || null; f = readDraft(); text.value = f.text; $('fb-expect').value = f.expect; status('');
+    open = true; back.opened('feedback', hide); from = opener || null; f = readDraft(); text.value = f.text; $('fb-expect').value = f.expect; status('');
     panel.classList.remove('hidden'); paint(); $('feedback-close').focus();
   }
-  function hide() { if (!open) return; open = false; panel.classList.add('hidden'); if (from) from.focus(); }
+  function hide() { if (!open) return; back.closed('feedback'); open = false; panel.classList.add('hidden'); if (from) from.focus(); }
   $('feedback-open').addEventListener('click', e => show(e.currentTarget));
   $('guide-body').addEventListener('click', e => { const b = e.target.closest('[data-open="feedback"]'); if (b) show(b); });
   $('feedback-close').addEventListener('click', hide);
   panel.addEventListener('click', e => { if (e.target === panel) hide(); });
-  addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); hide(); } }, true);
   return { get open() { return open; }, show, hide };
 }

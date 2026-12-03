@@ -80,7 +80,10 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('S-39 Reset keys restores every default', reset === JSON.stringify({ up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', mine: 'Space', matrix: 'KeyE', scan: 'KeyF', beamMode: 'KeyQ', place: 'KeyB', mute: 'KeyM', echoOrder: 'KeyR', call: 'KeyC', map: 'KeyN' }), reset); // S-43 added R, S-63 C, D-191 N
   await page.click('[data-bind="scan"]'); await page.keyboard.press('g'); await page.waitForTimeout(50);
   if (shots) await page.screenshot({ path: path.join(ROOT, 'keys-view.png') });
-  await page.keyboard.press('Escape'); await page.waitForTimeout(100); // not capturing now: closes Settings
+  await page.keyboard.press('Escape'); await page.waitForTimeout(100); // not capturing now: back to Settings' main view (S-96c2, one order with back)
+  const mainView = await page.evaluate(() => !document.getElementById('settings').classList.contains('hidden') && document.getElementById('keys-view').classList.contains('hidden'));
+  check('S-96c2 Keys view: Esc (not capturing) returns to Settings, a second Esc closes it', mainView, '');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(100);
   const closed = await page.evaluate(() => document.getElementById('settings').classList.contains('hidden'));
 
   // Survives a reload; the game hears G, not F; the badge and title line name the bound key.

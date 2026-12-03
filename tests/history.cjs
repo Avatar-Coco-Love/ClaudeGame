@@ -29,6 +29,17 @@ async function nodeChecks(check) {
     JSON.stringify({ missing: want.filter(f => !HISTORY_PARTS.includes(f)), extra: HISTORY_PARTS.filter(f => !want.includes(f)) }));
   const bad = HISTORY_PARTS.filter(f => !parseChangelog(fs.readFileSync(path.join(ROOT, 'docs/archive', f), 'utf8')).length);
   check('S-96a every archived part parses to entries', bad.length === 0, bad.join());
+  // Build 276: nothing lost between 05 and the parts: from v1.0.0 on, the patch counts PRs (D-105), so 05 + every part
+  // read newest first has each patch once, no gap; each part's name is its own oldest-newest range.
+  const all = [...es]; let named = [];
+  for (const f of HISTORY_PARTS) {
+    const pe = parseChangelog(fs.readFileSync(path.join(ROOT, 'docs/archive', f), 'utf8')); all.push(...pe);
+    if (pe.length && f !== `changelog-v${pe[pe.length - 1].version}-v${pe[0].version}.md`) named.push(f);
+  }
+  const post = all.filter(e => !e.version.startsWith('0.')).map(e => +e.version.split('.')[2]);
+  const gaps = post.filter((p, i) => i && post[i - 1] !== p + 1);
+  check('S-96a 05 + archived parts list every version from v1.0.0 once, no gap; each part is named for its range',
+    gaps.length === 0 && post[post.length - 1] === 0 && named.length === 0, JSON.stringify({ gaps: gaps.slice(0, 5), named }));
   const unnamed = [...new Set(es.map(e => minorOf(e.version)))].filter(m => !MINOR_NAMES[m]);
   check('S-96a every minor in 05 has a milestone name (historyparts.js)', unnamed.length === 0, unnamed.join());
   check('S-96a pages.yml copies the changelog and its archive into the site',

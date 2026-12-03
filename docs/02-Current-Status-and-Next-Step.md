@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-03_ · **Session counter: 275** · **Version: v1.21.216**
+_Last updated: 2026-12-03_ · **Session counter: 276** · **Version: v1.21.217**
 **Scope (D-119, `01`):** M1–M26 ✅ (v1.0 = M5 … v1.19 = M24 Seep, v1.20 = M25 Bolide, v1.21 = M26 Temper; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Grow: S-93a / b ✅ (D-304…307). M25 ✅ (D-300…313), M26 ✅ (D-312…328). M27 Store (owner, D-322…327, `07-…-37/38`, owner steps `11`).
 
 ## What's real right now
@@ -10,8 +10,8 @@ _Last updated: 2026-12-03_ · **Session counter: 275** · **Version: v1.21.216**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md`** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: format 38 (`tempers`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 52 from D-337; last D-338), `03` (Q-xxx), `09` (tail `09-…-36`). "continue": `10` (D-136).
-- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…c built (exceptions: `08-…-4`). No file > 600 lines.
+- History: `05`, `06` (part 52 from D-337; last D-339), `03` (Q-xxx), `09` (tail `09-…-36`). "continue": `10` (D-136).
+- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…c2 built (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s+ (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160).
@@ -19,5 +19,5 @@ _Last updated: 2026-12-03_ · **Session counter: 275** · **Version: v1.21.216**
 - Audit 274: B-146 (Version history fetch race) fixed; new Game at 256 ≈ 80 ms (watch closed); `02` → handoff, index in `08-…-4` (D-337). Debt: `04-Roadmap-4.md`.
 
 ## Next step (one thing)
-Build 276: S-96c2 Android back (`07-…-37` "Back", D-338): `src/back.js`, one layer stack shared with Esc; `back.cjs`.
-Note: `05` is ~7.9 KB, so this PR archives its oldest entries (`docs/archive/changelog-*`, add to `HISTORY_PARTS`).
+Design 277: play-test the S-96 layers (back / Esc, Settings About) at phone sizes; refine `01` / `04`; specs in `07`
+for the next 3–5 builds (S-96d store package files is next; S-96e / f wait on Q-068 / Q-067).

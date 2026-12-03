@@ -41,7 +41,7 @@ Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone 
 - ✅ **S-96b** (v1.21.214) Feedback (`feedback.js` / `feedbackui.js` / `errlog.js`, D-336): GitHub issue / Copy, details
   shown before send; D-335's sticky header, About button block, "· M26 Temper done" headings.
 - ✅ **S-96c** (v1.21.216) `privacy.html`, About → Privacy, Delete all game data (D-338).
-- **S-96c2** Android back (`back.js`, one layer stack with Esc; `back.cjs`), split from S-96c (D-338).
+- ✅ **S-96c2** (v1.21.217) Android back (`back.js`, one layer stack with Esc; `back.cjs`), split from S-96c (D-338, D-339).
 - **S-96d** store package files: manifest fields, `android/twa-manifest.json`, manual `android.yml` (Bubblewrap, D-323).
 - **S-96e** opt-in telemetry + Delete my data; feedback "Send" via the endpoint. **Waits on Q-068.**
 - **S-96f** TWA build + `assetlinks.json` at the domain root. **Waits on Q-067** and the owner's Play account.

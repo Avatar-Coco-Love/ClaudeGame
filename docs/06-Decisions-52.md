@@ -22,3 +22,14 @@ alternatives). D-337 on.
   every `lumencore.*` key and `lumen-*` cache go and the page reloads; `persist()` is blocked meanwhile.
 - Rejected: a custom confirm card (three confirms would then look two ways); unregistering the service worker
   (it holds no data; the next load re-caches); building all of S-96c in one PR (one PR each, split when big).
+
+## D-339 — S-96c2: one layer stack (`back.js`) for Android back and Esc (Build 276)
+- Each layer calls `back.opened(id, close)` / `back.closed(id)`: Settings, Keys view, History, Feedback, Guide, big
+  map, Core panel, Ending card, and 'play' at the bottom (back there = ≡: save, title). Each owns one history entry;
+  moves are batched per task (net push, or one `history.go(-n)`) and wait for that go's popstate, so open / close
+  never grows history. Closing a layer closes those above it. Esc closes the top layer (never 'play') unless "press a
+  key" is capturing; the per-panel Esc listeners and the loop's Esc chain are gone. Keys view → Esc now returns to
+  Settings first (`keys.cjs` updated to the spec's order). `history.cjs` also checks 05 + parts have no patch gap.
+- Rejected: one guard entry re-pushed after each back (a ✕ close leaves it, so title back would not leave the page);
+  plain `history.back()` per close (two in one task, e.g. ≡ with the panel open, are not reliable; a push before
+  its popstate lands undoes the new layer); Esc also leaving play (keyboard players never had that; ≡ does it).
