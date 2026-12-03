@@ -52,3 +52,13 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   spec's "else by shape" case. `colours.cjs` now has a `hatch` / `plain` shape pair (both proven from `terrain.js`).
 - `temperview.cjs` (node + browser, smoke): lit / near / ticks, pulse vs reduced, real-beam spark colours, the hatch
   strokes; fails before (no module). Screenshot 390×844: hatched vein lit beside the core, ticks either side.
+
+## Session 262 — Design: owner's Relay question, S-95 place picker; Temper play-test, S-94b2 / c refined (v1.20.203, D-317 / D-318)
+- Owner: "How do I place a relay? I don't see them anymore." Playwright 390×844: crafted Relay then Beacon → HUD
+  button ✦2 only, the Relay on no HUD element; B places Beacons until none are left; the Craft row still says
+  "Tap ⊕". Guide's Craft section has the Geode only. Placed Relays don't vanish (pick-up only by B in the ring). Spec
+  S-95 (`07-…-36`): a "Place this next" toggle on carried Craft rows, a strip of other carried glyphs, Guide cards.
+- Temper probe (node, 4 seeds × 3 veins, parked 1.5 cells off): key at 4.0 s from cold on the vein itself; level 2
+  clears 11 / 12, median 13.6 s, ~1 overheat; level 4 11.6 s; level 0 4 / 12 in 60 s. No rule change; S-94b2 gets a
+  warm-up hint, S-94c's bot beams the vein, band mid build ≤ 20 s (D-318). Order: S-95 (263), audit 264, S-94b2.
+- Decisions part 49 started (48 at 7.8 KB). Q-065 (a desktop cycle key) open, leaning no.
