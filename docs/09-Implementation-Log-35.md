@@ -18,6 +18,16 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   pulled along the pocket's edge snagged short of taut (no hold). Fixed in the bot (lead 4, hold on no progress). No
   game bugs.
 
+## Session 260 — Build: S-94a Temper veins (v1.20.201, D-315)
+- `temper.js`: 6 veins a 256 / grown world (`'temper:' + k`, 4–6 cells grown 4-connected in generated Kiln ROCK / DENSE),
+  clear of vaults / Spires / Anomalies / lairs (`temperTaken`, shared with the save step, D-314) and vents; `T.TEMPER` 18,
+  `hitMul` × 0 below heat 0.5 (wraps the lock / lair chain); last cell pays 24 ⬟ + 20 ◆; save 37 → 38 (`tempers`,
+  `temperSkip`); `runBot temper: 'off'` keeps older gates' numbers. Toast shipped now (from S-94b) so a cut reads.
+- Measured: 6 / 6 sites on 64 of 64 seeds, ~17 ms a world; beam dps L0 1.0, mid 3.2 → a cell 2.4 s / 0.75 s, a 6-cell
+  vein 4.5 s at mid vs a ~4 s window (0.5 → 1 at 8 s / heat): the second window is the norm (S-94c measures).
+- `temper.cjs`: placement (64 seeds, every list incl. bolides), the real beam cold / hot / after an overheat, pay once
+  Drift = Surge, save round trip, old save skip, grown world. Fails before (no module).
+
 ## Session 259 — Audit: bolides vs Anomalies counted, B-142 `bolidrun` caught the wrong bolide, 09 archive (v1.20.200, D-314)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `bolide.js` (latch, spring, taut hold,
   bank, unlatch, save / load, clear), `bolideview.js`, `bolidrun.mjs`, the 36 → 37 save step and its grow path.

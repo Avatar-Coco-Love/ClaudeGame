@@ -21,7 +21,7 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
   bolides, a bolide as a world cell, mirror cells.
 
 ## M26 — Temper: Kiln veins the beam cuts only while the core runs hot (D-312, `07-Build-Specs-35.md`) → v1.21
-- **S-94a** veins: 6 a 256 world in the Kiln (4–6 `T.TEMPER` cells), damage only at heat ≥ 0.5, last cell pays
+- **S-94a** ✅ (v1.20.201, D-315) veins: 6 a 256 world in the Kiln (4–6 `T.TEMPER` cells), damage only at heat ≥ 0.5, last cell pays
   24 ⬟ + 20 ◆ once, save (`tempers`, `temperSkip`), grown worlds get them outside the old square.
 - **S-94b** reads: lit while hot and near, a 0.5 tick on the heat arc, dull spark / tick when cold, map glyph + legend
   "Temper", Guide card, ring as the key turns, toast.

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.201 — 2026-12-03
+- New in the Kiln: six Temper veins, small clusters of dark ember rock with a hot red edge. Your beam bites into them
+  only while it runs hot (the heat arc past half); cold, it just warms up. Cut a whole vein before it overheats and it
+  breaks open for 24 ⬟ + 20 ◆. Same in Drift and Surge. Older saves keep what you've already seen as it was.
+
 ## v1.20.200 — 2026-12-03
 - Health check, no change in play: the bolide test bot now tows whichever bolide it actually caught, and a new check
   keeps buffs found inside bolide pockets rare.
