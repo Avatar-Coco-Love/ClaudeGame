@@ -47,3 +47,10 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
 - 09 archive: sessions 259–263 → `archive/2026-12-03-09-sessions-259-263.md`. D-328…332 checked against code (pay 1⬟+8◆).
 - Workflow review (D-138): too much: re-running 8-seed bot gates as evidence (noise); too little: a gate's own verdict
   refusing thin samples. Now in `temperrun` (D-333); other gates already set seed floors (huntstat, D-261).
+
+## Session 270 — Build: S-94d Temper's map legend row (v1.21.211, D-329)
+- `maplegend.js`: `GLYPH.temper` reuses `temperMark`; `LEGEND` gains Temper after Bolide (21 kinds).
+- `mapview.cjs` fit: portrait ≤ 5 lines in both text sizes (D-329). Observed at 320×568 normal: exactly 5 lines,
+  "Old edge" alone on the last; screenshot checked. 568×320 fits beside the map.
+- `tempermap.cjs` (browser): a seen live vein lists "Temper", a paid one not; failed on the old `maplegend.js`
+  (live []). Header note "no legend row yet" dropped. No save change, no new bugs.

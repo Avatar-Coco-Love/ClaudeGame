@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.211 — 2026-12-03
+- The big map's legend now has a "Temper" row: an ember cross-hatched square for each heat vein you've seen and not
+  yet cut. On the smallest phones the legend may take a fifth line.
+
 ## v1.21.210 — 2026-12-03
 - No change in play: a health check. The Temper test that keeps Drift and Surge's vein rewards equal is now steadier:
   it only gives a verdict when enough veins were cut, and no single test world can swing it.

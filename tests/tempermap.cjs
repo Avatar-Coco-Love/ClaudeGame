@@ -1,7 +1,6 @@
 // S-94b2 Temper reads off the vein (D-316, D-318, D-321): smoke.cjs calls nodeChecks / browserChecks. A beam on cold temper
 // ticks dull and raises the hint; the heat crossing the key near a seen vein rings once a crossing; the pay plays the bank
-// chime; a seen live vein marks the map (an ember cross-hatched square; no legend row yet: a 21st kind breaks the 320 px
-// fit, D-321); on the page, the hint line shows whole while beaming a cold vein. The Guide row: guide.cjs; levels: audio.cjs.
+// chime; a seen live vein marks the map (an ember cross-hatched square) and lists "Temper" in the map legend (S-94d, D-329); on the page, the hint line shows whole while beaming a cold vein. The Guide row: guide.cjs; levels: audio.cjs.
 // Fails on v1.20.205 (no temperCues / drawTemperMarks). Usage: node tests/tempermap.cjs [--browser]   (TEMPERMAP_SHOT=path.png)
 const J = JSON.stringify;
 
@@ -85,6 +84,16 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.evaluate(() => clearInterval(window.__lumen.heatTimer));
   check('S-94b2 tempermap (browser): parked by a seen vein, beaming it cold shows the hint "Temper: keep beaming until heat passes the tick", whole on one line at 390 px (D-321); hot, it clears',
     cold === 'Temper: keep beaming until heat passes the tick' && hot !== cold, J({ cold, hot }));
+  // S-94d (D-329): the map legend lists "Temper" while the seen vein is live, and drops it once the vein is paid.
+  const legend = () => pg.evaluate(() => { const L = window.__lumen; L.mapView.close(); L.mapView.show();
+    const r = [...document.querySelectorAll('.maplegend .lg')].filter(e => e.dataset.kind === 'temper').map(e => e.textContent); L.mapView.close(); return r; });
+  const live = await legend();
+  await pg.evaluate(() => { const g = window.__lumen.game, w = g.world, s = g.tempers.sites[0]; g.heat = 0.9;
+    for (const c of s.cells) if (w.cells[c] === 18) w.hit(c % w.w, Math.floor(c / w.w), 1e9); });
+  await pg.waitForTimeout(200);
+  const paidRow = await legend(), paid = await pg.evaluate(() => window.__lumen.game.tempers.sites[0].paid);
+  check('S-94d tempermap (browser): a seen live vein lists "Temper" in the map legend; once paid, the row is gone (D-329)',
+    J(live) === J(['Temper']) && paid && paidRow.length === 0, J({ live, paid, paidRow }));
   await pg.close();
 }
 
