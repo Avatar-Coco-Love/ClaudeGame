@@ -66,4 +66,7 @@ Continues `09-Implementation-Log-33.md`; sessions 244–249 archived in audit 25
   leaves 1 in 1 200 (seed 4242 at 256: 3). A 1-wide road stops the bolide flush at the pocket; core held at 96 px.
 - Test pitfall: sites chosen after the gel carve differed from the generated world's (picked them next to `seepAt`).
   `grow.cjs` pinned the frame step as the last STEPS entry (D-221 pin): now it must only exist. No bugs.
+- Smoke 1: 3 fixtures met a bolide (gel lane latched one; tracer's first floor was a pocket; haulrun's straight
+  bot snagged in its own 1-wide tunnel, 6/20 never home): each now runs `clearBolides` (as bots). For S-92c: a tow
+  snagged in a 1-wide tunnel holds until the player widens it or falls (no drop key, Q-062).
 - This conversation runs 6 PRs at the owner's ask (D-309), each by a fresh subagent; this is one of them.

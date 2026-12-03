@@ -10,6 +10,7 @@ const quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
+  const { clearBolides } = await import('../src/bolide.js');
   const { World, vaultSites, packBits } = await import('../src/world.js');
   const { gelSites, clearGel, noteGel, beadCount, updateGel } = await import('../src/gel.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
@@ -40,7 +41,7 @@ async function nodeChecks(check) {
 
   // A lane east of the Nexus in the Veil (no pocket reaches it): 3 rows, 24 cells; `gel` marks cells [8, 14).
   const lane = (mode, gel) => {
-    const g = make(mode), w = g.world, y0 = Math.floor(w.cy), x0 = Math.floor(w.cx) + 22;
+    const g = make(mode), w = g.world, y0 = Math.floor(w.cy), x0 = Math.floor(w.cx) + 22; clearBolides(g); // S-92a: before the carve; a Veil bolide by the lane would tow (thrust × drag)
     for (let y = y0 - 1; y <= y0 + 1; y++) for (let x = x0; x < x0 + 24; x++) { const c = y * w.w + x; w.cells[c] = T.EMPTY; w.gel[c] = gel && x >= x0 + 8 && x < x0 + 14 ? 1 : 0; }
     g.god = true; g.pickups.length = 0; g.hunters.length = 0; g.hunt.off = true;
     const p = g.player; p.x = (x0 + 8) * CELL + 1; p.y = (y0 + 0.5) * CELL; p.vx = p.vy = 0;
