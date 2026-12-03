@@ -115,12 +115,20 @@ async function nodeChecks(check) {
       round && J(up.temperSkip) === '[2]' && asGen && rest && grown, J({ round, skip: up.temperSkip, asGen, rest, grown, left: sv.tempers }));
   }
 
+  // Audit 269 (D-333): the gate's verdict needs ≥ 8 seeds and ≥ MIN_VEINS veins cleared in each mode (8 seeds: 9 / 2).
+  {
+    const { temperVerdict, MIN_VEINS } = await import('../tools/temperrun.mjs');
+    const v = [temperVerdict(8, [9, 2], false), temperVerdict(32, [19, 12], true), temperVerdict(32, [19, 12], false), temperVerdict(4, [20, 20], true)];
+    check('Audit 269 temperrun verdict: no verdict under 8 seeds or under MIN_VEINS (10) veins cleared in a mode, else PASS / FAIL',
+      MIN_VEINS === 10 && /^no verdict \(veins/.test(v[0]) && v[1] === 'PASS' && v[2] === 'FAIL' && /^no verdict \(4 seeds/.test(v[3]), J(v));
+  }
+
   // S-94c (D-328): the Temper gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build from a Kiln pad.
   {
     const out = await require('./gates.cjs').run('temperrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
     const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
-    check('S-94c Temper gate: vein ÷ Kiln mine worth/min in 0.8–1.5 each mode, Surge / Drift vein worth/min in 0.8–1.25 (90 % interval meets it), median attempts a vein ≤ 3, median clear ≤ 20 s, veins cleared in both modes (temperrun.mjs, 32 seeds × 20 min)',
-      /gate: temper PASS \(S-94c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; worth the trip in both modes ok; attempts a vein med [\d.]+ \(≤ 3\) ok; clear med [\d.]+ s \(≤ 20\) ok; veins cleared in both modes ok$/.test(band) &&
+    check('S-94c Temper gate: vein ÷ Kiln mine worth/min in 0.8–1.5 each mode, Surge / Drift vein worth/min in 0.8–1.25 (90 % interval meets it; any one seed left out stays in it, D-333), median attempts a vein ≤ 3, median clear ≤ 20 s, veins cleared in both modes (temperrun.mjs, 32 seeds × 20 min)',
+      /gate: temper PASS \(S-94c, 32 seeds × 20 min/.test(out) && /leave-one-seed-out [\d.]+–[\d.]+ in band\] \(0\.8–1\.25\) ok; worth the trip in both modes ok; attempts a vein med [\d.]+ \(≤ 3\) ok; clear med [\d.]+ s \(≤ 20\) ok; veins cleared in both modes ok$/.test(band) &&
       rows.every(r => /vein \/ mine [\d.]+ \(0\.8–1\.5\) ok, .* cleared [1-9]\d*/.test(r)), band.slice(0, 300));
   }
 }

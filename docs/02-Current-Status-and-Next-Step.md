@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-03_ · **Session counter: 268** · **Version: v1.21.209**
+_Last updated: 2026-12-03_ · **Session counter: 269** · **Version: v1.21.210**
 **Scope (D-119, `01`):** M1–M26 ✅ (v1.0 = M5 … v1.19 = M24 Seep, v1.20 = M25 Bolide, v1.21 = M26 Temper; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Grow: S-93a / b ✅ (D-304…307, `grow.js`); M25 Bolide ✅ (D-300…313, `07-…-33`). M26 Temper ✅ (D-312…328, `07-…-35`). M27 Store (owner, D-322…327, `07-…-37/38`, owner steps `11`).
 
 ## What's real right now
@@ -26,7 +26,7 @@ _Last updated: 2026-12-03_ · **Session counter: 268** · **Version: v1.21.209**
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). Pick (S-95, D-319): Craft-tab "Place this next". `08`.
 - Bolides (S-92a/b, D-308/310, `bolide.js`, `bolideview.js`): towed home by 2-wide roads, 2×2 turns (D-311); gate `bolidrun` (D-313). `08-…-3`.
-- Temper (S-94a…c, `temper.js`, `temperview.js`): 6 Kiln veins, cut at heat ≥ 0.5; gate `temperrun` (D-328). `08-…-3`.
+- Temper (S-94a…c, `temper.js`, `temperview.js`): 6 Kiln veins, cut at heat ≥ 0.5; gate `temperrun` (D-328; ≥ 10 veins a mode, D-333). `08-…-3`.
 - Seeps (S-91a…c, D-296/297/301, `seep.js`, `seepview.js`): 6 sealed springs; a carve wakes a 40-cell flood (ore beside +2). `08-…-3`.
 - Chords (S-89a…c, D-286…291, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites of 3–4 `T.CHORD` cells; all broken in 4 s pays, else rock; pulse, blink, notes, map triad: `08-…-3`.
 - Gel (S-87a…d, `gel.js`, D-271…278), Geode (S-88a/b, `geode.js`, D-280…284): `08-…-3`.
@@ -37,7 +37,7 @@ _Last updated: 2026-12-03_ · **Session counter: 268** · **Version: v1.21.209**
 - Darkness/light, minimap (D-123; tap / N: map, D-191; swipe aims, D-252; zoom D-266 / D-267; legend S-76, `maplegend.js`), Nexus pointer, toasts, audio ceilings. `08`.
 - Desktop (WASD + mouse), touch (twin sticks). Touch: actions top-right, out of the aim corner (D-235, `hudzone.cjs`; S-75 arc gone); ⟂'s 1 s name below it, toast only in short landscape (D-238). Phones: no key badges, buttons ≥ 44 px, landscape ◎⟂♪≡ top row, glyph-only ◎ ⟂ ≤ 700 px (D-050, D-058, D-064); bank wraps 3 + 2 (D-137).
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 38 (`tempers`, S-94a), old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
-- History: `05`, `06` (part 51 from D-329; last D-332), `03` (Q-xxx), `08`…`08-…-3` system detail, `09` (tail `09-…-36`). "continue": `10` (D-136).
+- History: `05`, `06` (part 51 from D-329; last D-333), `03` (Q-xxx), `08`…`08-…-3` system detail, `09` (tail `09-…-36`). "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a…c, S-95 built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
 
@@ -46,4 +46,4 @@ _Last updated: 2026-12-03_ · **Session counter: 268** · **Version: v1.21.209**
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 
 ## Next step (one thing)
-Audit 269 (counter % 5 = 4). Then Build 270: S-94d legend row (D-329, `07-…-35`), then S-96a.
+Build 270: S-94d legend row (D-329, `07-…-35`). Then Build 271: S-96a.
