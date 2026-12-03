@@ -15,8 +15,8 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
   (needs 2-wide roads), latch on touch, line 1.5 / taut 3 cells, thrust × 0.8, bank once, save (format 37, `bolideSkip`).
 - ✅ **S-92b** (Build 256, v1.19.197, D-310): hexagon + line (brighter taut), seen once carved, map mark + legend row
   "Bolide" (20 kinds), Guide row, hum / knock / chime, toast; `bolidemap.cjs`.
-- **S-92c** `bolidrun` gate: worth a minute vs the mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25 at 32 seeds; M25 ✅.
-  The bot turns on full 2×2 corners (a notched corner holds the tow, Design 257, D-311).
+- ✅ **S-92c** (Build 258, v1.20.199, D-313): `bolidrun` gate PASS (bolide ÷ mine 1.27 / 1.08, Surge ÷ Drift 0.955,
+  32 seeds); `BOLIDE_PAY` 30 + 6 / 40 + 12 → 6 + 1 / 9 + 2. **M25 ✅.**
 - Cut (D-300): a drop key (Q-062), 1-wide towing, the Echo towing, creatures that chase or block it, Shoal / Kiln
   bolides, a bolide as a world cell, mirror cells.
 

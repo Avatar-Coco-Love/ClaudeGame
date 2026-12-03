@@ -4,6 +4,7 @@
 // open. Tow: latch on touch; a 1-wide road stops it and the taut line holds the core; a 2-wide one passes; thrust × drag;
 // banked once at the Nexus, Drift = Surge pay; a core death unlatches it where it is, a touch relatches; the Weave refuses
 // its cell. Save round trip (+ growSave shifts it); an old save skips a seen site (bolideSkip), the rest rest at the centre.
+// S-92c: the gate line (bolidrun.mjs).
 // Usage: node tests/bolide.cjs
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -124,6 +125,15 @@ async function nodeChecks(check) {
     const rest = o.bolides.sites.filter((x, i) => i !== 2).every(x => x.on && x.state === 0 && x.b.x === (x.x + 0.5) * CELL && x.b.y === (x.y + 0.5) * CELL);
     check('S-92a bolide: save round trip (a moved bolide to 0.01 cell, a banked one stays banked); growSave shifts it 48 cells; an old save skips a seen site (bolideSkip, cells as generated), the rest rest at their centres',
       round && grown && J(up.bolideSkip) === '[2]' && !os.on && asGen && rest, J({ round, grown, skip: up.bolideSkip, asGen, rest }));
+  }
+
+  // S-92c (D-313): the Bolide gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build, hunters on.
+  {
+    const out = await require('./gates.cjs').run('bolidrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
+    check('S-92c Bolide gate: bolide ÷ mine worth/min in 0.8–1.5 each mode, Surge / Drift bolide worth/min in 0.8–1.25 (90 % interval meets it), bolides banked in both modes (bolidrun.mjs, 32 seeds × 20 min)',
+      /gate: bolide PASS \(S-92c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; worth the trip in both modes ok; bolides banked in both modes ok$/.test(band) &&
+      rows.every(r => /bolide \/ mine [\d.]+ \(0\.8–1\.5\) ok, seen \d+ banked [1-9]\d*/.test(r)), band.slice(0, 260));
   }
 }
 

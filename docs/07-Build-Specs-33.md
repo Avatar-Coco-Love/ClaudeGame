@@ -19,7 +19,7 @@ most; logic in a new `bolide.js`, its look in `bolideview.js`.
   the core's thrust is × `BOLIDE_DRAG` 0.8. Past `BOLIDE_TAUT` 3 cells the core's velocity away from it is removed
   (held: the snag shows in the core's own motion). Only one at a time; touching a second does nothing.
 - **Bank / lose:** its centre inside `NEXUS_RADIUS` banks `BOLIDE_PAY` (Veil 30 ◆ + 6 ▲, Deep 40 ◆ + 12 ▲; gate
-  tunes) to the bank, once; the site is spent. The core falling unlatches it where it is (both modes); touch relatches.
+  tunes: S-92c set 6 + 1 / 9 + 2, D-313) to the bank, once; the site is spent. The core falling unlatches it where it is (both modes); touch relatches.
 - **Save (format + 1, upgrade step):** `bolides` = per site [state (0 resting, 1 banked), x, y in cells to 0.01];
   latched is not saved (it rests where it was). An old save: a site whose 3×3 was explored goes in `bolideSkip`
   (as `chordSkip` / `seepSkip`), the rest load resting at their centres.
