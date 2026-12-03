@@ -31,7 +31,7 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 - **S-94b1** ✅ (v1.20.202, D-316) in-play reads: cross-hatch, lit while hot and near (pulse), the arc's key ticks, dull spark.
 - **S-94b2** ✅ (v1.20.206, D-321) map glyph (legend row waits on Q-066, Design 267), Guide card, sound (dull tick cold, ring as the key turns, chime at the pay), the warm-up hint (D-318).
 - **S-94c** ✅ (v1.21.208, D-328) `temperrun` gate in smoke; pay cut to 1 ⬟ + 8 ◆ (vein ÷ Kiln mine 1.22 / 1.07, Surge ÷ Drift 0.91).
-- **S-94d** the legend row "Temper" (Design 268, D-329: portrait ≤ 5 lines in both text sizes; closes Q-066). Patch, after M26 ✅.
+- **S-94d** ✅ (v1.21.211) the legend row "Temper" (Design 268, D-329: portrait ≤ 5 lines in both text sizes; closes Q-066). Patch, after M26 ✅.
 - Cut (D-312, D-330): renewable Calx (Q-028 holds), a Shoal twin (Q-064 closed no), temper on 160 worlds, heat that hurts,
   a timer on the vein (the heat is the clock), a crafted heater.
 
