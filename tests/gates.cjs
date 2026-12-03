@@ -15,6 +15,9 @@ function run(tool, args = []) {
 }
 // Every gate a smoke test awaits (same tool + args as the test, or it simply runs twice). Unawaited rejections are held.
 const SMOKE = [['eventrun.mjs'], ['eventrun.mjs', '--call'], ['biomefoe.mjs', '--biome=kiln'], ['biomefoe.mjs', '--biome=shoal', '--seeds=8'], ['biomefoe.mjs', '--biome=kiln', '--wards=2'], ['bossrun.mjs'], ['bossrun.mjs', '--boss=gyre'], ['echobot.mjs', '--orders'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seeds=32'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seeds=16'], ['huntrun.mjs', '--no-echo', '--seeds=32'], ['huntrun.mjs', '--no-echo', '--decoy', '--feint', '--seeds=16'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--weave', '--why', '--seeds=1', '--minutes=2'], ['huntrun.mjs', '--rings=deep', '--mode=drift', '--no-echo', '--seed=2', '--minutes=1'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seed=9'], ['featrun.mjs'], ['gelrun.mjs'], ['geoderun.mjs'], ['chordrun.mjs'], ['seeprun.mjs'], ['bolidrun.mjs']];
+/** Audit 264 (B-143, D-320): settles once every gate started so far has exited (at once when none was started), so a
+ *  timed budget measures the game, not the smoke's own bot processes on the same cores. */
+const idle = () => Promise.allSettled([...started.values()]);
 function prestart() { for (const [t, ...a] of SMOKE) run(t, a).catch(() => {}); }
 
 /** Smoke check: every run(...) in a test file is in SMOKE (else prestart misses it and it runs back to back again), and no
@@ -32,4 +35,4 @@ function nodeChecks(check) {
     calls.length >= SMOKE.length && !missing.length && !sync.length, `calls ${calls.length}, missing ${missing.join('; ') || '—'}, sync ${sync.join(', ') || '—'}`);
 }
 
-module.exports = { run, prestart, SMOKE, nodeChecks };
+module.exports = { run, prestart, idle, SMOKE, nodeChecks };

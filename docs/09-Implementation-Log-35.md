@@ -1,22 +1,6 @@
 # 09 — Implementation Log, part 35
 
-Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 256). Newest last.
-
-## Session 257 — Design: a bolide tow play-tested, S-92c refined, M26 Temper specced (v1.19.198, D-311, D-312)
-- Play-test (Chromium 800×600, keyboard WASD, pinned New World, god, hunters off): Veil bolide 41 cells out, a 2-wide
-  L road to the Nexus. Arms only overlapping (notched corner): held taut 90 s, bolide on the inner corner. Full 2×2
-  corner: banked in 12 s (taut 1 % of samples). Screenshot viewed: hexagon + line read clearly in the road. No page errors.
-- Measured (32 seeds × 160 / 256, node): bolide distance Veil 28–44 cells (median 35–37), Deep 52–76 (68).
-- S-92c refined (`07-…-33`): bot turns on 2×2 corners, carves a held press after 3 s (D-311). M26 Temper specced
-  (`07-…-35`, S-94a…c, D-312), roadmap `04-…-7`, Q-064. No bugs.
-
-## Session 258 — Build: S-92c `bolidrun` gate, M25 ✅ (v1.20.199, D-313)
-- `tools/bolidrun.mjs` + a gate line in `bolide.cjs` (prestarted in `gates.cjs`). 32 seeds × 20 min runs in ~25 s.
-- At 30 + 6 / 40 + 12 the gate failed: bolide ÷ mine 6.3 / 5.6 (Veil trips ~12 s, as the Design 257 play-test). Pay
-  ÷ 5 → PASS (1.27 / 1.08; Surge ÷ Drift 0.955). Only Veil bolides banked at the mid build (Deep is past its range).
-- Observed: the first bot led the core 2 blocks ahead, inside the line's slack, so the bolide never moved; and a bolide
-  pulled along the pocket's edge snagged short of taut (no hold). Fixed in the bot (lead 4, hold on no progress). No
-  game bugs.
+Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 256); sessions 257–258 archived in audit 264 (`archive/2026-12-03-09-sessions-254-258.md`). Newest last.
 
 ## Session 260 — Build: S-94a Temper veins (v1.20.201, D-315)
 - `temper.js`: 6 veins a 256 / grown world (`'temper:' + k`, 4–6 cells grown 4-connected in generated Kiln ROCK / DENSE),
@@ -73,3 +57,13 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   font draws ⊕ like "(+)", still readable) and the Craft tab (toggle rows). Container restarted mid-session; no loss.
 - Smoke: run 1 963 / 965 (S-38, S-29: VERSION bumped mid-run), run 2 964 / 965: B-143 `bigworld` 256 new-Game
   budget 156 ms median under load (run 1 and alone: 92 ms pass). Timing flake, not this change; audit 264 checks it.
+
+## Session 264 — Audit: B-143 the build budget under gate load, 09 archive (v1.20.205, D-320)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `temper.js` (sites in game = seed-only
+  draw on 40 seeds; the Burrower can't dig it, a Rift never retypes it, weave / destroy keep the pay once),
+  `temperview.js`, S-95 `pickPlace` / `otherCarried` / Guide cards, the HUD key (`craft.last` in it). No bug found.
+- B-143 (fixed): the 256 new-Game budget timed while the bot gates ran on the 4 cores; it now awaits `gates.idle()`
+  (D-320); this smoke waited 0 s (gates already done, 84 / 90 / 116 ms), so B-143's load may not be the gates. Profile (node): 20 ms a game, `generate` ~70 %, site draws ~25 % (`gelSites` ×4, `ventSites` ×2).
+- D-315…D-319 match the code. Debt carried twice: none. 09 sessions 254–258 archived.
+- Workflow review (D-138): the same timing flake came back 130 sessions after B-096 because its fix (more seeds) treated
+  the symptom; a load-sensitive check now names its load and removes it. Too little: a perf trend line (watch added).

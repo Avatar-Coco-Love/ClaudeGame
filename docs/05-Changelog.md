@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.205 — 2026-12-03
+- No change in play: a health check. The test suite's load-time check now waits for its background bots to finish,
+  so it measures the game, not the tests.
+
 ## v1.20.204 — 2026-12-03
 - You choose what B / ✦ places: in the Craft tab every item you carry has a "Place this next" button. The place button
   now shows the other items you carry as small glyphs under it, so a crafted Relay is never hidden behind your Beacons.
