@@ -35,3 +35,15 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
   worth / min 91.9 / 43.8. Same split as D-328; reported, not gated (D-331). The 32-seed gate in smoke decides.
 - Owner ask (chat): `11` steps 7–8, recruit ~15–20 testers before the 14-day closed test; a session guides it (D-332).
 - S-96a spec: the About row and top line show `VERSION` (the spec said v1.22.x; M27 ✅ makes v1.22). Decisions part 51.
+
+## Session 269 — Audit: `temperrun` verdict needs enough veins and a steady ratio, 09 archive (v1.21.210, D-333)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `temper.js`, `temperview.js`,
+  `temperrun.mjs`. Measured clear: 288 veins (48 seeds) stay T.TEMPER after gel / seep stamping; no vein cell inside a
+  Spire's Wake lanes or footprint (512 seeds, nearest 24 cells); the Burrower's DIG set skips T.TEMPER.
+- Orchestrator's flake question: two 32-seed `temperrun` runs printed identical lines (deterministic). Thin, not flaky:
+  Surge 12 veins / 3.4 vein-min; leave-one-seed-out 0.86–1.06 (band 0.8–1.25). The 8-seed FAIL was 2 Surge veins.
+  D-333: no verdict under 10 veins a mode; the band also needs every leave-one-seed-out ratio in band.
+- Audit 264's watch: new Game at 256 98 ms alone (101 under smoke load), under 110; carried once.
+- 09 archive: sessions 259–263 → `archive/2026-12-03-09-sessions-259-263.md`. D-328…332 checked against code (pay 1⬟+8◆).
+- Workflow review (D-138): too much: re-running 8-seed bot gates as evidence (noise); too little: a gate's own verdict
+  refusing thin samples. Now in `temperrun` (D-333); other gates already set seed floors (huntstat, D-261).

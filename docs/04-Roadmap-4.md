@@ -36,3 +36,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 264 leftovers** (sweep in-session: `temper.js`, `temperview.js`, S-95 `craft.js` / `guide.js` / `main.js`;
   fixed: B-143 the build budget under gate load, D-320). Watch: new Game at 256 rose 67 → 84 → 92 ms alone (sessions
   92 / 144 / 264) as site systems grew; dedupe the repeated site draws if it passes 110. Open: none new.
+- **Audit 269 leftovers** (sweep in-session: `temper.js`, `temperview.js`, `temperrun.mjs`; vein vs gel / seep / Wake lanes
+  measured clear; fixed: `temperrun` verdict on too few veins, D-333). Audit 264's new-Game watch carried once (98 ms
+  alone, 101 under smoke load; close at 274 if under 110). Open: none new.

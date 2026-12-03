@@ -15,6 +15,9 @@
 // Drift vein worth / min in 0.8–1.25 with its 90 % interval meeting the band (huntstat.bandInterval over seeds); median
 // attempts a vein ≤ 3 (learnable, not a wall); median clear ≤ 20 s (D-318); veins cleared in both modes.
 // Tune order on a miss (D-312): TEMPER_HP, then TEMPER_HEAT, then TEMPER_PAY.
+// Audit 269 (D-333): no verdict under 8 seeds or under MIN_VEINS veins cleared in a mode (8 seeds clear ~2 in Surge: too
+// few to read a rate); the Surge ÷ Drift ratio must stay in its band with any one seed left out (printed), so a pass never
+// rests on one seed and a near edge shows before it flips.
 // Usage: node tools/temperrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, KILN_RING, ORE_KIND, ORE_WORTH } from '../src/config.js';
@@ -28,6 +31,10 @@ const GIVE_S = 60, VEIN_HULL = 0.75, DETOUR = 30, SKIP_S = 90, COLLECT = 300, NE
 const KILN_ORE = new Set(['shard', 'prism', 'calx']);
 const worthOf = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0);
 const PAY = worthOf(TEMPER_PAY), PAY_N = Object.values(TEMPER_PAY).reduce((a, n) => a + n, 0);
+export const MIN_VEINS = 10;
+/** The gate's verdict: none with too few seeds or veins (a rate off a handful of veins is noise), else PASS / FAIL. */
+export const temperVerdict = (seeds, cleared, pass) => seeds < 8 ? `no verdict (${seeds} seeds < 8)` :
+  Math.min(...cleared) < MIN_VEINS ? `no verdict (veins cleared ${cleared.join(' / ')}, < ${MIN_VEINS} in a mode)` : pass ? 'PASS' : 'FAIL';
 const med = v => { if (!v.length) return NaN; const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
 
 /** biomefoe's Kiln start: the ring's median-distance cell on the axis farthest from vaults / Spires, a 3×3 pad, a Relay. */
@@ -158,12 +165,17 @@ function main() {
   // Surge in its first slot, so the ratio printed is Surge ÷ Drift (as bolidrun).
   const bi = bandInterval(rows.drift.map((r, i) => { const s = rows.surge[i];
     return { drift: { on: s.veMin, off: s.veMin + s.pay }, surge: { on: r.veMin, off: r.veMin + r.pay } }; }));
-  const iv = Number.isFinite(bi.lo) ? `${bi.lo.toFixed(2)}–${Number.isFinite(bi.hi) ? bi.hi.toFixed(2) : '∞'}, ${(100 * bi.inBand).toFixed(1)} % of ${BAND_DRAWS} draws in band, ${bi.overlaps ? 'meets' : 'misses'} it` : 'n/a';
+  const loo = rows.drift.map((_, i) => { const r = m => sum(rows[m].filter((_, j) => j !== i), x => x.pay) / Math.max(1e-9, sum(rows[m].filter((_, j) => j !== i), x => x.veMin));
+    return r('surge') / Math.max(1e-9, r('drift')); });
+  const steady = SEEDS > 1 && Math.min(...loo) >= 0.8 && Math.max(...loo) <= 1.25; // no pass that rests on one seed
+  const jk = SEEDS > 1 ? `; leave-one-seed-out ${Math.min(...loo).toFixed(2)}–${Math.max(...loo).toFixed(2)} ${steady ? 'in' : 'off'} band` : '';
+  const iv = Number.isFinite(bi.lo) ? `${bi.lo.toFixed(2)}–${Number.isFinite(bi.hi) ? bi.hi.toFixed(2) : '∞'}, ${(100 * bi.inBand).toFixed(1)} % of ${BAND_DRAWS} draws in band, ${bi.overlaps ? 'meets' : 'misses'} it${jk}` : 'n/a';
   const found = ['drift', 'surge'].every(m => sum(rows[m], r => r.cleared) > 0), learn = tries <= 3, quick = clear <= 20;
-  console.log(`${BUILD} band: Surge / Drift vein worth/min ${q.toFixed(3)} [90 % interval ${iv}] (0.8–1.25) ${band && bi.overlaps ? 'ok' : 'FAIL'}; ` +
+  console.log(`${BUILD} band: Surge / Drift vein worth/min ${q.toFixed(3)} [90 % interval ${iv}] (0.8–1.25) ${band && bi.overlaps && steady ? 'ok' : 'FAIL'}; ` +
     `worth the trip in both modes ${trip ? 'ok' : 'FAIL'}; attempts a vein med ${tries} (≤ 3) ${learn ? 'ok' : 'FAIL'}; ` +
     `clear med ${clear.toFixed(1)} s (≤ 20) ${quick ? 'ok' : 'FAIL'}; veins cleared in both modes ${found ? 'ok' : 'FAIL'}`);
-  const pass = band && bi.overlaps && trip && learn && quick && found;
-  console.log(`gate: temper ${SEEDS < 8 ? `no verdict (${SEEDS} seeds < 8)` : pass ? 'PASS' : 'FAIL'} (S-94c, ${SEEDS} seeds × ${MINUTES} min, ` +
+  const pass = band && bi.overlaps && steady && trip && learn && quick && found;
+  const cleared = ['drift', 'surge'].map(m => sum(rows[m], r => r.cleared));
+  console.log(`gate: temper ${temperVerdict(SEEDS, cleared, pass)} (S-94c, ${SEEDS} seeds × ${MINUTES} min, ` +
     `TEMPER_HP ${TEMPER_HP}, TEMPER_HEAT ${TEMPER_HEAT}, TEMPER_PAY ${TEMPER_PAY.calx}⬟+${TEMPER_PAY.shard}◆)`);
 }

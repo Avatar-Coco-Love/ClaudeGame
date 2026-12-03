@@ -33,6 +33,14 @@ edit; list rejected alternatives). D-329 on.
 - Rejected: keeping the Burrower off a parked core on a vein (a special case the player can't see); a Drift-only pay
   bump (an unequal reward); gating held gain (D-328: no pay meets both bands).
 
+## D-333 — `temperrun` verdict: ≥ 10 veins a mode, and steady with any one seed left out (Audit 269)
+- Checked the orchestrator's worry (8 seeds failed while 32 passed): the gate is deterministic (two 32-seed runs printed
+  the same lines), so it cannot flip between runs. The 8-seed run cleared 2 Surge veins: a rate off 2 veins is noise,
+  yet the tool printed FAIL. At 32 seeds (19 / 12 veins) Surge ÷ Drift 0.906, leave-one-seed-out 0.86–1.06; 64 seeds 0.834.
+- Now: no verdict under 8 seeds or under MIN_VEINS (10) veins cleared in a mode; the band also needs the ratio with any
+  one seed left out inside 0.8–1.25 (printed on the band line). A pure `temperVerdict` check in `temper.cjs`.
+- Rejected: 64 seeds in smoke (twice the gate time for a ratio already watched by D-331); a wider band (weakens D-002).
+
 ## D-332 — Store closed test: testers first, then the 14-day clock; Claude guides the owner step by step (owner, 268)
 - Owner ask: before the closed test starts, recruit ~15–20 testers (above Play's minimum so drop-outs don't restart
   the 14 days): a Google Group as the tester list, a join link from the live site and communities, friends; tester-swap
