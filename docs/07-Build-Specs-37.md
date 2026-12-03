@@ -28,7 +28,13 @@ Owner ask (chat, session 266). M27 starts after S-94c closes M26 and the deferre
 
 ## S-96b — Feedback (D-325; no backend)
 - **Where:** About row → "Feedback", plus a Guide card "Feedback" that opens it. Not on the death card or the ending
-  (one door; a form there reads as a nag). The form never opens itself.
+  (one door; a form there reads as a nag). The form never opens itself. D-335: About becomes a block, "About v…" on
+  its own line, then a wrapping button group (8 px gap): Version history · Feedback (· Privacy, S-96c); measured at
+  320×568 the row is 254 px inside, the label 111 px + one 131 px button, so a third button can't share the line.
+- **Long sheets (D-335):** `#feedback` and `#history` keep their header (title + ✕) `position: sticky; top: 0` inside
+  the scrolling sheet, opaque background: play-test 272 found ✕ 1467 px above view mid-history on a phone (touch has
+  no Esc). Minor headings read "v1.21 · M26 Temper done" (a minor counts milestones shipped, D-046, so v1.20 holds
+  Temper's slices; "v1.20 — M25 Bolide" read as if they were Bolide work).
 - **Form** (`#feedback`, `src/feedback.js`): kind chips Bug / Idea / Balance / Praise / Other (one picked, none at
   start: send is dim until one is); "What happened?" textarea (2000 chars, live count); for Bug two short fields
   "What did you expect?" / "Can you make it happen again?" (Always / Sometimes / Once); "How's the game feeling?"
@@ -47,7 +53,8 @@ Owner ask (chat, session 266). M27 starts after S-94c closes M26 and the deferre
 - **Tests `feedback.cjs`:** node: `issueUrl()` has the label, kind, `VERSION`, stays ≤ 7000 with 2000 chars + 10 long
   errors and keeps the text whole; details off → no seed / UA in the body. Browser: a thrown error lands in the log;
   send dim until a kind is picked; the Bug fields show only for Bug; the draft survives a reload; 320×568 fits with
-  the keyboard-sized viewport (320×300). One screenshot.
+  the keyboard-sized viewport (320×300). `history.cjs` + feedback: scrolled to the bottom, ✕ is in view and closes;
+  About buttons all ≥ 44 px on touch and inside the sheet. One screenshot.
 
 ## S-96c — Privacy page, Android back, delete my data
 - **`privacy.html`** (site root, copied by `pages.yml`, plain page in the game's colours, no scripts): what stays on
