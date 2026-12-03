@@ -67,7 +67,10 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now(), B = g.bolides;
     nowT = t;
-    if (!cur && B.latched >= 0) { cur = B.sites[B.latched]; startT = t; } // latched in passing: tow it
+    if (B.latched >= 0 && cur !== B.sites[B.latched]) { // latched in passing (B-142: even on the way to another): tow that one
+      if (!cur) startT = t;
+      cur = B.sites[B.latched]; road = null;
+    }
     if (!cur) {
       if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;

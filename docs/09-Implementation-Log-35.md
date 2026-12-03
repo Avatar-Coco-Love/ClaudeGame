@@ -18,3 +18,17 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   pulled along the pocket's edge snagged short of taut (no hold). Fixed in the bot (lead 4, hold on no progress). No
   game bugs.
 
+## Session 259 — Audit: bolides vs Anomalies counted, B-142 `bolidrun` caught the wrong bolide, 09 archive (v1.20.200, D-314)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `bolide.js` (latch, spring, taut hold,
+  bank, unlatch, save / load, clear), `bolideview.js`, `bolidrun.mjs`, the 36 → 37 save step and its grow path.
+- **B-142** (fixed, latent): `bolidrun` heading for bolide A could latch an opened bolide B in passing; `cur` stayed A,
+  which can never latch while B is towed, and no miss timer ran there (a stalled run). Probe: 0 of 64 runs hit it;
+  now it tows the latched one. Gate output unchanged (1.270 / 1.082, Surge ÷ Drift 0.955).
+- D-303's rule (a placement test lists every site list it clears, Anomalies included) was missed by S-92a: measured
+  23 of 1 600 bolide 3×3s (200 seeds × both sizes) stamp open an Anomaly's cell (a buff in the pocket once carved, no
+  wrong pay). New bounded check in `bolide.cjs` (≤ 3 %; 9 of 512 now).
+- Checked, not bugs: `unlatchBolide` leaves `bolides.taut` set, but a relatch starts slack (touch < taut) and the
+  flag is read only while towing; a grow upgrades the save first (`store.read`), so the seep / bolide steps see `frame`.
+- D-308…313 match `config-2.js`. Audit 250's Anomaly-in-a-seep watch closed (carried twice, quiet; D-144).
+- Workflow review (D-138): a rule written as prose for the next spec (D-303) was missed one milestone later; rules a
+  future placement must meet now land as a check in the same PR (D-314). 09 sessions 250–253 archived.

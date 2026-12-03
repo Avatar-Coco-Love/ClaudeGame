@@ -1,50 +1,6 @@
 # 09 — Implementation Log, part 34
 
-Continues `09-Implementation-Log-33.md`; sessions 244–249 archived in audit 254 (`archive/2026-12-03-09-sessions-244-249.md`). Newest last.
-
-## Session 250 — Audit: B-140 a woven spring's flood on reload, seep vs Anomaly sites, 09 / 05 archive (v1.19.191, D-303)
-- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `seep.js`, `seepview.js`, the 34 → 35
-  save step, `seeprun.mjs` (its `bandInterval` slots swap so the ratio is Surge ÷ Drift: checked, right), `clearSeeps`.
-- **B-140** (fixed): `loadSeeps` kept a saved flood only if its spring led it; a Weave on the spring at save time (never
-  saved) dropped the whole flood. Repro: 39 saved → 0 loaded; now 39, spring back in front on the next update. New
-  `seep.cjs` check, failed on the old code.
-- Measured, not fixed: Anomalies are not in `seepTaken` (34 / 2400 springs over 200 seeds × both sizes hold one in
-  their 3×3, 1 on the spring). Debt watch (D-303). Lairs (Shoal / Kiln only) and vents (Kiln) can't meet a seep.
-- D-xxx vs code: D-296, D-297, D-301 numbers match `config.js` (`SEEP_TRIES` 200, `#c8f8c0`, 0.2, 14, `SEEP_BONUS` 2).
-- Workflow review (D-138): too little: placement tests list the sites they avoid but not the ones they ignore (rule in
-  D-303). Too much: nothing new; the sweep found its bug at a save edge, as the CLAUDE.md edge list says.
-- Archived word for word: 09 sessions 239–243, 05 v1.17.181–v1.18.185.
-
-## Session 251 — Build: S-93a Grow (v1.19.192, D-304)
-- `World(seed, skip, 256, 160)`: `inner` = the 160 world; rings pasted before `generate` (so no Tide / Calx in the
-  square), cells pasted after (bar the old 2-cell border, which opens). `allVaults` / `freeSpires` replace each
-  module's own `vaultSites` / save-less `chooseSpires` call; `framed()` places gel, chords, seeps and Anomalies 0–2 on
-  `inner` and shifts them. `growSave` + `SHIFTED` / `FREE` key lists; format 36 (`frame`); title button (`growui.js`).
-- Measured: outer vaults all 4 placed in 200 / 200 seeds with the square refused; grown build 31 ms vs 62 ms for the
-  first fresh 256 (warm-up) in node. `grow.cjs` (8 checks; 64 seeds 2.9 s) fails on v1.19.191 (no `grow.js`). Smoke 930 / 930 (~1170 s); the pin check caught my first `SAVE_FORMAT - 1` (now the step found by text).
-- Screenshots: 320×568 title (note, Grow button, all fits); 800×600 at the old west edge of a grown world: no wall,
-  Deep rock inside, Shoal rock beyond. Edge cases: old 35 save → frame 0; grown reload = same save; a 256 / grown
-  save can't grow; a throw keeps the stored save (note says so). No bugs.
-
-## Session 252 — Design: a grown world play-tested, S-93b refined, Q-063 closed (v1.19.193, D-305)
-- Play-test: seed 77 at 160, ~70 cells revealed, grown from the title (confirm stubbed); 800×600 and 360×640 shots at
-  start, at d 78 east (Deep, "Entering the Deep" toast, no wall) and the big map. Nothing marks the old edge in the
-  view or on the map: S-93b's outline is the one fix. No page errors.
-- Measured (40 grown seeds, node): the band outside the square is Shoal 82 % / Kiln 18 % (corners), 51 % rock; old
-  corners past d 80: 5 531 cells a world, 50 % open; grown build 25 ms.
-- S-93b refined (`07-…-34`): toast on the grow, unsaved (no format bump); outline on the big map only + legend row;
-  Guide Menu line; perf `grown` ≤ 1.05× `far`. S-92a note: bolides via `framed()`, shifted in `growSave`.
-- Q-063 closed no (D-305); `01` gains the "nobody starts over" line. No bugs.
-
-
-## Session 253 — Build: S-93b, a grown world's edge reads (v1.19.194, D-306)
-- Grow toast "The edge has opened: the Shoal lies beyond" (5 s, unsaved); the big map's dashed old square
-  (`hud.js` `drawOldEdge`) + legend "Old edge" (19th kind); Guide Menu line names Grow; perf `grown` 1.00× `far`.
-- `grow.cjs` +2 checks (fail on the old code: 2 FAIL): toast on the grow, none on a reload; 'edge' + row in a grown
-  world only (fresh 256 and 160 never); Guide line 3 lines at 320, no overflow. Map screenshot at 320×568 viewed: the
-  line sits just inside the map frame at the default window, legend "Nexus -- Old edge" reads.
-- Test pitfall: a reload with a game running persists it on page hide, overwriting a save put before the reload: put
-  after the reload. No bugs.
+Continues `09-Implementation-Log-33.md`; sessions 244–249 archived in audit 254 (`archive/2026-12-03-09-sessions-244-249.md`), 250–253 in audit 259 (`archive/2026-12-03-09-sessions-250-253.md`). Newest last.
 
 ## Session 254 — Audit: B-141 a half-started grown world saved on page hide, 09 / 05 archive (v1.19.195, D-307)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `grow.js` (`growSave` keys vs `toSave`,

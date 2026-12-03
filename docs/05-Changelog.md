@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.200 — 2026-12-03
+- Health check, no change in play: the bolide test bot now tows whichever bolide it actually caught, and a new check
+  keeps buffs found inside bolide pockets rare.
+
 ## v1.20.199 — 2026-12-03 (M25 Bolide complete)
 - Bolides are tuned: towing one home now pays about what the same minute of mining would (Veil 6 ◆ + 1 ▲, Deep
   9 ◆ + 2 ▲), the same in Drift and Surge. A detour worth taking when you pass one, not a farm. M25 is done.
