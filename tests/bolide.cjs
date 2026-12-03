@@ -17,6 +17,7 @@ async function nodeChecks(check) {
   const { seepTaken, seepSites } = await import('../src/seep.js');
   const { bolideTaken, bolideSites, towDrag } = await import('../src/bolide.js');
   const { weaveRefusal } = await import('../src/weave.js');
+  const { anomalySites } = await import('../src/anomaly.js');
   const { upgradeSave, STEPS } = await import('../src/save.js');
   const { growSave } = await import('../src/grow.js');
   const { T, RINGS, CELL, KINDS } = await import('../src/config.js');
@@ -32,9 +33,11 @@ async function nodeChecks(check) {
 
   // Placement over 64 seeds × both sizes (the world as generated), + 16 grown worlds.
   {
-    const bad = [];
+    const bad = [], ano = { pockets: 0, in3: 0 };
     for (const size of [160, 256]) for (let s = 1; s <= 64; s++) {
       const seed = s * 7919, w = new World(seed, [], size), spires = chooseSpires(seed, null, null, size), sites = sitesOf(w, spires);
+      const A = anomalySites(new World(seed, [], size)); // audit 259 (D-303's rule): Anomalies are entities, free to overlap; counted
+      for (const q of sites) { ano.pockets++; ano.in3 += A.filter(a => Math.max(Math.abs(a.x - q.x), Math.abs(a.y - q.y)) <= 1).length; }
       if (s <= 4) { const w2 = new World(seed, [], size), t2 = seepTaken(w2, spires); seepSites(w2, t2.taken, t2.gel); if (J(sitesOf(w2, spires)) !== J(sites)) bad.push(`${size}/${seed} not stable`); }
       if (sites.filter(q => q.key === 'veil').length !== 2 || sites.filter(q => q.key === 'deep').length !== 2) bad.push(`${size}/${seed} ${sites.length} sites`);
       const t = seepTaken(w, spires), blocks = [...vaultSites(seed, size), ...spires, ...gelSites(seed, size, spires), ...chordSites(w, spires), ...seepSites(w, t.taken, t.gel)], c = size / 2;
@@ -51,6 +54,9 @@ async function nodeChecks(check) {
     }
     check('S-92a bolide: 2 Veil + 2 Deep a world (64 seeds × both sizes), seeded and stable, ≥ 4 inside the band, ≥ BOLIDE_GAP from vaults / Spires / gel / chords / springs / each other, the 5×5 natural rock / ore of its ring; a grown world keeps the 160 sites (16 seeds)',
       !bad.length, bad.slice(0, 4).join('; '));
+    // An Anomaly in a stamped 3×3 is a buff found in the pocket once carved (no wrong pay; as D-303's seep case): kept rare.
+    check('Audit 259 bolide vs Anomaly: Anomaly sites are free to overlap a pocket (an entity, taken once carved) but an Anomaly sits in ≤ 3 % of stamped 3×3s (64 seeds × both sizes)',
+      ano.in3 <= 0.03 * ano.pockets, J(ano));
   }
 
   // A game stamps each 3×3 open, the bolide resting at its centre; the sites are the generated world's.

@@ -30,3 +30,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 254 leftovers** (sweep in-session: `grow.js`, `growui.js`, `hud.js` `drawOldEdge`, `grow.cjs`, `perf.cjs grown`;
   fixed: B-141 a half-started grown world saved on page hide, D-307). Audit 250's Anomaly-in-a-seep watch carried once
   (close at 260 if quiet). Open: none new.
+- **Audit 259 leftovers** (sweep in-session: `bolide.js`, `bolideview.js`, `bolidrun.mjs`; fixed: B-142 the bot caught
+  the wrong bolide, D-314; bolide vs Anomaly bounded in `bolide.cjs`). Audit 250's seep watch closed (carried twice,
+  quiet). Open: none new.

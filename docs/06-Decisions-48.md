@@ -46,3 +46,13 @@ alternatives). D-310 on.
 - Rejected: renewable Calx from veins (Q-028); a Shoal twin now (one loop at a time, Q-064); temper on 160 worlds
   (no Kiln; a grow opens it, D-302); heat that damages (heat never hurts, D-130); a vein timer like the Chord (the heat
   is the clock); a crafted heater (a new item when vents and Kiln rock already heat); a new creature (D-152).
+
+## D-314 — Audit 259: Anomalies may overlap a bolide pocket (bounded by a check); a placement rule is a check, not prose
+- Measured: 23 of 1 600 bolide 3×3s (200 seeds × both sizes) hold an Anomaly site. An Anomaly is an entity: once the
+  pocket is carved it is a buff found there; no wrong pay. Kept, as D-303's seep case, with a check (≤ 3 % of pockets).
+- B-142: `bolidrun` tows whichever bolide is latched (latent; gate numbers unchanged).
+- Workflow (D-138): D-303 put "the next placement test lists Anomalies" in prose, and S-92a missed it. A rule for a
+  future site now goes in as a shared helper or check in the same PR (as CLAUDE.md's "broken twice gets a check",
+  applied at once to placement). Audit 250's watch closed (carried twice, quiet).
+- Rejected: adding Anomalies to `bolideTaken` (moves sites; needs a save step for a ~1 % look); dropping a bolide
+  whose 3×3 holds one; resetting `bolides.taut` on unlatch (no effect: read only while towing, a relatch starts slack).
