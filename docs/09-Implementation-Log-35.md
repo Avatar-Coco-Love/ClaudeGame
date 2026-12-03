@@ -63,7 +63,7 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   draw on 40 seeds; the Burrower can't dig it, a Rift never retypes it, weave / destroy keep the pay once),
   `temperview.js`, S-95 `pickPlace` / `otherCarried` / Guide cards, the HUD key (`craft.last` in it). No bug found.
 - B-143 (fixed): the 256 new-Game budget timed while the bot gates ran on the 4 cores; it now awaits `gates.idle()`
-  (D-320). Profile (node): 20 ms a game, `generate` ~70 %, site draws ~25 % (`gelSites` ×4, `ventSites` ×2).
+  (D-320); this smoke waited 0 s (gates already done, 84 / 90 / 116 ms), so B-143's load may not be the gates. Profile (node): 20 ms a game, `generate` ~70 %, site draws ~25 % (`gelSites` ×4, `ventSites` ×2).
 - D-315…D-319 match the code. Debt carried twice: none. 09 sessions 254–258 archived.
 - Workflow review (D-138): the same timing flake came back 130 sessions after B-096 because its fix (more seeds) treated
   the symptom; a load-sensitive check now names its load and removes it. Too little: a perf trend line (watch added).

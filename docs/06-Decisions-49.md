@@ -36,6 +36,7 @@ alternatives). D-317 on.
 - B-143: `bigworld`'s 256 new-Game budget (median of 5 under a 4× throttle ≤ 150 ms) read 156 ms in smoke, 92 alone;
   the prestarted bot gates (audit 129) were still running on the 4 cores. The second such flake (B-096): a check, not
   words. `gates.cjs` `idle()` settles when every started gate has exited; the budget awaits it (its detail prints the
-  wait; 0 s alone). Same threshold, same seeds. Measured: new Game 20 ms (node, no throttle), ~70 % `World.generate`.
+  wait; 0 s alone, and 0 s in audit 264's smoke: the gates had ended, so that run's load is not proven to be
+  them; the 04 watch stays). Same threshold, same seeds. Measured: new Game 20 ms (node, no throttle), ~70 % `World.generate`.
 - Rejected: raising the budget (weakens the check); caching the repeated site draws (`gelSites` ×4, `ventSites` ×2 a
   game; ~7 % and callers mutate the sites they get); a retry on failure (hides a real slowdown half the time).
