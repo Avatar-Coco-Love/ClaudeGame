@@ -54,3 +54,10 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
   "Old edge" alone on the last; screenshot checked. 568×320 fits beside the map.
 - `tempermap.cjs` (browser): a seen live vein lists "Temper", a paid one not; failed on the old `maplegend.js`
   (live []). Header note "no legend row yet" dropped. No save change, no new bugs.
+
+## Session 271 — Build: S-96a Version History (v1.21.212, D-326, D-334)
+- `history.js` (parseChangelog, panel, "New" by `settings.seenVersion`), `historyparts.js` (archive parts newest first,
+  minor → milestone names), Settings About row, `#history` dialog; `pages.yml` copies `docs/05` + changelog archive.
+- `history.cjs` (node + browser): failed on the old code (no About row). The service worker served a cached changelog
+  when the route was aborted, so the offline check uses a context with service workers blocked (behaviour is right).
+- Observed: Settings at 320×568 now scrolls (D-334); landscape 568×320 / 844×390 unchanged (2 columns). Shot checked.

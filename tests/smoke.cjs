@@ -136,6 +136,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
   await require('./placepick.cjs').nodeChecks(check).catch(e => check('S-95 place picker checks ran', false, e.message));
+  await require('./history.cjs').nodeChecks(check).catch(e => check('S-96a history checks ran', false, e.message));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   times.push(['(node phase)', Date.now() - t0]);
   const tb = Date.now();
@@ -462,6 +463,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('mapview', () => require('./mapview.cjs').browserChecks(browser, url, check, errors, process.env.MAP_SHOT).catch(e => check('D-191 map view browser checks ran', false, e.message)));
     await T('mapzoom', () => require('./mapzoom.cjs').browserChecks(browser, url, check, errors, process.env.MAPZOOM_SHOT).catch(e => check('S-82 map zoom browser checks ran', false, e.message)));
     await T('hudcard', () => require('./hudcard.cjs').browserChecks(browser, url, check, errors, process.env.HUDCARD_SHOT).catch(e => check('S-83 HUD card browser checks ran', false, e.message)));
+    await T('history', () => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('nexusview', () => require('./nexusview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-65 Nexus rings browser checks ran', false, e.message)));
     await T('lock', () => require('./lock.cjs').browserChecks(browser, url, check, errors, process.env.LOCK_SHOT).catch(e => check('S-58 lock browser checks ran', false, e.message)));
@@ -514,13 +516,17 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
       .filter(e => e.id !== 'hint' && e.getClientRects().length && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')
       .map(e => `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''} ${e.scrollWidth}>${e.clientWidth}`));
     const ovTitle = await overflow();
-    // Settings sheet at 320×568: fits without scrolling, nothing overflows, every control ≥ 40 px tall (S-3).
+    // Settings sheet at 320×568: on screen, every row reachable (S-96a's About row: the sheet may scroll, D-334), nothing
+    // overflows, every control ≥ 40 px tall (S-3).
     await np.click('#settings-btn'); await np.waitForTimeout(100);
     const st = await np.evaluate(() => { const sh = document.querySelector('#settings .sheet'), r = sh.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom), scroll: sh.scrollHeight > sh.clientHeight,
+      const rows = [...sh.querySelectorAll(':scope > .set-row')].filter(e => e.getClientRects().length);
+      const hid = rows.filter(e => { e.scrollIntoView({ block: 'nearest' }); const a = e.getBoundingClientRect(), b = sh.getBoundingClientRect(); return a.top < b.top - 0.5 || a.bottom > b.bottom + 0.5; });
+      sh.scrollTop = 0;
+      return { top: Math.round(r.top), bottom: Math.round(r.bottom), rows: rows.length, about: rows.some(e => e.id === 'about-row'), scroll: hid.map(e => e.textContent.slice(0, 12)),
         short: [...document.querySelectorAll('#settings button, #settings input')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 40).map(e => e.id || e.dataset.setting) }; });
     ovTitle.push(...await overflow());
-    check('Settings fits at 320×568, controls ≥ 40 px (S-3)', st.top >= 0 && st.bottom <= 568 && !st.scroll && st.short.length === 0, JSON.stringify(st));
+    check('Settings at 320×568: on screen, every row reachable, controls ≥ 40 px (S-3, D-334)', st.top >= 0 && st.bottom <= 568 && st.rows >= 11 && st.about && st.scroll.length === 0 && st.short.length === 0, JSON.stringify(st));
     await np.click('#settings-close'); await np.waitForTimeout(100);
     await newWorld(np); await np.waitForTimeout(200);
     await np.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; g.demo = true; });

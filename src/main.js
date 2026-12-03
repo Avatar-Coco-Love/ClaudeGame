@@ -35,6 +35,7 @@ import { setupGrow } from './growui.js';
 import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
+import { setupHistory } from './history.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -503,6 +504,7 @@ function openSettings() { settingsOpen = true; applySettings(); keys.opened(); $
 function closeSettings() { settingsOpen = false; keys.closed(); $('settings').classList.add('hidden'); $('settings-btn').focus(); }
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
+setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;
