@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.204 — 2026-12-03
+- You choose what B / ✦ places: in the Craft tab every item you carry has a "Place this next" button. The place button
+  now shows the other items you carry as small glyphs under it, so a crafted Relay is never hidden behind your Beacons.
+  The Relay row says it must go 24 cells from the Nexus, and the Guide has Beacon and Relay cards.
+
 ## v1.20.203 — 2026-12-03
 - No change in play yet: a design pass. Next up, the Craft tab will let you pick which item B / ✦ places, and the
   place button will show every item you carry, so a crafted Relay is never hidden behind your Beacons.

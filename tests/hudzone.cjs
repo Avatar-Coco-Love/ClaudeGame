@@ -36,7 +36,7 @@ async function setup(pg, touch) {
   await pg.reload(); await pg.waitForTimeout(300);
   await newWorld(pg, touch); await pg.waitForTimeout(200);
   await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.research, { scanner: true, wide: true, echo: true });
-    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
+    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
   await pg.waitForTimeout(400);
 }
 const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { const e = document.querySelector(s);

@@ -1,7 +1,8 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
-import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS } from './config.js';
+import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
+  BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
 import { BOLIDE_HUE, BOLIDE_PAY } from './config-2.js';
 
 export const GUIDE_CARDS = [
@@ -16,7 +17,11 @@ export const GUIDE_CARDS = [
   { id: 'matrix', glyph: '⬡', name: 'Core Matrix', line: 'At the Nexus: upgrades, Nexus, Research, Craft.', key: 'matrix' },
 ];
 // S-88b: crafted things that grow the game past the HUD buttons, dim until their price can first be met (● banked).
+// S-95 (D-317): Beacon / Relay cards say where B's choice is made; `line(k)` gets the bound key (touch: ✦).
+const PICK = k => `pick which one ${k} places in the Craft tab.`;
 export const CRAFT_CARDS = [
+  { id: 'beacon', glyph: '✦', name: 'Beacon', line: k => `Light you set down for good; ${PICK(k)}`, key: 'place', unlock: 'beacon' },
+  { id: 'relay', glyph: '⊕', name: 'Relay', line: k => `Banks cargo where it stands, ≥ ${RELAY_MIN_D} cells from the Nexus; ${PICK(k)}`, key: 'place', unlock: 'relay' },
   { id: 'geode', glyph: '⬢', name: 'Geode', line: 'Craft at the Nexus; set it in a rock alcove and ore grows beside it.', key: 'place', unlock: 'lumen' },
 ];
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
@@ -26,13 +31,15 @@ const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];
 
 /** What the player has unlocked, from a live Game or a stored save (null: a fresh player, nothing yet). Pure. */
 export function guideState(src) {
-  const s = { scanner: false, echo: false, lens: false, modes: false, place: false, lumen: false, tide: false, calx: false };
+  const s = { scanner: false, echo: false, lens: false, modes: false, place: false, lumen: false, tide: false, calx: false, beacon: false, relay: false };
   if (!src || typeof src !== 'object') return s;
   const r = src.research || {}, nx = src.nexusLevels || src.nexus || {}, c = src.craft || {}, st = src.stats || {}, b = src.bank || {};
   s.scanner = !!r.scanner; s.echo = !!r.echo; s.lens = !!nx.lens;
   s.modes = Object.values(BEAM_MODES).some(m => m.research && r[m.research]);
   s.place = ['beacon', 'relay', 'sink', 'ward', 'decoy'].some(k => c[k] > 0) || PLACED.some(l => Array.isArray(src[l]) && src[l].length > 0) || !!nx.lure;
   for (const k of LATER) s[k] = st[k] > 0 || b[k] > 0;
+  const has = cost => Object.entries(cost).every(([k, n]) => (b[k] || 0) >= n); // S-95: lit once affordable (or once anything was placed)
+  s.beacon = s.place || has({ prism: BEACON_COST }); s.relay = s.place || has(RELAY_COST);
   return s;
 }
 
@@ -66,7 +73,8 @@ function card(c, state, keyFor, touch) {
   const locked = !!c.unlock && !state[c.unlock];
   const card = el('div', 'guide-card' + (locked ? ' locked' : '')); card.dataset.card = c.id;
   const main = el('div', 'g-main');
-  main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : c.line));
+  const line = typeof c.line === 'function' ? c.line(touch ? '✦' : keyFor(c.key)) : c.line;
+  main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : line));
   card.append(el('span', 'g-glyph', c.glyph), main);
   if (c.key && !touch) { const k = el('kbd', null, keyFor(c.key)); k.dataset.guideKey = c.key; card.append(k); }
   return card;

@@ -60,6 +60,14 @@ export function placeKind(game) {
   return c[last] > 0 ? last : PLACE_KINDS.find(k => c[k] > 0) || last;
 }
 
+/** S-95 (D-317): the carried kinds B / ✦ would not place now (the HUD's dim strip), in PLACE_KINDS order. */
+export const otherCarried = game => { const pk = placeKind(game); return PLACE_KINDS.filter(k => k !== pk && game.craft[k] > 0); };
+/** S-95: the Craft tab's "Place this next": B / ✦ places `kind` next (it stays the choice until another craft or pick-up). */
+export function pickPlace(game, kind) {
+  if (!PLACE_KINDS.includes(kind) || !(game.craft[kind] > 0)) return false;
+  game.craft.last = kind; return true;
+}
+
 /** Why an item can't go on the core's cell now, or null if it can. Pure: tests reuse it. */
 export function placeRefusal(game, kind = placeKind(game)) {
   const w = game.world, p = game.player;
