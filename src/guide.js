@@ -69,7 +69,11 @@ export function renderGuide(body, state, keyFor, touch) {
   const tp = Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${RESOURCE[k].glyph}`).join(' and ');
   te.append(tg, el('b', null, 'Temper'), ` Ember rock in the Kiln. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick. The last cell pays ${tp}.`);
   ores.append(ch, sp, bo, te);
-  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores);
+  const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
+  fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';
+  fm.append(el('b', null, 'Feedback'), el('small', null, 'A bug, an idea, too hard or too easy: tell the next design session.'));
+  fb.append(el('span', 'g-glyph', '✉'), fm, fbtn);
+  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores, el('h3', null, 'Feedback'), fb);
 }
 
 function card(c, state, keyFor, touch) {

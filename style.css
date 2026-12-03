@@ -190,6 +190,25 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .h-new { font-size: calc(12px * var(--ts)); color: var(--cyan); border: 1px solid var(--cyan); border-radius: 6px; padding: 0 5px; }
 .h-entry ul { margin: 0; padding-left: 18px; font-size: calc(13px * var(--ts)); color: var(--ink); } .h-entry li { margin: 2px 0; }
 #history-more { display: block; margin: 12px auto 4px; }
+/* S-96b (D-325, D-335): Feedback; long sheets keep header + ✕ in view (sticky, opaque, over the sheet's 16 px padding) */
+#feedback { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 7; }
+#feedback .sheet { width: min(440px, 100%); background: rgb(8, 12, 32); }
+#history .sheet > header, #feedback .sheet > header { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 10px; padding: 12px 16px 8px; background: rgb(8, 12, 32); border-bottom: 1px solid rgba(90,120,255,.15); }
+#feedback-close { flex: none; width: 40px; height: 40px; background: none; border: 1px solid var(--line); border-radius: 8px; }
+#about-row { flex-wrap: wrap; row-gap: 6px; padding: 8px 0; } #about-row > span { flex-basis: 100%; } #about-row small { display: inline; }
+.about-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.fb-field { display: block; margin: 12px 0 4px; font-weight: 600; } .fb-field small { color: var(--dim); font-weight: 400; }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, #feedback-open { min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
+.fb-chips button.on { border-color: var(--cyan); background: rgba(46,242,255,.14); color: #fff; }
+#fb-text, #fb-expect { box-sizing: border-box; width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: rgba(2,3,10,.6); border: 1px solid var(--line); border-radius: 9px; padding: 8px; }
+#fb-text { resize: vertical; min-height: 88px; } .fb-sub { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); margin-top: 2px; }
+.fb-details { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; } .fb-details input { width: 18px; height: 18px; accent-color: var(--cyan); vertical-align: -3px; }
+#fb-detail-text { white-space: pre-wrap; word-break: break-word; font-size: calc(12px * var(--ts)); color: var(--dim); background: rgba(2,3,10,.6); border-radius: 8px; padding: 8px; margin: 0 0 8px; }
+#fb-send { width: 100%; margin-top: 8px; border-color: var(--cyan); color: #fff; } #fb-send.dim, #fb-copy.dim, #fb-email.dim { opacity: .4; cursor: default; }
+.fb-alt { display: flex; gap: 8px; margin-top: 10px; } #fb-email { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+#fb-status { margin: 10px 0 0; color: var(--cyan); } #fb-status:empty { display: none; }
+.guide-fb button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
 /* S-81 (D-254): the Guide, cards from guide.js; Settings and Guide share one title row */
 .title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
 #guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
@@ -250,8 +269,9 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Coarse pointers: every HUD/sheet control at least 44 px, ♪ and ≡ 8 px apart. */
 @media (pointer: coarse) {
   .buttons { gap: 8px; }
-  .buttons button, #matrix-close, #settings-close, #history-close { width: 44px; height: 44px; }
-  .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more { min-height: 44px; }
+  .buttons button, #matrix-close, #settings-close, #history-close, #feedback-close { width: 44px; height: 44px; }
+  .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more,
+  #feedback-open, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button { min-height: 44px; }
 }
 /* Audit 79 (B-070, B-071): Large text up to 420 px wide: the four tabs go 2 × 2 and the hint wraps, instead of spilling. */
 @media (max-width: 420px) {
@@ -324,7 +344,10 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
    the bank + ✕ join the tab row (they wrap under it when the bank is long), rows put the value beside the name, and
    Settings runs in two columns. tests/touch.cjs measures 568×320 and 667×375. */
 @media (max-height: 480px) and (pointer: coarse) {
-  #matrix, #settings, #guide { padding: 8px; }
+  #matrix, #settings, #guide, #history, #feedback { padding: 8px; }
+  #history .sheet > header, #feedback .sheet > header { top: -10px; margin: -10px -14px 8px; padding: 8px 14px 6px; }
+  #about-row { padding: 0; } #about-row > span { display: none; } /* S-96b: one grid cell, buttons only (the version is on the title) */
+  .about-btns { flex-wrap: nowrap; } .about-btns button { padding: 0 8px; min-width: 0; }
   .sheet { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 10px 14px; }
   #matrix .sheet { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: 10px; }
   #matrix .sheet > * { flex: 0 0 100%; order: 4; }

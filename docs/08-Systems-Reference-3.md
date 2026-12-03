@@ -64,3 +64,6 @@ per system; update it here when the system changes). Started in Design 208 for `
 - S-95 place picker (D-317 / D-319, `craft.js` `otherCarried` / `pickPlace`): a carried Craft row's "Place this next" sets
   `craft.last` (crafting / pick-up still do); `#place-more` on the place button lists the other carried glyphs (10 px, none
   while it is a pick-up). Guide Craft cards Beacon / Relay lit once affordable or once anything was placed.
+- S-96b Feedback (D-325 / D-336): `errlog.js` keeps the last 10 errors (≤ 300 chars, memory only); `feedback.js` builds
+  the issue (label `feedback`, ≤ 7000 chars: errors trimmed, then details, never the text); `feedbackui.js` the form,
+  draft `lumencore.feedbackDraft`, opened from About or the Guide's last card. `FEEDBACK_EMAIL` '' hides Email (Q-068).

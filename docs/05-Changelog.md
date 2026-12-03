@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.214 — 2026-12-03
+- Feedback: Settings → About → "Feedback" (or the new Feedback card at the end of the Guide). Pick a kind, say what
+  happened, and open a prefilled GitHub issue or copy the text. Game details (version, world, device, recent errors) are
+  included only if you leave the box ticked, and "Show" lets you read them first. Your draft waits for you.
+- Version history keeps its close button at the top while you scroll, and its headings say which milestone was done.
+
 ## v1.21.213 — 2026-12-03
 - No change in play yet: a design pass on Version history. Next up, Feedback: and with it, the history's close
   button stays at the top while you scroll, and its milestone headings say which milestone was done.

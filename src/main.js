@@ -1,4 +1,5 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
+import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
 import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS } from './config.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
@@ -36,6 +37,8 @@ import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { setupHistory } from './history.js';
+import { setupFeedback } from './feedbackui.js';
+import { noteFrame } from './feedback.js';
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -56,7 +59,7 @@ const mapView = new MapView(renderer, $('mapview'), $('bigmap')); // D-191
 let game = null;
 let paused = true;
 let panelOpen = false;
-let saveTimer = 0;
+let saveTimer = 0, deaths = 0; // S-96b deaths: this session's core losses, for Feedback's details
 let toastTimer = 0, bitToasted = false, moteToasted = false, tracerToasted = false; // S-53c / S-54: the bite and snatch toasts show once per session
 let selectedMode = 'drift';
 let lastHud = ''; // updateHud's change key (S-39: cleared when a key is rebound)
@@ -277,7 +280,7 @@ function updateHud() {
       const bar = $('cargo-fill'); bar.classList.remove('mote'); void bar.offsetWidth; bar.classList.add('mote');
       if (!tracerToasted) { tracerToasted = true; toast('A Tracer snatched from your hold — beam it to win most of it back', 3000, KEEP); }
     }
-    if (ev === 'destabilized') toast('Core destabilized — your cargo scattered where you fell', 3800, KEEP);
+    if (ev === 'destabilized') deaths++, toast('Core destabilized — your cargo scattered where you fell', 3800, KEEP);
   }
   g.events.length = 0;
 }
@@ -505,6 +508,7 @@ function closeSettings() { settingsOpen = false; keys.closed(); $('settings').cl
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
+setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;
@@ -558,7 +562,7 @@ function frame(now) {
     renderer.draw(dt, input);
     mapView.draw(); // D-191
     // S-41 (D-109): the real (unclamped) gap between played frames, which includes the browser's canvas raster
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && quality.sample(gap)) renderer.setQuality(quality.level);
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
   }
   // S-44: the music bed follows the world (silent on the title and under the Ending sequence / card).
   music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game) } : null);

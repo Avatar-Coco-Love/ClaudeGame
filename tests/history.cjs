@@ -62,7 +62,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.click('#history-open'); await pg.waitForSelector('#history .h-entry', { timeout: 3000 }).catch(() => {});
   const a = await read(pg);
   check('S-96a Version history: "You\'re on v{VERSION}", VERSION first under its milestone, nothing New for a first run, focus on ✕',
-    a.open && a.now === "You're on v" + VERSION && a.first === VERSION && a.fresh.length === 0 && a.tags === 0 && /^v\d+\.\d+ — M\d+ /.test(a.minor) && a.focus === 'history-close', JSON.stringify(a));
+    a.open && a.now === "You're on v" + VERSION && a.first === VERSION && a.fresh.length === 0 && a.tags === 0 && /^v\d+\.\d+ · M\d+ .+ done$/.test(a.minor) && a.focus === 'history-close', JSON.stringify(a));
   const n0 = a.n;
   await pg.click('#history-more'); await pg.waitForTimeout(300);
   const b = await read(pg);
