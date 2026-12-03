@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -135,6 +135,9 @@ async function browserChecks(browser, url, check, errors) {
   const seepK = ['seepDrip(0)', 'seepDrip(4)', 'seepFull()'], cn = chs['chordNote(0)']; // S-91b: a drip (lowest, highest step) ≤ 3 a second, the settle once
   check('S-91b seep sounds: drip and settle each under the chord note\'s peak, audible, < 1 % energy > 2 kHz, loud ≤ 0.5 s',
     seepK.every(k => shots[k] && shots[k].peakDb > -60 && shots[k].peakDb <= cn.peakDb && shots[k].above2k < 1 && shots[k].loudS <= 0.5), JSON.stringify({ sp: seepK.map(k => shots[k]), cn }));
+  const bh = shots['bolideHum()'], bk = shots['bolideKnock()']; // S-92b: the hum repeats while towing, so it never reads loud (RMS ≤ -45 dBFS)
+  check('S-92b bolide sounds: tow hum and taut knock under the chord note\'s peak, audible, < 1 % energy > 2 kHz; the hum never loud, the knock loud ≤ 0.3 s',
+    [bh, bk].every(v => v && v.peakDb > -60 && v.peakDb <= cn.peakDb && v.above2k < 1) && bh.loudS === 0 && bk.loudS <= 0.3, JSON.stringify({ bh, bk, cn }));
   const cr = shots['crunch()']; // S-53c: the Burrower bite crunch, a short low noise burst
   check('Burrower bite crunch: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.3 s (S-53c)', cr && cr.peakDb <= -24 && cr.peakDb > -60 && cr.above2k < 1 && cr.loudS <= 0.3, JSON.stringify(cr));
   const ro = shots['riftOpen()'], rc = shots['riftClose()']; // S-57b: once per rift (every 4–6 min), soft sines like the Anomaly set

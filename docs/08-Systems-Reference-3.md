@@ -45,6 +45,9 @@ per system; update it here when the system changes). Started in Design 208 for `
   cell) at its centre. Touch latches; a damped spring pulls it 1.5 cells behind the core (`moveBody`, no assist: 2-wide
   roads); thrust × 0.8; past 3 cells the core is held. Centre in the Nexus ring banks 30 ◆ + 6 ▲ (Veil) / 40 ◆ + 12 ▲
   (Deep) once. Death unlatches. Saved `bolides` [state, x, y] + `bolideSkip`; bots run without them (`bolide: 'off'`).
+- Read (S-92b, D-310, `bolideview.js`): `BOLIDE_HUE` hexagon, double outline, 3 facet lines, turns while towed (not
+  under reduced motion); line brighter taut. Shown once a ring-of-16 cell is open + explored (`bolideSeen`, sticky).
+  Map: hexagon + dot ("Bolide"). Hum while towing, knock on going taut, `depositDone` + toast at banking; Guide row.
 
 ## Grow (S-93a, D-302 / D-304, `grow.js`, `growui.js`)
 - A grown world: `size` 256, `frame` 160 (saved); `world.inner` the 160 world at +48 cells (cells bar its old border,

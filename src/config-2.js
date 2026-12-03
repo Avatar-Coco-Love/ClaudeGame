@@ -13,3 +13,7 @@ export const BOLIDE_R = 0.7, BOLIDE_TOUCH = 2, BOLIDE_LINE = 1.5, BOLIDE_TAUT = 
 export const BOLIDE_K = 220, BOLIDE_DAMP = 30, BOLIDE_DT_MAX = 0.05;
 // Banked once when its centre is inside NEXUS_RADIUS (S-92c gate tunes PAY, then DRAG).
 export const BOLIDE_PAY = { veil: { shard: 30, prism: 6 }, deep: { shard: 40, prism: 12 } };
+// S-92b (D-310, bolideview.js): the bolide's hexagon, double outline and facet lines in BOLIDE_HUE (ember gold:
+// ΔE ≥ 25 vs every ring fill / edge, the seep and the chord, colours.cjs; vs the ores by shape). BOLIDE_TURN rad/s while
+// towed (none under reduced motion); the line at BOLIDE_LINE_A, BOLIDE_TAUT_A when taut.
+export const BOLIDE_HUE = '#e8a468', BOLIDE_TURN = 0.8, BOLIDE_LINE_A = 0.35, BOLIDE_TAUT_A = 0.9;

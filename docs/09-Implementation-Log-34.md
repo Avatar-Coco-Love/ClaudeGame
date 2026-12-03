@@ -70,3 +70,13 @@ Continues `09-Implementation-Log-33.md`; sessions 244–249 archived in audit 25
   bot snagged in its own 1-wide tunnel, 6/20 never home): each now runs `clearBolides` (as bots). For S-92c: a tow
   snagged in a 1-wide tunnel holds until the player widens it or falls (no drop key, Q-062).
 - This conversation runs 6 PRs at the owner's ask (D-309), each by a fresh subagent; this is one of them.
+
+## Session 256 — Build: S-92b Bolides read: look, map, Guide, sound (v1.19.197, D-310)
+- `bolideview.js`: ember-gold faceted hexagon (double outline, 3 facet lines), turns while towed; tow line brighter
+  taut; shown once a ring cell is open + explored (`bolideSeen`); map hexagon + dot, legend "Bolide" (20); Guide row;
+  hum / knock (`bolide.js` calls) + `depositDone` and toast at banking. `config-2.js` `BOLIDE_HUE` etc.
+- Checks: `bolidemap.cjs` 2 node + 2 browser (fail on v1.19.196: no module), `audio.cjs` hum / knock, `colours.cjs`
+  27 bolide pairs (+ `hexline` shape), `guide.cjs` row, `mapview.cjs` legend text. Screenshot: hexagon + line read
+  clearly against the Veil teal. Measured: hum at vol 0.03 read loud 50 ms (-45 RMS), 0.02 never does.
+- Observed: `reveal` explores through rock, so "explored" alone would draw a sealed bolide (rule: carved ring cell).
+  No bugs.

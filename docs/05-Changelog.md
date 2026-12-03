@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.197 — 2026-12-03
+- Bolides now have a look: an ember-gold faceted hexagon that turns slowly while you tow it, on a thin line that
+  brightens when it pulls taut. A sealed one stays hidden until you carve into its pocket; then the map marks it
+  (an outlined hexagon with a dot, legend "Bolide"). A low hum while towing, a soft knock when the line snags, the
+  deposit chime and "Bolide banked +n ◆ +n ▲" at the Nexus. The Guide has a Bolide row.
+
 ## v1.19.196 — 2026-12-03
 - Bolides arrive (M25, first slice): four heavy crystals rest in sealed pockets, two in the Veil and two in the Deep.
   Touch one to tow it; it trails behind on a short line, slows you a little, and snags in a tunnel only one cell wide.
