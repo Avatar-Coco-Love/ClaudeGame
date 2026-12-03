@@ -11,8 +11,8 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 - Cut (D-302): carrying upgrades into a fresh world, knowledge-only carry, an automatic grow, Shoal corners (Q-063, closed no by D-305).
 
 ## M25 — The Bolide: a heavy crystal you tow home through tunnels wide enough (D-300, `07-Build-Specs-33.md`) → v1.20
-- **S-92a** sites (2 Veil, 2 Deep, sealed 3×3 pockets), a 0.7-cell body (needs 2-wide roads), latch on touch, line
-  1.5 / taut 3 cells, thrust × 0.8, bank at the Nexus once, save (format + 1, `bolideSkip`).
+- ✅ **S-92a** (Build 255, v1.19.196, D-308): sites (2 Veil, 2 Deep, sealed 3×3 pockets, `framed()`), a 0.7-cell body
+  (needs 2-wide roads), latch on touch, line 1.5 / taut 3 cells, thrust × 0.8, bank once, save (format 37, `bolideSkip`).
 - **S-92b** read: hexagon + line (brighter taut), map mark + legend row "Bolide", Guide card, hum / knock / chime.
 - **S-92c** `bolidrun` gate: worth a minute vs the mine route 0.8–1.5, Surge ÷ Drift 0.8–1.25 at 32 seeds; M25 ✅.
 - Cut (D-300): a drop key (Q-062), 1-wide towing, the Echo towing, creatures that chase or block it, Shoal / Kiln

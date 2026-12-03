@@ -57,3 +57,13 @@ Continues `09-Implementation-Log-33.md`; sessions 244–249 archived in audit 25
 - Workflow review (D-138): too little: failure-path checks stub the first throw only (World.paste), not later steps of
   the same transaction; rule: a "kept as it was" claim gets one check per step that can throw (D-307). Too much: none.
 - Archived word for word: 09 sessions 244–249, 05 v1.18.186–v1.19.190.
+
+## Session 255 — Build: S-92a Bolides, sites / tow / bank / save (v1.19.196, D-308, D-309)
+- `bolide.js` (+ `config-2.js`, the first tuning part 2): 2 Veil + 2 Deep sites via `framed()` before the gel carve,
+  3×3 stamped open; latch on touch, damped spring 1.5 cells behind, thrust × 0.8, taut at 3 holds the core, bank once,
+  death unlatches; Weave refuses its cells; format 37 (`bolides`, `bolideSkip`), `growSave` shifts it; bots `bolide: 'off'`.
+- `bolide.cjs` 6 checks (all fail on v1.19.195: no module). Measured: 200 tries left ~1 % of worlds a bolide short, 1000
+  leaves 1 in 1 200 (seed 4242 at 256: 3). A 1-wide road stops the bolide flush at the pocket; core held at 96 px.
+- Test pitfall: sites chosen after the gel carve differed from the generated world's (picked them next to `seepAt`).
+  `grow.cjs` pinned the frame step as the last STEPS entry (D-221 pin): now it must only exist. No bugs.
+- This conversation runs 6 PRs at the owner's ask (D-309), each by a fresh subagent; this is one of them.

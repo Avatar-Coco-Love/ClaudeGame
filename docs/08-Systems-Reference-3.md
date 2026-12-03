@@ -40,6 +40,12 @@ per system; update it here when the system changes). Started in Design 208 for `
   inner line, a dormant spring a dim dot; map: seen 3×3 → dot + explored flood cells pale, legend "Seep"; Guide row
   after Chord; `seepDrip` a cell flooded while the core is ≤ `SEEP_HEAR` 14 cells, `seepFull` at 40.
 
+## Bolides (S-92a, D-300 / D-308, `bolide.js`, numbers in `config-2.js`)
+- 2 Veil + 2 Deep sites ('bolide:' + k a site, after the Seeps, `framed()`): a 3×3 pocket stamped open, the bolide (r 0.7
+  cell) at its centre. Touch latches; a damped spring pulls it 1.5 cells behind the core (`moveBody`, no assist: 2-wide
+  roads); thrust × 0.8; past 3 cells the core is held. Centre in the Nexus ring banks 30 ◆ + 6 ▲ (Veil) / 40 ◆ + 12 ▲
+  (Deep) once. Death unlatches. Saved `bolides` [state, x, y] + `bolideSkip`; bots run without them (`bolide: 'off'`).
+
 ## Grow (S-93a, D-302 / D-304, `grow.js`, `growui.js`)
 - A grown world: `size` 256, `frame` 160 (saved); `world.inner` the 160 world at +48 cells (cells bar its old border,
   rings), outer terrain / rings / ores and 4 outer vaults off the square. Inner-ring sites via `framed()`; Shoal / Kiln
