@@ -71,3 +71,5 @@ Continues `09-Implementation-Log-34.md` (part 34 neared the 8 KB cap at session 
   places a Relay; touch 390×844 strip 10 px inside the button box. `guide.cjs` / `hudzone.cjs` (now carries a Relay too)
   extended. Fails on v1.20.203 (no `#place-more`, no `.pick`). Screenshots: 390×844 HUD (✦2, ⊕ under it; at 10 px the
   font draws ⊕ like "(+)", still readable) and the Craft tab (toggle rows). Container restarted mid-session; no loss.
+- Smoke: run 1 963 / 965 (S-38, S-29: VERSION bumped mid-run), run 2 964 / 965: B-143 `bigworld` 256 new-Game
+  budget 156 ms median under load (run 1 and alone: 92 ms pass). Timing flake, not this change; audit 264 checks it.
