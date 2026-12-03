@@ -48,6 +48,8 @@ function groups() {
     bars: /t === T\.CHORD\) \{[^}]*for \(const dx of \[-5, 0, 5\]\)/.test(terr), // S-89a: a chord cell's three upright bars
     pool: /ctx\.fillRect\(p\[0\], p\[1\], CELL, CELL\)/.test(seepv), // S-91b: a flooded cell is a whole-cell fill, no glyph
     hexline: /hex\(ctx, b\.x, b\.y, RPX, a\); ctx\.stroke\(\)/.test(bolv), // S-92b: the bolide, a hexagon outline with facet lines
+    hatch: /t === T\.TEMPER\) \{[^}]*for \(const o of \[-4, 4\]\)/.test(terr), // S-94b1: a temper cell's diagonal cross-hatch
+    plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
@@ -106,7 +108,12 @@ function groups() {
   for (const m of src.matchAll(/name: '(\w+)',\s+r0:.*?rockFill: '(#[0-9a-f]{6})'.*?denseFill: '(#[0-9a-f]{6})'/g)) ground.push({ id: `${m[1]} rock fill`, c: m[2], shape: 'cell' }, { id: `${m[1]} dense fill`, c: m[3], shape: 'cell' });
   if (bolide) for (const o of [...walls, ...ground, seep && { ...seep, shape: 'cell' }, chord && { ...chord, shape: 'cell' }].filter(Boolean)) pairs.push([bolide, o]);
   if (bolide) for (const o of res) pairs.push([{ ...bolide, shape: 'hexline' }, o]);
-  return { pairs, shapes, counts: { bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-94b1: temper's ember edge vs the Kiln fills / edges it sits in, Calx and the bolide. Normal vision clears 39, but the
+  // Kiln rock edge is 13 under protanopia, so a temper cell is told apart by its cross-hatch (D-316).
+  const teM = src2.match(/TEMPER_EDGE = '(#[0-9a-f]{6})'/), temper = teM && { id: 'temper', c: teM[1], shape: 'hatch' };
+  const kiln = [...walls, ...ground].filter(o => o.id.startsWith('Kiln')).map(o => ({ ...o, shape: 'plain' })), calx = res.find(o => o.id === 'calx');
+  if (temper) for (const o of [...kiln, calx, bolide && { ...bolide, shape: 'hexline' }].filter(Boolean)) pairs.push([temper, o]);
+  return { pairs, shapes, counts: { temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -119,6 +126,7 @@ function run() {
   out.push({ name: 'colours: read the gel (S-87a) and the 2 Deep edges, 5 ores and Anomaly amber it must read apart from', ok: counts.gel === 8, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the chord (S-89a) and the 10 ring edges + 5 ores it must read apart from', ok: counts.chord === 15, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the bolide (S-92b) and the 10 ring edges, 10 ring fills, seep, chord and 5 ores it must read apart from', ok: counts.bolide === 27, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read temper (S-94b1) and the 4 Kiln fills / edges, Calx and the bolide it must read apart from', ok: counts.temper === 6, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',

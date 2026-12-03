@@ -73,7 +73,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   g.shadowBlur = 10 * blur;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
-    if (!(t in ORE_KIND) && t !== T.CACHE && t !== T.CHORD) continue;
+    if (!(t in ORE_KIND) && t !== T.CACHE && t !== T.CHORD && t !== T.TEMPER) continue;
     const m = MATERIAL[t], px = x * CELL + CELL / 2, py = y * CELL + CELL / 2;
     if (t === T.CACHE) { // S-9: a square-in-square glyph, upright, so it never reads as ore
       g.shadowColor = m.edge; g.strokeStyle = m.edge; g.lineWidth = 2;
@@ -84,6 +84,11 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
       g.shadowColor = m.edge; g.strokeStyle = m.edge; g.lineWidth = 2; g.lineCap = 'round'; g.beginPath();
       for (const dx of [-5, 0, 5]) { g.moveTo(px + dx, py - 7); g.lineTo(px + dx, py + 7); }
       g.stroke(); continue;
+    }
+    if (t === T.TEMPER) { // S-94b1 (D-316): a diagonal cross-hatch, so the ember never rests on colour against the Kiln edges
+      g.shadowBlur = 0; g.strokeStyle = m.edge; g.lineWidth = 1.5; g.lineCap = 'round'; g.globalAlpha = 0.7; g.beginPath();
+      for (const o of [-4, 4]) { g.moveTo(px - 6 + o, py + 6 + o); g.lineTo(px + 6 + o, py - 6 + o); g.moveTo(px - 6 + o, py - 6 - o); g.lineTo(px + 6 + o, py + 6 - o); }
+      g.stroke(); g.globalAlpha = 1; g.shadowBlur = 10 * blur; continue;
     }
     if (t === T.LUMEN) { // S-10: a round gold bead with a halo ring; the only round ore, so it never reads as ◆ or ▲
       g.shadowColor = m.edge; g.fillStyle = m.edge; g.strokeStyle = m.edge; g.lineWidth = 1.5;

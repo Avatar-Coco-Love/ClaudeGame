@@ -3,6 +3,7 @@
 // capped at 1 a frame, so Wide's extra cells and an Overclock Anomaly heat no faster than Focus. Never saved (like `damage`).
 // The Echo's beam and Shoal cracks call world.hit directly, so they add none.
 import { sinkMul } from './heatsink.js';
+import { temperNear, temperHot } from './temperview.js';
 import { KILN_RING, KILN_HEAT_S, KILN_OVERHEAT_S, KILN_HEAT_RESTART, KILN_COOL_MUL, KILN_ARC_FROM, HEAT_RGB } from './config.js';
 
 export function makeHeat() { return { kiln: 0, over: 0, flash: 0, taught: false, off: false, overheats: 0 }; }
@@ -41,9 +42,18 @@ export function overheat(game) {
   game.audio.overheat();
 }
 
-/** Past KILN_ARC_FROM a thin warm-white arc round the core (ctx at the core's centre), its length ∝ heat; an overheat flashes a ring. */
+/** Past KILN_ARC_FROM a thin warm-white arc round the core (ctx at the core's centre), its length ∝ heat; an overheat flashes a ring.
+ *  S-94b1: near a seen temper vein, two ticks at the key (the arc grows both ways from the bottom: heat 0.5 reaches 3 and 9 o'clock),
+ *  dim until the heat is there. Counts them on `g.heatTicks` (tests). */
 export function drawHeat(ctx, g) {
   const h = g.heatState;
+  g.heatTicks = 0;
+  if (!h.off && temperNear(g)) {
+    const on = temperHot(g);
+    ctx.strokeStyle = `rgba(${HEAT_RGB}, ${on ? 0.95 : 0.45})`; ctx.lineWidth = on ? 2 : 1.4; ctx.beginPath();
+    for (const s of [-1, 1]) { ctx.moveTo(s * 18, 0); ctx.lineTo(s * 27, 0); }
+    ctx.stroke(); g.heatTicks = 2;
+  }
   if (g.heat > KILN_ARC_FROM) {
     const len = Math.PI * 2 * g.heat, a0 = Math.PI / 2 - len / 2, hot = h.over > 0;
     ctx.strokeStyle = `rgba(${HEAT_RGB}, ${hot ? 0.95 : 0.5 + 0.4 * g.heat})`; ctx.lineWidth = hot ? 2.5 : 1.6;
