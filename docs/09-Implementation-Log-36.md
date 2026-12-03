@@ -58,3 +58,14 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
 - `02` was 7117 / 7168 bytes: its "What's real" list moved word for word to `08-Systems-Reference-4.md`; `02` now
   ~2 KB (D-337). 09 archive: sessions 264–268 → `archive/2026-12-03-09-sessions-264-268.md`.
 - Workflow review (D-138): too much: one state line kept in both `02` and `08`; too little: handoff room. D-337.
+
+## Session 275 — Build: S-96c Privacy page + Delete all game data (v1.21.216, D-338)
+- `privacy.html` (site root, `pages.yml` copies it; plain, no scripts), `src/privacy.js` (`wipeAll`, About wiring),
+  About gets a Privacy link (new tab) and a small "Delete all game data" under the buttons. Android back split to S-96c2.
+- `privacy.cjs` (11 checks): the page names all 4 `lumencore.*` keys found in `src/`; delete after confirm leaves no
+  save / draft, default settings, no Continue; cancel keeps all; 4 About controls 44 px inside at 320×568 and 568×320.
+- Observed: deleting from the title didn't need the `persist()` block (no live world there), kept for safety.
+  One 320×568 shot checked: Privacy wraps under Version history / Feedback, delete sits small in magenta outline.
+- Full smoke caught 3: privacy.cjs clicked New World unpinned (now `newWorld`); delete 32 px < 40 on 320×568 desktop;
+  its own line pushed 2 Settings rows below 568×320. Short landscape now keeps About on one line that scrolls
+  sideways (Privacy half-shown hints it; delete past it). Shot at 568×320 checked.

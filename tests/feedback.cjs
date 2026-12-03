@@ -88,10 +88,10 @@ async function browserChecks(browser, url, check, errors, shot) {
   await tp.tap('#settings-btn'); await tp.waitForTimeout(150);
   const about = await tp.evaluate(() => {
     const sh = document.querySelector('#settings .sheet'), r = sh.getBoundingClientRect();
-    return [...document.querySelectorAll('.about-btns button')].map(b => { b.scrollIntoView({ block: 'nearest' }); const q = b.getBoundingClientRect();
+    return [...document.querySelectorAll('.about-btns > *')].map(b => { b.scrollIntoView({ block: 'nearest' }); const q = b.getBoundingClientRect();
       return { id: b.id, h: Math.round(q.height), inside: q.left >= r.left && q.right <= r.right && q.top >= r.top - .5 && q.bottom <= r.bottom + .5 }; });
   });
-  check('S-96b About at 320×568 touch: both buttons ≥ 44 px and inside the sheet', about.length === 2 && about.every(b => b.h >= 44 && b.inside), JSON.stringify(about));
+  check('S-96b About at 320×568 touch: all three (+ Privacy, S-96c) ≥ 44 px and inside the sheet', about.length === 3 && about.every(b => b.h >= 44 && b.inside), JSON.stringify(about));
   // History, scrolled to the bottom: ✕ in view and it closes (D-335).
   await tp.tap('#history-open'); await tp.waitForSelector('#history .h-entry', { timeout: 3000 }).catch(() => {});
   const h = await tp.evaluate(() => { const s = document.querySelector('#history .sheet'); s.scrollTop = s.scrollHeight; return new Promise(r => requestAnimationFrame(() => {

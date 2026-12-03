@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.216 — 2026-12-03
+- Settings → About → "Privacy" opens the privacy page: what stays on your device, what is sent (nothing unless you
+  send feedback), no ads, no accounts. "Delete all game data" erases your world, settings and drafts here.
+
 ## v1.21.215 — 2026-12-03
 - Version history no longer shows stray or doubled entries when you close and reopen it while it is still loading on a
   slow connection.

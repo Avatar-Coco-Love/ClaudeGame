@@ -24,7 +24,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html style.css og.png manifest.webmanifest sw.js icons src .nojekyll _site/
+          cp -r index.html privacy.html style.css og.png manifest.webmanifest sw.js icons src .nojekyll _site/
           # S-96a (D-326): Version History reads the changelog itself, at the same paths as in the repo.
           mkdir -p _site/docs/archive
           cp docs/05-Changelog.md _site/docs/

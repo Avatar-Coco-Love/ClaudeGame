@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03040c">
+  <title>Lumen Core — Privacy</title>
+  <!-- S-96c (D-338): the privacy policy, also the store listing's. A plain page in the game's colours, no scripts.
+       tests/privacy.cjs checks it names every localStorage key the game writes. -->
+  <style>
+    :root { --bg: #03040c; --ink: #d8e6ff; --dim: #7f8bb3; --cyan: #2ef2ff; --line: rgba(90, 120, 255, 0.28); }
+    html { background: var(--bg); color: var(--ink); }
+    body { margin: 0 auto; max-width: 680px; padding: 24px 16px 48px; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    h1 { color: var(--cyan); font-size: 1.6em; margin: 0 0 4px; letter-spacing: .04em; }
+    h2 { color: var(--cyan); font-size: 1.1em; margin: 28px 0 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+    p, li { margin: 6px 0; } ul { padding-left: 20px; }
+    small, .dim { color: var(--dim); }
+    code { color: var(--ink); background: rgba(90, 120, 255, 0.14); padding: 1px 5px; border-radius: 5px; word-break: break-all; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <h1>Lumen Core — Privacy</h1>
+  <p class="dim">Last updated: <time datetime="2026-12-03">3 December 2026</time></p>
+  <p>Lumen Core is a free game that runs in your browser (or as an app that opens the same page). It has no accounts,
+    no ads and no trackers, and it does not sell or share anything about you.</p>
+
+  <h2>What stays on your device</h2>
+  <p>The game keeps these in your browser's local storage, on this device only. They are never sent anywhere:</p>
+  <ul>
+    <li><code>lumencore.save.v1</code> — your world and progress (the save).</li>
+    <li><code>lumencore.settings.v1</code> — your settings: volume, music, mute, screen shake, reduced motion, text size,
+      graphics, key bindings and the last version you saw in Version history.</li>
+    <li><code>lumencore.feedbackDraft</code> — a feedback message you started but haven't sent yet.</li>
+    <li><code>lumencore.muted</code> — an old mute setting from early versions, folded into your settings when found.</li>
+  </ul>
+  <p>To play offline, the game's own files (code, pictures, the changelog) are kept in a browser cache named
+    <code>lumen-…</code>. It holds no personal data.</p>
+
+  <h2>What is sent</h2>
+  <p>Nothing, unless you choose to send feedback. Settings → About → Feedback opens a new issue on GitHub with your
+    message, and — only if "Include game details" is ticked — technical details you can read before sending (version,
+    world seed, device size, browser, frame time, recent errors). Sending needs a GitHub account, and
+    <strong>GitHub issues are public</strong>: anyone can read them. GitHub's own privacy policy applies there. "Copy
+    text" sends nothing; it only puts the text on your clipboard.</p>
+  <p>The game itself is served by GitHub Pages, which, like any web host, receives the usual request details (such as
+    your IP address) when the page loads. The game adds nothing to that.</p>
+  <p>If optional play data is ever added, it will be off until you turn it on, and this page will say exactly what it
+    sends before it ships.</p>
+
+  <h2>How to delete your data</h2>
+  <p>Settings → About → <strong>Delete all game data</strong> erases the save, settings, feedback draft and offline
+    cache on this device, then starts the game fresh. Clearing this site's data in your browser does the same. A
+    feedback issue you opened on GitHub can be closed or deleted there, or ask us to delete it (below).</p>
+
+  <h2>Children</h2>
+  <p>The game collects nothing from anyone, children included. Feedback goes through GitHub, which requires its users
+    to be at least 13.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: open an issue at
+    <a href="https://github.com/avatar-coco-love/ClaudeGame/issues">github.com/avatar-coco-love/ClaudeGame/issues</a>.</p>
+
+  <p><a href="./">← Back to the game</a></p>
+</body>
+</html>
