@@ -3,6 +3,8 @@
 Continues `07-Build-Specs-37.md` (S-96a…c first). S-96d waits on nothing; S-96e waits on Q-068 (the endpoint);
 S-96f / g wait on Q-067 (the domain) and the owner's Play Console account (`11-Store-Release.md`). A slice whose
 answer hasn't come is skipped, not stubbed: the next unblocked one is built (or the session runs its rotation type).
+**Design 277 (D-341):** S-96g splits; g1 needs no owner answer. Order: S-96d → S-96g1 → (e, f, g2 as answers come).
+Audit 279 fixes B-147 first (D-340, `04-Roadmap-4.md` Debt). With e / f still blocked, a Build takes the oldest Debt item.
 
 ## S-96d — Store package files in the repo (no owner answer needed)
 - `manifest.webmanifest`: `"id": "./"`, `"display_override": ["fullscreen"]`, `"screenshots"` (2 phone shots from
@@ -39,13 +41,20 @@ answer hasn't come is skipped, not stubbed: the next unblocked one is built (or 
   with the Play App Signing SHA-256 the owner copies from Play Console; run `android.yml`; owner uploads the `.aab` to
   internal testing (or `PLAY_SERVICE_ACCOUNT_JSON` enables an upload step to the internal track).
 - Verify: `tools/assetlinks.cjs` fetches the live file and checks package + fingerprint; on a device (owner) the app
-  opens without a URL bar, back closes panels then the app (S-96c), a save survives an app update.
+  opens without a URL bar, back closes panels then the app (S-96c), a save survives an app update, and with Settings
+  open, switching away until Android kills the app then returning costs no extra back press on the title (B-147).
 
-## S-96g — Listing assets and text
+## S-96g1 — Listing assets and text (no owner answer needed; D-341)
 - `tools/storeshots.cjs` (Playwright, dev tool): 6 phone screenshots 1080×1920 (title, Hearth mining, Surge fight,
   Kiln heat, big map, Nexus upgrades; seeded, HUD visible, no dev overlay), 2 tablet 1920×1200, a feature graphic
   1024×500 (a seeded cave scene + "Lumen Core" in the game's font; no other game's name or look), icon 512 from
   `icons/`. Output `store/` (not deployed). One look at each.
 - `store/listing.md`: title ≤ 30 chars, short description ≤ 80, full ≤ 4000 (what you do, Drift and Surge as equals,
   no ads, no account, plays offline), release notes ≤ 500 from the top 05 entry. `store.cjs` checks the lengths.
-- `/beta/` channel (D-327) is set up here only if production access is near; else it stays in `04` for that day.
+- The two portrait shots also fill S-96d's `"screenshots"` (copied to `icons/shot-1.png` / `-2.png`, ≤ 300 KB each,
+  so the deployed site carries them; `store/` is not deployed). `store.cjs` checks each listed shot exists at its size.
+- Feature graphic text: "Lumen Core" only, drawn on a canvas with the title screen's font stack, measured to fit
+  ≤ 60 % of 1024 px. One look at each picture; a shot that shows the dev overlay or a blank HUD is retaken.
+
+## S-96g2 — `/beta/` channel (D-327; when production access is near)
+- Set up only once the owner reports Play production access is near (`11`); until then it stays in `04`.
