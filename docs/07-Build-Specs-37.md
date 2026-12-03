@@ -5,10 +5,10 @@ Owner ask (chat, session 266). M27 starts after S-94c closes M26 and the deferre
 (S-96d…g). Owner-only steps: `11-Store-Release.md`. No world-save change in M27; settings gain fields via `clean()`.
 
 ## S-96a — Version History (D-326)
-- **Where:** Settings gets an "About" row at the bottom: `v1.22.x` on the left, buttons on the right; this slice adds
+- **Where:** Settings gets an "About" row at the bottom: `VERSION` on the left, buttons on the right; this slice adds
   "Version history" (S-96b adds Feedback, S-96c Privacy). The row must keep Settings usable at 320×568 (scrolls if
   needed; extend `textsize.cjs` / `touch.cjs`: every row reachable, buttons ≥ 44 px on touch, D-050).
-- **Panel:** `#history` dialog in Settings' style (header + ✕; Esc closes). Top line "You're on v1.22.x". Entries
+- **Panel:** `#history` dialog in Settings' style (header + ✕; Esc closes). Top line "You're on v{VERSION}". Entries
   newest first: version as a heading with its date, bullets as text (strip `**` and backticks; no HTML from the file:
   build with `textContent`). Versions are grouped under a minor heading with its milestone ("v1.21 — M26 Temper";
   the name map lives in `src/historyparts.js`, one line per minor; a minor with no name shows the number only).

@@ -51,3 +51,11 @@ Split (D-316): **b1** ✅ look, lit, arc ticks, dull spark (`temperview.js`, `te
 - Design 262 probe (node, all upgrades at one level, parked 1.5 cells off, 4 seeds × 3 veins): key at 4.0 s from cold;
   level 2: 11 / 12 cleared, median 13.6 s, 1 overheat a vein; level 4: 12 / 12, 11.6 s, 0–1; level 0: 4 / 12 in 60 s
   (a base build in the Kiln is not the target). Band added: a mid build clears a vein in ≤ 20 s median.
+
+## S-94d — Temper's map legend row (Design 268, D-329; closes Q-066; no gameplay)
+- `maplegend.js`: `GLYPH.temper` draws the map's mark (reuse `temperMark` from `temperview.js`, as `bolideMark`);
+  `LEGEND` gains `['temper', 'Temper']` after `['bolide', 'Bolide']`; `allKinds()` then lists 21.
+- `mapview.cjs` legend fit: portrait ≤ 5 lines in both text sizes (D-329; was 4 normal), every other fit check
+  unchanged; its name says 21 kinds. `tempermap.cjs`: a seen live vein lists "Temper" in the legend, a paid one does
+  not (fails on the old code: no row). Drop the "no legend row yet" note in the tempermap header.
+- One 320×568 screenshot of the full legend (5 lines). Patch version, no save change.

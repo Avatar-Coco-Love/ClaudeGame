@@ -1,0 +1,42 @@
+# 06 — Decisions log, part 51
+
+Continues `06-Decisions-50.md` (part 50 left too little room for Design 268's entries; same rules: supersede, never
+edit; list rejected alternatives). D-329 on.
+
+## D-329 — Q-066: the map legend may take 5 lines at 320 px in both text sizes; Temper gets its row (Design 268)
+- Measured (Playwright, a pinned New World, `allKinds()` + a 21st entry): 320×568 normal 4 → 5 lines (72 px free below
+  the close line), Large stays 5 (62 px); 360×640 normal 4, Large 5; 375×667 normal 4, Large 5; 568×320 fits as
+  before. Every fit check (on screen, clear of the map, the close line and each other, no scroll) holds. Screenshot:
+  the 5th line holds one entry under the four, reads as part of the block.
+- So D-298's loosening widens to "portrait ≤ 5 lines in both sizes"; S-94d adds the row "Temper" (the map's ember
+  crossed square) after "Bolide". Headroom: a 22nd kind takes Large to 6 lines at 320 (50 px free): that PR's Design
+  item first, as D-298 asked for the 21st.
+- Rejected: a two-column split (wider rows, more lines, and the legend reads down not across); shorter words
+  ("Heat Sink" → "Sink" buys one kind, then breaks again, D-298); dropping kinds the player has seen less (a legend
+  that hides marks on the map).
+
+## D-330 — Q-064 closed: no Shoal twin of Temper, none on a 160 world (Design 268)
+- The Shoal owns the Undertow and its currents, as Q-060 / Q-061 kept Chords and Seeps out of it; a vein keyed to the
+  current is a second Shoal loop for the same ring. A 160 world grows to reach the Kiln (D-302), so it needs no copy.
+  M27 (store readiness) comes next with no new gameplay before it ✅ (D-322).
+- Revisit only if a play-test after M27 finds the Shoal empty late in a 256 world: then a new Design question, not this.
+- Rejected: a Shoal twin now (one loop at a time, D-181; M27 waits); temper on 160 worlds (cut by D-312).
+
+## D-331 — D-328's vein bites: Drift's held worth on a vein stays reported, not gated or tuned (Design 268)
+- Bot, 8 seeds × 20 min at the shipped pay (`temperrun`; too few Surge veins to gate: 9 Drift, 2 Surge cleared): held
+  gain / min on veins Drift 32.7 vs Surge 91.9, against vein worth / min 91.9 / 43.8, the same split as D-328. A parked core
+  in the Kiln is the Burrower's target in both modes; Drift loses worth to it while Surge's Glitch drops add worth, so
+  held gain / min on a vein differs by mode though vein worth / min (the gated rate) is equal. That is each mode's
+  texture (D-002 asks equal rewards, which the gate shows), not a reward gap.
+- Watch: Surge ÷ Drift sat at 0.83 at 64 seeds (D-328); a change to the Burrower, Glitch drops or Surge that moves it
+  under 0.8 is a gate fail and a tune of the vein first (TEMPER_HP), as D-312's order says.
+- Rejected: keeping the Burrower off a parked core on a vein (a special case the player can't see); a Drift-only pay
+  bump (an unequal reward); gating held gain (D-328: no pay meets both bands).
+
+## D-332 — Store closed test: testers first, then the 14-day clock; Claude guides the owner step by step (owner, 268)
+- Owner ask: before the closed test starts, recruit ~15–20 testers (above Play's minimum so drop-outs don't restart
+  the 14 days): a Google Group as the tester list, a join link from the live site and communities, friends; tester-swap
+  communities as a fallback. Only then start the closed test. When the owner gets there, the session guides the whole
+  process step by step, after re-reading Google's current Play Console rules (they change). Recorded in `11`.
+- Rejected: starting the clock with exactly the minimum (one drop-out restarts it); paid tester services (money, and
+  testers who don't play).

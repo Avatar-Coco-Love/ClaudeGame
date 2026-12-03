@@ -25,3 +25,13 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
 - Observed: Drift's held worth while on veins is below the pay (Burrower bites at a parked core); Surge's above (Glitch
   drops). Surge ÷ Drift 0.83 at 64 seeds, near the band's edge: watch it if Surge or the Burrower changes.
 - Q-068 (owner, chat): owner steps can wait; Sheets + Apps Script quotas may not scale, leaning now a Cloudflare Worker.
+
+## Session 268 — Design: Q-066 legend, Q-064 closed, D-328's vein bites, S-94d spec, tester recruiting (v1.21.209, D-329…D-332)
+- Play-test (Playwright, pinned New World, `allKinds()` + a 21st entry): 320×568 normal 5 lines (72 px free), Large 5
+  (62 px); 360 / 375 normal 4, Large 5; a 22nd kind takes Large to 6 at 320. Screenshot read: the 5th line holds one
+  entry and reads as part of the block. D-329: portrait ≤ 5 in both sizes; S-94d spec (`07-…-35`).
+- Q-064 closed no (D-330): the Shoal owns the Undertow (as Q-060 / Q-061); 160 worlds grow to reach the Kiln.
+- `temperrun` 8 seeds (noisy: Surge cleared 2 veins, 7 deaths): held gain / min on veins Drift 32.7, Surge 91.9; vein
+  worth / min 91.9 / 43.8. Same split as D-328; reported, not gated (D-331). The 32-seed gate in smoke decides.
+- Owner ask (chat): `11` steps 7–8, recruit ~15–20 testers before the 14-day closed test; a session guides it (D-332).
+- S-96a spec: the About row and top line show `VERSION` (the spec said v1.22.x; M27 ✅ makes v1.22). Decisions part 51.
