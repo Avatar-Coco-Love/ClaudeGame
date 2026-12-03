@@ -56,3 +56,13 @@ alternatives). D-310 on.
   applied at once to placement). Audit 250's watch closed (carried twice, quiet).
 - Rejected: adding Anomalies to `bolideTaken` (moves sites; needs a save step for a ~1 % look); dropping a bolide
   whose 3×3 holds one; resetting `bolides.taut` on unlatch (no effect: read only while towing, a relatch starts slack).
+
+## D-315 — S-94a Temper as built: a cold hit still heats, the key is the core's heat for any beam (Build 260)
+- A beam on cold temper counts as Kiln rock for heat (spec: "counts as Kiln rock"), so a vein can be opened on itself:
+  ~4 s of beam from cold, then ~4 s of window. Kiln rock beside it does the same; S-94c measures whether that is a wall.
+- `hitMul` reads `game.heat` for every hit (the Echo's too): one rule, no Echo-only heat. Vein cells only in generated
+  Kiln ROCK / DENSE (never eat Calx); a vent ≥ 3 cells (Chebyshev) from every cell. Bolides need no entry in
+  `temperTaken` (Veil / Deep ≤ 76 cells out, veins ≥ 107); the test checks them anyway (D-314).
+- The toast ("Temper broken +24 ⬟ +20 ◆") ships now, not in S-94b, so the slice reads end to end (D-139).
+- Rejected: no heat from a cold hit (a vein beside no rock would need a detour to key); a per-site `temper` stream for the
+  tries plus another for the shape (one stream a site, as bolides, already keeps sites independent); ore cells in a vein.

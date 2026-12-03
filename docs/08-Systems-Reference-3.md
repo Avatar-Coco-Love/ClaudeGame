@@ -56,3 +56,6 @@ per system; update it here when the system changes). Started in Design 208 for `
   content from the grown world. `growSave` shifts every coordinate (`SHIFTED` / `FREE` lists); title button on a 160 save.
 - S-93b (D-306): toast "The edge has opened" on the grow (unsaved); the big map's dashed old square (`drawOldEdge`) +
   legend row "Old edge" when the line crosses the window; Guide Menu line. `start()` sets `game` only once drawn (D-307).
+- S-94a Temper (D-312 / D-315, `temper.js`, `config-2.js`): 6 veins in a Kiln (≥ r0 + 3), 4–6 `T.TEMPER` cells (hp 2.4,
+  flat); `world.hitMul` × 0 below `game.heat` 0.5 (any beam), the hit still heats; last cell: 24 ⬟ + 20 ◆ forced pickups,
+  `notify('temper')`. Saved `tempers` (cells left, 0 paid), `temperSkip` (37 → 38). Tools: `clearTempers`.

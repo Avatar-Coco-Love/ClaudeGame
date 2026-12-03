@@ -122,6 +122,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./bolide.cjs').nodeChecks(check).catch(e => check('S-92a bolide checks ran', false, e.message));
   await require('./seepmap.cjs').nodeChecks(check).catch(e => check('S-91b seepmap checks ran', false, e.message));
   await require('./bolidemap.cjs').nodeChecks(check).catch(e => check('S-92b bolidemap checks ran', false, e.message));
+  await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
   await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
   await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
   await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));

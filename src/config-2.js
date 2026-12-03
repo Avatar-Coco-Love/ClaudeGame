@@ -18,3 +18,13 @@ export const BOLIDE_PAY = { veil: { shard: 6, prism: 1 }, deep: { shard: 9, pris
 // ΔE ≥ 25 vs every ring fill / edge, the seep and the chord, colours.cjs; vs the ores by shape). BOLIDE_TURN rad/s while
 // towed (none under reduced motion); the line at BOLIDE_LINE_A, BOLIDE_TAUT_A when taut.
 export const BOLIDE_HUE = '#e8a468', BOLIDE_TURN = 0.8, BOLIDE_LINE_A = 0.35, BOLIDE_TAUT_A = 0.9;
+// S-94a Temper veins (M26, D-312, temper.js): TEMPER_COUNT veins in the Kiln band (centre d ≥ Kiln r0 + TEMPER_INSET, corners
+// count; a 256 / grown world only), each 4–6 T.TEMPER cells (a 4-connected blob in generated ROCK / DENSE), its centre
+// ≥ TEMPER_GAP cells from every vault, Spire, Anomaly, lair and each other, every cell ≥ TEMPER_VENT cells (Chebyshev) from a
+// vent; TEMPER_TRIES a site ('temper:' + k, D-025). A cell takes beam damage only while the core's heat ≥ TEMPER_HEAT
+// (cold: × 0, the heat still rises: it is Kiln rock). TEMPER_HP not ring-scaled (the bolide rule). The last cell pays
+// TEMPER_PAY at the vein's centre as forced pickups; broken cells drop nothing. Look: a dark ember fill, TEMPER_EDGE hot
+// ember red (ΔE ≥ 39 vs the Kiln rock / dense fills and edges, Calx, BOLIDE_HUE, the boss core; S-94b adds the check).
+export const TEMPER_COUNT = 6, TEMPER_GAP = 10, TEMPER_TRIES = 1000, TEMPER_INSET = 3, TEMPER_VENT = 3, TEMPER_CELLS = [4, 6];
+export const TEMPER_HEAT = 0.5, TEMPER_HP = 2.4, TEMPER_PAY = { calx: 24, shard: 20 };
+export const TEMPER_FILL = '#3a0e04', TEMPER_EDGE = '#ff4a1c';

@@ -19,7 +19,7 @@ export const freeSpires = world => framed(world, null, w => chooseSpires(w.seed,
 /** toSave() keys growSave moves (`SHIFTED`) or carries as they are (`FREE`): a check fails on a key in neither. */
 export const SHIFTED = ['size', 'frame', 'player', 'pickups', 'explored', 'broken', 'beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodes', 'geodeLoose', 'spires', 'seeps', 'bolides', 'bosses'];
 export const FREE = ['v', 'seed', 'mode', 'bank', 'cargo', 'upgrades', 'nexus', 'research', 'beamMode', 'craft', 'stats', 'integrity', 'vaultSkip', 'gelSkip', 'gel',
-  'chordSkip', 'chords', 'seepSkip', 'bolideSkip', 'ended', 'endedAt', 'feintSeen', 'cycle', 'records', 'anomalies', 'buffs', 'echoOrder', 'echoLevels', 'weatherCancel'];
+  'chordSkip', 'chords', 'seepSkip', 'bolideSkip', 'temperSkip', 'tempers', 'ended', 'endedAt', 'feintSeen', 'cycle', 'records', 'anomalies', 'buffs', 'echoOrder', 'echoLevels', 'weatherCancel'];
 
 /** True when the title should offer Grow: a readable 160 save not grown yet. */
 export const canGrow = s => !!s && s.size === WORLD_SIZE_OLD && !s.frame;
