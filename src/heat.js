@@ -3,7 +3,7 @@
 // capped at 1 a frame, so Wide's extra cells and an Overclock Anomaly heat no faster than Focus. Never saved (like `damage`).
 // The Echo's beam and Shoal cracks call world.hit directly, so they add none.
 import { sinkMul } from './heatsink.js';
-import { temperNear, temperHot } from './temperview.js';
+import { temperNear, temperHot, temperCues } from './temperview.js';
 import { KILN_RING, KILN_HEAT_S, KILN_OVERHEAT_S, KILN_HEAT_RESTART, KILN_COOL_MUL, KILN_ARC_FROM, HEAT_RGB } from './config.js';
 
 export function makeHeat() { return { kiln: 0, over: 0, flash: 0, taught: false, off: false, overheats: 0 }; }
@@ -20,6 +20,7 @@ export function overheated(game) { return game.heatState.over > 0; }
 export function updateHeat(game, dt) {
   const h = game.heatState, kiln = h.kiln;
   h.kiln = 0;
+  temperCues(game, dt); // S-94b2: the cold window, the ring as the key turns (last frame's heat)
   h.flash = Math.max(0, h.flash - dt);
   if (h.off) { game.heat = 0; h.over = 0; return; }
   if (h.over > 0) {

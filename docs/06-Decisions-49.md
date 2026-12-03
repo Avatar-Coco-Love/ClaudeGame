@@ -40,3 +40,15 @@ alternatives). D-317 on.
   them; the 04 watch stays). Same threshold, same seeds. Measured: new Game 20 ms (node, no throttle), ~70 % `World.generate`.
 - Rejected: raising the budget (weakens the check); caching the repeated site draws (`gelSites` ×4, `ventSites` ×2 a
   game; ~7 % and callers mutate the sites they get); a retry on failure (hides a real slowdown half the time).
+
+## D-321 — Temper reads off the vein: map, Guide, sound, the hint (Build 265, S-94b2)
+- Map: a seen live vein is an ember (`TEMPER_EDGE`) square with a cross (its cell's hatch) at its centre until paid;
+  Guide row ⊠ after the Bolide names it. No legend row yet: as D-298 foresaw, a 21st kind takes 5 normal lines at
+  320 px (1144 px of entries + 85 px gaps > 4 × 304; tighter gaps 4 / 2 px still 5); the layout is Q-066, Design 267. Sound: a cold hit ticks dull
+  (170 Hz, ≤ 1 / 0.3 s), the heat crossing the key upward rings (1319 Hz) only near a seen vein (`temperNear`: Kiln
+  mining elsewhere crosses 0.5 all the time), the pay plays `depositDone(2)`; both under the chord note (`audio.cjs`).
+- Hint (D-318): measured, the spec's 62-character line was cut by the ellipsis at 390 px (nowrap above 380 px), so it is
+  "Temper: keep beaming until heat passes the tick" (`tempermap.cjs` checks it whole). It holds `TEMPER_COLD_HOLD`
+  0.4 s after a cold hit and goes before the cool-down hint (which says the opposite).
+- Rejected: loosening the legend's 4-line check in a build (a Design call, D-298); wrapping the hint at every width (moves the Core Matrix button's clearance, D-118); the ring at any vein
+  in the world (noise far from it); a new chime for the pay (the bank chime already means "paid").

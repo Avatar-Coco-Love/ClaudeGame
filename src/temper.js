@@ -99,6 +99,7 @@ function temperBroken(game, x, y) {
   const cx = (s.x + 0.5) * CELL, cy = (s.y + 0.5) * CELL;
   for (const [kind, n] of Object.entries(TEMPER_PAY)) for (let i = 0; i < n; i++) game.spawnPickup(cx, cy, kind, true);
   game.burst(cx, cy, 36, w.look(s.x, s.y, T.TEMPER).edge, 240);
+  if (game.audio) game.audio.depositDone(2); // S-94b2: the bank chime at the pay
   game.tempers.paid = TEMPER_PAY; game.notify('temper');
 }
 

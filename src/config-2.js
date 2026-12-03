@@ -32,3 +32,5 @@ export const TEMPER_FILL = '#3a0e04', TEMPER_EDGE = '#ff4a1c';
 // S-94b1 (D-316, temperview.js): within TEMPER_NEAR cells of a seen vein the heat arc shows ticks at the key; while the heat
 // is at the key there, each standing cell gets a TEMPER_LIT outline pulsing every TEMPER_PULSE s (steady under reduced motion).
 export const TEMPER_NEAR = 6, TEMPER_LIT = '#ffc080', TEMPER_PULSE = 1.6;
+// S-94b2 (D-321): a cold hit keeps the hint up TEMPER_COLD_HOLD s after the beam leaves the vein.
+export const TEMPER_COLD_HOLD = 0.4;

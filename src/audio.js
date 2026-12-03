@@ -138,6 +138,10 @@ export class Audio {
   // goes taut (≤ 1 a second). Banking plays depositDone.
   bolideHum() { this.tone(98, 0.75, { type: 'sine', vol: 0.02, throttle: 0.7, key: 'tow' }); }
   bolideKnock() { this.tone(150, 0.12, { type: 'sine', vol: 0.05, slide: -50, throttle: 1, key: 'knock' }); }
+  // S-94b2: a cold temper hit, a dull low tick (≤ 1 / 0.3 s); the key turning near a vein, a bright ring (both under the
+  // chord note's peak, audio.cjs). The pay plays depositDone.
+  temperDull() { this.tone(170, 0.06, { type: 'sine', vol: 0.035, slide: -40, throttle: 0.3, key: 'tdull' }); }
+  temperKey() { this.tone(1319, 0.5, { type: 'sine', vol: 0.05 }); this.tone(1976, 0.35, { type: 'sine', vol: 0.015, delay: 0.03 }); }
   weave() { this.tone(880, 0.07, { type: 'sine', vol: 0.05, slide: -220 }); } // S-79a: a short soft knit as a cell is laid
   modeSwitch() { this.tone(520, 0.06, { type: 'sine', vol: 0.06 }); } // S-13: a short soft click when Q / ⟂ changes the beam
   // S-14: Pulse release, a soft low thump (sine, pitch drops) that grows with the charge; a fizzle is a faint short tick.

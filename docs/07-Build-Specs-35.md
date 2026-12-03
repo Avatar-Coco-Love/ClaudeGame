@@ -28,7 +28,7 @@ Kiln is a 256 / grown ring; a 160 world has none, Q-064). Basis (`config.js`, se
   and an old save; a grown world gets them outside the square. Fails on v1.20.x before this (no module).
 
 ## S-94b — Temper reads: look, the key on the heat arc, map, Guide, sound
-Split (D-316): **b1** ✅ look, lit, arc ticks, dull spark (`temperview.js`, `temperview.cjs`); **b2** map / legend / Guide / sound.
+Split (D-316): **b1** ✅ look, lit, arc ticks, dull spark (`temperview.js`, `temperview.cjs`); **b2** ✅ map / legend / Guide / sound (D-321).
 - Look: `T.TEMPER` fill a dark ember, edge `TEMPER_EDGE` (`colours.cjs` ΔE ≥ 25 vs every Kiln fill / edge, Calx,
   `BOLIDE_HUE`; else told apart by shape: a cross-hatch, as `hexline`). Lit (edge brighter, slow pulse) while the
   core's heat ≥ 0.5 and the core is ≤ 6 cells away: the player sees the key turn. Reduced motion: no pulse.

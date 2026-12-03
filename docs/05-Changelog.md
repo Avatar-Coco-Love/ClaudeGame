@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.20.206 — 2026-12-03
+- Temper veins now read everywhere: a seen vein marks the map with an ember cross-hatched square, the Guide has a Temper row, a cold hit ticks dull, the beam's heat passing the key near a vein rings bright, and
+  the pay plays the bank chime. Beaming a cold vein shows "Temper: keep beaming until heat passes the tick".
+
 ## v1.20.205 — 2026-12-03
 - No change in play: a health check. The test suite's load-time check now waits for its background bots to finish,
   so it measures the game, not the tests.
