@@ -46,3 +46,13 @@ alternatives). D-303 on.
 - Perf `grown` (seed 77, d 78 east, `VP=phone`, 12 s): median 1.00× `far`, mean 41.9 vs 42.5 ms.
 - Rejected: noting 'edge' whenever the world is grown (a legend row for a line not on screen); a shorter Guide line
   that drops "Settings" (the card names the title's buttons).
+
+## D-307 — Audit 254: a world starts only once it is drawn (B-141); the grow sweep found nothing else
+- `main.js` `start()` builds the new Game into a local, attaches the renderer, and only then sets `game`; if `attach`
+  throws, the renderer goes back to the old game and the error rises to the caller (Grow's note says it couldn't grow).
+  Before, a throw after `new Game` left the grown world as `game`, so page hide / pagehide saved it over the 160 save.
+- `grow.cjs` +1 check (stubs one `renderer.attach` throw, fires `pagehide`): fails on v1.19.194 (stored save replaced).
+- D-304 / D-305 / D-306 re-read against `grow.js`, `growui.js`, `hud.js` `drawOldEdge`, `perf.cjs grown`: they match.
+- Rule (workflow review): a "kept as it was" claim gets a check per step that can throw, not only the first.
+- Rejected: restoring `game` in `growui.js` (it doesn't own `game`; New World / Continue / New Cycle share `start`);
+  setting `game` to null on a throw (the title loses its live backdrop and the frame loop needs a game).

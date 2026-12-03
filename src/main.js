@@ -96,10 +96,12 @@ document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click
 function start(save, carry = null) {
   audio.unlock();
   const seed = save ? save.seed : (Math.random() * 2 ** 31) | 0;
-  game = new Game({ seed, mode: save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings });
+  const next = new Game({ seed, mode: save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings });
+  if (carry) { next.cycle = carry.cycle; next.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
+  // B-141: `game` changes only once the new world is drawn; on a throw the old one stays (page hide never saves a half start)
+  try { renderer.attach(next); } catch (e) { renderer.attach(game); throw e; }
+  game = next;
   music.setSeed(seed); // S-44: its own draws (seed + 'music'), never game.rng
-  if (carry) { game.cycle = carry.cycle; game.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
-  renderer.attach(game);
   $('title').classList.add('hidden');
   $('hud').classList.remove('hidden');
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
