@@ -68,3 +68,5 @@ edit; list rejected alternatives). D-322 on.
   core) and above it in Surge (Glitch drops). Design 268 looks at it with Q-064.
 - Rejected: counting held worth as the vein's worth (fails both bands at any pay: no pay meets them); a bigger pay with
   a longer cut (a wall); counting a heal trip as vein time (a coin flip of the gate).
+
+Continued in `06-Decisions-51.md` (D-329 on).
