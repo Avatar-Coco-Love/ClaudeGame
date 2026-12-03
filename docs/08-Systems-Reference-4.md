@@ -35,6 +35,7 @@ and add new systems here (or a new part) rather than in `02`.
 - Version history (S-96a, D-334, `history.js`): Settings → About; reads `docs/05` + archive, "New" since `seenVersion`.
 - Feedback (S-96b, D-336, `feedbackui.js`): About / Guide's last card → GitHub issue or Copy, details opt-out: `08-…-3`.
 - Privacy (S-96c, D-338, `privacy.js`): `privacy.html` (store policy; lists every `lumencore.*` key), Delete all game data.
+- Back (S-96c2, D-339, `back.js`): one layer stack; each open layer owns a history entry; popstate and Esc close the top.
 - HUD card top-left (S-83, D-255, `hudcard.js`): bank | Cargo / Hull rings, "+n", fades 4 s after a change unless pinned (Settings → Always show HUD).
 - Guide (S-81, D-263, `guide.js`): title, beside Settings; a card per HUD button, dim until unlocked.
 - Settings → Faceted rock (S-84, D-256): `settings.facets`, `renderer.facetsOn()` (off on Low too); 11 rows fit 320×568.
@@ -43,4 +44,4 @@ and add new systems here (or a new part) rather than in `02`.
 - Autosave to localStorage (`save.js`) every 10 s, on deposit, and on page hide. Format 38 (`tempers`, S-94a), old ones upgraded on load; a 160 world's title note names what a New World adds (D-228); malformed fields load empty (B-037); no seed / unreadable map = no save (B-066); tests never pin the number or `SAVE_FORMAT - n` (`saveformat.cjs`, D-221).
 - History: `05`, `06` (part 51 from D-329; last D-335), `03` (Q-xxx), `08`…`08-…-3` system detail, `09` (tail `09-…-36`). "continue": `10` (D-136).
 - Seeded per draw (`game.rng.*`, D-025). Dev tools (S-7) `window.__lumen.dev.*` (`?dev`); one test server `tests/serve.cjs` (D-133); M2 rules (D-022…D-024); bots in `tools/`. Detail: `08`.
-- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…c built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).
+- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…c2 built, except S-79d1b / b2 (not merged, D-250 / D-257; b3 is, D-259) and S-79d2 (read, out of band, D-262). Code: Glitches `glitch.js`, HUD `hud.js`, grid `body.js` (D-053), light `light.js`, chunk paint `terrain.js` (pre-scaled to the screen, D-116); a blurred 'lighter' draw is clipped (`R.glowPad`, D-149); no file > 600 lines (`docs.cjs`).

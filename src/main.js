@@ -28,6 +28,7 @@ import { Music } from './music.js';
 import { loadSettings, saveSettings } from './settings.js';
 import { createDev } from './dev.js';
 import { registerOffline } from './pwa.js';
+import { back } from './back.js'; // S-96c2: Android back + Esc, one layer stack
 import { setupKeys } from './keysui.js';
 import { Quality, GRAPHICS } from './quality.js';
 import { MapView } from './mapview.js';
@@ -72,10 +73,11 @@ const hudCard = createHudCard(settings); // S-83 (D-255): the top-left card
 $('version').textContent = 'v' + VERSION;
 applySettings();
 const keys = setupKeys({ settings, saveSettings, input, changed() { lastHud = ''; } }); // S-39: rebinding redraws the hint
+back.setBusy(() => !!input.capture); // a "press a key" capture takes Esc first
 
 // ---------- title screen ----------
 function showTitle() {
-  paused = true; mapView.close();
+  back.closed('play'); paused = true; mapView.close();
   $('title').classList.remove('hidden');
   $('hud').classList.add('hidden');
   const save = store.read();
@@ -114,7 +116,7 @@ function start(save, carry = null) {
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
   toastQ.length = 0; toastTimer = 0; $('toast').classList.remove('show'); // a world's toasts never carry into the next
-  paused = false;
+  paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
   persist();
 }
 
@@ -301,12 +303,12 @@ function buffFlash(ids) {
 // ---------- Core Matrix panel ----------
 function openPanel() {
   if (!game || paused || !game.inNexus()) return; // never over the title screen (B-003)
-  panelOpen = true;
+  panelOpen = true; back.opened('panel', closePanel);
   renderPanel();
   $('matrix').classList.remove('hidden');
 }
 function closePanel() {
-  panelOpen = false;
+  back.closed('panel'); panelOpen = false;
   $('matrix').classList.add('hidden');
   persist();
 }
@@ -462,7 +464,8 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
   renderPanel(); persist();
   toast(`${MODES[game.mode].name} mode — ${MODES[game.mode].blurb}`, 3200, NOW);
 }));
-$('menu-btn').addEventListener('click', () => { persist(); closePanel(); showTitle(); });
+function toTitle() { persist(); closePanel(); showTitle(); }
+$('menu-btn').addEventListener('click', toTitle);
 
 // ---------- Ending (S-24, D-090) ----------
 let endingOpen = false, endSkip = false;
@@ -471,9 +474,9 @@ function openEnding() {
   $('ending-stats').innerHTML = row('Time to light them all', e.time) + row('Cells mined', e.mined) +
     row('Spires relit in Drift', e.drift) + row('Spires relit in Surge', e.surge) + (e.restored ? row('Spires restored', e.restored) : '') +
     row('Glitches cleared', e.glitches) + (e.bosses !== null ? row('Bosses', `${e.bosses} / ${e.bossN}`) : '') + row('Feats', `${e.feats} / ${e.featN}`) + (e.cycle >= 1 && Number.isFinite(e.best) ? row(`Best of ${e.cycle + 1} cycles`, fmtTime(e.best)) : '');
-  closePanel(); endingOpen = true; $('hint').classList.add('hidden'); $('ending').classList.remove('hidden'); $('ending-continue').focus(); // B-054: no hint under the card (B-008)
+  closePanel(); endingOpen = true; back.opened('ending', closeEnding); $('hint').classList.add('hidden'); $('ending').classList.remove('hidden'); $('ending-continue').focus(); // B-054: no hint under the card (B-008)
 }
-function closeEnding() { endingOpen = false; $('ending').classList.add('hidden'); input.pressed.clear(); }
+function closeEnding() { back.closed('ending'); endingOpen = false; $('ending').classList.add('hidden'); input.pressed.clear(); }
 $('ending-continue').addEventListener('click', closeEnding);
 $('ending-cycle').addEventListener('click', () => { persist(); const s = game.toSave(); if (newCycle(s)) { closeEnding(); toast(`Cycle ${game.cycle}`, 3200, KEEP); } });
 $('ending-open').addEventListener('click', openEnding);
@@ -505,8 +508,8 @@ function applySettings() {
 }
 function setSetting(k, v) { settings[k] = v; saveSettings(settings); applySettings(); }
 let settingsOpen = false;
-function openSettings() { settingsOpen = true; applySettings(); keys.opened(); $('settings').classList.remove('hidden'); $('settings-close').focus(); }
-function closeSettings() { settingsOpen = false; keys.closed(); $('settings').classList.add('hidden'); $('settings-btn').focus(); }
+function openSettings() { settingsOpen = true; back.opened('settings', closeSettings); applySettings(); keys.opened(); $('settings').classList.remove('hidden'); $('settings-close').focus(); }
+function closeSettings() { back.closed('settings'); settingsOpen = false; keys.closed(); $('settings').classList.add('hidden'); $('settings-btn').focus(); }
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
@@ -515,12 +518,11 @@ setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all g
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;
-function openGuide() { guideOpen = true; renderGuide($('guide-body'), guideState(game ? game : store.read()), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
-function closeGuide() { guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }
+function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(game ? game : store.read()), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
+function closeGuide() { back.closed('guide'); guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }
 $('guide-btn').addEventListener('click', openGuide);
 $('guide-close').addEventListener('click', closeGuide);
 $('guide').addEventListener('click', e => { if (e.target.id === 'guide') closeGuide(); });
-addEventListener('keydown', e => { if (guideOpen && e.key === 'Escape') { e.preventDefault(); closeGuide(); } });
 $('set-volume').addEventListener('input', e => { audio.unlock(); setSetting('volume', Number(e.target.value)); });
 $('set-music').addEventListener('input', e => { audio.unlock(); setSetting('music', Number(e.target.value)); });
 document.querySelectorAll('#settings [data-setting]').forEach(b => b.addEventListener('click', () => {
@@ -545,7 +547,7 @@ function frame(now) {
     if (input.consume('mute')) $('mute-btn').click();
     if (input.consume('map')) { if (mapView.open) mapView.close(); else if (!paused && !panelOpen && !endingOpen && !game.endSeq) mapView.show(); } // D-191
     if (input.consume('matrix')) { mapView.close(); panelOpen ? closePanel() : openPanel(); }
-    if (input.consume('escape')) { if (mapView.open) mapView.close(); else if (settingsOpen) closeSettings(); else if (endingOpen) closeEnding(); else if (panelOpen) closePanel(); }
+    input.consume('escape'); // S-96c2: Esc closes layers in back.js (one order with Android back)
     if (panelOpen && !game.inNexus()) closePanel();
     const sp = renderer.worldToScreen(game.player.x, game.player.y);
     // S-11/S-13: F or Q pressed while paused or under the Matrix is dropped, never queued; during a hitstop it waits (B-024).

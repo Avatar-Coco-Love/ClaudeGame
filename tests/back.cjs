@@ -1,0 +1,84 @@
+// S-96c2 Android back checks (D-339; src/back.js). smoke.cjs calls browserChecks. history.back() stands in for the
+// phone's back: each layer closes in order (Keys view → Settings → title; History / Feedback → Settings; Guide's
+// Feedback → Guide; big map, Core panel → play); back in play with nothing open does what ≡ does (save, title); on the
+// title with nothing open no entry of ours is left, so back is not caught; Esc closes the same stack in the same order;
+// 50 open / ✕ close cycles leave history.length unchanged.
+const { newWorld } = require('./pinworld.cjs');
+
+const st = pg => pg.evaluate(async () => {
+  const { back } = await import('./src/back.js');
+  const vis = id => !document.getElementById(id).classList.contains('hidden');
+  return { ids: back.ids().join(','), settings: vis('settings'), keys: vis('keys-view'), history: vis('history'), feedback: vis('feedback'),
+    guide: vis('guide'), title: vis('title'), map: vis('mapview'), panel: vis('matrix'), len: history.length, lumen: !!(history.state && history.state.lumen) };
+});
+const goBack = async pg => { await pg.evaluate(() => history.back()); await pg.waitForTimeout(150); };
+
+async function browserChecks(browser, url, check, errors) {
+  const pg = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+  pg.on('pageerror', e => errors.push('back: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(300);
+  const len0 = (await st(pg)).len;
+
+  // Settings → Keys view: back to Settings, then to the title.
+  await pg.click('#settings-btn'); await pg.waitForTimeout(60);
+  await pg.click('#keys-open'); await pg.waitForTimeout(60);
+  const a0 = await st(pg);
+  await goBack(pg); const a1 = await st(pg);
+  await goBack(pg); const a2 = await st(pg);
+  check('S-96c2 back: Keys view → Settings → title, one entry each',
+    a0.ids === 'settings,keys' && a0.keys && a1.ids === 'settings' && a1.settings && !a1.keys && a2.ids === '' && !a2.settings && a2.title,
+    JSON.stringify({ a0, a1, a2 }));
+
+  // History and Feedback close to Settings; the Guide's Feedback closes to the Guide.
+  await pg.click('#settings-btn'); await pg.waitForTimeout(60);
+  await pg.click('#history-open'); await pg.waitForTimeout(60);
+  await goBack(pg); const h = await st(pg);
+  await pg.click('#feedback-open'); await pg.waitForTimeout(60);
+  await goBack(pg); const f = await st(pg);
+  await goBack(pg);
+  await pg.click('#guide-btn'); await pg.waitForTimeout(60);
+  await pg.click('#guide [data-open="feedback"]'); await pg.waitForTimeout(60);
+  const g0 = await st(pg);
+  await goBack(pg); const g1 = await st(pg);
+  await goBack(pg); const g2 = await st(pg);
+  check('S-96c2 back: History → Settings, Feedback → Settings, Guide Feedback → Guide → title',
+    !h.history && h.settings && !f.feedback && f.settings && g0.ids === 'guide,feedback' && !g1.feedback && g1.guide && !g2.guide && g2.ids === '' && g2.title,
+    JSON.stringify({ h, f, g0, g1, g2 }));
+
+  // Esc walks the same stack: Keys view first, then Settings.
+  await pg.click('#settings-btn'); await pg.waitForTimeout(60);
+  await pg.click('#keys-open'); await pg.waitForTimeout(60);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(150); const e1 = await st(pg);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(150); const e2 = await st(pg);
+  check('S-96c2 Esc: same order as back (Keys view → Settings → title)', e1.settings && !e1.keys && e1.ids === 'settings' && !e2.settings && e2.ids === '', JSON.stringify({ e1, e2 }));
+
+  // 50 open / ✕ close cycles: history never grows. On the title with nothing open, no entry of ours is current.
+  await pg.click('#settings-btn'); await pg.click('#settings-close'); await pg.waitForTimeout(150);
+  const lenA = (await st(pg)).len;
+  for (let i = 0; i < 50; i++) { await pg.click('#settings-btn'); await pg.click('#settings-close'); }
+  await pg.waitForTimeout(200);
+  const t = await st(pg);
+  check('S-96c2 back: 50 open / ✕ close cycles leave history.length unchanged; the title leaves back to the page',
+    t.len === lenA && lenA <= len0 + 1 && t.ids === '' && !t.lumen && t.title, JSON.stringify({ len0, lenA, t }));
+
+  // Play: the map and the Core panel close on back; then back saves and goes to the title (≡).
+  await newWorld(pg); await pg.waitForTimeout(500);
+  await pg.evaluate(() => { window.__lumen.game.demo = false; localStorage.removeItem('lumencore.save.v1'); });
+  await pg.keyboard.press('n'); await pg.waitForTimeout(120);
+  const m0 = await st(pg);
+  await goBack(pg); const m1 = await st(pg);
+  await pg.keyboard.press('e'); await pg.waitForTimeout(120);
+  const p0 = await st(pg);
+  await goBack(pg); const p1 = await st(pg);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const p2 = await st(pg);
+  await goBack(pg); const q = await st(pg);
+  const saved = await pg.evaluate(() => !!localStorage.getItem('lumencore.save.v1'));
+  check('S-96c2 back in play: map → play, Core panel → play, Esc alone stays in play, then back = ≡ (saved, title)',
+    m0.map && m0.ids === 'play,map' && !m1.map && !m1.title && p0.panel && p0.ids === 'play,panel' && !p1.panel && !p1.title && p1.ids === 'play'
+      && !p2.title && p2.ids === 'play' && q.title && q.ids === '' && saved,
+    JSON.stringify({ m0, m1, p0, p1, p2, q, saved }));
+  await pg.close();
+}
+
+module.exports = { browserChecks };
+if (require.main === module) require('./serve.cjs').runStandalone({ browserChecks });

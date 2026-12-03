@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.217 — 2026-12-03
+- The back button now steps out of one thing at a time: Keys view to Settings, Version history or Feedback to
+  Settings, the full map or the Core panel to play, and in play it saves and returns to the title (as ≡ does). Esc
+  closes things in the same order. On the title, back leaves the game as before.
+
 ## v1.21.216 — 2026-12-03
 - Settings → About → "Privacy" opens the privacy page: what stays on your device, what is sent (nothing unless you
   send feedback), no ads, no accounts. "Delete all game data" erases your world, settings and drafts here.
@@ -82,41 +87,4 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - Bolides are tuned: towing one home now pays about what the same minute of mining would (Veil 6 ◆ + 1 ▲, Deep
   9 ◆ + 2 ▲), the same in Drift and Surge. A detour worth taking when you pass one, not a farm. M25 is done.
 
-## v1.19.198 — 2026-12-03
-- Planning only, no change in play. Coming next: towing a bolide home gets its final tuning, then the Kiln's heat
-  becomes a key: veins that the beam only cuts while you run hot.
-
-## v1.19.197 — 2026-12-03
-- Bolides now have a look: an ember-gold faceted hexagon that turns slowly while you tow it, on a thin line that
-  brightens when it pulls taut. A sealed one stays hidden until you carve into its pocket; then the map marks it
-  (an outlined hexagon with a dot, legend "Bolide"). A low hum while towing, a soft knock when the line snags, the
-  deposit chime and "Bolide banked +n ◆ +n ▲" at the Nexus. The Guide has a Bolide row.
-
-## v1.19.196 — 2026-12-03
-- Bolides arrive (M25, first slice): four heavy crystals rest in sealed pockets, two in the Veil and two in the Deep.
-  Touch one to tow it; it trails behind on a short line, slows you a little, and snags in a tunnel only one cell wide.
-  Bring it into the Nexus ring for a payout of Shards and Prisms. Falling drops the line; touch it again to pick it up.
-  Their look, map mark, sounds and toast come next.
-
-## v1.19.195 — 2026-12-03
-- Health check: growing an older world is safer. If the grow fails partway, the world you had stays both on screen and in
-  the save, even if you close the page right then.
-
-## v1.19.194 — 2026-12-02
-- Growing a world now says so: "The edge has opened: the Shoal lies beyond". In a grown world the full map draws a
-  faint dashed line where the old edge was, with an "Old edge" row in its legend; the Guide's Menu card mentions Grow.
-
-## v1.19.193 — 2026-12-02
-- Planning only, no change in play. Coming next: in a grown world the full map will show where the old edge was, and
-  growing a world will say so with a short message.
-
-## v1.19.192 — 2026-12-02
-- An older (smaller) world can now grow in place: on the title, "Grow this world" opens its bedrock edge onto the Shoal
-  and Kiln, with 4 outer vaults, Overdrive and the Chart, and keeps your bank, upgrades, Research, map, Spires, Beacons
-  and everything you placed exactly where it was.
-
-## v1.19.191 — 2026-12-02
-- Health check: a seep you had sealed shut with a Weave keeps its flood when you reload, instead of draining and
-  refilling from the spring.
-
-Older entries: `archive/changelog-*.md` (latest: `changelog-v1.18.186-v1.19.190.md`).
+Older entries: `archive/changelog-*.md` (latest: `changelog-v1.19.191-v1.19.198.md`).

@@ -4,6 +4,7 @@
 // no dot on the title, no auto-open (D-325). Text only via textContent: no HTML from the file.
 import { VERSION } from './config.js';
 import { HISTORY_PARTS, MINOR_NAMES } from './historyparts.js';
+import { back } from './back.js';
 
 export const VERSION_RE = /^\d+\.\d+\.\d+$/;
 const tidy = s => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
@@ -85,21 +86,19 @@ export function setupHistory({ settings, save }) {
   });
 
   function show() {
-    open = true; seen = settings.seenVersion;
+    open = true; seen = settings.seenVersion; back.opened('history', hide);
     $('history-now').textContent = "You're on v" + VERSION;
     panel.classList.remove('hidden'); $('history-close').focus();
     fill();
   }
   function hide() {
     if (!open) return;
-    open = false; panel.classList.add('hidden');
+    back.closed('history'); open = false; panel.classList.add('hidden');
     settings.seenVersion = VERSION; save(settings);
     $('history-open').focus();
   }
   $('history-open').addEventListener('click', show);
   $('history-close').addEventListener('click', hide);
   panel.addEventListener('click', e => { if (e.target === panel) hide(); });
-  // Capture: Esc closes this panel only, not Settings underneath (input.js listens on window too).
-  addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); hide(); } }, true);
   return { get open() { return open; } };
 }

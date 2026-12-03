@@ -468,6 +468,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('history', () => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('feedback', () => require('./feedback.cjs').browserChecks(browser, url, check, errors, process.env.FEEDBACK_SHOT).catch(e => check('S-96b Feedback browser checks ran', false, e.message)));
+    await T('back', () => require('./back.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-96c2 back browser checks ran', false, e.message)));
     await T('privacy', () => require('./privacy.cjs').browserChecks(browser, url, check, errors, process.env.PRIVACY_SHOT).catch(e => check('S-96c Privacy browser checks ran', false, e.message)));
     await T('nexusview', () => require('./nexusview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-65 Nexus rings browser checks ran', false, e.message)));
     await T('lock', () => require('./lock.cjs').browserChecks(browser, url, check, errors, process.env.LOCK_SHOT).catch(e => check('S-58 lock browser checks ran', false, e.message)));

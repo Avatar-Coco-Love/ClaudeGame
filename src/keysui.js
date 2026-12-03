@@ -1,5 +1,6 @@
 // S-39 (D-106): the Settings "Keys" view and every on-screen key name (badges, titles, hints, the title's controls line).
 import { KEY_ACTIONS, bindKey, defaultKeys, keyLabel, moveLabel, loadLayout } from './keys.js';
+import { back } from './back.js';
 
 const $ = id => document.getElementById(id);
 
@@ -35,7 +36,7 @@ export function setupKeys({ settings, saveSettings, input, changed }) {
     };
   }
   function show(keysView) {
-    input.capture = null;
+    input.capture = null; if (keysView) back.opened('keys', () => show(false)); else back.closed('keys');
     sheet.classList.toggle('keys-view', keysView); $('keys-view').classList.toggle('hidden', !keysView);
     refresh();
     (keysView ? rows[0][2] : $('keys-open')).focus();

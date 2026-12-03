@@ -8,6 +8,7 @@ import { drawMinimap } from './hud.js';
 import { MAP_MAX_PX } from './config.js';
 import { fillLegend } from './maplegend.js';
 import { MapGesture } from './mapgesture.js';
+import { back } from './back.js';
 
 const LEGEND_RESERVE = 100; // S-76: portrait keeps this much height under the map for the legend (≤ 4 lines)
 
@@ -23,7 +24,7 @@ export class MapView {
   }
   /** The side that fits: 92 % of the width, the height less 40 px for the close line (portrait: and the legend), at most MAP_MAX_PX. */
   side() { return Math.max(140, Math.min(MAP_MAX_PX, Math.floor(innerWidth * 0.92), innerHeight - 40 - (innerWidth > innerHeight ? 0 : LEGEND_RESERVE))); }
-  show() { this.open = true; this.legendKey = null; this.gesture.reset(); this.root.classList.remove('hidden'); this.draw(); }
+  show() { this.open = true; back.opened('map', () => this.close()); this.legendKey = null; this.gesture.reset(); this.root.classList.remove('hidden'); this.draw(); }
   /** Audit 154: re-fit on every draw, so a phone turned while the map is open never pushes it off screen. */
   fit() {
     const s = this.side();
@@ -31,7 +32,7 @@ export class MapView {
     this.canvas.width = this.canvas.height = s;
     this.canvas.style.width = this.canvas.style.height = s + 'px';
   }
-  close() { if (!this.open) return; this.open = false; this.root.classList.add('hidden'); }
+  close() { if (!this.open) return; back.closed('map'); this.open = false; this.root.classList.add('hidden'); }
   toggle() { this.open ? this.close() : this.show(); }
   draw() {
     if (!this.open || !this.renderer.game) return;
