@@ -44,3 +44,5 @@ per system; update it here when the system changes). Started in Design 208 for `
 - A grown world: `size` 256, `frame` 160 (saved); `world.inner` the 160 world at +48 cells (cells bar its old border,
   rings), outer terrain / rings / ores and 4 outer vaults off the square. Inner-ring sites via `framed()`; Shoal / Kiln
   content from the grown world. `growSave` shifts every coordinate (`SHIFTED` / `FREE` lists); title button on a 160 save.
+- S-93b (D-306): toast "The edge has opened" on the grow (unsaved); the big map's dashed old square (`drawOldEdge`) +
+  legend row "Old edge" when the line crosses the window; Guide Menu line. `start()` sets `game` only once drawn (D-307).
