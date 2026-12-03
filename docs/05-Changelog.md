@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.19.196 — 2026-12-03
+- Bolides arrive (M25, first slice): four heavy crystals rest in sealed pockets, two in the Veil and two in the Deep.
+  Touch one to tow it; it trails behind on a short line, slows you a little, and snags in a tunnel only one cell wide.
+  Bring it into the Nexus ring for a payout of Shards and Prisms. Falling drops the line; touch it again to pick it up.
+  Their look, map mark, sounds and toast come next.
+
 ## v1.19.195 — 2026-12-03
 - Health check: growing an older world is safer. If the grow fails partway, the world you had stays both on screen and in
   the save, even if you close the page right then.

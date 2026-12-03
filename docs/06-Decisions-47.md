@@ -56,3 +56,19 @@ alternatives). D-303 on.
 - Rule (workflow review): a "kept as it was" claim gets a check per step that can throw, not only the first.
 - Rejected: restoring `game` in `growui.js` (it doesn't own `game`; New World / Continue / New Cycle share `start`);
   setting `game` to null on a throw (the title loses its live backdrop and the frame loop needs a game).
+
+## D-308 — S-92a Bolides as specced; tries 1000, numbers in `config-2.js`, the grow check stops pinning "last step"
+- Built per `07-…-33` + the grow note (`07-…-34`): sites via `framed()` before the gel carve, `bolides` in `SHIFTED`,
+  `bolideSkip` in `FREE`; format 37 with an upgrade step (old saves skip a site whose 5×5 they saw).
+- `BOLIDE_TRIES` 1000, not 200: at 200 the narrow Veil band (16 cells after the 4-cell inset) left ~1 % of worlds a
+  bolide short (150 seeds × 2 sizes); at 1000, 1 in 1 200 (seed 4242 at 256 has 3, handled: counts are not assumed).
+- Spring `BOLIDE_K` 220, `BOLIDE_DAMP` 30 (critical): lag ≈ 2v/√K = 43 px at the top Overdrive speed × 0.8, inside
+  the 48 px slack before taut, so a free tow never snags. Taut: the core is moved back to 3 cells and loses its speed away.
+- `config.js` is 586 lines: the Bolide block starts `config-2.js` (as the spec allowed). `grow.cjs` asserted the frame step
+  was the last STEPS entry (a pin, D-221); now it only must exist.
+- Rejected: drawing a placeholder look now (S-92b owns the look and its colour checks); a shared stream for all sites (one
+  site's tries would move the next); the core colliding with the bolide (the spec has it pass over).
+
+## D-309 — This conversation runs 6 PRs (owner's ask), not the usual 3 (D-095)
+- The owner asked for 6 PRs in one conversation; each goes to a fresh subagent, so the per-builder cap still holds.
+- Rejected: stopping at 3 (the ask was explicit and each PR is built by its own fresh context).

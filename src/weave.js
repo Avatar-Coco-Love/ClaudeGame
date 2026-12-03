@@ -3,6 +3,7 @@
 // rules allow it (open floor, no body on it, outside the Nexus ring + 1 cell, not in a vault / Spire / boss lair, ◆ carried).
 // A woven cell is plain solid rock to bodies, the beam and light; any beam hit opens it with no yield; it opens by itself
 // after WEAVE_LIFE_S, and then (S-85, D-264) gives its WEAVE_COST ◆ back to cargo if there is room. Same in Drift and Surge. `game.weave` is never saved (a save reads every woven cell as open).
+import { bolideBodies } from './bolide.js';
 import { T, CELL, NEXUS_RADIUS, VAULT_HALF, LAIR_HALF, WEAVE_LAY_S, WEAVE_COST, WEAVE_LIFE_S, WEAVE_BLINK_S, WEAVE_MAX,
   WEAVE_RGB, WEAVE_AIM_DEG, RESOURCE } from './config.js';
 import { SPIRE_HALF } from './spire.js';
@@ -42,6 +43,7 @@ export function weaveRefusal(game, x, y) {
     || (game.bosses && game.bosses.list.some(B => inBox(x, y, B, LAIR_HALF)))) return 'site';
   const bodies = [game.player, ...beamFoes(game).filter(e => !e.bolt), ...game.pickups];
   if (game.echo) bodies.push(game.echo);
+  if (game.bolides) bodies.push(...bolideBodies(game)); // S-92a: never a cell a bolide overlaps (as B-122)
   if (bodies.some(e => touches(e, x, y))) return 'body';
   const i = w.idx(x, y); // B-122: a placed item keeps its cell open (Crafting places only on open floor, craft.js)
   if ([game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes].some(l => l.some(b => b.i === i))) return 'body';

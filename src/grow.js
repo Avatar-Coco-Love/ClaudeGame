@@ -17,9 +17,9 @@ export function framed(world, spires, fn) {
 export const freeSpires = world => framed(world, null, w => chooseSpires(w.seed, null, null, w.w, w.h));
 
 /** toSave() keys growSave moves (`SHIFTED`) or carries as they are (`FREE`): a check fails on a key in neither. */
-export const SHIFTED = ['size', 'frame', 'player', 'pickups', 'explored', 'broken', 'beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodes', 'geodeLoose', 'spires', 'seeps', 'bosses'];
+export const SHIFTED = ['size', 'frame', 'player', 'pickups', 'explored', 'broken', 'beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodes', 'geodeLoose', 'spires', 'seeps', 'bolides', 'bosses'];
 export const FREE = ['v', 'seed', 'mode', 'bank', 'cargo', 'upgrades', 'nexus', 'research', 'beamMode', 'craft', 'stats', 'integrity', 'vaultSkip', 'gelSkip', 'gel',
-  'chordSkip', 'chords', 'seepSkip', 'ended', 'endedAt', 'feintSeen', 'cycle', 'records', 'anomalies', 'buffs', 'echoOrder', 'echoLevels', 'weatherCancel'];
+  'chordSkip', 'chords', 'seepSkip', 'bolideSkip', 'ended', 'endedAt', 'feintSeen', 'cycle', 'records', 'anomalies', 'buffs', 'echoOrder', 'echoLevels', 'weatherCancel'];
 
 /** True when the title should offer Grow: a readable 160 save not grown yet. */
 export const canGrow = s => !!s && s.size === WORLD_SIZE_OLD && !s.frame;
@@ -39,5 +39,6 @@ export function growSave(s) {
   out.geodes = (Array.isArray(s.geodes) ? s.geodes : []).map(e => e && typeof e === 'object' ? { ...e, i: cell(e.i), grown: cells(e.grown) } : e);
   out.spires = Array.isArray(s.spires) ? s.spires.map(q => q && typeof q === 'object' ? shiftSite(q, O, F, N) : q) : s.spires;
   out.seeps = Array.isArray(s.seeps) ? s.seeps.map(cells) : [];
+  out.bolides = Array.isArray(s.bolides) ? s.bolides.map(e => Array.isArray(e) ? [e[0], Number(e[1]) + O, Number(e[2]) + O] : e) : []; // S-92a: cells, not px
   return out;
 }

@@ -76,7 +76,7 @@ async function nodeChecks(check) {
   {
     const f256 = make(7, N).toSave(), f160 = make(7, F).toSave(), at = STEPS.findIndex(f => /frame: 0/.test(String(f))), old = { ...f160, v: at + 1 }; delete old.frame;
     const up = upgradeSave(JSON.parse(J(old)));
-    const step = at >= 0 && at === STEPS.length - 1 && up && up.frame === 0 && f256.frame === 0;
+    const step = at >= 0 && up && up.frame === 0 && f256.frame === 0;
     const refuse = upgradeSave({ ...f160, frame: F }) === null && upgradeSave({ ...f256, frame: 128 }) === null && upgradeSave({ ...f256, frame: F }) !== null;
     let throws = 0; for (const s of [f256, { ...f160, frame: F }, null]) try { growSave(s); } catch { throws++; }
     check('S-93a grow: format + 1 gives an old save frame 0; saneSave refuses a bad frame; Grow only on an ungrown 160 save (growSave throws otherwise)',

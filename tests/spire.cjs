@@ -6,6 +6,7 @@ async function nodeChecks(check) {
   const { World, vaultSites, packBits } = await import('../src/world.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { seepStamped } = await import('../src/seep.js');
+  const { bolideStamped } = await import('../src/bolide.js');
   const { spireCandidates, spireFootprint, chooseSpires } = await import('../src/spire.js');
   const { T, WORLD_SIZE_OLD, SPIRE_D } = await import('../src/config.js');
   const W = WORLD_SIZE_OLD, H = WORLD_SIZE_OLD, N = W * H;
@@ -29,7 +30,7 @@ async function nodeChecks(check) {
   const key = g => JSON.stringify(g.spires.map(s => [s.x, s.y]));
   check('the same seed gives the same Spires, another seed others (S-19)', key(a) === key(b) && key(a) !== key(c), key(a));
   const base = new World(77, [], 160), foot = new Set(a.spires.flatMap(s => spireFootprint(s.x, s.y, 160)));
-  const seep = seepStamped(a); let outside = 0; for (let i = 0; i < N; i++) if (!foot.has(i) && !a.world.gel[i] && !a.world.chord[i] && !seep.has(i) && a.world.cells[i] !== base.cells[i]) outside++; // S-87a: gel pockets are carved on purpose; S-89a: chord cells stamped
+  const seep = new Set([...seepStamped(a), ...bolideStamped(a)]); let outside = 0; for (let i = 0; i < N; i++) if (!foot.has(i) && !a.world.gel[i] && !a.world.chord[i] && !seep.has(i) && a.world.cells[i] !== base.cells[i]) outside++; // S-87a: gel pockets are carved on purpose; S-89a: chord cells stamped
   const s0 = a.spires[0], count = t => spireFootprint(s0.x, s0.y, 160).filter(i => a.world.cells[i] === t).length;
   const shape = { core: count(T.SPIRE), facet: count(T.FACET), shell: count(T.SPIRE_SHELL), open: count(T.EMPTY) };
   check('a Spire is a 9×9 shell with 4 gaps, 8 facets, a 3×3 core; nothing changes outside the footprints (S-19)', outside === 0

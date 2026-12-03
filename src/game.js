@@ -38,6 +38,7 @@ import { makeChords, updateChords, settleChords, saveChords, validChordSkip } fr
 import { seepTaken, seepSites, makeSeeps, loadSeeps, saveSeeps, updateSeeps, seepBonus, validSeepSkip } from './seep.js';
 import { makeRipples, updateRipples, resetRipples } from './ripple.js';
 import { framed } from './grow.js';
+import { bolideTaken, bolideSites, makeBolides, loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide, validBolideSkip } from './bolide.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -63,9 +64,11 @@ export class Game {
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
     this.seepSkip = validSeepSkip(save && save.seepSkip); this.seepAt = framed(this.world, this.spires, (w, sp) => { const t = seepTaken(w, sp); return seepSites(w, t.taken, t.gel); }); // S-91a: on the world as generated
+    this.bolideAt = framed(this.world, this.spires, (w, sp) => { const t = bolideTaken(w, sp); return bolideSites(w, t.taken, t.gel); }); // S-92a: likewise, after the Seeps
     this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
     this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
     this.seeps = makeSeeps(this, this.seepAt, this.seepSkip); delete this.seepAt; // S-91a: stamped after the chords, before the Spire stamp
+    this.bolideSkip = validBolideSkip(save && save.bolideSkip); this.bolides = makeBolides(this, this.bolideAt, this.bolideSkip); delete this.bolideAt; // S-92a: stamped open after the Seeps
     this.vents = makeVents(this.world, this.anomaly.sites); // S-48b: Kiln flare vents (seed-only, never saved)
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
     makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
@@ -132,7 +135,7 @@ export class Game {
     this.weather = makeWeather(seed); // S-33: schedule from seed + stats.time (weather.js); only `cancel` is saved (B-081)
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
-    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
+    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
     stampBosses(this, save && save.bosses, !!save); // S-60a: every plate restored; a lair new to an old save refunds what is in it
     this.player.integrity = this.stat('hull');
     if (save && save.integrity != null) this.player.integrity = Math.min(save.integrity, this.stat('hull'));
@@ -229,7 +232,7 @@ export class Game {
     const p = this.player;
 
     // -- Movement: intent -> target -> realized --
-    const speed = this.stat('thrust');
+    const speed = this.stat('thrust') * towDrag(this); // S-92a: towing a bolide drags
     p.targetVx = intent.move.x * speed;
     p.targetVy = intent.move.y * speed;
     updateGel(this, dt); // S-87a: the gel's cling scales accel and step only (intent and target untouched)
@@ -247,6 +250,7 @@ export class Game {
       const a = Math.atan2(-p.realizedVy, -p.realizedVx) + (Math.random() - 0.5) * 0.6;
       this.particle(p.x, p.y, Math.cos(a) * 60, Math.sin(a) * 60, 0.35, '#5ad8ff', 2);
     }
+    updateBolides(this, dt); // S-92a: latch, tow, taut hold, bank (after the core moved)
     p.aimTo = null;
     if (intent.aim) {
       const target = p.aimTo = Math.atan2(intent.aim.y, intent.aim.x); // S-79b (B-121): the Weave lays only on the aim
@@ -473,7 +477,7 @@ export class Game {
     this.cargo = emptyKinds();
     this.burst(p.x, p.y, 50, '#ffffff', 300);
     p.x = this.nexus.x; p.y = this.nexus.y + SPAWN_OFFSET; p.vx = p.vy = 0;
-    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0; this.gel.cling = 0; resetRipples(this); // S-87a, S-87c
+    p.integrity = this.stat('hull'); p.invuln = RESPAWN_INVULN_S; this.beam.charge = 0; this.gel.cling = 0; resetRipples(this); unlatchBolide(this); // S-87a, S-87c, S-92a
     this.heat = 0; this.heatState.over = 0; this.heatState.flash = 0; // B-087 (audit 99): a respawn at the Nexus never starts overheated
     this.enemies = this.enemies.filter(e => Math.hypot(e.x - this.nexus.x, e.y - this.nexus.y) > RESPAWN_CLEAR_PX);
     this.bolts = [];
@@ -523,7 +527,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, frame: this.world.frame, mode: this.mode, // S-93a frame: 0, or 160 when grown
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29

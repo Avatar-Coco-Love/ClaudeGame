@@ -10,6 +10,7 @@ const quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
+  const { clearBolides } = await import('../src/bolide.js');
   const { makeTracer, spawnTracer, wasKilled } = await import('../src/hunter.js');
   const { coreField, fieldAt } = await import('../src/flow.js');
   const { makeGlitch } = await import('../src/glitch.js');
@@ -57,7 +58,7 @@ async function nodeChecks(check) {
   { // spawn rule on 50 seeds: 16–24 field steps, open, off screen (1280 × 800 desktop default), at a cell the field reaches
     let made = 0, bad = [];
     for (let s = 1; s <= 50; s++) {
-      const g = new Game({ seed: s, mode: 'surge', audio: quiet, size: 256 }), w = g.world;
+      const g = new Game({ seed: s, mode: 'surge', audio: quiet, size: 256 }), w = g.world; clearBolides(g); // S-92a: the first floor found must not be a sealed bolide pocket
       const nx = Math.floor(g.nexus.x / CELL), ny = Math.floor(g.nexus.y / CELL);
       let at = null;
       for (let r = 30; r < 40 && !at; r++) for (let a = 0; a < 64 && !at; a++) { const x = nx + Math.round(Math.cos(a / 10) * r), y = ny + Math.round(Math.sin(a / 10) * r); if (!w.solid(x, y)) at = [x, y]; }
