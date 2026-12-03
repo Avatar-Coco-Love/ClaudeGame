@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { devices } = require('playwright');
+const { newWorld } = require('./pinworld.cjs');
 const ROOT = path.resolve(__dirname, '..');
 
 async function nodeChecks(check) {
@@ -49,7 +50,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pp.close();
 
   // A world, a non-default setting and a feedback draft; then Delete all game data.
-  await pg.click('#settings-close'); await pg.click('#new-world'); await pg.waitForTimeout(600);
+  await pg.click('#settings-close'); await newWorld(pg); await pg.waitForTimeout(600);
   await pg.evaluate(() => {
     dispatchEvent(new Event('pagehide'));
     const s = JSON.parse(localStorage.getItem('lumencore.settings.v1') || '{}'); s.largeText = true;

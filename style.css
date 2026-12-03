@@ -199,7 +199,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .about-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 /* S-96c (D-338): Privacy is a link (new tab) dressed as the About buttons; Delete all game data sits under them, small. */
 .about-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); color: inherit; text-decoration: none; font-weight: 600; }
-#data-delete { min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255,79,216,.35); background: transparent; color: var(--dim); font-size: calc(13px * var(--ts)); }
+#data-delete { min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(255,79,216,.35); background: transparent; color: var(--dim); font-size: calc(13px * var(--ts)); }
 .fb-field { display: block; margin: 12px 0 4px; font-weight: 600; } .fb-field small { color: var(--dim); font-weight: 400; }
 .fb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, #feedback-open { min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
@@ -350,7 +350,9 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
   #matrix, #settings, #guide, #history, #feedback { padding: 8px; }
   #history .sheet > header, #feedback .sheet > header { top: -10px; margin: -10px -14px 8px; padding: 8px 14px 6px; }
   #about-row { padding: 0; } #about-row > span { display: none; } /* S-96b: one grid cell, buttons only (the version is on the title) */
-  .about-btns { flex-wrap: nowrap; } .about-btns button { padding: 0 8px; min-width: 0; }
+  .about-btns { flex-wrap: nowrap; } .about-btns > * { padding: 0 8px; min-width: 0; }
+  /* S-96c (D-338): one line here; Delete all game data sits past Privacy and the cell scrolls sideways to it */
+  #about-row { flex-wrap: nowrap; overflow-x: auto; gap: 8px; scrollbar-width: none; } .about-btns { flex: 0 0 100%; } #data-delete { flex: none; }
   .sheet { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 10px 14px; }
   #matrix .sheet { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; column-gap: 10px; }
   #matrix .sheet > * { flex: 0 0 100%; order: 4; }

@@ -66,3 +66,6 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
   save / draft, default settings, no Continue; cancel keeps all; 4 About controls 44 px inside at 320×568 and 568×320.
 - Observed: deleting from the title didn't need the `persist()` block (no live world there), kept for safety.
   One 320×568 shot checked: Privacy wraps under Version history / Feedback, delete sits small in magenta outline.
+- Full smoke caught 3: privacy.cjs clicked New World unpinned (now `newWorld`); delete 32 px < 40 on 320×568 desktop;
+  its own line pushed 2 Settings rows below 568×320. Short landscape now keeps About on one line that scrolls
+  sideways (Privacy half-shown hints it; delete past it). Shot at 568×320 checked.
