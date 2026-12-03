@@ -61,3 +61,11 @@ Continues `09-Implementation-Log-35.md` (part 35 neared the 8 KB cap at session 
 - `history.cjs` (node + browser): failed on the old code (no About row). The service worker served a cached changelog
   when the route was aborted, so the offline check uses a context with service workers blocked (behaviour is right).
 - Observed: Settings at 320×568 now scrolls (D-334); landscape 568×320 / 844×390 unchanged (2 columns). Shot checked.
+
+## Session 272 — Design: Version history play-test, S-96b refined (v1.21.213, D-335)
+- Played Settings → About → Version history at 320×568 touch (normal + Large text) and 568×320: opens in ~120 ms,
+  22 entries, 5 New for seen 1.21.200, no overflow, ✕ 44 px, Esc keeps Settings open, "Older versions" +5. Shots seen.
+- Found: the sheet is 3808 px (5071 Large) and ✕ scrolls away (not a bug: it works, but touch can only close via
+  the 16 px backdrop edge); "v1.20 — M25 Bolide" heads Temper's slices. Both folded into S-96b (D-335).
+- About row measured 254 px inside: Feedback / Privacy can't share the line, so S-96b makes About a button block.
+- No open `feedback` issues (none can exist yet). No code change; S-96c…g unchanged.

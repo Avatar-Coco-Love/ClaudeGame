@@ -38,7 +38,8 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
 ## M27 — Store readiness: feedback, opt-in telemetry, Version History, the Play app (owner ask, D-322, `07-Build-Specs-37/38.md`) → v1.22
 Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone before M27 ✅. Owner steps: `11`.
 - ✅ **S-96a** (v1.21.212) Version History: Settings About row, `#history` reads `docs/05` + archived parts (D-326), "New" since last seen.
-- **S-96b** Feedback: kinds, Bug fields, game details shown before send, error log, GitHub issue / Copy (no backend).
+- **S-96b** Feedback: kinds, Bug fields, game details shown before send, error log, GitHub issue / Copy (no backend);
+  with D-335: sticky header on long sheets, About as a wrapping button block, minor headings "· M26 Temper done".
 - **S-96c** `privacy.html`, Android back (one layer stack with Esc), Delete all game data.
 - **S-96d** store package files: manifest fields, `android/twa-manifest.json`, manual `android.yml` (Bubblewrap, D-323).
 - **S-96e** opt-in telemetry + Delete my data; feedback "Send" via the endpoint. **Waits on Q-068.**

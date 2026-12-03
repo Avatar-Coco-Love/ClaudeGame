@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.213 — 2026-12-03
+- No change in play yet: a design pass on Version history. Next up, Feedback: and with it, the history's close
+  button stays at the top while you scroll, and its milestone headings say which milestone was done.
+
 ## v1.21.212 — 2026-12-03
 - Settings has a new About row at the bottom with your version and a "Version history" button: every update, newest
   first, grouped by milestone. Updates since you last looked carry a "New" tag; "Older versions" reaches back further.

@@ -56,3 +56,12 @@ edit; list rejected alternatives). D-329 on.
   history marked New; "New" works from the next update on. Escape closes only the history panel (capture listener).
 - Rejected: squeezing rows to 40 px to keep 320×568 scroll-free (Large text breaks it again, and S-96b/c add buttons,
   not rows); marking everything New for old players (noise, D-325's no-nag rule).
+
+## D-335 — Long sheets keep ✕ in view; About is a button block; minor headings say "done" (design 272, S-96a/b)
+- Play-test at 320×568 touch: History is ~3800 px tall (5070 with Large text); mid-scroll ✕ sat 1467 px above view and
+  touch has no Esc (only the 16 px backdrop edge closes it). S-96b gives `#history` and `#feedback` a sticky opaque
+  header. About: label line + wrapping buttons (254 px inside; label 111 + "Version history" 131 leaves no room).
+- Heading "v1.20 — M25 Bolide" sat over Temper's slices: a minor counts milestones shipped (D-046), so it now reads
+  "v1.20 · M25 Bolide done". Built inside S-96b (same files), not its own PR (D-139).
+- Rejected: a sticky footer with ✕ (eats the 320×300 keyboard view); splitting History into tabs per minor (more
+  taps for the common "what's new" look); renumbering minors to the milestone in progress (breaks D-046 / D-105).

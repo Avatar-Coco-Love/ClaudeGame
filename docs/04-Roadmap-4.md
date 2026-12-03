@@ -39,3 +39,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 269 leftovers** (sweep in-session: `temper.js`, `temperview.js`, `temperrun.mjs`; vein vs gel / seep / Wake lanes
   measured clear; fixed: `temperrun` verdict on too few veins, D-333). Audit 264's new-Game watch carried once (98 ms
   alone, 101 under smoke load; close at 274 if under 110). Open: none new.
+- **Design 272 note** (Version history play-test): "Older versions" adds one archive part a tap (5–10 entries; 37
+  parts to v0.1). Fine for now; if feedback asks, load parts until ≥ 20 entries a tap (no spec yet).
