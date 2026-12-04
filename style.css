@@ -102,6 +102,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #place-more { position: absolute; left: 0; right: 0; bottom: 1px; font-size: 10px; line-height: 10px; opacity: .55; letter-spacing: 1px;
   pointer-events: none; text-align: center; white-space: nowrap; overflow: hidden; } /* S-95 (D-317): the other carried kinds, a read */
 #place-more:empty { display: none; }
+/* S-97c (D-346): desktop (mouse; a coarse pointer under 481 tall keeps the landscape row below): ♪ over ≡ left of the map
+   (held beside it, absolute, so a wide fold never pushes them off it), the named actions one column under the map's right
+   edge ⟂ ◎ ✦ ◇ ❖; below 840 tall that column (❖ to 412 at 1280×800) would reach the aim zone (h/2), so it folds to rows
+   ⟂ / ◎ ✦ / ◇ ❖ (⟂ ✦ ❖ on the right edge, bottom 308). tests/hudzone.cjs: 1280×720 folded, 1440×900 column. */
+@media (pointer: fine), (min-height: 481px) {
+  body:not(.touch) .top-right { display: grid; grid-template-columns: auto; gap: 8px; justify-items: end; align-items: start; }
+  body:not(.touch) .top-right .buttons { position: absolute; top: 0; right: 148px; flex-direction: column; gap: 8px; }
+  body:not(.touch) .pair { display: contents; }
+  body:not(.touch) #minimap { grid-area: 1 / 1; }
+  body:not(.touch) #mode-btn { grid-area: 2 / 1; } body:not(.touch) #scan-btn { grid-area: 3 / 1; } body:not(.touch) #beacon-btn { grid-area: 4 / 1; }
+  body:not(.touch) #echo-btn { grid-area: 5 / 1; } body:not(.touch) #call-btn { grid-area: 6 / 1; }
+}
+@media (pointer: fine) and (max-width: 480px), (min-height: 481px) and (max-width: 480px) { body:not(.touch) .top-right .buttons { right: 104px; } }
+@media (pointer: fine) and (max-height: 840px), (min-height: 481px) and (max-height: 840px) {
+  body:not(.touch) .top-right { grid-template-columns: auto auto; }
+  body:not(.touch) #minimap { grid-area: 1 / 1 / 2 / 3; }
+  body:not(.touch) #mode-btn { grid-area: 2 / 2; } body:not(.touch) #scan-btn { grid-area: 3 / 1; } body:not(.touch) #beacon-btn { grid-area: 3 / 2; }
+  body:not(.touch) #echo-btn { grid-area: 4 / 1; } body:not(.touch) #call-btn { grid-area: 4 / 2; }
+}
 #beacon-count { font-size: calc(14px * var(--ts)); font-weight: 700; margin-left: 5px; font-variant-numeric: tabular-nums; }
 .feats { padding: 10px 0 2px; border-top: 1px solid rgba(90,120,255,.15); }
 .feats h3 { margin: 0 0 6px; font-size: calc(13px * var(--ts)); font-weight: 600; color: var(--dim); letter-spacing: .04em; }

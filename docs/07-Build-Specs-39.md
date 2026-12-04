@@ -29,7 +29,7 @@ Numbers below are measured (top 12 px, 44 px buttons, 8 px gaps; minimap 96 px �
 - Tests: hudzone (844×390, 568×320, + 1024×600; 1024×768 is S-97a's) + a row-order check; bank-clearance tests at 568×320 and
   740×360 (the two rows are narrower than today's row). One screenshot 844×390.
 
-## S-97c — Desktop (mouse): ♪ ≡ left of the map, actions one column under it
+## S-97c ✅ (v1.21.227, D-350) — Desktop (mouse): ♪ ≡ left of the map, actions one column under it
 - Same grid as S-97a; actions keep their names and key hints (⟂ Focus Q, ◎ F, ✦ 0 B, ◇ R, ❖ C), right-aligned under
   the map. Measured (mock, 1280×800): the column's ❖ ends at 412 px, into the aim zone from 400; at 1280×720 (hudzone)
   from 360. So below `max-height: 840px` the column folds: ⟂ alone, then ◎ ✦, then ◇ ❖ (bottom 308 px).
