@@ -54,6 +54,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   require('./gates.cjs').nodeChecks(check);
   for (const r of require('./share.cjs').run()) check(r.name, r.ok, r.detail);
   pwa.nodeChecks(check);
+  for (const r of require('./store.cjs').run()) check(r.name, r.ok, r.detail); // S-96d
   await require('./quality.cjs').nodeChecks(check);
   for (const r of require('./tuning.cjs').run()) check(r.name, r.ok, r.detail);
   for (const r of require('./comments.cjs').run()) check(r.name, r.ok, r.detail);
