@@ -1,26 +1,6 @@
 # 09 — Implementation Log, part 37
 
-Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). Newest last.
-
-## Session 277 — Design: S-96 layers play-tested at phone sizes, S-96g split (v1.21.218, D-340, D-341)
-- Played Settings → About, Version history, Feedback at 320×568, 568×320, 393×851 (touch): scrollWidth = width at
-  all three, no page errors; About's 3 buttons wrap into 2 lines at 320 with delete small below; History reads at
-  568×320 with ✕ in reach; Feedback's GitHub button sits one scroll down at 320×568 (fine). Shots seen.
-- **B-147** (from S-96c2's handoff): after a reload with layers open, their history entries stay and the new page's
-  stack is empty, so the title costs one dead back press per stale entry. Measured: Settings → 2 presses to leave,
-  Guide + Feedback → 3. Goes to Debt; Audit 279 fixes it before the Play app (D-340).
-- Keys row is hidden on a touch profile, so Keys view can't be part of a phone back path (as designed).
-- Specs: S-96g → g1 (shots + listing, unblocked; feeds S-96d's manifest shots) and g2 (`/beta/`); S-96f's device
-  check gains the B-147 case. Order d → audit → g1, then Debt while Q-067 / Q-068 wait (D-341). No feedback issues.
-
-## Session 278 — Build: S-96d store package files (v1.21.219, D-342)
-- `manifest.webmanifest` gains `id` "./", `display_override` fullscreen, `categories` games (`display` stays
-  standalone as the fallback, `pwa.cjs` unchanged). No `screenshots` yet: S-96g1 makes them, `store.cjs` then checks them.
-- `android/twa-manifest.json` (Bubblewrap): host / start URL / icons point at the Pages site, package id
-  `app.lumencore.placeholder`; S-96f replaces all three once Q-067 is answered. versionCode 1.
-- `.github/workflows/android.yml`: manual, secrets checked first (one `::error::` line), JDK 17 + SDK, Bubblewrap 1.27.0
-  `update` then `build`, `.aab` uploaded, key file removed. Not run: no secrets yet; first real run is S-96f.
-- `tests/store.cjs` (9 checks, in smoke): fails on the old code (no twa file, no manifest fields); versionCode 0 fails.
+Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276); sessions 277–278 archived in audit 284 (`archive/2026-12-04-09-sessions-274-278.md`). Newest last.
 
 ## Session 279 — Audit: B-147 stale back entries after a reload, 09 archive (v1.21.220, D-343)
 - B-147 fixed first (D-340 sketch): entries carry depth, a load on one goes back `d` at once. Found while testing:
@@ -73,3 +53,16 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
   ♪ ≡ drop beside ◇ ❖, ≤ 340 a row ♪ ≡ ◇ ✦ (column 1's lower cell hit the core disc), name → toast. S-17 check rewritten.
 - Screenshots 390×844 (column ends at 368 < 422), 360×640 (fold), 320×568 (row) looked right. No bug left.
 - Workflow note: a mock-up over an empty bank hides the card's width; mock with a full bank.
+
+## Session 284 — Audit: B-149 ♪ ≡ on the bank card at 375–400 px, archives (v1.21.225, D-348)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-97a's grid, `hudzone.cjs`, `touch.cjs`.
+- **B-149**: hudzone measured an empty bank, so S-97a never saw the card's width. A probe with touch.cjs's 4-digit bank
+  over 16 touch viewports: 384×854 ♪ ≡ on the card; 375×812 / 390×844 / 393×873 3–4 px clear (375×812 also missed
+  D-347's ≤ 800 tall rule). Fix D-348 (≤ 400, any height). hudzone: that bank, + 375×812, 384×854, 412×915, "♪ below
+  the map ≤ 400"; failed on the old CSS (384×854 overlap; order at 375 / 384 / 390). Screenshot 390×844 looked right.
+- **B-150** (not fixed): 1024×600 touch tablet, S-97a's fold puts ❖ in the aim zone; S-97b's spec now covers it.
+- Feedback `shift()` watch: 0.12 µs a call at a full window: closed. D-344…347 match the code (D-347 amended by 348).
+- Archives: 09 sessions 274–278 → `archive/2026-12-04-09-sessions-274-278.md`; `05` v1.20.199–207 → `archive/changelog-
+  v1.20.199-v1.20.207.md` (+ `HISTORY_PARTS`). `10`'s brief is tool-neutral (GitHub MCP or `gh api`).
+- Workflow review (D-138): S-97a's gate measured layout with an empty HUD card; a layout gate must fill the HUD to its
+  widest (bank, chips) first (noted in hudzone). Too much: none seen. Too little: device lists (common 375 / 384 / 393).

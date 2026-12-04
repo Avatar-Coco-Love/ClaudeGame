@@ -13,8 +13,8 @@ The owner allows 3 PRs per conversation only while the orchestrating conversatio
   reports start bloating, run fewer PRs this time and log that change in `docs/06` instead of pushing on.
 
 ## Brief (paste as is)
-You are doing one PR for the Lumen Core game repo (GitHub: avatar-coco-love/claudegame). Use the GitHub MCP tools
-(`mcp__github__*`, load them via ToolSearch) for PR / merge / Actions; there is no `gh` CLI. Work on this session's own
+You are doing one PR for the Lumen Core game repo (GitHub: avatar-coco-love/claudegame). For PR / merge / Actions use
+whatever GitHub tool your session has: GitHub MCP (`mcp__github__*`, via ToolSearch) or `gh api` (REST). Work on this session's own
 designated branch and push only there. If its previous PR has merged, restart it from the latest main:
 `git fetch origin main && git checkout -B <branch> origin/main` (if it holds unmerged commits, keep them by merging).
 - Bring the branch up to date with `main` by merging (never force-push, never rebase). If `git status` shows changes you
