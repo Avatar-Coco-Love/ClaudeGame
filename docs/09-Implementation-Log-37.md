@@ -33,3 +33,16 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
 - Workflow review (D-138): the Design-logged bug + sketch made this fix quick (keep doing that); the sketch missed
   the phone-back drift, so a sketch's check list should include "after a back press" (noted, no new D-xxx). Too much:
   none seen. Debt: none new (`04-Roadmap-4.md`).
+
+## Session 280 — Build: S-96g1 store listing pictures and text (v1.21.221, D-344)
+- `tools/storeshots.cjs`: 6 phone shots 1080×1920 (title, Hearth mining, Surge fight, Kiln heat, big map, Nexus tab),
+  2 tablet 1920×1200, feature graphic 1024×500, icon 512 → `store/`; phone-1 / 2 scaled to 468×832 → `icons/shot-1/2.png`
+  (292 / 272 KB), listed in the manifest's `"screenshots"` (narrow). `store/listing.md`: title 10, short 77, full
+  1301, release notes 216 characters. `store.cjs` +3 checks (shots, lengths, title + key words); each failed once on
+  purpose (old manifest; a 44-character title).
+- Observed (looked at every picture): the bank card hides at 0, so a fresh world's shot had a half-empty HUD (a small
+  bank fixes it); a mouse-driven run flipped the hint to "WASD to move" (sticks set in the page instead); Glitches
+  stalled ~400 px out in rock (staged into a 7×7 pocket, D-344); the first feature text crossed the core (66 px now).
+- **B-148** (from the B-147 handoff, D-343's own measurement): a reload / restore with a menu open loads the page a
+  second time in Chromium (the `history.go(-d)` lands on the old document's entry). Not fixed here; Debt in `04-…-4`.
+

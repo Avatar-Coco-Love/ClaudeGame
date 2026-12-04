@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-04_ · **Session counter: 279** · **Version: v1.21.220**
+_Last updated: 2026-12-04_ · **Session counter: 280** · **Version: v1.21.221**
 **Scope (D-119, `01`):** M1–M26 ✅ (v1.0 = M5 … v1.19 = M24 Seep, v1.20 = M25 Bolide, v1.21 = M26 Temper; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Grow: S-93a / b ✅ (D-304…307). M25 ✅ (D-300…313), M26 ✅ (D-312…328). M27 Store (owner, D-322…327, `07-…-37/38`, owner steps `11`).
 
 ## What's real right now
@@ -10,13 +10,13 @@ _Last updated: 2026-12-04_ · **Session counter: 279** · **Version: v1.21.220**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md`** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: format 38 (`tempers`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 52 from D-337; last D-343), `03` (Q-xxx), `09` (tail `09-…-37`). "continue": `10` (D-136).
-- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d built (d: D-342; package id a placeholder until Q-067); Design 277 split S-96g → g1 / g2 (D-341); B-147 fixed (D-343) (exceptions: `08-…-4`). No file > 600 lines.
+- History: `05`, `06` (part 53 from D-344; last D-344), `03` (Q-xxx), `09` (tail `09-…-37`). "continue": `10` (D-136).
+- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1 built (d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s+ (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
-- Audit 279: B-147 (stale back entries after a reload) fixed, D-343; no new bug; 09 269–273 archived. Debt: `04-Roadmap-4.md`.
+- Audit 279: B-147 fixed, D-343. Build 280: B-148 logged (a reload with a menu open loads twice). Debt: `04-Roadmap-4.md`.
 
 ## Next step (one thing)
-Build 280 S-96g1 (`07-Build-Specs-38.md`, D-341): its 2 portrait shots fill the manifest's `"screenshots"`.
+Build 281: the oldest Debt item, B-148 (`04-Roadmap-4.md`; S-96e / f still wait on Q-067 / Q-068, D-341).

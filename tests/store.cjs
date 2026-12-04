@@ -59,6 +59,23 @@ function run() {
     yml ? `on: ${on.trim()}; missing ${secrets.join(', ') || 'none'}` : 'missing');
   const pages = fs.readFileSync(path.join(ROOT, '.github/workflows/pages.yml'), 'utf8');
   check('S-96d: the Pages deploy does not ship android/ (CI-only, D-323)', !/\bandroid\b/.test((pages.match(/cp -r ([^\n]+) _site\//) || [])[1] || ''));
+
+  // S-96g1 (D-341): 2 portrait shots ship with the site (icons/, ≤ 300 KB each); the listing text fits Play's limits.
+  const shots = ((m && m.screenshots) || []).filter(i => i.form_factor === 'narrow');
+  const big = shots.map(i => [i.src, fs.existsSync(path.join(ROOT, i.src)) ? fs.statSync(path.join(ROOT, i.src)).size : 0])
+    .filter(([, n]) => !n || n > 300 * 1024).map(([f, n]) => `${f} ${n >> 10} KB`);
+  const tall = shots.every(i => { const [w, h] = i.sizes.split('x').map(Number); return h > w && i.src.startsWith('icons/') && i.label; });
+  check('S-96g1: the manifest lists 2 portrait (narrow) shots in icons/, labelled, each ≤ 300 KB',
+    shots.length === 2 && tall && big.length === 0, big.join('; ') || shots.map(i => `${i.src} ${i.sizes}`).join(', '));
+  let md = '';
+  try { md = fs.readFileSync(path.join(ROOT, 'store/listing.md'), 'utf8'); } catch (e) { /* checked below */ }
+  const part = h => ((md.split(/^## /m).find(s => s.startsWith(h + '\n')) || '').slice(h.length + 1)).trim();
+  const LIMITS = { 'Title': 30, 'Short description': 80, 'Full description': 4000, 'Release notes': 500 };
+  const lens = Object.entries(LIMITS).map(([h, n]) => [h, [...part(h)].length, n]);
+  check('S-96g1: store/listing.md has a title ≤ 30, short ≤ 80, full ≤ 4000 and release notes ≤ 500 characters (none empty)',
+    lens.every(([, l, n]) => l > 0 && l <= n), lens.map(([h, l, n]) => `${h} ${l}/${n}`).join(', '));
+  check('S-96g1: the listing title is the app name; the full text says no ads, no account, offline, Drift and Surge',
+    part('Title') === (m && m.name) && ['No ads', 'No account', 'offline', 'Drift', 'Surge'].every(w => part('Full description').includes(w)), part('Title'));
   return out;
 }
 
