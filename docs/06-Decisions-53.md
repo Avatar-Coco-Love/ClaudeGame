@@ -18,3 +18,13 @@ alternatives). D-344 on.
 - Rejected: JPEG shots for the manifest (blurs the thin neon edges; PNG at a smaller size reads better); a mouse-driven
   run (desktop hints, above); waiting for Glitches to arrive (they never did in 10 s); pictures in `icons/` at full
   size (1.4 MB each in every deploy).
+
+## D-345 — B-148 closed: the reload's go back stays in one document (Build 281; corrects D-343's measurement note)
+- Measured in Chromium (desktop, and phone emulation at 4× CPU), 3 runs each, 0 / 1 / 2 layers open: an init script
+  counts documents in sessionStorage. A reload makes exactly one document and one load event; the `history.go(-d)`
+  is same-document (the reloaded page owns the whole entry run). Time to title 0 layers 633–1063 ms, 1–2 layers
+  669–972 ms (noise, no gap); no flash (one document, nothing repaints). Leaving to another page and back (no bfcache) is also one load.
+- D-343's "a second, cross-document load" was inferred, not counted: wrong. `back.cjs` now asserts one document per
+  reload (fails when back.js reloads once more on purpose). No code change in `back.js`.
+- Rejected: moving the go into an inline `<head>` script (saves nothing measurable; a second copy of the rule);
+  skipping the boot while the go lands (no second boot exists to skip).

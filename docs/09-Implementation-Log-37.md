@@ -46,3 +46,10 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
 - **B-148** (from the B-147 handoff, D-343's own measurement): a reload / restore with a menu open loads the page a
   second time in Chromium (the `history.go(-d)` lands on the old document's entry). Not fixed here; Debt in `04-…-4`.
 
+## Session 281 — Build: B-148 closed on numbers (v1.21.222, D-345)
+- Measured before fixing: an init script counting documents in sessionStorage; desktop and phone emulation (4× CPU),
+  0 / 1 / 2 layers open, 3 runs each. A reload is one document and one load event; back.js's `go(-d)` stays in it.
+  Time to title shows no gap (0 layers 633–1063 ms, 1–2 layers 669–972). Away to `og.png` and back: one load too.
+- So D-343's "second cross-document load" was an inference, not a count (`framenavigated` also fires on a
+  same-document go). `back.cjs`: the B-147 check also asserts one document; failed once when back.js reloaded on purpose.
+- Workflow note: count documents (init script), not navigations, before calling a load "double".

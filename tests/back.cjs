@@ -3,7 +3,8 @@
 // Feedback → Guide; big map, Core panel → play); back in play with nothing open does what ≡ does (save, title); on the
 // title with nothing open no entry of ours is left, so back is not caught; Esc closes the same stack in the same order;
 // 50 open / ✕ close cycles leave history.length unchanged. B-147 (D-343): a reload with 1 or 2 layers open, then one
-// back leaves the page, also after a back and a reopen (the old page's entries are gone back over on load).
+// back leaves the page, also after a back and a reopen (the old page's entries are gone back over on load). B-148
+// (D-345): that go stays in the reloaded document: exactly one document loads (an init-script count in sessionStorage).
 const { newWorld } = require('./pinworld.cjs');
 
 const st = pg => pg.evaluate(async () => {
@@ -83,12 +84,15 @@ async function browserChecks(browser, url, check, errors) {
   const reloadLeaves = async open => {
     const r = await browser.newPage({ viewport: { width: 1024, height: 768 } });
     r.on('pageerror', e => errors.push('back reload: ' + e.message));
+    await r.addInitScript(() => { if (location.protocol === 'http:') sessionStorage.setItem('docs148', +(sessionStorage.getItem('docs148') || 0) + 1); }); // once a page
     await r.goto('about:blank'); await r.goto(url); await r.waitForTimeout(300);
     for (const sel of open) { if (sel === 'back') await goBack(r); else { await r.click(sel); await r.waitForTimeout(80); } }
-    await r.reload(); // the go(-d) on load may be a second, cross-document load (old entries' document is gone)
+    await r.evaluate(() => sessionStorage.setItem('docs148', '0'));
+    await r.reload(); // B-148 (D-345): the go(-d) on load stays in the reloaded document (measured), so one document only
     let s0 = null;
     for (let i = 0; i < 20 && !s0; i++) { await r.waitForTimeout(250); s0 = await st(r).catch(() => null); }
     await r.waitForTimeout(300); s0 = await st(r).catch(() => ({ left: r.url() })); // the old code could leave here
+    if (s0.title !== undefined) s0.docs = await r.evaluate(() => +sessionStorage.getItem('docs148'));
     await r.evaluate(() => history.back()).catch(() => {}); await r.waitForTimeout(500); // leaving destroys the context
     const out = { s0, after: r.url() };
     await r.close(); return out;
@@ -96,8 +100,8 @@ async function browserChecks(browser, url, check, errors) {
   const r1 = await reloadLeaves(['#settings-btn']);
   const r2 = await reloadLeaves(['#guide-btn', '#guide [data-open="feedback"]']);
   const r3 = await reloadLeaves(['#settings-btn', 'back', '#settings-btn']); // a phone back between: depth stays true
-  check('B-147 back: reload with 1 or 2 layers open (or after a back and a reopen), then one back leaves the page',
-    [r1, r2, r3].every(r => r.after === 'about:blank' && r.s0.title && r.s0.ids === '' && !r.s0.lumen), JSON.stringify({ r1, r2, r3 }));
+  check('B-147 / B-148 back: reload with 1 or 2 layers open (or after a back and a reopen): one document, then one back leaves the page',
+    [r1, r2, r3].every(r => r.after === 'about:blank' && r.s0.title && r.s0.ids === '' && !r.s0.lumen && r.s0.docs === 1), JSON.stringify({ r1, r2, r3 }));
 }
 
 module.exports = { browserChecks };
