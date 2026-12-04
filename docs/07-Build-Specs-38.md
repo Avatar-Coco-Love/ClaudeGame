@@ -5,6 +5,7 @@ S-96f / g wait on Q-067 (the domain) and the owner's Play Console account (`11-S
 answer hasn't come is skipped, not stubbed: the next unblocked one is built (or the session runs its rotation type).
 **Design 277 (D-341):** S-96g splits; g1 needs no owner answer. Order: S-96d → S-96g1 → (e, f, g2 as answers come).
 Audit 279 fixes B-147 first (D-340, `04-Roadmap-4.md` Debt). With e / f still blocked, a Build takes the oldest Debt item.
+Build 280 built S-96g1 (D-344).
 
 ## S-96d — Store package files in the repo (no owner answer needed)
 - `manifest.webmanifest`: `"id": "./"`, `"display_override": ["fullscreen"]`, `"screenshots"` (2 phone shots from

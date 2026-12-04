@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.221 — 2026-12-04
+- Installing the game from the browser now shows two phone screenshots in the install sheet (where the browser
+  shows them). Behind the scenes: the store listing text and pictures for the coming Android app.
+
 ## v1.21.220 — 2026-12-04
 - Phone back button: after the page reloads (or Android brings the app back) with a menu open, one back press
   leaves again from the title, no extra presses.
