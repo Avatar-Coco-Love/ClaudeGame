@@ -20,8 +20,10 @@ export class Input {
     // S-39 (D-106): bindings are physical codes (KeyW is Z on AZERTY), action -> code; main.js shares settings.keys here.
     this.bindings = defaultKeys();
     this.capture = null; // Settings "press a key": takes the next keydown's code instead of the game
+    this.sawKeys = false; // S-98a (D-352): a hardware key was pressed this session (a keyboard tablet); not saved
     addEventListener('keydown', e => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return; // S-96b: typing feedback is not play
+      this.sawKeys = true;
       const code = eventCode(e);
       if (this.capture) { e.preventDefault(); e.stopImmediatePropagation(); const f = this.capture; this.capture = null; f(code); return; }
       if (!this.keys.has(code)) {
