@@ -25,7 +25,8 @@ Numbers below are measured (top 12 px, 44 px buttons, 8 px gaps; minimap 96 px �
 - ♪ over ≡ left of the minimap (as S-97a); left of them two rows: row 1 ✦ ◎ ⟂ (⟂ nearest ♪), row 2 ❖ ◇ (◇ under ⟂).
   The absolute `top: 52px` placements of ✦ (S-16) and ❖ (S-63) go: all five sit in the grid. Mode name stays on the
   toast (D-238). Rows are 96 px tall, far above the aim zone (from h/2 = 160 at 568×320).
-- Tests: hudzone (844×390, 568×320, 1024×768 is S-97a's) + a row-order check; bank-clearance tests at 568×320 and
+- Also touch tablets ≤ 640 tall (`min-width: 481px`): at 1024×600 S-97a's fold puts ❖ in the aim zone (B-150, audit 284).
+- Tests: hudzone (844×390, 568×320, + 1024×600; 1024×768 is S-97a's) + a row-order check; bank-clearance tests at 568×320 and
   740×360 (the two rows are narrower than today's row). One screenshot 844×390.
 
 ## S-97c — Desktop (mouse): ♪ ≡ left of the map, actions one column under it

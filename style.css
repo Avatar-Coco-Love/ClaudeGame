@@ -397,12 +397,11 @@ body.touch #mode-btn .mode-name { display: block; position: absolute; left: 50%;
   body.touch #echo-btn { grid-area: 3 / 2; } body.touch #call-btn { grid-area: 4 / 3; }
   body.touch #mode-btn .mode-name { right: calc(100% + 60px); } /* left of ◎ */
 }
-/* S-97a at ≤ 380 px: the bank card (up to 199 px wide, 128 tall at 320) needs the width beside the map, so ♪ over ≡
-   drop to column 1 beside ◇ / ❖ (still left of the map's column); the mode name would sit on the card: toast only. */
-@media (min-height: 481px) and (max-width: 380px) and (max-height: 800px) {
-  body.touch .top-right .buttons { grid-area: 3 / 1 / 5 / 2; }
-  body.touch #mode-btn .mode-name { display: none; }
-}
+/* S-97a at ≤ 400 px (D-347, B-149 / D-348): a 4-digit bank card (to x 220 at 375, 236 at 390; 128 tall) needs the width
+   beside the map, so ♪ over ≡ drop to column 1, below the map (still left of its column), at any height; folded (≤ 800 tall)
+   the mode name, left of ◎, would sit on the card: toast only. */
+@media (min-height: 481px) and (max-width: 400px) { body.touch .top-right .buttons { grid-area: 3 / 1 / 5 / 2; } }
+@media (min-height: 481px) and (max-width: 400px) and (max-height: 800px) { body.touch #mode-btn .mode-name { display: none; } }
 /* ≤ 340 (320×568): column 1's lower cell sits on the core's disc, so ♪ ≡ go side by side left of ◇ ✦ (row ♪ ≡ ◇ ✦). */
 @media (min-height: 481px) and (max-width: 340px) and (max-height: 800px) {
   body.touch .top-right { grid-template-columns: 44px 44px auto 44px; }

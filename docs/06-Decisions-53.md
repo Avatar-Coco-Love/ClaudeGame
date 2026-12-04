@@ -46,3 +46,10 @@ alternatives). D-344 on.
   beside ◇ / ❖ (still left of the map's column); ≤ 340: that lower cell is on the core's disc, so ♪ ≡ sit as a row left
   of ◇ ✦. The 1 s mode name would sit on the card there: the toast names the mode (as D-238 short landscape).
 - Rejected: a smaller bank (S-40 keeps 15 px); ♪ ≡ at the far left under the card (apart from the cluster).
+
+## D-348 — ♪ ≡ below the map up to 400 px wide, any height (Audit 284, B-149; amends D-347)
+- Measured (a 256 world's bank 8888 ◆ 8888 ▲ 888 ● ≈ ⬟): the card ends at x 211 (375), 227 (384–393); ♪ beside the map
+  starts at w − 160: 215 / 224 / 230 / 233. So 384×854 overlapped, 375 / 390 / 393 had 3–4 px. D-347's rule stopped at
+  380 and 800 tall (375×812 missed it). Now ≤ 400 at any height: ♪ over ≡ in column 1 rows 3–4 (beside ◎ ✦ or ✦ ◇);
+  the name hides only when folded (≤ 800), where left of ◎ it would reach the card. 412+: 16 px clear, unchanged.
+- Rejected: a narrower card (wraps taller, into the ◇ ❖ cells); measuring the card in JS (CSS threshold + hudzone guard).

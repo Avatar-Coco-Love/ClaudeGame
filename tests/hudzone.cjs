@@ -3,7 +3,7 @@
 // all five actions + ⊕ + the hint shown: no HUD button or the minimap enters the aim zone (the lower half of the right
 // half, right of the centred ⊕ / hint strip, plus a disc round the core), no two HUD boxes overlap, every touch button is
 // ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
-const VPS = [[1280, 720, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [360, 640, true], [375, 667, true]];
+const VPS = [[1280, 720, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true]];
 const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
 const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint'];
 
@@ -19,6 +19,7 @@ function order(r, w, h) {
   if (!m || !u || !n || !a || !s || !b || !e || !c) return ['missing'];
   if (w <= 340) { if (!(Math.abs(u.t - n.t) < 1 && u.r <= n.l && n.r <= e.l && Math.abs(u.t - e.t) < 1)) bad.push('♪ ≡ not a row left of ◇'); }
   else if (!(u.b <= n.t)) bad.push('♪ not above ≡');
+  if (w > 340 && w <= 400 && !(u.t >= m.b)) bad.push('♪ ≡ beside the map (≤ 400: the bank card needs that room, B-149)');
   if (!(u.r <= m.l && n.r <= m.l)) bad.push('♪ ≡ not left of the map');
   const edge = q => Math.abs(q.r - m.r) < 1, below = (p, q) => q.t >= p.b;
   const fold = m.b + 8 + 5 * 44 + 4 * 8 > h / 2;
@@ -57,7 +58,9 @@ async function setup(pg, touch) {
   await pg.reload(); await pg.waitForTimeout(300);
   await newWorld(pg, touch); await pg.waitForTimeout(200);
   await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.research, { scanner: true, wide: true, echo: true });
-    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
+    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40;
+    Object.assign(g.bank, innerHeight > innerWidth ? { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 } : { shard: 8888, prism: 8888, lumen: 8888 }); });
+  // B-149: touch.cjs's 4-digit bank (an empty card hid its width; ♪ ≡ lay on it at 375 / 390 portrait)
   await pg.waitForTimeout(400);
 }
 const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { const e = document.querySelector(s);
@@ -78,7 +81,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
     if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
     if (touch) { // ⟂ names the new mode for 1 s on a switch (touch: the button is glyph-only): left of ⟂ (of ◎ beside it,
-      // S-97a) on no other box, or (≤ 380 px folded: the bank card needs that room)
+      // S-97a) on no other box, or (≤ 400 px folded: the bank card needs that room)
       // (short landscape, audit 194, D-238) not at all, the 1.2 s toast names it. Each viewport starts from Focus.
       const nm = () => pg.evaluate(sels => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
         const box = { l: b.left, t: b.top, r: b.right, b: b.bottom }, shown = getComputedStyle(n).display !== 'none';
@@ -90,7 +93,7 @@ async function browserChecks(browser, url, check, errors, shots) {
           on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480 || (w <= 380 && h <= 800));
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480 || (w <= 400 && h <= 800));
       if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();

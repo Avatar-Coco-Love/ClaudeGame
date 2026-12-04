@@ -47,4 +47,7 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   4000 samples a frame at worst (fine at 60 fps; recheck if a phone profile shows it). Open: none new.
 - **Audit 279** (B-147 fixed, D-343; was the Design 277 note, D-340). Sweep: store files, `back.js`, gates; no new
   bug. Watch: `main.js` at 593 lines (split when it next grows). Open: none new.
-
+- **Audit 284** (sweep in-session: S-97a `style.css` grid, `hudzone.cjs`, `touch.cjs`, D-344…347; fixed: B-149 ♪ ≡ on a
+  4-digit bank card at 375–400 px portrait, D-348). Audit 274's Feedback `shift()` watch closed on numbers (0.12 µs a
+  call at a full 60 s window; carried twice). Open: B-150 1024×600 touch tablets: S-97a's fold reaches the aim zone
+  (❖ to 308 > 300): S-97b takes ≤ 640-tall tablets. 5-digit banks at 320 portrait overlap the map (no world holds that).
