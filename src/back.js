@@ -4,15 +4,17 @@
 // On the title with nothing open there is no entry of ours, so back leaves the page (the Android app closes).
 // History moves are batched per task: the net count is pushed, or gone back over in one history.go(), and nothing
 // moves again until that go's popstate lands, so 50 open / close cycles never grow history.length.
+// B-147 (D-340, D-343): each entry carries its depth d; a page that loads on one of ours (a reload, or Android
+// restoring a killed app) goes back d in one history.go(-d), so no stale entry costs an extra back press.
 const stack = []; // { id, close }
-let delta = 0, waiting = false, queued = false, busy = () => false;
+let delta = 0, depth = 0, waiting = false, queued = false, busy = () => false;
 const hasHistory = typeof history !== 'undefined' && typeof addEventListener === 'function';
 
 function flush() {
   queued = false;
   if (waiting || !delta || !hasHistory) { if (!hasHistory) delta = 0; return; }
-  if (delta > 0) { for (; delta > 0; delta--) history.pushState({ lumen: true }, ''); return; }
-  waiting = true; const n = delta; delta = 0; history.go(n);
+  if (delta > 0) { for (; delta > 0; delta--) history.pushState({ lumen: true, d: ++depth }, ''); return; }
+  waiting = true; const n = delta; delta = 0; depth = Math.max(0, depth + n); history.go(n);
 }
 function schedule() { if (!queued) { queued = true; queueMicrotask(flush); } }
 
@@ -35,7 +37,10 @@ export const back = {
 };
 
 if (hasHistory) {
-  addEventListener('popstate', () => {
+  const s = history.state;
+  if (s && s.lumen) { waiting = true; history.go(-(s.d > 0 ? s.d : 1)); } // B-147: drop the old page's entries
+  addEventListener('popstate', ev => {
+    depth = ev.state && ev.state.lumen ? ev.state.d || 0 : 0; // where history really is (a phone back moved it too)
     if (waiting) { waiting = false; flush(); return; } // our own go(): history caught up
     const e = stack.pop(); // the phone's back: the top layer closes (its closed() finds nothing left to pop)
     if (e) e.close();

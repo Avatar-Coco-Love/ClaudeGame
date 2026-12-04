@@ -21,3 +21,15 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
 - `.github/workflows/android.yml`: manual, secrets checked first (one `::error::` line), JDK 17 + SDK, Bubblewrap 1.27.0
   `update` then `build`, `.aab` uploaded, key file removed. Not run: no secrets yet; first real run is S-96f.
 - `tests/store.cjs` (9 checks, in smoke): fails on the old code (no twa file, no manifest fields); versionCode 0 fails.
+
+## Session 279 — Audit: B-147 stale back entries after a reload, 09 archive (v1.21.220, D-343)
+- B-147 fixed first (D-340 sketch): entries carry depth, a load on one goes back `d` at once. Found while testing:
+  a depth counter drifts after a phone back (open, back, reopen, reload left the page), so `popstate` reads `d` from
+  the entry (D-343). `back.cjs` check (reload with 1 / 2 layers, back-and-reopen) fails on both older versions.
+  Observed: the go on load is a cross-document load in Chromium (the test waits for it); then one back leaves.
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `back.js`, `android.yml`,
+  `twa-manifest.json`, `manifest.webmanifest`, `store.cjs`, `docs.cjs`. D-339 / D-342 match the code. No new bug.
+  No file > 600 lines (max `main.js` 593: split it when it next grows). Sessions 269–273 archived word for word.
+- Workflow review (D-138): the Design-logged bug + sketch made this fix quick (keep doing that); the sketch missed
+  the phone-back drift, so a sketch's check list should include "after a back press" (noted, no new D-xxx). Too much:
+  none seen. Debt: none new (`04-Roadmap-4.md`).
