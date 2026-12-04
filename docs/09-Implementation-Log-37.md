@@ -61,3 +61,13 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
   hudzone's 1280×720), so S-97c folds below 840 px tall; 1024×768 touch tablets need the fold too (412 > 384).
 - Folded portrait: a mode name left of ⟂ would cover ◎, so it moves left of ◎ (toast fallback if it meets the bank).
 - No bug found. Workflow note: sum the stack's height against h/2 before choosing a column; the mock missed desktop.
+
+## Session 283 — Build: S-97a portrait touch HUD column (v1.21.224, D-346)
+- `style.css` (min-height 481, `body.touch`): grid `44px auto`; ♪ over ≡ in column 1, minimap and ⟂ ◎ ✦ ◇ ❖ in column 2,
+  right edges flush. Fold media (spec): `44px auto 44px`, map over columns 2–3 (the auto track takes 44 at a 96 px map,
+  88 at 140, so the mock's fixed 44 × 3 would have pushed a tablet's 140 px map out of its track). Name left of ⟂ / ◎.
+- The base `.mode-name` rule moved above the media blocks: after them it won on source order and kept the name below.
+- `hudzone.cjs`: + 360×640, 375×667; order check (fold expected iff map bottom + 8 + 252 > h/2), name left of ⟂ and
+  centred on it. Both new checks failed on the old CSS (row under ♪ ≡ at 390×844, 320×568, 768×1024 …).
+- Observed: at 320×568 the folded name ("Wide") right of the bank card, on no box, so no toast fallback was needed.
+  Screenshots 390×844 (column ends at 368 < 422) and 360×640 (fold) looked right. No bug found.

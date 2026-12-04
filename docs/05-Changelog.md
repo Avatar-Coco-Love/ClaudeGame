@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.224 — 2026-12-04
+- Phones and tablets held upright: ♪ and ≡ now sit left of the map, one above the other, and the action buttons form a
+  column under the map (two columns on shorter screens), clear of the aiming thumb. The mode name shows left of ⟂.
+
 ## v1.21.223 — 2026-12-04
 - Planned (no change on screen yet): the sound and menu buttons move left of the map, one above the other, and the
   action buttons line up in a column under the map, out of the aiming thumb's way.
