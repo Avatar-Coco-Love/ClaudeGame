@@ -19,7 +19,7 @@ function order(r, w, h) {
   if (!m || !u || !n || !a || !s || !b || !e || !c) return ['missing'];
   if (w <= 340) { if (!(Math.abs(u.t - n.t) < 1 && u.r <= n.l && n.r <= e.l && Math.abs(u.t - e.t) < 1)) bad.push('♪ ≡ not a row left of ◇'); }
   else if (!(u.b <= n.t)) bad.push('♪ not above ≡');
-  if (w > 340 && w <= 400 && !(u.t >= m.b)) bad.push('♪ ≡ beside the map (≤ 400: the bank card needs that room, B-149)');
+  if (w > 340 && !(u.t < m.b && n.t < m.b)) bad.push('♪ ≡ not beside the map, at the top (owner, D-354)');
   if (!(u.r <= m.l && n.r <= m.l)) bad.push('♪ ≡ not left of the map');
   const edge = q => Math.abs(q.r - m.r) < 1, below = (p, q) => q.t >= p.b;
   const fold = m.b + 8 + 5 * 44 + 4 * 8 > h / 2;
@@ -120,7 +120,7 @@ async function browserChecks(browser, url, check, errors, shots) {
           on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 640 || (w <= 400 && h <= 800));
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 640 || (w <= 340 && h <= 800));
       if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();

@@ -419,8 +419,12 @@ body.touch #mode-btn .mode-name { display: block; position: absolute; left: 50%;
 /* S-97a at ≤ 400 px (D-347, B-149 / D-348): a 4-digit bank card (to x 220 at 375, 236 at 390; 128 tall) needs the width
    beside the map, so ♪ over ≡ drop to column 1, below the map (still left of its column), at any height; folded (≤ 800 tall)
    the mode name, left of ◎, would sit on the card: toast only. */
-@media (min-height: 481px) and (max-width: 400px) { body.touch .top-right .buttons { grid-area: 3 / 1 / 5 / 2; } }
-@media (min-height: 481px) and (max-width: 400px) and (max-height: 800px) { body.touch #mode-btn .mode-name { display: none; } }
+/* D-354 (owner, Build 290; supersedes D-348's drop): 341–400 px the bank goes two columns (◆ ▲ / ● ≈ / ⬟: card ends x 163,
+   not 211–227), so ♪ over ≡ sit beside the map again, at the top, with ≥ 30 px clear; the mode name shows again too.
+   ≤ 340 keeps D-347 (♪ ≡ beside the map would need x ≤ 160; a two-column card still ends 157–163). */
+@media (min-height: 481px) and (min-width: 341px) and (max-width: 400px) { body.touch .top-left .bank { grid-template-columns: repeat(2, max-content); } }
+@media (min-height: 481px) and (max-width: 340px) { body.touch .top-right .buttons { grid-area: 3 / 1 / 5 / 2; } }
+@media (min-height: 481px) and (max-width: 340px) and (max-height: 800px) { body.touch #mode-btn .mode-name { display: none; } }
 /* ≤ 340 (320×568): column 1's lower cell sits on the core's disc, so ♪ ≡ go side by side left of ◇ ✦ (row ♪ ≡ ◇ ✦). */
 @media (min-height: 481px) and (max-width: 340px) and (max-height: 800px) {
   body.touch .top-right { grid-template-columns: 44px 44px auto 44px; }

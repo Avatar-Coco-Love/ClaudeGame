@@ -327,7 +327,8 @@ async function browserChecks(browser, url, check, errors, shots) {
       }
       if (hit(r['#toast'], pan)) bad.push(`${large ? 'L ' : ''}toast×panel (panel ends ${Math.round(pan.b)}, toast ${Math.round(r['#toast'].t)}–${Math.round(r['#toast'].b)}, ⊕ ${r['#matrix-btn'] ? Math.round(r['#matrix-btn'].t) : '-'})`);
       if (vp.height > 480 && r['#minimap'].l - pan.r < 6) bad.push(`${large ? 'L ' : ''}minimap gap ${Math.round(r['#minimap'].l - pan.r)}`);
-      if (r.rows !== 2) bad.push(`${large ? 'L ' : ''}bank rows ${r.rows}`);
+      const want = vp.width > 340 && vp.width <= 400 && vp.height > 480 ? 3 : 2; // D-354: 341–400 portrait goes 2 + 2 + 1 (♪ ≡ beside the map)
+      if (r.rows !== want) bad.push(`${large ? 'L ' : ''}bank rows ${r.rows}`);
       if (shots && vp.width === 320 && !large) await pg.screenshot({ path: `${shots}/ores-320x568.png` });
     }
     check(`${vp.width}×${vp.height} Surge, ◆ ▲ ● ≈ ⬟ banked: the bank goes 3 + 2 and clears the minimap, buttons and toast, also Large (B-089)`, !bad.length, bad.join(', '));

@@ -24,3 +24,9 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
   reopen. Fix D-353 (`onSawKeys`). `keys.cjs` check failed on the old code (`o1: false`), passes now.
 - D-348…352 match the code (D-352 extended by D-353). Archive: sessions 279–283 → `archive/2026-12-04-09-sessions-279-283.md`.
 - Workflow review (D-138): a flag's gate must also flip it with its view open (D-353). Too much: none seen.
+
+## Session 290 — Build: owner ask, ♪ ≡ beside the map on portrait phones (v1.21.231, D-354)
+- Owner feedback in chat took the slot before S-98b. Measured the card at 360–412 (`hudzone.cjs` bank): three
+  columns end x 211 / 227, ♪ would start at 200–240. Two-column bank at 341–400 portrait → card ends 163.
+- `hudzone.cjs` now wants ♪ ≡ beside the map above 340 px and the mode name shown there; failed on the old CSS
+  (both checks), passes now. `touch.cjs` B-089 check expects 3 bank rows at 390. Landscape looked fine (844×390 shot).

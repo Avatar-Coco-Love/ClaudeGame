@@ -27,3 +27,11 @@ alternatives). D-351 on.
   re-deciding the row every frame (work for a one-time event); leaving it (Tab is a keyboard user's first key in a menu).
 - Workflow (D-138): too much: none seen. Too little: S-98a's gate pressed its key only with Settings closed; a gate
   for a state flag also flips it while the view that reads it is open (noted in `keys.cjs`).
+
+## D-354 — Portrait 341–400 px: ♪ ≡ beside the map again, bank in two columns (owner, Build 290; supersedes D-348)
+- Owner (chat): upright on a phone, ♪ ≡ "directly to the left of the map, closer to the top". Measured (4-digit bank):
+  the 3-column bank card ends x 211 (≤ 380) / 227; ♪ beside the map starts at w − 160 (200 at 360). Two columns
+  (◆ ▲ / ● ≈ / ⬟) end it at x 163: ♪ ≡ fit beside the map from 341 px with ≥ 30 px clear; one row taller (left side,
+  nothing there). The mode name shows again (left of ◎ it clears the narrower card). ≤ 340 keeps D-347.
+- Rejected: shrinking padding / gaps / the map (360 needs 17 px; S-40 keeps the 15 px bank); ♪ ≡ side by side (wider);
+  the two-column card at ≤ 340 too (ends 157–163 vs ♪ at 160: no room).
