@@ -109,6 +109,33 @@ async function browserChecks(browser, url, check, errors, shots) {
     dmg.scan === 'KeyF' && dmg.mine === 'Space' && dmg.matrix === 'KeyE' && dmg.up === 'KeyZ' && /^[A-Z]ASD$/.test(dmg.line), JSON.stringify(dmg));
   await page.evaluate(() => { localStorage.clear(); });
   await page.close();
+
+  // S-98a (D-352): a touch device hides the Keys row until a hardware key is pressed (a keyboard tablet); typing feedback doesn't count.
+  const ctx = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
+  const tp = await ctx.newPage();
+  tp.on('pageerror', e => errors.push(`keys touch: ${e.message}`));
+  await tp.goto(url); await tp.waitForTimeout(300);
+  await newWorld(tp); await tp.waitForTimeout(300);
+  const reopen = () => tp.evaluate(() => { const L = window.__lumen; L.game.demo = true;
+    document.getElementById('settings').classList.contains('hidden') || document.getElementById('settings-close').click();
+    document.getElementById('settings-btn').click();
+    return { row: !document.getElementById('keys-row').classList.contains('hidden'), touch: L.input.usingTouch }; });
+  const t0 = await reopen();
+  await tp.evaluate(() => document.getElementById('feedback-open').click()); await tp.waitForTimeout(100);
+  await tp.focus('#fb-text'); await tp.keyboard.type('hi'); await tp.waitForTimeout(50);
+  await tp.evaluate(() => { document.getElementById('fb-text').value = ''; document.getElementById('feedback-close').click(); }); await tp.waitForTimeout(100);
+  const t1 = await reopen();
+  await tp.evaluate(() => document.getElementById('settings-close').click()); await tp.waitForTimeout(50);
+  await tp.evaluate(() => document.activeElement?.blur()); await tp.keyboard.press('KeyW'); await tp.waitForTimeout(50);
+  const t2 = await reopen(); await tp.waitForTimeout(50);
+  let bound = null;
+  if (t2.row) { await tp.evaluate(() => document.getElementById('keys-open').click()); await tp.waitForTimeout(50);
+    await tp.evaluate(() => document.querySelector('[data-bind="scan"]').click()); await tp.keyboard.press('g'); await tp.waitForTimeout(50);
+    bound = await tp.evaluate(() => window.__lumen.settings.keys.scan); }
+  check('S-98a touch: no Keys row at first or after typing feedback; after a hardware key it shows and a rebind works',
+    t0.touch && !t0.row && !t1.row && t2.row && bound === 'KeyG', JSON.stringify({ t0, t1, t2, bound }));
+  await tp.evaluate(() => { localStorage.clear(); });
+  await ctx.close();
 }
 
 module.exports = { nodeChecks, browserChecks };

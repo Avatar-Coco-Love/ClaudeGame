@@ -21,7 +21,7 @@ and add new systems here (or a new part) rather than in `02`.
 - Shoal / Kiln (S-47a/b, S-48a/b): Undertow, brittle glass, Kiln heat, flare vents (D-144). `08`.
 - Music (S-44, D-115, `music.js`): pad by ring + Drift bell / Surge pulse (equal RMS); slider `settings.music` 50.
 - Settings (S-3): volume, mute, shake, reduced motion (D-016, D-020); short landscape 2 columns (D-118).
-- Feel (S-4), depth rings (S-8): `08-…-2`. PWA, Graphics, Keys, Large text, colour-blind (S-38…41): `08`.
+- Feel (S-4), depth rings (S-8): `08-…-2`. PWA, Graphics, Keys (touch: shown after a hardware key, S-98a), Large text, colour-blind (S-38…41): `08`.
 - Lumen ● (S-10) buys Research (S-11): Scanner ping (S-12), beam modes Wide / Pulse / Arc / Weave (S-13, S-14, S-21, S-55 `arc.js`, D-151; Weave S-79a/b, S-85 `weave.js`, D-240 / D-242). `08`, `08-…-2`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,

@@ -50,7 +50,7 @@ export function setupKeys({ settings, saveSettings, input, changed }) {
   return {
     K, move: () => moveLabel(settings.keys),
     // Opening Settings starts on the main view; touch players don't see the Keys row (D-050: touch is unchanged).
-    opened() { input.capture = null; sheet.classList.remove('keys-view'); $('keys-view').classList.add('hidden'); $('keys-row').classList.toggle('hidden', input.usingTouch); refresh(); },
+    opened() { input.capture = null; sheet.classList.remove('keys-view'); $('keys-view').classList.add('hidden'); $('keys-row').classList.toggle('hidden', input.usingTouch && !input.sawKeys); /* S-98a */ refresh(); },
     closed() { input.capture = null; refresh(); },
     inKeysView: () => sheet.classList.contains('keys-view'),
   };
