@@ -28,3 +28,14 @@ alternatives). D-344 on.
   reload (fails when back.js reloads once more on purpose). No code change in `back.js`.
 - Rejected: moving the go into an inline `<head>` script (saves nothing measurable; a second copy of the rule);
   skipping the boot while the go lands (no second boot exists to skip).
+
+## D-346 — HUD buttons leave the space under the map (owner-approved, Design 282; specs S-97a…c, `07-…-39`)
+- Owner (chat): ♪ ≡ "left of the map, one on top of the other", the actions "extend down" in line with ⟂. Mock-ups
+  over the live game; owner: "go with the ones you think". Chosen: portrait touch ♪ ≡ stacked left of the map, the
+  actions one glyph column under its right edge (⟂ ◎ ✦ ◇ ❖), the 1 s mode name left of ⟂; where that column would
+  reach the aim zone (short phones, 1024×768 tablets) it folds to two columns (⟂ ◎ / ✦ ◇ / ❖). Landscape touch: ♪ ≡
+  stacked, actions in two rows left of them (✦ ◎ ⟂ / ❖ ◇). Desktop: ♪ ≡ stacked, a named column under the map,
+  folded below 840 px tall (measured: ❖ reaches the aim zone at 1280×720 and 1280×800).
+- Rejected: labelled wide buttons ("Option B": 3× as wide, eats a phone's right third); the plain column in landscape
+  (runs into the aim zone, ❖ off-screen); keeping today's row under ♪ ≡ (the owner's ask); a JS-measured layout
+  (CSS media thresholds from the measured sums do it; hudzone guards them).
