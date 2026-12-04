@@ -19,3 +19,11 @@ alternatives). D-351 on.
 - Rejected: always showing Keys (dead row for phones); a Settings toggle (one more option for a rare device); saving
   the flag (stale if the keyboard is detached); switching the whole HUD to labelled buttons on a key press (a mouse
   move already does that via `usingTouch = false`; a keyboard alone doesn't aim).
+
+## D-353 — B-151: the first hardware key with Settings open shows the Keys row at once (Audit 289)
+- S-98a decided the row only when Settings opened, so a keyboard tablet that tabbed through an open Settings saw no
+  Keys until it reopened. `input.js` calls `onSawKeys` once, on the first key; `keysui.js` re-decides the row there.
+- Rejected: a second keydown listener in `keysui.js` (order-dependent on `input.js`'s, and a capture there stops it);
+  re-deciding the row every frame (work for a one-time event); leaving it (Tab is a keyboard user's first key in a menu).
+- Workflow (D-138): too much: none seen. Too little: S-98a's gate pressed its key only with Settings closed; a gate
+  for a state flag also flips it while the view that reads it is open (noted in `keys.cjs`).

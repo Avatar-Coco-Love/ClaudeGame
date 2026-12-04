@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.230 — 2026-12-04
+- Tablets with a keyboard: pressing your first key while Settings is open (Tab, say) now shows Keys right away,
+  without closing and reopening Settings.
+
 ## v1.21.229 — 2026-12-04
 - Tablets with a keyboard: once you press any key, Settings shows Keys, so you can rebind controls on an iPad or
   Android tablet too. Phones without a keyboard look the same as before.

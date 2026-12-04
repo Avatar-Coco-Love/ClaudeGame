@@ -23,7 +23,7 @@ export class Input {
     this.sawKeys = false; // S-98a (D-352): a hardware key was pressed this session (a keyboard tablet); not saved
     addEventListener('keydown', e => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return; // S-96b: typing feedback is not play
-      this.sawKeys = true;
+      if (!this.sawKeys) { this.sawKeys = true; this.onSawKeys?.(); } // B-151: an open Settings shows its Keys row at once
       const code = eventCode(e);
       if (this.capture) { e.preventDefault(); e.stopImmediatePropagation(); const f = this.capture; this.capture = null; f(code); return; }
       if (!this.keys.has(code)) {
