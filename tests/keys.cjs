@@ -134,6 +134,14 @@ async function browserChecks(browser, url, check, errors, shots) {
     bound = await tp.evaluate(() => window.__lumen.settings.keys.scan); }
   check('S-98a touch: no Keys row at first or after typing feedback; after a hardware key it shows and a rebind works',
     t0.touch && !t0.row && !t1.row && t2.row && bound === 'KeyG', JSON.stringify({ t0, t1, t2, bound }));
+  // B-151 (audit 289): the first hardware key pressed while Settings is already open (Tab through it) shows the row at once.
+  // D-353: a gate for a state flag also flips it while the view that reads it is open.
+  await tp.evaluate(() => { localStorage.clear(); window.__lumen.game.demo = true; }); await tp.reload(); await tp.waitForTimeout(300);
+  await newWorld(tp); await tp.waitForTimeout(300);
+  const o0 = await reopen();
+  await tp.keyboard.press('Tab'); await tp.waitForTimeout(50);
+  const o1 = await tp.evaluate(() => !document.getElementById('keys-row').classList.contains('hidden'));
+  check('B-151 touch: a first hardware key with Settings open shows the Keys row without reopening', !o0.row && o1, JSON.stringify({ o0, o1 }));
   await tp.evaluate(() => { localStorage.clear(); });
   await ctx.close();
 }

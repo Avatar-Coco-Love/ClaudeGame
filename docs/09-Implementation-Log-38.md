@@ -16,3 +16,11 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
   when `usingTouch && !sawKeys`. Touch HUD and touch wording unchanged.
 - `keys.cjs`: a touch context (1024×768, coarse) shows no Keys row, still none after typing in Feedback, shows it
   after `KeyW` and rebinds Scanner to G. Failed on the old code (row stayed hidden). No bugs found.
+
+## Session 289 — Audit: B-151 Keys row with Settings open, 09 archive (v1.21.230, D-353)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-98a `input.js` / `keysui.js`,
+  `keys.cjs`. Debt carried twice: none (audit 279's `main.js` watch: 593 lines, unchanged; D-351 keeps it for a slice).
+- **B-151**: `keys-row` was decided only in `opened()`; a first key (Tab) with Settings open left it hidden until a
+  reopen. Fix D-353 (`onSawKeys`). `keys.cjs` check failed on the old code (`o1: false`), passes now.
+- D-348…352 match the code (D-352 extended by D-353). Archive: sessions 279–283 → `archive/2026-12-04-09-sessions-279-283.md`.
+- Workflow review (D-138): a flag's gate must also flip it with its view open (D-353). Too much: none seen.

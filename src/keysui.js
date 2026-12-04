@@ -45,12 +45,14 @@ export function setupKeys({ settings, saveSettings, input, changed }) {
   $('keys-back').addEventListener('click', () => show(false));
   $('keys-reset').addEventListener('click', () => { input.capture = null; Object.assign(settings.keys, defaultKeys()); saveSettings(settings); refresh(); });
 
+  const keysRow = () => $('keys-row').classList.toggle('hidden', input.usingTouch && !input.sawKeys); // S-98a
+  input.onSawKeys = keysRow; // B-151: the first key may arrive with Settings already open
   loadLayout().then(ok => { if (ok) refresh(); }); // the printed key, when the browser can tell (Chromium)
   refresh();
   return {
     K, move: () => moveLabel(settings.keys),
     // Opening Settings starts on the main view; touch players don't see the Keys row (D-050: touch is unchanged).
-    opened() { input.capture = null; sheet.classList.remove('keys-view'); $('keys-view').classList.add('hidden'); $('keys-row').classList.toggle('hidden', input.usingTouch && !input.sawKeys); /* S-98a */ refresh(); },
+    opened() { input.capture = null; sheet.classList.remove('keys-view'); $('keys-view').classList.add('hidden'); keysRow(); refresh(); },
     closed() { input.capture = null; refresh(); },
     inKeysView: () => sheet.classList.contains('keys-view'),
   };
