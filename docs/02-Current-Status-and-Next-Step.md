@@ -10,7 +10,7 @@ _Last updated: 2026-12-04_ · **Session counter: 283** · **Version: v1.21.224**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md`** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: format 38 (`tempers`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 53 from D-344; last D-346), `03` (Q-xxx), `09` (tail `09-…-37`). "continue": `10` (D-136).
+- History: `05`, `06` (part 53 from D-344; last D-347), `03` (Q-xxx), `09` (tail `09-…-37`). "continue": `10` (D-136).
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a built; S-97b, c specced (D-346, `07-…-39`, HUD buttons) (d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health

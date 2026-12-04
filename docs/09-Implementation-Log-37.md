@@ -69,5 +69,7 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
 - The base `.mode-name` rule moved above the media blocks: after them it won on source order and kept the name below.
 - `hudzone.cjs`: + 360×640, 375×667; order check (fold expected iff map bottom + 8 + 252 > h/2), name left of ⟂ and
   centred on it. Both new checks failed on the old CSS (row under ♪ ≡ at 390×844, 320×568, 768×1024 …).
-- Observed: at 320×568 the folded name ("Wide") right of the bank card, on no box, so no toast fallback was needed.
-  Screenshots 390×844 (column ends at 368 < 422) and 360×640 (fold) looked right. No bug found.
+- Full smoke caught it: at 320×568 a 4-digit bank card (to x 211) lay under ♪ ≡ (x 160; 4 checks). D-347: ≤ 380
+  ♪ ≡ drop beside ◇ ❖, ≤ 340 a row ♪ ≡ ◇ ✦ (column 1's lower cell hit the core disc), name → toast. S-17 check rewritten.
+- Screenshots 390×844 (column ends at 368 < 422), 360×640 (fold), 320×568 (row) looked right. No bug left.
+- Workflow note: a mock-up over an empty bank hides the card's width; mock with a full bank.

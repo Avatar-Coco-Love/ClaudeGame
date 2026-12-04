@@ -5,7 +5,8 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 
 ## v1.21.224 — 2026-12-04
 - Phones and tablets held upright: ♪ and ≡ now sit left of the map, one above the other, and the action buttons form a
-  column under the map (two columns on shorter screens), clear of the aiming thumb. The mode name shows left of ⟂.
+  column under the map (two columns on shorter screens), clear of the aiming thumb. The mode name shows left of ⟂ (the
+  narrowest phones keep ♪ ≡ lower, beside the actions, and name the mode in the centre message).
 
 ## v1.21.223 — 2026-12-04
 - Planned (no change on screen yet): the sound and menu buttons move left of the map, one above the other, and the

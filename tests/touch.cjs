@@ -131,9 +131,12 @@ async function browserChecks(browser, url, check, errors, shots) {
     for (const s of ['#minimap', '#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn']) col[s] = await rect(pg, s);
     const mb = await rect(pg, '#matrix-btn'), hb = await rect(pg, '#hint');
     check('320 px: a 2-line hint never sits under Core Matrix (S-17)', mb.b <= hb.t, JSON.stringify({ matrixBottom: mb.b, hintTop: hb.t }));
-    // D-235 (owner): ◎ ⟂ in a row under ♪ ≡, in the top 40 %, out of the aim thumb's lower half (the S-75 arc sat there)
-    check('portrait: ♪ ≡ under the minimap, ◎ ⟂ in a row under them in the top 40 %, all ≥ 44 px (S-17, D-235)', col['#mute-btn'].t >= col['#minimap'].b
-      && col['#scan-btn'].t >= col['#mute-btn'].b && col['#mode-btn'].t >= col['#mute-btn'].b && col['#scan-btn'].b <= 227 && col['#mode-btn'].b <= 227 && ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn'].every(s => col[s].h >= 44 && col[s].w >= 44 && col[s].r <= 320), JSON.stringify(col));
+    // D-235 (owner): ◎ ⟂ in a row in the top 40 %, out of the aim thumb's lower half (the S-75 arc sat there). S-97a (D-346):
+    // ◎ ⟂ right under the minimap, ♪ ≡ left of the map's column; at 320 a row below ◎ (D-347: the bank card needs the room)
+    check('portrait 320: ◎ ⟂ in a row under the minimap in the top 40 %, ♪ ≡ a row under them left of the map, all ≥ 44 px (S-17, D-235, D-347)',
+      col['#mute-btn'].t === col['#menu-btn'].t && col['#mute-btn'].r <= col['#menu-btn'].l && col['#mute-btn'].t >= col['#scan-btn'].b
+      && col['#mute-btn'].r <= col['#minimap'].l && col['#menu-btn'].r <= col['#minimap'].l && col['#scan-btn'].t >= col['#minimap'].b && col['#mode-btn'].t === col['#scan-btn'].t
+      && col['#scan-btn'].r <= col['#mode-btn'].l && col['#scan-btn'].b <= 227 && col['#mode-btn'].b <= 227 && ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn'].every(s => col[s].h >= 44 && col[s].w >= 44 && col[s].r <= 320), JSON.stringify(col));
     await ctx.close();
   }
 

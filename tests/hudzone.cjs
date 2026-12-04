@@ -12,11 +12,13 @@ function aimZone(w, h) {
   return { rect: { l: w / 2 + 90, t: h / 2, r: w, b: h }, disc: { x: w / 2, y: h / 2, r: Math.min(w, h) * 0.15 } };
 }
 /** S-97a (D-346): portrait / tablet touch order. ♪ over ≡, both left of the minimap; the actions one column under the map's
- * right edge (⟂ ◎ ✦ ◇ ❖ top to bottom), or, where that column would pass h/2, rows ⟂ ◎ / ✦ ◇ / ❖ (⟂ ✦ ❖ on the right edge). */
-function order(r, h) {
+ * right edge (⟂ ◎ ✦ ◇ ❖ top to bottom), or, where that column would pass h/2, rows ⟂ ◎ / ✦ ◇ / ❖ (⟂ ✦ ❖ on the right edge).
+ * ≤ 340 px wide (D-347): ♪ ≡ a row left of ◇ (the bank card needs the width beside the map, the core the cell below). */
+function order(r, w, h) {
   const m = r['#minimap'], u = r['#mute-btn'], n = r['#menu-btn'], [a, s, b, e, c] = ACTIONS.map(id => r['#' + id]), bad = [];
   if (!m || !u || !n || !a || !s || !b || !e || !c) return ['missing'];
-  if (!(u.b <= n.t)) bad.push('♪ not above ≡');
+  if (w <= 340) { if (!(Math.abs(u.t - n.t) < 1 && u.r <= n.l && n.r <= e.l && Math.abs(u.t - e.t) < 1)) bad.push('♪ ≡ not a row left of ◇'); }
+  else if (!(u.b <= n.t)) bad.push('♪ not above ≡');
   if (!(u.r <= m.l && n.r <= m.l)) bad.push('♪ ≡ not left of the map');
   const edge = q => Math.abs(q.r - m.r) < 1, below = (p, q) => q.t >= p.b;
   const fold = m.b + 8 + 5 * 44 + 4 * 8 > h / 2;
@@ -71,12 +73,12 @@ async function browserChecks(browser, url, check, errors, shots) {
     pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
     await pg.goto(url); await pg.waitForTimeout(300); await setup(pg, touch);
     const r = await measure(pg), missing = ['#matrix-btn', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
-    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(touch && h > 480 ? order(r, h) : [])];
+    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(touch && h > 480 ? order(r, w, h) : [])];
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
     if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
     if (touch) { // ⟂ names the new mode for 1 s on a switch (touch: the button is glyph-only): left of ⟂ (of ◎ beside it,
-      // S-97a) on no other box, or
+      // S-97a) on no other box, or (≤ 380 px folded: the bank card needs that room)
       // (short landscape, audit 194, D-238) not at all, the 1.2 s toast names it. Each viewport starts from Focus.
       const nm = () => pg.evaluate(sels => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
         const box = { l: b.left, t: b.top, r: b.right, b: b.bottom }, shown = getComputedStyle(n).display !== 'none';
@@ -88,7 +90,7 @@ async function browserChecks(browser, url, check, errors, shots) {
           on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480);
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480 || (w <= 380 && h <= 800));
       if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();

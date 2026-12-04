@@ -39,3 +39,10 @@ alternatives). D-344 on.
 - Rejected: labelled wide buttons ("Option B": 3× as wide, eats a phone's right third); the plain column in landscape
   (runs into the aim zone, ❖ off-screen); keeping today's row under ♪ ≡ (the owner's ask); a JS-measured layout
   (CSS media thresholds from the measured sums do it; hudzone guards them).
+
+## D-347 — Narrow portrait phones: ♪ ≡ leave the map's row (Build 283, amends D-346 / S-97a)
+- Measured: at 320×568 a 4-digit Surge bank makes the HUD card 199 px wide (to x 211), 128 tall; ♪ ≡ beside the
+  map start at x 160, so they lay on it (B-034 / B-089 / S-40 checks failed). ≤ 380 × ≤ 800: ♪ over ≡ drop to column 1
+  beside ◇ / ❖ (still left of the map's column); ≤ 340: that lower cell is on the core's disc, so ♪ ≡ sit as a row left
+  of ◇ ✦. The 1 s mode name would sit on the card there: the toast names the mode (as D-238 short landscape).
+- Rejected: a smaller bank (S-40 keeps 15 px); ♪ ≡ at the far left under the card (apart from the cluster).
