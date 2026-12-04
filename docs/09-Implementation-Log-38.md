@@ -30,3 +30,8 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
   columns end x 211 / 227, ♪ would start at 200–240. Two-column bank at 341–400 portrait → card ends 163.
 - `hudzone.cjs` now wants ♪ ≡ beside the map above 340 px and the mode name shown there; failed on the old CSS
   (both checks), passes now. `touch.cjs` B-089 check expects 3 bank rows at 390. Landscape looked fine (844×390 shot).
+
+## Session 291 — Build: S-98b Version history paging; owner lifts the gameplay hold (v1.21.232, D-355)
+- `history.js`: one "Older versions" tap loads parts until ≥ 20 new entries or none left (`gen` checked after each
+  fetch). `history.cjs`: 24 → 46 → 71 entries, no repeats; on the old code 24 → 33 → 41 (fails), passes now.
+- Owner (chat): keep building gameplay until the store setup → D-355; Design 292 plans M28.

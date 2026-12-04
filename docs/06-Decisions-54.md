@@ -35,3 +35,11 @@ alternatives). D-351 on.
   nothing there). The mode name shows again (left of ◎ it clears the narrower card). ≤ 340 keeps D-347.
 - Rejected: shrinking padding / gaps / the map (360 needs 17 px; S-40 keeps the 15 px bank); ♪ ≡ side by side (wider);
   the two-column card at ≤ 340 too (ends 157–163 vs ♪ at 160: no room).
+
+## D-355 — Owner: new gameplay goes on while M27 waits on the owner (Build 291; amends D-322 / D-351)
+- Owner (chat): "you can keep building new gameplay for now until I'm ready to set up the store". D-322's hold (no
+  gameplay milestone before M27 ✅) is lifted: S-96e / f / g2 stay parked until Q-067 / Q-068 are answered, and the
+  next Design session (292) plans M28 (a new gameplay milestone, pillars in `01`) after S-98b. S-98c stays a slice.
+- When the owner is ready, the store slices go first again (D-181: one loop at a time; M28 finishes its open slice).
+- Rejected: idle patch-only sessions until the owner returns (the owner's ask); starting M28 without a Design session
+  (D-139: specs first); dropping the parked store slices (still the release path).

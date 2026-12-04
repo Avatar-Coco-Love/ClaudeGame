@@ -75,9 +75,13 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-96a Version history: "You\'re on v{VERSION}", VERSION first under its milestone, nothing New for a first run, focus on ✕',
     a.open && a.now === "You're on v" + VERSION && a.first === VERSION && a.fresh.length === 0 && a.tags === 0 && /^v\d+\.\d+ · M\d+ .+ done$/.test(a.minor) && a.focus === 'history-close', JSON.stringify(a));
   const n0 = a.n;
-  await pg.click('#history-more'); await pg.waitForTimeout(300);
+  await pg.click('#history-more'); await pg.waitForTimeout(800);
   const b = await read(pg);
-  check('S-96a "Older versions" adds the next archived part', b.n > n0, JSON.stringify({ n0, n: b.n }));
+  // S-98b (D-351): one tap adds ≥ 20 entries (a part holds 5–10: the old code added one part); a second continues, no repeats
+  await pg.click('#history-more'); await pg.waitForTimeout(800);
+  const b2 = await read(pg), vs = await pg.evaluate(() => [...document.querySelectorAll('#history .h-entry')].map(e => e.dataset.version));
+  check('S-96a / S-98b "Older versions" adds ≥ 20 entries a tap (or reaches the last part); a second tap continues, no version twice',
+    (b.n - n0 >= 20 || !b.more) && (b2.n - b.n >= 20 || !b2.more) && b2.n > b.n && new Set(vs).size === vs.length, JSON.stringify({ n0, n: b.n, n2: b2.n, more: b2.more, dup: vs.length - new Set(vs).size }));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   const c = await read(pg);
   check('S-96a Esc closes Version history only (Settings stays), focus returns to its button', !c.open && c.settingsOpen && c.focus === 'history-open', JSON.stringify(c));

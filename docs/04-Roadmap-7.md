@@ -36,7 +36,7 @@ the next starts (D-181): M25 starts now (S-91c closed M24, Build 248). Debt live
   a timer on the vein (the heat is the clock), a crafted heater.
 
 ## M27 — Store readiness: feedback, opt-in telemetry, Version History, the Play app (owner ask, D-322, `07-Build-Specs-37/38.md`) → v1.22
-Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone before M27 ✅. Owner steps: `11`.
+Starts after S-94d (Design 268 settled Q-066, D-329). D-355 (owner): gameplay (M28) goes on while e / f / g2 wait. Owner steps: `11`.
 - ✅ **S-96a** (v1.21.212) Version History: Settings About row, `#history` reads `docs/05` + archived parts (D-326), "New" since last seen.
 - ✅ **S-96b** (v1.21.214) Feedback (`feedback.js` / `feedbackui.js` / `errlog.js`, D-336): GitHub issue / Copy, details
   shown before send; D-335's sticky header, About button block, "· M26 Temper done" headings.
@@ -61,5 +61,5 @@ Built before the blocked M27 slices (e / f / g2 wait on owner answers). Order: a
 ## Patch slices while M27 waits (D-351, `07-Build-Specs-40.md`; no milestone)
 Design 287's HUD play-test passed; these fix what it and earlier notes found. Order: a → b → c.
 - **S-98a** Keys rebinding on a touch device once a hardware key is pressed (D-352, closes Q-023).
-- **S-98b** Version history: "Older versions" loads ≥ 20 entries a tap (Design 272's note).
+- ✅ **S-98b** (v1.21.232) Version history: "Older versions" loads ≥ 20 entries a tap (Design 272's note).
 - **S-98c** Desktop ✦: the S-95 strip inline after the count, clear of it.

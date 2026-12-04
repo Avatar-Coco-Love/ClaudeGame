@@ -46,6 +46,7 @@ export function setupHistory({ settings, save }) {
   let open = false, next = 0, lastMinor = '', seen = settings.seenVersion, busy = false, gen = 0;
   $('about-version').textContent = 'v' + VERSION;
 
+  const HISTORY_PAGE = 20; // S-98b: entries one "Older versions" tap adds at least
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function add(entries) {
     for (const en of entries) {
@@ -79,7 +80,10 @@ export function setupHistory({ settings, save }) {
     if (busy || next >= HISTORY_PARTS.length) return;
     busy = true;
     const my = gen;
-    try { const es = await load('docs/archive/' + HISTORY_PARTS[next]); if (my !== gen) return; add(es); next++; note.textContent = ''; }
+    // S-98b (D-351): one tap loads parts until ≥ HISTORY_PAGE new entries or none are left (a part holds 5–10)
+    let got = 0;
+    try { while (got < HISTORY_PAGE && next < HISTORY_PARTS.length) {
+      const es = await load('docs/archive/' + HISTORY_PARTS[next]); if (my !== gen) return; add(es); next++; got += es.length; note.textContent = ''; } }
     catch { if (my !== gen) return; note.textContent = 'Older versions need a connection once.'; }
     busy = false;
     more.classList.toggle('hidden', next >= HISTORY_PARTS.length);
