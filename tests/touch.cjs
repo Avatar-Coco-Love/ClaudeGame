@@ -35,7 +35,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     await ctx.close();
   }
 
-  // ---- Landscape HUD at 844×390: ◎ ⟂ ♪ ≡ in a row left of the minimap, all above y 90; targets ≥ 44 px; ♪/≡ ≥ 8 px apart.
+  // ---- Landscape HUD at 844×390: ♪ over ≡ left of the minimap (S-97b), all above y 110; targets ≥ 44 px; ♪/≡ ≥ 8 px apart.
   {
     const ctx = await phone({ width: 844, height: 390 }), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch hud: ' + e.message));
@@ -45,9 +45,10 @@ async function browserChecks(browser, url, check, errors, shots) {
     const r = {};
     for (const s of ['#scan-btn', '#mode-btn', '#mute-btn', '#menu-btn', '#minimap', '.top-left']) r[s] = await rect(pg, s);
     const btns = ['#mute-btn', '#menu-btn']; // ◎ ⟂ share this row again (D-235); tests/hudzone.cjs checks the aim zone
-    const row = btns.every((s, i) => r[s].b <= 90 && r[s].r <= r['#minimap'].l && (i === 0 || r[btns[i - 1]].r <= r[s].l) && r[s].l >= r['.top-left'].r);
-    const big = ['#scan-btn', '#mode-btn', ...btns].every(s => r[s].w >= 44 && r[s].h >= 44), gap = r['#menu-btn'].l - r['#mute-btn'].r;
-    check('landscape phone: ♪ ≡ row left of the minimap, bottoms ≤ 90 px; ◎ ⟂ ♪ ≡ ≥ 44 px, ♪/≡ gap ≥ 8 (S-17, S-75)', row && big && gap >= 8,
+    // S-97b (D-349): ♪ over ≡ (no longer a row), both left of the minimap, the two action rows end by 12 + 96 px
+    const row = btns.every((s, i) => r[s].b <= 110 && r[s].r <= r['#minimap'].l && (i === 0 || (r[btns[i - 1]].b <= r[s].t && Math.abs(r[btns[i - 1]].l - r[s].l) < 1)) && r[s].l >= r['.top-left'].r);
+    const big = ['#scan-btn', '#mode-btn', ...btns].every(s => r[s].w >= 44 && r[s].h >= 44), gap = r['#menu-btn'].t - r['#mute-btn'].b;
+    check('landscape phone: ♪ over ≡ left of the minimap, bottoms ≤ 110 px; ◎ ⟂ ♪ ≡ ≥ 44 px, ♪/≡ gap ≥ 8 (S-17, S-75, S-97b)', row && big && gap >= 8,
       JSON.stringify({ ...Object.fromEntries(btns.map(s => [s, r[s]])), mini: r['#minimap'].l, panel: r['.top-left'].r, gap }));
     // ⟂ names the mode and follows a tap; the Matrix close and mode toggles are 44 px tall on a coarse pointer.
     const before = await pg.textContent('#mode-name');

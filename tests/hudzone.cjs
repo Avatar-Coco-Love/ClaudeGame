@@ -2,8 +2,8 @@
 // gone; on touch the actions sit in the top-right cluster. At desktop, landscape phones, portrait phones and tablets, with
 // all five actions + ⊕ + the hint shown: no HUD button or the minimap enters the aim zone (the lower half of the right
 // half, right of the centred ⊕ / hint strip, plus a disc round the core), no two HUD boxes overlap, every touch button is
-// ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
-const VPS = [[1280, 720, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true]];
+// ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet; S-97b: landscape rows. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
+const VPS = [[1280, 720, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [1024, 600, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true]];
 const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
 const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint'];
 
@@ -32,6 +32,17 @@ function order(r, w, h) {
     if (!(below(m, a) && row(a, s) && below(a, b) && row(b, e) && below(b, c))) bad.push('rows not ⟂ ◎ / ✦ ◇ / ❖');
   }
   return bad.length ? [(fold ? 'folded: ' : 'column: ') + bad.join(', ')] : [];
+}
+/** S-97b (D-346): landscape touch and tablets ≤ 640 tall. ♪ over ≡ left of the map; left of them rows ✦ ◎ ⟂ / ❖ ◇
+ * (⟂ nearest ♪, ◇ under ⟂, ❖ under ◎). Fails on the old row (◎ ⟂ ◇ ♪ ≡ map, ✦ ❖ absolute under it). */
+function rows(r) {
+  const m = r['#minimap'], u = r['#mute-btn'], n = r['#menu-btn'], [a, s, b, e, c] = ACTIONS.map(id => r['#' + id]), bad = [];
+  if (!m || !u || !n || !a || !s || !b || !e || !c) return ['missing'];
+  const same = (p, q) => Math.abs(p.t - q.t) < 1, leftOf = (p, q) => p.r <= q.l, col = (p, q) => Math.abs(p.l - q.l) < 1 && q.t >= p.b;
+  if (!(col(u, n) && u.r <= m.l)) bad.push('♪ not over ≡ left of the map');
+  if (!(same(b, s) && same(s, a) && same(a, u) && leftOf(b, s) && leftOf(s, a) && leftOf(a, u))) bad.push('row 1 not ✦ ◎ ⟂ left of ♪');
+  if (!(same(c, e) && same(e, n) && col(a, e) && col(s, c))) bad.push('row 2 not ❖ ◇ (◇ under ⟂)');
+  return bad.length ? ['rows: ' + bad.join(', ')] : [];
 }
 const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 const inDisc = (a, d) => Math.hypot(Math.max(a.l - d.x, 0, d.x - a.r), Math.max(a.t - d.y, 0, d.y - a.b)) < d.r;
@@ -76,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
     await pg.goto(url); await pg.waitForTimeout(300); await setup(pg, touch);
     const r = await measure(pg), missing = ['#matrix-btn', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
-    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(touch && h > 480 ? order(r, w, h) : [])];
+    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(!touch ? [] : h <= 480 || (h <= 640 && w > 480) ? rows(r) : order(r, w, h))];
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
     if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
@@ -93,14 +104,14 @@ async function browserChecks(browser, url, check, errors, shots) {
           on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 480 || (w <= 400 && h <= 800));
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 640 || (w <= 400 && h <= 800));
       if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();
   }
-  check('D-235 / D-238 / S-97a ⟂ names the new mode on a touch switch: left of it on no HUD box (toast only in short landscape), gone ~1 s later',
+  check('D-235 / D-238 / S-97a ⟂ names the new mode on a touch switch: left of it on no HUD box (toast only in landscape / ≤ 640 tall), gone ~1 s later',
     names.length === 0, names.join(' | '));
-  check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet; S-97a: ♪ over ≡ left of the map, actions ⟂ ◎ ✦ ◇ ❖ in a column (or folded rows)',
+  check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet; S-97a: ♪ over ≡ left of the map, actions ⟂ ◎ ✦ ◇ ❖ in a column (or folded rows); S-97b landscape / 1024×600: ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡',
     out.length === 0, out.join(' | ') || JSON.stringify(seen));
 }
 
