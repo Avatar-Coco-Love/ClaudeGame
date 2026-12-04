@@ -49,3 +49,8 @@ Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone 
 - **S-96g2** `/beta/` channel when production nears (D-327). Order (D-341): d → Audit 279 (B-147) → g1 → e / f / g2.
 - Later (not M27): the cosmetic supporter purchase (D-324, Digital Goods API); a yearly wrapper rebuild for Play's
   target-API rule (watch). Cut (D-322…325): Capacitor, ads, a paid app, analytics SDKs, a first-run consent prompt.
+
+## Owner ask — HUD buttons out from under the map (D-346, `07-Build-Specs-39.md`; patch versions, no milestone)
+Built before the blocked M27 slices (e / f / g2 wait on owner answers). Order: a → b → c.
+- **S-97a** portrait touch: ♪ ≡ stacked left of the map, actions one column under it (two columns where short).
+- **S-97b** landscape touch: two action rows left of ♪ ≡.  - **S-97c** desktop: named column, folded below 840 px.

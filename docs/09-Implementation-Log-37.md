@@ -53,3 +53,11 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276). N
 - So D-343's "second cross-document load" was an inference, not a count (`framenavigated` also fires on a
   same-document go). `back.cjs`: the B-147 check also asserts one document; failed once when back.js reloaded on purpose.
 - Workflow note: count documents (init script), not navigations, before calling a load "double".
+
+## Session 282 — Design: HUD buttons out from under the map (v1.21.223, D-346, S-97a…c)
+- Owner feedback folded in: ♪ ≡ stacked left of the map, actions extending down from ⟂. Looked at the mock-ups
+  (CSS over the live game, 4 devices); chose column / fold / two landscape rows / desktop column with the owner's go-ahead.
+- Observed: the desktop mock's column puts ❖ into the aim zone (ends at 412 px, zone from 400 at 1280×800; 360 at
+  hudzone's 1280×720), so S-97c folds below 840 px tall; 1024×768 touch tablets need the fold too (412 > 384).
+- Folded portrait: a mode name left of ⟂ would cover ◎, so it moves left of ◎ (toast fallback if it meets the bank).
+- No bug found. Workflow note: sum the stack's height against h/2 before choosing a column; the mock missed desktop.
