@@ -7,7 +7,7 @@ Each slice is one PR, usable end to end on its device class; the others keep tod
 `style.css` (no JS layout); `tests/hudzone.cjs` (aim zone, no overlap, ≥ 44 px, on screen) must pass every slice.
 Numbers below are measured (top 12 px, 44 px buttons, 8 px gaps; minimap 96 px ≤ 480 wide, 140 px wider).
 
-## S-97a — Portrait touch: ♪ ≡ left of the map, the actions one column under it (min-height 481, `body.touch`)
+## S-97a ✅ (v1.21.224) — Portrait touch: ♪ ≡ left of the map, the actions one column under it (min-height 481, `body.touch`)
 - Grid on `.top-right` (ltr): column 1 = ♪ over ≡ (`.buttons` stacked, 8 px gap) left of the minimap; column 2 =
   minimap, then ⟂ ◎ ✦ ◇ ❖ top to bottom, each 44 × 44 glyph-only, right edges flush with the minimap's.
   `.pair` stays `display: contents`; ✦ keeps its count badge and S-95 strip (position relative).
