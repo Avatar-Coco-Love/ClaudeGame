@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.226 — 2026-12-04
+- Phones held sideways and short touch tablets (like 1024×600): ♪ sits over ≡ left of the map, and the actions form two
+  rows left of them (✦ ◎ ⟂, then ❖ ◇), all up at the top, far from the aiming thumb.
+
 ## v1.21.225 — 2026-12-04
 - Phones held upright between 381 and 400 px wide (most iPhones, Pixel 7): ♪ and ≡ now sit below the map beside the
   action buttons, so a big bank never slides under them.

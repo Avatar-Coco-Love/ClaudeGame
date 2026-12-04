@@ -66,3 +66,9 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276); s
   v1.20.199-v1.20.207.md` (+ `HISTORY_PARTS`). `10`'s brief is tool-neutral (GitHub MCP or `gh api`).
 - Workflow review (D-138): S-97a's gate measured layout with an empty HUD card; a layout gate must fill the HUD to its
   widest (bank, chips) first (noted in hudzone). Too much: none seen. Too little: device lists (common 375 / 384 / 393).
+
+## Session 285 — Build: S-97b landscape touch rows (v1.21.226, D-349)
+- `style.css`: one `body.touch` grid for short landscape and tablets ≤ 640 tall: ✦ ◎ ⟂ / ❖ ◇, ♪ over ≡, the map.
+- `hudzone.cjs`: + 1024×600; new `rows()` check (row order, ◇ under ⟂, ♪ over ≡). Failed on the old CSS (844×390,
+  568×320 rows; 1024×600 ❖ in the aim zone), passes now. Screenshot 844×390 viewed: two rows, clear of the card.
+- **B-150** fixed. Observed: the old row was 4 cells + map; the rows are 4 columns too but 96 px tall, still above h/2.

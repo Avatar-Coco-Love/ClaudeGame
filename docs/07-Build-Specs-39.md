@@ -21,7 +21,7 @@ Numbers below are measured (top 12 px, 44 px buttons, 8 px gaps; minimap 96 px �
   order ⟂ ◎ ✦ ◇ ❖ top to bottom (column) or rows ⟂ ◎ / ✦ ◇ / ❖ (folded); mode name left of ⟂ and on no HUD box.
   Fails on today's row. Screenshot 390×844 and 360×640, look once. Full smoke (bank / chip clearance tests measure the HUD).
 
-## S-97b — Landscape touch: two rows left of ♪ ≡ (max-height 480, `pointer: coarse`)
+## S-97b ✅ (v1.21.226, D-349) — Landscape touch: two rows left of ♪ ≡ (max-height 480, `pointer: coarse`)
 - ♪ over ≡ left of the minimap (as S-97a); left of them two rows: row 1 ✦ ◎ ⟂ (⟂ nearest ♪), row 2 ❖ ◇ (◇ under ⟂).
   The absolute `top: 52px` placements of ✦ (S-16) and ❖ (S-63) go: all five sit in the grid. Mode name stays on the
   toast (D-238). Rows are 96 px tall, far above the aim zone (from h/2 = 160 at 568×320).

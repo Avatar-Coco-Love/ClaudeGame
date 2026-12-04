@@ -53,3 +53,11 @@ alternatives). D-344 on.
   380 and 800 tall (375×812 missed it). Now ≤ 400 at any height: ♪ over ≡ in column 1 rows 3–4 (beside ◎ ✦ or ✦ ◇);
   the name hides only when folded (≤ 800), where left of ◎ it would reach the card. 412+: 16 px clear, unchanged.
 - Rejected: a narrower card (wraps taller, into the ◇ ❖ cells); measuring the card in JS (CSS threshold + hudzone guard).
+
+## D-349 — Landscape touch HUD: two rows left of ♪ ≡ (Build 285, S-97b of D-346; B-150)
+- Same grid for `max-height: 480px` coarse touch and touch tablets 481–640 tall and > 480 wide (1024×600: S-97a's fold
+  put ❖ at y 308 > 300, B-150). Rows end at 12 + 96 px. The mode name hides there (it would sit on ◎); the toast names it.
+- The grid is scoped to `body.touch`; the old absolute ✦ ❖ ◇ rule stays only for a coarse screen driven by a mouse
+  (`usingTouch` false, labelled buttons), which the grid's 44 px cells don't fit.
+- Rejected: dropping the old rules (a mouse on a touch laptop would get 78 px buttons in 44 px cells); folding S-97a
+  further for 1024×600 (three rows still reach 300 with a 140 px map).
