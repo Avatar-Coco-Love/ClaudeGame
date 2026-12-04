@@ -61,3 +61,9 @@ alternatives). D-344 on.
   (`usingTouch` false, labelled buttons), which the grid's 44 px cells don't fit.
 - Rejected: dropping the old rules (a mouse on a touch laptop would get 78 px buttons in 44 px cells); folding S-97a
   further for 1024×600 (three rows still reach 300 with a 140 px map).
+## D-350 — Desktop HUD: ♪ over ≡ left of the map, named actions under it (Build 286, S-97c of D-346)
+- Scoped `body:not(.touch)` under `(pointer: fine), (min-height: 481px)`, so a coarse screen under 481 tall driven by a
+  mouse keeps D-349's old row. One grid column: map, ⟂ ◎ ✦ ◇ ❖ right-aligned; below 840 tall rows ⟂ / ◎ ✦ / ◇ ❖ (bottom
+  308; 1280×720's aim zone starts at 360). ♪ ≡ sit absolute at the map's left (right 148 px, 104 ≤ 480 wide).
+- Rejected: ♪ ≡ as a grid column (the folded rows ◎ + ✦ are wider than the 140 px map, so a column pushed ♪ ≡ off the
+  map's edge); glyph-only desktop buttons (the names and key hints teach the keys, D-346).

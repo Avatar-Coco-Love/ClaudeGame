@@ -72,3 +72,9 @@ Continues `09-Implementation-Log-36.md` (part 36 at 7.5 KB after session 276); s
 - `hudzone.cjs`: + 1024×600; new `rows()` check (row order, ◇ under ⟂, ♪ over ≡). Failed on the old CSS (844×390,
   568×320 rows; 1024×600 ❖ in the aim zone), passes now. Screenshot 844×390 viewed: two rows, clear of the card.
 - **B-150** fixed. Observed: the old row was 4 cells + map; the rows are 4 columns too but 96 px tall, still above h/2.
+
+## Session 286 — Build: S-97c desktop HUD (v1.21.227, D-350)
+- `style.css`: desktop grid (♪ ≡ absolute left of the map; named actions a column, rows ⟂ / ◎ ✦ / ◇ ❖ below 840 tall).
+- `hudzone.cjs`: + 1440×900; new `desk()` order check. Failed on the old CSS (♪ ≡ under the map), passes now.
+  Screenshots 1280×720 (rows) and 1440×900 (column) viewed: clear of the card, the aim zone and each other.
+- Observed: folded, ◎ ✦ are ~164 px wide, more than the map, so ♪ ≡ can't share a grid column with ◎ ◇ (D-350).

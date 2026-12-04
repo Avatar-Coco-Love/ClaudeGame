@@ -54,4 +54,5 @@ Starts after S-94d (Design 268 settled Q-066, D-329); no new gameplay milestone 
 Built before the blocked M27 slices (e / f / g2 wait on owner answers). Order: a → b → c.
 - ✅ **S-97a** (v1.21.224) portrait touch: ♪ ≡ stacked left of the map, actions one column under it (two columns where short).
 - ✅ **S-97b** (v1.21.226) landscape touch + tablets ≤ 640 tall: rows ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡ (D-349, B-150).
-- **S-97c** desktop: named column, folded below 840 px.
+- ✅ **S-97c** (v1.21.227) desktop: ♪ over ≡ left of the map, named column under it, rows ⟂ / ◎ ✦ / ◇ ❖ below 840 tall (D-350).
+  The owner ask is done.
