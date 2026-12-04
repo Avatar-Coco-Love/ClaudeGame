@@ -56,6 +56,7 @@ Built before the blocked M27 slices (e / f / g2 wait on owner answers). Order: a
 - ✅ **S-97b** (v1.21.226) landscape touch + tablets ≤ 640 tall: rows ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡ (D-349, B-150).
 - ✅ **S-97c** (v1.21.227) desktop: ♪ over ≡ left of the map, named column under it, rows ⟂ / ◎ ✦ / ◇ ❖ below 840 tall (D-350).
   The owner ask is done.
+- ✅ Follow-up (v1.21.231, D-354): portrait 341–400 px ♪ ≡ back beside the map at the top (bank in two columns).
 
 ## Patch slices while M27 waits (D-351, `07-Build-Specs-40.md`; no milestone)
 Design 287's HUD play-test passed; these fix what it and earlier notes found. Order: a → b → c.
