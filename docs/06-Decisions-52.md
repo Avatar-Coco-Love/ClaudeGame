@@ -54,3 +54,14 @@ alternatives). D-337 on.
   Version history and Feedback read fine; no change needed.
 - Rejected: building e / f against a guessed endpoint or domain (D-325: skipped, not stubbed); starting M28 gameplay
   while M27 waits (the roadmap keeps no new milestone before M27 ✅); manifest shots from `store/` (not deployed).
+
+## D-342 — S-96d: how the Android package files are set up (Build 278)
+- Bubblewrap pinned to 1.27.0 (a release over 7 weeks old; 1.28.x is under 2 weeks). The workflow writes Bubblewrap's
+  `~/.bubblewrap/config.json` (JDK / SDK paths) and runs `update --skipVersionUpgrade` then `build`, so the Android
+  project is generated in CI from `twa-manifest.json` and never committed; passwords come in through the
+  `BUBBLEWRAP_KEYSTORE_PASSWORD` / `BUBBLEWRAP_KEY_PASSWORD` env vars.
+- Until Q-067: host / start URL / icon URLs point at the live Pages site and the package id is
+  `app.lumencore.placeholder`, so a test build would work (as a Custom Tab with a URL bar, no asset links).
+- versionCode only rises: `store.cjs` compares with `origin/main`'s file (equal allowed: unchanged wrapper).
+- Rejected: committing the generated Android project (hundreds of files, a build tree in the repo); `bubblewrap init`
+  in CI (interactive); an unpinned `npx @bubblewrap/cli` (a new release could change a build silently).

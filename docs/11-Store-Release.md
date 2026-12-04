@@ -16,7 +16,8 @@ Google's current Play Console help before acting on a number here (written 2026-
 5. **Upload key:** run `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`
    on your own computer, keep it backed up, and add repo secrets `ANDROID_KEYSTORE_B64` (base64 of the file),
    `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD`. Optional: a Play service account JSON as
-   `PLAY_SERVICE_ACCOUNT_JSON` lets the workflow upload builds itself (else you upload each `.aab` by hand).
+   `PLAY_SERVICE_ACCOUNT_JSON` lets the workflow upload builds itself (else you upload each `.aab` by hand). The build:
+   Actions → "Android app (manual)" → Run workflow; the `.aab` is the run's artifact (S-96d; without the secrets it stops).
 6. **Forms in Play Console** (sessions draft the answers below; you paste and submit): store listing (`store/listing.md`
    + `store/` images), privacy policy URL (`…/privacy.html`), app access (everything, no login), ads (none),
    content rating (IARC questionnaire), target audience, data safety, government / news / health: not applicable.

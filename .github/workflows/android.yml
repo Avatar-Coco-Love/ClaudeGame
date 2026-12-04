@@ -1,0 +1,56 @@
+# S-96d (D-323, D-342): builds the Play app (a Trusted Web Activity around the live site) with Bubblewrap.
+# Manual only: the app is a thin wrapper, rebuilt for a target-API bump, a name or an icon change (docs/11).
+# Config: android/twa-manifest.json (host / start URL / package id are placeholders until Q-067, S-96f).
+# Signing: repo secrets ANDROID_KEYSTORE_B64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_PASSWORD (docs/11 step 5).
+name: Android app (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      BUBBLEWRAP: '@bubblewrap/cli@1.27.0'
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - name: Check signing secrets
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$BUBBLEWRAP_KEYSTORE_PASSWORD" ] || [ -z "$BUBBLEWRAP_KEY_PASSWORD" ]; then
+            echo "::error::Signing secrets missing: add ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_PASSWORD (docs/11-Store-Release.md step 5)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build the signed app bundle
+        working-directory: android
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > android.keystore
+          # Bubblewrap asks for the JDK and SDK paths on its first run; this file answers both (no prompts).
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" > ~/.bubblewrap/config.json
+          yes | sdkmanager --licenses > /dev/null || true
+          # update: generates the Android project from twa-manifest.json; build: signs with the env passwords above.
+          npx --yes "$BUBBLEWRAP" update --skipVersionUpgrade
+          npx --yes "$BUBBLEWRAP" build --skipPwaValidation
+          ls -l *.aab
+      - name: Remove the decoded key
+        if: always()
+        run: rm -f android/android.keystore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumen-core-aab
+          path: android/*.aab
+          if-no-files-found: error
