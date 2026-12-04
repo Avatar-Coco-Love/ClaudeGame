@@ -47,7 +47,4 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   4000 samples a frame at worst (fine at 60 fps; recheck if a phone profile shows it). Open: none new.
 - **Audit 279** (B-147 fixed, D-343; was the Design 277 note, D-340). Sweep: store files, `back.js`, gates; no new
   bug. Watch: `main.js` at 593 lines (split when it next grows). Open: none new.
-- **B-148** (session 280; D-343 measured it): a reload with a menu open loads the page twice in Chromium (the go back
-  over the stale entries is a cross-document load). Measure the cost on a phone (time to title, any flash); fix or
-  close with a reason. Oldest open item: the next Build while Q-067 / Q-068 wait (D-341).
 

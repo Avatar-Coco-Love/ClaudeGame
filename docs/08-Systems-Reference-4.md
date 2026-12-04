@@ -35,7 +35,7 @@ and add new systems here (or a new part) rather than in `02`.
 - Version history (S-96a, D-334, `history.js`): Settings → About; reads `docs/05` + archive, "New" since `seenVersion`.
 - Feedback (S-96b, D-336, `feedbackui.js`): About / Guide's last card → GitHub issue or Copy, details opt-out: `08-…-3`.
 - Privacy (S-96c, D-338, `privacy.js`): `privacy.html` (store policy; lists every `lumencore.*` key), Delete all game data.
-- Back (S-96c2, D-339, `back.js`): one layer stack; each open layer owns a history entry; popstate and Esc close the top; entries carry depth, a reload goes back over them (B-147, D-343).
+- Back (S-96c2, D-339, `back.js`): one layer stack; each open layer owns a history entry; popstate and Esc close the top; entries carry depth, a reload goes back over them in one document (B-147 / 148, D-343 / 345).
 - Store package (S-96d, D-342): manifest store fields; `android/twa-manifest.json` (host / start / package = Pages placeholders until Q-067), manual `android.yml`; `store.cjs`.
 - Store pictures + text (S-96g1, D-344): `tools/storeshots.cjs` → `store/` (not deployed), `store/listing.md`; 2 shots in `icons/`.
 - HUD card top-left (S-83, D-255, `hudcard.js`): bank | Cargo / Hull rings, "+n", fades 4 s after a change unless pinned (Settings → Always show HUD).
