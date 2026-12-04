@@ -65,3 +65,14 @@ alternatives). D-337 on.
 - versionCode only rises: `store.cjs` compares with `origin/main`'s file (equal allowed: unchanged wrapper).
 - Rejected: committing the generated Android project (hundreds of files, a build tree in the repo); `bubblewrap init`
   in CI (interactive); an unpinned `npx @bubblewrap/cli` (a new release could change a build silently).
+
+## D-343 — B-147 fixed: entries carry their depth, a load on one goes back over all of them (Audit 279)
+- Each pushed entry is `{ lumen: true, d }`; `popstate` re-reads `d` from the landed entry (a phone back moves history
+  without our go, so a counter alone drifts: open, back, reopen then pushed d = 2 for a depth-1 entry, and a reload's
+  `go(-2)` left the page). On load, a `lumen` state means a reload / restore: one `history.go(-d)` (old entries
+  without `d`: 1, each load steps back once more, so it ends).
+- Measured in Chromium: that go is a second, cross-document load (the old entries' document is gone), then state is
+  null and one back leaves the page. `back.cjs` B-147 check: 1 layer, 2 layers, back-and-reopen; fails on the old
+  code and on the counter-only version.
+- Rejected: a module counter only (drifts, above); waiting for the first back press to skip over stale entries
+  (each stale press reloads a page in Chromium, the delay the player sees is the bug itself).
