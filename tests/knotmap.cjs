@@ -1,7 +1,8 @@
 // S-99b3 Knot on the map (D-365, knotview.js drawKnotMarks / knotMapMark). smoke.cjs calls nodeChecks / browserChecks.
 // A seen live knot marks the map at its cell (the ivory loop, noted as kind 'knot'); unseen, freed or shattered: no mark.
-// The minimap paints T.KNOT in KNOT_EDGE. The legend row waits for Q-070 (22 kinds take Large text to 6 lines at 320 px,
-// D-365); the Guide row: guide.cjs. Fails on v1.21.240 (no drawKnotMarks). Usage: node tests/knotmap.cjs [--browser]
+// The minimap paints T.KNOT in KNOT_EDGE. S-99b3b (D-367): the open map's legend has a "Knot" row while a seen knot
+// lives, none once it shatters (fails on v1.21.243: no row); the fit at 320 / 360: mapview.cjs. The Guide row: guide.cjs.
+// Fails on v1.21.240 (no drawKnotMarks). Usage: node tests/knotmap.cjs [--browser]
 const J = JSON.stringify;
 
 async function nodeChecks(check) {
@@ -50,14 +51,14 @@ async function browserChecks(browser, url, check, errors, shot) {
   });
   await pg.waitForTimeout(400);
   const legend = () => pg.evaluate(() => { const L = window.__lumen; L.mapView.close(); L.mapView.show();
-    return L.mapView.kinds.has('knot') ? [1] : []; });
+    return [L.mapView.kinds.has('knot') ? 1 : 0, ...[...document.querySelectorAll('.maplegend .lg[data-kind="knot"]')].map(e => e.textContent)]; });
   const live = await legend();
   if (shot) await pg.screenshot({ path: shot });
   await pg.evaluate(() => { const L = window.__lumen, g = L.game, s = g.knots.sites[0]; L.mapView.close(); g.world.hit(s.x, s.y, 1e9); });
   await pg.waitForTimeout(200);
   const spentRow = await legend(), state = await pg.evaluate(() => { window.__lumen.mapView.close(); return window.__lumen.game.knots.sites[0].state; });
-  check('S-99b3 knotmap (browser): the open map draws a seen live knot\'s loop; once shattered, none',
-    J(live) === J([1]) && state === 2 && spentRow.length === 0, J({ live, state, spentRow }));
+  check('S-99b3 / S-99b3b knotmap (browser): the open map draws a seen live knot\'s loop and its legend reads "Knot"; once shattered, neither',
+    J(live) === J([1, 'Knot']) && state === 2 && J(spentRow) === J([0]), J({ live, state, spentRow }));
   await pg.close();
 }
 

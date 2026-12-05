@@ -53,3 +53,11 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
   the last cut frees it, pays 2◆+1▲ / 3◆+2▲ (`knots.last`), pickups burst at the cell. `knotview.cjs` 7 / 7. No bugs.
 - S-99b3b specced (`07-…-42`): the row, the fit rule ≤ (Large ∧ 320 ? 6 : 5) plus a 360×640 size, a knotmap row check.
 
+
+## Session 303 — Build: S-99b3b the "Knot" legend row; M28 ✅ (v1.22.244, D-367)
+- `maplegend.js`: `GLYPH.knot` = `knotMapMark` (ivory loop), `LEGEND` gains Knot after Temper (22 kinds); the row follows
+  `mapView.kinds` (a seen live knot), gone once it shatters.
+- `mapview.cjs` fit: portrait ≤ (Large ∧ width ≤ 320 ? 6 : 5), 360×640 added (both sizes ≤ 5), every other rule as is.
+  `knotmap.cjs` browser check reads the "Knot" row live, none shattered; fails on v1.21.243 (no row; proved by revert).
+- Observed (320×568 Large, screenshot): 22 kinds, 6 lines, "Old edge" alone on the 6th, clear of the close line. No bugs.
+- M28 ✅: VERSION minor + 1 (D-357). Next: Audit 304 (counter % 5 == 4).

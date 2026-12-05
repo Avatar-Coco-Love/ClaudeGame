@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.22.244 — 2026-12-05
+- Knots now have their own "Knot" row in the map legend, with the ivory loop, while one you've seen is still on the map.
+  That completes the Knot.
+
 ## v1.21.243 — 2026-12-05
 - Planning: knots get their own row in the map legend next. On the narrowest phones with Large text the legend may
   run to a sixth line for it (checked: it still fits under the map, and the map stays the same size).
