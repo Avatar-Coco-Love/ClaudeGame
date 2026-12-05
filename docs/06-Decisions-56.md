@@ -42,3 +42,14 @@ alternatives). D-366 on.
   takes audit 299's debt: one shared site pass in `Game` (seep / vents / lairs drawn once, not 3×; D-364 measured
   bigworld alone at 126 ms vs its 130 ms line), measured before / after, same sites. Design 307 plans M29.
   Rejected: swapping 305 to Design (the rotation check holds the type); an unspecced gameplay build.
+
+## D-369 — Game draws its site chain once (Build 305, audit 299 debt)
+- `siteChain(world, spires, anomalies)` (`knot.js`): one `seepTaken`, then seeps → bolides → temperTaken (vents, lairs,
+  now returned) → tempers → knots. Game calls it once via `framedEach` (`grow.js`: `framed` for an object of lists; a
+  non-list, `tk`, is the frame's, so a grown world draws its own Kiln `tk`); `makeVents` / `makeBosses` / `makeTempers`
+  take the drawn lists. Was: `seepTaken` 3×, vents / lairs 3× a new Game. Same sites: 90 games (40 seeds × 160 / 256,
+  10 grown) byte-identical before / after (sites + world cells). Node, 30 seeds at 256, best of 16 rounds: 17.8 → 16.0 ms.
+- Check (`knot.cjs`): game.js has no own seepTaken / bolideTaken / knotSitesOf / ventSites / lairSite, and its six
+  lists equal separate draws on a fresh World (160 / 256 / grown). Fails on the old code (seepTaken …).
+- Rejected: memoising per World (hidden state on a shared object; a stamped world would hand back stale draws);
+  also folding `save.js`'s seen-site draws in (they need one list each, not the chain; a load-time cost only).

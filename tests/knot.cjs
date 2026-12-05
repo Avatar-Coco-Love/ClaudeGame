@@ -58,6 +58,30 @@ async function nodeChecks(check) {
     check('D-364 knot: knotTaken\'s temper sites (its own temperTaken reused) equal a fresh temperSites draw (16 seeds × 160 / 256; none at 160)', !bad.length, bad.slice(0, 4).join('; '));
   }
 
+  // Build 305 (D-369): Game draws its site chain once (siteChain): no seepTaken / bolideTaken / knotSitesOf / ventSites /
+  // lairSite of its own; its seeps, bolides, knots, tempers, vents and lairs equal fresh separate draws (160, 256, grown).
+  {
+    const src = require('fs').readFileSync(require('path').join(__dirname, '../src/game.js'), 'utf8');
+    const own = ['seepTaken', 'bolideTaken', 'knotSitesOf', 'ventSites', 'lairSite', 'framed('].filter(n => src.includes(n));
+    const { seepTaken, seepSites } = await import('../src/seep.js'), { bolideTaken, bolideSites } = await import('../src/bolide.js');
+    const { temperSites } = await import('../src/temper.js'), { ventSites } = await import('../src/vent.js'), { lairSite } = await import('../src/boss.js');
+    const { knotSitesOf } = await import('../src/knot.js'), { LAIR_D } = await import('../src/config.js');
+    const P = a => J(a.map(s => [s.x, s.y, s.cells || s.spring || 0]));
+    const bad = [];
+    for (const kind of [160, 256, 'grown']) for (let s = 1; s <= 6; s++) {
+      const seed = s * 15485863;
+      const g = kind === 'grown' ? make('drift', seed, 0, upgradeSave(growSave(JSON.parse(J(make('drift', seed, 160).toSave()))))) : make('drift', seed, kind);
+      const w = new World(seed, [], g.world.w, g.world.frame), sp = g.spires, an = g.anomaly.sites, vents = ventSites(w, an); // as generated
+      const want = [framed(w, sp, (iw, isp) => { const t = seepTaken(iw, isp); return seepSites(iw, t.taken, t.gel); }),
+        framed(w, sp, (iw, isp) => { const t = bolideTaken(iw, isp); return bolideSites(iw, t.taken, t.gel); }), framed(w, sp, knotSitesOf),
+        temperSites(w, sp, an), vents, Object.keys(LAIR_D).map(Number).sort((a, b) => b - a).map(r => lairSite(w, r, an, vents)).filter(Boolean)];
+      const got = [g.seeps.sites, g.bolides.sites, g.knots.sites, g.tempers.sites, g.vents.sites, g.bosses.list];
+      want.forEach((v, i) => { if (P(v) !== P(got[i])) bad.push(`${kind}/${seed} list ${i}`); });
+    }
+    check('D-369 knot: Game draws its sites in one pass (no own seepTaken / bolideTaken / knotSitesOf / ventSites / lairSite) and they equal separate draws (6 seeds × 160 / 256 / grown)',
+      !own.length && !bad.length, [...own, ...bad].slice(0, 4).join('; '));
+  }
+
   // A game re-types each centre T.KNOT: hp KNOT_HP (not ring-scaled), no yield, not an ore; saves knotSkip [] and 8 zeros.
   {
     const g = make(), w = g.world, s = g.knots.sites;

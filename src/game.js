@@ -35,12 +35,12 @@ import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
 import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
 import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from './gel.js';
 import { makeChords, updateChords, settleChords, saveChords, validChordSkip } from './chord.js';
-import { seepTaken, seepSites, makeSeeps, loadSeeps, saveSeeps, updateSeeps, seepBonus, validSeepSkip } from './seep.js';
+import { makeSeeps, loadSeeps, saveSeeps, updateSeeps, seepBonus, validSeepSkip } from './seep.js';
 import { makeRipples, updateRipples, resetRipples } from './ripple.js';
-import { framed } from './grow.js';
-import { makeTempers, loadTempers, saveTempers, validTemperSkip } from './temper.js';
-import { knotSitesOf, makeKnots, loadKnots, saveKnots, validKnotSkip } from './knot.js';
-import { bolideTaken, bolideSites, makeBolides, loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide, validBolideSkip } from './bolide.js';
+import { framedEach } from './grow.js';
+import { temperTaken, temperSites, makeTempers, loadTempers, saveTempers, validTemperSkip } from './temper.js';
+import { siteChain, makeKnots, loadKnots, saveKnots, validKnotSkip } from './knot.js';
+import { makeBolides, loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide, validBolideSkip } from './bolide.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
 
@@ -65,18 +65,20 @@ export class Game {
     // S-19 (D-049): the saved Spires, or chosen now from the seed (+ what an old/malformed save has seen, D-024).
     this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
-    this.seepSkip = validSeepSkip(save && save.seepSkip); this.seepAt = framed(this.world, this.spires, (w, sp) => { const t = seepTaken(w, sp); return seepSites(w, t.taken, t.gel); }); // S-91a: on the world as generated
-    this.bolideAt = framed(this.world, this.spires, (w, sp) => { const t = bolideTaken(w, sp); return bolideSites(w, t.taken, t.gel); }); // S-92a: likewise, after the Seeps
-    this.knotAt = framed(this.world, this.spires, knotSitesOf); // S-99a: likewise (clear of every site above and the tempers)
+    // S-91a / S-92a / S-99a: seeps, bolides, knots on the world as generated, one pass (audit 299 debt); a grown world's
+    // from its frame, its own Kiln (tempers, vents, lairs) drawn here: the frame has none.
+    const chain = framedEach(this.world, this.spires, (w, sp) => siteChain(w, sp, w === this.world ? this.anomaly.sites : undefined));
+    const tk = chain.tk || temperTaken(this.world, this.spires, this.anomaly.sites), temperAt = chain.tk ? chain.tempers : temperSites(this.world, this.spires, undefined, tk);
+    this.seepSkip = validSeepSkip(save && save.seepSkip);
     this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
     this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
-    this.seeps = makeSeeps(this, this.seepAt, this.seepSkip); delete this.seepAt; // S-91a: stamped after the chords, before the Spire stamp
-    this.bolideSkip = validBolideSkip(save && save.bolideSkip); this.bolides = makeBolides(this, this.bolideAt, this.bolideSkip); delete this.bolideAt; // S-92a: stamped open after the Seeps
-    this.vents = makeVents(this.world, this.anomaly.sites); // S-48b: Kiln flare vents (seed-only, never saved)
+    this.seeps = makeSeeps(this, chain.seeps, this.seepSkip); // S-91a: stamped after the chords, before the Spire stamp
+    this.bolideSkip = validBolideSkip(save && save.bolideSkip); this.bolides = makeBolides(this, chain.bolides, this.bolideSkip); // S-92a: stamped open after the Seeps
+    this.vents = makeVents(this.world, this.anomaly.sites, tk.vents); // S-48b: Kiln flare vents (seed-only, never saved)
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
-    makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
-    this.temperSkip = validTemperSkip(save && save.temperSkip); makeTempers(this, this.temperSkip); // S-94a: Kiln veins, after the lairs (wraps hitMul)
-    this.knotSkip = validKnotSkip(save && save.knotSkip); makeKnots(this, this.knotAt, this.knotSkip); delete this.knotAt; // S-99a: Veil / Deep knots, sites chosen above
+    makeBosses(this, tk.lairs); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
+    this.temperSkip = validTemperSkip(save && save.temperSkip); makeTempers(this, this.temperSkip, temperAt); // S-94a: Kiln veins, after the lairs (wraps hitMul)
+    this.knotSkip = validKnotSkip(save && save.knotSkip); makeKnots(this, chain.knots, this.knotSkip); // S-99a: Veil / Deep knots, sites chosen above
     this.buffs = [];       // S-35: active Anomaly buff ids (saved); they end at the next deposit that banks ≥ 1 item
     stampSpires(this.world, this.spires);
     this.spireLights = this.spires.filter(s => s.lit).map(spireLight); // S-28: the Renderer's lightSets[2]

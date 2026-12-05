@@ -13,6 +13,14 @@ export function framed(world, spires, fn) {
   return fn(world.inner, back).map(s => shiftSite(s, O, F, world.w));
 }
 
+/** `framed` for an fn giving several lists ({ name: [site] }): each list shifted out; a non-list value is the frame
+ *  world's own, so a grown world gets null for it (the caller draws its own). Audit 299 debt: one site pass in Game. */
+export function framedEach(world, spires, fn) {
+  if (!world.inner) return fn(world, spires);
+  const O = world.frameO, F = world.frame, back = (spires || []).map(s => ({ x: s.x - O, y: s.y - O }));
+  return Object.fromEntries(Object.entries(fn(world.inner, back)).map(([k, v]) => [k, Array.isArray(v) ? v.map(s => shiftSite(s, O, F, world.w)) : null]));
+}
+
 /** The save-less Spire choice of a world (what seed-only site draws keep clear of): a grown world's is its frame's, shifted. */
 export const freeSpires = world => framed(world, null, w => chooseSpires(w.seed, null, null, w.w, w.h));
 
