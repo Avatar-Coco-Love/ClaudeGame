@@ -8,7 +8,8 @@
 import { RINGS, T, CELL, KINDS } from './config.js';
 import { KNOT_COUNT, KNOT_SEAL, KNOT_GAP, KNOT_TRIES, KNOT_INSET, KNOT_NEAR, KNOT_ISLE, KNOT_PAY } from './config-2.js';
 import { seededStream, insideBorder } from './world.js';
-import { bolideTaken, bolideSites } from './bolide.js';
+import { bolideSites } from './bolide.js';
+import { seepTaken, seepSites } from './seep.js';
 import { temperTaken, temperSites } from './temper.js';
 import { SPIRE_HALF } from './spire.js';
 
@@ -22,15 +23,19 @@ function band(world, ring) {
   return [RINGS[ring].r0 + KNOT_INSET, r1 - KNOT_INSET];
 }
 
-/** What a knot keeps clear of: the bolides' list (vaults, Spires, gel pockets, chords, springs) + the bolides, Anomalies,
+/** One pass over the site chain a knot sits at the end of (audit 299 debt: Game drew seepTaken 3×, vents / lairs 3×):
+ *  seeps, bolides, temper veins (`tk`: their temperTaken, vents and lairs), knots. `anomalies`: as temperTaken's.
+ *  The knot keeps clear of the bolides' list (vaults, Spires, gel pockets, chords, springs) + the bolides, Anomalies,
  *  lairs and temper veins; `cells`: every cell those sites own (gel, chord, vault cells), never inside a knot's seal. */
-export function knotTaken(world, spires) {
-  const b = bolideTaken(world, spires), t = temperTaken(world, spires);
-  const taken = [...b.taken, ...bolideSites(world, b.taken, b.gel), ...t.taken, ...temperSites(world, spires, undefined, t)]; // D-364: t reused
-  const cells = new Set(b.gel);
+export function siteChain(world, spires, anomalies) {
+  const t = seepTaken(world, spires), seeps = seepSites(world, t.taken, t.gel), bt = [...t.taken, ...seeps];
+  const bolides = bolideSites(world, bt, t.gel), tk = temperTaken(world, spires, anomalies), tempers = temperSites(world, spires, undefined, tk); // D-364
+  const taken = [...bt, ...bolides, ...tk.taken, ...tempers], cells = new Set(t.gel);
   for (const s of taken) if (Array.isArray(s.cells)) for (const c of s.cells) cells.add(c);
-  return { taken, cells, spires: spires || [] };
+  const kt = { taken, cells, spires: spires || [] };
+  return { seeps, bolides, tempers, tk, kt, knots: knotSites(world, kt) };
 }
+export const knotTaken = (world, spires) => siteChain(world, spires).kt;
 
 /** Knot sites: [{ x, y, ring, key }], Veil first, then Deep; site k draws from its own stream 'knot:' + k (D-025). The
  *  (2·KNOT_SEAL + 1)² square round the centre is all natural rock / ore of the ring, no other site's cell. World as generated. */
@@ -63,7 +68,7 @@ export function knotSites(world, { taken, cells, spires }) {
 }
 
 /** A world's knot sites (a grown world's from its frame, shifted): what Game and the save upgrade both call. */
-export const knotSitesOf = (world, spires) => knotSites(world, knotTaken(world, spires));
+export const knotSitesOf = (world, spires) => siteChain(world, spires).knots;
 
 /** The seal square (the save upgrade skips a site with an explored / broken cell in it, D-023). */
 export const knotFootprint = (s, W) => { const o = []; for (let j = -KNOT_SEAL; j <= KNOT_SEAL; j++) for (let i = -KNOT_SEAL; i <= KNOT_SEAL; i++) o.push((s.y + j) * W + s.x + i); return o; };

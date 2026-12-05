@@ -31,8 +31,8 @@ export function ventSites(world, anomalies = []) {
   return out;
 }
 
-export function makeVents(world, anomalies) {
-  const sites = ventSites(world, anomalies), buckets = new Map();
+export function makeVents(world, anomalies, sites = ventSites(world, anomalies)) { // sites: Game's one pass (temperTaken's)
+  const buckets = new Map();
   sites.forEach((s, i) => {
     s.fired = -1; // the last flare (cycle number) that shoved the core: once per flare
     const k = Math.floor(s.y / CHUNK) * world.chunksW + Math.floor(s.x / CHUNK);

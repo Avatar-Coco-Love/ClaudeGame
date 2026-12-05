@@ -65,3 +65,11 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297); s
 - Workflow review (D-138): a decision that changes a plan (D-357: ship order) must grep the code that encoded the old
   plan; a label that guesses the future gets a check against the record (D-368). Too much: none seen.
 
+
+## Session 305 — Build: one site pass in Game (v1.22.246, D-369)
+- `siteChain` (`knot.js`) + `framedEach` (`grow.js`); `temperTaken` returns `lairs`; `makeVents` / `makeBosses` /
+  `makeTempers` take Game's lists. `seepTaken` once (was 3×), vents / lairs once (was 3×) for a new Game.
+- Observed: before / after dumps of 90 games (160, 256, grown) byte-identical, world cells included (the tempers, now drawn
+  before the gel / chord / seep / bolide stamps, match the old after-stamp draw in all 90; the check keeps it so).
+  Time (node, 30 seeds at 256): best round 17.8 → 16.0 ms; noisy (16–28 ms rounds), so modest.
+- New check D-369 in `knot.cjs` fails on the old code. No bugs found.

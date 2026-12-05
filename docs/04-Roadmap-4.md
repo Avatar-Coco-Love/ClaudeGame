@@ -65,4 +65,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 304** (sweep in-session: S-99b3 / b3b map mark, Guide and legend rows, `knotrun.mjs`; fixed: B-154 v1.22's
   Version history name, D-368). Audit 299's knot-toast watch carried once (close at 309); its site-draw dedupe goes to
   Build 305 (D-368). Open: none new.
+- Build 305 closed audit 299's site-draw dedupe (D-369: one `siteChain` pass, same sites, 17.8 → 16.0 ms in node).
 

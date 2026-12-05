@@ -50,10 +50,10 @@ export function lairSite(world, ring, anomalies = [], vents = []) {
 }
 
 /** Builds `game.bosses` (before a save is applied) and hooks the world's hit multiplier for boss cells. */
-export function makeBosses(game) {
+export function makeBosses(game, lairs) { // lairs: Game's one pass (temperTaken's), else drawn here
   const list = [];
   for (const ring of Object.keys(LAIR_D).map(Number).sort((a, b) => b - a)) { // the Crucible (S-60) stays boss 0
-    const s = lairSite(game.world, ring, game.anomaly.sites, game.vents.sites);
+    const s = lairs ? lairs.find(l => l.ring === ring) : lairSite(game.world, ring, game.anomaly.sites, game.vents.sites);
     if (s) list.push({ ...s, name: BOSS_NAMES[ring], down: false, lit: 0, phase: seededStream(game.world.seed, 'lair-flare-' + ring)() * VENT_PERIOD_S, fired: -1, told: -1, ember: BOSS_EMBER_S, awake: false, step: GYRE_STEP_S, swarmT: 0, touch: 0 });
   }
   game.bosses = { list, flares: 0, refunds: 0, burns: 0, embers: 0, steps: 0, rims: 0 };

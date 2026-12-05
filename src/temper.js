@@ -20,7 +20,7 @@ const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 export function temperTaken(world, spires, anomalies = anomalySites(world)) {
   const vents = ventSites(world, anomalies);
   const lairs = Object.keys(LAIR_D).map(Number).map(r => lairSite(world, r, anomalies, vents)).filter(Boolean);
-  return { taken: [...world.allVaults, ...(spires || []), ...anomalies, ...lairs], vents };
+  return { taken: [...world.allVaults, ...(spires || []), ...anomalies, ...lairs], vents, lairs };
 }
 
 /** Vein k at (x, y): 4–6 cells grown from the centre on its own stream, each generated ROCK / DENSE of the Kiln ring; [] if short. */
@@ -66,8 +66,8 @@ export const seenTempers = (sites, ex, br) => sites.map((s, i) => s.cells.some(c
 export const validTemperSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < TEMPER_COUNT) : [];
 
 /** Stamps every site not in `skip` as T.TEMPER (before a save's broken cells); hooks the hit rule and the break listener. */
-export function makeTempers(game, skip) {
-  const w = game.world, sites = temperSites(w, game.spires, game.anomaly.sites), at = new Map();
+export function makeTempers(game, skip, sites = temperSites(game.world, game.spires, game.anomaly.sites)) { // sites: Game's one pass
+  const w = game.world, at = new Map();
   sites.forEach((s, id) => {
     s.on = !skip.includes(id); s.paid = false;
     if (!s.on) return;
