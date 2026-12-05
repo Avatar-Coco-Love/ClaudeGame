@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.240 — 2026-12-05
+- A new world starts a touch faster: knot placement no longer works out the Kiln's sites twice.
+
 ## v1.21.239 — 2026-12-05
 - Knots: once you have cut half of a ring round a knot, each rock cell that still ties it shows a faint ivory square,
   so you can see exactly what is left to cut. The old islet outline (which rarely appeared) is gone.
@@ -106,23 +109,4 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - Settings → About → "Privacy" opens the privacy page: what stays on your device, what is sent (nothing unless you
   send feedback), no ads, no accounts. "Delete all game data" erases your world, settings and drafts here.
 
-## v1.21.215 — 2026-12-03
-- Version history no longer shows stray or doubled entries when you close and reopen it while it is still loading on a
-  slow connection.
-
-## v1.21.214 — 2026-12-03
-- Feedback: Settings → About → "Feedback" (or the new Feedback card at the end of the Guide). Pick a kind, say what
-  happened, and open a prefilled GitHub issue or copy the text. Game details (version, world, device, recent errors) are
-  included only if you leave the box ticked, and "Show" lets you read them first. Your draft waits for you.
-- Version history keeps its close button at the top while you scroll, and its headings say which milestone was done.
-
-## v1.21.213 — 2026-12-03
-- No change in play yet: a design pass on Version history. Next up, Feedback: and with it, the history's close
-  button stays at the top while you scroll, and its milestone headings say which milestone was done.
-
-## v1.21.212 — 2026-12-03
-- Settings has a new About row at the bottom with your version and a "Version history" button: every update, newest
-  first, grouped by milestone. Updates since you last looked carry a "New" tag; "Older versions" reaches back further.
-  On the smallest phones, Settings now scrolls to show this row.
-
-Older entries: `archive/changelog-*.md` (latest: `changelog-v1.21.208-v1.21.211.md`).
+Older entries: `archive/changelog-*.md` (latest: `changelog-v1.21.212-v1.21.215.md`).

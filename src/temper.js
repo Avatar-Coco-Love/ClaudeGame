@@ -40,11 +40,12 @@ function grow(world, x, y, rand) {
 }
 
 /** Temper sites: [{ x, y, cells }] (none without a Kiln). Site k tries on its own stream 'temper:' + k (D-025), so one
- *  site's tries never move another's. World as generated; a grown world's Kiln is its own (no framing: the old square has none). */
-export function temperSites(world, spires, anomalies) {
+ *  site's tries never move another's. World as generated; a grown world's Kiln is its own (no framing: the old square has none).
+ *  `tk`: this world's temperTaken when the caller has it already (knot.js, D-364: one vents / lairs draw, not two). */
+export function temperSites(world, spires, anomalies, tk) {
   if (world.profile.rings <= KILN_RING) return [];
   const W = world.w, c = W / 2, d0 = RINGS[KILN_RING].r0 + TEMPER_INSET, out = [];
-  const { taken, vents } = temperTaken(world, spires, anomalies);
+  const { taken, vents } = tk || temperTaken(world, spires, anomalies);
   for (let k = 0; k < TEMPER_COUNT; k++) {
     const rand = seededStream(world.seed, 'temper:' + k);
     for (let t = 0; t < TEMPER_TRIES; t++) {

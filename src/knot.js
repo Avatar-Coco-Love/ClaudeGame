@@ -26,7 +26,7 @@ function band(world, ring) {
  *  lairs and temper veins; `cells`: every cell those sites own (gel, chord, vault cells), never inside a knot's seal. */
 export function knotTaken(world, spires) {
   const b = bolideTaken(world, spires), t = temperTaken(world, spires);
-  const taken = [...b.taken, ...bolideSites(world, b.taken, b.gel), ...t.taken, ...temperSites(world, spires)];
+  const taken = [...b.taken, ...bolideSites(world, b.taken, b.gel), ...t.taken, ...temperSites(world, spires, undefined, t)]; // D-364: t reused
   const cells = new Set(b.gel);
   for (const s of taken) if (Array.isArray(s.cells)) for (const c of s.cells) cells.add(c);
   return { taken, cells, spires: spires || [] };

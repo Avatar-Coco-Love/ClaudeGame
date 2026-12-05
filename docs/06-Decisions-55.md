@@ -50,3 +50,12 @@ alternatives). D-360 on.
   of the last (a frame without one resets); several hits in one frame (arcs) count once.
 - Rejected: counting ties every frame (cost, and the free rule already defines "changed"); a timer on
   `world.hit` damage (a knot-only rule belongs in `knotview.js`); both rings' ties at once (paints two plans).
+
+## D-364 — Audit 299: knot sites reuse one temper draw; the new-Game watch acted on (Audit 299)
+- Design 297 measured new Game at 256 alone at 110 / 118 ms (4× throttle), past audit 264's 110 ms "dedupe the
+  repeated site draws" line. Node profile (8 seeds): `knotTaken` 3.4 ms, the largest site draw, because it ran
+  `temperTaken` (vents + lairs) twice (once itself, once inside `temperSites`). `temperSites` takes an optional `tk`;
+  `knotTaken` passes its own: 3.4 → 2.3 ms (bigworld alone: median 129 → 126 ms, noisy). Same sites (`knot.cjs`).
+- Rejected: a cache keyed on the world (cells change after the stamps; stale draws), one shared site pass in `Game`
+  (grown worlds draw on the frame world, Kiln on their own: a wider change for an audit). Left as debt in `04-…-4`.
+

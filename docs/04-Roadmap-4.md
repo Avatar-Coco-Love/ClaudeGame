@@ -56,3 +56,9 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 294** (sweep in-session: S-98b `history.js`, D-354 CSS, S-98c, layout gates; fixed: `hudzone.cjs` fold
   drift at 393×760 / 412×800, D-359). Audit 279's `main.js` watch closed (carried twice: 566 lines, toasts split
   out). Open: none new.
+- **Audit 299** (sweep in-session: S-99a…b2 `knot.js` / `knotview.js`, every cell writer vs the knot listener (Rift,
+  Geode, Weave, Burrower, Echo, Pulse, shatter), `knot.cjs` / `knotview.cjs`; fixed: `knotTaken` drew vents / lairs
+  twice, D-364). Open: Game still draws `seepTaken` 3× and vents / lairs 3× (seep, bolide, knot, tempers, vents, lairs;
+  dedupe if new Game at 256 alone passes 130 ms). Watch: two knots spent in one frame share one toast (`notify`
+  dedupes; `knots.last` is the second): needs a cell ≤ 4 from two knots; close at 309 if no play-test sees it. The
+  minimap still paints T.KNOT the D-360 blue while the edge is ivory (D-361): S-99b3 picks the map colour.
