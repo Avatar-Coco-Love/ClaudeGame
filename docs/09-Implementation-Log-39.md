@@ -1,18 +1,6 @@
 # 09 — Implementation Log, part 39
 
-Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). Newest last.
-
-## Session 298 — Build: S-99b2 tie marks and a quiet graze (v1.21.239, D-363; fixes B-152 / B-153)
-- `knotview.js`: `knotTies` (the still-solid cells of the more-cut d1 / d2 ring once ≥ `KNOT_TIE_SHARE` 0.5 of it is
-  open; woven counts open; cached on the site as `s.ties`, cleared by `knotBreak` within `KNOT_NEAR`) draws inset
-  ivory squares; the S-99b1 islet outline and `KNOT_LINE_MAX` are gone. `knotHit` takes dt: the tick and hint need
-  ≥ `KNOT_WARN_S` 0.08 s of straight hits (a frame without one resets; arcs hitting twice a frame count once).
-- `knotview.cjs`: ties (d1 3 / 4 of 8, woven, d2 8 of 16, unseen, freed), graze vs hold, and a real-beam d1 probe on
-  8 seeds (Drift + Surge, 2 frames past each break): 0 ticks, no hint, all freed. All three fail on v1.21.238 (the
-  probe ticked once on every seed); b1's tick / hint checks now hold the beam. Browser: a d2 moat cut to one tie
-  draws 1 tie mark.
-- Observed (1280×720 screenshot): the tie square reads on the Veil rock beside the knot's loop, distinct from the
-  cell edges. No new bugs.
+Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297); session 298 archived in audit 304 (`archive/2026-12-05-09-sessions-294-298.md`). Newest last.
 
 ## Session 299 — Audit: knot sweep, `knotTaken` dedupe, 09 + changelog archives (v1.21.240, D-364)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `knot.js`, `knotview.js`, the beam /
@@ -61,3 +49,19 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
   `knotmap.cjs` browser check reads the "Knot" row live, none shattered; fails on v1.21.243 (no row; proved by revert).
 - Observed (320×568 Large, screenshot): 22 kinds, 6 lines, "Old edge" alone on the 6th, clear of the close line. No bugs.
 - M28 ✅: VERSION minor + 1 (D-357). Next: Audit 304 (counter % 5 == 4).
+
+## Session 304 — Audit: B-154 v1.22's milestone name, 09 + changelog archives (v1.22.245, D-368)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-99b3 `knotview.js` map mark / minimap
+  ivory, `guide.js` Knot row, `maplegend.js` Knot row, `knotrun.mjs` / `surgebot.mjs` `size`, `gates.cjs`, `mapview.cjs`
+  fit rule, `historyparts.js`. Debt carried twice (D-144): none (audit 299's items carried once).
+- **B-154**: Version history titled v1.22 "M27 Store readiness"; M28 the Knot shipped it (D-357). Fixed (D-368) with a
+  `history.cjs` check (each minor names a ✅ roadmap milestone): fails on v1.22.244, passes now.
+- Watches: new Game at 256 in node 22.5 ms median / 64 ms max (9 seeds, unthrottled; no site draw added since 299);
+  two knots in one frame sharing a toast: not seen (close at 309). `knotrun` `ringStart` assumes one of 16 axes hits the
+  ring (true at 160 / 256; noted, not hit).
+- D-364…367 match the code (`knotTaken` tk, `KNOT_PAY`, ivory map mark, the 6-line fit). Archive: sessions 294–298 →
+  `archive/2026-12-05-09-sessions-294-298.md`; changelog v1.21.216–225 → `archive/changelog-v1.21.216-v1.21.225.md`
+  (the archive is the changelog's next part: Version history reads `HISTORY_PARTS`, not a `05-…-2`).
+- Workflow review (D-138): a decision that changes a plan (D-357: ship order) must grep the code that encoded the old
+  plan; a label that guesses the future gets a check against the record (D-368). Too much: none seen.
+
