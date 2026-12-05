@@ -11,7 +11,7 @@ Order (D-357, D-362): S-98c (part 7) → a → b1 → b2 → b3 → c (b2…c: `
 - ✅ **S-99b1** (v1.21.237, D-361) look (interlaced loop mark, ivory edge), the islet's faint outline at ≤ 18 cells, warn tick / chime / crack, toasts, hint.
 - ✅ **S-99b2** tie marks on the cells still tying a half-cut moat (replaces the outline, which never showed in play); a 1–2-frame graze no longer ticks or hints (D-362).
 - ✅ **S-99b3** (v1.21.241, D-365) map mark (ivory loop; minimap cell ivory), Guide row.
-- **S-99b3b** legend row "Knot" once Q-070 settles the 22nd kind's fit (Large 320: 6 lines; Design 302).
+- **S-99b3b** legend row "Knot" (Q-070 → D-367: Large text at 320 px may take 6 lines; spec `07-Build-Specs-42.md`). Build 303.
 - ✅ **S-99c** (v1.21.242, D-366) `knotrun` gate: d1 knot ÷ mine 1.23 / 1.04, Surge ÷ Drift 0.96, shatter 2.2 %, cut 4.6 s;
   `KNOT_PAY` cut to 2◆+1▲ / 3◆+2▲; d2 reported (0.6×). M28 ✅ with S-99b3b.
 - Cut (D-356): mirror cells, fault chains, a 4-connected island, an unbreakable knot, pay by islet size (Q-069),

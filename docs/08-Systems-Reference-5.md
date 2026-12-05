@@ -4,6 +4,6 @@ Continues `08-Systems-Reference-4.md` (part 4 reached the 8 KB cap at Build 296)
 system's line, or a later addition to a part-4 line, goes here.
 - Knot on the map (S-99b3, `knotview.js` `drawKnotMarks` / `knotMapMark`, D-365): a seen live knot draws the ivory loop
   at its cell on the minimap and big map (noted as kind `knot`); freed or shattered, none. The minimap paints a `T.KNOT`
-  cell in `KNOT_EDGE` (was the D-360 blue). Guide: a Knot row after Temper. No legend row yet (Q-070). Test `knotmap.cjs`.
+  cell in `KNOT_EDGE` (was the D-360 blue). Guide: a Knot row after Temper. No legend row yet (D-367: S-99b3b adds it). Test `knotmap.cjs`.
 - Knot gate (S-99c, `tools/knotrun.mjs`, D-366): mid build on a Veil / Deep Relay pad (both sizes), cuts seen knots
   as the probe; d1 worth bands, d2 reported; in smoke (`knot.cjs`). `KNOT_PAY` 2◆+1▲ Veil / 3◆+2▲ Deep.

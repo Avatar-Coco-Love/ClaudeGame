@@ -44,3 +44,12 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
   2◆+1▲ / 3◆+2▲: d1 1.23 / 1.04, Surge ÷ Drift 0.96, shatter 2.2 %. d2 0.59 / 0.69 (reported, D-366).
 - Bot bugs found and fixed in the tool, not the game: a pick / bank swing at the 30-cell edge (bank to empty, leave
   only past 1.5 × DETOUR), and a full-map ore search every frame once a ring's ore ran out (250 s a seed; now the run ends).
+
+## Session 302 — Design: Q-070 answered, S-99b3b specced, knots play-tested at the new pay (v1.21.243, D-367)
+- Legend measured (Playwright, pinned New World, 21–24 kinds × 320 / 360 / 375 / 390 portrait × both text sizes): 22
+  kinds take 6 lines only at 320 Large (50 px free, map side 294 unchanged); every other size ≤ 5 up to 24 kinds.
+  Gaps of 4 / 3 / 2 px save no line. Screenshot: the lone "Knot" 6th line reads as part of the block. Q-070 → D-367.
+- Knot play-test (1280×720 Veil, 390×844 Deep, v1.21.242): a moat cut to one tie draws one tie mark beside the loop;
+  the last cut frees it, pays 2◆+1▲ / 3◆+2▲ (`knots.last`), pickups burst at the cell. `knotview.cjs` 7 / 7. No bugs.
+- S-99b3b specced (`07-…-42`): the row, the fit rule ≤ (Large ∧ 320 ? 6 : 5) plus a 360×640 size, a knotmap row check.
+
