@@ -1,0 +1,27 @@
+# 06 — Decisions log, part 57
+
+Continues `06-Decisions-56.md` (part 56 at 6 KB after D-370; two Design 307 entries would pass 7.5 KB; same rules:
+supersede, never edit; list rejected alternatives). D-371 on.
+
+## D-371 — M29 is Leanings: a New Cycle's world leans one way, picked on the card (Design 307, `07-Build-Specs-43.md`)
+- Why now: M22…M28 each added a site kind (Geode, Chord, Seep, Bolide, Temper, Knot); a seventh kind lengthens the
+  list (pillar 4). Meanwhile every cycle is the same game on a new seed (D-062 left "a harder world per cycle" for
+  after 1.0). A leaning makes the next cycle differ using kinds that already close their loops: no new system kind.
+- Pillars: 2 (one table, both modes; Drift = Surge sites), 3 (the world is the toy: a cycle's world plays another way),
+  4 (one rule, ×2 of one family; nothing to learn twice), 5 (intent: the leaning picked; realized: the counts placed,
+  checked ≥ 15 / 16). Replaces: the identical fresh run of D-062 (it keeps "identity, not power": nothing carries).
+- Numbers start at: 4 leanings (Knotted, Resonant, Welling, Heavy: knots / chords / seeps / bolides × 2), two offered a
+  cycle from the next seed's `'lean'` stream, plus Plain. Probe (Design 307): one family × 2 fits (≥ 15.9 / 16);
+  all four at once does not (knots 14 / 16), so one family a world.
+- Rejected: a harder world per cycle (compounds; balance would chase it, D-062); one random leaning (no pick, so no
+  intent); stacking leanings across cycles (all four do not fit, and it compounds); Temper × 2 (Kiln and 256 only);
+  halving a family (fewer of a kind a player learned to like); new kinds per leaning (a longer list, the thing this
+  avoids); a leaning in cycle 0 (the Hearth teaches the base game); carried power of any kind (D-062).
+
+## D-372 — Order after Design 307; B-155 goes to Audit 309
+- Order: S-100a (Build 308) → S-100b → S-100c (M29 ✅, next minor by ship order, D-357). M27 e / f / g2 still wait on
+  Q-067 / Q-068 (D-355) and go next after M29's open slice when answered.
+- **B-155** (play-test, 1280×720 Drift, cargo full after ~40 s): the cargo-full toast "Cargo full — return to the Nexus"
+  and the bottom hint "Cargo full — follow the arrow back to the Nexus" show at once, saying one thing twice
+  (`main.js` 153 / 223). Audit 309 (counter % 5 == 4) fixes it with a check: one of the two, not both.
+- Rejected: a separate patch PR now (a design PR carries no gameplay code); folding it into S-100a (unrelated diff).

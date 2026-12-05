@@ -66,4 +66,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   Version history name, D-368). Audit 299's knot-toast watch carried once (close at 309); its site-draw dedupe goes to
   Build 305 (D-368). Open: none new.
 - Build 305 closed audit 299's site-draw dedupe (D-369: one `siteChain` pass, same sites, 17.8 → 16.0 ms in node).
-
+- **B-155** (Design 307 play-test, D-372): cargo-full toast and bottom hint say the same thing at once (`main.js` 153 /
+  223). Audit 309 fixes it with a check (one message, not two).

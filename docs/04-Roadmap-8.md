@@ -16,3 +16,11 @@ Order (D-357, D-362): S-98c (part 7) → a → b1 → b2 → b3 → c (b2…c: `
   `KNOT_PAY` cut to 2◆+1▲ / 3◆+2▲; d2 reported (0.6×).
 - Cut (D-356): mirror cells, fault chains, a 4-connected island, an unbreakable knot, pay by islet size (Q-069),
   Shoal / Kiln knots, an Echo moat order.
+
+## M29 — Leanings: a New Cycle's world leans one way, picked on the card (D-371, `07-Build-Specs-43.md`) → next minor (D-357)
+Order (D-372): a → b → c. Cycle 0 never leans; nothing carries but the pick's world (D-062).
+- **S-100a** the pick (two seeded leanings + Plain on the New Cycle card, `leanui.js`), one family × 2 via `siteCount`
+  (`lean.js`), per-game site maxima, save (`lean`, format + 1). `lean.cjs`.
+- **S-100b** reads: start toast, legend header "Leaning: …", Nexus line, Guide card, family glyphs on the chooser.
+- **S-100c** `leanrun` gate: each family's own worth band holds doubled, Surge ÷ Drift 0.9…1.1, `new Game` ≤ +15 %. M29 ✅.
+- Cut (D-371): harder cycles, a random leaning, stacking, Temper × 2, halving a family, new kinds per leaning.

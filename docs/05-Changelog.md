@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.22.248 — 2026-12-05
+- Planned the next milestone, Leanings: from your second cycle on, a New Cycle lets you pick which way the next world
+  leans (twice the knots, chords, springs or bolides), or keep it plain. Nothing changes in play yet.
+
 ## v1.22.247 — 2026-12-05
 - Behind the scenes: the code that lays out a new world moved into its own file. Nothing changes in play; every
   world is set up exactly as before.
