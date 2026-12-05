@@ -38,3 +38,12 @@ export const TEMPER_COLD_HOLD = 0.4;
 // S-96b (D-325): Feedback opens a prefilled GitHub issue (no backend). The URL stays ≤ FEEDBACK_URL_MAX chars; the text
 // box holds FEEDBACK_TEXT_MAX. FEEDBACK_EMAIL '' hides the Email button until Q-068 names an address.
 export const FEEDBACK_REPO = 'avatar-coco-love/ClaudeGame', FEEDBACK_URL_MAX = 7000, FEEDBACK_TEXT_MAX = 2000, FEEDBACK_EMAIL = '';
+// S-99a Knots (M28, D-356, knot.js): KNOT_COUNT a ring on every size ('knot:' + k a site, chosen after the tempers), centre
+// ≥ KNOT_INSET cells inside the ring band, every cell within KNOT_SEAL (Chebyshev: a 5×5) generated rock / ore, ≥ KNOT_GAP
+// from every vault, Spire, Anomaly, lair, gel pocket, chord, spring, bolide, temper vein and each other (KNOT_TRIES a site).
+// T.KNOT hp KNOT_HP, not ring-scaled: broken, it shatters (no pay). After a break within KNOT_NEAR (Chebyshev) of a live
+// knot, its 8-connected solid region (not open, not woven) ≤ KNOT_ISLE cells frees it: KNOT_PAY at its cell.
+export const KNOT_COUNT = { veil: 4, deep: 4 }, KNOT_SEAL = 2, KNOT_GAP = 8, KNOT_TRIES = 1000, KNOT_INSET = 3;
+export const KNOT_HP = 6, KNOT_NEAR = 4, KNOT_ISLE = 9, KNOT_PAY = { veil: { shard: 8, prism: 1 }, deep: { shard: 10, prism: 2 } };
+// The cell's look until S-99b1 adds its mark (colours.cjs checks KNOT_EDGE there).
+export const KNOT_FILL = '#10182e', KNOT_EDGE = '#7fb8ff';

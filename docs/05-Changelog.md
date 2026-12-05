@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.236 — 2026-12-05
+- New in the Veil and the Deep: knots, 4 in each ring, sealed in rock. Carve a ring round one until it stands alone
+  (or with at most 8 rock cells round it) and it pays shards and prisms; beam the knot itself and it shatters for
+  nothing. Its own look, sound and map mark come next.
+
 ## v1.21.235 — 2026-12-05
 - Behind the scenes (no change on screen): a health check; the toast code moved to its own file, and the HUD layout
   test now also covers a 393×760 phone.

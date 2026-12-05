@@ -11,10 +11,11 @@ import { chordSites, seenChords } from './chord.js';
 import { seepTaken, seepSites, seenSeeps } from './seep.js';
 import { bolideTaken, bolideSites, seenBolides } from './bolide.js';
 import { temperSites, seenTempers } from './temper.js';
+import { knotSitesOf, seenKnots } from './knot.js';
 import { framed } from './grow.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 38;
+export const SAVE_FORMAT = 39;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -55,6 +56,7 @@ export const STEPS = [
   s => ({ ...s, frame: 0 }), // 35 -> 36: S-93a Grow (D-302): no world so far was grown
   s => ({ ...s, bolideSkip: seenBolideSites(s), bolides: [] }), // 36 -> 37: S-92a bolides never stamp where this save has looked (D-023); the rest rest at their centres
   s => ({ ...s, temperSkip: seenTemperSites(s), tempers: [] }), // 37 -> 38: S-94a temper veins never stamp where this save has looked (D-023); the rest whole
+  s => ({ ...s, knotSkip: seenKnotSites(s), knots: [] }), // 38 -> 39: S-99a knots never stamp where this save has looked (D-023); the rest live
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
@@ -117,6 +119,17 @@ function seenTemperSites(s) {
     const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
     const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W, s.frame || 0);
     return seenTempers(temperSites(world, spires), unpackBits(s.explored, n), unpackBits(s.broken, n));
+  } catch { return []; }
+}
+
+// S-99a: knot sites (the world as generated, a grown world's framed, the save's Spires) whose 5×5 has an explored / broken cell.
+function seenKnotSites(s) {
+  try {
+    const W = s.size, n = W * W;
+    if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
+    const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
+    const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W, s.frame || 0);
+    return seenKnots(framed(world, spires, knotSitesOf), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
   } catch { return []; }
 }
 
