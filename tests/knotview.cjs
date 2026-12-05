@@ -106,7 +106,7 @@ async function nodeChecks(check) {
     beam(g2, s2, 2400);
     const shat = knotToast(g2.knots.last);
     check('S-99b1 knotview: toasts "Knot freed +8 ◆ +1 ▲" (the deposit chime) and "Knot shattered" (a dull crack)',
-      freed === `Knot freed +${KNOT_PAY.veil.shard} ◆ +${KNOT_PAY.veil.prism} ▲` && freed === 'Knot freed +8 ◆ +1 ▲' && chime === 2 && !n.knotCrack
+      freed === `Knot freed +${KNOT_PAY.veil.shard} ◆ +${KNOT_PAY.veil.prism} ▲` && freed === 'Knot freed +2 ◆ +1 ▲' && chime === 2 && !n.knotCrack
         && s2.state === SHATTERED && shat === 'Knot shattered' && n2.knotCrack === 1 && !n2.depositDone, J({ freed, chime, shat, n2 }));
   }
   // The hint: no hit on an unseen knot; the first hit on a seen one shows it KNOT_HINT_S; a later hit does not again.

@@ -65,10 +65,11 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
 }
 
 // S-87d: route 'hook' hands each step to `brain(api)` (drive / tick / setGoal / bankRun; the Surge retreat stays the bot's).
+// S-99c: `size` (world cells a side, default the new-world size) lets knotrun cover 160 and 256.
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', knot = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null }) {
-  const g = new Game({ seed, mode, audio }), w = g.world, W = w.w;
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', knot = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined }) {
+  const g = new Game({ seed, mode, audio, size }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
   if (rift !== 'on') g.rift.force = 'off'; // S-57a (D-156): rifts only when asked (eventrun), so older gates keep their numbers

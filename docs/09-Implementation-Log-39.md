@@ -36,3 +36,11 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
 - Measured the legend first: 22 kinds take Large text to 6 lines at 320×568 (normal 5; 360+ Large 5); tighter gaps do
   not help. The ≤ 5 check stays; the "Knot" row is split off to Q-070 (Design 302) and S-99b3b.
 - Observed (390×844 big map screenshot): the ivory loop reads beside the Nexus, distinct from the ore pixels. No bugs.
+
+## Session 301 — Build: S-99c `knotrun` gate, knot pay cut (v1.21.242, D-366)
+- New `tools/knotrun.mjs` (Veil / Deep pad × 160 / 256 by seed; d1 and d2 plans), in smoke via `gates.cjs`; checks in
+  `knot.cjs` (verdict, ring walk, both gate lines). `runBot` takes `size`. Guide / toast tests follow the new pay.
+- Observed: at the old pay d1 knots ran 1.6–1.9× the ring's mine (cuts ~4.6 s, the moat ore alone ~0.75×). Pay cut to
+  2◆+1▲ / 3◆+2▲: d1 1.23 / 1.04, Surge ÷ Drift 0.96, shatter 2.2 %. d2 0.59 / 0.69 (reported, D-366).
+- Bot bugs found and fixed in the tool, not the game: a pick / bank swing at the 30-cell edge (bank to empty, leave
+  only past 1.5 × DETOUR), and a full-map ore search every frame once a ring's ore ran out (250 s a seed; now the run ends).
