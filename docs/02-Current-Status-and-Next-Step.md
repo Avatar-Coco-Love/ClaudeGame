@@ -1,6 +1,6 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-05_ · **Session counter: 294** · **Version: v1.21.235**
+_Last updated: 2026-12-05_ · **Session counter: 295** · **Version: v1.21.236**
 **Scope (D-119, `01`):** M1–M26 ✅ (v1.0 = M5 … v1.19 = M24 Seep, v1.20 = M25 Bolide, v1.21 = M26 Temper; milestones in `04`). Balance: S-86 (D-269). M21–M25: D-271…313. Grow: S-93a / b ✅ (D-304…307). M25 ✅ (D-300…313), M26 ✅ (D-312…328). M27 Store (owner, D-322…327, `07-…-37/38`, owner steps `11`). M28 Knot (D-356, `07-…-41`, `04-Roadmap-8`).
 
 ## What's real right now
@@ -9,14 +9,14 @@ _Last updated: 2026-12-05_ · **Session counter: 294** · **Version: v1.21.235**
   Chords, Bolides, Temper veins …), Ending + New Cycle, Settings / Guide / Version history / Feedback.
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md`** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
-- Save: format 38 (`tempers`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 54 from D-351; last D-359, near 8 KB: next starts part 55), `03` (Q-xxx), `09` (tail `09-…-38`). "continue": `10` (D-136).
-- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a…c built (D-346, `07-…-39`, HUD buttons; c: D-350); S-98a…c built (D-351, D-358, `07-…-40`); S-99a…c specced (M28, D-356, `07-…-41`) (d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345), B-150 fixed (D-349), B-151 fixed (D-353) (exceptions: `08-…-4`). No file > 600 lines.
+- Save: format 39 (`knots`, `knotSkip`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
+- History: `05`, `06` (part 55 from D-360; last D-360), `03` (Q-xxx), `09` (tail `09-…-38`). "continue": `10` (D-136).
+- Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a…c built (D-346, `07-…-39`, HUD buttons; c: D-350); S-98a…c built (D-351, D-358, `07-…-40`); S-99a built (D-360), S-99b1…c specced (M28, D-356, `07-…-41`) (d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345), B-150 fixed (D-349), B-151 fixed (D-353) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
 - `node tests/smoke.cjs`: all passing, ~500 s+ (gates beside it, TIME lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
-- Audit 284: B-149 fixed (D-348); Build 285: S-97b, B-150 (D-349); Build 286: S-97c desktop HUD (D-350); Design 287: HUD play-test passed, S-98a…c (D-351/352); Build 288: S-98a (D-352); Audit 289: B-151 (D-353), 09 archive; Build 290: owner ask, ♪ ≡ beside the map on portrait phones (D-354); Build 291: S-98b; owner lifts the gameplay hold (D-355); Design 292: M28 the Knot planned (play-test: a 1-cell moat drives round, D-356/357); Build 293: S-98c desktop ✦ strip inline (D-358); Audit 294: toasts → `toast.js`, `hudzone.cjs` fold drift (D-359). Debt: `04-Roadmap-4.md`.
+- Audit 284: B-149 fixed (D-348); Build 285: S-97b, B-150 (D-349); Build 286: S-97c desktop HUD (D-350); Design 287: HUD play-test passed, S-98a…c (D-351/352); Build 288: S-98a (D-352); Audit 289: B-151 (D-353), 09 archive; Build 290: owner ask, ♪ ≡ beside the map on portrait phones (D-354); Build 291: S-98b; owner lifts the gameplay hold (D-355); Design 292: M28 the Knot planned (play-test: a 1-cell moat drives round, D-356/357); Build 293: S-98c desktop ✦ strip inline (D-358); Audit 294: toasts → `toast.js`, `hudzone.cjs` fold drift (D-359); Build 295: S-99a knots (`knot.js`, D-360). Debt: `04-Roadmap-4.md`.
 
 ## Next step (one thing)
-Build 295: M28's S-99a (`07-Build-Specs-41.md`, order D-357).
+Build 296: M28's S-99b1, the knot's look / outline / sound / toasts / hint (`07-Build-Specs-41.md`; events `knot-freed` / `knot-shattered`, `knots.last`, stand-in KNOT_EDGE: D-360).

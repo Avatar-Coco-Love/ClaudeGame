@@ -48,3 +48,11 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286); s
 - D-353…358 match the code. Archive: sessions 284–288 → `archive/2026-12-05-09-sessions-284-288.md`.
 - Workflow review (D-138): a gate that guesses a breakpoint drifts from the CSS; tie it to the same numbers (D-359).
   Too much: none seen; too little: realistic browser viewports (with toolbars) in layout gates.
+
+## Session 295 — Build: S-99a knots: sites, the island rule, pay, shatter, save (v1.21.236, D-360)
+- New `knot.js` (sites, flood, free / shatter, save, `clearKnots`), `T.KNOT` 19, save format 39 (`knots`,
+  `knotSkip`, 38 → 39 skips a site with an explored / broken cell in its 5×5). `game.js` 583 → 585 lines.
+- `knot.cjs` (6 checks, ~3 s): placement 64 seeds × 160 / 256 (4 + 4 every seed; a whole game at seed 4242 builds in 34 / 55 ms), the
+  ring rules (d1 frees on the 8th cell, d2 frees, 7 of 8 holds, a corner-only join holds, woven open), the real beam
+  shatters the knot in ~6 s at the start build, no pay; Drift = Surge; save round trip, old save, grown world.
+- Observed: a knot is a plain blue-edged cell for now (b1 gives it its mark). No bugs found.

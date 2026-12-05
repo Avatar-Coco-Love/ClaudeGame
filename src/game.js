@@ -39,6 +39,7 @@ import { seepTaken, seepSites, makeSeeps, loadSeeps, saveSeeps, updateSeeps, see
 import { makeRipples, updateRipples, resetRipples } from './ripple.js';
 import { framed } from './grow.js';
 import { makeTempers, loadTempers, saveTempers, validTemperSkip } from './temper.js';
+import { knotSitesOf, makeKnots, loadKnots, saveKnots, validKnotSkip } from './knot.js';
 import { bolideTaken, bolideSites, makeBolides, loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide, validBolideSkip } from './bolide.js';
 import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
 
@@ -66,6 +67,7 @@ export class Game {
     this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
     this.seepSkip = validSeepSkip(save && save.seepSkip); this.seepAt = framed(this.world, this.spires, (w, sp) => { const t = seepTaken(w, sp); return seepSites(w, t.taken, t.gel); }); // S-91a: on the world as generated
     this.bolideAt = framed(this.world, this.spires, (w, sp) => { const t = bolideTaken(w, sp); return bolideSites(w, t.taken, t.gel); }); // S-92a: likewise, after the Seeps
+    this.knotAt = framed(this.world, this.spires, knotSitesOf); // S-99a: likewise (clear of every site above and the tempers)
     this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
     this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
     this.seeps = makeSeeps(this, this.seepAt, this.seepSkip); delete this.seepAt; // S-91a: stamped after the chords, before the Spire stamp
@@ -74,6 +76,7 @@ export class Game {
     makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
     makeBosses(this); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
     this.temperSkip = validTemperSkip(save && save.temperSkip); makeTempers(this, this.temperSkip); // S-94a: Kiln veins, after the lairs (wraps hitMul)
+    this.knotSkip = validKnotSkip(save && save.knotSkip); makeKnots(this, this.knotAt, this.knotSkip); delete this.knotAt; // S-99a: Veil / Deep knots, sites chosen above
     this.buffs = [];       // S-35: active Anomaly buff ids (saved); they end at the next deposit that banks ≥ 1 item
     stampSpires(this.world, this.spires);
     this.spireLights = this.spires.filter(s => s.lit).map(spireLight); // S-28: the Renderer's lightSets[2]
@@ -137,7 +140,7 @@ export class Game {
     this.weather = makeWeather(seed); // S-33: schedule from seed + stats.time (weather.js); only `cancel` is saved (B-081)
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
-    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
+    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); loadKnots(this, save.knots); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
     stampBosses(this, save && save.bosses, !!save); // S-60a: every plate restored; a lair new to an old save refunds what is in it
     this.player.integrity = this.stat('hull');
     if (save && save.integrity != null) this.player.integrity = Math.min(save.integrity, this.stat('hull'));
@@ -529,7 +532,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, frame: this.world.frame, mode: this.mode, // S-93a frame: 0, or 160 when grown
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29
