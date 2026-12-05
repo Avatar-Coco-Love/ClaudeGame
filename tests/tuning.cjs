@@ -24,9 +24,10 @@ function literals(src) {
 }
 
 function run() {
-  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'game.js'), 'utf8');
+  // build 306: Game's world / site setup moved to worldsetup.js, so it is held to the same rule
+  const src = ['game.js', 'worldsetup.js'].map(f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8')).join('\n');
   const stray = [...new Set(literals(src).filter(n => !ALLOWED.has(n)))];
-  return [{ name: 'game.js has no bare tuning numbers (they live in config.js; audit 44)', ok: stray.length === 0,
+  return [{ name: 'game.js + worldsetup.js have no bare tuning numbers (they live in config.js; audit 44)', ok: stray.length === 0,
     detail: stray.length ? `not in config.js: ${stray.join(', ')}` : '' }];
 }
 

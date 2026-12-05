@@ -3,7 +3,7 @@
 import { WORLD_SIZE_NEW, CELL, NEXUS_RADIUS, NEXUS_HEAL, GLITCH_FIRST_SPAWN_S, HITSTOP_S, HITSTOP_GAP_S, PICKUP_CAP, CORE_RING_S, NEXUS_FLASH_S, MATERIAL, RINGS, UPGRADES, NEXUS_UPGRADES, matrixCost, T, VAULT_LOOT, KINDS, emptyKinds, RESOURCE, BEAM_MODES, BEACON_STOCK, RELAY_STOCK, HEATSINK_STOCK, WARD_STOCK, DECOY_STOCK, GEODE_STOCK, RELAY_STREAK_PX,
   PLAYER_ACCEL, PLAYER_R, PARTICLE_CAP, CORE_REVEAL, SPAWN_OFFSET, ATTRACT_PULL, PICKUP_SETTLE_S, DEPOSIT_TICK_S, HURT_INVULN_S, HURT_KNOCKBACK,
   RESPAWN_INVULN_S, RESPAWN_CLEAR_PX, NEXUS_HUES, LIGHT_RADIUS, GEL_ACCEL, GEL_SPEED, GEL_BEAM, GEL_LIGHT, GEL_PICKUP } from './config.js';
-import { World, packBits, unpackBits, seededStream } from './world.js';
+import { packBits, unpackBits, seededStream } from './world.js';
 import { SAVE_FORMAT } from './save.js';
 import { tryScan, updateScan, emptyScan } from './research.js';
 import { updateEcho, cycleEchoOrder, validOrder } from './echo.js';
@@ -21,9 +21,9 @@ import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
 import { shatter } from './shatter.js';
-import { makeVents, updateVents } from './vent.js';
-import { makeLocks, updateLocks } from './lock.js';
-import { makeBosses, stampBosses, updateBosses, healBosses } from './boss.js';
+import { updateVents } from './vent.js';
+import { updateLocks } from './lock.js';
+import { stampBosses, updateBosses, healBosses } from './boss.js';
 import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft.js';
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
@@ -32,16 +32,16 @@ import { loadGeodes, updateGeodes, saveGeodes, recrust, armGeodes } from './geod
 import { emptyWeave, castWeave, updateWeave, wovenBroken } from './weave.js';
 import { chartOn } from './chart.js';
 import { checkFeats, featsDone, FEAT_EVENTS } from './feats.js';
-import { makeAnomalies, loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
-import { makeGel, updateGel, gelAt, validGelSkip, loadBeads, saveBeads } from './gel.js';
-import { makeChords, updateChords, settleChords, saveChords, validChordSkip } from './chord.js';
-import { makeSeeps, loadSeeps, saveSeeps, updateSeeps, seepBonus, validSeepSkip } from './seep.js';
-import { makeRipples, updateRipples, resetRipples } from './ripple.js';
-import { framedEach } from './grow.js';
-import { temperTaken, temperSites, makeTempers, loadTempers, saveTempers, validTemperSkip } from './temper.js';
-import { siteChain, makeKnots, loadKnots, saveKnots, validKnotSkip } from './knot.js';
-import { makeBolides, loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide, validBolideSkip } from './bolide.js';
-import { spireHere, chooseSpires, loadSpires, stampSpires, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim, spireLight } from './spire.js';
+import { loadAnomalies, updateAnomalies, endBuffs, buffMul } from './anomaly.js';
+import { updateGel, gelAt, loadBeads, saveBeads } from './gel.js';
+import { updateChords, settleChords, saveChords } from './chord.js';
+import { loadSeeps, saveSeeps, updateSeeps, seepBonus } from './seep.js';
+import { updateRipples, resetRipples } from './ripple.js';
+import { loadTempers, saveTempers } from './temper.js';
+import { loadKnots, saveKnots } from './knot.js';
+import { loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide } from './bolide.js';
+import { spireHere, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim } from './spire.js';
+import { setupWorld } from './worldsetup.js';
 
 
 /** S-29 records from a save or a carried cycle: an object with `best` only if a finite number ≥ 0, `cycles` only if an
@@ -59,29 +59,7 @@ export class Game {
   constructor({ seed, mode, save, audio, settings = null, size = WORLD_SIZE_NEW }) {
     this.audio = audio;
     this.mode = mode;
-    const skip = save && Array.isArray(save.vaultSkip) ? save.vaultSkip : []; // B-037: a save is never trusted to be well-formed
-    this.world = new World(seed, skip, save && save.size ? save.size : size, save && save.frame); // S-93a: a grown world's frame
-    const W = this.world.w;
-    // S-19 (D-049): the saved Spires, or chosen now from the seed (+ what an old/malformed save has seen, D-024).
-    this.spires = (save && loadSpires(save.spires, W, W)) || chooseSpires(seed, save && save.explored, save && save.broken, W, W);
-    this.anomaly = makeAnomalies(this.world, this.spires); // S-35: sites from the generated terrain, before the stamp (seed-only)
-    // S-91a / S-92a / S-99a: seeps, bolides, knots on the world as generated, one pass (audit 299 debt); a grown world's
-    // from its frame, its own Kiln (tempers, vents, lairs) drawn here: the frame has none.
-    const chain = framedEach(this.world, this.spires, (w, sp) => siteChain(w, sp, w === this.world ? this.anomaly.sites : undefined));
-    const tk = chain.tk || temperTaken(this.world, this.spires, this.anomaly.sites), temperAt = chain.tk ? chain.tempers : temperSites(this.world, this.spires, undefined, tk);
-    this.seepSkip = validSeepSkip(save && save.seepSkip);
-    this.gelSkip = validGelSkip(save && save.gelSkip); this.gel = makeGel(this, this.gelSkip); this.gel.ripples = makeRipples(this); // S-87a, S-87c: Deep pockets carved open before the Spire stamp
-    this.chordSkip = validChordSkip(save && save.chordSkip); this.chords = makeChords(this, this.chordSkip, save && save.chords); // S-89a: after the gel, before the Spire stamp
-    this.seeps = makeSeeps(this, chain.seeps, this.seepSkip); // S-91a: stamped after the chords, before the Spire stamp
-    this.bolideSkip = validBolideSkip(save && save.bolideSkip); this.bolides = makeBolides(this, chain.bolides, this.bolideSkip); // S-92a: stamped open after the Seeps
-    this.vents = makeVents(this.world, this.anomaly.sites, tk.vents); // S-48b: Kiln flare vents (seed-only, never saved)
-    makeLocks(this); // S-58: Kiln outer vaults are Flare Locks (seed-only, never saved; hooks world.hitMul)
-    makeBosses(this, tk.lairs); // S-60a: seed-only boss lairs (drawn last); stamped below, after a save's broken cells
-    this.temperSkip = validTemperSkip(save && save.temperSkip); makeTempers(this, this.temperSkip, temperAt); // S-94a: Kiln veins, after the lairs (wraps hitMul)
-    this.knotSkip = validKnotSkip(save && save.knotSkip); makeKnots(this, chain.knots, this.knotSkip); // S-99a: Veil / Deep knots, sites chosen above
-    this.buffs = [];       // S-35: active Anomaly buff ids (saved); they end at the next deposit that banks ≥ 1 item
-    stampSpires(this.world, this.spires);
-    this.spireLights = this.spires.filter(s => s.lit).map(spireLight); // S-28: the Renderer's lightSets[2]
+    const skip = setupWorld(this, seed, save, size); // the vault skip list; World + every seeded site, then the Spire stamp (worldsetup.js)
     this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge } } })
     this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; // S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
     this.wake = null; this.wakeBlock = null; // S-23: the running Wake (never saved) / the Spire a failed one waits to be left

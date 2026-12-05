@@ -73,3 +73,9 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297); s
   before the gel / chord / seep / bolide stamps, match the old after-stamp draw in all 90; the check keeps it so).
   Time (node, 30 seeds at 256): best round 17.8 → 16.0 ms; noisy (16–28 ms rounds), so modest.
 - New check D-369 in `knot.cjs` fails on the old code. No bugs found.
+
+## Session 306 — Build: world / site setup out of game.js (v1.22.247, D-370)
+- New `src/worldsetup.js` `setupWorld`: the constructor's World, Spires, Anomaly, gel / chords / Seeps / Bolides, Kiln
+  vents / locks / lairs / tempers, knots, Spire stamp, moved word for word; 26 imports left `game.js` (587 → 565 lines).
+- Observed: first run threw `skip is not defined` (Game keeps `vaultSkip` from the moved local), now returned. Source checks
+  (`knot.cjs` D-369, `tuning.cjs`) widened to both files. No behaviour change; no bugs found.
