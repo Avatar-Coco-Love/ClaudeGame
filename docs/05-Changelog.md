@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.235 — 2026-12-05
+- Behind the scenes (no change on screen): a health check; the toast code moved to its own file, and the HUD layout
+  test now also covers a 393×760 phone.
+
 ## v1.21.234 — 2026-12-05
 - Desktop: with more than one kind of placeable carried, the dim strip of the others now sits beside the count on the
   ✦ button instead of under it, so the count no longer overlaps it (also with Large text).

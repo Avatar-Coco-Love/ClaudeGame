@@ -53,3 +53,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   (❖ to 308 > 300): S-97b takes ≤ 640-tall tablets. 5-digit banks at 320 portrait overlap the map (no world holds that).
 - **Audit 289** (sweep in-session: S-98a `sawKeys`, `keysui.js`, `keys.cjs`; fixed: B-151 a first key with Settings
   open left the Keys row hidden, D-353). Audit 279's `main.js` watch carried (593 lines; D-351). Open: none new.
+- **Audit 294** (sweep in-session: S-98b `history.js`, D-354 CSS, S-98c, layout gates; fixed: `hudzone.cjs` fold
+  drift at 393×760 / 412×800, D-359). Audit 279's `main.js` watch closed (carried twice: 566 lines, toasts split
+  out). Open: none new.
