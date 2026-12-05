@@ -46,14 +46,6 @@ as a lone square in a square moat: clear geometry, but plain rock, so the knot n
 - Checks (`knotview.cjs`): the mark draws only seen; the outline at ≤ 18 cells, none at 19; tick rate; toasts; hint.
   One screenshot 1280×720 of a half-cut moat.
 
-## S-99b2 — Knot on the map and in the Guide
-- `maplegend.js`: `GLYPH.knot` (reuse `knotMark`), `LEGEND` gains `['knot', 'Knot']` after Temper (22 kinds). Measure
-  first: portrait ≤ 5 lines in both text sizes (D-329); if 22 breaks it, the legend's fit rule decides (no rename).
-- A seen live knot marks the map at its cell; freed or shattered, none. Guide card (World group): the island rule in
-  one line. Checks: `knotmap.cjs` (mark seen only, gone once spent, legend row), `mapview.cjs` fit, `guide.cjs`.
-
-## S-99c — `knotrun` gate; M28 ✅
-- Bot (mid build, both sizes): route to a knot, carve the distance-1 ring, each moat cell aimed along a ray that hits
-  it before the knot (else from the far side); then the distance-2 variant. Bands at 32 seeds (90 % interval meets the
-  band): knot worth a minute ÷ the ring's mine route 0.8–1.5; Surge ÷ Drift 0.8–1.25; the bot's shatter rate ≤ 10 %;
-  median time a knot ≤ 20 s. Tune order: `KNOT_PAY`, then `KNOT_HP`. Then M28 ✅, VERSION minor + 1 (D-357).
+## S-99b2 / S-99c — superseded
+Design 297 (D-362) refined them in `07-Build-Specs-42.md`: S-99b2 is now the tie read and a quiet graze, the map and
+Guide slice is S-99b3, S-99c gains the probe's numbers.

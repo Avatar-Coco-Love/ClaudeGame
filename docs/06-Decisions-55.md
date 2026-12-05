@@ -32,3 +32,14 @@ alternatives). D-360 on.
 - Tick rate kept in `knotview.js` on `stats.time` (testable in node), the audio throttle as a second guard. The hint:
   once a session, KNOT_HINT_S 5 s after the first hit on a seen knot. Free: `depositDone(2)`; shatter: `knotCrack()`.
 - Rejected: a terrain-chunk glyph (paints unseen knots); re-flooding every frame (cost); a toast per tick (noise).
+
+## D-362 — Knot read refined after play: tie marks replace the islet outline; a graze stays quiet (Design 297)
+- Play-test: the S-99b1 outline (region ≤ 18 cells) drew 0 edges in 4 / 4 part-cut moats: a standing ring cell joins
+  the knot to all the rock, so it shows only in open caves. Every correct d1 cut (probe 128 / 128) grazed the knot for
+  1–2 frames, ticking 3–7 times and raising the "don't hit it" hint.
+- S-99b2 becomes: tie marks on the still-solid cells of the more-cut ring (d1 or d2) once ≥ half of it is open; the
+  region outline is cut; tick and hint need ≥ KNOT_WARN_S 0.08 s of straight hits. Map / Guide moves to S-99b3. S-99c
+  counts the moat's own ore in knot worth and takes the probe's cut times (`07-Build-Specs-42.md`).
+- Rejected: raising KNOT_LINE_MAX (any standing cell still joins the world: no size works); outlining the 3×3 / 5×5
+  ring always (paints the plan before the player chose one); a knot-damage threshold for the tick (grazes repeat:
+  3–7 per cut, so a sum would still fire); widening KNOT_HP (the graze is harmless; the noise was the problem).
