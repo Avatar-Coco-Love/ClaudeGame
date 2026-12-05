@@ -87,7 +87,7 @@ async function legendChecks(browser, url, check, errors, shot) {
   check('S-76 legend: lists exactly the kinds drawn (Nexus, no Beacon); a Beacon placed adds "Beacon"; hidden while the map is closed',
     same(a) && a.shown.includes('nexus') && !a.shown.includes('beacon') && same(b) && b.shown.includes('beacon') && closed, JSON.stringify({ a, b, closed }));
   const fit = [];
-  for (const [w, h] of [[320, 568], [568, 320]]) for (const large of [false, true]) {
+  for (const [w, h] of [[320, 568], [360, 640], [568, 320]]) for (const large of [false, true]) {
     await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(100);
     const r = await pg.evaluate(async large => {
       const { allKinds, LEGEND } = await import('./src/maplegend.js'), L = window.__lumen;
@@ -101,11 +101,11 @@ async function legendChecks(browser, url, check, errors, shot) {
       const lines = new Set(es.map(e => Math.round(e.top))).size, se = document.scrollingElement;
       return { n: es.length, want: LEGEND.length, on, clear, apart, smallOk, lines, scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight };
     }, large);
-    const ok = r.n === r.want && r.want >= 16 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= 5); // D-297: 18+ kinds at Large are wider than 4 × 304 px in any order; D-329: 21 kinds may take 5 lines normal too
+    const ok = r.n === r.want && r.want >= 16 && r.on && r.clear && r.apart && r.smallOk && !r.scroll && (w > h || r.lines <= (large && w <= 320 ? 6 : 5)); // D-367: only Large text at 320 px may take a 6th line; D-297: 18+ kinds at Large are wider than 4 × 304 px in any order; D-329: 21 kinds may take 5 lines normal too
     fit.push(ok ? '' : `${w}x${h}${large ? 'L' : ''} ${JSON.stringify(r)}`);
     if (shot && !large) await pg.screenshot({ path: shot.replace(/(\.png)?$/, `-legend-${w}x${h}.png`) });
   }
-  check('S-76 legend: all kinds (21 with S-94d Temper; column gap 5 px, glyph 14 px + 3, portrait to the 8 px gutters) at 320×568 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 5 lines in both text sizes (D-329)',
+  check('S-76 legend: all kinds (22 with S-99b3b Knot; column gap 5 px, glyph 14 px + 3, portrait to the 8 px gutters) at 320×568, 360×640 and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 5 lines, except Large text at 320 px ≤ 6 (D-329, D-367)',
     fit.every(f => !f), fit.filter(Boolean).join(' | '));
   await pg.close();
 }
