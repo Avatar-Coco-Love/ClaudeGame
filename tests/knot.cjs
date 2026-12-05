@@ -61,7 +61,7 @@ async function nodeChecks(check) {
   // Build 305 (D-369): Game draws its site chain once (siteChain): no seepTaken / bolideTaken / knotSitesOf / ventSites /
   // lairSite of its own; its seeps, bolides, knots, tempers, vents and lairs equal fresh separate draws (160, 256, grown).
   {
-    const src = require('fs').readFileSync(require('path').join(__dirname, '../src/game.js'), 'utf8');
+    const src = ['game.js', 'worldsetup.js'].map(f => require('fs').readFileSync(require('path').join(__dirname, '../src', f), 'utf8')).join('\n'); // build 306: setup moved
     const own = ['seepTaken', 'bolideTaken', 'knotSitesOf', 'ventSites', 'lairSite', 'framed('].filter(n => src.includes(n));
     const { seepTaken, seepSites } = await import('../src/seep.js'), { bolideTaken, bolideSites } = await import('../src/bolide.js');
     const { temperSites } = await import('../src/temper.js'), { ventSites } = await import('../src/vent.js'), { lairSite } = await import('../src/boss.js');

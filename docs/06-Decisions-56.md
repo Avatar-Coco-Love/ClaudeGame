@@ -53,3 +53,10 @@ alternatives). D-366 on.
   lists equal separate draws on a fresh World (160 / 256 / grown). Fails on the old code (seepTaken …).
 - Rejected: memoising per World (hidden state on a shared object; a stamped world would hand back stale draws);
   also folding `save.js`'s seen-site draws in (they need one list each, not the chain; a load-time cost only).
+
+## D-370 — Game's world / site setup lives in `worldsetup.js` (Build 306, 600-line rule)
+- `setupWorld(game, seed, save, size)` holds the constructor's World … Spire-stamp lines word for word (same order;
+  returns the vault skip list). `game.js` 587 → 565 lines. `knot.cjs`'s D-369 source check and `tuning.cjs`'s bare-number
+  check now read `game.js` + `worldsetup.js`, so the move weakens neither.
+- Rejected: moving `load()` / `toSave()` (they touch every system, a bigger diff for the same headroom); a class mixin
+  (indirection for one call).
