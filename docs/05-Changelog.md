@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.22.249 — 2026-12-05
+- Leanings: from your second cycle on, New Cycle opens a card with two leanings for the next world (for example
+  "Knotted — twice the knots") and Plain. A leaning world holds twice that kind of site; the title names it. Esc or ✕
+  cancels and keeps your world.
+
 ## v1.22.248 — 2026-12-05
 - Planned the next milestone, Leanings: from your second cycle on, a New Cycle lets you pick which way the next world
   leans (twice the knots, chords, springs or bolides), or keep it plain. Nothing changes in play yet.

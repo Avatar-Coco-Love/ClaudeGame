@@ -13,6 +13,7 @@ import { seededStream, insideBorder } from './world.js';
 import { moveBody, collides } from './body.js';
 import { gelAt } from './gel.js';
 import { seepTaken, seepSites } from './seep.js';
+import { siteCount } from './lean.js';
 
 const RING = { veil: 1, deep: 2 }, KEYS = Object.keys(BOLIDE_COUNT);
 export const BOLIDE_MAX = KEYS.reduce((n, k) => n + BOLIDE_COUNT[k], 0);
@@ -25,19 +26,19 @@ function band(world, ring) {
 }
 
 /** What a bolide keeps clear of: the seeps' list (vaults, Spires, gel pockets, chord centres) + the springs; `gel` as there. */
-export function bolideTaken(world, spires) {
-  const t = seepTaken(world, spires);
-  return { taken: [...t.taken, ...seepSites(world, t.taken, t.gel)], gel: t.gel };
+export function bolideTaken(world, spires, lean = null) {
+  const t = seepTaken(world, spires, lean);
+  return { taken: [...t.taken, ...seepSites(world, t.taken, t.gel, lean)], gel: t.gel };
 }
 
 /** Bolide sites: [{ x, y, ring, key }], Veil first, then Deep; site k draws from its own stream 'bolide:' + k (D-025),
  *  so one site's tries never move another's. World as generated. */
-export function bolideSites(world, taken, gel = new Set()) {
+export function bolideSites(world, taken, gel = new Set(), lean = null) {
   const W = world.w, c = W / 2, out = [];
   let k = 0;
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
-    for (let n = 0; n < BOLIDE_COUNT[key]; n++, k++) {
+    for (let n = 0, N = siteCount(BOLIDE_COUNT[key], 'bolide', lean); n < N; n++, k++) {
       const rand = seededStream(world.seed, 'bolide:' + k);
       for (let t = 0; t < BOLIDE_TRIES; t++) {
         const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0);
@@ -62,7 +63,7 @@ export function bolideSites(world, taken, gel = new Set()) {
 /** The 5×5 footprint (the save upgrade skips a site with any explored / broken cell in it, D-023). */
 export const bolideFootprint = (s, W) => { const o = []; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) o.push((s.y + j) * W + s.x + i); return o; };
 export const seenBolides = (sites, W, ex, br) => sites.map((s, i) => bolideFootprint(s, W).some(c => ex[c] || br[c]) ? i : -1).filter(i => i >= 0);
-export const validBolideSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < BOLIDE_MAX) : [];
+export const validBolideSkip = (v, max = BOLIDE_MAX) => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < max) : []; // S-100a: max per game
 
 const centre = s => ({ x: (s.x + 0.5) * CELL, y: (s.y + 0.5) * CELL });
 

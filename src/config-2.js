@@ -52,3 +52,8 @@ export const KNOT_HP = 6, KNOT_NEAR = 4, KNOT_ISLE = 9, KNOT_PAY = { veil: { sha
 // seen knot shows the hint for KNOT_HINT_S (unsaved).
 export const KNOT_FILL = '#10182e', KNOT_EDGE = '#f8f8c8', KNOT_TIE_SHARE = 0.5, KNOT_LINE_A = 0.55;
 export const KNOT_TICK_S = 0.3, KNOT_HINT_S = 5, KNOT_WARN_S = 0.08;
+// S-100a Leanings (M29, D-371, lean.js): a New Cycle world (cycle ≥ 1) may lean one way: the player picks one of two
+// seeded keys (or Plain) on the New Cycle card; that world holds `x` × its `family`'s sites a ring (one family a world).
+export const LEANINGS = { knotted: { family: 'knot', name: 'Knotted', x: 2 }, resonant: { family: 'chord', name: 'Resonant', x: 2 },
+  welling: { family: 'seep', name: 'Welling', x: 2 }, heavy: { family: 'bolide', name: 'Heavy', x: 2 } };
+export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', seep: 'twice the seeps', bolide: 'twice the bolides' };

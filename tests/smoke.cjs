@@ -84,6 +84,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   await require('./facet.cjs').nodeChecks(check).catch(e => check('S-28 facet checks ran', false, e.message));
   await require('./reclaim.cjs').nodeChecks(check).catch(e => check('S-34 reclaim checks ran', false, e.message));
   await require('./cycle.cjs').nodeChecks(check).catch(e => check('S-29 cycle checks ran', false, e.message));
+  await require('./lean.cjs').nodeChecks(check).catch(e => check('S-100a lean checks ran', false, e.message));
   await require('./ending.cjs').nodeChecks(check).catch(e => check('S-24 ending checks ran', false, e.message));
   await require('./wake.cjs').nodeChecks(check).catch(e => check('S-23 wake checks ran', false, e.message));
   await require('./surgebot.cjs').nodeChecks(check).catch(e => check('S-30 surge bot checks ran', false, e.message));
@@ -423,6 +424,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('wake', () => require('./wake.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('ending', () => require('./ending.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('cycle', () => require('./cycle.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
+    await T('lean', () => require('./lean.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('reclaim', () => require('./reclaim.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('audit54', () => require('./audit54.cjs').browserChecks(browser, url, check, errors).catch(e => check('audit 54 browser checks ran', false, e.message)));
     await T('hud', () => require('./hud.cjs').browserChecks(browser, url, check, errors));

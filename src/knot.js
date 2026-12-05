@@ -12,6 +12,7 @@ import { bolideSites } from './bolide.js';
 import { seepTaken, seepSites } from './seep.js';
 import { temperTaken, temperSites } from './temper.js';
 import { SPIRE_HALF } from './spire.js';
+import { siteCount } from './lean.js';
 
 const RING = { veil: 1, deep: 2 }, KEYS = Object.keys(KNOT_COUNT);
 export const KNOT_MAX = KEYS.reduce((n, k) => n + KNOT_COUNT[k], 0);
@@ -27,24 +28,24 @@ function band(world, ring) {
  *  seeps, bolides, temper veins (`tk`: their temperTaken, vents and lairs), knots. `anomalies`: as temperTaken's.
  *  The knot keeps clear of the bolides' list (vaults, Spires, gel pockets, chords, springs) + the bolides, Anomalies,
  *  lairs and temper veins; `cells`: every cell those sites own (gel, chord, vault cells), never inside a knot's seal. */
-export function siteChain(world, spires, anomalies) {
-  const t = seepTaken(world, spires), seeps = seepSites(world, t.taken, t.gel), bt = [...t.taken, ...seeps];
-  const bolides = bolideSites(world, bt, t.gel), tk = temperTaken(world, spires, anomalies), tempers = temperSites(world, spires, undefined, tk); // D-364
+export function siteChain(world, spires, anomalies, lean = null) { // S-100a: `lean` sets each family's count (lean.js)
+  const t = seepTaken(world, spires, lean), seeps = seepSites(world, t.taken, t.gel, lean), bt = [...t.taken, ...seeps];
+  const bolides = bolideSites(world, bt, t.gel, lean), tk = temperTaken(world, spires, anomalies), tempers = temperSites(world, spires, undefined, tk); // D-364
   const taken = [...bt, ...bolides, ...tk.taken, ...tempers], cells = new Set(t.gel);
   for (const s of taken) if (Array.isArray(s.cells)) for (const c of s.cells) cells.add(c);
   const kt = { taken, cells, spires: spires || [] };
-  return { seeps, bolides, tempers, tk, kt, knots: knotSites(world, kt) };
+  return { seeps, bolides, tempers, tk, kt, knots: knotSites(world, kt, lean) };
 }
-export const knotTaken = (world, spires) => siteChain(world, spires).kt;
+export const knotTaken = (world, spires, lean = null) => siteChain(world, spires, undefined, lean).kt;
 
 /** Knot sites: [{ x, y, ring, key }], Veil first, then Deep; site k draws from its own stream 'knot:' + k (D-025). The
  *  (2·KNOT_SEAL + 1)² square round the centre is all natural rock / ore of the ring, no other site's cell. World as generated. */
-export function knotSites(world, { taken, cells, spires }) {
+export function knotSites(world, { taken, cells, spires }, lean = null) {
   const W = world.w, c = W / 2, out = [], S = KNOT_SEAL;
   let k = 0;
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
-    for (let n = 0; n < KNOT_COUNT[key]; n++, k++) {
+    for (let n = 0, N = siteCount(KNOT_COUNT[key], 'knot', lean); n < N; n++, k++) {
       const rand = seededStream(world.seed, 'knot:' + k);
       for (let t = 0; t < KNOT_TRIES; t++) {
         const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0);
@@ -68,12 +69,12 @@ export function knotSites(world, { taken, cells, spires }) {
 }
 
 /** A world's knot sites (a grown world's from its frame, shifted): what Game and the save upgrade both call. */
-export const knotSitesOf = (world, spires) => siteChain(world, spires).knots;
+export const knotSitesOf = (world, spires, lean = null) => siteChain(world, spires, undefined, lean).knots;
 
 /** The seal square (the save upgrade skips a site with an explored / broken cell in it, D-023). */
 export const knotFootprint = (s, W) => { const o = []; for (let j = -KNOT_SEAL; j <= KNOT_SEAL; j++) for (let i = -KNOT_SEAL; i <= KNOT_SEAL; i++) o.push((s.y + j) * W + s.x + i); return o; };
 export const seenKnots = (sites, W, ex, br) => sites.map((s, i) => knotFootprint(s, W).some(c => ex[c] || br[c]) ? i : -1).filter(i => i >= 0);
-export const validKnotSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < KNOT_MAX) : [];
+export const validKnotSkip = (v, max = KNOT_MAX) => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < max) : []; // S-100a: max per game
 
 /** Re-types each site not in `skip` as T.KNOT (before a save's broken cells); hooks the break listener. */
 export function makeKnots(game, sites, skip) {

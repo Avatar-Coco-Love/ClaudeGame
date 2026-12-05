@@ -14,3 +14,11 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
   bolides 7 (so one family a world). `new Game` 256 within noise (20.7–24.0 ms vs 23.1).
 - Code read for the specs: site counts are module constants (`KNOT_MAX` etc. bound the `valid*Skip` filters), so S-100a
   makes them per game; `main.js` New Cycle still uses `confirm()` (the chooser replaces it in a `back.js` layer).
+
+## Session 308 — Build: S-100a Leanings, the pick (v1.22.249, D-373)
+- Shipped `lean.js` (counts, offer), `leanui.js` (chooser), `LEANINGS` in `config-2.js`, the lean threaded through the
+  site draws, save format 40, `tests/lean.cjs` (node + 390×844 browser); `cycle.cjs` now cancels with Esc and picks Plain.
+- Observed (64 seeds): doubled family ≥ 15.9 / 16 of its target at 160 and 256; other families ≥ 99 %; `new Game` time
+  unchanged (9–22 ms). Seed 4242 at 256 knotted places 15 knots (one site misses its 1000 tries), so the test asks ≥ 13.
+- Screenshot 390×844: the chooser reads clearly (two leanings, Plain dimmer, ✕); sheet made opaque (title showed through).
+- No new bugs. B-155 still waits for Audit 309.
