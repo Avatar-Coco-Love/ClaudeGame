@@ -35,3 +35,14 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
 - `history.js`: one "Older versions" tap loads parts until ≥ 20 new entries or none left (`gen` checked after each
   fetch). `history.cjs`: 24 → 46 → 71 entries, no repeats; on the old code 24 → 33 → 41 (fails), passes now.
 - Owner (chat): keep building gameplay until the store setup → D-355; Design 292 plans M28.
+
+## Session 292 — Design: M28 the Knot planned, S-99a…c specced (v1.21.233, D-356, D-357)
+- Probe (node, 32 seeds × 160 / 256, ~1 900 Veil / Deep rock cells): the 8 cells round one hold 7.4 solid (hp Veil
+  11.5, Deep 19: ~4 / ~7 s of beam at a mid build); distance 2: 13.6 (21.5 / 34). Half have an open cell within 2,
+  so sites must be sealed 5×5.
+- Play-test (Playwright 1280×720, a Veil cell with its 8 neighbours carved, WASD round it): the core drives the whole
+  loop (cells 157,130 → 157,132 → 155,132 → 155,130), and the islet reads as a lone square in a square moat; plain
+  rock, so S-99b1 gives the knot its own mark. No bugs found.
+- D-356: M28 = the Knot (isolate: an 8-connected island ≤ 9 frees it; a hit shatters it). D-357: S-98c first; a
+  milestone's minor follows ship order (M28 or M27, whichever first, is v1.22). Q-069 (pay by islet size) opened.
+- New parts: `04-Roadmap-8`, `07-Build-Specs-41`.
