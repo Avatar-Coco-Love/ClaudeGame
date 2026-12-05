@@ -43,3 +43,13 @@ Deep 5.7 (13.9); d2 Veil 6.4 (16.2), Deep 11.7 (24.4); Drift = Surge. Every d1 c
   a mode): knot worth / min ÷ the ring's mine worth / min 0.8–1.5; Surge ÷ Drift 0.8–1.25; shatter ≤ 10 %; median
   knot time ≤ 20 s cutting (the probe: 2.6–11.7 s, met). Expect the ratio's low side (pay worth Veil 11, Deep 16,
   vs a mid miner ~42 / min): tune `KNOT_PAY` first, then `KNOT_HP`. Then M28 ✅, VERSION minor + 1 (D-357).
+
+## S-99b3b — The "Knot" legend row; M28 ✅ (Design 302, D-367)
+- `maplegend.js`: `GLYPH.knot` draws `knotMark` (`knotview.js`) in `KNOT_EDGE`; `LEGEND` gains `['knot', 'Knot']` after
+  Temper (22 kinds). `mapView.kinds` already notes 'knot' for a seen live knot (S-99b3), so the row follows the mark:
+  shown while one is on the map, gone once every seen knot is freed or shattered. `allKinds()` gets it from `LEGEND`.
+- `mapview.cjs` fit: portrait lines ≤ (Large text and width ≤ 320 ? 6 : 5) (D-367); add 360×640 to the sizes, both
+  text sizes ≤ 5, so the exception cannot spread; the check text names 22 kinds and D-367. Every other fit rule as is.
+- `knotmap.cjs`: the open map's legend has a `.lg[data-kind="knot"]` reading "Knot" while a seen knot lives, none once
+  it shatters (fails on v1.21.243: no row); the header's "waits for Q-070" line goes. One screenshot at 320×568 Large.
+- Then M28 ✅: VERSION minor + 1 (1.22.x, D-357), `04-Roadmap-8` M28 ✅, `02` scope line, `08-…-5` knot line.

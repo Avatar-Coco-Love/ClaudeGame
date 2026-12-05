@@ -17,3 +17,15 @@ alternatives). D-366 on.
   reported, shatter (0.5 %) and cut median (11.2 s) gated.
 - Rejected: one pay that splits the two plans (d1 > 1.5 or d2 < 0.8 either way); raising `KNOT_HP` (the knot is never
   cut, so it moves nothing); a pay by moat size (Q-069 stays cut, D-356); 128 runs for 2 sizes × 2 rings (smoke time).
+
+## D-367 — Q-070: the map legend may take 6 lines at 320 px with Large text; Knot gets its row (Design 302)
+- Measured (Playwright, a pinned New World, `allKinds()` + a 22nd "Knot" entry, then 23 / 24 placeholders): 320×568
+  normal 5 lines (72 px free below the close line), Large 6 (50 px free; the 6th line holds "Knot" alone, centred under
+  the block); 360×640, 375×667 and 390×844 stay ≤ 5 in both sizes. The map side does not move (294 px at 320: the
+  legend lives in `LEGEND_RESERVE`'s room and below); no scroll, every fit check holds. Column gap 4 / 3 / 2 px: still 6.
+- Screenshot (320×568 Large): the 6th line reads as part of the legend block, as D-298 / D-329 found for the 5th.
+- So Q-070's lean stands: portrait ≤ 5 lines, except Large text at a 320 px width: ≤ 6. Headroom: 24 kinds keep 320
+  Large at 6 and every other size ≤ 5; the 25th kind re-measures first (a Design item, as D-298 / D-329).
+- Rejected: a 6-line allowance at every width (360+ does not need it; a loose check hides drift); a smaller gap (no
+  line saved); a shorter word or a merged row (D-298: the legend's job is glyph → word); shrinking the map to make
+  room (lines are a width limit, not height); leaving Knot off the legend (a map mark with no row, D-329).
