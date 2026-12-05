@@ -46,3 +46,10 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
 - D-356: M28 = the Knot (isolate: an 8-connected island ≤ 9 frees it; a hit shatters it). D-357: S-98c first; a
   milestone's minor follows ship order (M28 or M27, whichever first, is v1.22). Q-069 (pay by islet size) opened.
 - New parts: `04-Roadmap-8`, `07-Build-Specs-41`.
+
+## Session 293 — Build: S-98c desktop ✦ strip inline after the count (v1.21.234, D-358)
+- `placepick.cjs` gains a desktop check (Beacon + Relay carried; 1280×720, 1440×900, both text sizes: strip and count
+  boxes apart, both inside ✦). It failed on the old CSS at Large text only (count bottom 202.5 vs strip top 200).
+- Fix: strip static + inline on desktop, before the key hint. `hudzone.cjs` still passes. Screenshot 1280×720:
+  "✦ 2 ⊕ B" on one line, button wider, nothing overlapping. No bugs found beyond the spec's.
+- `04-Roadmap-7` S-98a was built (v1.21.229) but unticked: ticked.

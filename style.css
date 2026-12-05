@@ -102,6 +102,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #place-more { position: absolute; left: 0; right: 0; bottom: 1px; font-size: 10px; line-height: 10px; opacity: .55; letter-spacing: 1px;
   pointer-events: none; text-align: center; white-space: nowrap; overflow: hidden; } /* S-95 (D-317): the other carried kinds, a read */
 #place-more:empty { display: none; }
+body:not(.touch) #place-more { position: static; display: inline; margin-left: 4px; } /* S-98c (D-358): desktop, inline after the count, so ✦ grows wider */
+body:not(.touch) #place-more:empty { display: none; }
 /* S-97c (D-346): desktop (mouse; a coarse pointer under 481 tall keeps the landscape row below): ♪ over ≡ left of the map
    (held beside it, absolute, so a wide fold never pushes them off it), the named actions one column under the map's right
    edge ⟂ ◎ ✦ ◇ ❖; below 840 tall that column (❖ to 412 at 1280×800) would reach the aim zone (h/2), so it folds to rows
