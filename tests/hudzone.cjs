@@ -3,7 +3,7 @@
 // all five actions + ⊕ + the hint shown: no HUD button or the minimap enters the aim zone (the lower half of the right
 // half, right of the centred ⊕ / hint strip, plus a disc round the core), no two HUD boxes overlap, every touch button is
 // ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet; S-97b: landscape rows; S-97c: desktop column / fold. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
-const VPS = [[1280, 720, false], [1440, 900, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [1024, 600, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true]];
+const VPS = [[1280, 720, false], [1440, 900, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [1024, 600, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true], [393, 760, true]];
 const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
 const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint'];
 
@@ -22,7 +22,10 @@ function order(r, w, h) {
   if (w > 340 && !(u.t < m.b && n.t < m.b)) bad.push('♪ ≡ not beside the map, at the top (owner, D-354)');
   if (!(u.r <= m.l && n.r <= m.l)) bad.push('♪ ≡ not left of the map');
   const edge = q => Math.abs(q.r - m.r) < 1, below = (p, q) => q.t >= p.b;
-  const fold = m.b + 8 + 5 * 44 + 4 * 8 > h / 2;
+  // Audit 294 (D-359): folded where style.css folds (≤ 800 tall to 480 wide, ≤ 840 wider); the old map-bottom guess wanted
+  // a column at 393×760 / 412×800 that the CSS rightly folds. A column passing h/2 unfolded is still a failure.
+  const need = m.b + 8 + 5 * 44 + 4 * 8 > h / 2, fold = w <= 480 ? h <= 800 : h <= 840;
+  if (need && !fold) bad.push('column passes h/2 unfolded');
   if (!fold) {
     if (![a, s, b, e, c].every(edge)) bad.push('column off the map edge');
     if (!(below(m, a) && below(a, s) && below(s, b) && below(b, e) && below(e, c))) bad.push('column not ⟂ ◎ ✦ ◇ ❖');

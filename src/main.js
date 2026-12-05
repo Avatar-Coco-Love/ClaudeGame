@@ -41,6 +41,7 @@ import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -62,7 +63,7 @@ let game = null;
 let paused = true;
 let panelOpen = false;
 let saveTimer = 0, deaths = 0; // S-96b deaths: this session's core losses, for Feedback's details
-let toastTimer = 0, bitToasted = false, moteToasted = false, tracerToasted = false; // S-53c / S-54: the bite and snatch toasts show once per session
+let bitToasted = false, moteToasted = false, tracerToasted = false; // S-53c / S-54: the bite and snatch toasts show once per session
 let selectedMode = 'drift';
 let lastHud = ''; // updateHud's change key (S-39: cleared when a key is rebound)
 
@@ -115,7 +116,7 @@ function start(save, carry = null) {
   $('hud').classList.remove('hidden');
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
-  toastQ.length = 0; toastTimer = 0; $('toast').classList.remove('show'); // a world's toasts never carry into the next
+  clearToasts(); // a world's toasts never carry into the next
   paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
   persist();
 }
@@ -144,34 +145,6 @@ $('new-world').addEventListener('click', () => {
 // ---------- HUD ----------
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
 function persist() { if (game && !game.demo && !wiped) store.write(game.toSave()); }
-
-// C3 (audit 49): one toast slot, but nothing is lost. A toast shows for at least TOAST_MIN unless the new one answers a key
-// or tap (`now`); a milestone (`keep`) holds its whole time. Anything arriving meanwhile waits in a short queue.
-// T2 (audit 54): a `now` answer shows at once even over a milestone, which goes back to the queue's front for its rest (≥ 1.5 s).
-const TOAST_MIN = 0.8, toastQ = [], KEEP = 'keep', NOW = 'now';
-let toastShown = 0, toastKeep = false;
-function toast(msg, ms = 2600, tier = '') {
-  const keep = tier === KEEP;
-  if (!msg) return;
-  const t = $('toast');
-  if (toastTimer > 0 && t.textContent === msg) { toastTimer = Math.max(toastTimer, ms / 1000); return; }
-  if (toastTimer > 0 && toastKeep && tier === NOW) {
-    toastQ.unshift({ msg: t.textContent, ms: Math.max(1500, toastTimer * 1000), tier: KEEP });
-    if (toastQ.length > 3) toastQ.pop();
-  } else if (toastTimer > 0 && (toastKeep || (toastShown < TOAST_MIN && tier !== NOW))) {
-    if (!toastQ.some(q => q.msg === msg) && toastQ.length < 3) toastQ.push({ msg, ms, tier });
-    return;
-  }
-  t.textContent = msg; t.classList.add('show');
-  toastTimer = ms / 1000; toastShown = 0; toastKeep = keep;
-}
-function tickToast(dt) {
-  if (toastTimer <= 0) return;
-  toastTimer -= dt; toastShown += dt;
-  if (toastTimer > 0) return;
-  const next = toastQ.shift();
-  if (next) toast(next.msg, next.ms, next.tier); else $('toast').classList.remove('show');
-}
 
 function hint() {
   const g = game, touch = input.usingTouch;

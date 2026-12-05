@@ -1,21 +1,6 @@
 # 09 — Implementation Log, part 38
 
-Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). Newest last.
-
-## Session 287 — Design: HUD play-test, S-98a…c specced (v1.21.228, D-351, D-352)
-- Play-test: `HUD_SHOT` from `hudzone.cjs` at its 14 viewports; viewed 1280×720, 390×844, 1024×768, 844×390, 320×568
-  and crops of ✦. All clear of the aim zone and each other; ♪ ≡ read as a pair left of (or under) the map.
-- Observed: desktop ✦ count "1" sits on the S-95 strip "(+)" (absolute `bottom: 1px` vs the inline count) → S-98c.
-  320×568: the ♪ ≡ / ◇ row covers the core room's top wall, not the core. Touch ✦ strip ~2 px off the border: fine.
-- Q-023 settled (D-352): Keys row on touch after a hardware key press → S-98a. Design 272's history note → S-98b.
-- D-351: patch slices while M27 waits on Q-067 / Q-068; no new milestone (D-322). Cut: a `main.js` split as its own slice.
-- New parts: `06-Decisions-54`, `07-Build-Specs-40`, this file (37 at the cap).
-
-## Session 288 — Build: S-98a Keys row on touch after a hardware key (v1.21.229, D-352)
-- `input.js`: `sawKeys` (session only) set by a keydown outside a text field; `keysui.js` hides `#keys-row` only
-  when `usingTouch && !sawKeys`. Touch HUD and touch wording unchanged.
-- `keys.cjs`: a touch context (1024×768, coarse) shows no Keys row, still none after typing in Feedback, shows it
-  after `KeyW` and rebinds Scanner to G. Failed on the old code (row stayed hidden). No bugs found.
+Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286); sessions 287–288 archived in audit 294 (`archive/2026-12-05-09-sessions-284-288.md`). Newest last.
 
 ## Session 289 — Audit: B-151 Keys row with Settings open, 09 archive (v1.21.230, D-353)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-98a `input.js` / `keysui.js`,
@@ -53,3 +38,13 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286). N
 - Fix: strip static + inline on desktop, before the key hint. `hudzone.cjs` still passes. Screenshot 1280×720:
   "✦ 2 ⊕ B" on one line, button wider, nothing overlapping. No bugs found beyond the spec's.
 - `04-Roadmap-7` S-98a was built (v1.21.229) but unticked: ticked.
+
+## Session 294 — Audit: `main.js` split (toasts), `hudzone.cjs` fold drift, 09 archive (v1.21.235, D-359)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-98b `history.js` paging (gen / busy
+  hold on reopen and on a failed part: fine), D-354 CSS, S-98c strip, `hudzone.cjs` / `touch.cjs` / `history.cjs`.
+- Probe: `hudzone.cjs` with 13 more portrait sizes: 401×800, 412×780 / 800, 393×760, 430×800 failed ("column off the
+  map edge"): test drift, not a game bug (the CSS folds at ≤ 800; aim zone clear). Fixed in the test, D-359.
+- Debt carried twice first (D-144): `main.js` 593 → 566 (toasts → `toast.js`), D-359. No B-xxx this audit.
+- D-353…358 match the code. Archive: sessions 284–288 → `archive/2026-12-05-09-sessions-284-288.md`.
+- Workflow review (D-138): a gate that guesses a breakpoint drifts from the CSS; tie it to the same numbers (D-359).
+  Too much: none seen; too little: realistic browser viewports (with toolbars) in layout gates.

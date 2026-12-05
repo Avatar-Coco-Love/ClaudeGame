@@ -72,3 +72,14 @@ alternatives). D-351 on.
   button grows wider, not taller. Touch keeps the badge count and the bottom strip (kbd is hidden there anyway).
 - Rejected: a taller desktop button (pushes the folded 1280×720 rows toward the aim zone); a smaller strip font (10 px
   is already the floor); hiding the strip at Large text (the read goes away for those who need it most).
+
+## D-359 — Audit 294: toasts get their own file; `hudzone.cjs` folds where the CSS folds (Audit 294)
+- Audit 279's `main.js` watch (593 lines) was carried twice, so it comes first (D-144) even though D-351 waited for a
+  slice: the toast slot (queue, `KEEP` / `NOW`) moved word for word to `src/toast.js` (`clearToasts` for a new world);
+  `main.js` 593 → 566, room for M28's wiring.
+- Gate drift: `hudzone.cjs` `order()` guessed the portrait fold from the map's bottom, while `style.css` folds at
+  ≤ 800 tall (≤ 840 wider). At 393×760, 412×780 / 800 and 430×800 (real phone viewports) the CSS rightly folds and the
+  test wanted a column (fails there on the old test). Now it expects the fold where the CSS folds and still fails a
+  column that would pass h/2 unfolded; 393×760 joins its viewports (screenshot: folded rows, clear of the card).
+- Rejected: moving the CSS breakpoint to the test's guess (the fold costs nothing; the aim-zone check in `judge()`
+  guards the real limit); adding all five probed sizes (one per failing band is enough, ~4 s each).
