@@ -36,3 +36,12 @@ supersede, never edit; list rejected alternatives). D-371 on.
   Save format 40: `lean` (old saves null); `grow.js` carries it (FREE). Title cycle line: "Cycle n · Knotted · best …".
 - Rejected: `world.lean` (hidden state on a shared World, D-369); keeping `confirm()` then a second card (two steps
   for one choice); doubling by a second pass after the plain draw (moves later families' streams the same way, more code).
+
+## D-374 — B-155: cargo full is said by the hint alone (Audit 309)
+- The 'cargo-full' event keeps its sound (`audio.full()`) but no toast; the bottom hint "Cargo full — follow the arrow
+  back to the Nexus" says it and stays while the hold is full. `hud.cjs` checks: full hold out of the Nexus → hint
+  starts "Cargo full", no toast with "cargo" in 3 s (fails on the old code); C3's third toast is now "Deposited".
+- Rejected: dropping the hint line (the toast fades after ~2 s while the hold stays full); hiding the hint while a toast
+  shows (two systems coupled to say one thing).
+- Workflow review (D-138): audits stay in-session sweeps (no subagent tool, D-232); the sweep of the newest code found
+  nothing new beyond the logged bug, so audit time went to the fix + its check. Too little: none seen. No change.

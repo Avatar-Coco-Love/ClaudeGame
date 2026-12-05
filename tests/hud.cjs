@@ -59,17 +59,27 @@ async function toastChecks(browser, url, check, errors) {
       h: el.getBoundingClientRect().height, cx: el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2 });
     new MutationObserver(note).observe(el, { attributes: true, childList: true, characterData: true, subtree: true });
     const g = window.__lumen.game; g.placeResult = 'placed'; g.spireCount = 1; g.events.push('beacon', 'spire');
-    requestAnimationFrame(() => requestAnimationFrame(() => g.events.push('cargo-full')));
+    requestAnimationFrame(() => requestAnimationFrame(() => g.events.push('deposited')));
   });
   await page.waitForTimeout(5200);
   const log = await page.evaluate(() => window.__toastLog);
   const order = log.map(e => e.text).filter((s, i, a) => s && s !== a[i - 1]);
   const sp = log.findIndex(e => /Spire/.test(e.text)), after = log.slice(sp + 1).find(e => e.text !== log[sp].text);
   const held = sp >= 0 && after ? after.t - log[sp].t : 0;
-  check('beacon + Spire + cargo-full toasts all show, in order; the Spire toast holds its 3.2 s (C3)',
-    order.join('|') === 'Beacon placed|A dormant Spire (1/5)|Cargo full — return to the Nexus' && held > 3000, `${order.join(' | ')}; Spire held ${Math.round(held)} ms`);
+  check('beacon + Spire + Deposited toasts all show, in order; the Spire toast holds its 3.2 s (C3)',
+    order.join('|') === 'Beacon placed|A dormant Spire (1/5)|Deposited' && held > 3000, `${order.join(' | ')}; Spire held ${Math.round(held)} ms`);
   const s = log[sp] || {};
   check('the Spire toast is one centred line at 320 px (T3)', s.h > 0 && s.h < 40 && Math.abs(s.cx - 160) < 2, JSON.stringify({ h: s.h, cx: s.cx }));
+  // B-155 (D-374): cargo full is said once, by the bottom hint, not also by a toast
+  const full = await page.evaluate(async () => {
+    const g = window.__lumen.game, el = document.getElementById('toast'), texts = [];
+    new MutationObserver(() => texts.push(el.textContent)).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+    g.player.x = g.nexus.x + 300; g.player.vx = g.player.vy = 0; // out of the Nexus, or the deposit makes room
+    g.stats.mined = Math.max(g.stats.mined, 20); g.cargo.shard += g.cargoRoom(); g.events.push('cargo-full');
+    await new Promise(r => setTimeout(r, 3000)); // past any queued toast
+    return { toast: texts.filter(t => /cargo/i.test(t)), hint: document.getElementById('hint').textContent, room: g.cargoRoom(), nexus: g.inNexus() };
+  });
+  check('cargo full: the hint says it and no toast repeats it (B-155)', full.room <= 0 && !full.nexus && /^Cargo full/.test(full.hint) && full.toast.length === 0, JSON.stringify(full));
   await ctx.close();
 }
 

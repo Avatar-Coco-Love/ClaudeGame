@@ -67,4 +67,7 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   Build 305 (D-368). Open: none new.
 - Build 305 closed audit 299's site-draw dedupe (D-369: one `siteChain` pass, same sites, 17.8 → 16.0 ms in node).
 - **B-155** (Design 307 play-test, D-372): cargo-full toast and bottom hint say the same thing at once (`main.js` 153 /
-  223). Audit 309 fixes it with a check (one message, not two).
+  223). Fixed in Audit 309 (D-374): the hint alone says it; `hud.cjs` checks no cargo toast.
+- **Audit 309** (sweep in-session: S-100a `lean.js`, `leanui.js`, the lean through the site draws, save 40; fixed:
+  B-155, D-374). Audit 299's two-knots-one-toast watch closed (no play-test saw it). Open: `game.knots.max` /
+  `chords` / `seeps` / `bolides.max` are read only by `lean.cjs` (keep: cheap, a test handle).

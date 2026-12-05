@@ -224,7 +224,7 @@ function updateHud() {
     $('hint').classList.toggle('hidden', !h || panelOpen || endingOpen); // never under the open Matrix (B-008)
   }
   for (const ev of g.events) {
-    if (ev === 'cargo-full') toast('Cargo full — return to the Nexus');
+    // B-155 (D-374): 'cargo-full' gets no toast; the bottom hint says it once and stays until there is room (and audio.full())
     if (ev === 'deposited') { toast('Deposited'); persist(); if (panelOpen) renderPanel(); } // B-025: buy buttons follow the new bank
     if (ev === 'ring') toast(`Entering the ${g.ringName()}`, 2600, KEEP);
     if (ev === 'cache') toast('Vault cache opened', 2600, KEEP);

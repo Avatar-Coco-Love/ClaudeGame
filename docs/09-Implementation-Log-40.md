@@ -22,3 +22,12 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
   unchanged (9–22 ms). Seed 4242 at 256 knotted places 15 knots (one site misses its 1000 tries), so the test asks ≥ 13.
 - Screenshot 390×844: the chooser reads clearly (two leanings, Plain dimmer, ✕); sheet made opaque (title showed through).
 - No new bugs. B-155 still waits for Audit 309.
+
+## Session 309 — Audit: B-155 cargo full said once, 09 archive (v1.22.250, D-374)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-100a `lean.js`, `leanui.js`,
+  `worldsetup.js` lean / skip maxima, `siteChain` lean argument, save 40 upgrade, New Cycle chooser flow. No new bugs.
+- Fixed B-155 (D-374): no toast on 'cargo-full'; the hint says it. New `hud.cjs` check fails on the old code (toast
+  "Cargo full — return to the Nexus" seen), passes on the new. Screenshot 1280×720: one line, the hint, no toast.
+- D-368…373 checked against the code: match. Audit 299's two-knots-one-toast watch closed (never seen).
+- Archive: sessions 299–303 → `archive/2026-12-05-09-sessions-299-303.md` (word for word). Changelog 6.4 KB: no archive yet.
+- Workflow review: nothing to change (D-374). Next: S-100b.
