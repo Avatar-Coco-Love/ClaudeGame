@@ -133,6 +133,22 @@ async function nodeChecks(check) {
     check('S-99a knot: save round trip (knots [0 live, 1 freed, 2 shattered], spent cells stay open); a format-38 save skips a site with an explored cell in its 5×5 (knotSkip, cell as generated), the rest live; a grown world\'s knots are the 160 world\'s, shifted, states kept',
       round && skipped && grown, J({ round, skip: up.knotSkip, skipped, grown, knots: sv.knots }));
   }
+  // S-99c (D-366): the Knot gate's verdict and ring walk, then the gate itself on spare cores (gates.cjs), both plans.
+  {
+    const { knotVerdict, MIN_KNOTS, ringOrder } = await import('../tools/knotrun.mjs');
+    const v = [knotVerdict(8, [9, 20], true), knotVerdict(32, [100, 100], true), knotVerdict(32, [100, 100], false), knotVerdict(4, [20, 20], true)];
+    const steps = d => { const o = ringOrder({ x: 10, y: 10 }, d); return o.length === 8 * d && new Set(o.map(J)).size === o.length
+      && o.every(([x, y], i) => { const [a, b] = o[(i + 1) % o.length]; return Math.max(Math.abs(x - 10), Math.abs(y - 10)) === d && Math.abs(x - a) + Math.abs(y - b) === 1; }); };
+    check('S-99c knotrun: no verdict under 8 seeds or under MIN_KNOTS (10) freed in a mode, else PASS / FAIL; the ring walk visits each d1 / d2 cell once, each 4-adjacent to the next',
+      MIN_KNOTS === 10 && /^no verdict \(knots/.test(v[0]) && v[1] === 'PASS' && v[2] === 'FAIL' && /^no verdict \(4 seeds/.test(v[3]) && steps(1) && steps(2), J(v));
+    const [d1, d2] = await Promise.all([require('./gates.cjs').run('knotrun.mjs'), require('./gates.cjs').run('knotrun.mjs', ['--plan=d2'])]);
+    const line = (o, k) => o.split('\n').find(l => l.startsWith(k)) || '';
+    check('S-99c Knot gate, d1 plan: knot worth (pay + moat ore) ÷ the ring\'s mine worth/min in 0.8–1.5 each mode, Surge / Drift in 0.8–1.25 (90 % interval meets it, leave-one-seed-out in band), shatter ≤ 10 %, median cut ≤ 20 s (knotrun.mjs, 32 seeds × 20 min, Veil / Deep × 160 / 256)',
+      /gate: knot d1 PASS \(S-99c, 32 seeds × 20 min/.test(d1) && /in band\] \(0\.8–1\.25\) ok; worth the trip in both modes ok; shatter [\d.]+ % \(≤ 10 %\) ok; cut med [\d.]+ s \(≤ 20\) ok$/.test(line(d1, 'd1 band:'))
+      && ['d1 drift:', 'd1 surge:'].every(k => /knot \/ mine [\d.]+ \(0\.8–1\.5\) ok, .* freed [1-9]\d/.test(line(d1, k))), line(d1, 'd1 band:').slice(0, 300));
+    check('S-99c Knot gate, d2 plan (the wide moat, second row; worth reported, D-366): shatter ≤ 10 %, median cut ≤ 20 s, knots freed in both modes',
+      /gate: knot d2 PASS \(S-99c, 32 seeds × 20 min/.test(d2) && /shatter [\d.]+ % \(≤ 10 %\) ok; cut med [\d.]+ s \(≤ 20\) ok$/.test(line(d2, 'd2 band:')), line(d2, 'd2 band:').slice(0, 300));
+  }
 }
 
 module.exports = { nodeChecks };

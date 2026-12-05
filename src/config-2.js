@@ -44,7 +44,7 @@ export const FEEDBACK_REPO = 'avatar-coco-love/ClaudeGame', FEEDBACK_URL_MAX = 7
 // T.KNOT hp KNOT_HP, not ring-scaled: broken, it shatters (no pay). After a break within KNOT_NEAR (Chebyshev) of a live
 // knot, its 8-connected solid region (not open, not woven) ≤ KNOT_ISLE cells frees it: KNOT_PAY at its cell.
 export const KNOT_COUNT = { veil: 4, deep: 4 }, KNOT_SEAL = 2, KNOT_GAP = 8, KNOT_TRIES = 1000, KNOT_INSET = 3;
-export const KNOT_HP = 6, KNOT_NEAR = 4, KNOT_ISLE = 9, KNOT_PAY = { veil: { shard: 8, prism: 1 }, deep: { shard: 10, prism: 2 } };
+export const KNOT_HP = 6, KNOT_NEAR = 4, KNOT_ISLE = 9, KNOT_PAY = { veil: { shard: 2, prism: 1 }, deep: { shard: 3, prism: 2 } }; // S-99c (D-366): was 8◆+1▲ / 10◆+2▲ (knotrun: 1.6–1.9× the ring's mine)
 // S-99b1 (D-361, knotview.js): a seen knot shows an interlaced loop (a square and a 45° square) in KNOT_EDGE pale ivory
 // (colours.cjs: ΔE ≥ 28 vs the Veil / Deep fills and edges under the four visions; the chord, ores, bolide, temper by shape).
 // S-99b2 (D-362): once ≥ KNOT_TIE_SHARE of the more-cut ring (d1 or d2) is open, each still-solid cell of it draws a tie

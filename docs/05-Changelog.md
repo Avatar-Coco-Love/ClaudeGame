@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.242 — 2026-12-05
+- Knots pay less, to match the ore their moat already gives: a Veil knot now pays 2 ◆ + 1 ▲, a Deep knot 3 ◆ + 2 ▲.
+  Cutting the tight ring right round a knot is still about as good as mining (and quick); a wide ring pays less.
+
 ## v1.21.241 — 2026-12-05
 - Knots now show on the map: a seen knot is marked with its pale ivory loop until you free it or it shatters.
 - The Guide has a Knot row: carve a ring round it, never cut it; the marked cells still tie it.
