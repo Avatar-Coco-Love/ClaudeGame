@@ -37,6 +37,7 @@ import { setupGrow } from './growui.js';
 import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
+import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupPrivacy } from './privacy.js';
@@ -161,6 +162,7 @@ function hint() {
   if (g.inNexus()) return touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
+  if (knotHint(g)) return "Knot: carve a ring round it; don't hit it"; // S-99b1: the first hit on a seen knot, KNOT_HINT_S
   if (temperHint(g)) return 'Temper: keep beaming until heat passes the tick'; // S-94b2 (D-318): before the cool-down hint
   if (g.heat > 0.3 && !g.heatState.taught) return 'Kiln rock heats your beam: let it cool'; // S-48a: until the first overheat ends
   if (g.anomaly.near) return 'Anomaly — fly into it; it lasts until you deposit'; // S-37: until the first take this session
@@ -177,7 +179,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, !!sinkAt(g), !!wardAt(g), !!decoyAt(g), !!geodeAt(g), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, !!relayAt(g), endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), g.nexusLevels.lens && callBlock(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, !!sinkAt(g), !!wardAt(g), !!decoyAt(g), !!geodeAt(g), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, !!relayAt(g), endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g)].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -224,6 +226,7 @@ function updateHud() {
     if (ev === 'cache') toast('Vault cache opened', 2600, KEEP);
     if (ev === 'chord') toast(g.chords.toast, 2600, KEEP); // S-89a: resolved +n / fell silent
     if (ev === 'temper') { const p = g.tempers.paid; toast(`Temper broken +${p.calx} ⬟ +${p.shard} ◆`, 2600, KEEP); } // S-94a
+    if (ev === 'knot-freed' || ev === 'knot-shattered') { toast(knotToast(g.knots.last), 2600, KEEP); persist(); } // S-99b1
     if (ev === 'bolide') { toast(bankToast(g.bolides.banked), 2600, KEEP); persist(); } // S-92b: banked +n ◆ +n ▲
     if (ev === 'geode-grew') toast(g.geodeGrew, 2200, KEEP); // S-88b: ≤ 1 a minute (geode.js)
     if (ev === 'feint-seen') { toast('A Feint reads your beam: pin it in a tunnel', 3800, KEEP); persist(); } // S-78c: once per world (saved)

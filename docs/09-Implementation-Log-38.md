@@ -56,3 +56,14 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286); s
   ring rules (d1 frees on the 8th cell, d2 frees, 7 of 8 holds, a corner-only join holds, woven open), the real beam
   shatters the knot in ~6 s at the start build, no pay; Drift = Surge; save round trip, old save, grown world.
 - Observed: a knot is a plain blue-edged cell for now (b1 gives it its mark). No bugs found.
+
+## Session 296 — Build: S-99b1 the knot's read (v1.21.237, D-361)
+- New `knotview.js`: the loop mark (seen only), the islet's outer-edge outline at ≤ 18 cells (cached on the site,
+  cleared by `knot.js` on a break within 19 cells), the warn tick (≤ 1 / 0.3 s on `stats.time`), toasts, the hint.
+  `knot.js` gains `islandCells` and the free chime / shatter crack; hooks: one line each in `beam.js`, `render.js`
+  (587 lines), `main.js` (569). KNOT_EDGE blue → ivory (`colours.cjs`: the blue was ΔE 13 from the Veil rock edge).
+- `knotview.cjs` 5 node + 1 browser check; `audio.cjs` knot tick (peak −40 dBFS) / crack (−36.5) under the chord note
+  (−33.6); `colours.cjs` 16 knot pairs. `05` near the cap: v1.21.208–211 archived word for word (`historyparts.js`).
+- Observed (1280×720 screenshot, moat cut to one tie cell): the loop reads as its own glyph on the dark cell; the
+  outline at 0.4 alpha was lost against the rock edges, raised to 0.55. `08-…-4` is at 8.0 KB: the next system line
+  starts part 5. No bugs found.

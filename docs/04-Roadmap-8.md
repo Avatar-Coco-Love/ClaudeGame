@@ -8,7 +8,7 @@ until the owner answers Q-067 / Q-068 (D-355); then they go next after M28's ope
 Order (D-357): S-98c (part 7) → a → b1 → b2 → c.
 - ✅ **S-99a** (v1.21.236, D-360) sites (4 Veil + 4 Deep, sealed 5×5, all sizes), `T.KNOT`, the 8-connected island rule (≤ 9 cells frees,
   any carver, woven rock ignored), pay once, a hit knot shatters (hp 6), save (`knots`, `knotSkip`).
-- **S-99b1** look (interlaced loop mark), the islet's faint outline at ≤ 18 cells, warn tick / chime / crack, toasts, hint.
+- ✅ **S-99b1** (v1.21.237, D-361) look (interlaced loop mark, ivory edge), the islet's faint outline at ≤ 18 cells, warn tick / chime / crack, toasts, hint.
 - **S-99b2** map glyph + legend row "Knot" (22 kinds; portrait fit measured first), Guide card.
 - **S-99c** `knotrun` gate (worth ÷ mine 0.8–1.5, Surge ÷ Drift 0.8–1.25, shatter ≤ 10 %, ≤ 20 s median); M28 ✅.
 - Cut (D-356): mirror cells, fault chains, a 4-connected island, an unbreakable knot, pay by islet size (Q-069),
