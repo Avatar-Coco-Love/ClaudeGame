@@ -55,6 +55,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   not stubbed (D-341).
 - **M28 (D-356): the Knot.** A lumen knot cut free by carving a ring round it (an islet ≤ 9 cells), one rule in
   both modes and for any carver, so the shape you carve is the key and a stray hit costs the prize.
+- **M29 (D-371): Leanings.** From cycle 1 a New Cycle's world leans one way, picked from two on the card (twice one
+  site family: knots, chords, seeps or bolides), so cycles differ without carrying power (D-062).
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
