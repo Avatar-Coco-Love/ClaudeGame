@@ -47,7 +47,8 @@ export const KNOT_COUNT = { veil: 4, deep: 4 }, KNOT_SEAL = 2, KNOT_GAP = 8, KNO
 export const KNOT_HP = 6, KNOT_NEAR = 4, KNOT_ISLE = 9, KNOT_PAY = { veil: { shard: 8, prism: 1 }, deep: { shard: 10, prism: 2 } };
 // S-99b1 (D-361, knotview.js): a seen knot shows an interlaced loop (a square and a 45° square) in KNOT_EDGE pale ivory
 // (colours.cjs: ΔE ≥ 28 vs the Veil / Deep fills and edges under the four visions; the chord, ores, bolide, temper by shape).
-// While a seen live knot's solid region is ≤ KNOT_LINE_MAX cells, its outer edge draws at KNOT_LINE_A. A beam hit on it
-// ticks ≤ 1 / KNOT_TICK_S; the first hit on a seen knot shows the hint for KNOT_HINT_S (unsaved).
-export const KNOT_FILL = '#10182e', KNOT_EDGE = '#f8f8c8', KNOT_LINE_MAX = 2 * KNOT_ISLE, KNOT_LINE_A = 0.55;
-export const KNOT_TICK_S = 0.3, KNOT_HINT_S = 5;
+// S-99b2 (D-362): once ≥ KNOT_TIE_SHARE of the more-cut ring (d1 or d2) is open, each still-solid cell of it draws a tie
+// mark at KNOT_LINE_A. A beam held on the knot ≥ KNOT_WARN_S straight ticks ≤ 1 / KNOT_TICK_S; the first such hold on a
+// seen knot shows the hint for KNOT_HINT_S (unsaved).
+export const KNOT_FILL = '#10182e', KNOT_EDGE = '#f8f8c8', KNOT_TIE_SHARE = 0.5, KNOT_LINE_A = 0.55;
+export const KNOT_TICK_S = 0.3, KNOT_HINT_S = 5, KNOT_WARN_S = 0.08;

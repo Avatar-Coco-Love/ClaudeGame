@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.239 — 2026-12-05
+- Knots: once you have cut half of a ring round a knot, each rock cell that still ties it shows a faint ivory square,
+  so you can see exactly what is left to cut. The old islet outline (which rarely appeared) is gone.
+- A beam that only brushes a knot as a ring cell breaks no longer ticks or shows "don't hit it"; holding the beam on
+  the knot still warns you.
+
 ## v1.21.238 — 2026-12-05
 - Planned (no change on screen yet): after play-testing knots, the next update marks the exact rock cells that still
   tie a knot once you have cut half a ring round it, and stops the warning tick from firing when your beam only

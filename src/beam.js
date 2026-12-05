@@ -69,7 +69,7 @@ export function castBeam(game, dt) {
     const amt = dps * (arc ? ARC_MUL : 1) * dt, res = game.world.hit(hit.x, hit.y, amt);
     if (res) heatHit(game, hit.x, hit.y, amt); // S-48a: Kiln rock heats the core's beam (S-55: arcs too)
     if (res && res.type === T.TEMPER && !temperHot(game)) temperCold(game); // S-94b2: a dull tick, the hint
-    if (res && res.type === T.KNOT) knotHit(game, hit.x, hit.y); // S-99b1: a warn tick, the hint
+    if (res && res.type === T.KNOT) knotHit(game, hit.x, hit.y, dt); // S-99b1/b2: a warn tick, the hint (held ≥ KNOT_WARN_S)
     if (arc) { if (res && res.broken) game.onCellBroken(hit.x, hit.y, res.type); continue; }
     const target = { x: hit.x, y: hit.y, frac: res && !res.broken ? res.frac : 0 };
     for (const r of rays) r.target = target;

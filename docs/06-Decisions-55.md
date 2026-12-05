@@ -43,3 +43,10 @@ alternatives). D-360 on.
 - Rejected: raising KNOT_LINE_MAX (any standing cell still joins the world: no size works); outlining the 3×3 / 5×5
   ring always (paints the plan before the player chose one); a knot-damage threshold for the tick (grazes repeat:
   3–7 per cut, so a sum would still fire); widening KNOT_HP (the graze is harmless; the noise was the problem).
+
+## D-363 — S-99b2 as built: the tie ring and the graze window (Build 298)
+- Ties: the ring (d1 / d2) with the larger open share wins, d1 on a draw (the tighter plan); counted once and cached
+  until a break within `KNOT_NEAR`, as the free rule. The graze: hits count as straight while each lands within 1.5 dt
+  of the last (a frame without one resets); several hits in one frame (arcs) count once.
+- Rejected: counting ties every frame (cost, and the free rule already defines "changed"); a timer on
+  `world.hit` damage (a knot-only rule belongs in `knotview.js`); both rings' ties at once (paints two plans).
