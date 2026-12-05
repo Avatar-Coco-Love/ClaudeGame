@@ -77,3 +77,5 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286); s
   and the "don't hit it" hint during correct play). Phone: the zone toast can sit over a knot near the core (minor).
 - Specs: S-99b2 tie marks + quiet graze (fixes B-152 / B-153), S-99b3 map / Guide, S-99c with the probe's numbers, in
   new part `07-Build-Specs-42.md`; part 41's old b2 / c point there.
+- Smoke run 1: 1057 / 1058, `bigworld.cjs` new-Game-at-256 budget median 158 ms > 150 under full-smoke load (alone:
+  110 / 118 ms, docs-only diff); run 2 clean. Watch it: a second miss gets a load-proof check (CLAUDE.md).
