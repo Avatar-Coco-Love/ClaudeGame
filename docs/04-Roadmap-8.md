@@ -5,11 +5,12 @@ its loop before the next starts (D-181). Debt lives in `04-Roadmap-4.md`. M27's 
 until the owner answers Q-067 / Q-068 (D-355); then they go next after M28's open slice.
 
 ## M28 — The Knot: a lumen knot you cut free by carving a ring round it (D-356, `07-Build-Specs-41.md`) → next minor (D-357)
-Order (D-357): S-98c (part 7) → a → b1 → b2 → c.
+Order (D-357, D-362): S-98c (part 7) → a → b1 → b2 → b3 → c (b2…c: `07-Build-Specs-42.md`).
 - ✅ **S-99a** (v1.21.236, D-360) sites (4 Veil + 4 Deep, sealed 5×5, all sizes), `T.KNOT`, the 8-connected island rule (≤ 9 cells frees,
   any carver, woven rock ignored), pay once, a hit knot shatters (hp 6), save (`knots`, `knotSkip`).
 - ✅ **S-99b1** (v1.21.237, D-361) look (interlaced loop mark, ivory edge), the islet's faint outline at ≤ 18 cells, warn tick / chime / crack, toasts, hint.
-- **S-99b2** map glyph + legend row "Knot" (22 kinds; portrait fit measured first), Guide card.
-- **S-99c** `knotrun` gate (worth ÷ mine 0.8–1.5, Surge ÷ Drift 0.8–1.25, shatter ≤ 10 %, ≤ 20 s median); M28 ✅.
+- **S-99b2** tie marks on the cells still tying a half-cut moat (replaces the outline, which never showed in play); a 1–2-frame graze no longer ticks or hints (D-362).
+- **S-99b3** map glyph + legend row "Knot" (22 kinds; portrait fit measured first), Guide card.
+- **S-99c** `knotrun` gate (worth incl. the moat's ore ÷ mine 0.8–1.5, Surge ÷ Drift 0.8–1.25, shatter ≤ 10 %, ≤ 20 s median); M28 ✅.
 - Cut (D-356): mirror cells, fault chains, a 4-connected island, an unbreakable knot, pay by islet size (Q-069),
   Shoal / Kiln knots, an Echo moat order.

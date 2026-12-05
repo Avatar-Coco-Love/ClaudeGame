@@ -67,3 +67,13 @@ Continues `09-Implementation-Log-37.md` (part 37 at 7.9 KB after session 286); s
 - Observed (1280×720 screenshot, moat cut to one tie cell): the loop reads as its own glyph on the dark cell; the
   outline at 0.4 alpha was lost against the rock edges, raised to 0.55. `08-…-4` is at 8.0 KB: the next system line
   starts part 5. No bugs found.
+
+## Session 297 — Design: knots play-tested, S-99b2…c refined (v1.21.238, D-362)
+- Browser (Playwright, 1280×720 + 390×844, Drift + Surge, Veil + Deep, d1 + d2 moats part cut, one to a single tie,
+  one freed): the loop mark and the freed toast read well on both sizes. The islet outline drew 0 edges in every
+  part-cut moat (B-152: S-99b1's ≤ 18-cell region only forms in open caves; its test carved a 45×45 hole).
+- Node probe (real beam, mid build, 16 seeds × 2 sizes × 8 knots): all freed, 0 shattered; cut median d1 Veil 2.6 s /
+  Deep 5.7, d2 6.4 / 11.7; Drift = Surge. Every d1 cut grazed the knot 1–2 frames at a time (B-153: 3–7 warn ticks
+  and the "don't hit it" hint during correct play). Phone: the zone toast can sit over a knot near the core (minor).
+- Specs: S-99b2 tie marks + quiet graze (fixes B-152 / B-153), S-99b3 map / Guide, S-99c with the probe's numbers, in
+  new part `07-Build-Specs-42.md`; part 41's old b2 / c point there.
