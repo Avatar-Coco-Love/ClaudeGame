@@ -1,8 +1,8 @@
 // S-29 New Cycle checks (D-062, D-091). smoke.cjs calls nodeChecks and browserChecks.
 // Node: the ending writes this cycle's record + the best time; cycle and records survive a save; a format-13 save loads as
-// cycle 0 with no records; the Nexus hue follows NEXUS_HUES[cycle % 5]. Browser (1280×800): card -> New Cycle -> confirm:
+// cycle 0 with no records; the Nexus hue follows NEXUS_HUES[cycle % 5]. Browser (1280×800): card -> New Cycle -> the chooser (S-100a), Plain:
 // a new seed, cycle 1, empty bank + Matrix, no Spire lit, records kept, the Nexus drawn in cycle 1's hue; dismissing the
-// confirm keeps the world; a reload shows "Cycle 1 · best …" on the title. Screenshots (env SPIRE_SHOT): cycle-title, cycle-nexus.
+// chooser (Esc, S-100a) keeps the world; a reload shows "Cycle 1 · best …" on the title. Screenshots (env SPIRE_SHOT): cycle-title, cycle-nexus.
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -53,10 +53,10 @@ async function browserChecks(browser, url, check, errors, shots) {
   await page.evaluate(() => { const g = window.__lumen.game; g.bank.shard = 500; g.upgrades.beam = 3; window.__lumen.dev.relightAll(); });
   await page.waitForTimeout(200); await page.keyboard.press(' '); await page.waitForTimeout(300);
   const seed0 = await page.evaluate(() => window.__lumen.game.world.seed);
-  await page.click('#ending-cycle'); await page.waitForTimeout(300); // dismissed: nothing changes
-  const kept = await page.evaluate(s => ({ same: window.__lumen.game.world.seed === s, open: !document.getElementById('ending').classList.contains('hidden') }), seed0);
+  await page.click('#ending-cycle'); await page.waitForTimeout(200); await page.keyboard.press('Escape'); await page.waitForTimeout(300); // S-100a: the chooser, cancelled: nothing changes
+  const kept = await page.evaluate(s => ({ same: window.__lumen.game.world.seed === s, open: !document.getElementById('ending').classList.contains('hidden'), lean: document.getElementById('lean').classList.contains('hidden') }), seed0);
   answer = true;
-  await page.click('#ending-cycle'); await page.waitForTimeout(800);
+  await page.click('#ending-cycle'); await page.waitForTimeout(200); await page.click('#lean-btns [data-lean="plain"]'); await page.waitForTimeout(800);
   const c = await page.evaluate(async () => {
     const L = window.__lumen, g = L.game, R = L.renderer, cfg = await import('/src/config.js'), q = R.worldToScreen(g.nexus.x + 16, g.nexus.y);
     const d = R.ctx.getImageData(Math.round(q.x * R.dpr), Math.round(q.y * R.dpr), 1, 1).data;
@@ -64,8 +64,8 @@ async function browserChecks(browser, url, check, errors, shots) {
       best: g.records.best, hue: g.nexusHue(), want: cfg.NEXUS_HUES[1], px: [d[0], d[1], d[2]], card: !document.getElementById('ending').classList.contains('hidden') };
   });
   if (shots) await page.screenshot({ path: `${shots}/cycle-nexus-1280x800.png` });
-  check('S-29: New Cycle (confirmed) gives a new 256 seed (S-46b2), cycle 1, empty bank + Matrix, no Spire lit, records kept, the Nexus in cycle 1\'s hue; dismissed keeps the world',
-    kept.same && kept.open && c.seed !== seed0 && c.size === 256 && c.cycle === 1 && c.bank === 0 && c.beam === 0 && c.lit === 0 && !c.ended && Number.isFinite(c.best)
+  check('S-29: New Cycle (Plain picked on the S-100a chooser) gives a new 256 seed (S-46b2), cycle 1, empty bank + Matrix, no Spire lit, records kept, the Nexus in cycle 1\'s hue; dismissed keeps the world',
+    kept.same && kept.open && kept.lean && c.seed !== seed0 && c.size === 256 && c.cycle === 1 && c.bank === 0 && c.beam === 0 && c.lit === 0 && !c.ended && Number.isFinite(c.best)
     && c.hue === c.want && !c.card && c.px[1] > c.px[2] + 10, JSON.stringify({ kept, c }));
   await page.evaluate(() => dispatchEvent(new Event('pagehide')));
   await page.reload(); await page.waitForTimeout(300);

@@ -15,7 +15,7 @@ import { knotSitesOf, seenKnots } from './knot.js';
 import { framed } from './grow.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 39;
+export const SAVE_FORMAT = 40;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -57,6 +57,7 @@ export const STEPS = [
   s => ({ ...s, bolideSkip: seenBolideSites(s), bolides: [] }), // 36 -> 37: S-92a bolides never stamp where this save has looked (D-023); the rest rest at their centres
   s => ({ ...s, temperSkip: seenTemperSites(s), tempers: [] }), // 37 -> 38: S-94a temper veins never stamp where this save has looked (D-023); the rest whole
   s => ({ ...s, knotSkip: seenKnotSites(s), knots: [] }), // 38 -> 39: S-99a knots never stamp where this save has looked (D-023); the rest live
+  s => ({ ...s, lean: null }), // 39 -> 40: S-100a leanings: every world so far is plain (the same sites as before)
 ];
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.

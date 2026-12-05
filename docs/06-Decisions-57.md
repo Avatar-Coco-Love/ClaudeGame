@@ -25,3 +25,14 @@ supersede, never edit; list rejected alternatives). D-371 on.
   and the bottom hint "Cargo full — follow the arrow back to the Nexus" show at once, saying one thing twice
   (`main.js` 153 / 223). Audit 309 (counter % 5 == 4) fixes it with a check: one of the two, not both.
 - Rejected: a separate patch PR now (a design PR carries no gameplay code); folding it into S-100a (unrelated diff).
+
+## D-373 — S-100a: the lean is an argument, the chooser replaces confirm (Build 308)
+- `lean.js` `siteCount(base, family, lean)` is applied inside each site draw (`chordSites`, `seepTaken` / `seepSites`,
+  `bolideTaken` / `bolideSites`, `siteChain` / `knotSites`), the lean an optional last argument (null = plain); Game
+  keeps `game.lean`, `makeChords` reads it. Plain worlds are byte-identical (`lean.cjs` pins a sha1 of 20 worlds).
+- Per-game maxima: `valid*Skip(v, max)` (default the plain max) and `game.knots.max` / `chords` / `seeps` / `bolides`.
+- New Cycle (title and ending card) opens `#lean` (`leanui.js`, a `back.js` layer above the ending, z 6): the old
+  confirm text, the two offers of the next seed (drawn first, `carry.seed`) and Plain; Esc / back / ✕ / outside cancel.
+  Save format 40: `lean` (old saves null); `grow.js` carries it (FREE). Title cycle line: "Cycle n · Knotted · best …".
+- Rejected: `world.lean` (hidden state on a shared World, D-369); keeping `confirm()` then a second card (two steps
+  for one choice); doubling by a second pass after the plain draw (moves later families' streams the same way, more code).

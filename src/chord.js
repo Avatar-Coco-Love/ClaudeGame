@@ -6,6 +6,7 @@
 import { CELL, RINGS, T, RESOURCE, CHORD_COUNT, CHORD_GAP, CHORD_TRIES, CHORD_WINDOW_S, CHORD_HEAL_DELAY, CHORD_HEAL, CHORD_PAY, CHORD_EDGE, CHORD_PULSE_S, CHORD_BLINK_HZ } from './config.js';
 import { seededStream, insideBorder } from './world.js';
 import { framed } from './grow.js';
+import { siteCount } from './lean.js';
 import { gelSites } from './gel.js';
 import { SPIRE_HALF } from './spire.js';
 
@@ -39,13 +40,13 @@ function shape(world, x, y, k, gel) {
 
 /** Chord sites for a world as generated (its cells, the seed, the size) and its Spires: [{ x, y, ring, key, cells }].
  *  Veil first, then Deep, from one stream ('chord', 2 draws a try); a try whose shape has < 3 cells is refused. */
-export function chordSites(world, spires) {
+export function chordSites(world, spires, lean = null) {
   const seed = world.seed, size = world.w, rand = seededStream(seed, 'chord'), c = size / 2, out = [];
   const gs = gelSites(seed, size, spires), gel = new Set(gs.flatMap(g => g.cells));
   const blocks = [...world.allVaults, ...gs];
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
-    for (let n = 0; n < CHORD_COUNT[key]; n++) for (let t = 0; t < CHORD_TRIES; t++) {
+    for (let n = 0, N = siteCount(CHORD_COUNT[key], 'chord', lean); n < N; n++) for (let t = 0; t < CHORD_TRIES; t++) {
       const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0);
       const x = Math.floor(c + Math.cos(a) * d), y = Math.floor(c + Math.sin(a) * d), dc = Math.hypot(x + 0.5 - c, y + 0.5 - c);
       if (dc < d0 || dc > d1 || !insideBorder(x, y, 2, size, size)) continue;
@@ -64,12 +65,12 @@ export function chordSites(world, spires) {
 export const chordFootprint = (s, size) => SHELL.concat([[0, 0], [-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]]).map(([i, j]) => (s.y + j) * size + s.x + i);
 export const seenChords = (sites, size, ex, br) => sites.map((s, i) => chordFootprint(s, size).some(c => ex[c] || br[c]) ? i : -1).filter(i => i >= 0);
 /** A save's `chordSkip`: whole site indices only (B-037). */
-export const validChordSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < CHORD_MAX) : [];
+export const validChordSkip = (v, max = CHORD_MAX) => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < max) : []; // S-100a: max per game
 
 /** Stamps the sites not in `skip` (before the Spire stamp and a save's broken cells): live / resolved as T.CHORD, silenced
  *  as T.ROCK. `states`: the save's `chords` (anything but 0 / 1 / 2 loads live). Hooks the world's break listener. */
 export function makeChords(game, skip, states) {
-  const w = game.world, sites = framed(w, game.spires, chordSites), at = new Map();
+  const w = game.world, sites = framed(w, game.spires, (iw, sp) => chordSites(iw, sp, game.lean)), at = new Map();
   w.chord = new Uint8Array(w.w * w.h); // site id + 1 on each stamped cell (tests set a chord cell aside as the gel's)
   sites.forEach((s, id) => {
     const v = Array.isArray(states) ? states[id] : 0;

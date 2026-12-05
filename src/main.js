@@ -40,6 +40,7 @@ import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
+import { setupLean } from './leanui.js'; import { leanName } from './lean.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
@@ -95,7 +96,7 @@ function showTitle() {
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
   const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0, best = save && save.records && save.records.best;
   $('cycle-line').classList.toggle('hidden', cyc < 1);
-  $('cycle-line').textContent = cyc >= 1 ? `Cycle ${cyc}${Number.isFinite(best) ? ` · best ${fmtTime(best)} to light every Spire` : ''}` : '';
+  $('cycle-line').textContent = cyc >= 1 ? `Cycle ${cyc}${leanName(save.lean) ? ' · ' + leanName(save.lean) : ''}${Number.isFinite(best) ? ` · best ${fmtTime(best)} to light every Spire` : ''}` : '';
 }
 
 function selectMode(mode) {
@@ -106,8 +107,8 @@ document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click
 
 function start(save, carry = null) {
   audio.unlock();
-  const seed = save ? save.seed : (Math.random() * 2 ** 31) | 0;
-  const next = new Game({ seed, mode: save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings });
+  const seed = save ? save.seed : carry && Number.isInteger(carry.seed) ? carry.seed : (Math.random() * 2 ** 31) | 0; // S-100a: a New Cycle's seed was drawn before its card
+  const next = new Game({ seed, mode: save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings, lean: carry ? carry.lean : null });
   if (carry) { next.cycle = carry.cycle; next.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
   // B-141: `game` changes only once the new world is drawn; on a throw the old one stays (page hide never saves a half start)
   try { renderer.attach(next); } catch (e) { renderer.attach(game); throw e; }
@@ -124,15 +125,18 @@ function start(save, carry = null) {
 
 $('continue').addEventListener('click', () => start(store.read()));
 const showGrow = setupGrow({ $, store, start, toast }); // S-93a (D-302): the title's Grow button
-/** S-29 (D-062): confirm, then a fresh random world one cycle on. Carries cycle, records, mode; resets everything else. */
-function newCycle(save) {
-  const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1;
-  if (!confirm(`Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`)) return false;
-  store.clear();
-  start(null, { cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
-  return true;
+const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
+/** S-29 (D-062), S-100a: the chooser (two seeded leanings or Plain; a cancel keeps the world), then a fresh random world one
+ *  cycle on. Carries cycle, records, mode; resets everything else. `then` runs after the new world starts. */
+function newCycle(save, opener, then) {
+  const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1, seed = (Math.random() * 2 ** 31) | 0; // the offer is this seed's
+  chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, lean => {
+    store.clear();
+    start(null, { seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
+    if (then) then();
+  });
 }
-$('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s); });
+$('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {
   if (store.exists()) {
     const msg = store.read() ? 'Start a new world? Your current world and upgrades will be replaced.'
@@ -454,7 +458,7 @@ function openEnding() {
 }
 function closeEnding() { back.closed('ending'); endingOpen = false; $('ending').classList.add('hidden'); input.pressed.clear(); }
 $('ending-continue').addEventListener('click', closeEnding);
-$('ending-cycle').addEventListener('click', () => { persist(); const s = game.toSave(); if (newCycle(s)) { closeEnding(); toast(`Cycle ${game.cycle}`, 3200, KEEP); } });
+$('ending-cycle').addEventListener('click', () => { persist(); newCycle(game.toSave(), $('ending-cycle'), () => { closeEnding(); toast(`Cycle ${game.cycle}`, 3200, KEEP); }); });
 $('ending-open').addEventListener('click', openEnding);
 // Any key or tap skips the sequence (and does nothing else: the press is swallowed).
 for (const ev of ['keydown', 'pointerdown']) addEventListener(ev, e => {

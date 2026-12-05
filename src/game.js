@@ -56,10 +56,10 @@ export function cleanRecords(r) {
 
 export class Game {
   /** `size` (S-45): cells per side of a new world; a save brings its own (`upgradeSave` checked it). */
-  constructor({ seed, mode, save, audio, settings = null, size = WORLD_SIZE_NEW }) {
+  constructor({ seed, mode, save, audio, settings = null, size = WORLD_SIZE_NEW, lean = null }) {
     this.audio = audio;
     this.mode = mode;
-    const skip = setupWorld(this, seed, save, size); // the vault skip list; World + every seeded site, then the Spire stamp (worldsetup.js)
+    const skip = setupWorld(this, seed, save, size, lean); // the vault skip list; World + every seeded site, then the Spire stamp (worldsetup.js)
     this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge } } })
     this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; // S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
     this.wake = null; this.wakeBlock = null; // S-23: the running Wake (never saved) / the Spire a failed one waits to be left
@@ -512,7 +512,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, frame: this.world.frame, mode: this.mode, // S-93a frame: 0, or 160 when grown
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), // S-87b: [count, timer] a pocket; S-89a: a byte a chord site
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), lean: this.lean, // S-100a lean; S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
       cycle: this.cycle, records: this.records, // S-29

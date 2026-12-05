@@ -8,3 +8,5 @@ system's line, or a later addition to a part-4 line, goes here.
 - Knot gate (S-99c, `tools/knotrun.mjs`, D-366): mid build on a Veil / Deep Relay pad (both sizes), cuts seen knots
   as the probe; d1 worth bands, d2 reported; in smoke (`knot.cjs`). `KNOT_PAY` 2◆+1▲ Veil / 3◆+2▲ Deep.
 - World setup (Build 306, `worldsetup.js` `setupWorld`, D-370): Game's World + seeded sites + Spire stamp, in that order; `game.js` calls it once.
+- Leanings (S-100a, `lean.js` / `leanui.js`, D-371 / D-373): New Cycle's chooser offers two seeded `LEANINGS` + Plain;
+  the pick doubles one family's per-ring count (`siteCount`, passed to each draw); saved `lean` (format 40). `lean.cjs`.

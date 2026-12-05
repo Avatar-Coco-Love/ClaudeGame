@@ -9,6 +9,7 @@ import { RINGS, T, SEEP_COUNT, SEEP_GAP, SEEP_TRIES, SEEP_RATE, SEEP_REACH, SEEP
 import { seededStream, insideBorder } from './world.js';
 import { gelSites } from './gel.js';
 import { chordSites } from './chord.js';
+import { siteCount } from './lean.js';
 
 const RING = { veil: 1, deep: 2 }, KEYS = Object.keys(SEEP_COUNT);
 export const SEEP_MAX = KEYS.reduce((n, k) => n + SEEP_COUNT[k], 0);
@@ -22,18 +23,18 @@ function band(world, ring) {
 
 /** What a seep keeps clear of (SEEP_GAP from each centre): vaults, Spires, gel pockets, chord centres. `gel`: the pockets' cells
  *  (read as open, so the choice is the same before and after the gel is carved). World as generated (chordSites reads it). */
-export function seepTaken(world, spires) {
+export function seepTaken(world, spires, lean = null) {
   const gs = gelSites(world.seed, world.w, spires);
-  return { taken: [...world.allVaults, ...(spires || []), ...gs, ...chordSites(world, spires)], gel: new Set(gs.flatMap(g => g.cells)) };
+  return { taken: [...world.allVaults, ...(spires || []), ...gs, ...chordSites(world, spires, lean)], gel: new Set(gs.flatMap(g => g.cells)) };
 }
 
 /** Seep sites: [{ x, y, ring, key, spring }]. Veil first, then Deep, from its own stream ('seep', 2 draws a try; a site has
  *  no shape draws, so no per-site stream, D-296): a spring whose 5×5 is all natural rock / ore of its ring (≥ 2 cells from any open cell). */
-export function seepSites(world, taken, gel = new Set()) {
+export function seepSites(world, taken, gel = new Set(), lean = null) {
   const W = world.w, rand = seededStream(world.seed, 'seep'), c = W / 2, out = [];
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
-    for (let n = 0; n < SEEP_COUNT[key]; n++) {
+    for (let n = 0, N = siteCount(SEEP_COUNT[key], 'seep', lean); n < N; n++) {
       for (let t = 0; t < SEEP_TRIES; t++) {
         const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0);
         const x = Math.floor(c + Math.cos(a) * d), y = Math.floor(c + Math.sin(a) * d);
@@ -57,7 +58,7 @@ export function seepSites(world, taken, gel = new Set()) {
 /** The 5×5 footprint of a site: the save upgrade skips a site with any explored / broken cell in it (D-023). */
 export const seepFootprint = (s, W) => { const o = []; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) o.push((s.y + j) * W + s.x + i); return o; };
 export const seenSeeps = (sites, W, ex, br) => sites.map((s, i) => seepFootprint(s, W).some(c => ex[c] || br[c]) ? i : -1).filter(i => i >= 0);
-export const validSeepSkip = v => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < SEEP_MAX) : [];
+export const validSeepSkip = (v, max = SEEP_MAX) => Array.isArray(v) ? v.filter(i => Number.isInteger(i) && i >= 0 && i < max) : []; // S-100a: max per game
 
 /** Stamps every site not in `skip` (before a save's broken cells): the spring open, its 8 neighbours ring rock. `sites` were
  *  chosen on the world as generated (Game picks them before the gel is carved). */
