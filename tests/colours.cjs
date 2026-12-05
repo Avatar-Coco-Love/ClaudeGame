@@ -33,7 +33,7 @@ const deltaE = (a, b, vision) => { const A = lab(sim(a, vision)), B = lab(sim(b,
 // MIN_DE (S-40: "a pair that fails gets a shape difference, not a new colour"). Each shape is proved from the draw code.
 function groups() {
   const read = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
-  const src = read('config.js'), seepv = read('seepview.js'), bolv = read('bolideview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js');
+  const src = read('config.js'), seepv = read('seepview.js'), bolv = read('bolideview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js'), knotv = read('knotview.js');
   const list = name => JSON.parse(src.match(new RegExp(`${name} = (\\[[^\\]]*\\])`))[1].replace(/'/g, '"'));
   const shapes = {
     // world: every Anomaly site is the same hexagram (two triangles), so the kinds rest on colour alone
@@ -49,6 +49,7 @@ function groups() {
     pool: /ctx\.fillRect\(p\[0\], p\[1\], CELL, CELL\)/.test(seepv), // S-91b: a flooded cell is a whole-cell fill, no glyph
     hexline: /hex\(ctx, b\.x, b\.y, RPX, a\); ctx\.stroke\(\)/.test(bolv), // S-92b: the bolide, a hexagon outline with facet lines
     hatch: /t === T\.TEMPER\) \{[^}]*for \(const o of \[-4, 4\]\)/.test(terr), // S-94b1: a temper cell's diagonal cross-hatch
+    loop: /ctx\.strokeRect\(px - h, py - h, 2 \* h, 2 \* h\);[^}]*ctx\.lineTo\(px - d, py\)/.test(knotv), // S-99b1: a knot's interlaced loop (square + 45° square)
     plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
@@ -113,7 +114,12 @@ function groups() {
   const teM = src2.match(/TEMPER_EDGE = '(#[0-9a-f]{6})'/), temper = teM && { id: 'temper', c: teM[1], shape: 'hatch' };
   const kiln = [...walls, ...ground].filter(o => o.id.startsWith('Kiln')).map(o => ({ ...o, shape: 'plain' })), calx = res.find(o => o.id === 'calx');
   if (temper) for (const o of [...kiln, calx, bolide && { ...bolide, shape: 'hexline' }].filter(Boolean)) pairs.push([temper, o]);
-  return { pairs, shapes, counts: { temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-99b1: the knot's pale ivory loop vs the Veil / Deep fills and edges it sits in by colour alone (ΔE ≥ 28); vs the
+  // chord's lime (24 under tritanopia), the bolide, temper and the ores by shape (D-361).
+  const knM = src2.match(/KNOT_EDGE = '(#[0-9a-f]{6})'/), knot = knM && { id: 'knot', c: knM[1], shape: 'loop' };
+  const vd = [...walls, ...ground].filter(o => /^(Veil|Deep) /.test(o.id));
+  if (knot) for (const o of [...vd, chord, bolide && { ...bolide, shape: 'hexline' }, temper, ...res].filter(Boolean)) pairs.push([knot, o]);
+  return { pairs, shapes, counts: { knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -127,6 +133,7 @@ function run() {
   out.push({ name: 'colours: read the chord (S-89a) and the 10 ring edges + 5 ores it must read apart from', ok: counts.chord === 15, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the bolide (S-92b) and the 10 ring edges, 10 ring fills, seep, chord and 5 ores it must read apart from', ok: counts.bolide === 27, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read temper (S-94b1) and the 4 Kiln fills / edges, Calx and the bolide it must read apart from', ok: counts.temper === 6, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the knot (S-99b1) and the 8 Veil / Deep fills / edges, chord, bolide, temper and 5 ores it must read apart from', ok: counts.knot === 16, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',

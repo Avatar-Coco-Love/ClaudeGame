@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.237 — 2026-12-05
+- Knots now have their own look: a pale interlaced loop on a dark cell. As you carve close round one, a faint outline
+  traces the rock still joined to it, so you can see the islet forming and which cell still ties it. Hitting a knot
+  gives a warning tick and a hint; freeing one chimes and shows "Knot freed +8 ◆ +1 ▲"; breaking one cracks dully.
+
 ## v1.21.236 — 2026-12-05
 - New in the Veil and the Deep: knots, 4 in each ring, sealed in rock. Carve a ring round one until it stands alone
   (or with at most 8 rock cells round it) and it pays shards and prisms; beam the knot itself and it shatters for
@@ -109,20 +114,4 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
   first, grouped by milestone. Updates since you last looked carry a "New" tag; "Older versions" reaches back further.
   On the smallest phones, Settings now scrolls to show this row.
 
-## v1.21.211 — 2026-12-03
-- The big map's legend now has a "Temper" row: an ember cross-hatched square for each heat vein you've seen and not
-  yet cut. On the smallest phones the legend may take a fifth line.
-
-## v1.21.210 — 2026-12-03
-- No change in play: a health check. The Temper test that keeps Drift and Surge's vein rewards equal is now steadier:
-  it only gives a verdict when enough veins were cut, and no single test world can swing it.
-
-## v1.21.209 — 2026-12-03
-- No change in play: a planning update. Next, the map's legend gains a "Temper" row (it may take a fifth line on the
-  smallest phones). The Shoal gets no Temper-style vein. Before the Play Store's closed test, testers are gathered first.
-
-## v1.21.208 — 2026-12-03
-- The Temper milestone is complete. A Temper vein now pays 1 ⬟ and 8 ◆ (was 24 ⬟ and 20 ◆): for the time it takes, about
-  the rate of Kiln mining, so a vein is a good detour, not a jackpot. Cutting one is unchanged, the same in Drift and Surge.
-
-Older entries: `archive/changelog-*.md` (latest: `changelog-v1.20.199-v1.20.207.md`).
+Older entries: `archive/changelog-*.md` (latest: `changelog-v1.21.208-v1.21.211.md`).

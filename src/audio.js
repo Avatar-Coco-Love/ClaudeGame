@@ -142,6 +142,10 @@ export class Audio {
   // chord note's peak, audio.cjs). The pay plays depositDone.
   temperDull() { this.tone(170, 0.06, { type: 'sine', vol: 0.035, slide: -40, throttle: 0.3, key: 'tdull' }); }
   temperKey() { this.tone(1319, 0.5, { type: 'sine', vol: 0.05 }); this.tone(1976, 0.35, { type: 'sine', vol: 0.015, delay: 0.03 }); }
+  // S-99b1: a beam hit on a knot, a short warn tick (≤ 1 / 0.3 s, knotview.js); a shattered knot, a dull low crack. Both under
+  // the chord note's peak (audio.cjs). A freed knot plays depositDone.
+  knotTick() { this.tone(330, 0.05, { type: 'triangle', vol: 0.03, throttle: 0.3, key: 'ktick' }); }
+  knotCrack() { this.tone(110, 0.22, { type: 'sine', vol: 0.045, slide: -60 }); this.tone(73, 0.3, { type: 'sine', vol: 0.02, delay: 0.02 }); }
   weave() { this.tone(880, 0.07, { type: 'sine', vol: 0.05, slide: -220 }); } // S-79a: a short soft knit as a cell is laid
   modeSwitch() { this.tone(520, 0.06, { type: 'sine', vol: 0.06 }); } // S-13: a short soft click when Q / ⟂ changes the beam
   // S-14: Pulse release, a soft low thump (sine, pitch drops) that grows with the charge; a fizzle is a faint short tick.

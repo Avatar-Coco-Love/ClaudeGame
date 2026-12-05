@@ -19,3 +19,16 @@ alternatives). D-360 on.
 - Rejected: KNOT_NEAR ≥ KNOT_ISLE so a 9-cell chain far from the knot is seen (only reachable by carving a long
   snake inside sealed rock; the spec's 4 holds every ring and moat shape); a per-carver hook (five call sites, easy to
   miss one); a toast now (b1 owns the read, one slice each).
+
+## D-361 — S-99b1 as built: the knot's mark, islet outline, tick / chime / crack, toasts, hint (Build 296, S-99b1)
+- `knotview.js` holds the look; `knot.js` keeps the rules. The mark (a square and the same square at 45°) draws in the
+  world layer, only once the knot's cell is explored (sticky `s.seen`), never in the terrain chunk (which ignores seen).
+- KNOT_EDGE `#7fb8ff` → `#f8f8c8` pale ivory: the old blue was ΔE 13 from the Veil rock edge (tritanopia). A grid
+  search found no bright hue ≥ 25 from all of Veil / Deep, the chord, the bolide and temper; ivory clears the 8
+  Veil / Deep fills / edges at 28 under the four visions (colour alone), the chord (24) and ores go by shape (`loop`).
+- Outline: the region is flooded with cap KNOT_LINE_MAX (2 × KNOT_ISLE = 18) and cached on the site (`s.isle`); knot.js
+  clears it on any break within KNOT_LINE_MAX + 1 cells (a region ≤ 18 lies within 17). Woven rock laid later does not
+  clear it (the free rule also runs on breaks only). Drawn at alpha KNOT_LINE_A 0.55 (0.4 was lost against rock edges).
+- Tick rate kept in `knotview.js` on `stats.time` (testable in node), the audio throttle as a second guard. The hint:
+  once a session, KNOT_HINT_S 5 s after the first hit on a seen knot. Free: `depositDone(2)`; shatter: `knotCrack()`.
+- Rejected: a terrain-chunk glyph (paints unseen knots); re-flooding every frame (cost); a toast per tick (noise).

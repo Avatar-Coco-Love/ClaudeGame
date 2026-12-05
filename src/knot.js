@@ -6,7 +6,7 @@
 // world as generated (a grown world's from its 160 frame, `framed`), each site its own stream 'knot:' + k (D-025). Saved:
 // `knots` (a byte a site: 0 live, 1 freed, 2 shattered) and `knotSkip` (sites an old save had seen, D-023).
 import { RINGS, T, CELL, KINDS } from './config.js';
-import { KNOT_COUNT, KNOT_SEAL, KNOT_GAP, KNOT_TRIES, KNOT_INSET, KNOT_NEAR, KNOT_ISLE, KNOT_PAY } from './config-2.js';
+import { KNOT_COUNT, KNOT_SEAL, KNOT_GAP, KNOT_TRIES, KNOT_INSET, KNOT_NEAR, KNOT_ISLE, KNOT_PAY, KNOT_LINE_MAX } from './config-2.js';
 import { seededStream, insideBorder } from './world.js';
 import { bolideTaken, bolideSites } from './bolide.js';
 import { temperTaken, temperSites } from './temper.js';
@@ -99,27 +99,31 @@ export const liveKnots = game => game.knots.sites.filter(s => s.on && s.state ==
 
 const solid = t => t !== T.EMPTY && t !== T.WOVEN;
 
-/** Cells in the knot's 8-connected solid region, counting stops at `cap` + 1 (the flood never walks the whole cave). */
-export function islandSize(world, s, cap = KNOT_ISLE) {
+/** The knot's 8-connected solid region as a Set of cell indices; the flood stops at `cap` + 1 cells (never the whole cave). */
+export function islandCells(world, s, cap = KNOT_ISLE) {
   const W = world.w, start = s.y * W + s.x, seen = new Set([start]), todo = [start];
-  if (!solid(world.cells[start])) return 0;
+  if (!solid(world.cells[start])) return new Set();
   while (todo.length) {
     const q = todo.pop(), qx = q % W, qy = (q - qx) / W;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       const x = qx + i, y = qy + j, n = y * W + x;
       if ((i || j) && world.inBounds(x, y) && !seen.has(n) && solid(world.cells[n])) {
         seen.add(n); todo.push(n);
-        if (seen.size > cap) return seen.size;
+        if (seen.size > cap) return seen;
       }
     }
   }
-  return seen.size;
+  return seen;
 }
+export const islandSize = (world, s, cap = KNOT_ISLE) => islandCells(world, s, cap).size;
 
 function knotBreak(game, x, y) {
   const w = game.world;
   for (const s of game.knots.sites) {
-    if (!s.on || s.state !== LIVE || Math.max(Math.abs(s.x - x), Math.abs(s.y - y)) > KNOT_NEAR) continue;
+    if (!s.on || s.state !== LIVE) continue;
+    const d = Math.max(Math.abs(s.x - x), Math.abs(s.y - y));
+    if (d <= KNOT_LINE_MAX + 1) s.isle = null; // S-99b1: the outline's cached region (knotview.js) is redrawn after a break that can touch it
+    if (d > KNOT_NEAR) continue;
     if (w.cells[s.y * w.w + s.x] !== T.KNOT) { spend(game, s, SHATTERED); continue; } // the knot itself broke: no pay
     if (islandSize(w, s) <= KNOT_ISLE) free(game, s);
   }
@@ -130,6 +134,7 @@ function spend(game, s, state) {
   game.knots.last = { state, key: s.key, pay: state === FREED ? { ...KNOT_PAY[s.key] } : null };
   const cx = (s.x + 0.5) * CELL, cy = (s.y + 0.5) * CELL;
   if (game.burst) game.burst(cx, cy, state === FREED ? 36 : 18, game.world.look(s.x, s.y, T.KNOT).edge, state === FREED ? 240 : 140);
+  if (game.audio) { if (state === FREED) game.audio.depositDone(2); else game.audio.knotCrack(); } // S-99b1: the bank chime / a dull crack
   game.notify(state === FREED ? 'knot-freed' : 'knot-shattered');
 }
 

@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -141,6 +141,9 @@ async function browserChecks(browser, url, check, errors) {
   const td = shots['temperDull()'], tk = shots['temperKey()']; // S-94b2: a cold hit's tick (≤ 1 / 0.3 s), the key's ring (once a crossing)
   check('S-94b2 temper sounds: dull tick and key ring under the chord note\'s peak, audible, < 1 % energy > 2 kHz; the tick loud ≤ 0.1 s, the ring ≤ 0.5 s',
     [td, tk].every(v => v && v.peakDb > -60 && v.peakDb <= cn.peakDb && v.above2k < 1) && td.loudS <= 0.1 && tk.loudS <= 0.5, JSON.stringify({ td, tk, cn }));
+  const kt = shots['knotTick()'], kc = shots['knotCrack()']; // S-99b1: a beam hit on a knot (≤ 1 / 0.3 s), the shatter (once a knot)
+  check('S-99b1 knot sounds: warn tick and shatter crack under the chord note\'s peak, audible, < 1 % energy > 2 kHz; the tick loud ≤ 0.1 s, the crack ≤ 0.3 s',
+    [kt, kc].every(v => v && v.peakDb > -60 && v.peakDb <= cn.peakDb && v.above2k < 1) && kt.loudS <= 0.1 && kc.loudS <= 0.3, JSON.stringify({ kt, kc, cn }));
   const cr = shots['crunch()']; // S-53c: the Burrower bite crunch, a short low noise burst
   check('Burrower bite crunch: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.3 s (S-53c)', cr && cr.peakDb <= -24 && cr.peakDb > -60 && cr.above2k < 1 && cr.loudS <= 0.3, JSON.stringify(cr));
   const ro = shots['riftOpen()'], rc = shots['riftClose()']; // S-57b: once per rift (every 4–6 min), soft sines like the Anomaly set
