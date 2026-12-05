@@ -82,3 +82,17 @@ export const knotHint = g => !!(g.knots && g.knots.hintUntil !== undefined && g.
 
 /** The toast for `knots.last` (main.js, on 'knot-freed' / 'knot-shattered'). */
 export const knotToast = last => last && last.state === FREED ? `Knot freed +${last.pay.shard} ◆ +${last.pay.prism} ▲` : 'Knot shattered';
+
+/** S-99b3: the map and its legend glyph: the loop at the map's size, in KNOT_EDGE. */
+export function knotMapMark(m, x, y) { m.strokeStyle = KNOT_EDGE; m.lineWidth = 1.1; knotMark(m, x, y, 2.5); }
+
+/** On the map: each seen live knot at its cell (freed or shattered: none). */
+export function drawKnotMarks(m, g, sc, note) {
+  if (!g.knots) return;
+  for (const s of g.knots.sites) {
+    if (!liveSeen(g, s)) continue;
+    const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
+    knotMapMark(m, x * sc, y * sc);
+    if (note) note('knot', x, y);
+  }
+}

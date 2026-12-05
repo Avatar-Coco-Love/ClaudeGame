@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.241 — 2026-12-05
+- Knots now show on the map: a seen knot is marked with its pale ivory loop until you free it or it shatters.
+- The Guide has a Knot row: carve a ring round it, never cut it; the marked cells still tie it.
+
 ## v1.21.240 — 2026-12-05
 - A new world starts a touch faster: knot placement no longer works out the Kiln's sites twice.
 

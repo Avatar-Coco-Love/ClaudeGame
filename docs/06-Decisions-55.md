@@ -59,3 +59,14 @@ alternatives). D-360 on.
 - Rejected: a cache keyed on the world (cells change after the stamps; stale draws), one shared site pass in `Game`
   (grown worlds draw on the frame world, Kiln on their own: a wider change for an audit). Left as debt in `04-…-4`.
 
+
+## D-365 — S-99b3 as built: the knot on the map and in the Guide; the legend row waits (Build 300)
+- Map: a seen live knot draws its loop (half size 2.5, `KNOT_EDGE`, line 1.1) at its cell; spent, none. The minimap
+  cell colour becomes `KNOT_EDGE` ivory [248, 248, 200] (the D-360 blue read as nothing the knot shows in play).
+  Guide: ✸ Knot after Temper, the island rule in one line, the pay range.
+- Legend measured first (D-329): 22 kinds fit 5 lines normal everywhere and Large at 360 / 375 / 390, but Large at
+  320×568 takes 6 (the wrap leaves "Old edge" alone; 50 px still free). Column gap 5 → 4 / 3 px and glyph gap 3 → 2
+  stay at 6. D-329 asked for a Design item before the 22nd kind, and the ≤ 5 check is not loosened in a build PR, so
+  the row is split off: Q-070 for Design 302; S-99b3b adds the row once it is answered.
+- Rejected: loosening the ≤ 5 line check here (a Design call, D-329); renaming or reordering (D-297 / D-298);
+  shipping the map mark later too (the mark is usable without a row: the Guide names it).

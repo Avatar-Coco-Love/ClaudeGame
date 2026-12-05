@@ -15,6 +15,7 @@ import { drawChordMarks } from './chord.js';
 import { drawSeepMarks } from './seepview.js';
 import { drawBolideMarks } from './bolideview.js';
 import { drawTemperMarks } from './temperview.js';
+import { drawKnotMarks } from './knotview.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
@@ -25,7 +26,7 @@ const MINI_COLORS = {
   [T.CRYSTAL]: [46, 242, 255], [T.PRISM]: [255, 79, 216], [T.BEDROCK]: [16, 18, 30],
   [T.VAULT]: [235, 252, 255], [T.CACHE]: [255, 255, 255], // S-9: vault shells read white on the minimap
   [T.LUMEN]: [255, 201, 79], [T.TIDE]: [216, 255, 240], [T.CALX]: [200, 160, 255], // S-49
-  [T.BOSS_CORE]: [255, 160, 64], [T.BOSS_PLATE]: [255, 138, 168], [T.WOVEN]: [150, 220, 230], [T.CHORD]: [198, 255, 90], [T.TEMPER]: [255, 74, 28], [T.KNOT]: [127, 184, 255], // S-60a; S-79a; S-89a; S-94a; S-99a
+  [T.BOSS_CORE]: [255, 160, 64], [T.BOSS_PLATE]: [255, 138, 168], [T.WOVEN]: [150, 220, 230], [T.CHORD]: [198, 255, 90], [T.TEMPER]: [255, 74, 28], [T.KNOT]: [248, 248, 200], // S-60a; S-79a; S-89a; S-94a; S-99a (S-99b3: KNOT_EDGE ivory, as its mark)
   [T.SPIRE_SHELL]: [150, 140, 220], [T.SPIRE]: [120, 104, 200], [T.FACET]: [150, 140, 220], // S-19: dim violet; S-27's mark is spire.js drawSpireMarks
 };
 // S-8: the minimap tints ROCK/DENSE by ring, a dimmed mix of the ring's fill and edge so rings read at a glance.
@@ -101,6 +102,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawSeepMarks(m, g, sc, note); // S-91b: a seen spring a pale dot, its explored flood pale cells
   drawBolideMarks(m, g, sc, note); // S-92b: a seen live bolide, an outlined hexagon with a centre dot
   drawTemperMarks(m, g, sc, note); // S-94b2: a seen live temper vein, an ember cross-hatched square
+  drawKnotMarks(m, g, sc, note); // S-99b3: a seen live knot, the ivory loop
   drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown
   drawAnomalyMarks(m, g, sc, note); // S-37: seen sites, filled when charged, hollow while recharging
   drawRiftMark(m, g, sc); // S-57a: an open rift's pocket

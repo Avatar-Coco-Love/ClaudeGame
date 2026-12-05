@@ -28,3 +28,11 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
 - Workflow review (D-138): a watch with a number (264's 110 ms) was passed in a docs session and only noted; the next
   audit acted. Fine as is. Too little: profiling of site draws as systems were added (each new site re-runs the earlier
   ones' taken lists). Too much: none seen.
+
+## Session 300 — Build: S-99b3 knot on the map + Guide row (v1.21.241, D-365)
+- `knotview.js` `drawKnotMarks` / `knotMapMark` (hud.js one call); minimap `T.KNOT` → `KNOT_EDGE`; Guide ✸ Knot row.
+  New `knotmap.cjs` (node: seen only, at its cell, none once freed / shattered, minimap colour; browser: the open map
+  draws it, none once shattered): fails on v1.21.240. `guide.cjs` gains the row check.
+- Measured the legend first: 22 kinds take Large text to 6 lines at 320×568 (normal 5; 360+ Large 5); tighter gaps do
+  not help. The ≤ 5 check stays; the "Knot" row is split off to Q-070 (Design 302) and S-99b3b.
+- Observed (390×844 big map screenshot): the ivory loop reads beside the Nexus, distinct from the ore pixels. No bugs.
