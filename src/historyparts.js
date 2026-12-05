@@ -1,6 +1,7 @@
 // S-96a (D-326): Version History's data. The archived changelog parts, newest first (history.cjs checks this list
 // against docs/archive), and each minor's milestone name, one line per minor (D-046 / D-108: minor = milestones shipped).
 export const HISTORY_PARTS = [
+  'changelog-v1.21.216-v1.21.225.md',
   'changelog-v1.21.212-v1.21.215.md',
   'changelog-v1.21.208-v1.21.211.md',
   'changelog-v1.20.199-v1.20.207.md',
@@ -66,5 +67,5 @@ export const MINOR_NAMES = {
   '1.19': 'M24 Seep',
   '1.20': 'M25 Bolide',
   '1.21': 'M26 Temper',
-  '1.22': 'M27 Store readiness',
+  '1.22': 'M28 Knot', // Audit 304 (B-154, D-368): was 'M27 Store readiness'; D-357: a minor follows ship order
 };

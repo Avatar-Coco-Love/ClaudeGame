@@ -42,6 +42,16 @@ async function nodeChecks(check) {
     gaps.length === 0 && post[post.length - 1] === 0 && named.length === 0, JSON.stringify({ gaps: gaps.slice(0, 5), named }));
   const unnamed = [...new Set(es.map(e => minorOf(e.version)))].filter(m => !MINOR_NAMES[m]);
   check('S-96a every minor in 05 has a milestone name (historyparts.js)', unnamed.length === 0, unnamed.join());
+  // Audit 304 (B-154, D-368): v1.22 was named for M27 while M28 shipped it (D-357: a minor follows ship order). Each
+  // minor in 05 names a milestone whose roadmap heading (docs/04-Roadmap*.md) is marked ✅.
+  const rmHeads = fs.readdirSync(path.join(ROOT, 'docs')).filter(f => /^04-Roadmap/.test(f))
+    .flatMap(f => fs.readFileSync(path.join(ROOT, 'docs', f), 'utf8').split('\n').filter(l => l.startsWith('## ')));
+  const unshipped = [...new Set(es.map(e => minorOf(e.version)))].filter(m => MINOR_NAMES[m]).filter(m => {
+    const n = MINOR_NAMES[m].split(' ')[0];
+    return !rmHeads.some(l => l.includes('✅') && new RegExp(`(^## |✅ )${n}\\b`).test(l));
+  });
+  check('S-96a each minor in 05 is named for a milestone the roadmap marks ✅ (D-357 ship order)', unshipped.length === 0,
+    unshipped.map(m => m + ' ' + MINOR_NAMES[m]).join());
   check('S-96a pages.yml copies the changelog and its archive into the site',
     /cp docs\/05-Changelog\.md _site\/docs\//.test(fs.readFileSync(path.join(ROOT, '.github/workflows/pages.yml'), 'utf8'))
       && /cp docs\/archive\/changelog-\*\.md _site\/docs\/archive\//.test(fs.readFileSync(path.join(ROOT, '.github/workflows/pages.yml'), 'utf8')));

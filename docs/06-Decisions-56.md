@@ -29,3 +29,16 @@ alternatives). D-366 on.
 - Rejected: a 6-line allowance at every width (360+ does not need it; a loose check hides drift); a smaller gap (no
   line saved); a shorter word or a merged row (D-298: the legend's job is glyph → word); shrinking the map to make
   room (lines are a width limit, not height); leaving Knot off the legend (a map mark with no row, D-329).
+
+## D-368 — Audit 304: v1.22 is named for M28; a check ties each minor's name to a shipped milestone (fixes B-154)
+- `historyparts.js` `MINOR_NAMES['1.22']` still said "M27 Store readiness" (written when D-108 expected M27 next);
+  D-357 gives the minor to whichever ships first, and M28 the Knot shipped v1.22.244. Version history titled the
+  Knot's entries as Store readiness. Now "M28 Knot".
+- `history.cjs`: each minor in `05` must name a milestone whose `04-Roadmap*` heading carries ✅. Fails on v1.22.244
+  (`1.22 M27 Store readiness`), passes now. M27 gets the next minor when it ships (its heading says "next minor").
+- Rejected: reading the names from `02`'s scope line (a handoff note, rewritten often); deriving the name from the
+  changelog text (free prose); leaving the name and noting it (the Version history is player-facing).
+- Order: nothing is specced after M28 and M27 e / f / g2 wait on the owner (Q-067 / Q-068, D-355), so Build 305
+  takes audit 299's debt: one shared site pass in `Game` (seep / vents / lairs drawn once, not 3×; D-364 measured
+  bigworld alone at 126 ms vs its 130 ms line), measured before / after, same sites. Design 307 plans M29.
+  Rejected: swapping 305 to Design (the rotation check holds the type); an unspecced gameplay build.
