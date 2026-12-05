@@ -28,7 +28,7 @@ and add new systems here (or a new part) rather than in `02`.
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). Pick (S-95, D-319): Craft-tab "Place this next". `08`.
 - Bolides (S-92a/b, `bolide.js`): towed home by 2-wide roads, 2×2 turns (D-311); gate `bolidrun` (D-313). `08-…-3`.
 - Temper (S-94a…d, `temper.js`): 6 Kiln veins, cut at heat ≥ 0.5, map legend row (D-329); gate `temperrun` (D-328; ≥ 10 veins a mode, D-333). `08-…-3`.
-- Knot (S-99a, `knot.js`, D-356 / D-360): 4 Veil + 4 Deep `T.KNOT` cells sealed in rock; its 8-connected solid island ≤ 9 frees it (pay), a hit shatters it; read `knotview.js` (D-361). `07-…-41`.
+- Knot (S-99a, `knot.js`, D-356 / D-360): 4 Veil + 4 Deep `T.KNOT` cells sealed in rock; its 8-connected solid island ≤ 9 frees it (pay), a hit shatters it; read `knotview.js` (D-361/363). `07-…-41`.
 - Seeps (S-91a…c, `seep.js`): 6 sealed springs; a carve wakes a 40-cell flood (ore beside +2). `08-…-3`.
 - Chords (S-89a…c, `chord.js`, gate `chordrun`): 6 Veil + 6 Deep sites, all broken in 4 s pays: `08-…-3`.
 - Gel (S-87, `gel.js`), Geode (S-88, `geode.js`): `08-…-3`.

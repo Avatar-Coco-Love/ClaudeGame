@@ -6,7 +6,7 @@
 // world as generated (a grown world's from its 160 frame, `framed`), each site its own stream 'knot:' + k (D-025). Saved:
 // `knots` (a byte a site: 0 live, 1 freed, 2 shattered) and `knotSkip` (sites an old save had seen, D-023).
 import { RINGS, T, CELL, KINDS } from './config.js';
-import { KNOT_COUNT, KNOT_SEAL, KNOT_GAP, KNOT_TRIES, KNOT_INSET, KNOT_NEAR, KNOT_ISLE, KNOT_PAY, KNOT_LINE_MAX } from './config-2.js';
+import { KNOT_COUNT, KNOT_SEAL, KNOT_GAP, KNOT_TRIES, KNOT_INSET, KNOT_NEAR, KNOT_ISLE, KNOT_PAY } from './config-2.js';
 import { seededStream, insideBorder } from './world.js';
 import { bolideTaken, bolideSites } from './bolide.js';
 import { temperTaken, temperSites } from './temper.js';
@@ -122,8 +122,8 @@ function knotBreak(game, x, y) {
   for (const s of game.knots.sites) {
     if (!s.on || s.state !== LIVE) continue;
     const d = Math.max(Math.abs(s.x - x), Math.abs(s.y - y));
-    if (d <= KNOT_LINE_MAX + 1) s.isle = null; // S-99b1: the outline's cached region (knotview.js) is redrawn after a break that can touch it
     if (d > KNOT_NEAR) continue;
+    s.ties = null; // S-99b2: the cached tie cells (knotview.js) are counted again after a nearby break
     if (w.cells[s.y * w.w + s.x] !== T.KNOT) { spend(game, s, SHATTERED); continue; } // the knot itself broke: no pay
     if (islandSize(w, s) <= KNOT_ISLE) free(game, s);
   }
