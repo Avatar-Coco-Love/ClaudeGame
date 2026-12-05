@@ -60,6 +60,6 @@ Built before the blocked M27 slices (e / f / g2 wait on owner answers). Order: a
 
 ## Patch slices while M27 waits (D-351, `07-Build-Specs-40.md`; no milestone)
 Design 287's HUD play-test passed; these fix what it and earlier notes found. Order: a → b → c.
-- **S-98a** Keys rebinding on a touch device once a hardware key is pressed (D-352, closes Q-023).
+- ✅ **S-98a** (v1.21.229) Keys rebinding on a touch device once a hardware key is pressed (D-352, closes Q-023).
 - ✅ **S-98b** (v1.21.232) Version history: "Older versions" loads ≥ 20 entries a tap (Design 272's note).
-- **S-98c** Desktop ✦: the S-95 strip inline after the count, clear of it. Then M28 (D-356) → `04-Roadmap-8.md`.
+- ✅ **S-98c** (v1.21.234) Desktop ✦: the S-95 strip inline after the count, clear of it (D-358). Then M28 (D-356) → `04-Roadmap-8.md`.

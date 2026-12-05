@@ -64,3 +64,11 @@ alternatives). D-351 on.
   so whichever of M28 / M27 ships first is v1.22, the other v1.23. Roadmap headings say "next minor" until then.
 - Rejected: holding M28's minor bump until M27 ships (a finished milestone with no version); a 2.0 (no break in
   saves or play to mark).
+
+## D-358 — Desktop ✦: the S-95 strip inline after the count (Build 293, S-98c)
+- Measured: at Large text (1280×720 and 1440×900) the 20 px-tall count reached y 202 and the absolute strip started at
+  y 200, so they overlapped; at size 1 they only just cleared. On desktop (`body:not(.touch)`) `#place-more` is now
+  static, inline after the count (margin 4 px), before the key hint (moved before `<kbd>` in `index.html`); the
+  button grows wider, not taller. Touch keeps the badge count and the bottom strip (kbd is hidden there anyway).
+- Rejected: a taller desktop button (pushes the folded 1280×720 rows toward the aim zone); a smaller strip font (10 px
+  is already the floor); hiding the strip at Large text (the read goes away for those who need it most).

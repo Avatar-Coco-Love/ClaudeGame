@@ -54,6 +54,22 @@ async function browserChecks(browser, url, check, errors, shot) {
     glyph: document.getElementById('place-glyph').textContent, n: document.getElementById('beacon-count').textContent, more: document.getElementById('place-more').textContent }; });
   check('S-95 B 30 cells out places the picked Relay (not a Beacon); on it the button is the pick-up (⊕ ↑), no strip',
     c.r === 'placed' && c.k === 'relay' && c.relays === 1 && c.beacons === 0 && c.glyph === '⊕' && c.n === '↑' && c.more === '', JSON.stringify(c));
+  // S-98c desktop: at 1280×720 and 1440×900, both text sizes, the strip sits inline after the count (no overlap), both inside ✦.
+  const seen = [];
+  await pg.evaluate(() => { const g = window.__lumen.game; g.craft.relay = 1; g.craft.beacon = 2; g.craft.last = 'beacon'; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
+  for (const [w, h] of [[1280, 720], [1440, 900]]) for (const large of [false, true]) {
+    await pg.setViewportSize({ width: w, height: h });
+    await pg.evaluate(l => document.documentElement.classList.toggle('text-large', l), large); await pg.waitForTimeout(200);
+    const m = await pg.evaluate(() => { const r = e => { const b = document.getElementById(e).getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width }; };
+      return { btn: r('beacon-btn'), n: r('beacon-count'), more: r('place-more'), text: document.getElementById('place-more').textContent }; });
+    const inBtn = x => x.w > 0 && x.l >= m.btn.l - 0.5 && x.r <= m.btn.r + 0.5 && x.t >= m.btn.t - 0.5 && x.b <= m.btn.b + 0.5;
+    const apart = m.more.l >= m.n.r - 0.5 || m.more.r <= m.n.l + 0.5 || m.more.t >= m.n.b - 0.5 || m.more.b <= m.n.t + 0.5;
+    seen.push({ vp: `${w}x${h}${large ? 'L' : ''}`, ok: m.text === '⊕' && inBtn(m.n) && inBtn(m.more) && apart, n: m.n, more: m.more, btn: m.btn });
+  }
+  if (shot) { await pg.setViewportSize({ width: 1280, height: 720 }); await pg.evaluate(() => document.documentElement.classList.remove('text-large')); await pg.waitForTimeout(200);
+    await pg.screenshot({ path: shot.replace(/(\.png)?$/, '-desktop.png') }); }
+  check('S-98c desktop ✦ (1280×720, 1440×900, both text sizes): the ⊕ strip and the count don\'t overlap, both inside the button',
+    seen.every(s => s.ok), JSON.stringify(seen.filter(s => !s.ok)));
   await pg.close();
 
   // Touch 390×844: the strip sits inside the ✦ button's box; the Guide reads ✦ for the key.
