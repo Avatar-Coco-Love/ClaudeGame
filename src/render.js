@@ -201,7 +201,7 @@ export class Renderer {
     drawSeeps(this, ctx, left, top, vw, vh); // S-91b: the flood's soft fill, steeped ore's inner line, a dormant spring's dot
     drawBolides(this, ctx, left, top, vw, vh); // S-92b: a seen bolide's faceted hexagon, the tow line (brighter taut)
     drawTempers(this, ctx, left, top, vw, vh); // S-94b1: a near vein lit while the heat is at the key
-    drawKnots(this, ctx, left, top, vw, vh); // S-99b1: a seen knot's loop, its islet's outline while small
+    drawKnots(this, ctx, left, top, vw, vh); // S-99b1/b2: a seen knot's loop, its tie marks once the moat is half cut
     drawAnomalies(this, ctx, left, top, vw, vh); // S-35: hexagrams, faint in rock, full once open
     drawVents(this, ctx, left, top, vw, vh); // S-48b: Kiln flare vents
     drawLocks(this, ctx, left, top, vw, vh); // S-58: a Flare Lock's warm shell edge

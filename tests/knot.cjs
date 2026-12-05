@@ -46,6 +46,18 @@ async function nodeChecks(check) {
       !bad.length, bad.slice(0, 4).join('; '));
   }
 
+  // D-364 (audit 299): knotTaken reuses its temperTaken for the temper sites: the list ends with a fresh draw's sites.
+  {
+    const { temperSites } = await import('../src/temper.js');
+    const bad = [];
+    for (const size of [160, 256]) for (let s = 1; s <= 16; s++) {
+      const seed = s * 104729, w = new World(seed, [], size), spires = chooseSpires(seed, null, null, size);
+      const fresh = temperSites(w, spires), t = knotTaken(w, spires);
+      if (J(t.taken.slice(t.taken.length - fresh.length)) !== J(fresh) || (size === 256) !== fresh.length > 0) bad.push(`${size}/${seed}`);
+    }
+    check('D-364 knot: knotTaken\'s temper sites (its own temperTaken reused) equal a fresh temperSites draw (16 seeds × 160 / 256; none at 160)', !bad.length, bad.slice(0, 4).join('; '));
+  }
+
   // A game re-types each centre T.KNOT: hp KNOT_HP (not ring-scaled), no yield, not an ore; saves knotSkip [] and 8 zeros.
   {
     const g = make(), w = g.world, s = g.knots.sites;

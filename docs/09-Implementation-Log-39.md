@@ -13,3 +13,18 @@ Continues `09-Implementation-Log-38.md` (part 38 at 7.5 KB after session 297). N
   draws 1 tie mark.
 - Observed (1280×720 screenshot): the tie square reads on the Veil rock beside the knot's loop, distinct from the
   cell edges. No new bugs.
+
+## Session 299 — Audit: knot sweep, `knotTaken` dedupe, 09 + changelog archives (v1.21.240, D-364)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `knot.js`, `knotview.js`, the beam /
+  render / save hooks, `knot.cjs`, `knotview.cjs`. Every cell writer checked against the knot's break listener: Rift
+  (ROCK / DENSE pockets only), Geode grow / recrust (retype fires it), Weave lay / fade (fires it), Burrower (cannot
+  dig T.KNOT), Echo (ore only, clear ray), shatter (ROCK / DENSE). Tie cache stays true. No B-xxx this audit.
+- Debt first (D-144): audit 264's new-Game watch (110 ms line passed in Design 297, 110 / 118 alone). Profile: knot
+  sites 4.4 of 29 ms per new Game (node), `temperTaken` run twice inside `knotTaken`: fixed (D-364), 3.4 → 2.3 ms;
+  bigworld alone median 129 → 126 ms (noisy). New `knot.cjs` check pins the reused draw = a fresh one.
+- D-359…363 match the code (render.js's "islet outline" comment was stale: fixed). Archives: 09 sessions 289–293 →
+  `archive/2026-12-05-09-sessions-289-293.md`; changelog v1.21.212–215 → `archive/changelog-v1.21.212-v1.21.215.md`
+  (05 was 7.7 KB; `HISTORY_PARTS` updated).
+- Workflow review (D-138): a watch with a number (264's 110 ms) was passed in a docs session and only noted; the next
+  audit acted. Fine as is. Too little: profiling of site draws as systems were added (each new site re-runs the earlier
+  ones' taken lists). Too much: none seen.
