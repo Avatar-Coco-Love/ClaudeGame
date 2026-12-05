@@ -43,3 +43,24 @@ alternatives). D-351 on.
 - When the owner is ready, the store slices go first again (D-181: one loop at a time; M28 finishes its open slice).
 - Rejected: idle patch-only sessions until the owner returns (the owner's ask); starting M28 without a Design session
   (D-139: specs first); dropping the parked store slices (still the release path).
+
+## D-356 — M28 is the Knot: a lumen knot you cut free by carving a ring round it (Design 292, `07-Build-Specs-41.md`)
+- Pillars: 1 (a lone square in a square moat: pure geometry), 2 (one rule, any carver, both modes), 3 (the shape
+  you carve is the key: a new verb, *isolate*, on top of dig / tow / strike / heat), 4 (find → carve the moat → paid
+  once; no layer), 5 (intent: aim at the moat cells; realized: the 8-connected island decides, and a stray hit on the
+  knot shatters it). Replaces nothing; it gives aim care a reward without a creature (D-152) and fills Veil / Deep
+  at both sizes (the 256-only Temper left 160 worlds out).
+- Numbers start at: 4 Veil + 4 Deep, sealed 5×5, island ≤ 9 (a ring at distance 1 or 2), knot hp 6, pay Veil 8 ◆ + 1 ▲,
+  Deep 10 ◆ + 2 ▲ (finite; S-99c tunes). Design 292 probe: a distance-1 ring costs ~4 s (Veil) / ~7 s (Deep) of beam.
+- Rejected: mirror cells (no pay, D-280); fault chains (D-128); a 4-connected island (4 carves: no shape to make);
+  a knot the beam can't hurt (pillar 3, and no risk to the tight ring); pay scaled by islet size (a second rule: Q-069
+  asks after the gate); Shoal / Kiln knots now (one loop at a time; those rings own the Undertow and heat, Q-060);
+  an Echo order to carve moats (the Echo mines ore; a new order is a new system).
+
+## D-357 — Order while M28 runs; a milestone's minor follows ship order (Design 292)
+- Order: S-98c (already specced, one small CSS patch) → S-99a → b1 → b2 → c. When the owner answers Q-067 / Q-068,
+  the store slices go next after M28's open slice (D-355).
+- D-108 numbered minors by milestone (M27 → v1.22). M28 may ship first: the minor counts milestones in ship order,
+  so whichever of M28 / M27 ships first is v1.22, the other v1.23. Roadmap headings say "next minor" until then.
+- Rejected: holding M28's minor bump until M27 ships (a finished milestone with no version); a 2.0 (no break in
+  saves or play to mark).

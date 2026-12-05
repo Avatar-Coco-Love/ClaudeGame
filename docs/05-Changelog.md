@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.21.233 — 2026-12-05
+- Planned (no change on screen yet): the next gameplay chapter, Knots: glowing knots sealed in the Veil and the
+  Deep that pay out when you carve a ring of tunnel all the way round them, without hitting the knot itself.
+
 ## v1.21.232 — 2026-12-04
 - Version history: "Older versions" now loads at least 20 entries a tap, so the early versions are a few taps away
   instead of thirty.

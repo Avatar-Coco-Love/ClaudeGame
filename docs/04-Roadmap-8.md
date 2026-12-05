@@ -1,0 +1,15 @@
+# 04 — Roadmap, part 8: M28 on
+
+Continues `04-Roadmap-7.md` (M25–M27 and the patch slices; part 7 near 6.5 KB at Design 292). One milestone closes
+its loop before the next starts (D-181). Debt lives in `04-Roadmap-4.md`. M27's e / f / g2 stay parked in part 7
+until the owner answers Q-067 / Q-068 (D-355); then they go next after M28's open slice.
+
+## M28 — The Knot: a lumen knot you cut free by carving a ring round it (D-356, `07-Build-Specs-41.md`) → next minor (D-357)
+Order (D-357): S-98c (part 7) → a → b1 → b2 → c.
+- **S-99a** sites (4 Veil + 4 Deep, sealed 5×5, all sizes), `T.KNOT`, the 8-connected island rule (≤ 9 cells frees,
+  any carver, woven rock ignored), pay once, a hit knot shatters (hp 6), save (`knots`, `knotSkip`).
+- **S-99b1** look (interlaced loop mark), the islet's faint outline at ≤ 18 cells, warn tick / chime / crack, toasts, hint.
+- **S-99b2** map glyph + legend row "Knot" (22 kinds; portrait fit measured first), Guide card.
+- **S-99c** `knotrun` gate (worth ÷ mine 0.8–1.5, Surge ÷ Drift 0.8–1.25, shatter ≤ 10 %, ≤ 20 s median); M28 ✅.
+- Cut (D-356): mirror cells, fault chains, a 4-connected island, an unbreakable knot, pay by islet size (Q-069),
+  Shoal / Kiln knots, an Echo moat order.
