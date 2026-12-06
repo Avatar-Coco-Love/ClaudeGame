@@ -45,3 +45,12 @@ supersede, never edit; list rejected alternatives). D-371 on.
   shows (two systems coupled to say one thing).
 - Workflow review (D-138): audits stay in-session sweeps (no subagent tool, D-232); the sweep of the newest code found
   nothing new beyond the logged bug, so audit time went to the fix + its check. Too little: none seen. No change.
+
+## D-375 — S-100b: a leaning is read where the player looks for what is left (Build 310)
+- `leanview.js` holds the text (from `LEANINGS` / `LEAN_BLURB`): the start toast "Cycle n · Knotted: twice the knots"
+  now shows on every New Cycle (title and ending card alike; plain: "Cycle n"), never saved, so Continue never repeats
+  it; the legend's head line `.lg-head` (a full-width line before the kinds, not a kind row: D-367's 6 lines at 320
+  Large still hold, measured 6 with the head on screen); the Nexus tab's first row. The chooser reuses the legend's own
+  glyph canvas (`maplegend.js` `glyph`, now exported). Guide: a "Leanings" card (⇋), dim until `cycle ≥ 1`.
+- Rejected: the head as a 23rd legend kind (would count toward D-367's line cap and sort among marks); the leaning in
+  the map's "Tap to close" line (read as a control, not a fact); drawing new glyphs for the chooser (two marks for one site).

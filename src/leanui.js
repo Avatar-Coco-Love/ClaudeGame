@@ -4,6 +4,7 @@
 import { LEANINGS, LEAN_BLURB } from './config-2.js';
 import { leanOffer } from './lean.js';
 import { back } from './back.js';
+import { glyph } from './maplegend.js';
 
 export function setupLean({ $ }) {
   const root = $('lean'), btns = $('lean-btns');
@@ -18,7 +19,8 @@ export function setupLean({ $ }) {
     for (const key of [...leanOffer(seed), null]) {
       const b = document.createElement('button'), L = key && LEANINGS[key], sub = document.createElement('small');
       b.className = key ? 'big' : 'big secondary'; b.dataset.lean = key || 'plain';
-      b.textContent = L ? `${L.name} — ${LEAN_BLURB[L.family]}` : 'Plain';
+      if (L) { const gl = glyph(L.family); gl.classList.add('lean-glyph'); b.append(gl); } // S-100b: the family's map mark
+      b.append(L ? `${L.name} — ${LEAN_BLURB[L.family]}` : 'Plain');
       sub.textContent = L ? 'This world only' : 'Every site kind as usual';
       b.append(sub);
       b.addEventListener('click', () => { hide(); onPick(key); });

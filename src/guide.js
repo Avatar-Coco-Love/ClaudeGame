@@ -24,6 +24,9 @@ export const CRAFT_CARDS = [
   { id: 'relay', glyph: '⊕', name: 'Relay', line: k => `Banks cargo where it stands, ≥ ${RELAY_MIN_D} cells from the Nexus; ${PICK(k)}`, key: 'place', unlock: 'relay' },
   { id: 'geode', glyph: '⬢', name: 'Geode', line: 'Craft at the Nexus; set it in a rock alcove and ore grows beside it.', key: 'place', unlock: 'lumen' },
 ];
+// S-100b (D-372): what a New Cycle's pick does; dim ("Unlocks later") until a world has reached cycle 1.
+export const LEAN_CARD = { id: 'lean', glyph: '⇋', name: 'Leanings', unlock: 'cycle', key: null,
+  line: 'Each New Cycle offers two leanings or Plain: a leaning doubles one site kind (Knots, Chords, Seeps or Bolides) in that world only.' };
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
@@ -31,8 +34,9 @@ const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];
 
 /** What the player has unlocked, from a live Game or a stored save (null: a fresh player, nothing yet). Pure. */
 export function guideState(src) {
-  const s = { scanner: false, echo: false, lens: false, modes: false, place: false, lumen: false, tide: false, calx: false, beacon: false, relay: false };
+  const s = { scanner: false, echo: false, lens: false, modes: false, place: false, lumen: false, tide: false, calx: false, beacon: false, relay: false, cycle: false };
   if (!src || typeof src !== 'object') return s;
+  s.cycle = src.cycle >= 1; // S-100b: Leanings are offered from cycle 1 (New Cycle)
   const r = src.research || {}, nx = src.nexusLevels || src.nexus || {}, c = src.craft || {}, st = src.stats || {}, b = src.bank || {};
   s.scanner = !!r.scanner; s.echo = !!r.echo; s.lens = !!nx.lens;
   s.modes = Object.values(BEAM_MODES).some(m => m.research && r[m.research]);
@@ -72,11 +76,12 @@ export function renderGuide(body, state, keyFor, touch) {
   const kp = k => `${KNOT_PAY.veil[k]}–${KNOT_PAY.deep[k]} ${RESOURCE[k].glyph}`;
   kn.append(kg, el('b', null, 'Knot'), ` A pale loop sealed in the Veil and Deep. Never cut it: carve a ring round it; the marked cells still tie it. Freed, it pays ${kp('shard')} and ${kp('prism')}.`);
   ores.append(ch, sp, bo, te, kn);
+  const ln = card(LEAN_CARD, state, keyFor, touch); // S-100b: dim until cycle 1
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';
   fm.append(el('b', null, 'Feedback'), el('small', null, 'A bug, an idea, too hard or too easy: tell the next design session.'));
   fb.append(el('span', 'g-glyph', '✉'), fm, fbtn);
-  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores, el('h3', null, 'Feedback'), fb);
+  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores, el('h3', null, 'Leanings'), ln, el('h3', null, 'Feedback'), fb);
 }
 
 function card(c, state, keyFor, touch) {

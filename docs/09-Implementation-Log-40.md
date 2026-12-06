@@ -31,3 +31,10 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
 - D-368…373 checked against the code: match. Audit 299's two-knots-one-toast watch closed (never seen).
 - Archive: sessions 299–303 → `archive/2026-12-05-09-sessions-299-303.md` (word for word). Changelog 6.4 KB: no archive yet.
 - Workflow review: nothing to change (D-374). Next: S-100b.
+## Session 310 — Build: S-100b Leanings read (v1.22.251, D-375)
+- New `leanview.js` (toast text, legend head, Nexus line); `maplegend.js` `fillLegend(el, kinds, head)` + exported
+  `glyph`; `leanui.js` puts the family glyph on each leaning button; `guide.js` Leanings card (`guideState.cycle`);
+  main.js +2 lines (575): the toast moved from the ending's callback into `newCycle`, so the title path toasts too.
+- New `tests/leanview.cjs` (3 checks, in smoke after `lean`): fails on the old code (no glyph / head / line / card).
+  Measured 320×568 Large, every kind + head: kinds 6 lines, head on screen and clear. Shot 390×844: glyphs read
+  (seep square, knot loop) beside the names. No bugs found. Next: S-100c `leanrun` gate.
