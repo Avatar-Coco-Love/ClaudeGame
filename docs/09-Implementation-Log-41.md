@@ -14,3 +14,10 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
   Deep ≥ 17 (160), Shoal ≥ 3 (160) / 30 (256): 3 seams a Veil / Deep ring, 6 under a leaning, fit.
 - Planned M31 the Seam (D-383): S-101d + S-102a…d in new `07-…-45`, order + v1.25 at d (D-384), Q-073 (partial
   pay: leaning no). New `06-…-59`, `09-…-41` (parts 58 / 40 near the cap). Next: Build 318, S-101d.
+
+## Session 318 — Build: S-101d, the title line names this leaning's best (v1.24.259, D-385)
+- `ledger.js` `cycleLine`; `main.js` calls it (the `leanName` import there gone; 576 lines). A leaning world: its own
+  best or "first <Name> run"; Plain keeps "best … to light every Spire".
+- Measured (320×568 Large, text range rects): "Cycle 3 · Heavy · best 12m 40s to light every Spire" = 3 lines, so the
+  leaning line drops the tail (2 lines); "first Heavy run" 2; Plain 2. Shot `ledger-title-320x568` viewed.
+- New `ledger.cjs` check fails on the old code (it read "Heavy · best 8m 20s", the Plain best). No bugs found. Next: Audit 319, then S-102a.

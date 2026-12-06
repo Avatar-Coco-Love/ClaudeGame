@@ -32,3 +32,13 @@ export function ledgerRows(game, row) {
   const name = leanName(lean), best = leanFinishes(game.records, lean).length >= 2 ? leanBest(game.records, lean) : null;
   return row('Leaning', name) + (best !== null ? row(`Best ${name}`, fmtTime(best)) : '');
 }
+
+/** S-101d (D-383): the title's cycle line. In a leaning world the best is that leaning's own (none yet → "first <name>
+ *  run"; no "to light every Spire" tail, to stay ≤ 2 lines); a Plain world keeps the overall line. '' before cycle 1. */
+export function cycleLine(cyc, lean, records) {
+  if (!(cyc >= 1)) return '';
+  const name = leanName(validLean(lean)), all = records && records.best;
+  const best = name ? leanBest(records, lean) : Number.isFinite(all) ? all : null;
+  const tail = best === null ? (name ? ` · first ${name} run` : '') : ` · best ${fmtTime(best)}${name ? '' : ' to light every Spire'}`; // ≤ 2 lines at 320 Large
+  return `Cycle ${cyc}${name ? ' · ' + name : ''}${tail}`;
+}

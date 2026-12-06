@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.259 — 2026-12-06
+- The title's cycle line in a leaning world now shows that leaning's own best time ("Cycle 3 · Heavy · best 12m 40s"),
+  or "first Heavy run" until you finish one; it no longer shows a Plain run's time as if it were the leaning's.
+
 ## v1.24.258 — 2026-12-06
 - No change in play: the Ledger was played end to end and the next milestone is planned, the Seam: a bent line of
   grain rock that pays when you cut it from an end along its grain, and snaps if you break it anywhere else.

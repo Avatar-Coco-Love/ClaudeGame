@@ -25,3 +25,10 @@ rules: supersede, never edit; list rejected alternatives). D-383 on.
   600: at most a call or a line in each.
 - Rejected: the gate before the reads (a bot cannot judge the look, and b's warn tick changes how often a player
   snaps); the leaning in a (an untuned pay doubled); S-101d folded into S-102a (two systems in one PR, D-063).
+
+## D-385 — S-101d built: the title line's leaning best
+- `ledger.js` `cycleLine(cyc, lean, records)` makes the title's cycle line (`main.js` one call): a leaning world shows
+  `leanBest` of its leaning ("Cycle 3 · Heavy · best 12m 40s"), none yet → "first Heavy run"; Plain unchanged.
+- The leaning line drops "to light every Spire": measured at 320×568 Large it took 3 lines with it, 2 without (spec ≤ 2).
+- Rejected: a second line for the overall best (spec: no new line); keeping the tail with a smaller font (Large text
+  is the player's pick).

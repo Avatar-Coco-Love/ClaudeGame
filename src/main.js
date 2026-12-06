@@ -41,7 +41,7 @@ import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
-import { setupLean } from './leanui.js'; import { ledgerRows } from './ledger.js'; import { leanName } from './lean.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
+import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
@@ -95,9 +95,8 @@ function showTitle() {
   selectMode(save?.mode || 'drift');
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
-  const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0, best = save && save.records && save.records.best;
-  $('cycle-line').classList.toggle('hidden', cyc < 1);
-  $('cycle-line').textContent = cyc >= 1 ? `Cycle ${cyc}${leanName(save.lean) ? ' · ' + leanName(save.lean) : ''}${Number.isFinite(best) ? ` · best ${fmtTime(best)} to light every Spire` : ''}` : '';
+  const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0; // S-101d: a leaning world names its own best
+  $('cycle-line').classList.toggle('hidden', cyc < 1); $('cycle-line').textContent = save ? cycleLine(cyc, save.lean, save.records) : '';
 }
 
 function selectMode(mode) {
