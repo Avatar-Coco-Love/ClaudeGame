@@ -57,6 +57,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   both modes and for any carver, so the shape you carve is the key and a stray hit costs the prize.
 - **M29 (D-371): Leanings.** From cycle 1 a New Cycle's world leans one way, picked from two on the card (twice one
   site family: knots, chords, seeps or bolides), so cycles differ without carrying power (D-062).
+- **M30 (D-377): the Ledger.** Every finished cycle is recorded with its leaning and both modes' Spires, and the New
+  Cycle card shows each leaning's best, so a pick has a reason that is not power (D-062).
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
