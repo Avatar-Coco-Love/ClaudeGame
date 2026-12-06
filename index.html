@@ -72,7 +72,7 @@
     <div class="title-inner">
       <h1>LUMEN<span>CORE</span></h1>
       <p class="tag">Carve neon caves. Haul light home. Grow the Nexus.</p>
-      <p id="cycle-line" class="hidden"></p>
+      <button id="cycle-line" class="hidden" aria-haspopup="dialog"></button> <!-- S-101c: opens the Cycles sheet (ledgerui.js) -->
       <button id="continue" class="big hidden">Continue<small></small></button>
       <p id="world-note" class="hidden"></p>
       <button id="grow-world" class="big secondary hidden">Grow this world<small>The edge opens · progress kept</small></button> <!-- S-93a -->
@@ -150,6 +150,13 @@
       <header><h2 id="lean-title">New Cycle</h2><button id="lean-close" aria-label="Close">✕</button></header>
       <p id="lean-lead"></p>
       <div id="lean-btns"></div>
+    </div>
+  </div>
+
+  <div id="cycles" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cycles-title"> <!-- S-101c: the Cycles sheet (ledgerui.js) -->
+    <div class="sheet">
+      <header><h2 id="cycles-title">Cycles</h2><button id="cycles-close" aria-label="Close">✕</button></header>
+      <ol id="cycles-body"></ol>
     </div>
   </div>
 
