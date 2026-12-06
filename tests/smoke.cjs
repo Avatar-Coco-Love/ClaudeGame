@@ -48,6 +48,8 @@ const times = [], t0 = Date.now();
 async function T(name, fn) { const t = Date.now(); try { return await fn(); } finally { times.push([name, Date.now() - t]); } }
 const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
 
+const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-380: no file edited during the run
+
 (async () => {
   require('./gates.cjs').prestart(); // audit 129: the bot gates start now, on spare cores
   for (const r of require('./docs.cjs').run()) check(r.name, r.ok, r.detail);
@@ -561,6 +563,8 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     check('smoke run completed', false, e.message);
   } finally {
     check('no page errors', errors.length === 0, errors.slice(0, 5).join(' | '));
+    const moved = unchanged.changed(before); // D-380: an edit mid-run makes other FAILs unreliable: rerun after editing
+    check('no repo file changed during the smoke run (else rerun it)', moved.length === 0, moved.slice(0, 5).join(', '));
     await browser.close();
     server.close();
     for (const [n, ms] of times.sort((a, b) => b[1] - a[1]).slice(0, 12)) console.log(`TIME  ${(ms / 1000).toFixed(1)} s  ${n}`);
