@@ -1,27 +1,6 @@
 # 09 — Implementation Log, part 40
 
-Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). Newest last.
-
-## Session 307 — Design: M29 Leanings planned (v1.22.248, D-371, D-372)
-- Play-test (1280×720, Drift, pinned seed, 40 s of mining with keys + mouse): the loop reads; cargo fills at 20 in
-  ~40 s. **B-155:** at that moment the toast "Cargo full — return to the Nexus" and the bottom hint "Cargo full — follow
-  the arrow back to the Nexus" show together (one thing said twice). Logged for Audit 309 (D-372). No page errors.
-- Choice: M22…M28 each added a site kind; every cycle is still the same game on a new seed (D-062 deferred cycle
-  variety). M29 = Leanings: a New Cycle's world holds twice one family (knots / chords / seeps / bolides), picked from
-  two seeded offers or Plain. Specs S-100a…c in `07-Build-Specs-43.md`; Q-071 (New World offer) open, leaning no.
-- Probe (node, 16 seeds × 160 / 256, `src/` copied with one count doubled): knots 16 / 15.9, chords 24, seeps 12,
-  bolides 8 placed; later families lose ≤ 1 site in 16 worlds; all four doubled at once: knots 14, seeps 11.5,
-  bolides 7 (so one family a world). `new Game` 256 within noise (20.7–24.0 ms vs 23.1).
-- Code read for the specs: site counts are module constants (`KNOT_MAX` etc. bound the `valid*Skip` filters), so S-100a
-  makes them per game; `main.js` New Cycle still uses `confirm()` (the chooser replaces it in a `back.js` layer).
-
-## Session 308 — Build: S-100a Leanings, the pick (v1.22.249, D-373)
-- Shipped `lean.js` (counts, offer), `leanui.js` (chooser), `LEANINGS` in `config-2.js`, the lean threaded through the
-  site draws, save format 40, `tests/lean.cjs` (node + 390×844 browser); `cycle.cjs` now cancels with Esc and picks Plain.
-- Observed (64 seeds): doubled family ≥ 15.9 / 16 of its target at 160 and 256; other families ≥ 99 %; `new Game` time
-  unchanged (9–22 ms). Seed 4242 at 256 knotted places 15 knots (one site misses its 1000 tries), so the test asks ≥ 13.
-- Screenshot 390×844: the chooser reads clearly (two leanings, Plain dimmer, ✕); sheet made opaque (title showed through).
-- No new bugs. B-155 still waits for Audit 309.
+Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306); sessions 307–308 archived in audit 314 (`archive/2026-12-06-09-sessions-304-308.md`). Newest last.
 
 ## Session 309 — Audit: B-155 cargo full said once, 09 archive (v1.22.250, D-374)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-100a `lean.js`, `leanui.js`,
@@ -63,3 +42,13 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
 - **B-156** (flaky under load, not loosened): in Design 312's first full smoke (~1500 s instead of ~500 s, a slow
   machine) the S-46b2 check "new world under 4× CPU throttle ≤ 150 ms" read 156 ms; alone it read 98 ms and an
   unchanged rerun passed. Watch it; if it recurs, time it after the gates idle (as D-376 did for builds).
+## Session 314 — Audit: smoke steadiness, 09 + changelog archives (v1.23.255, D-380)
+- No subagent tool: sweep in-session, newest code first (D-232): `ledger.js`, `lean.js`, `leanui.js`, `leanview.js`,
+  `ending.js` `recordCycle`, save 41 `ledgerLeans`, `cleanRecords`. No new bugs.
+- D-374…379 checked against the code (no cargo toast, `.lg-head`, `lean.cjs` fastest-of-5, ledger rows, 320×568
+  pack): match. No debt carried twice (D-144). Largest files: config 589, render 587, smoke 576 lines.
+- B-156 fixed (D-380): fastest of 3 builds a seed. Measured idle 94 ms; under 8 busy loops one-build 122, new 101.
+- Workflow review: orchestrator saw 8 false FAILs from a VERSION bump mid-smoke and B-156 under load. New check
+  `unchanged.cjs` (D-380): proven by touching a file after a snap (named), none untouched.
+- Archive: sessions 304–308 → `archive/2026-12-06-09-sessions-304-308.md`; changelog v1.21.226–237 → archive part
+  (05 was 7.7 KB; `historyparts.js` lists it). Next: S-101b.

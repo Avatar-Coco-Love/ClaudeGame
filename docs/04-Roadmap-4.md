@@ -71,3 +71,5 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
 - **Audit 309** (sweep in-session: S-100a `lean.js`, `leanui.js`, the lean through the site draws, save 40; fixed:
   B-155, D-374). Audit 299's two-knots-one-toast watch closed (no play-test saw it). Open: `game.knots.max` /
   `chords` / `seeps` / `bolides.max` are read only by `lean.cjs` (keep: cheap, a test handle).
+- **Audit 314** (sweep in-session: S-101a `ledger.js`, save 41, `lean*.js`; fixed: B-156 S-46b2 timing under load,
+  edits mid-smoke caught, D-380). Open: none new.

@@ -37,3 +37,13 @@ supersede, never edit; list rejected alternatives). D-377 on.
   a value never wraps); `ledger.cjs` measures it with both new rows: no scroll.
 - Rejected: dropping the "Best of n cycles" row to make room (spec keeps it); hiding the lead line on tall-narrow
   phones (B-054 hides it only on landscape, where nothing else fits); a separate Ledger screen in this slice (S-101c).
+
+## D-380 — Audit 314: smoke steadiness (B-156, edits mid-run)
+- B-156: S-46b2's `new Game` at 256 under a 4× throttle now times, per seed, the fastest of 3 interleaved builds
+  (as D-376), then the median of 5 seeds; same 150 ms bound. Under 8 busy loops on 4 cores: one-build median 122 ms,
+  fastest-of-3 101 ms; idle both ~94. A busy moment only slows a build, so the minimum is the cost, not a loosening.
+- Workflow review (D-138): a file edited while the smoke runs gave 8 false FAILs in one session (VERSION bumped).
+  Broken twice, so a check, not words: `tests/unchanged.cjs` snaps size + mtime of every tracked / untracked file at
+  the start; the smoke's last check names any file that moved ("rerun it"). Too little: nothing else; too much: none.
+- Rejected: a higher bound (150 → 170: hides a real rise); retrying a failed timing (a pass on luck); a content hash
+  for the guard (reads 500+ files twice; size + mtime catches every editor write).

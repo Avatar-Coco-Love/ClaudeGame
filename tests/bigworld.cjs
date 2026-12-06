@@ -50,14 +50,18 @@ async function browserChecks(browser, url, c, errors) {
   const w0 = Date.now(); await require('./gates.cjs').idle(); const waited = ((Date.now() - w0) / 1000).toFixed(1);
   const cdp = await pg.context().newCDPSession(pg);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  const build = await pg.evaluate(async () => {
-    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} }), t = [];
+  // B-156 (audit 314, D-380): 156 ms once more on a slow, loaded machine (98 alone) with the gates idle: the load was the
+  // machine's own. As D-376 times leanings: per seed the fastest of 3 interleaved builds (a busy moment only slows a
+  // build, never speeds one), then the median of the 5 seeds; same 150 ms bound. One-build median shown beside it.
+  const rounds = await pg.evaluate(async () => {
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} }), seeds = [77, 4242, 909, 31, 5150], r = [];
     new Game({ seed: 1, mode: 'drift', audio: au, size: 256 }); // warm (JIT)
-    for (const seed of [77, 4242, 909, 31, 5150]) { const s = performance.now(); new Game({ seed, mode: 'drift', audio: au, size: 256 }); t.push(performance.now() - s); }
-    return t.sort((a, b) => a - b);
+    for (let k = 0; k < 3; k++) r.push(seeds.map(seed => { const s = performance.now(); new Game({ seed, mode: 'drift', audio: au, size: 256 }); return performance.now() - s; }));
+    return r;
   });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-  check('S-46b2 budget: new Game at 256 under a 4× CPU throttle, median of 5 seeds ≤ 150 ms', build[2] <= 150, `${build.map(v => v.toFixed(0)).join(' / ')} ms (waited ${waited} s for the gates)`);
+  const build = rounds[0].map((_, i) => Math.min(...rounds.map(r => r[i]))).sort((a, b) => a - b), one = [...rounds[0]].sort((a, b) => a - b)[2];
+  check('S-46b2 budget: new Game at 256 under a 4× CPU throttle, median of 5 seeds (fastest of 3 builds each) ≤ 150 ms', build[2] <= 150, `${build.map(v => v.toFixed(0)).join(' / ')} ms (one-build median ${one.toFixed(0)}; waited ${waited} s for the gates)`);
 
   // New World is 256; the dev panel shows Ring 90 / 110 there (5 rings) and hides them in a 160 world.
   // B-090 (audit 109): the draw ratio swings by seed (0.45–1.5×), so New World's random seed is pinned for this page.
