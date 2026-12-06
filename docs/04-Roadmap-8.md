@@ -32,3 +32,12 @@ Order (D-378): a → b → c. No gate (nothing pays or places differently); M27'
 - **S-101b** ✅ (Build 315, D-381) the chooser's small line reads the Ledger: "Best 18:42" / "Not finished yet".
 - **S-101c** ✅ (Build 316, D-382) the Cycles sheet from the title's cycle line (`ledgerui.js`): one row a finish (leaning, time, Drift · Surge Spires). M30 ✅ → v1.24.257.
 - Cut (D-377): first-finish rewards, a biased offer (Q-072), online boards, per-leaning feats, a seventh site kind, deleting rows.
+- **S-101d** (Design 317, D-383) follow-up: the title line names this leaning's own best ("first Heavy run" before one).
+
+## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.25
+Order (D-384): S-101d → a → b → c → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
+- **S-102a** the rule (in grain = an end or next to an open path cell; else snap), 3 sites a Veil / Deep ring, pay once, save + 1, first look.
+- **S-102b** reads: front cap, warn tick, sounds, map mark, Guide row, legend row (≤ 6 lines at 320 Large).
+- **S-102c** `seamrun` gate: d1 seam ÷ mine 1.0…1.3, Surge ÷ Drift 0.9…1.1, snap share; sets `SEAM_PAY`.
+- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.25.
+- Cut (D-383): partial pay (Q-073), branching or healing seams, a timed seam, unbreakable cells, Hearth seams.
