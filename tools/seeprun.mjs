@@ -9,7 +9,7 @@
 // Gate (smoke, 32 seeds × 20 min): Surge ÷ Drift steeped worth / min in 0.8–1.25 with its 90 % interval meeting the band
 // (huntstat.bandInterval over seeds), and springs woken in both modes (a share of 0 fails: the bot must find springs). The
 // share is reported against 3–10 % (D-299's tune order: < 3 % → SEEP_BONUS 2 once; > 10 % → SEEP_REACH 30).
-// Usage: node tools/seeprun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--v]
+// Usage: node tools/seeprun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--lean=<key>] [--mix] [--v]
 import { runBot } from './surgebot.mjs';
 import { T, MATERIAL, ORE_WORTH, SEEP_BONUS, SEEP_REACH } from '../src/config.js';
 import { seepBonus, seepFootprint } from '../src/seep.js';
@@ -17,6 +17,8 @@ import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
+const LEAN = arg('lean', null); // S-100c: a LEANINGS key (leanrun), default plain
+const MIX = process.argv.includes('--mix'); // S-100c: odd seeds at 160, even at 256 (leanrun), default the new-world size
 const LINE = 20, WAIT_S = 15, SKIP_S = 90, STEEP_S = 60;
 const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN]), ALL_ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN, T.TIDE, T.CALX]);
 const N4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -94,7 +96,7 @@ export function seepRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', seep: 'on', setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', seep: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
   const sites = game.seeps.sites.filter(s => s.on), W = game.world.w;
   return { seed, mode, seen: sites.filter(s => seepFootprint(s, W).some(c => game.world.explored[c])).length, woken: sites.filter(s => s.flood.length).length,
     steep: steepW, banked: bankWorth(game.bank) - b0, ...st, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes };

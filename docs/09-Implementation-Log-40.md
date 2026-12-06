@@ -38,3 +38,10 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
 - New `tests/leanview.cjs` (3 checks, in smoke after `lean`): fails on the old code (no glyph / head / line / card).
   Measured 320×568 Large, every kind + head: kinds 6 lines, head on screen and clear. Shot 390×844: glyphs read
   (seep square, knot loop) beside the names. No bugs found. Next: S-100c `leanrun` gate.
+## Session 311 — Build: S-100c `leanrun` gate, M29 ✅ (v1.23.252, D-376)
+- `runBot` takes `lean`; knotrun / chordrun / seeprun / bolidrun take `--lean=<key>`, the last three `--mix` (160 / 256).
+  New `tools/leanrun.mjs` (in smoke via `lean.cjs` `gateChecks`, end of its browser checks; prestarted `--no-time`).
+- 32 seeds: all four gates PASS doubled; Surge ÷ Drift 1.00 / 0.94 / 0.91 / 1.01; new Game 1.02–1.10× plain. No tuning.
+- Observed: at 16 seeds welling read 0.815 (its gate's band edge) and plain chord 0.899: 16 was too few (D-376).
+  A median-of-pairs build timing hit 1.16× under 4 busy cores: moved after the gates idle, fastest-of-5. No bugs.
+- New checks fail on the old code (no `tools/leanrun.mjs`). Next: Design 312.

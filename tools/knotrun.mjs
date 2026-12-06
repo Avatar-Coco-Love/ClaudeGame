@@ -12,7 +12,7 @@
 // min in 0.8–1.25 (90 % interval meets it, any one seed left out stays in it, D-333); both plans: shatter ≤ 10 %, median
 // cut ≤ 20 s (d2's worth reported, D-366). No verdict under 8 seeds or MIN_KNOTS freed in a mode. Tune order on a miss:
 // KNOT_PAY, then KNOT_HP.
-// Usage: node tools/knotrun.mjs [--plan=d1|d2] [--seeds=32] [--minutes=20] [--build=mid] [--v]
+// Usage: node tools/knotrun.mjs [--plan=d1|d2] [--seeds=32] [--minutes=20] [--build=mid] [--lean=<key>] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, ORE_KIND, ORE_WORTH } from '../src/config.js';
 import { KNOT_PAY, KNOT_HP, KNOT_SEAL } from '../src/config-2.js';
@@ -22,6 +22,7 @@ import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
+const LEAN = arg('lean', null); // S-100c: a LEANINGS key (leanrun), default plain
 const PLAN = arg('plan', 'd1'), D = PLAN === 'd2' ? 2 : 1;
 const GIVE_S = 60, DETOUR = 30, LEAVE = 1.5, SKIP_S = 90, COLLECT = 300;
 const worthOf = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0);
@@ -141,7 +142,7 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
     if (r === 'skip') { const e = api.end(); if (e < 0) return 'stop'; bad.add(e); api.setGoal('', null); api.tick(p); } // no path: the ring's ore is out (as surgebot's mine route)
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', knot: 'on', setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', knot: 'on', lean: LEAN, setup, brain });
   if (cur) close(r.minutes * 60);
   if (cur && phase === 'collect') st.pay += worthOf(KNOT_PAY[cur.key]);
   const ex = game.world.explored, sites = game.knots.sites.filter(s => s.on);

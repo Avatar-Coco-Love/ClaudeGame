@@ -54,3 +54,15 @@ supersede, never edit; list rejected alternatives). D-371 on.
   glyph canvas (`maplegend.js` `glyph`, now exported). Guide: a "Leanings" card (⇋), dim until `cycle ≥ 1`.
 - Rejected: the head as a 23rd legend kind (would count toward D-367's line cap and sort among marks); the leaning in
   the map's "Tap to close" line (read as a control, not a fact); drawing new glyphs for the chooser (two marks for one site).
+
+## D-376 — S-100c: the leanrun gate; every leaning keeps x 2 (Build 311)
+- `tools/leanrun.mjs` replays each doubled family's own gate with `--lean=<key>` at 32 seeds (spec 16: welling's 16-seed
+  point was 0.815, 0.912 at 32, plain 0.927: noise at the gate's own band edge), 160 / 256 (knotrun by seed bit 0; chord,
+  seep, bolide by a new `--mix`: odd seeds 160, even 256). Pass = that gate's PASS + its Surge ÷ Drift 90 % interval
+  meets D-002's 0.9…1.1 (a point bound would fail plain chord too: 0.899 at 16 seeds). `runBot` takes `lean`.
+- `new Game` ≤ 1.15× plain: per seed the fastest of 5 interleaved builds, 12 seeds, timed in `lean.cjs` after the
+  prestarted gates exit (D-320); a median of pairs read 1.16× under load on a 1.07× cost. Measured ≤ 1.10×.
+- Result: knotted 1.00, resonant 0.94, welling 0.91, heavy 1.01; every gate passes, so x stays 2 (no 1.5). M29 ✅ → v1.23.
+  Resonant's chord share of banked worth is 16.6 % (plain ~10 %): twice the chords, an expected share, not a gate.
+- Rejected: a point Surge ÷ Drift bound at 16 seeds (fails plain worlds); timing inside the gate process (beside 28
+  bots); a lean-only copy of each gate (four tools to drift from their originals).

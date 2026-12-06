@@ -5,6 +5,7 @@
 // and its sites; a format-39 save and an unknown key load plain; a knotted world's ninth knot frees and saves like the
 // first; a grown knotted world keeps its leaning. Browser: the title's New Cycle opens the chooser (two offered leanings +
 // Plain, ≥ 44 px tall); a pick starts that seed's world leaning that way and the title names it. Shot (SPIRE_SHOT): lean-chooser.
+// S-100c (end of the browser checks, gateChecks): the leanrun gate, then new Game per leaning ≤ plain + 15 % once the gates are idle.
 const { createHash } = require('crypto');
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
@@ -84,6 +85,28 @@ async function nodeChecks(check) {
     check('S-100a lean: a grown knotted world keeps its leaning and its frame\'s knots (shifted)', g.lean === 'knotted' && g.knots.sites.length === small.knots.sites.length && small.knots.sites.length >= 15 && same,
       J({ lean: g.lean, n: [g.knots.sites.length, small.knots.sites.length], same }));
   }
+  // S-100c: the leanrun verdict reads a gate's own line and its Surge / Drift interval (fails on S-100b's code: no tool).
+  {
+    const { readGate, leanOk } = await import('../tools/leanrun.mjs');
+    const out = 'mid band: Surge / Drift steeped worth/min 0.912 [90 % interval 0.82–1.02, 97.2 % …]\ngate: seep PASS (S-91c …)';
+    const r = readGate(out, 'seep'), off = readGate(out.replace('0.82–1.02', '0.70–0.88'), 'seep'), lost = readGate(out.replace('PASS', 'FAIL'), 'seep');
+    check('S-100c leanrun: a leaning passes on its gate\'s PASS with a Surge / Drift interval meeting 0.9–1.1; an interval below it or the gate\'s FAIL fails',
+      r.pass === 'PASS' && r.q === 0.912 && r.lo === 0.82 && r.hi === 1.02 && leanOk(r) && !leanOk(off) && !leanOk(lost) && !leanOk(readGate('', 'seep')), J({ r, off, lost }));
+  }
+}
+
+/** S-100c (D-376): the leanrun gate (each doubled family's own gate in leaning worlds, 32 seeds × 160 / 256), then `new Game`
+ *  at 256 per leaning ≤ plain + 15 %, timed here once the prestarted gates have exited (D-320: time the game, not the bots). */
+async function gateChecks(check) {
+  const gates = require('./gates.cjs'), out = await require('./gates.cjs').run('leanrun.mjs', ['--no-time']);
+  const lines = out.split('\n').filter(l => /^\w+ \(|^gate:/.test(l));
+  check('S-100c Lean gate: each leaning\'s doubled family passes its own gate (knotrun d1 / chordrun / seeprun / bolidrun, 32 seeds × 20 min, 160 / 256) with Surge / Drift meeting 0.9–1.1 (90 % interval) (leanrun.mjs)',
+    /^gate: lean PASS/m.test(out), lines.join(' | '));
+  await gates.idle();
+  const { buildRatio } = await import('../tools/leanrun.mjs'), { LEANINGS } = await import('../src/config-2.js');
+  const t = {}; for (const k of Object.keys(LEANINGS)) t[k] = await buildRatio(k);
+  check('S-100c Lean gate: new Game at 256 in each leaning world ≤ plain + 15 % (fastest of 5 interleaved builds a seed, 12 seeds)',
+    Object.values(t).every(v => v <= 1.15), Object.entries(t).map(([k, v]) => `${k} ${v.toFixed(3)}×`).join(', '));
 }
 
 async function browserChecks(browser, url, check, errors, shots) {
@@ -116,11 +139,12 @@ async function browserChecks(browser, url, check, errors, shots) {
     card.open && card.btns.length === 3 && card.btns[2].key === 'plain' && card.btns.every(b => b.h >= 44) && /^Begin cycle 1\?/.test(card.lead) && card.top === pick
     && g.lean === pick && g.cycle === 1 && J(g.offer) === J(card.btns.slice(0, 2).map(b => b.key)) && g.closed && line.startsWith(`Cycle 1 · ${name}`), J({ card, g, line }));
   await page.close();
+  await gateChecks(check);
 }
 
-module.exports = { nodeChecks, browserChecks };
+module.exports = { nodeChecks, browserChecks, gateChecks };
 if (require.main === module) {
   let fail = 0;
-  nodeChecks((name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); })
-    .then(() => process.exit(fail ? 1 : 0));
+  const c = (name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
+  nodeChecks(c).then(() => (process.argv.includes('--gate') ? gateChecks(c) : null)).then(() => process.exit(fail ? 1 : 0));
 }

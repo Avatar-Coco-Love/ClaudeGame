@@ -41,7 +41,7 @@ not fit (knots 14, seeps 11.5, bolides 7): one family a world. `new Game` time w
 - Checks (`leanview.cjs`): toast once; legend header only when leaning and within the 320 fit; Guide card dim at
   cycle 0; the chooser's three buttons fit 320×568 Large (≥ 44 px tall each). One screenshot 390×844 of the chooser.
 
-## S-100c — `leanrun` gate: each leaning plays fair (M29 ✅ when green)
+## S-100c — `leanrun` gate: each leaning plays fair (M29 ✅ when green) — built (Build 311, D-376: 32 seeds)
 - `tools/leanrun.mjs` (in smoke via `lean.cjs`, the `knotrun` pattern): for each leaning, 16 seeds × 160 / 256: the
   doubled family's own gate run (`knotrun` / `chordrun` / `seeprun` / `bolidrun` worth ÷ mine) stays inside that gate's
   band (a doubled family's sites may sit closer together: the second site of a pair must not pay as if free), Surge ÷

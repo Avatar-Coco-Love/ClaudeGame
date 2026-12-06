@@ -11,7 +11,7 @@
 // Gate (smoke, 32 seeds × 20 min): bolide ÷ mine worth / min in 0.8–1.5 in each mode (worth the trip, not a farm), and
 // Surge ÷ Drift bolide worth / min in 0.8–1.25 with its 90 % interval meeting the band (huntstat.bandInterval over
 // seeds), bolides banked in both modes. Tune order on a miss: BOLIDE_PAY, then BOLIDE_DRAG.
-// Usage: node tools/bolidrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--v]
+// Usage: node tools/bolidrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--lean=<key>] [--mix] [--v]
 import { runBot } from './surgebot.mjs';
 import { T, CELL, NEXUS_RADIUS, ORE_WORTH } from '../src/config.js';
 import { BOLIDE_PAY, BOLIDE_R, BOLIDE_DRAG } from '../src/config-2.js';
@@ -20,6 +20,8 @@ import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
+const LEAN = arg('lean', null); // S-100c: a LEANINGS key (leanrun), default plain
+const MIX = process.argv.includes('--mix'); // S-100c: odd seeds at 160, even at 256 (leanrun), default the new-world size
 const HOLD_S = 3, MISS_S = 60, AHEAD = 4, DIG_AHEAD = 6;
 const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN]);
 const WALL = new Set([T.BEDROCK, T.VAULT, T.CACHE, T.SPIRE, T.FACET, T.BOSS_PLATE, T.BOSS_CORE]); // as surgebot's
@@ -128,7 +130,7 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', bolide: 'on', setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', bolide: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
   if (cur) st.boT += r.minutes * 60 - startT; // still on one at the clock: its time counts, no pay
   const W = game.world.w, sites = game.bolides.sites;
   return { seed, mode, seen: sites.filter(s => s.state === 1 || bolideFootprint(s, W).some(c => game.world.explored[c])).length,
