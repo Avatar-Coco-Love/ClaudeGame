@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.258 — 2026-12-06
+- No change in play: the Ledger was played end to end and the next milestone is planned, the Seam: a bent line of
+  grain rock that pays when you cut it from an end along its grain, and snaps if you break it anywhere else.
+
 ## v1.24.257 — 2026-12-06
 - The Ledger is complete (M30): from cycle 1 on, tap the cycle line on the title to open "Cycles", every finished
   cycle on its own line, newest first: its leaning (or Plain), its time and how many Spires you lit in Drift and Surge.
