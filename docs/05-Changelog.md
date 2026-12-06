@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.23.254 — 2026-12-06
+- The Ledger begins: every finished cycle now remembers its leaning. In a leaning world the ending card names it
+  ("Leaning: Knotted") and, from your second finish of that leaning, its best time ("Best Knotted"). On small phones
+  the card packs tighter so every row and both buttons fit without scrolling.
+
 ## v1.23.253 — 2026-12-06
 - Planning only, no change in play: every leaning was played from the New Cycle card. Next up, M30 the Ledger: each
   finished cycle will remember its leaning, and the New Cycle card will show your best time for each one.

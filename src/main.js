@@ -40,7 +40,7 @@ import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
-import { setupLean } from './leanui.js'; import { leanName } from './lean.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
+import { setupLean } from './leanui.js'; import { ledgerRows } from './ledger.js'; import { leanName } from './lean.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
@@ -453,7 +453,7 @@ $('menu-btn').addEventListener('click', toTitle);
 let endingOpen = false, endSkip = false;
 function openEnding() {
   const e = endingSummary(game), row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
-  $('ending-stats').innerHTML = row('Time to light them all', e.time) + row('Cells mined', e.mined) +
+  $('ending-stats').innerHTML = row('Time to light them all', e.time) + ledgerRows(game, row) + row('Cells mined', e.mined) +
     row('Spires relit in Drift', e.drift) + row('Spires relit in Surge', e.surge) + (e.restored ? row('Spires restored', e.restored) : '') +
     row('Glitches cleared', e.glitches) + (e.bosses !== null ? row('Bosses', `${e.bosses} / ${e.bossN}`) : '') + row('Feats', `${e.feats} / ${e.featN}`) + (e.cycle >= 1 && Number.isFinite(e.best) ? row(`Best of ${e.cycle + 1} cycles`, fmtTime(e.best)) : '');
   closePanel(); endingOpen = true; back.opened('ending', closeEnding); $('hint').classList.add('hidden'); $('ending').classList.remove('hidden'); $('ending-continue').focus(); // B-054: no hint under the card (B-008)

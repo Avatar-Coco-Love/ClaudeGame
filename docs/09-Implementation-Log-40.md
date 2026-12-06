@@ -54,3 +54,12 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
 - Planned M30 the Ledger (D-377): `records.cycles[n].lean`, the chooser's small line shows each leaning's best, a Cycles
   sheet; specs S-101a…c in new `07-…-44`, order + v1.24 at c (D-378), Q-072 (biased offer: leaning no). New `06-…-58`.
 - Observed: the chooser's per-button small line ("This world only") is unused space the Ledger fills (no new line).
+## Session 313 — Build: S-101a the Ledger (v1.23.254, D-379)
+- New `ledger.js`; finishes record `lean`; save 41 (`ledgerLeans`: the save's own ended leaning cycle keeps it);
+  ending card "Leaning" / "Best <Name>" (from that leaning's 2nd finish). New `tests/ledger.cjs` (6 checks, in smoke
+  after `lean` / `leanview`): fails on the old code (no module).
+- Observed: at 320×568 Large the ending card scrolled 97 px with the new rows (times wrapped to 2 lines; the old card
+  already overflowed at cycle ≥ 1). Packed tighter there (D-379): 0 px. Shot viewed: every row and both buttons show.
+- **B-156** (flaky under load, not loosened): in Design 312's first full smoke (~1500 s instead of ~500 s, a slow
+  machine) the S-46b2 check "new world under 4× CPU throttle ≤ 150 ms" read 156 ms; alone it read 98 ms and an
+  unchanged rerun passed. Watch it; if it recurs, time it after the gates idle (as D-376 did for builds).

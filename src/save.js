@@ -13,9 +13,10 @@ import { bolideTaken, bolideSites, seenBolides } from './bolide.js';
 import { temperSites, seenTempers } from './temper.js';
 import { knotSitesOf, seenKnots } from './knot.js';
 import { framed } from './grow.js';
+import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 40;
+export const SAVE_FORMAT = 41;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -58,7 +59,18 @@ export const STEPS = [
   s => ({ ...s, temperSkip: seenTemperSites(s), tempers: [] }), // 37 -> 38: S-94a temper veins never stamp where this save has looked (D-023); the rest whole
   s => ({ ...s, knotSkip: seenKnotSites(s), knots: [] }), // 38 -> 39: S-99a knots never stamp where this save has looked (D-023); the rest live
   s => ({ ...s, lean: null }), // 39 -> 40: S-100a leanings: every world so far is plain (the same sites as before)
+  s => ledgerLeans(s), // 40 -> 41: S-101a the Ledger: every finish so far Plain, but this save's own ended leaning cycle
 ];
+
+// S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and
+// the save leans (that one was played leaning). Junk records are left for cleanRecords (B-057).
+function ledgerLeans(s) {
+  const r = s.records, c = r && typeof r === 'object' && r.cycles;
+  if (!c || typeof c !== 'object' || Array.isArray(c)) return s;
+  const own = s.ended === true ? validLean(s.lean) : null, cycles = {};
+  for (const [k, e] of Object.entries(c)) cycles[k] = e && typeof e === 'object' && !Array.isArray(e) ? { ...e, lean: own && String(k) === String(s.cycle) ? own : null } : e;
+  return { ...s, records: { ...r, cycles } };
+}
 
 // Vaults whose footprint touches a cell the save has explored or broken; computed once here, then stored.
 function seenVaults(s) {

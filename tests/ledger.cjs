@@ -1,0 +1,88 @@
+// S-101a the Ledger (M30, D-377): a finished cycle records its leaning; the ending card names it. smoke.cjs calls
+// nodeChecks and browserChecks. Node: a finish records `lean` (null in a plain world); leanBest over a hand-made ledger
+// (two Knotted, one Plain, junk); a format-40 save with an ended Welling world upgrades to `lean: 'welling'` on its own
+// cycle and null elsewhere; junk lean / time cleaned. Browser: the ending card of a Knotted world's second Knotted finish
+// shows "Leaning Knotted" and "Best Knotted" at 320×568 Large text with no scroll; a plain world shows neither. Shot: ledger-ending.
+const quiet = new Proxy({}, { get: () => () => {} });
+const J = JSON.stringify;
+
+async function nodeChecks(check) {
+  const { Game, cleanRecords } = await import('../src/game.js'), { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
+  const { leanBest, ledgerRows } = await import('../src/ledger.js'), { recordCycle } = await import('../src/ending.js');
+  // A finish records its leaning.
+  {
+    const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160, lean: 'knotted' }), p = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160 });
+    for (const x of [g, p]) { x.cycle = 2; x.endedAt = 500; recordCycle(x); }
+    check('S-101a ledger: a finish records its leaning (knotted world → lean "knotted", plain world → null)',
+      g.records.cycles[2].lean === 'knotted' && p.records.cycles[2].lean === null && g.records.cycles[2].time === 500, J([g.records, p.records]));
+  }
+  // leanBest over a hand-made ledger; cleaning.
+  {
+    const raw = { best: 300, cycles: { 0: { time: 400, drift: 5, surge: 0, lean: null }, 1: { time: 700, lean: 'knotted' }, 2: { time: 650, lean: 'knotted' },
+      3: { time: 'soon', lean: 'knotted' }, 4: { time: -5, lean: 'heavy' }, 5: { time: 300, lean: 'toString' }, 6: 'junk', 7: { lean: 'welling' }, 8: [1] } };
+    const r = cleanRecords(raw), keys = Object.keys(r.cycles).join(',');
+    const ok = leanBest(r, 'knotted') === 650 && leanBest(r, null) === 300 && leanBest(r, 'welling') === null && leanBest({}, null) === null && leanBest(null, 'knotted') === null
+      && keys === '0,1,2,5' && r.cycles[5].lean === null && r.cycles[0].drift === 5 && leanBest(raw, 'knotted') === 650;
+    check('S-101a ledger: leanBest = the least time per leaning (Knotted 650 of 700 / 650; Plain 300 with a junk lean read as Plain; none → null); junk time / entries dropped, junk lean → null',
+      ok, J({ r, k: leanBest(r, 'knotted'), p: leanBest(r, null) }));
+    const row = (k, v) => `[${k}=${v}]`, one = { lean: 'knotted', records: { cycles: { 1: { time: 700, lean: 'knotted' } } } };
+    const rows = [ledgerRows(one, row), ledgerRows({ lean: 'knotted', records: r }, row), ledgerRows({ lean: null, records: r }, row)];
+    check('S-101a ledger: card rows: a first Knotted finish shows "Leaning" only, a second adds "Best Knotted" (its best); Plain none',
+      rows[0] === '[Leaning=Knotted]' && rows[1] === '[Leaning=Knotted][Best Knotted=10m 50s]' && rows[2] === '', J(rows));
+  }
+  // The save upgrade 40 -> 41.
+  {
+    const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160, lean: 'welling' }), s = JSON.parse(J(g.toSave()));
+    s.v = 40; s.cycle = 2; s.ended = true; s.endedAt = 600; // pin-ok: a format-40 save
+    s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0 }, 1: { time: 800, drift: 3, surge: 2 }, 2: { time: 600, drift: 4, surge: 1 } } };
+    const up = upgradeSave(JSON.parse(J(s))), h = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(JSON.parse(J(s))) });
+    const open = upgradeSave({ ...JSON.parse(J(s)), ended: false }), plain = upgradeSave({ ...JSON.parse(J(s)), lean: null }), junk = upgradeSave({ ...JSON.parse(J(s)), records: 'x' });
+    const c = up.records.cycles;
+    check('S-101a ledger: a format-40 save with an ended Welling world upgrades to lean "welling" on its own cycle, null elsewhere (not ended / plain: all null; junk records load)',
+      up.v === SAVE_FORMAT && c[2].lean === 'welling' && c[0].lean === null && c[1].lean === null && c[1].surge === 2 && h.records.cycles[2].lean === 'welling' && leanBest(h.records, 'welling') === 600
+      && Object.values(open.records.cycles).every(e => e.lean === null) && Object.values(plain.records.cycles).every(e => e.lean === null) && !!junk,
+      J({ c, open: open.records.cycles, h: h.records.cycles }));
+  }
+}
+
+async function browserChecks(browser, url, check, errors, shots) {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  page.on('pageerror', e => errors.push('ledger: ' + e.message));
+  await page.goto(url); await page.waitForTimeout(200);
+  const read = async (lean, shot) => {
+    await page.evaluate(async lean => {
+      dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true; // the live game never saves over the planted one
+      const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+      const s = new Game({ seed: 99, mode: 'drift', audio: au, lean }).toSave();
+      s.cycle = 3; s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'knotted' }, 2: { time: 700, drift: 2, surge: 3, lean: null } } };
+      s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+      const st = JSON.parse(localStorage.getItem('lumencore.settings.v1') || '{}'); st.largeText = true; localStorage.setItem('lumencore.settings.v1', JSON.stringify(st));
+    }, lean);
+    await page.reload(); await page.waitForTimeout(300);
+    await page.tap('#continue'); await page.waitForTimeout(500);
+    await page.evaluate(() => { const g = window.__lumen.game; g.stats.time = 800; window.__lumen.dev.relightAll(); });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => { const g = window.__lumen.game; if (g.endSeq) g.endSeq.t = 1e9; });
+    await page.waitForTimeout(400);
+    await page.touchscreen.tap(160, 284); await page.waitForTimeout(400);
+    if (shot && shots) await page.screenshot({ path: `${shots}/ledger-ending-320x568.png` });
+    return page.evaluate(() => { const sh = document.querySelector('#ending .sheet'), c = sh.getBoundingClientRect();
+      return { open: !document.getElementById('ending').classList.contains('hidden'), text: document.getElementById('ending-stats').textContent,
+        large: getComputedStyle(document.documentElement).getPropertyValue('--ts').trim(), t: c.top, b: c.bottom, scroll: sh.scrollHeight - sh.clientHeight,
+        rec: window.__lumen.game.records.cycles[3] }; });
+  };
+  const k = await read('knotted', true), p = await read(null, false);
+  check('S-101a ledger: a Knotted world\'s second Knotted finish: the ending card shows "Leaning Knotted" and "Best Knotted 13m 20s", records lean "knotted", fits 320×568 Large text (no scroll)',
+    k.open && /LeaningKnotted/.test(k.text) && /Best Knotted13m 20s/.test(k.text) && k.rec && k.rec.lean === 'knotted' && k.t >= 0 && k.b <= 568 && k.scroll <= 0 && k.large === '1.2', J(k));
+  check('S-101a ledger: a plain world\'s ending card has no Leaning row; its finish records lean null',
+    p.open && !/Leaning/.test(p.text) && p.rec && p.rec.lean === null, J(p));
+  await ctx.close();
+}
+
+module.exports = { nodeChecks, browserChecks };
+if (require.main === module) {
+  let fail = 0;
+  const c = (name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
+  nodeChecks(c).then(() => process.exit(fail ? 1 : 0));
+}
