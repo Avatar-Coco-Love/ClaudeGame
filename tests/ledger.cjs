@@ -77,6 +77,34 @@ async function browserChecks(browser, url, check, errors, shots) {
     k.open && /LeaningKnotted/.test(k.text) && /Best Knotted13m 20s/.test(k.text) && k.rec && k.rec.lean === 'knotted' && k.t >= 0 && k.b <= 568 && k.scroll <= 0 && k.large === '1.2', J(k));
   check('S-101a ledger: a plain world\'s ending card has no Leaning row; its finish records lean null',
     p.open && !/Leaning/.test(p.text) && p.rec && p.rec.lean === null, J(p));
+  // S-101b (D-381): the chooser's small lines read the Ledger. One Knotted finish (15m 00s), Plain best 8m 20s.
+  const chooser = async (w, h, shot) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.evaluate(async () => {
+      const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+      const s = new Game({ seed: 99, mode: 'drift', audio: au }).toSave(); s.ended = true; s.endedAt = 300; s.cycle = 3;
+      s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'knotted' }, 2: { time: 700, drift: 2, surge: 3, lean: null } } };
+      s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+    });
+    await page.reload(); await page.waitForTimeout(300);
+    await page.evaluate(async () => { // the next seed is drawn so its offer holds Knotted
+      const { leanOffer } = await import('/src/lean.js'); let seed = 1; while (!leanOffer(seed).includes('knotted')) seed++;
+      Math.random = () => seed / 2 ** 31;
+    });
+    await page.click('#new-cycle'); await page.waitForTimeout(200);
+    if (shot && shots) await page.screenshot({ path: `${shots}/ledger-chooser-${w}x${h}.png` });
+    const r = await page.evaluate(() => { const se = document.scrollingElement;
+      return { btns: [...document.querySelectorAll('#lean-btns button')].map(b => { const q = b.getBoundingClientRect();
+        return { key: b.dataset.lean, sub: (b.querySelector('small') || {}).textContent, h: q.height, on: q.top >= 0 && q.bottom <= innerHeight && q.right <= innerWidth }; }),
+        scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight, large: getComputedStyle(document.documentElement).getPropertyValue('--ts').trim() }; });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    return r;
+  };
+  const c1 = await chooser(320, 568, false), c2 = await chooser(390, 844, true), sub = (c, k) => (c.btns.find(b => b.key === k) || {}).sub;
+  const other = (c1.btns.find(b => b.key !== 'knotted' && b.key !== 'plain') || {}).key;
+  check('S-101b ledger: the chooser reads the Ledger: Knotted "Best 15m 00s", the other leaning "Not finished yet", Plain "Best 8m 20s"; three buttons fit 320×568 Large (≥ 44 px, on screen, no scroll)',
+    c1.btns.length === 3 && sub(c1, 'knotted') === 'Best 15m 00s' && other && sub(c1, other) === 'Not finished yet' && sub(c1, 'plain') === 'Best 8m 20s'
+      && c1.btns.every(b => b.h >= 44 && b.on) && !c1.scroll && c1.large === '1.2' && c2.btns.length === 3 && sub(c2, 'knotted') === 'Best 15m 00s', J({ c1, c2 }));
   await ctx.close();
 }
 

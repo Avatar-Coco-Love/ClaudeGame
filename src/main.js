@@ -135,7 +135,7 @@ function newCycle(save, opener, then) {
     start(null, { seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
     toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
-  });
+  }, save.records); // S-101b: the buttons read the Ledger
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {

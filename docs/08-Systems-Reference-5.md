@@ -14,4 +14,5 @@ system's line, or a later addition to a part-4 line, goes here.
   Gate (S-100c, `tools/leanrun.mjs`, D-376): each family's own gate with `--lean` (+ `--mix` 160 / 256), Surge ÷ Drift
   interval meets 0.9…1.1; `new Game` per leaning ≤ 1.15× plain, timed in `lean.cjs` once the gates are idle.
 - Ledger (S-101a, `ledger.js`, D-379): `records.cycles[n].lean` (null = Plain; save 41), `leanBest`, `cleanCycles`
-  (via `cleanRecords`), ending card rows "Leaning" / "Best <Name>" (`ledgerRows`). `ledger.cjs`.
+  (via `cleanRecords`), ending card rows "Leaning" / "Best <Name>" (`ledgerRows`); S-101b (D-381): chooser small line "Best <time>" /
+  "Not finished yet" (`leanui.js`). `ledger.cjs`.

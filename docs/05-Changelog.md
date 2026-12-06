@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.23.256 — 2026-12-06
+- The New Cycle card now reads your Ledger: under each choice it shows your best time for that leaning (or for
+  Plain), or "Not finished yet" when you have never finished one, so you can see which worlds you still have to beat.
+
 ## v1.23.255 — 2026-12-06
 - Health check, no change in play: the newest code (the Ledger and Leanings) was reviewed and found sound, and the
   game's own test run got steadier (a timing check no longer trips on a busy machine; a run notices files edited

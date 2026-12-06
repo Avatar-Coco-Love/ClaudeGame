@@ -47,3 +47,10 @@ supersede, never edit; list rejected alternatives). D-377 on.
   the start; the smoke's last check names any file that moved ("rerun it"). Too little: nothing else; too much: none.
 - Rejected: a higher bound (150 → 170: hides a real rise); retrying a failed timing (a pass on luck); a content hash
   for the guard (reads 500+ files twice; size + mtime catches every editor write).
+
+## D-381 — S-101b: the chooser's small line is the Ledger's
+- Each New Cycle button's small line is `leanBest(records, key)` → "Best 15m 00s", else "Not finished yet"; Plain the
+  same with key null. `chooseLean` takes `records` as a 5th argument (main.js: one token, still 575 lines).
+- Time reads as the ending card's `fmtTime` ("15m 00s"), not the spec's "18:42": one clock format across the game.
+- Rejected: keeping "This world only" and adding a second line (D-375's 320×568 Large fit); "Not finished yet" hidden
+  for Plain (old pre-41 saves read every finish Plain, so Plain shows a best anyway once cycle 0 is done).
