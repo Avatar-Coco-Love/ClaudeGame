@@ -25,3 +25,15 @@ supersede, never edit; list rejected alternatives). D-377 on.
   nothing pays or places differently. Save format + 1 in a (old entries Plain; the save's own ended cycle keeps its
   leaning). M27's e / f / g2 still wait on Q-067 / Q-068 and go first once answered (D-355).
 - Rejected: the sheet first (an empty list until a finish records leanings); one PR for all three (D-063).
+
+## D-379 — S-101a the Ledger as built (Build 313)
+- `ledger.js` holds the rule (`cleanCycles`, `leanFinishes`, `leanBest`, `ledgerRows`); ending.js writes `lean` on
+  each finish; game.js `cleanRecords` cleans entries through `cleanCycles` (time not finite ≥ 0 → dropped, junk lean
+  → null); main.js +0 lines (one call in the card's row string). Save 41: `ledgerLeans` (save.js) sets every entry
+  Plain, but the save's own cycle when it ended leaning. The rows sit right under the time (the leaning is the
+  world's name for that time).
+- Fit: the card already scrolled at 320×568 Large in cycle ≥ 1 (Best-of row, times wrapping). Under 600 px tall and
+  400 px wide the card packs tighter (8 px outside, 12 / 14 px inside, 2 px row gap, label column takes the slack,
+  a value never wraps); `ledger.cjs` measures it with both new rows: no scroll.
+- Rejected: dropping the "Best of n cycles" row to make room (spec keeps it); hiding the lead line on tall-narrow
+  phones (B-054 hides it only on landscape, where nothing else fits); a separate Ledger screen in this slice (S-101c).

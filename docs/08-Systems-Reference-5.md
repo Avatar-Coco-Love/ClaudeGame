@@ -13,3 +13,5 @@ system's line, or a later addition to a part-4 line, goes here.
   Read (S-100b, `leanview.js`, D-375): start toast, legend head, Nexus line, chooser glyphs, Guide card. `leanview.cjs`.
   Gate (S-100c, `tools/leanrun.mjs`, D-376): each family's own gate with `--lean` (+ `--mix` 160 / 256), Surge ÷ Drift
   interval meets 0.9…1.1; `new Game` per leaning ≤ 1.15× plain, timed in `lean.cjs` once the gates are idle.
+- Ledger (S-101a, `ledger.js`, D-379): `records.cycles[n].lean` (null = Plain; save 41), `leanBest`, `cleanCycles`
+  (via `cleanRecords`), ending card rows "Leaning" / "Best <Name>" (`ledgerRows`). `ledger.cjs`.

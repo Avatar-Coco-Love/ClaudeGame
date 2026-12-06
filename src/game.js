@@ -42,6 +42,7 @@ import { loadKnots, saveKnots } from './knot.js';
 import { loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide } from './bolide.js';
 import { spireHere, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim } from './spire.js';
 import { setupWorld } from './worldsetup.js';
+import { cleanCycles } from './ledger.js';
 
 
 /** S-29 records from a save or a carried cycle: an object with `best` only if a finite number ≥ 0, `cycles` only if an
@@ -50,7 +51,7 @@ export function cleanRecords(r) {
   const out = {};
   if (!r || typeof r !== 'object' || Array.isArray(r)) return out;
   if (Number.isFinite(r.best) && r.best >= 0) out.best = r.best;
-  if (r.cycles && typeof r.cycles === 'object' && !Array.isArray(r.cycles)) out.cycles = { ...r.cycles };
+  const c = cleanCycles(r.cycles); if (c) out.cycles = c; // S-101a: junk time dropped, junk lean → null (ledger.js)
   return out;
 }
 
@@ -60,7 +61,7 @@ export class Game {
     this.audio = audio;
     this.mode = mode;
     const skip = setupWorld(this, seed, save, size, lean); // the vault skip list; World + every seeded site, then the Spire stamp (worldsetup.js)
-    this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge } } })
+    this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge, lean } } })
     this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; // S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
     this.wake = null; this.wakeBlock = null; // S-23: the running Wake (never saved) / the Spire a failed one waits to be left
     this.facetAim = null; // S-28: { s, k, t, done } while the aim ray rests on a primed facet (spire.js)
