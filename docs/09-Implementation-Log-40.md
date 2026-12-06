@@ -45,3 +45,12 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306). N
 - Observed: at 16 seeds welling read 0.815 (its gate's band edge) and plain chord 0.899: 16 was too few (D-376).
   A median-of-pairs build timing hit 1.16× under 4 busy cores: moved after the gates idle, fastest-of-5. No bugs.
 - New checks fail on the old code (no `tools/leanrun.mjs`). Next: Design 312.
+## Session 312 — Design: leanings play-tested, M30 the Ledger planned (v1.23.253, D-377 / D-378)
+- Play-test (Playwright 390×844, Drift): an ended cycle-0 save → New Cycle → each of the four leanings picked on the real
+  chooser, 6 s of play, the map opened. Toasts "Cycle 1 · <Name>: twice the …" and legend heads right; no page errors.
+- Probe (node, 16 seeds × 160 / 256): sites exactly ×2 (knots 15.9 at 160); ring 1 doubles; the nearest doubled site is
+  no nearer home (28–32 vs 29–35 cells), so a leaning is felt from ring 1; pairs sit closer (bolides 17 vs 32–33 cells).
+  Offer fairness over 4 000 seeds: each leaning 49–51 %. Bolide / Seep marks wait to be seen (as plain). No bugs.
+- Planned M30 the Ledger (D-377): `records.cycles[n].lean`, the chooser's small line shows each leaning's best, a Cycles
+  sheet; specs S-101a…c in new `07-…-44`, order + v1.24 at c (D-378), Q-072 (biased offer: leaning no). New `06-…-58`.
+- Observed: the chooser's per-button small line ("This world only") is unused space the Ledger fills (no new line).
