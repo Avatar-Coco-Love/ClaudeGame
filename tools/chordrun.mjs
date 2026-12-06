@@ -10,7 +10,7 @@
 // Prints per mode: struck (windows opened), resolved, silenced, chord worth / banked worth, resolves by beam mode.
 // Gate (smoke, 32 seeds × 20 min): resolved / struck, Surge ÷ Drift, in 0.8–1.25 with its 90 % interval meeting the band
 // (huntstat.bandInterval over seeds); the chord share of banked worth is reported (expect ≤ 10 %: a find, not a farm).
-// Usage: node tools/chordrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--solve-only] [--v]
+// Usage: node tools/chordrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--lean=<key>] [--mix] [--solve-only] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, RINGS, UPGRADES, ORE_WORTH, CHORD_HP, CHORD_WINDOW_S, CHORD_PAY } from '../src/config.js';
 import { World } from '../src/world.js';
@@ -21,6 +21,8 @@ import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
+const LEAN = arg('lean', null); // S-100c: a LEANINGS key (leanrun), default plain
+const MIX = process.argv.includes('--mix'); // S-100c: odd seeds at 160, even at 256 (leanrun), default the new-world size
 export const TURN_S = 0.25, SOLVE_SHARE = 0.8, SOLVE_LEVEL = { veil: 0, deep: 2 };
 const BEAM = ['focus', 'wide', 'pulse', 'arc'], CENTRE_PX = 4, STRIKE_S = 40, SKIP_S = 90, COLLECT = 90;
 const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN]), WALL = new Set([T.BEDROCK, T.VAULT, T.CACHE, T.SPIRE, T.FACET, T.BOSS_PLATE, T.BOSS_CORE]);
@@ -102,7 +104,7 @@ export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', chord: 'on', setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', chord: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
   const sites = game.chords.sites.filter(s => s.on);
   const resolved = sites.filter(s => s.state === 1), silenced = sites.filter(s => s.state === 2);
   return { seed, mode, beam, struck: resolved.length + silenced.length, resolved: resolved.length, silenced: silenced.length,

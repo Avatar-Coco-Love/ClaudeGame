@@ -67,5 +67,6 @@ export const MINOR_NAMES = {
   '1.19': 'M24 Seep',
   '1.20': 'M25 Bolide',
   '1.21': 'M26 Temper',
+  '1.23': 'M29 Leanings',
   '1.22': 'M28 Knot', // Audit 304 (B-154, D-368): was 'M27 Store readiness'; D-357: a minor follows ship order
 };
