@@ -26,9 +26,9 @@ Order (D-372): a → b → c. Cycle 0 never leans; nothing carries but the pick'
   knotted 1.00, resonant 0.94, welling 0.91, heavy 1.01 (90 % interval meets 0.9…1.1); `new Game` ≤ 1.10× plain. x stays 2. M29 ✅.
 - Cut (D-371): harder cycles, a random leaning, stacking, Temper × 2, halving a family, new kinds per leaning.
 
-## M30 — The Ledger: every finished cycle records its leaning; the New Cycle card reads it back (D-377, `07-Build-Specs-44.md`) → v1.24
+## ✅ M30 — The Ledger: every finished cycle records its leaning; the New Cycle card reads it back (D-377, `07-Build-Specs-44.md`) → v1.24
 Order (D-378): a → b → c. No gate (nothing pays or places differently); M27's e / f / g2 go first once Q-067 / Q-068 are answered.
 - **S-101a** ✅ (Build 313, D-379) the Ledger: `records.cycles[n].lean`, `ledger.js` `leanBest`, save + 1 (old entries Plain), ending card "Leaning" / "Best <Name>".
 - **S-101b** ✅ (Build 315, D-381) the chooser's small line reads the Ledger: "Best 18:42" / "Not finished yet".
-- **S-101c** the Cycles sheet from the title's cycle line: one row a finish (leaning, time, Drift · Surge Spires). M30 ✅ → v1.24.
+- **S-101c** ✅ (Build 316, D-382) the Cycles sheet from the title's cycle line (`ledgerui.js`): one row a finish (leaning, time, Drift · Surge Spires). M30 ✅ → v1.24.257.
 - Cut (D-377): first-finish rewards, a biased offer (Q-072), online boards, per-leaning feats, a seventh site kind, deleting rows.

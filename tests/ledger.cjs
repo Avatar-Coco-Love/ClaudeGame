@@ -30,6 +30,12 @@ async function nodeChecks(check) {
     check('S-101a ledger: card rows: a first Knotted finish shows "Leaning" only, a second adds "Best Knotted" (its best); Plain none',
       rows[0] === '[Leaning=Knotted]' && rows[1] === '[Leaning=Knotted][Best Knotted=10m 50s]' && rows[2] === '', J(rows));
   }
+  {
+    const { ledgerList } = await import('../src/ledgerui.js');
+    const l = ledgerList({ cycles: { 0: { time: 500, drift: 5, surge: 0 }, 2: { time: 610, drift: 'x', surge: 3, lean: 'heavy' }, 1: { time: 'x' }, a: { time: 9 } } });
+    check('S-101c ledger: the Cycles sheet\'s list: newest first, junk time / keys dropped, junk counts → 0, no lean → null; no records → []',
+      J(l) === J([{ cycle: 2, lean: 'heavy', time: 610, drift: 0, surge: 3 }, { cycle: 0, lean: null, time: 500, drift: 5, surge: 0 }]) && ledgerList(null).length === 0 && ledgerList({ cycles: 'x' }).length === 0, J(l));
+  }
   // The save upgrade 40 -> 41.
   {
     const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160, lean: 'welling' }), s = JSON.parse(J(g.toSave()));
@@ -105,6 +111,39 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('S-101b ledger: the chooser reads the Ledger: Knotted "Best 15m 00s", the other leaning "Not finished yet", Plain "Best 8m 20s"; three buttons fit 320×568 Large (≥ 44 px, on screen, no scroll)',
     c1.btns.length === 3 && sub(c1, 'knotted') === 'Best 15m 00s' && other && sub(c1, other) === 'Not finished yet' && sub(c1, 'plain') === 'Best 8m 20s'
       && c1.btns.every(b => b.h >= 44 && b.on) && !c1.scroll && c1.large === '1.2' && c2.btns.length === 3 && sub(c2, 'knotted') === 'Best 15m 00s', J({ c1, c2 }));
+  // S-101c (D-382): the Cycles sheet. A 30-cycle ledger (cycles 0…29, every fifth Knotted, one junk) opens from the title's line.
+  const sheet = async (w, h, cycles, shot) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.evaluate(async n => {
+      const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+      const s = new Game({ seed: 99, mode: 'drift', audio: au }).toSave(); s.cycle = n; s.records = { best: 400, cycles: {} };
+      for (let i = 0; i < n; i++) s.records.cycles[i] = { time: 400 + i * 7, drift: i % 6, surge: 5 - (i % 6), lean: i % 5 === 1 ? 'knotted' : null };
+      if (n) s.records.cycles[n + 5] = { time: 'junk' };
+      s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+    }, cycles);
+    await page.reload(); await page.waitForTimeout(300);
+    const line = await page.evaluate(() => { const b = document.getElementById('cycle-line'); return { tag: b.tagName, shown: !b.classList.contains('hidden') && b.offsetParent !== null, text: b.textContent }; });
+    if (!line.shown) return { line };
+    await page.tap('#cycle-line'); await page.waitForTimeout(200);
+    const r = await page.evaluate(() => { const p = document.getElementById('cycles'), sh = p.querySelector('.sheet'), q = sh.getBoundingClientRect(), se = document.scrollingElement;
+      const x = document.getElementById('cycles-close').getBoundingClientRect();
+      return { open: !p.classList.contains('hidden'), rows: [...document.querySelectorAll('#cycles-body .cy-row')].map(li => [Number(li.dataset.cycle), li.textContent]),
+        glyphs: document.querySelectorAll('#cycles-body .cy-row canvas').length, inner: sh.scrollHeight > sh.clientHeight, t: q.top, b: q.bottom, r: q.right,
+        page: se.scrollHeight > innerHeight || se.scrollWidth > innerWidth, close: x.top >= 0 && x.right <= innerWidth && x.width >= 44,
+        wide: [...document.querySelectorAll('#cycles-body .cy-row')].every(li => li.scrollWidth <= li.clientWidth + 1),
+        large: getComputedStyle(document.documentElement).getPropertyValue('--ts').trim() }; });
+    if (shot && shots) await page.screenshot({ path: `${shots}/ledger-cycles-${w}x${h}.png` });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+    r.closed = await page.evaluate(() => document.getElementById('cycles').classList.contains('hidden'));
+    return { line, ...r };
+  };
+  const s1 = await sheet(320, 568, 30, false), s2 = await sheet(390, 844, 30, true), s0 = await sheet(320, 568, 0, false);
+  const rowOk = s => s.rows && s.rows.length === 30 && s.rows.every(([n], i) => n === 29 - i) && s.rows[0][1] === 'Cycle 29Plain10m 03sDrift 5 · Surge 0'
+    && s.rows[28][1] === 'Cycle 1Knotted6m 47sDrift 1 · Surge 4' && s.glyphs === 6;
+  check('S-101c ledger: the title\'s cycle line is a button opening "Cycles": 30 rows newest first (Cycle n, leaning glyph + name or Plain, time, Drift n · Surge n), junk dropped; the list scrolls inside the sheet, not the page; fits 320×568 Large; Esc closes',
+    s1.line.tag === 'BUTTON' && s1.open && rowOk(s1) && s1.inner && !s1.page && s1.t >= 0 && s1.b <= 568 && s1.r <= 320 && s1.close && s1.wide && s1.large === '1.2' && s1.closed
+      && s2.open && rowOk(s2) && s2.closed, J({ s1, s2: { ...s2, rows: s2.rows && s2.rows.length } }));
+  check('S-101c ledger: at cycle 0 the cycle line is not shown (no button to open the sheet)', !s0.line.shown && s0.open === undefined, J(s0));
   await ctx.close();
 }
 

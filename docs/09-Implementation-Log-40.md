@@ -59,3 +59,12 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306); s
 - Check (`ledger.cjs`, fails on the old code: proven by stashing `src/`): a ledger with one Knotted finish and a seed
   whose offer holds Knotted → Knotted "Best 15m 00s", other "Not finished yet", Plain "Best 8m 20s"; fits 320×568 Large.
 - Shot 390×844: three buttons read clean, small lines under each, no overlap. No bugs found. Next: S-101c.
+
+## Session 316 — Build: S-101c the Cycles sheet, M30 ✅ (v1.24.257, D-382)
+- `ledgerui.js` (new): `ledgerList` + `setupLedger`; `#cycle-line` → a button opening the `#cycles` sheet (back.js
+  layer, Esc / ✕ / tap outside close). `index.html`, `style.css` (+10 lines), `main.js` +2. `MINOR_NAMES` 1.24.
+- Checks (`ledger.cjs`, fail on the old code: no module, the line was a `<p>`): `ledgerList` order / junk; a 30-cycle
+  ledger opens 30 rows newest first with 6 Knotted glyphs, the sheet scrolls and the page does not, fits 320×568
+  Large, ✕ ≥ 44 px, Esc closes; 390×844 the same; cycle 0 shows no line.
+- Shots 390×844: rows read clean (name, time right, Spires under); Plain rows sit a glyph left of leaning names,
+  accepted. Title line wraps to two lines at 390 with " ›". No bugs found. Next: Design 317.

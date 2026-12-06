@@ -54,3 +54,13 @@ supersede, never edit; list rejected alternatives). D-377 on.
 - Time reads as the ending card's `fmtTime` ("15m 00s"), not the spec's "18:42": one clock format across the game.
 - Rejected: keeping "This world only" and adding a second line (D-375's 320×568 Large fit); "Not finished yet" hidden
   for Plain (old pre-41 saves read every finish Plain, so Plain shows a best anyway once cycle 0 is done).
+
+## D-382 — S-101c: the Cycles sheet; M30 ✅ (v1.24)
+- The title's `#cycle-line` is now a `<button>` (shown from cycle 1, hidden at 0: no way in before a finish), its
+  text unchanged plus " ›". It opens `#cycles` (`ledgerui.js`, a `back.js` layer 'cycles'): rows from
+  `ledgerList(records)` = `cleanCycles` sorted by cycle, newest first; "Cycle n", the family's map glyph + name or
+  "Plain", `fmtTime`, "Drift n · Surge n" (junk counts → 0). The sheet scrolls (sticky header as History), not the page.
+- main.js: one import + one setup call (577 lines). M30 ✅ takes minor 1.24 (`MINOR_NAMES` '1.24': 'M30 Ledger').
+- Rejected: a separate "Cycles" title button (a new row on a crowded title; the line already names the cycle);
+  showing the sheet at cycle 0 with an empty state (nothing to read); per-row best markers (ranks finishes, D-062's
+  "a record to chase" is the chooser's line already); the spec's "18:42" clock (D-381: one format).

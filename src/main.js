@@ -39,6 +39,7 @@ import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
+import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows } from './ledger.js'; import { leanName } from './lean.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
@@ -495,6 +496,7 @@ function closeSettings() { back.closed('settings'); settingsOpen = false; keys.c
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
+setupLedger(() => store.read()); // S-101c: the title's cycle line → the Cycles sheet
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
 setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
