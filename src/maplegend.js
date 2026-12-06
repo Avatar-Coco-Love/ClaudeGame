@@ -52,7 +52,8 @@ export function allKinds() {
   return k;
 }
 
-function glyph(id, cols) {
+/** One legend mark as a 14 px canvas (S-100b: the chooser's leaning glyphs too). */
+export function glyph(id, cols) {
   const list = cols && cols.size ? [...cols].slice(0, MAX_DOTS) : [null], n = list.length, dpr = Math.min(2, devicePixelRatio || 1);
   const c = document.createElement('canvas'), step = STEP[id] || 10, w = GLYPH_PX + (n - 1) * step;
   c.width = Math.round(w * dpr); c.height = Math.round(GLYPH_PX * dpr);
@@ -62,9 +63,10 @@ function glyph(id, cols) {
   return c;
 }
 
-/** Fills `el` with one entry per kind present in `kinds`, in LEGEND order. */
-export function fillLegend(el, kinds) {
+/** Fills `el` with one entry per kind present in `kinds`, in LEGEND order; S-100b: `head` (a leaning's line) first. */
+export function fillLegend(el, kinds, head = null) {
   el.textContent = '';
+  if (head) el.append(head);
   for (const [id, word] of LEGEND) {
     if (!kinds.has(id)) continue;
     const e = document.createElement('span');

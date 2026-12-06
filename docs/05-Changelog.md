@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.22.251 — 2026-12-06
+- A leaning world now says so: the start toast reads "Cycle 2 · Knotted: twice the knots", the big map's legend opens
+  with "Leaning: Knotted", and the Nexus tab's top line names it. The New Cycle card shows each leaning's map mark,
+  and the Guide has a Leanings card (dim until your second cycle).
+
 ## v1.22.250 — 2026-12-05
 - A full cargo hold is now said once: the bottom hint "Cargo full — follow the arrow back to the Nexus" stays until
   you make room, with no toast repeating it above.

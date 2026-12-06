@@ -9,6 +9,7 @@ import { MAP_MAX_PX } from './config.js';
 import { fillLegend } from './maplegend.js';
 import { MapGesture } from './mapgesture.js';
 import { back } from './back.js';
+import { legendHead } from './leanview.js';
 
 const LEGEND_RESERVE = 100; // S-76: portrait keeps this much height under the map for the legend (≤ 4 lines)
 
@@ -48,13 +49,13 @@ export class MapView {
   }
   /** S-76: one entry per kind drawn. Landscape: a column right of the map, overflow to a column left of it. Portrait: under it. */
   buildLegend(kinds) {
-    const [a, b] = this.legend, land = innerWidth > innerHeight;
+    const [a, b] = this.legend, land = innerWidth > innerHeight, head = legendHead(this.renderer.game && this.renderer.game.lean); // S-100b
     for (const d of this.legend) { d.textContent = ''; d.removeAttribute('style'); d.classList.toggle('col', land); }
-    if (!land) { a.style.maxWidth = Math.max(this.canvas.width, innerWidth - 16) + 'px'; fillLegend(a, kinds); return; } // wraps under the map, to the 8 px gutters (S-89b)
+    if (!land) { a.style.maxWidth = Math.max(this.canvas.width, innerWidth - 16) + 'px'; fillLegend(a, kinds, head); return; } // wraps under the map, to the 8 px gutters (S-89b)
     const m = this.canvas.getBoundingClientRect(), colW = Math.max(60, (innerWidth - m.width) / 2 - 16); // measured while empty
     a.style.cssText = `position:absolute;left:${m.right + 12}px;top:${m.top}px;width:${colW}px`;
     b.style.cssText = `position:absolute;right:${innerWidth - m.left + 12}px;top:${m.top}px;width:${colW}px`;
-    fillLegend(a, kinds);
+    fillLegend(a, kinds, head);
     while (a.children.length > 1 && a.getBoundingClientRect().height > m.height) b.prepend(a.lastElementChild);
   }
 }

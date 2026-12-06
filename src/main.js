@@ -40,7 +40,7 @@ import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
 import { setupHistory } from './history.js';
 import { setupFeedback } from './feedbackui.js';
-import { setupLean } from './leanui.js'; import { leanName } from './lean.js';
+import { setupLean } from './leanui.js'; import { leanName } from './lean.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
@@ -134,6 +134,7 @@ function newCycle(save, opener, then) {
     store.clear();
     start(null, { seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
+    toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
   });
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
@@ -406,6 +407,7 @@ function renderPanel() {
       list.appendChild(tip);
     }
   } else if (panelTab === 'nexus') {
+    const ll = nexusLeanLine(g); if (ll) list.appendChild(ll); // S-100b: the world's leaning, on top
     for (const u of NEXUS_UPGRADES) {
       if (u.kiln && !chartOn(g)) continue; // S-52: no Chart row in a 160 world
       const lvl = g.nexusLevels[u.id];
@@ -458,7 +460,7 @@ function openEnding() {
 }
 function closeEnding() { back.closed('ending'); endingOpen = false; $('ending').classList.add('hidden'); input.pressed.clear(); }
 $('ending-continue').addEventListener('click', closeEnding);
-$('ending-cycle').addEventListener('click', () => { persist(); newCycle(game.toSave(), $('ending-cycle'), () => { closeEnding(); toast(`Cycle ${game.cycle}`, 3200, KEEP); }); });
+$('ending-cycle').addEventListener('click', () => { persist(); newCycle(game.toSave(), $('ending-cycle'), closeEnding); });
 $('ending-open').addEventListener('click', openEnding);
 // Any key or tap skips the sequence (and does nothing else: the press is swallowed).
 for (const ev of ['keydown', 'pointerdown']) addEventListener(ev, e => {

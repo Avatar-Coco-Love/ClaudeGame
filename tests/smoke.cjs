@@ -425,6 +425,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     await T('ending', () => require('./ending.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('cycle', () => require('./cycle.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('lean', () => require('./lean.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
+    await T('leanview', () => require('./leanview.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('reclaim', () => require('./reclaim.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('audit54', () => require('./audit54.cjs').browserChecks(browser, url, check, errors).catch(e => check('audit 54 browser checks ran', false, e.message)));
     await T('hud', () => require('./hud.cjs').browserChecks(browser, url, check, errors));
