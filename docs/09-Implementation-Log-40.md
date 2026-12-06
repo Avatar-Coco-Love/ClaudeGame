@@ -52,3 +52,10 @@ Continues `09-Implementation-Log-39.md` (part 39 at 7.5 KB after session 306); s
   `unchanged.cjs` (D-380): proven by touching a file after a snap (named), none untouched.
 - Archive: sessions 304–308 → `archive/2026-12-06-09-sessions-304-308.md`; changelog v1.21.226–237 → archive part
   (05 was 7.7 KB; `historyparts.js` lists it). Next: S-101b.
+
+## Session 315 — Build: S-101b the chooser reads the Ledger (v1.23.256, D-381)
+- `leanui.js`: each New Cycle button's small line is `leanBest` for its leaning (Plain: null) → "Best 15m 00s", else
+  "Not finished yet". `main.js` passes `save.records` (one token). `fmtTime` kept over the spec's "18:42" (D-381).
+- Check (`ledger.cjs`, fails on the old code: proven by stashing `src/`): a ledger with one Knotted finish and a seed
+  whose offer holds Knotted → Knotted "Best 15m 00s", other "Not finished yet", Plain "Best 8m 20s"; fits 320×568 Large.
+- Shot 390×844: three buttons read clean, small lines under each, no overlap. No bugs found. Next: S-101c.
