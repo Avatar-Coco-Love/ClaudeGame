@@ -32,7 +32,7 @@ Order (D-378): a → b → c. No gate (nothing pays or places differently); M27'
 - **S-101b** ✅ (Build 315, D-381) the chooser's small line reads the Ledger: "Best 18:42" / "Not finished yet".
 - **S-101c** ✅ (Build 316, D-382) the Cycles sheet from the title's cycle line (`ledgerui.js`): one row a finish (leaning, time, Drift · Surge Spires). M30 ✅ → v1.24.257.
 - Cut (D-377): first-finish rewards, a biased offer (Q-072), online boards, per-leaning feats, a seventh site kind, deleting rows.
-- **S-101d** (Design 317, D-383) follow-up: the title line names this leaning's own best ("first Heavy run" before one).
+- **S-101d** ✅ (Build 318, D-385) follow-up: the title line names this leaning's own best ("first Heavy run" before one).
 
 ## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.25
 Order (D-384): S-101d → a → b → c → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.

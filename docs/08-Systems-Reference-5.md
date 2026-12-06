@@ -16,4 +16,5 @@ system's line, or a later addition to a part-4 line, goes here.
 - Ledger (S-101a, `ledger.js`, D-379): `records.cycles[n].lean` (null = Plain; save 41), `leanBest`, `cleanCycles`
   (via `cleanRecords`), ending card rows "Leaning" / "Best <Name>" (`ledgerRows`); S-101b (D-381): chooser small line "Best <time>" /
   "Not finished yet" (`leanui.js`); S-101c (D-382): the title's cycle line (a button, cycle ≥ 1) opens the "Cycles" sheet
-  (`ledgerui.js` `ledgerList`, a `back.js` layer): newest first, leaning glyph + name, time, Drift · Surge. `ledger.cjs`.
+  (`ledgerui.js` `ledgerList`, a `back.js` layer): newest first, leaning glyph + name, time, Drift · Surge; S-101d (D-385): its text is
+  `cycleLine` (a leaning world: that leaning's best or "first <Name> run"). `ledger.cjs`.

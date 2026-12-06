@@ -144,6 +144,25 @@ async function browserChecks(browser, url, check, errors, shots) {
     s1.line.tag === 'BUTTON' && s1.open && rowOk(s1) && s1.inner && !s1.page && s1.t >= 0 && s1.b <= 568 && s1.r <= 320 && s1.close && s1.wide && s1.large === '1.2' && s1.closed
       && s2.open && rowOk(s2) && s2.closed, J({ s1, s2: { ...s2, rows: s2.rows && s2.rows.length } }));
   check('S-101c ledger: at cycle 0 the cycle line is not shown (no button to open the sheet)', !s0.line.shown && s0.open === undefined, J(s0));
+  // S-101d (D-383): the title line names this leaning's own best (Plain best 8m 20s; a Heavy world with no / one Heavy finish).
+  const title = async (lean, cycles, shot) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(async ([lean, cycles]) => {
+      const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+      const s = new Game({ seed: 99, mode: 'drift', audio: au, lean }).toSave(); s.cycle = 3; s.records = { best: 500, cycles };
+      s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+    }, [lean, cycles]);
+    await page.reload(); await page.waitForTimeout(300);
+    if (shot && shots) await page.screenshot({ path: `${shots}/ledger-title-320x568.png` });
+    return page.evaluate(() => { const b = document.getElementById('cycle-line'), r = document.createRange(); r.selectNodeContents(b);
+      return { text: b.textContent, lines: new Set([...r.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.bottom))).size,
+        large: getComputedStyle(document.documentElement).getPropertyValue('--ts').trim(), w: b.scrollWidth <= innerWidth }; });
+  };
+  const plain = { 0: { time: 500, lean: null }, 1: { time: 900, lean: 'knotted' } }, heavy = { ...plain, 2: { time: 760, lean: 'heavy' } };
+  const t1 = await title('heavy', plain, true), t2 = await title('heavy', heavy, false), t3 = await title(null, heavy, false);
+  check('S-101d ledger: the title line names this leaning\'s best: a Heavy world with only a Plain best 8m 20s reads "first Heavy run" (no 8m 20s); a Heavy finish 12m 40s reads it; Plain keeps the overall best; ≤ 2 lines at 320×568 Large',
+    t1.text === 'Cycle 3 · Heavy · first Heavy run' && t2.text === 'Cycle 3 · Heavy · best 12m 40s' && t3.text === 'Cycle 3 · best 8m 20s to light every Spire'
+      && [t1, t2, t3].every(t => t.lines <= 2 && t.w) && t1.large === '1.2', J({ t1, t2, t3 }));
   await ctx.close();
 }
 
