@@ -128,7 +128,7 @@ function seamBreak(game, x, y) {
   if (!s.on || s.state !== LIVE || s.open[k]) return;
   if (!inGrain(s, k)) { s.state = SNAPPED; toDense(w, s); spend(game, s, x, y); return; }
   s.open[k] = true;
-  if (s.open.every(Boolean)) { s.state = PAID; spend(game, s, x, y); }
+  if (s.open.every(Boolean)) { s.state = PAID; spend(game, s, x, y); } else if (game.audio) game.audio.seamClick(); // S-102b: a soft click a cell in grain
 }
 
 function spend(game, s, x, y) {
@@ -136,7 +136,7 @@ function spend(game, s, x, y) {
   game.seams.last = { state: s.state, key: s.key, pay: paid ? { ...pay } : null };
   if (game.burst) game.burst(cx, cy, paid ? 36 : 18, game.world.look(x, y, T.SEAM).edge, paid ? 240 : 140);
   if (paid) for (const kind of KINDS) for (let n = 0; n < (pay[kind] || 0); n++) game.spawnPickup(cx, cy, kind, true);
-  if (game.audio) { if (paid) game.audio.depositDone(2); else game.audio.knotCrack(); } // the bank chime / a dull crack (S-102b: its own)
+  if (game.audio) { if (paid) game.audio.seamChime(); else game.audio.seamCrack(); } // S-102b: the copper chime / a dry crack
   game.notify(paid ? 'seam-paid' : 'seam-snapped');
 }
 

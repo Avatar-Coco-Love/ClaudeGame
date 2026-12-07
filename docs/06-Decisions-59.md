@@ -58,3 +58,16 @@ rules: supersede, never edit; list rejected alternatives). D-383 on.
 - `colours.cjs`: SEAM_EDGE `#f0b080` ≥ 26 vs Veil / Deep fills and edges in 4 visions; knot (22), ores by shape (grain).
 - Rejected: path cells plain rock only (still 2 / 64 short); a snap that keeps cut cells' state (they stay open: the
   world's); hashing seams into `lean.cjs`'s plain-world pin (it pins worlds before leanings; seams cleared there).
+
+## D-388 — S-102b built: Seams read (front pulse, warn tick, sounds, map, Guide, legend)
+- The open front's caps (a cell next to an open path cell) pulse at `SEAM_PULSE_HZ` 1.2 (alpha 0.2…1.0); an untouched
+  end's cap stays steady, so "where the cut goes on" reads apart from "where a cut may start".
+- Warn tick: the knot's rule (D-361 / D-362) with its own state on `game.seams`: `SEAM_WARN_S` 0.08 held straight, ≤ 1 /
+  `SEAM_TICK_S` 0.3; a hit on a cell in grain neither ticks nor counts toward the hold. No hint line: `main.js` is at 578.
+- Sounds (`audio.js`): `seamClick` 587 Hz (a cell in grain, not the last), `seamTick` 294 Hz triangle, `seamChime` 659 +
+  988 Hz (pay; was the bank chime), `seamCrack` 196 → 86 Hz short (snap; was the knot's crack). All under the chord note.
+- Map: a seen live seam draws its whole path in SEAM_EDGE, noted at its bend; legend glyph a bent copper line with a pale
+  end cap; the row sits after Knot. 23 kinds fit (≤ 6 lines at 320 Large, ≤ 5 elsewhere): Seam needs no shared line.
+- Guide row "⌐ Seam" after the Knot (pay from SEAM_PAY: 3–4 ◆, 1–2 ▲).
+- Rejected: pulsing every cap (an untouched end would look already started); the knot's crack / bank chime kept (the
+  spec asks for the seam's own); marking only the bend on the map (the path's direction is the puzzle).

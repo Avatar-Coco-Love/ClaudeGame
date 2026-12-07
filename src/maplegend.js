@@ -6,6 +6,7 @@ import { seepDot } from './seepview.js';
 import { bolideMark } from './bolideview.js';
 import { temperMark } from './temperview.js';
 import { knotMapMark } from './knotview.js';
+import { seamMapMark } from './seamview.js';
 import { triad } from './chord.js';
 
 const rgb = s => `rgb(${s})`;
@@ -34,12 +35,13 @@ const GLYPH = {
   bolide: (m, x, y) => bolideMark(m, x, y), // S-92b: outlined hexagon + centre dot
   temper: (m, x, y) => temperMark(m, x, y), // S-94d: ember cross-hatched square
   knot: (m, x, y) => knotMapMark(m, x, y), // S-99b3b: the ivory interlaced loop, as on the map
+  seam: (m, x, y) => seamMapMark(m, x, y), // S-102b: a bent copper line with a bright end cap
   edge: (m, x, y) => { m.strokeStyle = 'rgba(255,255,255,0.6)'; m.lineWidth = 1; m.setLineDash([2.5, 2]); m.beginPath(); m.moveTo(x - 4.5, y); m.lineTo(x + 4.5, y); m.stroke(); m.setLineDash([]); }, // S-93b: the old edge, a short dash
   spire: (m, x, y) => { m.strokeStyle = SPIRE_MARK_COLOR; m.lineWidth = 1.25; poly(m, x, y, 3.5, 6, Math.PI / 6); m.stroke(); },
 };
 /** The legend's kinds, in order, with their one word. */
 export const LEGEND = [['nexus', 'Nexus'], ['ping', 'Ping'], ['current', 'Current'], ['vent', 'Vent'], ['beacon', 'Beacon'],
-  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord'], ['seep', 'Seep'], ['bolide', 'Bolide'], ['temper', 'Temper'], ['knot', 'Knot'], ['edge', 'Old edge']];
+  ['relay', 'Relay'], ['sink', 'Heat Sink'], ['ward', 'Ward'], ['decoy', 'Decoy'], ['geode', 'Geode'], ['anomaly', 'Anomaly'], ['rift', 'Rift'], ['lair', 'Lair'], ['spire', 'Spire'], ['feint', 'Feint'], ['gel', 'Gel'], ['chord', 'Chord'], ['seep', 'Seep'], ['bolide', 'Bolide'], ['temper', 'Temper'], ['knot', 'Knot'], ['seam', 'Seam'], ['edge', 'Old edge']];
 const GLYPH_PX = 14, GLYPH_SCALE = 1.6, MAX_DOTS = 4, STEP = { lair: 15 }; // px between side-by-side colours (an octagon is wide)
 
 /** Every kind with sample colours: what the legend shows in a world that has them all (tests). */

@@ -3,7 +3,7 @@
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
 import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY } from './config-2.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY } from './config-2.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -75,7 +75,10 @@ export function renderGuide(body, state, keyFor, touch) {
   const kn = el('p', 'g-knot'), kg = el('span', 'g-glyph', '✸'); kg.style.color = KNOT_EDGE; // S-99b3: after the Temper, always
   const kp = k => `${KNOT_PAY.veil[k]}–${KNOT_PAY.deep[k]} ${RESOURCE[k].glyph}`;
   kn.append(kg, el('b', null, 'Knot'), ` A pale loop sealed in the Veil and Deep. Never cut it: carve a ring round it; the marked cells still tie it. Freed, it pays ${kp('shard')} and ${kp('prism')}.`);
-  ores.append(ch, sp, bo, te, kn);
+  const se = el('p', 'g-seam'), sgl = el('span', 'g-glyph', '⌐'); sgl.style.color = SEAM_EDGE; // S-102b: after the Knot, always
+  const sq = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]} ${RESOURCE[k].glyph}`;
+  se.append(sgl, el('b', null, 'Seam'), ` A bent copper vein sealed in the Veil and Deep. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it. Cut clean, it pays ${sq('shard')} and ${sq('prism')}.`);
+  ores.append(ch, sp, bo, te, kn, se);
   const ln = card(LEAN_CARD, state, keyFor, touch); // S-100b: dim until cycle 1
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';

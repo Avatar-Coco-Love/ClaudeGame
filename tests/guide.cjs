@@ -29,6 +29,7 @@ const read = pg => pg.evaluate(() => {
     seep: (() => { const c = g.querySelector('.g-seep'), h = g.querySelector('.g-chord'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     bolide: (() => { const c = g.querySelector('.g-bolide'), h = g.querySelector('.g-seep'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     temper: (() => { const c = g.querySelector('.g-temper'), h = g.querySelector('.g-bolide'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    seam: (() => { const c = g.querySelector('.g-seam'), h = g.querySelector('.g-knot'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     knot: (() => { const c = g.querySelector('.g-knot'), h = g.querySelector('.g-temper'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
@@ -56,6 +57,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-94b2 Guide: a Temper row after the Bolide row (Kiln, cuts only hot, keep the beam on it to the tick, the last cell pays)',
     !!a.temper && a.temper.after && /^⊠Temper Ember rock in the Kiln\. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick\. The last cell pays 1 ⬟ and 8 ◆\.$/.test(a.temper.text), JSON.stringify(a.temper));
+  check('S-102b Guide: a Seam row after the Knot row (sealed in Veil and Deep, cut along its grain from an end, else it snaps, the pay)',
+    !!a.seam && a.seam.after && /^⌐Seam A bent copper vein sealed in the Veil and Deep\. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it\. Cut clean, it pays 3–4 ◆ and 1–2 ▲\.$/.test(a.seam.text), JSON.stringify(a.seam));
   check('S-99b3 Guide: a Knot row after the Temper row (sealed in Veil and Deep, never cut it, carve a ring, the marked cells still tie it, the pay)',
     !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
