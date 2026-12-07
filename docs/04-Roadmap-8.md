@@ -1,7 +1,7 @@
 # 04 — Roadmap, part 8: M28 on
 
 Continues `04-Roadmap-7.md` (M25–M27 and the patch slices; part 7 near 6.5 KB at Design 292). One milestone closes
-its loop before the next starts (D-181). Debt lives in `04-Roadmap-4.md`. M27's e / f / g2 stay parked in part 7
+its loop before the next starts (D-181). Debt lives in `04-Roadmap-4.md` / `-9.md`. M27's e / f / g2 stay parked in part 7
 until the owner answers Q-067 / Q-068 (D-355); then they go next after M28's open slice.
 
 ## ✅ M28 — The Knot (v1.22.244): a lumen knot you cut free by carving a ring round it (D-356, `07-Build-Specs-41.md`) → next minor (D-357)

@@ -44,7 +44,12 @@ export const knotTaken = (world, spires, lean = null) => siteChain(world, spires
 /** Knot sites: [{ x, y, ring, key }], Veil first, then Deep; site k draws from its own stream 'knot:' + k (D-025). The
  *  (2·KNOT_SEAL + 1)² square round the centre is all natural rock / ore of the ring, no other site's cell. World as generated. */
 export function knotSites(world, { taken, cells, spires }, lean = null) {
-  const W = world.w, c = W / 2, out = [], S = KNOT_SEAL;
+  const W = world.w, c = W / 2, out = [], S = KNOT_SEAL, near = new Uint8Array(W * W);
+  const disc = (bx, by) => { // every cell closer than KNOT_GAP to (bx, by): the same test as a scan of `taken` (B-158)
+    for (let y = Math.max(0, Math.floor(by - KNOT_GAP)); y <= Math.min(W - 1, Math.ceil(by + KNOT_GAP)); y++)
+      for (let x = Math.max(0, Math.floor(bx - KNOT_GAP)); x <= Math.min(W - 1, Math.ceil(bx + KNOT_GAP)); x++) if (Math.hypot(bx - x, by - y) < KNOT_GAP) near[y * W + x] = 1;
+  };
+  for (const b of taken) disc(b.x, b.y);
   let k = 0;
   for (const key of KEYS) {
     const ring = RING[key], [d0, d1] = band(world, ring);
@@ -55,7 +60,7 @@ export function knotSites(world, { taken, cells, spires }, lean = null) {
         const x = Math.floor(c + Math.cos(a) * d), y = Math.floor(c + Math.sin(a) * d);
         const dc = Math.hypot(x + 0.5 - c, y + 0.5 - c);
         if (dc < d0 || dc > d1 || !insideBorder(x, y, S + 1, W, W)) continue;
-        if ([...taken, ...out].some(b => Math.hypot(b.x - x, b.y - y) < KNOT_GAP)) continue;
+        if (near[y * W + x]) continue;
         if (spires.some(s => Math.max(Math.abs(s.x - x), Math.abs(s.y - y)) <= SPIRE_HALF + S)) continue; // the Spire stamp comes later
         let sealed = true;
         for (let j = -S; j <= S && sealed; j++) for (let i = -S; i <= S; i++) {
@@ -63,7 +68,7 @@ export function knotSites(world, { taken, cells, spires }, lean = null) {
           if (!NATURAL.has(world.cells[q]) || cells.has(q) || world.rings[q] !== ring) { sealed = false; break; }
         }
         if (!sealed) continue;
-        out.push({ x, y, ring, key });
+        out.push({ x, y, ring, key }); disc(x, y);
         break;
       }
     }

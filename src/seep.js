@@ -40,7 +40,7 @@ export function seepSites(world, taken, gel = new Set(), lean = null) {
         const x = Math.floor(c + Math.cos(a) * d), y = Math.floor(c + Math.sin(a) * d);
         const dc = Math.hypot(x + 0.5 - c, y + 0.5 - c);
         if (dc < d0 || dc > d1 || !insideBorder(x, y, 3, W, W)) continue;
-        if ([...taken, ...out].some(b => Math.hypot(b.x - x, b.y - y) < SEEP_GAP)) continue;
+        { const nb = b => Math.hypot(b.x - x, b.y - y) < SEEP_GAP; if (taken.some(nb) || out.some(nb)) continue; } // audit 324: no array copy a try (B-158)
         let sealed = true;
         for (let j = -2; j <= 2 && sealed; j++) for (let i = -2; i <= 2; i++) {
           const k = (y + j) * W + x + i;
