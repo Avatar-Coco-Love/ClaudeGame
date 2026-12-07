@@ -144,6 +144,18 @@ async function browserChecks(browser, url, check, errors, shots) {
     s1.line.tag === 'BUTTON' && s1.open && rowOk(s1) && s1.inner && !s1.page && s1.t >= 0 && s1.b <= 568 && s1.r <= 320 && s1.close && s1.wide && s1.large === '1.2' && s1.closed
       && s2.open && rowOk(s2) && s2.closed, J({ s1, s2: { ...s2, rows: s2.rows && s2.rows.length } }));
   check('S-101c ledger: at cycle 0 the cycle line is not shown (no button to open the sheet)', !s0.line.shown && s0.open === undefined, J(s0));
+  // Audit 319 (B-157): a cycle ≥ 1 save with no valid finish (junk times) opens an empty sheet: its note is an <li>, not a <p> in the <ol>.
+  await page.evaluate(async () => {
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: 99, mode: 'drift', audio: au }).toSave(); s.cycle = 2; s.records = { best: 400, cycles: { 0: { time: 'junk' }, 1: null } };
+    s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+  });
+  await page.reload(); await page.waitForTimeout(300); await page.tap('#cycle-line'); await page.waitForTimeout(200);
+  const se = await page.evaluate(() => { const b = document.getElementById('cycles-body');
+    return { kids: [...b.children].map(c => c.tagName + '.' + c.className), text: b.textContent, open: !document.getElementById('cycles').classList.contains('hidden') }; });
+  await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+  check('B-157 ledger: an empty Cycles sheet (cycle 2, only junk finishes) says "No cycle finished yet." as the list\'s one <li>, no <p> inside the <ol>',
+    se.open && se.kids.length === 1 && se.kids[0] === 'LI.cy-none' && se.text === 'No cycle finished yet.', J(se));
   // S-101d (D-383): the title line names this leaning's own best (Plain best 8m 20s; a Heavy world with no / one Heavy finish).
   const title = async (lean, cycles, shot) => {
     await page.setViewportSize({ width: 320, height: 568 });
@@ -167,8 +179,5 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { nodeChecks, browserChecks };
-if (require.main === module) {
-  let fail = 0;
-  const c = (name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
-  nodeChecks(c).then(() => process.exit(fail ? 1 : 0));
-}
+// Audit 319 (D-386): run alone, node and browser checks both (it ran node checks only).
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks, shot: process.env.SPIRE_SHOT });

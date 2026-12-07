@@ -32,3 +32,11 @@ rules: supersede, never edit; list rejected alternatives). D-383 on.
 - The leaning line drops "to light every Spire": measured at 320×568 Large it took 3 lines with it, 2 without (spec ≤ 2).
 - Rejected: a second line for the overall best (spec: no new line); keeping the tail with a smaller font (Large text
   is the player's pick).
+
+## D-386 — Audit 319: B-157 the empty Cycles sheet; `ledger.cjs` runs alone in full
+- B-157: with no valid finish (junk times) the Cycles sheet put its note as a `<p>` inside the `<ol>`; now an `<li
+  class="cy-none">` (same look). New `ledger.cjs` check fails on the old code ("P.cy-none").
+- `node tests/ledger.cjs` ran its node checks only (its browser checks ran in smoke alone); now `runStandalone`, as 65
+  other test files. 26 more files with `browserChecks` do not use it (most predate it): Debt, no check yet.
+- Rejected: hiding the cycle line when the ledger is empty (a cycle ≥ 1 save did end a world; the note says why the
+  sheet is bare); a docs.cjs rule forcing `runStandalone` everywhere (26 files in one audit PR: too big, D-063).
