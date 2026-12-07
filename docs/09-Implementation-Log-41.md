@@ -21,3 +21,15 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
 - Measured (320×568 Large, text range rects): "Cycle 3 · Heavy · best 12m 40s to light every Spire" = 3 lines, so the
   leaning line drops the tail (2 lines); "first Heavy run" 2; Plain 2. Shot `ledger-title-320x568` viewed.
 - New `ledger.cjs` check fails on the old code (it read "Heavy · best 8m 20s", the Plain best). No bugs found. Next: Audit 319, then S-102a.
+
+## Session 319 — Audit: B-157 empty Cycles sheet, 09 archive (v1.24.260, D-386)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-101b `leanui.js`, S-101c `ledgerui.js`
+  / sheet CSS / `index.html`, S-101d `cycleLine`, `ledger.cjs`. One bug: **B-157** a cycle ≥ 1 save with only junk
+  finishes opened the sheet with a `<p>` in the `<ol>`; fixed (`<li>`, D-386). Check fails on the old code. Shot
+  390×844 viewed: note reads the same.
+- `node tests/ledger.cjs` alone skipped its browser checks: now `runStandalone` (13 PASS). 26 other files: Debt.
+- D-380…385 checked against the code (`unchanged.cjs`, fastest-of-3, `fmtTime` lines, sheet, `cycleLine`): match.
+  No debt carried twice (D-144). Largest files: config 589, render 587, main / smoke 576 lines.
+- Archive: sessions 309–313 → `archive/2026-12-07-09-sessions-309-313.md` (word for word). Changelog 6.2 KB: no archive.
+- Workflow review: a test that runs only half alone misleads a one-file iteration (CLAUDE.md "verify cheaply"); D-386.
+  Next: Build 320, S-102a Seams.

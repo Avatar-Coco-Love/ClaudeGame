@@ -26,7 +26,7 @@ export function setupLedger(read) {
   function fill() {
     const save = read(), rows = ledgerList(save && save.records);
     body.textContent = '';
-    if (!rows.length) { body.appendChild(el('p', 'cy-none', 'No cycle finished yet.')); return; }
+    if (!rows.length) { body.appendChild(el('li', 'cy-none', 'No cycle finished yet.')) /* B-157: a list's only children are <li> */; return; }
     for (const r of rows) {
       const li = el('li', 'cy-row'), L = r.lean ? LEANINGS[r.lean] : null, lean = el('span', 'cy-lean');
       li.dataset.cycle = r.cycle;

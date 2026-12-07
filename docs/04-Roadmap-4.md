@@ -73,3 +73,6 @@ Continues the Debt list of `04-Roadmap-2.md` (near the 8 KB cap at audit 104). A
   `chords` / `seeps` / `bolides.max` are read only by `lean.cjs` (keep: cheap, a test handle).
 - **Audit 314** (sweep in-session: S-101a `ledger.js`, save 41, `lean*.js`; fixed: B-156 S-46b2 timing under load,
   edits mid-smoke caught, D-380). Open: none new.
+- **Audit 319** (sweep in-session: S-101b…d `leanui.js`, `ledgerui.js`, `cycleLine`; fixed: B-157 the empty Cycles
+  sheet's `<p>` in the `<ol>`, D-386). Open: 26 test files with `browserChecks` still run node checks only (or their
+  own runner) when run alone; move them to `runStandalone` when next touched.
