@@ -52,3 +52,12 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
 - Observed: shots 390×844 viewed: the copper bar, grain line and caps read beside the Veil cave; the map draws a short
   copper L with the legend "Seam". B-158: first full smoke failed only the `lean.cjs` build-ratio gate (Knotted
   1.161× > 1.15 under load; alone 1.12–1.13, main 1.08; no generation code changed): near its ceiling, flaky → Audit 324. Next: Design 322 (seams play-test), then S-102c.
+
+## Session 322 — Design: Seams play-tested, S-102c / d refined (v1.24.263, D-389)
+- Play-test (real touch sticks via CDP touch events, pinned New World, pocket at a seam end, foes off): 390×844 Drift
+  Veil, 320×568 Large Surge Veil (far end first), 390×844 Surge Deep: all cut clean round the bend, one pay at the last
+  cell, toast right; a tunnel met at the 2nd cell's side snapped it on the first hit (no pay). Map L + legend row,
+  Guide row at 320 Large: fit. No page errors, no bugs. A starter beam needs seconds a Deep cell (mid-build prize).
+- Probe (16 seeds × 160 / 256): plain 3 seams a ring always; × 2: 6 / 6 at 160, 256 Veil 5–6; build 1.099× (Knotted
+  1.117×, B-158 still open → Audit 324). Spec drift found: S-102d said family `'seams'`, the code reads `'seam'`.
+- Specs: new part `07-Build-Specs-46.md` (S-102c on knotrun's bands, S-102d); part 45 points there. Next: Build 323.

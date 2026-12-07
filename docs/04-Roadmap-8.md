@@ -38,6 +38,6 @@ Order (D-378): a → b → c. No gate (nothing pays or places differently); M27'
 Order (D-384): S-101d → a → b → c → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
 - **S-102a** ✅ (Build 320, D-387) the rule (in grain = an end or next to an open path cell; else snap), 3 sites a Veil / Deep ring, pay once, save 42, first look.
 - **S-102b** ✅ (Build 321, D-388) reads: front cap, warn tick, sounds, map mark, Guide row, legend row (≤ 6 lines at 320 Large).
-- **S-102c** `seamrun` gate: d1 seam ÷ mine 1.0…1.3, Surge ÷ Drift 0.9…1.1, snap share; sets `SEAM_PAY`.
-- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.25. Doubled seams place 123 / 128 (D-387): test the fit.
+- **S-102c** `seamrun` gate (refined Design 322, D-389, `07-…-46`): seam ÷ mine 0.8…1.5, Surge ÷ Drift 0.8…1.25, snap ≤ 10 %; sets `SEAM_PAY`.
+- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.25. Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
 - Cut (D-383): partial pay (Q-073), branching or healing seams, a timed seam, unbreakable cells, Hearth seams.

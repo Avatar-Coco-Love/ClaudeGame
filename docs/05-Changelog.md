@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.263 — 2026-12-07
+- Design pass: Seams play-tested on phones in Drift and Surge, Veil and Deep (cut clean, snapped, map, Guide); no bugs.
+  The next builds are planned: a balance check for the Seam's prize, then a "Grained" world leaning with twice the seams.
+
 ## v1.24.262 — 2026-12-07
 - Seams now speak: a soft click for each cell cut along the grain, a copper chime when one is cut clean, a dry crack when
   it snaps, and a warning tick if your beam rests on a cell that would snap it. The cap at the open end pulses. Seen
