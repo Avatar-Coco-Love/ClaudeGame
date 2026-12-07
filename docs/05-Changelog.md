@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.264 — 2026-12-07
+- Seams pay more: a clean cut now gives 5 ◆ and 4 ▲ in the Veil, 7 ◆ and 6 ▲ in the Deep (was 3 + 1 / 4 + 2),
+  so one is worth about the same as mining for the time it takes, in Drift and in Surge alike.
+
 ## v1.24.263 — 2026-12-07
 - Design pass: Seams play-tested on phones in Drift and Surge, Veil and Deep (cut clean, snapped, map, Guide); no bugs.
   The next builds are planned: a balance check for the Seam's prize, then a "Grained" world leaning with twice the seams.

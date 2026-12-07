@@ -57,8 +57,9 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
   check('S-94b2 Guide: a Temper row after the Bolide row (Kiln, cuts only hot, keep the beam on it to the tick, the last cell pays)',
     !!a.temper && a.temper.after && /^⊠Temper Ember rock in the Kiln\. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick\. The last cell pays 1 ⬟ and 8 ◆\.$/.test(a.temper.text), JSON.stringify(a.temper));
+  const { SEAM_PAY } = await import('../src/config-2.js'), P = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]}`; // S-102c: a tune moves no text
   check('S-102b Guide: a Seam row after the Knot row (sealed in Veil and Deep, cut along its grain from an end, else it snaps, the pay)',
-    !!a.seam && a.seam.after && /^⌐Seam A bent copper vein sealed in the Veil and Deep\. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it\. Cut clean, it pays 3–4 ◆ and 1–2 ▲\.$/.test(a.seam.text), JSON.stringify(a.seam));
+    !!a.seam && a.seam.after && new RegExp(`^⌐Seam A bent copper vein sealed in the Veil and Deep\\. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it\\. Cut clean, it pays ${P('shard')} ◆ and ${P('prism')} ▲\\.$`).test(a.seam.text), JSON.stringify(a.seam));
   check('S-99b3 Guide: a Knot row after the Temper row (sealed in Veil and Deep, never cut it, carve a ring, the marked cells still tie it, the pay)',
     !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',

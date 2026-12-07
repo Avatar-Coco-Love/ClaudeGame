@@ -142,6 +142,20 @@ async function nodeChecks(check) {
     check('S-102a seam: save round trip (seams [0 live, 1 paid, 2 snapped]; open cells stay open, a snapped one\'s cells dense, a half-cut one resumes in grain and pays); a format-41 save skips a site with a seen path cell or neighbour (seamSkip, cells as generated), the rest live; a grown world\'s seams are the 160 world\'s, shifted, states kept',
       round && resumed && skipped && grown, J({ round, resumed, skip: up.seamSkip, skipped, grown, seams: sv.seams }));
   }
+  // S-102c (D-390): the Seam gate's verdict and lane end, then the gate itself on spare cores (gates.cjs).
+  {
+    const { seamVerdict, MIN_PAID, laneEnd, cutOrder } = await import('../tools/seamrun.mjs');
+    const v = [seamVerdict(8, [9, 20], true), seamVerdict(32, [100, 100], true), seamVerdict(32, [100, 100], false), seamVerdict(4, [20, 20], true)];
+    const lanes = [4242, 77, 9001].every(seed => { const g = make('drift', seed), W = g.world.w;
+      return g.seams.sites.every(s => [0, 1].every(e => { const l = laneEnd(s, e, W), o = cutOrder(s, e), a = o[0], b = o[1];
+        return !s.cells.includes(l) && l - a === a - b && Math.abs(l % W - a % W) + Math.abs(Math.floor(l / W) - Math.floor(a / W)) === 1; })); });
+    check('S-102c seamrun: no verdict under 8 seeds or under MIN_PAID (10) paid in a mode, else PASS / FAIL; the lane\'s end cell is one past an end, in line with its leg, never a seam cell (3 seeds × 6 sites × both ends)',
+      MIN_PAID === 10 && /^no verdict \(seams paid/.test(v[0]) && v[1] === 'PASS' && v[2] === 'FAIL' && /^no verdict \(4 seeds/.test(v[3]) && lanes, J({ v, lanes }));
+    const out = await require('./gates.cjs').run('seamrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    check('S-102c Seam gate: seam pay ÷ the ring\'s mine worth/min in 0.8–1.5 each mode, Surge / Drift in 0.8–1.25 (90 % interval meets it, leave-one-seed-out in band), snap ≤ 10 % (by cause), median cut ≤ 20 s (seamrun.mjs, 32 seeds × 20 min, Veil / Deep × 160 / 256)',
+      /gate: seam PASS \(S-102c, 32 seeds × 20 min/.test(out) && /in band\] \(0\.8–1\.25\) ok; worth the trip in both modes ok; snap [\d.]+ % \(Wide \d+, Pulse \d+, Arc \d+, other \d+\) \(≤ 10 %\) ok; cut med [\d.]+ s \(≤ 20\) ok$/.test(line('band:'))
+      && ['drift:', 'surge:'].every(k => /seam \/ mine [\d.]+ \(0\.8–1\.5\) ok, .* paid [1-9]\d/.test(line(k))), line('band:').slice(0, 300));
+  }
 }
 
 // The first look in the page: a seam cut 2 cells in from an end, the core beside it: its grain line through the cells left

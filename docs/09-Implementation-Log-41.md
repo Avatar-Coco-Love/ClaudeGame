@@ -61,3 +61,11 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
 - Probe (16 seeds × 160 / 256): plain 3 seams a ring always; × 2: 6 / 6 at 160, 256 Veil 5–6; build 1.099× (Knotted
   1.117×, B-158 still open → Audit 324). Spec drift found: S-102d said family `'seams'`, the code reads `'seam'`.
 - Specs: new part `07-Build-Specs-46.md` (S-102c on knotrun's bands, S-102d); part 45 points there. Next: Build 323.
+
+## Session 323 — Build: S-102c the `seamrun` gate, SEAM_PAY set (v1.24.264, D-390)
+- `tools/seamrun.mjs` (as knotrun): lane one past the nearer end, in line, then cell by cell round the bend; snaps
+  counted for every seam in the run, by cause (Wide side ray / Pulse / Arc / other). 32 seeds × 20 min ≈ 3 min.
+- Start pay read 0.64 / 0.67× the mine on held gain, 0.38–0.43× on pay alone. Held gain put Surge ÷ Drift at 1.19
+  (Surge's lane ore), so the spec's pay-only worth kept; pay → 5◆+4▲ / 7◆+6▲: 1.17 / 1.01, S ÷ D 0.934, snap 0 %, cut 11.3 s.
+- Old pay fails the new gate line (seen: "worth the trip … FAIL"). Guide check now reads SEAM_PAY. No bugs found.
+- The bot never snapped a seam (its paths keep off live seams): Q-073 stays shut; real players will snap more (Design 322).
