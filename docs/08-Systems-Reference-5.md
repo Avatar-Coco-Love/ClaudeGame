@@ -18,3 +18,5 @@ system's line, or a later addition to a part-4 line, goes here.
   "Not finished yet" (`leanui.js`); S-101c (D-382): the title's cycle line (a button, cycle ≥ 1) opens the "Cycles" sheet
   (`ledgerui.js` `ledgerList`, a `back.js` layer): newest first, leaning glyph + name, time, Drift · Surge; S-101d (D-385): its text is
   `cycleLine` (a leaning world: that leaning's best or "first <Name> run"). `ledger.cjs`.
+- Seams (S-102a, `seam.js` / `seamview.js`, D-383 / D-387): 3 Veil + 3 Deep bent 7–9-cell T.SEAM paths (hp dense); cut
+  in grain (an end / next to an open cell) the last pays SEAM_PAY, else snap to dense. Save 42 `seams` / `seamSkip`. `seam.cjs`.

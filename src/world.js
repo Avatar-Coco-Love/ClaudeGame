@@ -153,7 +153,7 @@ export class World {
   /** Hit points of a cell type at (x, y): rings toughen only ROCK and DENSE (D-022) and CHORD. */
   hpAt(x, y, type) {
     const hp = MATERIAL[type].hp;
-    return type === T.ROCK || type === T.DENSE || type === T.CHORD ? hp * RINGS[this.ring(x, y)].hpMul : hp; // S-89a: a chord cell as rock
+    return type === T.ROCK || type === T.DENSE || type === T.CHORD || type === T.SEAM ? hp * RINGS[this.ring(x, y)].hpMul : hp; // S-89a: a chord cell as rock; S-102a: a seam cell as dense rock
   }
   /** Fill + edge colour of a cell: ROCK/DENSE take their ring's palette; ore and bedrock look the same everywhere. */
   look(x, y, type) {

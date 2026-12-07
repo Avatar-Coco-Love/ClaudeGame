@@ -40,3 +40,21 @@ rules: supersede, never edit; list rejected alternatives). D-383 on.
   other test files. 26 more files with `browserChecks` do not use it (most predate it): Debt, no check yet.
 - Rejected: hiding the cycle line when the ledger is empty (a cycle ≥ 1 save did end a world; the note says why the
   sheet is bare); a docs.cjs rule forcing `runStandalone` everywhere (26 files in one audit PR: too big, D-063).
+
+## D-387 — S-102a built: Seams (rule, sites, pay, save 42, first look)
+- `seam.js`: sites drawn last in `siteChain` (after the knots, clear of them); one world break listener for any carver.
+  In grain = an end or a path neighbour open (the site's own `open` list, so a woven cell never counts); out of grain
+  snaps (cells left `retype` to dense). Save 42: `seams` (0 / 1 / 2) + `seamSkip` (path or 8-neighbour seen, D-023;
+  the upgrade draws with the save's own leaning). `seamview.js`: grain line + caps; toasts. Minimap cell copper now.
+- Measured (64 seeds × 160 / 256): the spec's gap 8 / inset 3 placed all 6 in only 12 / 32 worlds at 160 (the Veil
+  band is 58 % open cave at 256). Gap 6 (path cell to any site / seam cell), inset 1 (the seal keeps it in the ring),
+  path cells any natural rock / ore, 4 000 tries: 128 / 128 worlds place 3 + 3. Doubled (S-102d) places 6 + 6 in 123
+  / 128: S-102d must test a leaning's fit at ≥ 15 / 16, as `lean.cjs` does.
+- Sites keep off each Spire's footprint and its four Wake lanes (+ 1): a lane cleared a seam (`wake.cjs` caught it).
+  Distances read from one `near` grid (stamped discs), cheapest refusals first: smoke's `new Game` leaning ratio hit
+  1.61× with a per-try site scan; now seams cost ~2 ms a 256 world, ratio 1.10–1.12 (≤ 1.15, D-376).
+- Family key `'seam'` (as `'knot'`), not the spec's `'seams'`. Bolides break no cells, so "a bolide break" is moot;
+  checks use `world.hit` (Echo / Pulse / Arc path), `world.destroy` (Burrower), the real beam and a real Pulse.
+- `colours.cjs`: SEAM_EDGE `#f0b080` ≥ 26 vs Veil / Deep fills and edges in 4 visions; knot (22), ores by shape (grain).
+- Rejected: path cells plain rock only (still 2 / 64 short); a snap that keeps cut cells' state (they stay open: the
+  world's); hashing seams into `lean.cjs`'s plain-world pin (it pins worlds before leanings; seams cleared there).

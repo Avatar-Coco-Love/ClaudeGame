@@ -38,6 +38,7 @@ import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
+import { seamToast } from './seamview.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
@@ -232,6 +233,7 @@ function updateHud() {
     if (ev === 'chord') toast(g.chords.toast, 2600, KEEP); // S-89a: resolved +n / fell silent
     if (ev === 'temper') { const p = g.tempers.paid; toast(`Temper broken +${p.calx} ⬟ +${p.shard} ◆`, 2600, KEEP); } // S-94a
     if (ev === 'knot-freed' || ev === 'knot-shattered') { toast(knotToast(g.knots.last), 2600, KEEP); persist(); } // S-99b1
+    if (ev === 'seam-paid' || ev === 'seam-snapped') { toast(seamToast(g.seams.last), 2600, KEEP); persist(); } // S-102a
     if (ev === 'bolide') { toast(bankToast(g.bolides.banked), 2600, KEEP); persist(); } // S-92b: banked +n ◆ +n ▲
     if (ev === 'geode-grew') toast(g.geodeGrew, 2200, KEEP); // S-88b: ≤ 1 a minute (geode.js)
     if (ev === 'feint-seen') { toast('A Feint reads your beam: pin it in a tunnel', 3800, KEEP); persist(); } // S-78c: once per world (saved)

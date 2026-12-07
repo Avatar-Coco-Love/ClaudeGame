@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.261 — 2026-12-07
+- New in the Veil and the Deep: **Seams**, short bent lines of pale copper rock with a grain line through them. Cut one
+  from an end, cell after cell along its grain, and its last cell pays shards and a prism ("Seam cut clean"). Break one
+  anywhere else and it snaps into dense rock, the prize gone. A bright cap marks each cell you can cut next. Three a ring.
+
 ## v1.24.260 — 2026-12-07
 - Health check. The Cycles sheet's "No cycle finished yet." note is now a proper list row, so screen readers read the
   sheet as one list. No change in play.

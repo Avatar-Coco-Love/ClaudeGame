@@ -57,3 +57,12 @@ export const KNOT_TICK_S = 0.3, KNOT_HINT_S = 5, KNOT_WARN_S = 0.08;
 export const LEANINGS = { knotted: { family: 'knot', name: 'Knotted', x: 2 }, resonant: { family: 'chord', name: 'Resonant', x: 2 },
   welling: { family: 'seep', name: 'Welling', x: 2 }, heavy: { family: 'bolide', name: 'Heavy', x: 2 } };
 export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', seep: 'twice the seeps', bolide: 'twice the bolides' };
+// S-102a Seams (M31, D-383 / D-387, seam.js): SEAM_COUNT a ring ('seam:' + k a site, chosen after the knots), a 4-connected
+// path of SEAM_LEN cells with one right-angle bend (its index 2…len − 3), each path cell and 8-neighbour generated natural
+// rock / ore of the ring, no other site's cell, ≥ SEAM_INSET inside the ring band, every path
+// cell ≥ SEAM_GAP from every other site and seam cell (SEAM_TRIES a site). T.SEAM hp = the ring's dense rock (world.hpAt).
+// A break in grain (an end, or a path neighbour already open) opens the cell, no yield; the last one pays SEAM_PAY there.
+// A break out of grain snaps the seam: its cells left turn dense, no pay. SEAM_FILL / SEAM_EDGE: pale copper (colours.cjs).
+export const SEAM_COUNT = { veil: 3, deep: 3 }, SEAM_LEN = [7, 9], SEAM_GAP = 6, SEAM_TRIES = 4000, SEAM_INSET = 1; // D-387: gap 8 / inset 3 left Veil seams short
+export const SEAM_PAY = { veil: { shard: 3, prism: 1 }, deep: { shard: 4, prism: 2 } }; // S-102c's seamrun tunes it
+export const SEAM_FILL = '#3a2616', SEAM_EDGE = '#f0b080';
