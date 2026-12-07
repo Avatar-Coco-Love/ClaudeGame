@@ -71,3 +71,10 @@ rules: supersede, never edit; list rejected alternatives). D-383 on.
 - Guide row "⌐ Seam" after the Knot (pay from SEAM_PAY: 3–4 ◆, 1–2 ▲).
 - Rejected: pulsing every cap (an untouched end would look already started); the knot's crack / bank chime kept (the
   spec asks for the seam's own); marking only the bend on the map (the path's direction is the puzzle).
+
+## D-389 — S-102c / d refined after the Design 322 seam play-test (`07-Build-Specs-46.md`)
+- S-102c measures and bands as `knotrun` (S-99c, D-333 / D-366): seam ÷ mine 0.8–1.5 a mode, Surge ÷ Drift 0.8–1.25,
+  snap ≤ 10 % (by cause), median cut ≤ 20 s; tune `SEAM_PAY`, then `SEAM_LEN`. Guide test reads `SEAM_PAY`.
+- S-102d family key `'seam'` (the code's), a doubled ring may hold 5 (probe: 256 Veil 5–6); build 1.099× ≤ 1.15.
+- Rejected: S-102c's first bands (1.0–1.3, 0.9–1.1: tighter than the knot's for the same kind of prize, no reason);
+  a look for a snapped seam (toast + crack read it; a new look is a shallow feature).

@@ -50,15 +50,8 @@ under a leaning (6), fit with room.
   must stay ≤ 6 lines at 320 Large (D-367); if it would not, Seam shares Knot's line (a D at build).
 - Checks: warn tick only out of grain, not a 1–2-frame graze (D-362); legend fit at 320 / 360 / 390; Guide row.
 
-## S-102c — `seamrun` gate: pay against the mine, Drift against Surge
-- `tools/seamrun.mjs` (32 seeds, 160 / 256, as `knotrun`): a bot reaches each seen seam's nearer end and cuts along;
-  d1 seam ÷ the ring's mine 1.0…1.3, Surge ÷ Drift 0.9…1.1, snap share reported (a Wide beam's side rays at the bend);
-  `SEAM_PAY` set from it. Smoke runs it beside the other gates.
-
-## S-102d — the "Grained" leaning (M31 ✅ when built → v1.25)
-- `LEANINGS.grained = { name: 'Grained', family: 'seams', x: 2 }` (glyph: the seam's grain line). The offer stays two
-  of five, seeded and fair (4 000 seeds: each 38–42 %); `leanrun` adds seams (doubled, its own gate passes, `new Game`
-  ≤ 1.10× plain). Chooser / Guide / Ledger read it with no new code path. M31 ✅ takes minor 1.25 (`MINOR_NAMES`).
+## S-102c, S-102d — refined in `07-Build-Specs-46.md` (Design 322, D-389)
+- S-102c `seamrun` gate (knotrun's measure and bands); S-102d the "Grained" leaning (family `'seam'`, fit and build probed).
 
 ## Cut (D-383)
 Pay a share for a half-cut seam (Q-073: leaning no, one pay); branching seams; seams that heal; a seam you must cut
