@@ -50,7 +50,7 @@ export function chordSites(world, spires, lean = null) {
       const a = rand() * Math.PI * 2, d = d0 + rand() * (d1 - d0);
       const x = Math.floor(c + Math.cos(a) * d), y = Math.floor(c + Math.sin(a) * d), dc = Math.hypot(x + 0.5 - c, y + 0.5 - c);
       if (dc < d0 || dc > d1 || !insideBorder(x, y, 2, size, size)) continue;
-      if ([...blocks, ...out].some(b => Math.hypot(b.x - x, b.y - y) < CHORD_GAP)) continue;
+      { const nb = b => Math.hypot(b.x - x, b.y - y) < CHORD_GAP; if (blocks.some(nb) || out.some(nb)) continue; } // audit 324: no array copy a try (B-158)
       if ((spires || []).some(s => Math.hypot(s.x - x, s.y - y) < CHORD_GAP || Math.max(Math.abs(s.x - x), Math.abs(s.y - y)) <= SPIRE_HALF + 2)) continue;
       const cells = shape(world, x, y, out.length, gel);
       if (cells.length < 3) continue;

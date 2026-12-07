@@ -51,7 +51,7 @@ export function temperSites(world, spires, anomalies, tk) {
     for (let t = 0; t < TEMPER_TRIES; t++) {
       const x = Math.floor(rand() * W), y = Math.floor(rand() * W);
       if (!insideBorder(x, y, 3, W, W) || Math.hypot(x + 0.5 - c, y + 0.5 - c) < d0) continue;
-      if ([...taken, ...out].some(b => Math.hypot(b.x - x, b.y - y) < TEMPER_GAP)) continue;
+      { const nb = b => Math.hypot(b.x - x, b.y - y) < TEMPER_GAP; if (taken.some(nb) || out.some(nb)) continue; } // audit 324: no array copy a try (B-158)
       const cells = grow(world, x, y, rand);
       if (!cells.length || cells.some(q => vents.some(v => Math.max(Math.abs(v.x - q % W), Math.abs(v.y - Math.floor(q / W))) < TEMPER_VENT))) continue;
       out.push({ x, y, cells });

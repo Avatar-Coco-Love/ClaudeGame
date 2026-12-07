@@ -1,26 +1,6 @@
 # 09 — Implementation Log, part 41
 
-Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). Newest last.
-
-## Session 317 — Design: the Ledger play-tested, M31 the Seam planned (v1.24.258, D-383 / D-384)
-- Play-test (Playwright, real taps, 390×844 and 320×568 Large): a cycle-2 Knotted save (one Knotted 15m 00s, one
-  Plain 8m 20s finish) → Continue → 1.5 s of play → every Spire lit → ending card ("Leaning Knotted", "Best Knotted
-  12m 40s", "Best of 3 cycles 8m 20s", no scroll) → its New Cycle → chooser ("Best 12m 40s" / "Not finished yet" /
-  Plain "Best 8m 20s") → picked Heavy / Resonant → cycle 3 world → reload → title line → Cycles sheet (rows 2, 1, 0
-  right). No page errors, no bugs. Shots viewed: ending 320, chooser 390, Cycles 320.
-- Observed: in the Heavy world the title line reads "Cycle 3 · Heavy · best 8m 20s", a Plain run's time read as
-  Heavy's → S-101d (D-383). "Best Knotted" equal to this run's time when it is the best: kept.
-- Probe (node, 16 seeds × 160 / 256, plain and Knotted): free 3×11 rock windows 14 apart after all sites: Veil ≥ 8,
-  Deep ≥ 17 (160), Shoal ≥ 3 (160) / 30 (256): 3 seams a Veil / Deep ring, 6 under a leaning, fit.
-- Planned M31 the Seam (D-383): S-101d + S-102a…d in new `07-…-45`, order + v1.25 at d (D-384), Q-073 (partial
-  pay: leaning no). New `06-…-59`, `09-…-41` (parts 58 / 40 near the cap). Next: Build 318, S-101d.
-
-## Session 318 — Build: S-101d, the title line names this leaning's best (v1.24.259, D-385)
-- `ledger.js` `cycleLine`; `main.js` calls it (the `leanName` import there gone; 576 lines). A leaning world: its own
-  best or "first <Name> run"; Plain keeps "best … to light every Spire".
-- Measured (320×568 Large, text range rects): "Cycle 3 · Heavy · best 12m 40s to light every Spire" = 3 lines, so the
-  leaning line drops the tail (2 lines); "first Heavy run" 2; Plain 2. Shot `ledger-title-320x568` viewed.
-- New `ledger.cjs` check fails on the old code (it read "Heavy · best 8m 20s", the Plain best). No bugs found. Next: Audit 319, then S-102a.
+Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316); sessions 317–318 archived in audit 324 (`archive/2026-12-07-09-sessions-314-318.md`). Newest last.
 
 ## Session 319 — Audit: B-157 empty Cycles sheet, 09 archive (v1.24.260, D-386)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-101b `leanui.js`, S-101c `ledgerui.js`
@@ -69,3 +49,14 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
   (Surge's lane ore), so the spec's pay-only worth kept; pay → 5◆+4▲ / 7◆+6▲: 1.17 / 1.01, S ÷ D 0.934, snap 0 %, cut 11.3 s.
 - Old pay fails the new gate line (seen: "worth the trip … FAIL"). Guide check now reads SEAM_PAY. No bugs found.
 - The bot never snapped a seam (its paths keep off live seams): Q-073 stays shut; real players will snap more (Design 322).
+
+## Session 324 — Audit: B-158 lean build ratio, 09 + changelog archives (v1.24.265, D-391)
+- **B-158** fixed: the old code read Knotted 1.151× alone (cap 1.15). Profile: every site draw copied
+  `[...taken, ...out]` a try; knot tries scanned all sites. Now no copy, knots test a near-grid (D-391): ≤ 1.09×
+  (Knotted 1.02–1.05). Site hash over plain + 4 leanings × 160 / 256 × 16 seeds equal before / after.
+- No subagent tool: sweep in-session, newest code first (D-232): `seam.js`, `seamview.js` (load / snap / pay paths,
+  caps at the bend, map marks): clean. D-387…390 checked against the code: match.
+- Archive: sessions 314–318 → `archive/2026-12-07-09-sessions-314-318.md`; changelog v1.21.238–v1.22.251 →
+  `archive/changelog-v1.21.238-v1.22.251.md` (`HISTORY_PARTS`). Debt continues in `04-Roadmap-9.md`.
+- Workflow review: a flaky gate near its cap waited three sessions for a five-line fix → D-391. Next: Build 325.
+

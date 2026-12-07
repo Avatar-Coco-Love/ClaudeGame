@@ -13,3 +13,12 @@ edit; list rejected alternatives). D-390 on.
 - Guide test builds the pay text from `SEAM_PAY` (a tune moves no text).
 - Rejected: held gain as the worth (D-328's knot rule): Surge ÷ Drift 1.19 (interval 1.10–1.29), Surge's faster lane
   digging, not the seam; would leave S-102d's 0.9–1.1 band at its edge. A longer seam first (spec: pay first).
+
+## D-391 — B-158: site draws refuse a try without copying lists; knots test a near-grid (Audit 324)
+- `seep` / `bolide` / `chord` / `temper` / `knot` draws built `[...taken, ...out]` on every try (up to 1000 a site):
+  now `taken.some(f) || out.some(f)`. `knotSites` marks every cell < KNOT_GAP from a site in a grid, as `seamSites`
+  does (same `hypot` test, so the same refusals). Sites byte-identical (16 seeds × 160 / 256 × plain + 4 leanings).
+- `new Game` 256 ÷ plain: Knotted 1.15 → 1.02–1.05, Welling 1.09–1.13 → 1.03, all ≤ 1.09; plain 26.6 → 27.0 ms (noise).
+- Rejected: raise the 1.15 cap (weakens a check); more reps / seeds in `buildRatio` (hides a real cost, slower smoke).
+- Workflow (D-138): a gate within 5 % of its cap that fails once under load is measured alone in that session and its
+  cost found there, not carried to the next audit (B-158 waited three sessions; the fix was five lines).
