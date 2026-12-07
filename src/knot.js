@@ -13,6 +13,7 @@ import { seepTaken, seepSites } from './seep.js';
 import { temperTaken, temperSites } from './temper.js';
 import { SPIRE_HALF } from './spire.js';
 import { siteCount } from './lean.js';
+import { seamSites } from './seam.js';
 
 const RING = { veil: 1, deep: 2 }, KEYS = Object.keys(KNOT_COUNT);
 export const KNOT_MAX = KEYS.reduce((n, k) => n + KNOT_COUNT[k], 0);
@@ -27,14 +28,16 @@ function band(world, ring) {
 /** One pass over the site chain a knot sits at the end of (audit 299 debt: Game drew seepTaken 3×, vents / lairs 3×):
  *  seeps, bolides, temper veins (`tk`: their temperTaken, vents and lairs), knots. `anomalies`: as temperTaken's.
  *  The knot keeps clear of the bolides' list (vaults, Spires, gel pockets, chords, springs) + the bolides, Anomalies,
- *  lairs and temper veins; `cells`: every cell those sites own (gel, chord, vault cells), never inside a knot's seal. */
+ *  lairs and temper veins; `cells`: every cell those sites own (gel, chord, vault cells), never inside a knot's seal.
+ *  S-102a: then the seams (seam.js), clear of all those and the knots. */
 export function siteChain(world, spires, anomalies, lean = null) { // S-100a: `lean` sets each family's count (lean.js)
   const t = seepTaken(world, spires, lean), seeps = seepSites(world, t.taken, t.gel, lean), bt = [...t.taken, ...seeps];
   const bolides = bolideSites(world, bt, t.gel, lean), tk = temperTaken(world, spires, anomalies), tempers = temperSites(world, spires, undefined, tk); // D-364
   const taken = [...bt, ...bolides, ...tk.taken, ...tempers], cells = new Set(t.gel);
   for (const s of taken) if (Array.isArray(s.cells)) for (const c of s.cells) cells.add(c);
   const kt = { taken, cells, spires: spires || [] };
-  return { seeps, bolides, tempers, tk, kt, knots: knotSites(world, kt, lean) };
+  const knots = knotSites(world, kt, lean); // S-102a: the seams last, clear of the knots too (D-387)
+  return { seeps, bolides, tempers, tk, kt, knots, seams: seamSites(world, { ...kt, taken: [...taken, ...knots] }, lean) };
 }
 export const knotTaken = (world, spires, lean = null) => siteChain(world, spires, undefined, lean).kt;
 

@@ -33,11 +33,12 @@ async function sizeChecks() {
   const { seepStamped } = await import('../src/seep.js');
   const { bolideStamped } = await import('../src/bolide.js');
   const { knotStamped } = await import('../src/knot.js');
+  const { seamStamped } = await import('../src/seam.js');
   const audio = new Proxy({}, { get: () => () => {} });
   const got = {}, ups = {};
   for (const seed of Object.keys(PINNED).map(Number)) {
     const up = ups[seed] = upgradeSave(oldSave(Game, audio, seed));
-    got[seed] = up ? (g => worldHash(g, new Set([...seepStamped(g), ...bolideStamped(g), ...knotStamped(g)])))(new Game({ seed, mode: 'drift', audio, save: up })) : 'no save';
+    got[seed] = up ? (g => worldHash(g, new Set([...seepStamped(g), ...bolideStamped(g), ...knotStamped(g), ...seamStamped(g)])))(new Game({ seed, mode: 'drift', audio, save: up })) : 'no save';
   }
   const bad = Object.keys(PINNED).filter(k => got[k] !== PINNED[k]);
   check('a format-17 save loads at 160 with the same cells, vaults, Spires and Anomaly sites (S-45, pinned)',

@@ -33,3 +33,13 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
 - Archive: sessions 309–313 → `archive/2026-12-07-09-sessions-309-313.md` (word for word). Changelog 6.2 KB: no archive.
 - Workflow review: a test that runs only half alone misleads a one-file iteration (CLAUDE.md "verify cheaply"); D-386.
   Next: Build 320, S-102a Seams.
+
+## Session 320 — Build: S-102a Seams (v1.24.261, D-387)
+- New `seam.js` (rule, sites, save, `clearSeams` for bots: `runBot` `seam: 'off'`), `seamview.js` (grain line, caps,
+  toasts); one line each in `knot.js` siteChain, `worldsetup.js`, `game.js` (567), `render.js` (588), `main.js` (578),
+  `world.js` hpAt; `T.SEAM` 20 + MATERIAL row in `config.js` (590); save 42 step. Minimap cell copper (no crash on T 20).
+- Observed: the spec's gap 8 / inset 3 left Veil seams short in many seeds (256 Veil is mostly cave); relaxed (D-387).
+  First smoke: 3 FAIL (a Wake lane cleared a seam; `new Game` leaning ratio 1.61×; a pinned format 41 in `seam.cjs`): fixed.
+- `seam.cjs` (7 node + 1 browser checks; fail on the old code: no module); `colours.cjs` seam pairs; stamped-cell
+  sets in `spire` / `worldsize` / `boss`; `lean.cjs` plain pin clears seams first. Shot 1280×720 viewed: the copper
+  bar, its grain line and two caps read at a glance. No bugs found. Next: Build 321, S-102b.

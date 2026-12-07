@@ -133,6 +133,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./knot.cjs').nodeChecks(check).catch(e => check('S-99a knot checks ran', false, e.message));
   await require('./knotview.cjs').nodeChecks(check).catch(e => check('S-99b1 knotview checks ran', false, e.message));
   await require('./knotmap.cjs').nodeChecks(check).catch(e => check('S-99b3 knotmap checks ran', false, e.message));
+  await require('./seam.cjs').nodeChecks(check).catch(e => check('S-102a seam checks ran', false, e.message));
   await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
   await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
   await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));
@@ -463,6 +464,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('knotview', () => require('./knotview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b1 knotview browser checks ran', false, e.message)));
     await T('knotmap', () => require('./knotmap.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b3 knotmap browser checks ran', false, e.message)));
+    await T('seam', () => require('./seam.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-102a seam browser checks ran', false, e.message)));
     await T('tempermap', () => require('./tempermap.cjs').browserChecks(browser, url, check, errors, process.env.TEMPERMAP_SHOT).catch(e => check('S-94b2 tempermap browser checks ran', false, e.message)));
     await T('burrower', () => require('./burrower.cjs').browserChecks(browser, url, check, errors, process.env.BURROW_SHOT).catch(e => check('S-53 burrower browser checks ran', false, e.message)));
     await T('mote', () => require('./mote.cjs').browserChecks(browser, url, check, errors, process.env.MOTE_SHOT).catch(e => check('S-54 mote browser checks ran', false, e.message)));

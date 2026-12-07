@@ -42,9 +42,10 @@ async function nodeChecks(check) {
   }
   // Plain: byte-identical to the worlds before leanings.
   {
-    const h = createHash('sha1'), xy = a => a.map(q => [q.x, q.y]);
+    const h = createHash('sha1'), xy = a => a.map(q => [q.x, q.y]), { clearSeams } = await import('../src/seam.js');
     for (let s = 1; s <= 20; s++) {
       const g = make(s * 7919 + 13, s % 2 ? 160 : 256, null);
+      clearSeams(g); // S-102a (D-387): seam cells back to generated (a new stamp, drawn after every site here); the rest as before
       h.update(J([xy(g.chords.sites), xy(g.seeps.sites), xy(g.bolides.sites), xy(g.knots.sites)])); h.update(Buffer.from(g.world.cells.buffer));
     }
     const d = h.digest('hex');
