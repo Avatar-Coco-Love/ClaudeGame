@@ -146,6 +146,12 @@ export class Audio {
   // the chord note's peak (audio.cjs). A freed knot plays depositDone.
   knotTick() { this.tone(330, 0.05, { type: 'triangle', vol: 0.03, throttle: 0.3, key: 'ktick' }); }
   knotCrack() { this.tone(110, 0.22, { type: 'sine', vol: 0.045, slide: -60 }); this.tone(73, 0.3, { type: 'sine', vol: 0.02, delay: 0.02 }); }
+  // S-102b: a seam cell cut in grain, a soft click; a beam held on an out-of-grain seam cell, a warn tick (≤ 1 / 0.3 s,
+  // seamview.js); the clean cut, a two-note copper chime; a snap, a dry short crack. All under the chord note's peak (audio.cjs).
+  seamClick() { this.tone(587, 0.04, { type: 'sine', vol: 0.03, throttle: 0.06, key: 'sclick' }); }
+  seamTick() { this.tone(294, 0.05, { type: 'triangle', vol: 0.03, throttle: 0.3, key: 'stick' }); }
+  seamChime() { this.tone(659, 0.4, { type: 'sine', vol: 0.05 }); this.tone(988, 0.45, { type: 'sine', vol: 0.03, delay: 0.09 }); }
+  seamCrack() { this.tone(196, 0.1, { type: 'sine', vol: 0.05, slide: -110 }); this.tone(131, 0.12, { type: 'sine', vol: 0.025, delay: 0.015, slide: -50 }); }
   weave() { this.tone(880, 0.07, { type: 'sine', vol: 0.05, slide: -220 }); } // S-79a: a short soft knit as a cell is laid
   modeSwitch() { this.tone(520, 0.06, { type: 'sine', vol: 0.06 }); } // S-13: a short soft click when Q / ⟂ changes the beam
   // S-14: Pulse release, a soft low thump (sine, pitch drops) that grows with the charge; a fizzle is a faint short tick.

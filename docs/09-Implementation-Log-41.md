@@ -43,3 +43,12 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316). N
 - `seam.cjs` (7 node + 1 browser checks; fail on the old code: no module); `colours.cjs` seam pairs; stamped-cell
   sets in `spire` / `worldsize` / `boss`; `lean.cjs` plain pin clears seams first. Shot 1280×720 viewed: the copper
   bar, its grain line and two caps read at a glance. No bugs found. Next: Build 321, S-102b.
+
+## Session 321 — Build: S-102b Seams read (v1.24.262, D-388)
+- `seamview.js`: front caps pulse, `seamHit` (warn tick out of grain, from `beam.js`), `seamMapMark` / `drawSeamMarks`
+  (`hud.js`); `seam.js` plays `seamClick` / `seamChime` / `seamCrack`; `maplegend.js` "Seam" row; `guide.js` Seam row.
+- New `seamview.cjs` (5 node + 1 browser checks; fail on v1.24.261: no `seamHit`); `audio.cjs` seam sounds (peaks −35…−41
+  dBFS, chord note −33.6); `guide.cjs` Seam row; `mapview.cjs` legend fit adds 390×844 (23 kinds fit everywhere).
+- Observed: shots 390×844 viewed: the copper bar, grain line and caps read beside the Veil cave; the map draws a short
+  copper L with the legend "Seam". B-158: first full smoke failed only the `lean.cjs` build-ratio gate (Knotted
+  1.161× > 1.15 under load; alone 1.12–1.13, main 1.08; no generation code changed): near its ceiling, flaky → Audit 324. Next: Design 322 (seams play-test), then S-102c.

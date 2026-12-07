@@ -66,3 +66,6 @@ export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', 
 export const SEAM_COUNT = { veil: 3, deep: 3 }, SEAM_LEN = [7, 9], SEAM_GAP = 6, SEAM_TRIES = 4000, SEAM_INSET = 1; // D-387: gap 8 / inset 3 left Veil seams short
 export const SEAM_PAY = { veil: { shard: 3, prism: 1 }, deep: { shard: 4, prism: 2 } }; // S-102c's seamrun tunes it
 export const SEAM_FILL = '#3a2616', SEAM_EDGE = '#f0b080';
+// S-102b (seamview.js): the open front's caps pulse at SEAM_PULSE_HZ; a beam held ≥ SEAM_WARN_S straight on an out-of-grain
+// seam cell ticks ≤ 1 / SEAM_TICK_S (the knot's warn rule, D-361; a graze stays quiet, D-362). In grain: never.
+export const SEAM_WARN_S = 0.08, SEAM_TICK_S = 0.3, SEAM_PULSE_HZ = 1.2;

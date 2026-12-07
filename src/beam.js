@@ -6,6 +6,7 @@ import { T, BEAM_MODES, PULSE_CHARGE_S, PULSE_RANGE, PULSE_MIN, PULSE_MUL, PULSE
 import { quenched } from './lock.js';
 import { temperHot, temperCold } from './temperview.js';
 import { knotHit } from './knotview.js';
+import { seamHit } from './seamview.js';
 import { UNBREAKABLE } from './world.js';
 import { facetAt, toggleFacet } from './spire.js';
 import { beamFoes } from './spitter.js';
@@ -70,6 +71,7 @@ export function castBeam(game, dt) {
     if (res) heatHit(game, hit.x, hit.y, amt); // S-48a: Kiln rock heats the core's beam (S-55: arcs too)
     if (res && res.type === T.TEMPER && !temperHot(game)) temperCold(game); // S-94b2: a dull tick, the hint
     if (res && res.type === T.KNOT) knotHit(game, hit.x, hit.y, dt); // S-99b1/b2: a warn tick, the hint (held ≥ KNOT_WARN_S)
+    if (res && res.type === T.SEAM) seamHit(game, hit.x, hit.y, dt); // S-102b: a warn tick out of grain (held ≥ SEAM_WARN_S)
     if (arc) { if (res && res.broken) game.onCellBroken(hit.x, hit.y, res.type); continue; }
     const target = { x: hit.x, y: hit.y, frac: res && !res.broken ? res.frac : 0 };
     for (const r of rays) r.target = target;

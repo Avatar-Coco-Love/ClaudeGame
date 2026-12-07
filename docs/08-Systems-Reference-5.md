@@ -20,3 +20,4 @@ system's line, or a later addition to a part-4 line, goes here.
   `cycleLine` (a leaning world: that leaning's best or "first <Name> run"). `ledger.cjs`.
 - Seams (S-102a, `seam.js` / `seamview.js`, D-383 / D-387): 3 Veil + 3 Deep bent 7–9-cell T.SEAM paths (hp dense); cut
   in grain (an end / next to an open cell) the last pays SEAM_PAY, else snap to dense. Save 42 `seams` / `seamSkip`. `seam.cjs`.
+  S-102b (D-388): front caps pulse, warn tick out of grain (`seamHit`), click / chime / crack, map path + legend, Guide row. `seamview.cjs`.
