@@ -23,7 +23,7 @@ import { makeHeat, updateHeat, overheated } from './heat.js';
 import { shatter } from './shatter.js';
 import { updateVents } from './vent.js';
 import { updateLocks } from './lock.js';
-import { stampBosses, updateBosses, healBosses } from './boss.js';
+import { stampBosses, updateBosses, healBosses } from './boss.js'; import { makeTriad, updateTriad } from './triad.js';
 import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft.js';
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
@@ -63,7 +63,7 @@ export class Game {
     this.mode = mode;
     const skip = setupWorld(this, seed, save, size, lean); // the vault skip list; World + every seeded site, then the Spire stamp (worldsetup.js)
     this.cycle = 0; this.records = {}; // S-29: carried into every New Cycle (records: { best, cycles: { n: { time, drift, surge, lean } } })
-    this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; // S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
+    this.ended = false; this.endedAt = null; this.endSeq = null; this.feintSeen = false; this.triadDown = false; // S-103a triadDown: saved; S-78c feintSeen: saved, first Feint toast done; S-24: saved / saved (time of 5/5) / the running sequence
     this.wake = null; this.wakeBlock = null; // S-23: the running Wake (never saved) / the Spire a failed one waits to be left
     this.facetAim = null; // S-28: { s, k, t, done } while the aim ray rests on a primed facet (spire.js)
     const c = this.world.centerPx;
@@ -123,7 +123,7 @@ export class Game {
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
     if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); loadKnots(this, save.knots); loadSeams(this, save.seams); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
-    stampBosses(this, save && save.bosses, !!save); // S-60a: every plate restored; a lair new to an old save refunds what is in it
+    stampBosses(this, save && save.bosses, !!save); this.triad = makeTriad(this); // S-60a: every plate restored; a lair new to an old save refunds what is in it; S-103a: the Triad rests (fight state never saved)
     this.player.integrity = this.stat('hull');
     if (save && save.integrity != null) this.player.integrity = Math.min(save.integrity, this.stat('hull'));
     this.world.reveal(this.player.x, this.player.y, CORE_REVEAL);
@@ -268,7 +268,7 @@ export class Game {
     updateWards(this, dt); // S-56: after the beam, before the creatures' passes, so a Ward kill pays this frame
     updateVents(this); // S-48b: after the beam, so a flare's +heat never meets this frame's cooling
     updateLocks(this); // S-58: the same, for a Flare Lock's window flare
-    updateBosses(this, dt); // S-60a: the boss core's flare (S-60b: awake in Surge, embers)
+    updateBosses(this, dt); updateTriad(this, dt); // S-103a the Triad after the bosses (it sets bossAwake too); S-60a: the boss core's flare (S-60b: awake in Surge, embers)
     updateBurrower(this, dt); // S-53: after the beam, so a kill on its last surfaced frame pays
     updateRipples(this, dt); // S-87c: likewise
     updateSwarm(this, dt); // S-54: after the beam, so a mote beamed this frame pays before it touches anything
@@ -516,7 +516,7 @@ export class Game {
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
       broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), seamSkip: [...this.seamSkip], seams: saveSeams(this), lean: this.lean, // S-100a lean; S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
-      ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, // S-24, S-78c
+      ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, triad: this.triadDown ? 1 : 0, // S-24, S-78c, S-103a
       cycle: this.cycle, records: this.records, // S-29
       anomalies: { ...this.anomaly.taken }, buffs: [...this.buffs], // S-35
       bosses: this.bosses.list.map(b => ({ ring: b.ring, down: b.down })), // S-60a: only the down flags (fight state is never saved)
@@ -541,7 +541,7 @@ export class Game {
     for (const k of ['kinds', 'rifts']) { const v = this.stats[k]; this.stats[k] = Number.isInteger(v) && v >= 0 ? v : 0; } // S-66a feats' counters (B-037)
     this.cycle = Number.isInteger(s.cycle) && s.cycle >= 0 ? s.cycle : 0; // S-29
     this.records = cleanRecords(s.records); // B-057: a save is never trusted
-    this.ended = s.ended === true; this.endedAt = Number.isFinite(s.endedAt) ? s.endedAt : null; this.feintSeen = s.feintSeen === true; // S-24, S-78c (B-037: never trust a save)
+    this.ended = s.ended === true; this.endedAt = Number.isFinite(s.endedAt) ? s.endedAt : null; this.feintSeen = s.feintSeen === true; this.triadDown = s.triad === 1; // S-24, S-78c, S-103a (B-037: never trust a save)
     Object.assign(this.research, s.research || {});
     this.craft.beacon = Math.min(BEACON_STOCK, Math.max(0, Math.floor(Number(s.craft && s.craft.beacon)) || 0)); // S-16; B-038 clamp
     loadBeacons(this, s.beacons);

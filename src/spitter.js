@@ -2,7 +2,7 @@
 // It is a Glitch with `spitter: true`: glitch.js runs its life (spawn, give-up, loot, Nexus repel); this file decides how
 // it moves and when it fires, and runs its bolts (`game.bolts`). A bolt flies straight, stops at the first solid cell,
 // hurts the core once, and the beam can pop it (beam.js aims at `beamFoes`). Wake Glitches never become Spitters.
-import { rippleFoes } from './ripple.js';
+import { rippleFoes } from './ripple.js'; import { triadFoes } from './triad.js';
 import {
   CELL, GLITCH_R, SPITTER_HP, SPITTER_HOLD_PX, SPITTER_EASE_PX, SPITTER_BACK, SPITTER_FIRE_PX, SPITTER_SHOT_S, SPITTER_TELL_S, SPITTER_COLORS,
   BOLT_SPEED, BOLT_DMG, BOLT_HP, BOLT_R, BOLT_LIFE_S,
@@ -65,12 +65,13 @@ function boltPop(game, b, n) { game.burst(b.x, b.y, n, SPITTER_COLORS[1], 120); 
 export function beamFoes(game) {
   const b = game.burrow && game.burrow.b, up = b && b.state === 'up' ? b : null, motes = game.swarm ? game.swarm.motes : [];
   const hunters = game.hunters || []; // S-72: Tracers (both modes)
-  const rip = rippleFoes(game); // S-87c: surfaced Ripples, Surge only
-  if (!game.bolts.length && !up && !motes.length && !hunters.length && !rip) return game.enemies;
+  const rip = rippleFoes(game), tri = triadFoes(game); // S-87c: surfaced Ripples, Surge only; S-103a: the Triad's pieces (both modes)
+  if (!game.bolts.length && !up && !motes.length && !hunters.length && !rip && !tri) return game.enemies;
   const out = game.enemies.concat(game.bolts);
   if (up) out.push(up);
   if (hunters.length) out.push(...hunters);
   if (rip) out.push(...rip);
+  if (tri) out.push(...tri);
   return motes.length ? out.concat(motes) : out;
 }
 

@@ -52,3 +52,31 @@ edit; list rejected alternatives). D-390 on.
   then → **v1.26 = M31 the Seam**. Roadmap headings say "next minor" until then; `MINOR_NAMES` gets each when it ships.
 - Rejected: hold M32's bump until M31 ships (a finished milestone with no version, D-357's reason); renumber M32 as
   M31b (milestone ids are never reused or bent); a 2.0 (no break in saves or play).
+
+## D-395 — S-103a built: the Triad's Drift form as the rules read (Build 326, applies D-393)
+- `triad.js`: the Heart is bare only while no Node stands (a lone returned Node shuts it, as "cut it to keep the Heart
+  bare" reads); once bare, Nodes return one per 7 s until all three stand, then the 4 s re-knit rule again. The
+  pieces join `beamFoes`; a shielded piece's hp is put back each frame (`triadHit` is the one rule). A reset heals it
+  and walks it home on its own BFS (an unreachable Heart rests at once). Drift's shove uses TRIAD_TETHER_CD_S per
+  tether. Drawn over the darkness (a body, never terrain: D-396). Save 43 `triad`.
+- Probe (scratch, Drift, 8 seeds, top build): the world as played, the Heart corners itself in the lair in 4 steps,
+  down median 33 s; a 1-cell tunnel: Nodes open 85 % of the time and reached along the tunnel's line, median 74 s
+  (mid build: tunnel 144 s 8 / 8; lair 75 s, 7 / 8: one scratch-bot stall, S-103d's bot route). The beam-stops-at-rock risk does not bite: TRIAD_R / TRIAD_SPIN unchanged.
+- Rejected: Heart bare while any Node is unlinked (a tunnel would bare it at once); a Node hit through rock (breaks
+  "rock is the shield"); teleport home (the spec walks it); drawn under the light (read as a faint shape in the dark).
+
+## D-396 — Every boss must read as a boss: S-103c splits (owner feedback, Build 326)
+- Owner (chat): a friend fighting the 9-plate boss (the Crucible, while hit by enemies) took it for terrain. Wanted:
+  the boss name at the top of the screen with a health bar, music that changes in the fight, a body outline / glow
+  that reads "not rock". For all three bosses, not only the Triad.
+- S-103c → **c1** banner + health bar + boss music + "not rock" outline for Gyre, Crucible and Triad; **c2** the
+  Triad's own look, sounds, map, Guide row, ending row. Order: a → b → c1 → c2 → d (D-394 otherwise stands).
+- Rejected: Triad only (the report was about the Crucible); one PR for c (two systems, D-063); a pop-up "Boss!" toast
+  alone (gone in 3 s, no health read); recolour the plates (the ring's look stays; an outline adds, never replaces).
+
+## D-397 — A tutorial is the lead candidate after M32 (owner feedback, Build 326)
+- A friend asked for a tutorial: skippable, and a title-menu entry to a procedurally generated tutorial map, a new
+  map each time with the same lessons in the same order. Logged as the lead candidate after M32 in `04-Roadmap-8`,
+  not specced; Q-076 holds it for the post-Triad direction talk with the owner.
+- Rejected: specced now (the owner sets the post-Triad direction); a fixed hand-made map (the friend asked for a new
+  one each time; seeded lessons keep the order).

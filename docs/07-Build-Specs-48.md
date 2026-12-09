@@ -1,4 +1,4 @@
-# 07 — Build Specs, part 48: M32 the Triad, S-103b…d and the cut list (Design 325, D-393)
+# 07 — Build Specs, part 48: M32 the Triad, S-103b…d and the cut list (Design 325, D-393; c split, D-396)
 
 Part 47 holds the idea, the three rules, where it rises and S-103a. Same file rules (new code in `triad.js` /
 `triadview.js`, numbers in `config-2.js`). Numbers here are starts; S-103d tunes them against the gate.
@@ -17,7 +17,22 @@ Part 47 holds the idea, the three rules, where it rises and S-103a. Same file ru
 - Checks (`triad.cjs`): Surge steps toward the core and stops a cell short; a linked tether over the core hits 10 once
   per 1.5 s, a severed one never; an unlinked Node fires at 3 s in sight, none with rock between; Drift unchanged.
 
-## S-103c — Readability: linked against severed, sounds, map, Guide, ending
+## S-103c1 — Boss read for all three bosses: banner, health, music, "not rock" body (owner feedback, D-396)
+- Why: a player fighting the Crucible in the Kiln, while hit by Glitches, took its 9 plates for terrain. Every boss
+  (Gyre, Crucible, Triad) must read as a boss at a glance, in both modes.
+- Banner: while a boss is engaged (Surge: awake; Drift: the core within BOSS_WAKE_R of a live boss's centre / the
+  risen Triad), the boss's name at the top centre of the screen with a thin health bar under it (Crucible / Gyre:
+  plates left + core hp as one bar; Triad: Nodes standing + Heart hp). Hidden when no boss is engaged, under the open
+  Matrix / ending, and the HUD zones (`hudzone.cjs`) keep it clear of ♪ ≡, the map and the cargo bar at 390 × 844.
+- Music: a boss layer while engaged (music.js: a low pulse in the ring's key, faded in ≤ 1 s, out ≤ 2 s after);
+  rendered offline (`audio.cjs`), level under the boss sting, the Mute / Music settings apply.
+- Body: each live boss gets an outline and glow that no terrain cell has: a slow bright edge round the Crucible's /
+  Gyre's 3 × 3 body in the boss colour (BOSS_RGB) drawn over the darkness, and the Triad's pieces stay over the
+  darkness (S-103a). One screenshot per boss at 390 × 844, viewed; `colours.cjs` pairs each outline vs its ring's rock.
+- Checks: banner shown / hidden per state (each boss, both modes), health bar falls with a plate / Node / Heart hit,
+  music layer on / off + its ceiling, the down toast hides the banner.
+
+## S-103c2 — The Triad's own reads: linked against severed, sounds, map, Guide, ending
 - Look (`triadview.js`): a linked tether is a solid bright line with a slow travelling glint; severed, it breaks into
   two short stubs at the rock (the cell where the line first hits solid) and the stub tips spark. A linked Node is
   filled with a pale ring (shielded); an open Node is hollow and flickers. Exposed Heart: the hexagon's edge breaks

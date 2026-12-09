@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.267 — 2026-12-09
+- A third boss rises: once the Gyre and the Crucible are both down, the Triad wakes under the Crucible's lair. Its three
+  Nodes are shielded while linked; rock between two Nodes cuts their link. Herd it into a tunnel, break all three Nodes,
+  then beam the bare Heart before they come back.
+
 ## v1.24.266 — 2026-12-09
 - No change in play yet: a third boss is planned. The Triad, a moving three-piece boss, will rise under the Crucible
   once both bosses are down. It is shielded in open caverns, so where you fight it matters.
