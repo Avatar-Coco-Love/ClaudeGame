@@ -22,3 +22,33 @@ edit; list rejected alternatives). D-390 on.
 - Rejected: raise the 1.15 cap (weakens a check); more reps / seeds in `buildRatio` (hides a real cost, slower smoke).
 - Workflow (D-138): a gate within 5 % of its cap that fails once under load is measured alone in that session and its
   cost found there, not carried to the next audit (B-158 waited three sessions; the fix was five lines).
+
+## D-392 — Owner directs session 325 to be a Design session (Design 325, overrides the rotation once)
+- The counter made 325 a Build (S-102d). The owner directed a Design session to spec a third, moving boss. The
+  rotation is not moved: 326 is a Build as the counter says (S-103a); the displaced S-102d waits behind M32 (D-394).
+- Rejected: shift the whole rotation by one (D-235's "deferred from" is for a slot's type that must still come; a
+  Build is next anyway); build S-102d first and spec after (the owner set the order).
+
+## D-393 — M32 the Triad: a moving third boss, the capstone (Design 325; supersedes D-158's cut of "a roaming boss")
+- D-158 / `04-Roadmap-3` M14 cut "a roaming boss" (M14 shipped two static lairs first). The owner asked for a harder
+  third boss that moves, with pieces that interact; that cut is lifted for this one boss only.
+- The Triad (`07-Build-Specs-47/48`, S-103a…d): a Heart that steps only through open cells by the flow field (never
+  carves), three light Nodes turning round it, tethers Node ↔ Node. Shield: a Node is immune while linked; solid rock
+  on a tether's line severs it (woven rock too: the Weave is a tool here). Re-knit at 4 s while the other two link;
+  all three down bares the Heart, which speeds up while Nodes return one per 7 s. Drift: flees the core, tethers shove
+  + heat; Surge: chases, tethers hurt, open Nodes fire embers. Same loot, one `triad` down flag (save 43).
+- Placement: 256 only, rises at the Crucible's lair once Gyre and Crucible are down; leashed 24 cells, ring 4.
+- Harder, measured: `bossrun --boss=triad` time median 1.5–2× the Crucible's (top build 0.67 min today), Surge deaths
+  median ≤ 1, Surge / Drift 0.8–1.25. Beam hits through `beamFoes` (as the Burrower).
+- Rejected: a Heart that carves (rock never shields, no strategy); Nodes that collide with rock (a chain physics system,
+  not a rule you read); one boss per ring roaming (D-158's reason stands for the rest); a timed fight or phase attacks
+  (length, not depth); a reward that unlocks something (progression layers must not repeat); fighting it in every
+  world size (the 160 ending stays boss-free, Q-026).
+
+## D-394 — Order: M32 before M31's last slice; the minor follows ship order (Design 325; applies D-357)
+- Order (owner): S-103a → b → c → d, then S-102d (Grained leaning, M31's last slice). M27's e / f / g2 still go first
+  once Q-067 / Q-068 are answered (D-355).
+- D-357: a milestone's minor counts milestones in ship order. M32 ✅ ships first → **v1.25 = M32 the Triad**; M31 ✅
+  then → **v1.26 = M31 the Seam**. Roadmap headings say "next minor" until then; `MINOR_NAMES` gets each when it ships.
+- Rejected: hold M32's bump until M31 ships (a finished milestone with no version, D-357's reason); renumber M32 as
+  M31b (milestone ids are never reused or bent); a 2.0 (no break in saves or play).

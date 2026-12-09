@@ -34,10 +34,21 @@ Order (D-378): a → b → c. No gate (nothing pays or places differently); M27'
 - Cut (D-377): first-finish rewards, a biased offer (Q-072), online boards, per-leaning feats, a seventh site kind, deleting rows.
 - **S-101d** ✅ (Build 318, D-385) follow-up: the title line names this leaning's own best ("first Heavy run" before one).
 
-## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.25
-Order (D-384): S-101d → a → b → c → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
+## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.26 (D-394)
+Order (D-384, D-394): S-101d → a → b → c → M32 (S-103a…d) → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
 - **S-102a** ✅ (Build 320, D-387) the rule (in grain = an end or next to an open path cell; else snap), 3 sites a Veil / Deep ring, pay once, save 42, first look.
 - **S-102b** ✅ (Build 321, D-388) reads: front cap, warn tick, sounds, map mark, Guide row, legend row (≤ 6 lines at 320 Large).
 - **S-102c** ✅ (Build 323, D-390) `seamrun` gate: pay 5◆+4▲ / 7◆+6▲, seam ÷ mine 1.17 / 1.01, Surge ÷ Drift 0.93, snap 0 %.
-- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.25. Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
+- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.26 (after M32, D-394). Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
 - Cut (D-383): partial pay (Q-073), branching or healing seams, a timed seam, unbreakable cells, Hearth seams.
+
+## M32 — The Triad: a moving third boss whose shield is the rock round it (D-393, `07-Build-Specs-47/48`) → v1.25 (D-394)
+Order (owner, D-394): a → b → c → d, before S-102d. Capstone: 256 only, rises at the Crucible's lair once Gyre and
+Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D-393).
+- **S-103a** Drift form end to end: Heart steps open cells by the flow field, 3 Nodes turn round it, tethers; shield
+  (rock on a tether's line severs it), re-knit, exposed Heart, loot, `triad` flag (save 43), rise, basic draw.
+- **S-103b** Surge form: chases, linked tethers hurt, open Nodes fire embers.
+- **S-103c** reads: linked / severed look, sounds (audio.cjs ceilings), map mark + legend, Guide row, "Bosses n / 3".
+- **S-103d** `bossrun --boss=triad` gate (median 1.5–2× the Crucible's, Surge deaths med ≤ 1, ratio 0.8–1.25) + tuning; M32 ✅.
+- Cut (D-393): a carving Heart, Nodes that collide, other Node counts, 160 / every-ring Triads, unlock rewards, saved
+  fight state, phase attacks.
