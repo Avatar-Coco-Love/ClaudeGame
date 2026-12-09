@@ -60,3 +60,13 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316); s
   `archive/changelog-v1.21.238-v1.22.251.md` (`HISTORY_PARTS`). Debt continues in `04-Roadmap-9.md`.
 - Workflow review: a flaky gate near its cap waited three sessions for a five-line fix → D-391. Next: Build 325.
 
+## Session 325 — Design (owner-directed, D-392): M32 the Triad specced (v1.24.266, D-393, D-394)
+- Play-test: `bossrun.mjs` top build 8 seeds: Crucible Drift med 0.67 / Surge 0.69 min (1.055, 0 deaths, 77 burns);
+  Gyre 0.69 / 0.66 (0.954); mid Crucible 1.13 / 1.56 (1.39, Surge deaths med 1). `BOSS_SHOT` viewed: a small lit room.
+  Seen: both bosses stand still; the fight is ~40 s of stand-and-beam once the rule is known.
+- Specs `07-Build-Specs-47/48`: S-103a (Drift form end to end, save 43), b (Surge), c (reads), d (gate: 1.5–2× the
+  Crucible's time). D-393 lifts M14's "roaming boss" cut for this boss; D-394: M32 → v1.25, M31 → v1.26 (D-357).
+- Observed: the beam stops at rock, so a Node over rock is shielded twice; S-103a's probe must show a tunnel fight
+  still opens Nodes along the open line (TRIAD_R / TRIAD_SPIN are the knobs). Map mark kept apart from the chord's
+  three dots (hexagon). Q-074 / Q-075 opened. No code changed; no bugs. Next: Build 326 S-103a.
+
