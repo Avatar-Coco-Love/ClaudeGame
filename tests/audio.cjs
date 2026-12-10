@@ -1,6 +1,6 @@
 // B-016 beam-sound checks: render the beam hum offline (OfflineAudioContext, headless Chromium) through the real
 // src/audio.js and measure it. Sessions can't listen, so the numbers are the judge (D-037). smoke.cjs calls browserChecks.
-// Also usable alone: `node tests/audio.cjs` serves the repo, renders the beam and prints the measurements.
+// Alone: `node tests/audio.cjs` runs the checks (audit 330); `--measure` serves the repo, renders the beam and prints the measurements.
 
 // Runs in the page. Renders `secs` of the beam held on (in contact with rock the whole time) at the default volume,
 // then measures RMS/peak (dBFS), the RMS of the last second (the sustained level), and the spectrum (centroid, share of
@@ -199,7 +199,7 @@ async function browserChecks(browser, url, check, errors) {
 
 module.exports = { browserChecks, measure, renderSfx };
 
-if (require.main === module) {
+if (require.main === module && process.argv.includes('--measure')) { // the levels as JSON
   (async () => {
     const { serve } = require('./serve.cjs'), { chromium } = require('playwright');
     const srv = await serve(), b = await chromium.launch(), pg = await b.newPage();
@@ -208,3 +208,4 @@ if (require.main === module) {
     await b.close(); await srv.close();
   })();
 }
+else if (require.main === module) require('./serve.cjs').runStandalone({ browserChecks }); // audit 330 (D-403): alone, it runs what smoke runs

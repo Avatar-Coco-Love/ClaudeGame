@@ -3,7 +3,7 @@
 // over 600 steps on 8 seeds; a tether with one rock cell on its line is severed, an all-open one linked; a linked Node takes
 // 0 (also through the beam's hp path), an unlinked one dies at 12; re-knit at 4 s only while the other two link; all three
 // down bares the Heart (damage, faster steps, one Node back per 7 s); a Drift tether shoves + heats, no damage; loot once;
-// the save upgrade + the down flag; a mode switch keeps the fight. S-103b Surge: the Heart steps toward the core and stops a
+// the save upgrade + the down flag; a mode switch keeps the fight; the reset walks it home (B-159: even walled). S-103b Surge: the Heart steps toward the core and stops a
 // cell short; a linked tether over the core hits 10 once per 1.5 s, a severed one never; an unlinked Node fires an ember at
 // 3 s in sight (first shots staggered), none with rock between, none in Drift. Browser: drawn live; page hidden resumes.
 // Usage: node tests/triad.cjs [--browser] (TRIAD_SHOT=path.png)
@@ -127,6 +127,22 @@ async function nodeChecks(check) {
     check('S-103b Triad embers: an unlinked Node fires an ember every 3 s at a core in sight (first shots 1 s apart); none with rock between; none in Drift; linked Nodes never',
       s.stag === [0, 1, 2].map(k => TRIAD_EMBER_S + k * TRIAD_EMBER_STAGGER).join(',') && s.open === '100' && s.e1 === 0 && s.e2 === 1 && s.bolts === 1 && s.e3 === 2 && r.e3 === 0 && d.e3 === 0,
       JSON.stringify({ s, r, d }));
+  }
+  { // the reset (core away > 2 × BOSS_WAKE_R for TRIAD_RESET_S): whole again, it walks home and rests; B-159: a cell
+    // walled on its way home (a woven / re-formed cell) once left it homing forever, live, weather and rifts held off
+    const out = [];
+    for (const [seed, wall] of [[4242, false], [4242, true], [7, true], [99, true]]) {
+      const { g, t } = live(seed); t.freeze = false; run(g, 15); const off = Math.max(Math.abs(t.hx - t.cx), Math.abs(t.hy - t.cy));
+      t.nodes[0].alive = false; g.player.x = (t.cx + 60) * CELL; g.player.y = t.cy * CELL; run(g, C2.TRIAD_RESET_S + 0.1);
+      const healed = t.nodes.every(n => n.alive) && !!t.homing;
+      if (wall && t.homing) { const H = t.homing, L = TRIAD_LEASH, d = (x, y) => H.d[(y - t.cy + L) * H.S + x - t.cx + L] ?? -1, here = d(t.hx, t.hy);
+        const n = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([dx, dy]) => d(t.hx + dx, t.hy + dy) >= 0 && d(t.hx + dx, t.hy + dy) < here);
+        if (n) g.world.cells[g.world.idx(t.hx + n[0], t.hy + n[1])] = T.ROCK; }
+      let awake = false; for (let k = 0; k < 60 * 60; k++) { g.bossAwake = false; updateTriad(g, 1 / 60); awake = g.bossAwake; }
+      out.push({ seed, wall, off, healed, state: t.state, home: [t.hx - t.cx, t.hy - t.cy], awake });
+    }
+    check('S-103a Triad reset: a core away > 2 × BOSS_WAKE_R for 20 s heals it whole, it walks home and rests (bossAwake off); B-159: a cell walled on its way home rebuilds the way (or rests), never homing forever',
+      out.every(r => r.off >= 3 && r.healed && r.state === 'rest' && r.home[0] === 0 && r.home[1] === 0 && !r.awake), JSON.stringify(out));
   }
   { // down, loot once, save
     const { g, t } = live(31337); t.stepT = 1e9; run(g, 1 / 60);

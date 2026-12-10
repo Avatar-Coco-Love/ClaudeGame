@@ -188,3 +188,4 @@ async function browserChecks(browser, url, check, errors, plantSaveAndReload, sh
 }
 
 module.exports = { nodeChecks, browserChecks };
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks, args: [require('./serve.cjs').plantSaveAndReload, process.env.RELAY_SHOT] }); // audit 330 (D-403): alone, it runs what smoke runs

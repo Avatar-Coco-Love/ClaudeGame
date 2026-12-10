@@ -7,25 +7,7 @@ const { chromium, devices } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const server = require('./serve.cjs').createServer(ROOT); // one static server for every test (session 101)
 
-// Plant a save, then reload. Always use this: a plain reload fires `pagehide`, which saves the running game over the
-// planted one (bit sessions 4 and 5). `edit(save)` runs in the page and returns the save to store (null = current save).
-/** `old`: the edit writes a pre-S-45 format, and every such save is a 160 world (S-46b2): the live (256) game's progress
- *  is moved onto a 160 world of the same seed before edit() sees it. */
-async function plantSaveAndReload(page, edit, old = false) {
-  await page.evaluate(async ([src, old]) => {
-    dispatchEvent(new Event('pagehide')); // flush the live game first so edit() sees current state
-    window.__lumen.game.demo = true;      // ...then stop it from saving again during the reload
-    const k = 'lumencore.save.v1';
-    let cur = JSON.parse(localStorage.getItem(k));
-    if (old) {
-      const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
-      const small = new Game({ seed: cur.seed, mode: cur.mode, size: 160, audio: au }).toSave();
-      cur = { ...small, bank: cur.bank, upgrades: cur.upgrades, nexus: cur.nexus, stats: cur.stats, mode: cur.mode };
-    }
-    localStorage.setItem(k, JSON.stringify((0, eval)(src)(cur)));
-  }, [edit.toString(), old]);
-  await page.reload(); await page.waitForTimeout(400);
-}
+const { plantSaveAndReload } = require('./serve.cjs'); // moved there in audit 330 (craft / relay / research run alone too)
 
 const research = require('./research.cjs');
 const beam = require('./beam.cjs');

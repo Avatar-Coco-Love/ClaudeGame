@@ -219,3 +219,4 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { nodeChecks, foundChecks, browserChecks, nearSpire, pinnedNewWorld, PIN_SEED, PIN_GAP };
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks }); // audit 330 (D-403): alone, it runs what smoke runs

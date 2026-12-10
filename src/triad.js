@@ -14,7 +14,7 @@
 import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, KILN_RING, BOSS_EMBER_R, BOLT_SPEED, BOLT_R, BOLT_HP, BOLT_LIFE_S } from './config.js';
 import { TRIAD_R, TRIAD_SPIN, TRIAD_STEP_S, TRIAD_BARE_MUL, TRIAD_LEASH, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_KNIT_S,
   TRIAD_KNIT_LONG_S, TRIAD_RISE_S, TRIAD_RESET_S, TRIAD_HEAT, TRIAD_TETHER_CD_S, TRIAD_NODE_R, TRIAD_HEART_R, TRIAD_RGB,
-  TRIAD_LOOT, TRIAD_SURGE_STEP, TRIAD_TETHER_DMG, TRIAD_EMBER_S, TRIAD_EMBER_STAGGER } from './config-2.js';
+  TRIAD_LOOT, TRIAD_SURGE_STEP, TRIAD_TETHER_DMG, TRIAD_EMBER_S, TRIAD_EMBER_STAGGER, TRIAD_ENGAGE_R } from './config-2.js';
 import { coreField, fieldAt, uphill, downhill } from './flow.js';
 import { overheat } from './heat.js';
 
@@ -65,8 +65,11 @@ export function solidOnLine(w, x0, y0, x1, y1) {
   return null;
 }
 
-/** S-103c2: the Heart is bare (all three Nodes down) in a live fight: the music's Heart-bare tone holds while true. */
-export const triadBare = game => { const t = game.triad; return !!t && t.state === 'live' && !t.down && !game.endSeq && t.nodes.every(n => !n.alive); };
+/** S-103c2: the Heart is bare (all three Nodes down) in a live fight: the music's Heart-bare tone holds while true. Audit
+ *  330 (B-160): only within TRIAD_ENGAGE_R of the Heart, the banner's and the boss layer's reach (a core that died or fled
+ *  no longer hears it at the Nexus). */
+export const triadBare = game => { const t = game.triad, p = game.player; return !!t && t.state === 'live' && !t.down && !game.endSeq && t.nodes.every(n => !n.alive)
+  && Math.hypot(p.x - t.heart.x, p.y - t.heart.y) <= TRIAD_ENGAGE_R * CELL; };
 
 /** What the beam can hit of the Triad this frame: live Nodes (a linked one takes 0) and the Heart while bare. */
 export const triadFoes = game => { const t = game.triad; return t && t.state === 'live' && !t.down ? t.foes : null; };
@@ -152,7 +155,8 @@ function knit(game, t, dt) {
 function revive(game, n) { game.audio.triadKnit(); Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S, open: false, ember: firstEmber(n.k) }); }
 
 /** Drift form: the Heart steps uphill on the core's flow field (away from it); Surge (S-103b): downhill (toward it), never
- *  into the core's own cell. Only into an open cell inside the leash and the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre. */
+ *  into the core's own cell. Only into an open cell inside the leash and the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre
+ *  (B-159: a blocked step rebuilds that field; unreachable, it rests at once). */
 function stepHeart(game, t) {
   let next = null;
   if (t.homing) {
@@ -165,7 +169,7 @@ function stepHeart(game, t) {
     next = surge(game) ? downhill(f, t.hx, t.hy) : uphill(f, t.hx, t.hy);
     if (next && fieldAt(f, next[0], next[1]) === 0) return; // one cell short of the core
   }
-  if (!next || !canStand(game, t, next[0], next[1])) return;
+  if (!next || !canStand(game, t, next[0], next[1])) { if (t.homing) t.homing = homeField(game, t); return; } // B-159: a way home walled since the reset (a woven / re-formed cell): a fresh field, or rest
   t.hx = next[0]; t.hy = next[1]; t.steps++;
 }
 const canStand = (game, t, x, y) => game.world.get(x, y) === T.EMPTY && Math.max(Math.abs(x - t.cx), Math.abs(y - t.cy)) <= TRIAD_LEASH && game.world.ring(x, y) === t.ring;

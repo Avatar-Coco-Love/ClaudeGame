@@ -50,3 +50,22 @@ alternatives). D-398 on.
   329"), and it sweeps the new Triad / boss-banner code too. S-103d (the gate, M32 ✅ v1.25) follows at Build 331.
 - Rejected: S-103d before the Audit (a second slip fails docs.cjs, and D-399 waived the check by words only);
   editing docs.cjs to allow it (weakening a check).
+
+## D-403 — Audit 330: test files run alone through `runStandalone`, gated; two Triad edge fixes (B-159, B-160)
+- Debt carried by audits 319 and 324 comes first (D-144): the 26 test files with `browserChecks` but no standalone
+  run (node checks only, their own runner, or none) now call `runStandalone` (`args` passes `plantSaveAndReload`, moved
+  to `serve.cjs`); `audio.cjs --measure` keeps its JSON print. `docs.cjs` fails a new one (a rule broken twice → check).
+- B-159: a homing Triad whose next cell turned solid (woven / re-formed) rebuilds its home field, or rests if none.
+- B-160: the Heart-bare tone follows the engaged rule's reach (TRIAD_ENGAGE_R), as the banner and boss layer (D-400).
+- Rejected: teleport a blocked Triad home at once (a jump the core may see); converting files "when next touched"
+  again (two audits did nothing); gating the tone on `bossRead` in main.js (not node-testable).
+
+## D-404 — Workflow review (audit 330): size an owner-directed run with its splits and due sessions up front
+- Seen: the owner asked for 5 boss PRs (S-103a…d + the read); it took 8 (S-103c split into c1 / c2 mid-run when its
+  first build met two new modules, and the Audit due at 329 slipped to 330, D-402). No PR failed; the count did.
+- Rule: a Design that specs a run splits any slice with more than one new module or more than one new player-facing
+  read before the run starts (c1 / c2 would have been specced so), and `02` states the run's total as slices + the
+  rotation sessions due inside it, so the owner hears "5 + 1 audit = 6" before the first PR.
+- Rejected: let the rotation pause during owner runs (D-402: docs.cjs allows one slip only); bigger PRs to keep the
+  count (the 3-PR cap and smoke time favour small ones).
+

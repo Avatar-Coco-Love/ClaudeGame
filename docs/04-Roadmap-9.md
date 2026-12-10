@@ -4,7 +4,9 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 `archive/2026-11-24-04-debt-done.md` word for word.
 
 ## Debt
-- **Audit 324** (sweep in-session: S-102a…c `seam.js`, `seamview.js`, the lean build ratio; fixed: B-158 site draws
-  copied their lists every try, knots scanned every site, D-391). Open: none new. Carried once (audit 319): 26 test
-  files with `browserChecks` run node checks only when run alone → `runStandalone`; if still open at audit 329 it is
-  fixed first (D-144).
+- **Audit 330** (sweep in-session, D-232: S-103a…c2 `triad.js`, `triadview.js`, `bossbar.js`, the boss / Heart music
+  layers, 320 × 568 banner; fixed: B-159 the Triad homing forever behind a walled cell, B-160 the Heart-bare tone heard
+  from the Nexus, the 26 test files → `runStandalone` + a `docs.cjs` gate, D-403; audits 319 / 324 entries → done
+  archive). Open: `updateBossBar` re-measures 12 HUD boxes a frame (0.28 ms at 4× CPU; place on resize / every 0.25 s
+  when next touched); `drawTriad` has no off-screen cull (canvas clips it; cheap). Watch: a live Triad holds `bossAwake` (no
+  weather / rifts) through its 20 s reset and walk home after the core leaves (bounded, as the bosses' rule).

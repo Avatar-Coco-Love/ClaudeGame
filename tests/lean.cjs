@@ -144,8 +144,4 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { nodeChecks, browserChecks, gateChecks };
-if (require.main === module) {
-  let fail = 0;
-  const c = (name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); };
-  nodeChecks(c).then(() => (process.argv.includes('--gate') ? gateChecks(c) : null)).then(() => process.exit(fail ? 1 : 0));
-}
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks: c => nodeChecks(c).then(() => (process.argv.includes('--gate') ? gateChecks(c) : null)), browserChecks, browser: !process.argv.includes('--gate') }); // audit 330 (D-403): alone, it runs what smoke runs

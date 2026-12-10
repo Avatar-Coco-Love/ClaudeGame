@@ -37,3 +37,22 @@ Continues `09-Implementation-Log-41.md` (part 41 at 7.8 KB after session 326). N
   held -47.9 per 50 ms (trough -56.2), peak -43.2, silent 1 s after. Shots viewed (390 × 844): linked reads as a lit
   shield; severed stubs first had length 0 (Nodes inside rock), fixed to 0.6–1.2 cells; bare Heart reads open.
 - No bugs. Next: Audit 330 (deferred from 329), then S-103d at Build 331 (D-402).
+
+## Session 330 — Audit (deferred from 329, D-402): Triad sweep, B-159 / B-160, tests run alone (v1.24.271, D-403/404)
+- No subagent tool: sweep in-session, newest code first (D-232): `triad.js`, `triadview.js`, `bossbar.js`, music
+  layers, `beamFoes` users (arc, Pulse, Echo, Ward, Weave): shielded hp restored each frame, no stray kills.
+- **B-159** (fixed): after a reset, a cell turning solid on the walk home (woven / re-formed) left the Triad homing
+  forever, `live` with `bossAwake` on (no weather / rifts world-wide): 3 / 3 seeds stuck on the old code. Now a
+  blocked step rebuilds the field (or rests). New `triad.cjs` reset check (the reset had none) fails on the old code.
+- **B-160** (fixed): the Heart-bare tone played at the Nexus after a death / flight (≤ 7 s); now within
+  TRIAD_ENGAGE_R only. `triadview.cjs` check fails on the old code.
+- Edge cases: mode switch, page hidden, reload (whole at rest), old saves (43 upgrade), New Cycle (`triadDown` false):
+  clean. Death mid-fight: the 20 s reset heals it (spec). Banner at 320 × 568 with all actions: low left (8, 391),
+  clear of ⊕ Matrix and the hint; `pointer-events: none`, so the move stick under it still works. Shot viewed.
+- Debt carried twice (D-144): 26 test files → `runStandalone`, each run alone: all pass; `docs.cjs` gate (D-403).
+- D-395…402 checked against the code (TRIAD_* numbers, engaged reach 20, bar 168 / 126, banner places): match.
+- Archive: sessions 319–323 → `archive/2026-12-10-09-sessions-319-323.md`; changelog v1.23.252–v1.24.259 →
+  `archive/changelog-v1.23.252-v1.24.259.md` (`HISTORY_PARTS`). Debt: `04-Roadmap-9.md` (bar re-measure, no cull).
+- Workflow review: 5 owner-directed boss PRs became 8 (c split mid-run, the Audit slipped): split at Design, state
+  the run's total with its due sessions (D-404). Next: Build 331 S-103d, then S-102d.
+

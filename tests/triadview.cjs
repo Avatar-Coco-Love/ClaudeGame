@@ -16,7 +16,7 @@ async function nodeChecks(check) {
   const { endingSummary } = await import('../src/ending.js');
   const { MINOR_NAMES } = await import('../src/historyparts.js');
   const { CELL, T } = await import('../src/config.js');
-  const { TRIAD_RISE_S, TRIAD_KNIT_S, TRIAD_HEART_HP } = await import('../src/config-2.js');
+  const { TRIAD_RISE_S, TRIAD_KNIT_S, TRIAD_HEART_HP, TRIAD_ENGAGE_R } = await import('../src/config-2.js');
   const calls = {}, spy = new Proxy({}, { get: (o, k) => () => { calls[k] = (calls[k] || 0) + 1; } });
   const make = (size = 256) => { const g = new Game({ seed: 4242, mode: 'drift', audio: spy, size }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const downAll = g => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: true })), false); g.triad = makeTriad(g); return g.triad; };
@@ -50,7 +50,8 @@ async function nodeChecks(check) {
     const g = make(), t = downAll(g); at(g, t.cx - 3, t.cy);
     const rest = triadBare(g); run(g, TRIAD_RISE_S + 0.05); const whole = triadBare(g);
     t.nodes[0].alive = t.nodes[1].alive = false; const two = triadBare(g); t.nodes[2].alive = false; const all = triadBare(g);
-    check('S-103c2 triadBare: false at rest, whole, or with a Node standing; true with all three down', !rest && !whole && !two && all, J({ rest, whole, two, all }));
+    g.player.x = t.heart.x + (TRIAD_ENGAGE_R + 1) * CELL; const far = triadBare(g); // B-160: a core that died / fled to the Nexus
+    check('S-103c2 triadBare: false at rest, whole, or with a Node standing; true with all three down; B-160: false past TRIAD_ENGAGE_R (the banner\'s reach)', !rest && !whole && !two && all && !far, J({ rest, whole, two, all, far }));
   }
   { // the map mark
     const m = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; } });
