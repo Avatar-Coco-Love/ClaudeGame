@@ -170,15 +170,25 @@ export class Audio {
   ember() { this.tone(440, 0.12, { type: 'triangle', vol: 0.06, slide: -180, throttle: 0.3, key: 'ember' }); } // S-60b: a boss lobs an ember (a Spitter shot, falling)
   spit() { this.tone(520, 0.12, { type: 'triangle', vol: 0.07, slide: 260, throttle: 0.3, key: 'spit' }); } // S-32: a Spitter fires
   /** S-53c: a Burrower bites the hold: a short low noise burst (lowpassed noise, seeded so it renders the same each time). */
-  crunch() {
+  crunch() { this.noise(0.14, 260, 0.5, 12345); }
+  /** A seeded noise burst `dur` s long through a lowpass at `lp` Hz, peaking at `vol` (S-53c crunch; S-103c2 snap). */
+  noise(dur, lp, vol, seed, { throttle = 0, key = null } = {}) {
     if (!this.ctx || this.muted) return;
-    const c = this.ctx, now = c.currentTime, n = Math.floor(c.sampleRate * 0.14), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-    let r = 12345; for (let i = 0; i < n; i++) { r = (r * 1103515245 + 12345) & 0x7fffffff; d[i] = r / 0x3fffffff - 1; }
+    const c = this.ctx, now = c.currentTime;
+    if (throttle && key) { if (this.last[key] && now - this.last[key] < throttle) return; this.last[key] = now; }
+    const n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    let r = seed; for (let i = 0; i < n; i++) { r = (r * 1103515245 + 12345) & 0x7fffffff; d[i] = r / 0x3fffffff - 1; }
     const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-    f.type = 'lowpass'; f.frequency.value = 260; f.Q.value = 0.7;
-    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.5, now + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
-    src.buffer = buf; src.connect(f); f.connect(g); g.connect(this.master); src.start(now); src.stop(now + 0.16);
+    f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = 0.7;
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(vol, now + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    src.buffer = buf; src.connect(f); f.connect(g); g.connect(this.master); src.start(now); src.stop(now + dur + 0.02);
   }
+  // S-103c2 the Triad (D-037; audio.cjs): a tether snaps (≤ 1 / 0.25 s), a Node re-knits (a rising two-note sine), the
+  // rise tell (a low swell under the sting), the break (a falling three-note sine over a low thud). All under the sting.
+  triadSnap() { this.noise(0.1, 600, 0.2, 777, { throttle: 0.25, key: 'tsnap' }); }
+  triadKnit() { [392, 587].forEach((f, i) => this.tone(f, 0.18, { type: 'sine', vol: 0.04, delay: i * 0.09 })); }
+  triadRise() { this.tone(87, 1.6, { type: 'sine', vol: 0.05, slide: 87, throttle: 1, key: 'trise' }); }
+  triadBreak() { [587, 440, 294].forEach((f, i) => this.tone(f, 0.35, { type: 'sine', vol: 0.03, delay: i * 0.12 })); this.tone(65, 0.5, { type: 'sine', vol: 0.04, slide: -20 }); }
   enemyDie() { this.tone(420, 0.2, { type: 'triangle', vol: 0.11, slide: -300 }); }
   full() { this.tone(300, 0.18, { type: 'triangle', vol: 0.12, throttle: 1.2, key: 'full' }); }
 }

@@ -172,7 +172,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.waitForTimeout(2500);
   const b = await pg.evaluate(() => { const t = window.__lumen.game.triad; return { state: t.state, steps: t.steps }; });
   check('S-103a Triad (browser): risen and drawn, it flees into the tunnel (rock cuts a tether); page hidden mid-fight resumes the fight',
-    a.state === 'live' && a.drawn === 1 && a.steps > 0 && a.links !== '111' && b.state === 'live' && b.steps > a.steps, JSON.stringify({ a, b }));
+    a.state === 'live' && !!a.drawn && a.drawn.stubs >= 2 && a.steps > 0 && a.links !== '111' && b.state === 'live' && b.steps > a.steps, JSON.stringify({ a, b }));
   await pg.close();
 }
 

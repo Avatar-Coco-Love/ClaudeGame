@@ -93,3 +93,6 @@ export const TRIAD_RGB = '230, 200, 255', TRIAD_HUE = '#e6c8ff', TRIAD_LOOT = { 
 // rock edge under tritanopia; colours.cjs) in a BOSS_RGB halo, breathing every BOSS_OUTLINE_S.
 export const TRIAD_ENGAGE_R = 20, BOSS_OUTLINE = { 3: '#78ffc8', 4: '#ffecc8' }, BOSS_OUTLINE_S = 2.4;
 export const MUSIC_BOSS = { gain: 0.1, octave: 0, fifth: 0.3, lowpassHz: 320, pulseHz: 1.25, depth: 0.7, inS: 0.8, outS: 1.6 };
+// S-103c2 the Triad's own reads: MUSIC_HEART, the Heart-bare tone (music.js `held`, the rumble's drone shape): held while
+// all three Nodes are down, at the rumble's ceiling (≤ -45 dBFS per 50 ms), low only, in / out over rampS (gone ≤ 1 s).
+export const MUSIC_HEART = { gain: 0.08, hz: 87, triMix: 0.3, lowpassHz: 260, wobbleHz: 1.6, wobble: 0.3, rampS: 0.4 };

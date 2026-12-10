@@ -117,6 +117,7 @@ export function endingSummary(game) {
   const by = m => game.spires.filter(s => s.lit && s.mode === m).length, fs = feats(game), t = game.endedAt ?? game.stats.time;
   return { time: fmtTime(t), cycle: game.cycle, best: game.records.best, mined: game.stats.mined,
     drift: by('drift'), surge: by('surge'), restored: by('broken'), glitches: game.stats.glitches, n: game.spires.length,
-    bosses: game.bosses && game.bosses.list.length ? game.bosses.list.filter(B => B.down).length : null, bossN: game.bosses ? game.bosses.list.length : 0,
+    bosses: game.bosses && game.bosses.list.length ? game.bosses.list.filter(B => B.down).length + (game.triad && game.triadDown ? 1 : 0) : null, // S-103c2: the Triad counts
+    bossN: game.bosses ? game.bosses.list.length + (game.triad ? 1 : 0) : 0,
     feats: fs.filter(f => f.done).length, featN: fs.length }; // S-66b: after Bosses // S-62: 256 worlds only (D-158: not required)
 }
