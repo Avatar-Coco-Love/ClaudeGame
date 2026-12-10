@@ -50,8 +50,8 @@ async function nodeChecks(check) {
   }
   {
     const g = make(), a = endingSummary(g); g.bosses.list[0].down = true; const b = endingSummary(g), c = endingSummary(make({ size: 160 }));
-    check('S-62 ending: the summary counts bosses down "n / 2" on a 256 world, no line on a 160 world',
-      a.bosses === 0 && a.bossN === 2 && b.bosses === 1 && c.bosses === null, JSON.stringify({ a: [a.bosses, a.bossN], b: b.bosses, c: c.bosses }));
+    check('S-62 ending: the summary counts bosses down "n / 3" on a 256 world (S-103c2: Gyre, Crucible, the Triad), no line on a 160 world',
+      a.bosses === 0 && a.bossN === 3 && b.bosses === 1 && c.bosses === null, JSON.stringify({ a: [a.bosses, a.bossN], b: b.bosses, c: c.bosses }));
   }
 }
 
