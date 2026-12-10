@@ -68,3 +68,13 @@ Continues `09-Implementation-Log-41.md` (part 41 at 7.8 KB after session 326). N
   caves Surge must cut its own lane. Mid build (advice, Q-034): Drift 7 / 8 down med 3.99, Surge 2 / 8 (deaths med
   6.5, Glitches + Burrowers): the Triad is a top-build fight; next Design to judge. Probe pitfall: a goal with no path
   searched the whole map each frame (a 10 min run); goals now cool 1 s. No game bugs. Next: S-102d.
+
+## Session 332 — Design (owner-directed): the tutorial is M33; specs S-104a…d (v1.25.273, D-406…408)
+- Owner: "the tutorial should be the next milestone" → Q-076 resolved (D-406): M33 before S-102d (M33 = v1.26,
+  M31 = v1.27); run a → Audit 334 → b → c → Design 337 → d (6 sessions, D-404). Shape (D-407), specs `07-…-49`, Q-077.
+- Play-test (390 × 844 touch, fresh profile): title = New World / Settings / Guide + a controls line; the first hint
+  goes at the first mined cell, and 6 plain cells in the next line was the Anomaly's, not the shards' (an anomaly near
+  the Nexus): the first minute teaches by seed luck. Title at 320 × 568 with a save: 557 / 568 px (no room for a row:
+  the Tutorial button joins Settings / Guide). No page errors, no bugs.
+- Triad (brief, D-408): `bossrun --boss=triad --build=mid --seeds=4`: Drift 4 / 4 (3.75 min), Surge 1 / 4 (deaths med
+  8.5, mostly Glitches / Burrowers; the bot never retreats). Kept: a top-build capstone, mid build is advice.

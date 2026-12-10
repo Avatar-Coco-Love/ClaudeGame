@@ -1,0 +1,38 @@
+# 06 — Decisions log, part 62
+
+Continues `06-Decisions-61.md` (part 61 at 7.6 KB after D-405; same rules: supersede, never edit; list rejected
+alternatives). D-406 on.
+
+## D-406 — The tutorial is the next milestone, M33; S-102d after it (owner, Design 332; resolves Q-076, supersedes D-394's order)
+- Owner (2026-12-10): "I think the tutorial should be the next milestone." M33 the Tutorial (S-104a…d, `07-…-49`) goes
+  next; S-102d (the Grained leaning, M31's last slice) follows M33 ✅. M27's store slices still wait on Q-067 / Q-068.
+- Pillars: 4 (the tutorial is the core loop itself, earn → carry → bank → spend, taught as one closed loop) and 2
+  (lesson 6 shows Surge beside Drift: one world, the same rewards). It replaces the first minute's teaching by seed luck
+  (Design 332: the anomaly line came before the shards line).
+- Minors follow ship order (D-357): M33 ✅ = v1.26, M31 ✅ = v1.27. The run: 4 slices + Audit 334 + Design 337 = 6
+  sessions (D-404).
+- Rejected: S-102d first (one small PR closing M31, but the owner named the tutorial next, and M31's seams already play
+  in full; the Grained leaning only adds an offer); the tutorial as one PR (4 reads, the 3-PR cap); folding the
+  tutorial into the Guide (text, not play).
+
+## D-407 — Tutorial shape: a fenced arena from a fresh small world, six lessons, never saved (Design 332)
+- A fresh 160 world (new seed each time, as asked) with a bedrock ring `TUT_R` = 14 cells round the Nexus; inside, plain
+  Hearth rock and one seeded shard vein (own salt). Lessons in fixed order: Move, Mine, Shards, Bank, Upgrade, Surge,
+  each ending on realized state (pillar 5: intent vs realized), shown one at a time in the hint slot as "n / 6".
+- It starts in Drift (calm to learn the hands), then lesson 6 switches to Surge at the Nexus for one Glitch: both modes
+  met, neither first in standing (the finish card names them equals). Never saved; the player's save is untouched.
+- Entry: a third button in the title's Settings / Guide row (the title is 557 / 568 px at 320 × 568 with a save: no room
+  for a row). First run (S-104c): an offer card on the first New World, Skip = today's start; a Settings flag, no save
+  format change.
+- Rejected: a hand-made fixed map (the owner's friend asked for a new map each time); a new 48-cell world profile (every
+  site system keys on 160 / 256); teaching in the player's real world (a tutorial must not risk their save); forcing
+  it on a first run (skippable, as asked); lessons ticked by buttons (a tap proves nothing); teaching Scanner, beam
+  modes, crafting or sites (the in-play hint line does; Q-077); a tutorial reward (power from a menu, D-062).
+
+## D-408 — The mid-build Surge Triad stays as tuned (Design 332)
+- `bossrun --boss=triad --build=mid --seeds=4`: Drift 4 / 4 down (med 3.75 min), Surge 1 / 4 (deaths med 8.5: Glitches
+  16, boss 7, Burrowers 5; the bot never retreats, the boss route's rule). Build 331's 8 seeds: 7 / 8 and 2 / 8.
+- The Triad is the capstone (needs Gyre and Crucible down first), met with a top build; most mid-build deaths are the
+  Kiln's foes, not the boss. No tuning: mid-build runs are advice, not a gate (D-167; Q-034 closed by D-173).
+- Rejected: easing Surge for the mid build (would undercut the top-build gate's 1.5–2× band, D-405); a mid-build gate
+  (a bot that never retreats measures the route, not the fight).

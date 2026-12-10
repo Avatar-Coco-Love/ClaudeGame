@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.25.273 — 2026-12-10
+- No change in play yet: a tutorial is planned as the next update. A Tutorial button on the title will open a small
+  practice cave, new each time, with the same six short lessons in order (move, mine, gather Shards, bank them,
+  upgrade, meet Surge). It never touches your saved world, and a first-time player can skip it.
+
 ## v1.25.272 — 2026-12-10
 - Version 1.25: the Triad is finished. Its Heart is tougher (it now takes a few bared windows to break, not one or
   two) and its Nodes turn more slowly, so a fight runs about one and a half times as long as the Crucible's, in Drift

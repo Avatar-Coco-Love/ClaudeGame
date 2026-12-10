@@ -1,6 +1,6 @@
 # 07 — Build Specs, part 46: M31 the Seam, S-102c / d refined (Design 322, D-389)
 
-Part 45 holds M31's idea, S-102a / b (built: D-387, D-388) and the cut list. Order: S-102c → S-102d (M31 ✅, v1.25).
+Part 45 holds M31's idea, S-102a / b (built: D-387, D-388) and the cut list. Order: S-102c → (M32, M33) → S-102d (M31 ✅, v1.27, D-406).
 One PR each (D-063), each usable end to end (D-139). `main.js` (578), `render.js` (588), `config.js` (590), `game.js`
 (567) near 600: no new lines there; the gate in `tools/`, numbers in `config-2.js`.
 
@@ -32,12 +32,12 @@ seams × 2 ÷ plain 1.099 (fastest of 5, 12 seeds; Knotted 1.117 in the same run
   a seam cell) on fixed sites; the gate line through `gates.cjs`. Guide / changelog read `SEAM_PAY`, so a tune moves
   no text (`guide.cjs` reads the number, not a pinned "3–4").
 
-## S-102d — the "Grained" leaning (M31 ✅ → v1.25)
+## S-102d — the "Grained" leaning (M31 ✅ → v1.27, after M33: D-406)
 - `LEANINGS.grained = { family: 'seam', name: 'Grained', x: 2 }` (family `'seam'`, as `siteCount(…, 'seam', lean)` and
   `familyMax` already read; glyph the bent grain line). The offer stays two of five, seeded and fair (4 000 seeds: each
   38–42 %). A doubled ring may place 5 (sites are a ceiling: 256 Veil, probe above); `seams.max` already bounds skips.
 - `leanrun.mjs` `GATE.seam = ['seamrun.mjs', 'seam', []]` (`--lean=grained`) (its own gate passes, Surge / Drift 0.9–1.1); `new Game`
-  ≤ plain × 1.15 (probe 1.099). Chooser, Guide line, Ledger rows read it with no new code path. `MINOR_NAMES` 1.25 =
+  ≤ plain × 1.15 (probe 1.099). Chooser, Guide line, Ledger rows read it with no new code path. `MINOR_NAMES` 1.27 =
   M31; Version history names it (D-368 check).
 - Checks (`lean.cjs`): all five met over 64 seeds and each 38–42 % over 4 000; a Grained world holds ≥ 5 seams a ring
   at 160 / 256 (8 seeds); the chooser's Grained card at 320 Large, no overflow; a format-42 save loads unchanged.

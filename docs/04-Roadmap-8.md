@@ -34,12 +34,12 @@ Order (D-378): a → b → c. No gate (nothing pays or places differently); M27'
 - Cut (D-377): first-finish rewards, a biased offer (Q-072), online boards, per-leaning feats, a seventh site kind, deleting rows.
 - **S-101d** ✅ (Build 318, D-385) follow-up: the title line names this leaning's own best ("first Heavy run" before one).
 
-## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.26 (D-394)
-Order (D-384, D-394): S-101d → a → b → c → M32 (S-103a…d) → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
+## M31 — The Seam: a bent line of grain rock, cut end to end along its grain or it snaps (D-383, `07-Build-Specs-45.md`) → v1.27 (D-406)
+Order (D-384, D-394, D-406): S-101d → a → b → c → M32 (S-103a…d) → M33 (S-104a…d) → d. No owner step; M27's e / f / g2 still go first once Q-067 / Q-068 are answered.
 - **S-102a** ✅ (Build 320, D-387) the rule (in grain = an end or next to an open path cell; else snap), 3 sites a Veil / Deep ring, pay once, save 42, first look.
 - **S-102b** ✅ (Build 321, D-388) reads: front cap, warn tick, sounds, map mark, Guide row, legend row (≤ 6 lines at 320 Large).
 - **S-102c** ✅ (Build 323, D-390) `seamrun` gate: pay 5◆+4▲ / 7◆+6▲, seam ÷ mine 1.17 / 1.01, Surge ÷ Drift 0.93, snap 0 %.
-- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.26 (after M32, D-394). Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
+- **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.27 (after M33, D-406). Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
 - Cut (D-383): partial pay (Q-073), branching or healing seams, a timed seam, unbreakable cells, Hearth seams.
 
 ## M32 ✅ — The Triad: a moving third boss whose shield is the rock round it (D-393, `07-Build-Specs-47/48`) → v1.25 (D-394)
@@ -54,6 +54,11 @@ Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D
 - Cut (D-393): a carving Heart, Nodes that collide, other Node counts, 160 / every-ring Triads, unlock rewards, saved
   fight state, phase attacks.
 
-## Candidates after M32 (not specced; the owner sets the direction, Q-076)
-- **Lead: a tutorial** (owner feedback, D-397): skippable on a first run, plus a title-menu entry to a procedurally
-  generated tutorial map: a new map each time, always the same lessons in the same order.
+## M33 — The Tutorial: a fenced arena from a fresh small world, six lessons in order, never saved (D-406 / D-407, `07-Build-Specs-49.md`) → v1.26
+Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. Run: a → Audit 334 → b → c → Design 337 → d.
+- **S-104a** the arena (160 world, bedrock ring at 14 cells, seeded shard vein) + lessons 1–4 (Move, Mine, Shards, Bank)
+  in the hint slot; title-row "Tutorial" button; never saved (the stored save unchanged).
+- **S-104b** lessons 5–6 (Upgrade, Surge: one seeded Glitch) + the finish card (Drift or Surge, the same rewards).
+- **S-104c** the first-run offer on New World (Tutorial / Skip), a Settings flag, no save format change.
+- **S-104d** `tutorialrun` gate (32 seeds, all six lessons, median ≤ 4 min), Guide row; M33 ✅ → v1.26.
+- Cut (D-407): a hand-made map, characters or voice, teaching Scanner / beam modes / crafting / sites (Q-077), rewards, a tutorial save, a forced run.
