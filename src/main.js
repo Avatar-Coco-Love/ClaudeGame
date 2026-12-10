@@ -45,7 +45,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -106,10 +106,11 @@ function selectMode(mode) {
 }
 document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click', () => selectMode(el.dataset.mode)));
 
-function start(save, carry = null) {
+function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutorial arena (a fresh 160 Drift world, never saved)
   audio.unlock();
   const seed = save ? save.seed : carry && Number.isInteger(carry.seed) ? carry.seed : (Math.random() * 2 ** 31) | 0; // S-100a: a New Cycle's seed was drawn before its card
-  const next = new Game({ seed, mode: save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings, lean: carry ? carry.lean : null });
+  const next = new Game({ seed, mode: tut ? 'drift' : save ? save.mode : carry ? carry.mode : selectedMode, save, audio, settings, lean: carry ? carry.lean : null, size: tut ? TUT_SIZE : undefined });
+  if (tut) makeTutorial(next);
   if (carry) { next.cycle = carry.cycle; next.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
   // B-141: `game` changes only once the new world is drawn; on a throw the old one stays (page hide never saves a half start)
   try { renderer.attach(next); } catch (e) { renderer.attach(game); throw e; }
@@ -125,6 +126,7 @@ function start(save, carry = null) {
 }
 
 $('continue').addEventListener('click', () => start(store.read()));
+$('tutorial-btn').addEventListener('click', () => start(null, null, true)); // S-104a (D-407): the stored save is never touched
 const showGrow = setupGrow({ $, store, start, toast }); // S-93a (D-302): the title's Grow button
 const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 /** S-29 (D-062), S-100a: the chooser (two seeded leanings or Plain; a cancel keeps the world), then a fresh random world one
@@ -151,10 +153,11 @@ $('new-world').addEventListener('click', () => {
 
 // ---------- HUD ----------
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
-function persist() { if (game && !game.demo && !wiped) store.write(game.toSave()); }
+function persist() { if (game && !game.demo && !game.tutorial && !wiped) store.write(game.toSave()); }
 
 function hint() {
   const g = game, touch = input.usingTouch;
+  if (g.tutorial) return tutorialLine(g, touch, keys); // S-104a: the lesson line heads the hint slot
   if (g.stats.mined === 0) return touch ? 'Left thumb: move · Right thumb: aim + mine' : `${keys.move()} to move · Aim with mouse · Hold click or ${keys.K('mine')} to mine`;
   if (g.cargoRoom() <= 0) return 'Cargo full — follow the arrow back to the Nexus';
   if (primedHere(g) && g.mode === 'surge') return g.wake && g.wake.s === spireHere(g) ? 'Circle the core: beam the Glitches before they reach it' // S-23; B-051: this Spire's Wake
@@ -185,7 +188,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, !!sinkAt(g), !!wardAt(g), !!decoyAt(g), !!geodeAt(g), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, !!relayAt(g), endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, !!sinkAt(g), !!wardAt(g), !!decoyAt(g), !!geodeAt(g), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, !!relayAt(g), endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -543,6 +546,7 @@ function frame(now) {
     if (!paused && !game.endSeq && !endingOpen && !mapView.open) { // S-24: the world holds still under the sequence and the card (D-191: and the map)
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
       else renderer.revealed(game.update(dt, intent));
+      if (game.tutorial && tutorialStep(game)) toast('Tutorial complete', 2600, KEEP); // S-104a: once, as lesson 4 ends
       updateHud();
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }

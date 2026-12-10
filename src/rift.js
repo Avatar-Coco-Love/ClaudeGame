@@ -92,7 +92,7 @@ export function closeRift(game) {
 
 export function updateRift(game) {
   const r = game.rift, t = game.stats.time;
-  if (!Number.isFinite(t)) return;
+  if (!Number.isFinite(t) || game.tutorial) return; // S-104a: never in the tutorial arena
   if (r.force === 'off') { closeRift(game); return; }
   while (t >= r.start + RIFT_S) { r.start = r.next(); r.k++; }
   if (r.fresh) { r.fresh = false; if (t >= r.start) r.skip = r.k; } // a reload mid-rift skips it (nothing saved)

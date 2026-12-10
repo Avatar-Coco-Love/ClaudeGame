@@ -56,8 +56,8 @@ Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D
 
 ## M33 — The Tutorial: a fenced arena from a fresh small world, six lessons in order, never saved (D-406 / D-407, `07-Build-Specs-49.md`) → v1.26
 Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. Run: a → Audit 334 → b → c → Design 337 → d.
-- **S-104a** the arena (160 world, bedrock ring at 14 cells, seeded shard vein) + lessons 1–4 (Move, Mine, Shards, Bank)
-  in the hint slot; title-row "Tutorial" button; never saved (the stored save unchanged).
+- **S-104a** ✅ (Build 333, D-409) the arena (160 world, bedrock ring at 14 cells, seeded vein) + lessons 1–4 in the hint
+  slot; title-row "Tutorial" button; never saved (the stored save unchanged).
 - **S-104b** lessons 5–6 (Upgrade, Surge: one seeded Glitch) + the finish card (Drift or Surge, the same rewards).
 - **S-104c** the first-run offer on New World (Tutorial / Skip), a Settings flag, no save format change.
 - **S-104d** `tutorialrun` gate (32 seeds, all six lessons, median ≤ 4 min), Guide row; M33 ✅ → v1.26.
