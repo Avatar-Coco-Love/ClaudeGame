@@ -48,6 +48,7 @@ Part 47 holds the idea, the three rules, where it rises and S-103a. Same file ru
   while linked; rock between two Nodes cuts their link. Break all three to bare the Heart." Text fits 320 Large.
 - Ending: "Bosses n / 3" on a 256 world (n counts the Triad's flag); a 160 world keeps no row. Version history names
   the minor (D-394).
+- **Built** (Build 329, D-401): `triadview.js`; stubs 0.6–1.2 cells (a Node sits in rock in a tunnel); mark = hexagon + 3 dots.
 
 ## S-103d — `bossrun --boss=triad` gate + tuning; M32 ✅
 - `bossrun.mjs --boss=triad`: Gyre + Crucible flagged down, start 12 cells from the Crucible lair centre (cleared pad

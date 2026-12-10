@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.270 — 2026-12-10
+- The Triad now shows its rules. A linked tether is a bright line with a glint running along it and its Nodes wear a
+  pale shield ring; rock between two Nodes snaps the line into sparking stubs and the open Nodes flicker. Bare, the
+  Heart's edge breaks open and pulses, and a thin arc round each fallen Node shows when it returns. It has its own
+  sounds (a snap, a re-knit, the rise, the break, a low tone while the Heart is bare), a violet mark on the map and a
+  "Triad" legend row, a Guide entry under Bosses, and the ending counts it: "Bosses n / 3".
+
 ## v1.24.269 — 2026-12-10
 - Bosses now look and sound like bosses. Near the Gyre, the Crucible or the risen Triad, its name and a health bar
   appear at the top of the screen (on phones, beside the map, clear of the buttons), a low pulse joins the music

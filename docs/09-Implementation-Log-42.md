@@ -25,3 +25,15 @@ Continues `09-Implementation-Log-41.md` (part 41 at 7.8 KB after session 326). N
   the map at 390 (152–171 px wide), top centre at desktop; outline reads as a frame, not rock.
 - B-159 (fixed before merge): a drone built mid-render in an OfflineAudioContext sounded at gain 1 until its first ramp
   (setValueAtTime at a faked clock); the layer now starts at value 0. No other bugs. Next: Build 329 S-103c2.
+
+## Session 329 — Build (owner-directed, D-399): S-103c2 the Triad's own reads (v1.24.270, D-401)
+- Built: `triadview.js` (drawTriad moved from triad.js: glinting linked lines, dashed sparking stubs, shield rings,
+  open Heart strokes + pulse, knit arcs; `rockAt`; map mark + `triadSeen`), snap / knit / rise / break in `audio.js`
+  (`noise` shared with the crunch), MUSIC_HEART drone (`music.js` `held`, the rumble's builder), legend row, Guide
+  "Bosses" row, ending "Bosses n / 3", Version history names 1.25.
+- Checks (`triadview.cjs` fails on v1.24.269; guide row too): rockAt, sounds on events only, triadBare, map mark,
+  ending row, 390 × 844 look per state, legend row; `audio.cjs` sounds + Heart tone; `mapview.cjs` fit with 24 kinds.
+- Measured: snap peak -34.7 dBFS, knit -37.2, rise -35.3, break -32.4 (sting -31.4), all 0–0.4 % > 2 kHz; Heart tone
+  held -47.9 per 50 ms (trough -56.2), peak -43.2, silent 1 s after. Shots viewed (390 × 844): linked reads as a lit
+  shield; severed stubs first had length 0 (Nodes inside rock), fixed to 0.6–1.2 cells; bare Heart reads open.
+- No bugs. Next: Audit 330 (deferred from 329), then S-103d at Build 331 (D-402).

@@ -32,3 +32,21 @@ alternatives). D-398 on.
   rumble's level, 10 dB under the sting). Outline: a pale line in a BOSS_RGB halo (Kiln orange vs its rock edge ΔE 21).
 - Rejected: fixed CSS per layout (15 viewports, Large text, card heights vary); a banner in the card; the boss's orange
   as the outline line (fails colours.cjs); a sub-bass octave (46 Hz is silent on phones); Triad-only reads (D-396).
+
+## D-401 — S-103c2 built: the Triad's own reads (Build 329)
+- Look in `triadview.js` (triad.js keeps the rules). Severed stubs run 0.6–1.2 cells from each Node toward the rock,
+  never past halfway, dashed (a dashed line never hurts, D-398): in a 1-cell tunnel the Nodes sit in rock, so a stub
+  only "to the rock" had length 0. Shield = fill + a pale ring; the knit arc shows only the next Node back while bare.
+- Sounds: a snap per `link()` that loses a link (rock or a fallen Node; ≤ 1 / 0.25 s), a re-knit, the rise tell with
+  the sting, the break (replaces the cache chord). The Heart-bare tone is a music drone (`held`, the rumble's shape,
+  MUSIC_HEART), so Music / Mute apply. All under the sting; the tone at the rumble's ceiling (numbers in `09`).
+- Map: a filled hexagon + 3 satellite dots in TRIAD_HUE (the Spire's hollow violet hexagon and the bolide's outlined one
+  differ by shape). Legend: 24 kinds still fit (Large 320 ≤ 6 lines). Guide: a "Bosses" heading with the Triad row.
+- Rejected: stubs drawn exactly to the rock (invisible in tunnels); the Heart tone as a one-shot loop in audio.js (no
+  Music setting, no fade); a Bosses Guide card per boss (the spec names the Triad only; Q-076 owns teaching).
+
+## D-402 — Order after S-103c2: Audit 330, then S-103d at Build 331, then S-102d (refines D-399; Build 329)
+- `tests/docs.cjs` (D-235) lets the rotation slip one session only: the Audit due at 329 runs at 330 ("deferred from
+  329"), and it sweeps the new Triad / boss-banner code too. S-103d (the gate, M32 ✅ v1.25) follows at Build 331.
+- Rejected: S-103d before the Audit (a second slip fails docs.cjs, and D-399 waived the check by words only);
+  editing docs.cjs to allow it (weakening a check).
