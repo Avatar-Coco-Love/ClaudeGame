@@ -152,7 +152,8 @@ function knit(game, t, dt) {
 function revive(game, n) { game.audio.triadKnit(); Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S, open: false, ember: firstEmber(n.k) }); }
 
 /** Drift form: the Heart steps uphill on the core's flow field (away from it); Surge (S-103b): downhill (toward it), never
- *  into the core's own cell. Only into an open cell inside the leash and the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre. */
+ *  into the core's own cell. Only into an open cell inside the leash and the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre
+ *  (B-159: a blocked step rebuilds that field; unreachable, it rests at once). */
 function stepHeart(game, t) {
   let next = null;
   if (t.homing) {
@@ -165,7 +166,7 @@ function stepHeart(game, t) {
     next = surge(game) ? downhill(f, t.hx, t.hy) : uphill(f, t.hx, t.hy);
     if (next && fieldAt(f, next[0], next[1]) === 0) return; // one cell short of the core
   }
-  if (!next || !canStand(game, t, next[0], next[1])) return;
+  if (!next || !canStand(game, t, next[0], next[1])) { if (t.homing) t.homing = homeField(game, t); return; } // B-159: a way home walled since the reset (a woven / re-formed cell): a fresh field, or rest
   t.hx = next[0]; t.hy = next[1]; t.steps++;
 }
 const canStand = (game, t, x, y) => game.world.get(x, y) === T.EMPTY && Math.max(Math.abs(x - t.cx), Math.abs(y - t.cy)) <= TRIAD_LEASH && game.world.ring(x, y) === t.ring;
