@@ -21,6 +21,7 @@ import { clearTempers } from '../src/temper.js';
 import { clearKnots } from '../src/knot.js';
 import { clearSeams } from '../src/seam.js';
 import { clearBosses, bossAwake, platesLeft, PLATES } from '../src/boss.js';
+import { triadBrain } from './triadbot.mjs';
 
 /** S-23 guard helpers (one copy for surgebot, wakeprobe and tests/wake.cjs, audit 59): the live Glitch nearest the
  *  Spire core, the spot between the core and a target 3.2 cells out (clamped inside the interior), and the move toward it. */
@@ -98,16 +99,17 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   // S-32: a bolt in flight inside FIGHT_PX is a foe too (a player beams it). Spitters count only inside FIGHT_PX, like any
   // Glitch: aiming at one out of beam reach stalled the dig (stuck on a spire run).
   const foe = () => { let best = null, bd = FIGHT_PX;
-    for (const e of beamFoes(g)) { if (e.fade !== undefined) continue; // S-54: what the beam can hit (Glitches, bolts, a surfaced Burrower, motes)
+    for (const e of beamFoes(g)) { if (e.fade !== undefined || (e.triad === 'node' && !e.open)) continue; // S-103d: a linked Node takes 0 // S-54: what the beam can hit (Glitches, bolts, a surfaced Burrower, motes)
     const d = Math.hypot(e.x - g.player.x, e.y - g.player.y); if (d < bd) { bd = d; best = e; } } return best; };
   /** One frame toward the current goal. Returns 'arrived' | 'moving' | 'skip' (stuck twice, or no path). */
-  const drive = () => {
+  const drive = (aim = null) => { // S-103d: `aim` = what to beam while not digging (the triad route's pick)
     const p = g.player, here = cellOf(p.x, p.y);
     if (goalFn(here)) { tick({ x: p.x, y: p.y }); return 'arrived'; }
     if (!plan || t - planT >= REPLAN_S || !plan.path.includes(here)) { plan = search(g, here, goalFn); planT = t; if (!plan) return 'skip'; }
     const k = plan.path.indexOf(here), next = plan.path[Math.min(k + 1, plan.path.length - 1)];
     const target = { x: cx(next), y: cy(next) };
-    tick(target, w.get(next % W, (next / W) | 0) !== T.EMPTY ? target : null);
+    const dig = w.get(next % W, (next / W) | 0) !== T.EMPTY ? target : null;
+    tick(target, dig, dig ? null : aim);
     // Stuck: no movement, no broken cell and no beam damage for STUCK_S -> re-plan once, then skip the goal.
     if (Math.hypot(p.x - watch.x, p.y - watch.y) >= STUCK_PX || g.stats.mined !== watch.mined || (g.beam.target && g.beam.target.frac > 0)) {
       if (t - watch.t >= STUCK_S) watch = { x: p.x, y: p.y, t, mined: g.stats.mined };
@@ -117,8 +119,8 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     }
     return 'moving';
   };
-  const tick = (to, dig = null) => {
-    const p = g.player, e = foe(), m = Math.hypot(to.x - p.x, to.y - p.y);
+  const tick = (to, dig = null, aim = null) => { // S-103d: `aim` overrides the nearest-foe pick
+    const p = g.player, e = aim || foe(), m = Math.hypot(to.x - p.x, to.y - p.y);
     const move = m < 2 ? { x: 0, y: 0 } : { x: Math.max(-1, Math.min(1, (to.x - p.x) / m * 2)), y: Math.max(-1, Math.min(1, (to.y - p.y) / m * 2)) };
     const aimAt = e || dig || (m >= 2 ? to : { x: p.x + Math.cos(p.angle), y: p.y + Math.sin(p.angle) });
     g.update(dt, { move, fire: !!(e || dig), aim: { x: aimAt.x - p.x, y: aimAt.y - p.y } });
@@ -212,6 +214,10 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
       else if (drive() === 'skip') { skipped++; setGoal('', null); tick(g.player); }
     }
     Object.assign(out, { down: !!(B && B.down), toDown: B && B.down ? t / 60 : null, plates: B ? platesLeft(g, B) : 0 });
+  } else if (route === 'triad') { // S-103d (D-405): the Triad, a frame per call from triadbot.mjs; no retreat (the boss route's)
+    const step = triadBrain({ g, drive, tick, setGoal, cellOf, cx, cy, wall: WALL, skip: () => { skipped++; setGoal('', null); } });
+    while (g.triad && !g.triad.down && t < capT) { const t0 = t; step(); if (t === t0) tick(g.player); }
+    Object.assign(out, { down: !!(g.triad && g.triad.down), toDown: g.triad && g.triad.down ? t / 60 : null });
   } else if (route === 'hook') { // S-87d (gelrun): the caller's `brain(api)` picks each step with the driver's own parts
     const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell, end: () => (plan ? plan.end : -1) }; // S-88c: end = the skipped goal's cell
     while (t < capT) { if (retreat()) continue; const t0 = t; if (brain(api) === 'stop') break; if (t === t0) tick(g.player); }
