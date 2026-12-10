@@ -54,3 +54,4 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { browserChecks, measure };
+if (require.main === module) require('./serve.cjs').runStandalone({ browserChecks }); // audit 330 (D-403): alone, it runs what smoke runs

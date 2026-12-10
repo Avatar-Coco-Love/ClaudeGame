@@ -66,8 +66,4 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { nodeChecks, browserChecks };
-if (require.main === module) {
-  let fail = 0;
-  nodeChecks((name, ok, detail) => { if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  — ' + detail : ''}`); })
-    .then(() => process.exit(fail ? 1 : 0));
-}
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks }); // audit 330 (D-403): alone, it runs what smoke runs

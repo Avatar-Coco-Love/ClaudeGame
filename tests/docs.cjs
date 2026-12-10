@@ -49,6 +49,9 @@ function run() {
   const pasted = fs.readdirSync(path.join(ROOT, 'tests')).filter(f => f.endsWith('.cjs') && f !== 'serve.cjs')
     .filter(f => /http\.createServer\s*\(/.test(fs.readFileSync(path.join(ROOT, 'tests', f), 'utf8')));
   check('tests serve through tests/serve.cjs (no pasted http servers)', pasted.length === 0, pasted.join(', '));
+  const alone = fs.readdirSync(path.join(ROOT, 'tests')).filter(f => f.endsWith('.cjs') && f !== 'smoke.cjs')
+    .filter(f => { const src = fs.readFileSync(path.join(ROOT, 'tests', f), 'utf8'); return /function browserChecks\s*\(/.test(src) && !/runStandalone\s*\(/.test(src); });
+  check('audit 330 (D-403): every test file with browserChecks runs them alone through runStandalone (debt carried by audits 319, 324)', alone.length === 0, alone.join(', '));
 
   const inbox = fs.readdirSync(path.join(ROOT, 'docs/inbox')).filter(f => f !== 'README.md');
   check('inbox processed (only README left)', inbox.length === 0, inbox.join(', '));

@@ -84,3 +84,4 @@ async function toastChecks(browser, url, check, errors) {
 }
 
 module.exports = { browserChecks, toastChecks };
+if (require.main === module) require('./serve.cjs').runStandalone({ browserChecks: async (...a) => { await browserChecks(...a); await toastChecks(...a); } }); // audit 330 (D-403): alone, it runs what smoke runs
