@@ -30,7 +30,8 @@ export function bossRead(game) {
 
 const BOXES = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#mode-btn', '#mode-name', '#scan-btn', '#beacon-btn', '#echo-btn', '#call-btn', '#matrix-btn', '#hint'];
 const GAP = 8, MIN_W = 150, MAX_W = 300;
-let el = null, shownKey = '';
+let el = null, shownKey = '', placedAt = -1e9, placedFor = ''; // Audit 334: the last place() (ms) and its W × H
+export const PLACE_EVERY_MS = 250;
 
 /** Left / top / width for a banner `h` tall on a W × H screen, clear of `boxes` and the aim zone (hudzone.cjs: the
  *  lower-right quarter right of a ±90 px strip, and a disc round the core): the first band from the top (y = 12, then
@@ -59,11 +60,16 @@ export function updateBossBar(game, hide) {
   if (!el) return read;
   const on = !!read && !hide;
   if (!on) { if (shownKey) { el.classList.add('hidden'); shownKey = ''; } return read; }
-  if (shownKey !== read.name) {
+  const fresh = shownKey !== read.name;
+  if (fresh) {
     el.querySelector('b').textContent = read.name; el.style.setProperty('--c', read.rgb);
     el.classList.remove('hidden'); shownKey = read.name;
   }
   el.querySelector('span').style.width = (Math.max(0, Math.min(1, read.frac)) * 100).toFixed(1) + '%';
+  // Audit 334 (D-410): the 12 HUD boxes are measured on show, on a resize and every PLACE_EVERY_MS, not every frame
+  const now = performance.now(), size = innerWidth + 'x' + innerHeight;
+  if (!fresh && size === placedFor && now - placedAt < PLACE_EVERY_MS) return read;
+  placedAt = now; placedFor = size;
   const boxes = BOXES.map(s => document.querySelector(s)).filter(e => e && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; })
     .filter(b => b.r > b.l && b.b > b.t);
   const at = place(boxes, innerWidth, innerHeight, el.offsetHeight || 34);

@@ -111,14 +111,16 @@ async function browserChecks(browser, url, check, errors, shot) {
     const cdp = await ctx.newCDPSession(ph), L = { x: 80, y: 650, id: 1 }, R = { x: 310, y: 650, id: 2 };
     const lines = [], add = s => { if (s && lines[lines.length - 1] !== s) lines.push(s); };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [L, R] });
-    for (let i = 0; i < 300; i++) {
+    // B-161 (Audit 334): bounded by game time (40 s; the walk takes ~10 s), not 300 wall-clock steps, which ran out
+    // under a loaded smoke run's slow frames; the wall cap only guards against a stalled page
+    for (let i = 0; i < 3000; i++) {
       const s = await ph.evaluate(() => {
         const g = window.__lumen.game, v = g.tutorial.vein, far = v[v.length - 1], home = g.cargo.shard + g.bank.shard >= 8;
         const tx = home ? g.nexus.x : (far.x + 0.5) * 32, ty = home ? g.nexus.y : (far.y + 0.5) * 32, a = Math.atan2(ty - g.player.y, tx - g.player.x);
-        return { a, home, step: g.tutorial.step, hint: document.getElementById('hint').textContent };
+        return { a, home, step: g.tutorial.step, hint: document.getElementById('hint').textContent, t: g.stats.time };
       });
       add(s.hint);
-      if (s.step > 4) break;
+      if (s.step > 4 || s.t > 40) break;
       const m = { x: Math.cos(s.a) * 50, y: Math.sin(s.a) * 50 };
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...L, x: L.x + m.x, y: L.y + m.y }, s.home ? R : { ...R, x: R.x + m.x, y: R.y + m.y }] });
       await ph.waitForTimeout(100);
