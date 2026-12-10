@@ -69,7 +69,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     const sum = f => rows.reduce((a, r) => a + f(r), 0), why = Object.keys(rows[0].why).map(k => `${k} ${sum(r => r.why[k])}`).join(', ');
     console.log(`${BOSS} ${mode}: down ${rows.filter(r => r.down).length}/${seeds}, min to down med ${med(rows.map(r => r.minutes)).toFixed(2)} (sum ${sum(r => r.minutes).toFixed(2)}), ` +
       `deaths med ${med(rows.map(r => r.deaths))} (sum ${sum(r => r.deaths)}: ${why}), embers ${sum(r => r.embers)}, burns ${sum(r => r.burns)}, swarms ${sum(r => r.swarms)}, rims ${sum(r => r.rims)}, overheats ${sum(r => r.overheats)}, ` +
-      `kills ${sum(r => r.kills)}, placed ${rows.filter(r => r.placed).length}/${seeds}, stuck ${rows.filter(r => r.stuck > 0).length}, skipped ${sum(r => r.skipped)}`);
+      `kills ${sum(r => r.kills)}, placed ${rows.filter(r => r.placed).length}/${seeds}, stuck ${rows.filter(r => r.stuck > 0).length}, skipped ${sum(r => r.skipped)}` +
+      (TRIAD ? `; Node linked share med ${med(rows.map(r => r.linkShare.reduce((a, b) => a + b, 0) / 3)).toFixed(2)}, Heart steps med ${med(rows.map(r => r.steps))}, tether hits ${sum(r => r.hurts)}, shoves ${sum(r => r.shoves)}, Node embers ${sum(r => r.triEmbers)}` : ''));
   }
   if (res.drift && res.surge) {
     const tot = m => res[m].reduce((a, r) => a + r.minutes, 0), ratio = tot('surge') / tot('drift');
