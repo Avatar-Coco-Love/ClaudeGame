@@ -75,7 +75,7 @@ export class Music {
     if (!this.bossDrone) {
       if (!to) return;
       const g = ctx.createGain(), am = ctx.createGain(), f = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), depth = ctx.createGain(), oscs = [];
-      g.gain.setValueAtTime(0, ctx.currentTime); f.type = 'lowpass'; f.frequency.value = P.lowpassHz; f.Q.value = 0.5;
+      g.gain.value = 0; g.gain.setValueAtTime(0, ctx.currentTime); f.type = 'lowpass'; f.frequency.value = P.lowpassHz; f.Q.value = 0.5;
       am.gain.setValueAtTime(1 - P.depth / 2, ctx.currentTime); lfo.frequency.value = P.pulseHz; depth.gain.value = P.depth / 2;
       lfo.connect(depth); depth.connect(am.gain); f.connect(am); am.connect(g); g.connect(this.bus);
       for (const [type, mul, gain] of [['sine', 1, 1 - P.fifth], ['triangle', 1.5, P.fifth]]) {

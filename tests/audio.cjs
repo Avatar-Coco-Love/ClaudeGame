@@ -170,6 +170,16 @@ async function browserChecks(browser, url, check, errors) {
   const rum = { onDb: Math.max(...ruOn), quietOnDb: Math.min(...ruOn), peakDb: ru.peakDb, above2k: ru.above2k, tailDb: Math.max(...ruTail) };
   check('Burrower rumble: held ≤ -45 dBFS per 50 ms (the bed is ~-47 RMS) and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent 1 s after it leaves (S-53b)',
     rum.onDb <= -45 && rum.quietOnDb >= -60 && rum.peakDb <= -38 && rum.above2k < 1 && rum.tailDb < -80, JSON.stringify(rum));
+  // S-103c1 (D-400): the boss layer, a held low pulse while a boss is engaged, alone on the music bus at Music 50: off 0–4 s,
+  // on 4–9 s (Kiln key; Drift, then Surge at 6.5: the same layer), off at 9. Held: under the boss sting's peak, beating
+  // (a pulse, not a flat drone), low only; in by 1 s, silent 2 s after. Music 0 and Mute keep it silent.
+  const bossSt = (mode, boss) => ({ ring: 4, mode, wake: false, ending: false, rumble: 0, boss }), bossRun = [[0, bossSt('drift', null)], [4, bossSt('drift', 4)], [6.5, bossSt('surge', 4)], [9, bossSt('surge', null)]];
+  const bo = await pg.evaluate(renderMusic, [bossRun, 12, { only: 'boss' }]), bo0 = await pg.evaluate(renderMusic, [bossRun, 12, { only: 'boss', music: 0 }]);
+  const boOn = bo.win.slice(100, 180), boss = { offDb: Math.max(...bo.win.slice(40, 80)), inDb: Math.max(...bo.win.slice(90, 100)), onDb: Math.max(...boOn), troughDb: Math.min(...boOn),
+    peakDb: bo.peakDb, above2k: bo.above2k, tailDb: Math.max(...bo.win.slice(220)), music0Db: bo0.peakDb, stingDb: bs && bs.peakDb, drift: Math.max(...bo.win.slice(100, 130)), surge: Math.max(...bo.win.slice(140, 180)) };
+  check('S-103c1 boss music layer: off before, in within 1 s (≥ held − 4 dB), held ≤ -40 dBFS per 50 ms and below the boss sting\'s peak, a beat (≥ 6 dB trough), < 1 % > 2 kHz, the same in Drift and Surge, silent 2 s after; Music 0 silent',
+    boss.offDb < -80 && boss.inDb >= boss.onDb - 4 && boss.onDb <= -40 && boss.onDb >= -60 && boss.peakDb < boss.stingDb && boss.onDb - boss.troughDb >= 6
+      && Math.abs(boss.drift - boss.surge) <= 1.5 && boss.above2k < 1 && boss.tailDb < -80 && boss.music0Db < -80, JSON.stringify(boss));
   // A full hold (140 items, one every 35 ms as game.updateDeposit does). Old: loud 4.4 s. New: 0.35 s.
   const dep = await pg.evaluate(renderSfx, ['for (let i = 0; i < 140; i++) at(i * 0.035, () => a.deposit(i)); at(4.9, () => a.depositDone(2))', 6]);
   check('a 140-item deposit is not a 5 s beep chain: loud ≤ 1 s (B-017)', dep.loudS <= 1, JSON.stringify(dep));

@@ -92,4 +92,4 @@ export const TRIAD_RGB = '230, 200, 255', TRIAD_HUE = '#e6c8ff', TRIAD_LOOT = { 
 // outline (boss.js drawBossOutlines, over the darkness): a pale line BOSS_OUTLINE[ring] (the Kiln's orange is ΔE 21 to its
 // rock edge under tritanopia; colours.cjs) in a BOSS_RGB halo, breathing every BOSS_OUTLINE_S.
 export const TRIAD_ENGAGE_R = 20, BOSS_OUTLINE = { 3: '#78ffc8', 4: '#ffecc8' }, BOSS_OUTLINE_S = 2.4;
-export const MUSIC_BOSS = { gain: 0.1, octave: -1, fifth: 0.3, lowpassHz: 320, pulseHz: 1.25, depth: 0.7, inS: 0.8, outS: 1.6 };
+export const MUSIC_BOSS = { gain: 0.1, octave: 0, fifth: 0.3, lowpassHz: 320, pulseHz: 1.25, depth: 0.7, inS: 0.8, outS: 1.6 };

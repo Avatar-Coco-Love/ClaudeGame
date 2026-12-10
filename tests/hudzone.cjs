@@ -5,7 +5,7 @@
 // ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet; S-97b: landscape rows; S-97c: desktop column / fold. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
 const VPS = [[1280, 720, false], [1440, 900, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [1024, 600, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true], [393, 760, true]];
 const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
-const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint'];
+const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint', '#boss-bar']; // S-103c1: the boss banner (pinned on in setup)
 
 /** Where the aim thumb works and the core sits (w × h): the lower-right quarter right of a ±90 px centre strip, and a disc. */
 function aimZone(w, h) {
@@ -78,7 +78,7 @@ function judge(r, w, h, touch) {
     if (hit(r[shown[i]], r[shown[j]])) bad.push(`${shown[i]}×${shown[j]}`);
   for (const s of shown) { const q = r[s];
     if (q.l < 0 || q.t < 0 || q.r > w || q.b > h) bad.push(`${s} off screen`);
-    if (touch && s.startsWith('#') && s !== '#hint' && s !== '#minimap' && (q.r - q.l < 44 || q.b - q.t < 44)) bad.push(`${s} < 44 px`); }
+    if (touch && s.startsWith('#') && s !== '#hint' && s !== '#minimap' && s !== '#boss-bar' && (q.r - q.l < 44 || q.b - q.t < 44)) bad.push(`${s} < 44 px`); }
   return bad;
 }
 
@@ -88,7 +88,7 @@ async function setup(pg, touch) {
   await pg.reload(); await pg.waitForTimeout(300);
   await newWorld(pg, touch); await pg.waitForTimeout(200);
   await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.research, { scanner: true, wide: true, echo: true });
-    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40;
+    g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.bossPin = { name: 'The Crucible', frac: 0.6, rgb: '255, 120, 40', ring: 4 }; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40;
     Object.assign(g.bank, innerHeight > innerWidth ? { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 } : { shard: 8888, prism: 8888, lumen: 8888 }); });
   // B-149: touch.cjs's 4-digit bank (an empty card hid its width; ♪ ≡ lay on it at 375 / 390 portrait)
   await pg.waitForTimeout(400);
@@ -105,7 +105,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
     await pg.goto(url); await pg.waitForTimeout(300); await setup(pg, touch);
-    const r = await measure(pg), missing = ['#matrix-btn', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
+    const r = await measure(pg), missing = ['#matrix-btn', '#boss-bar', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
     const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(!touch ? desk(r, h) : h <= 480 || (h <= 640 && w > 480) ? rows(r) : order(r, w, h))];
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
@@ -130,7 +130,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   }
   check('D-235 / D-238 / S-97a ⟂ names the new mode on a touch switch: left of it on no HUD box (toast only in landscape / ≤ 640 tall), gone ~1 s later',
     names.length === 0, names.join(' | '));
-  check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet; S-97a: ♪ over ≡ left of the map, actions ⟂ ◎ ✦ ◇ ❖ in a column (or folded rows); S-97b landscape / 1024×600: ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡; S-97c desktop: ♪ ≡ left of the map, named column (or rows below 840 tall)',
+  check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet; S-97a: ♪ over ≡ left of the map, actions ⟂ ◎ ✦ ◇ ❖ in a column (or folded rows); S-97b landscape / 1024×600: ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡; S-97c desktop: ♪ ≡ left of the map, named column (or rows below 840 tall); S-103c1: the boss banner shown on none of them',
     out.length === 0, out.join(' | ') || JSON.stringify(seen));
 }
 

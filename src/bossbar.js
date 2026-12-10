@@ -32,19 +32,22 @@ const BOXES = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#mode-btn', '
 const GAP = 8, MIN_W = 150, MAX_W = 300;
 let el = null, shownKey = '';
 
-/** Left / top / width for a w × h banner: the first band from the top (y = 12, then under each box) whose widest free
- *  span is ≥ MIN_W, centred on the screen when it fits there, else in that span. Null if none above 40 % of the height. */
+/** Left / top / width for a banner `h` tall on a W × H screen, clear of `boxes` and the aim zone (hudzone.cjs: the
+ *  lower-right quarter right of a ±90 px strip, and a disc round the core): the first band from the top (y = 12, then
+ *  under each box, ending above 60 % of the height) whose widest free span is ≥ MIN_W; else (the 320 × 568 phone) the first
+ *  from the bottom. Centred on the screen when it fits there, else in that span. Null if there is no room at all. */
 export function place(boxes, W, H, h) {
-  const tops = [12, ...boxes.map(b => b.b + GAP)].sort((a, b) => a - b);
-  for (const top of tops) {
-    if (top + h > H * 0.4) break;
-    const cut = boxes.filter(b => b.t < top + h + GAP && b.b > top - GAP).map(b => [b.l - GAP, b.r + GAP]).sort((a, b) => a[0] - b[0]);
+  const R = Math.min(W, H) * 0.15, all = [...boxes, { l: W / 2 + 90, t: H / 2, r: W, b: H }, { l: W / 2 - R, t: H / 2 - R, r: W / 2 + R, b: H / 2 + R }];
+  const fit = top => {
+    const cut = all.filter(b => b.t < top + h + GAP && b.b > top - GAP).map(b => [b.l - GAP, b.r + GAP]).sort((a, b) => a[0] - b[0]);
     let x = GAP, span = null;
     for (const [l, r] of [...cut, [W - GAP, W]]) { if (l - x >= MIN_W && (!span || l - x > span[1] - span[0])) span = [x, l]; x = Math.max(x, r); }
-    if (!span) continue;
+    if (!span) return null;
     const width = Math.min(MAX_W, span[1] - span[0]), mid = W / 2 - width / 2;
     return { left: Math.round(mid >= span[0] && mid + width <= span[1] ? mid : span[0] + (span[1] - span[0] - width) / 2), top: Math.round(top), width: Math.floor(width) };
-  }
+  };
+  for (const top of [12, ...boxes.map(b => b.b + GAP)].sort((a, b) => a - b)) { if (top + h > H * 0.6) break; const at = fit(top); if (at) return at; }
+  for (const bot of [H - 12, ...boxes.map(b => b.t - GAP)].sort((a, b) => b - a)) { if (bot - h < H / 2) break; const at = fit(bot - h); if (at) return at; }
   return null;
 }
 
@@ -64,7 +67,7 @@ export function updateBossBar(game, hide) {
   const boxes = BOXES.map(s => document.querySelector(s)).filter(e => e && e.getClientRects().length).map(e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; })
     .filter(b => b.r > b.l && b.b > b.t);
   const at = place(boxes, innerWidth, innerHeight, el.offsetHeight || 34);
-  el.style.visibility = at ? '' : 'hidden';
+  el.classList.toggle('hidden', !at);
   if (at) { el.style.left = at.left + 'px'; el.style.top = at.top + 'px'; el.style.width = at.width + 'px'; }
   return read;
 }
