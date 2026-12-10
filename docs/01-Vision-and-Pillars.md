@@ -61,6 +61,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   Cycle card shows each leaning's best, so a pick has a reason that is not power (D-062).
 - **M31 (D-383): the Seam.** A short bent line of grain rock that pays once when cut end to end along its grain; a
   break out of grain snaps it. One rule for any carver in both modes: the path you carve is the key.
+- **M33 (D-406): the Tutorial.** A skippable title-menu run in a small fenced arena from a fresh seed, the same six
+  lessons in order (move, mine, shards, bank, upgrade, Surge), never saved, so the core loop is learnt by playing it.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
