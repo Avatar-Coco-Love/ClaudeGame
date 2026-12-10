@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.268 — 2026-12-10
+- The Triad now fights back in Surge: its Heart chases you, a linked tether that sweeps over you hurts (it flashes as it
+  re-arms), and a Node you open fires embers at you until you cut it. Drift keeps the fleeing form.
+
 ## v1.24.267 — 2026-12-09
 - A third boss rises: once the Gyre and the Crucible are both down, the Triad wakes under the Crucible's lair. Its three
   Nodes are shielded while linked; rock between two Nodes cuts their link. Herd it into a tunnel, break all three Nodes,
