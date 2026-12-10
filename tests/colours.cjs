@@ -129,7 +129,11 @@ function groups() {
   const trM = src2.match(/TRIAD_HUE = '(#[0-9a-f]{6})'/), triad = trM && { id: 'triad', c: trM[1], shape: 'plain' };
   if (triad) for (const o of [...kiln, temper, bolide].filter(Boolean)) pairs.push([triad, { ...o, shape: 'plain' }]);
   if (triad && calx) pairs.push([{ ...triad, shape: 'hexline' }, calx]); // ΔE 13 under tritanopia: the Heart's hexagon and Node triangles vs the ⬟ pickup
-  return { pairs, shapes, counts: { triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-103c1 (D-400): each boss's outline line (BOSS_OUTLINE) vs its own ring's rock / dense fills and edges by colour alone
+  // (the Crucible's orange BOSS_RGB is ΔE 21 to the Kiln rock edge under tritanopia, so its line is a pale ember).
+  const olM = src2.match(/BOSS_OUTLINE = \{ 3: '(#[0-9a-f]{6})', 4: '(#[0-9a-f]{6})' \}/), outl = [];
+  if (olM) for (const [ring, c] of [['Shoal', olM[1]], ['Kiln', olM[2]]]) for (const o of [...walls, ...ground].filter(o => o.id.startsWith(ring))) { pairs.push([{ id: ring + ' boss outline', c, shape: 'plain' }, { ...o, shape: 'plain' }]); outl.push(o.id); }
+  return { pairs, shapes, counts: { outline: outl.length, triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -146,6 +150,7 @@ function run() {
   out.push({ name: 'colours: read the knot (S-99b1) and the 8 Veil / Deep fills / edges, chord, bolide, temper and 5 ores it must read apart from', ok: counts.knot === 16, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seam (S-102a) and the 8 Veil / Deep fills / edges, knot, chord, bolide, temper and 5 ores it must read apart from', ok: counts.seam === 17, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the Triad (S-103a) and the 4 Kiln fills / edges, Calx, temper and the bolide it must read apart from', ok: counts.triad === 7, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the Gyre / Crucible outlines (S-103c1) and the 4 Shoal + 4 Kiln fills / edges they must read apart from', ok: counts.outline === 8, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',

@@ -14,6 +14,7 @@ import { CELL, T, VAULT_HALF, VENT_PERIOD_S, VENT_HEAT, HURT_KNOCKBACK, VENT_HEA
   BOSS_FLARE_R, BOSS_LOOT, BOSS_KEY_RGB, BOSS_NAMES, BOSS_ORE, PLAYER_R, SPAWN_OFFSET, BEACON_COST, RELAY_COST, HEATSINK_COST,
   WARD_COST, GEODE_COST, DECOY_STOCK, BOSS_WAKE_R, BOSS_SURGE_FLARE_S, BOSS_FLARE_DMG, BOSS_EMBER_S, BOSS_EMBER_R, BOSS_EMBER_OUT, BOLT_SPEED, BOLT_R, BOLT_HP,
   BOLT_LIFE_S, GYRE_RING, GYRE_STEP_S, GYRE_SWARM_S, BOSS_WAKES, BOSS_RGB, BOSS_CHART_ALPHA } from './config.js';
+import { BOSS_OUTLINE, BOSS_OUTLINE_S } from './config-2.js';
 import { stepGyre, surgeGyre, gyreKeyBroke, drawGyre } from './gyre.js';
 import { World, seededStream, insideBorder } from './world.js';
 import { SPIRE_HALF } from './spire.js';
@@ -246,6 +247,26 @@ export function drawBosses(r, ctx, left, top, vw, vh) {
     ctx.restore();
     r.bossDrawn++;
   }
+}
+
+/** S-103c1 (D-396, D-400): over the darkness, each seen live boss in view gets an edge no terrain cell has: a breathing
+ *  rounded frame round its 3 × 3 body, a pale BOSS_OUTLINE line in a BOSS_RGB halo (stacked strokes, no blur: D-160). */
+export function drawBossOutlines(r, ctx, left, top, vw, vh) {
+  const g = r.game, bs = g.bosses, w = g.world;
+  r.bossOutlined = 0;
+  if (!bs || !bs.list.length || g.endSeq) return;
+  const breath = g.settings && g.settings.reducedMotion ? 1 : 0.5 + 0.5 * Math.sin(r.time * Math.PI * 2 / BOSS_OUTLINE_S);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineJoin = 'round';
+  for (const B of bs.list) {
+    const x0 = (B.x - 1) * CELL - 4, y0 = (B.y - 1) * CELL - 4, S = 3 * CELL + 8;
+    if (B.down || x0 > left + vw || y0 > top + vh || x0 + S < left || y0 + S < top || !w.explored[B.y * w.w + B.x]) continue;
+    const path = () => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, S, S, 8) : ctx.rect(x0, y0, S, S); };
+    ctx.strokeStyle = `rgb(${BOSS_RGB[B.ring]})`;
+    for (const [lw, a] of [[10, 0.1], [5, 0.22]]) { ctx.lineWidth = lw; ctx.globalAlpha = a * (0.6 + 0.4 * breath); path(); ctx.stroke(); }
+    ctx.strokeStyle = BOSS_OUTLINE[B.ring]; ctx.lineWidth = 2; ctx.globalAlpha = 0.6 + 0.4 * breath; path(); ctx.stroke();
+    r.bossOutlined++;
+  }
+  ctx.restore();
 }
 
 /** Minimap: a hollow octagon in the boss's colour at a seen lair, filled once the boss is down. S-62: the Chart's level 2

@@ -5,7 +5,7 @@ import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
 import { createHudCard } from './hudcard.js';
-import { burrowerRumble } from './burrower.js';
+import { burrowerRumble } from './burrower.js'; import { updateBossBar } from './bossbar.js';
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
 import { unlockedModes } from './beam.js';
@@ -556,7 +556,8 @@ function frame(now) {
     if (!paused && !game.endSeq && !endingOpen && !mapView.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
   }
   // S-44: the music bed follows the world (silent on the title and under the Ending sequence / card).
-  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game) } : null);
+  const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open); // S-103c1: banner + boss music, one rule
+  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null } : null);
   tickToast(dt);
   requestAnimationFrame(frame);
 }

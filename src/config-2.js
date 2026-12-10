@@ -85,3 +85,11 @@ export const TRIAD_HEAT = 0.15, TRIAD_TETHER_CD_S = 1.5, TRIAD_NODE_R = 9, TRIAD
 // TRIAD_TETHER_TELL_S); an unlinked Node fires an ember every TRIAD_EMBER_S (first shots TRIAD_EMBER_STAGGER s apart).
 export const TRIAD_SURGE_STEP = 0.85, TRIAD_TETHER_DMG = 10, TRIAD_TETHER_TELL_S = 0.4, TRIAD_EMBER_S = 3, TRIAD_EMBER_STAGGER = 1;
 export const TRIAD_RGB = '230, 200, 255', TRIAD_HUE = '#e6c8ff', TRIAD_LOOT = { shard: 120, prism: 40, calx: 24 };
+// S-103c1 (D-396, D-400): every boss reads as a boss. Engaged = a live Crucible / Gyre within BOSS_WAKE_R cells of the
+// core (both modes), or the risen Triad within TRIAD_ENGAGE_R cells of its Heart (2 × BOSS_WAKE_R, its reset reach): the banner (bossbar.js) shows its
+// name and one health bar, and the music plays MUSIC_BOSS: a low pulse in the boss ring's key (root × 2^octave, sine +
+// a triangle fifth, lowpassed, its level beating at pulseHz), in over inS, out over outS, under the boss sting. The body
+// outline (boss.js drawBossOutlines, over the darkness): a pale line BOSS_OUTLINE[ring] (the Kiln's orange is ΔE 21 to its
+// rock edge under tritanopia; colours.cjs) in a BOSS_RGB halo, breathing every BOSS_OUTLINE_S.
+export const TRIAD_ENGAGE_R = 20, BOSS_OUTLINE = { 3: '#78ffc8', 4: '#ffecc8' }, BOSS_OUTLINE_S = 2.4;
+export const MUSIC_BOSS = { gain: 0.1, octave: 0, fifth: 0.3, lowpassHz: 320, pulseHz: 1.25, depth: 0.7, inS: 0.8, outS: 1.6 };

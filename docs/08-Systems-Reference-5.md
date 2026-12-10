@@ -24,3 +24,5 @@ system's line, or a later addition to a part-4 line, goes here.
   S-102c (D-390): `tools/seamrun.mjs` gate (smoke) set SEAM_PAY 5◆+4▲ / 7◆+6▲ (pay ÷ mine 1.17 / 1.01, Surge ÷ Drift 0.93).
 - The Triad (S-103a, `triad.js`, D-393 / D-395): rises at the Crucible's lair once both bosses are down; Heart steps open
   cells (Drift: away), 3 Nodes shielded while linked (rock on a tether cuts it), re-knit 4 s, bare Heart, loot once. Save 43 `triad`. `triad.cjs`.
+- Boss read (S-103c1, `bossbar.js`, D-400): engaged = live Crucible / Gyre within BOSS_WAKE_R, risen Triad within TRIAD_ENGAGE_R;
+  banner (name + one hp bar) placed clear of the HUD, MUSIC_BOSS layer, BOSS_OUTLINE frame over the dark. `bossbar.cjs`.

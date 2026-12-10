@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.269 — 2026-12-10
+- Bosses now look and sound like bosses. Near the Gyre, the Crucible or the risen Triad, its name and a health bar
+  appear at the top of the screen (on phones, beside the map, clear of the buttons), a low pulse joins the music
+  (Music volume and Mute apply), and the Gyre's and Crucible's bodies get a breathing bright frame no rock has.
+
 ## v1.24.268 — 2026-12-10
 - The Triad now fights back in Surge: its Heart chases you, a linked tether that sweeps over you hurts (it flashes as it
   re-arms), and a Node you open fires embers at you until you cut it. Drift keeps the fleeing form.

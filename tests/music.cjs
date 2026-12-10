@@ -13,8 +13,8 @@ async function renderMusic([states, secs, { music = 50, volume = 70, seed = 4242
   let now = 0; Object.defineProperty(ctx, 'currentTime', { get: () => now });
   const m = new Music(a); m.setSeed(seed); m.setLevel(music / 100);
   const C = await import('/src/config.js'), padGain = C.MUSIC_PAD.gain, bellGain = C.MUSIC_BELL.gain, pulseGain = C.MUSIC_PULSE.gain;
-  if (only === 'layer' || only === 'rumble') C.MUSIC_PAD.gain = 0; // measure a mode layer alone (restored below)
-  if (only === 'rumble') C.MUSIC_BELL.gain = C.MUSIC_PULSE.gain = 0; // S-53b: the Burrower rumble alone
+  if (only === 'layer' || only === 'rumble' || only === 'boss') C.MUSIC_PAD.gain = 0; // measure a mode layer alone (restored below)
+  if (only === 'rumble' || only === 'boss') C.MUSIC_BELL.gain = C.MUSIC_PULSE.gain = 0; // S-53b: the Burrower rumble alone (S-103c1: the boss layer)
   let maxVoices = 0, built = 0;
   const orig = ctx.createOscillator.bind(ctx); ctx.createOscillator = () => { built++; return orig(); };
   const stateAt = t => { let s = null; for (const [from, st] of states) if (t >= from) s = st; return s; };

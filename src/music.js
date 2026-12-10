@@ -7,6 +7,7 @@ import {
   RING_PITCH_STEP, MUSIC_RING_MAX, MUSIC_GAIN, MUSIC_ROOT_HZ, MUSIC_SCALES, MUSIC_PROGRESSIONS, MUSIC_CHORD_S, MUSIC_ATTACK_S,
   MUSIC_RELEASE_S, MUSIC_PAD, MUSIC_BELL, MUSIC_PULSE, MUSIC_RUMBLE, MUSIC_XFADE_S, MUSIC_END_FADE_S, MUSIC_LOOKAHEAD_S,
 } from './config.js';
+import { MUSIC_BOSS } from './config-2.js';
 
 const LOG_MAX = 64;
 
@@ -67,7 +68,33 @@ export class Music {
     if (Math.abs(to - this.drone.to) > 0.005) { this.drone.to = to; this.ramp(this.drone.g.gain, to, MUSIC_RUMBLE.rampS); }
   }
 
-  // state = { ring, mode, wake, ending, rumble } or null (title screen): null / ending / Music 0 / muted fade to silence.
+  // S-103c1 (D-400): the boss layer, a held low pulse in the boss ring's key while one is engaged (`ring` its ring, null
+  // none): built on first use and kept, like the rumble; in over MUSIC_BOSS.inS, out over outS; a new ring glides its pitch.
+  boss(ring) {
+    const ctx = this.audio.ctx, P = MUSIC_BOSS, on = ring !== null && ring !== undefined, to = on ? P.gain : 0;
+    if (!this.bossDrone) {
+      if (!to) return;
+      const g = ctx.createGain(), am = ctx.createGain(), f = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), depth = ctx.createGain(), oscs = [];
+      g.gain.value = 0; g.gain.setValueAtTime(0, ctx.currentTime); f.type = 'lowpass'; f.frequency.value = P.lowpassHz; f.Q.value = 0.5;
+      am.gain.setValueAtTime(1 - P.depth / 2, ctx.currentTime); lfo.frequency.value = P.pulseHz; depth.gain.value = P.depth / 2;
+      lfo.connect(depth); depth.connect(am.gain); f.connect(am); am.connect(g); g.connect(this.bus);
+      for (const [type, mul, gain] of [['sine', 1, 1 - P.fifth], ['triangle', 1.5, P.fifth]]) {
+        const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; og.gain.value = gain;
+        o.connect(og); og.connect(f); o.start(); oscs.push([o, mul]);
+      }
+      lfo.start();
+      this.bossDrone = { g, oscs, to: 0, ring: -1 };
+    }
+    const D = this.bossDrone;
+    if (on && ring !== D.ring) {
+      const hz = MUSIC_ROOT_HZ * Math.pow(2, P.octave - RING_PITCH_STEP * Math.min(MUSIC_RING_MAX, ring) / 12);
+      for (const [o, mul] of D.oscs) { if (D.ring < 0) o.frequency.setValueAtTime(hz * mul, ctx.currentTime); else o.frequency.setTargetAtTime(hz * mul, ctx.currentTime, 0.3); }
+      D.ring = ring;
+    }
+    if (to !== D.to) { D.to = to; this.ramp(D.g.gain, to, on ? P.inS : P.outS); }
+  }
+
+  // state = { ring, mode, wake, ending, rumble, boss } or null (title screen): null / ending / Music 0 / muted fade to silence.
   update(dt, state) {
     const a = this.audio, ctx = a.ctx;
     if (!ctx || !a.master) return;
@@ -86,6 +113,7 @@ export class Music {
       if (!this.chord || now >= this.chord.t + this.chord.len) { this.nextChord = now; this.nextBell = now + this.between(MUSIC_BELL.gapS); this.nextPulse = now; }
     }
     this.rumble(state.rumble || 0);
+    this.boss(state.boss);
     const want = state.wake || state.mode === 'surge' ? 'pulse' : 'bell';
     if (state.wake !== this.wake && this.layer) this.setLayer(want, now); // a Wake starts/ends now, not at the next chord
     this.wake = !!state.wake; this.ring = Math.max(0, Math.min(MUSIC_RING_MAX, state.ring | 0)); this.want = want;
