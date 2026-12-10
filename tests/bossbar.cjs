@@ -72,6 +72,14 @@ async function browserChecks(browser, url, check, errors, shot) {
       inScreen: b.left >= 0 && b.right <= innerWidth && b.top >= 0, top: Math.round(b.top), outlined: window.__lumen.renderer.bossOutlined }; });
   await go(3); await pg.waitForTimeout(500); const drift = await read();
   if (shot) await pg.screenshot({ path: shot });
+  // Audit 334 (D-410): the HUD boxes are measured ≤ every 0.25 s while shown (not 12 a frame), and again on a resize
+  const meas = await pg.evaluate(() => new Promise(res => { const P = Element.prototype, o = P.getBoundingClientRect; let n = 0, f = 0;
+    P.getBoundingClientRect = function () { n++; return o.call(this); };
+    const tick = () => { f++; if (f < 60) requestAnimationFrame(tick); else { P.getBoundingClientRect = o; res({ n, f }); } }; requestAnimationFrame(tick); }));
+  await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(100); const turned = await read();
+  await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(100);
+  check('Audit 334 banner: HUD boxes measured ≤ 5 times in 60 frames (was every frame), re-placed at once on a turn to 844 × 390',
+    meas.n <= 5 * 12 && turned.shown && turned.on === 0 && turned.inScreen, JSON.stringify({ meas, turned }));
   await pg.evaluate(() => { window.__lumen.game.mode = 'surge'; }); await pg.waitForTimeout(300); const surge = await read();
   await pg.keyboard.press('n'); await pg.waitForTimeout(300); const map = await read();
   await pg.keyboard.press('n'); await pg.waitForTimeout(300);

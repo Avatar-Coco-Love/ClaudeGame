@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.25.275 — 2026-12-10
+- A check-up pass: the boss banner now finds its place on screen a few times a second instead of every frame, so a
+  boss fight costs a little less on slow phones. It still moves at once when you turn the phone. No other change in play.
+
 ## v1.25.274 — 2026-12-10
 - New: a Tutorial button on the title, beside Settings and Guide. It opens a small practice cave (new each time,
   walled in) and teaches the first four steps one line at a time: move, mine, gather 8 Shards, bring them home to

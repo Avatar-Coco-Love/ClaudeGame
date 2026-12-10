@@ -47,3 +47,11 @@ alternatives). D-406 on.
   HUD key carries the step, so a lesson change redraws the hint.
 - Rejected: lesson 3 on cargo only (a soft lock above); a hand-placed vein (one fixed layout reads as a level, D-407);
   a 1-cell ring (diagonal leak risk); a `game.js` guard for weather / rifts (each roll site returns on `game.tutorial`).
+
+## D-410 — The boss banner is placed on show, on a resize and every 0.25 s (Audit 334)
+- `updateBossBar` measured 12 HUD boxes every frame (Audit 330 debt: 0.28 ms at 4× CPU). Now `place()` runs when the
+  banner first shows, when the window size changes, and at most every `PLACE_EVERY_MS` (250) otherwise; the bar width
+  still follows health each frame. `bossbar.cjs`: ≤ 5 measures in 60 frames (old code: 320 rect reads vs 40), re-placed
+  at once on a turn to 844 × 390.
+- Rejected: a ResizeObserver on all 12 boxes (more code, misses hint text that reflows without a box resize); placing
+  only on resize (the hint and action column change while the banner is up, so it could sit on a box for the fight).

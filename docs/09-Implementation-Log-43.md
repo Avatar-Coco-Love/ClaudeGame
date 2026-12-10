@@ -15,3 +15,17 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
   320 Large title row on one line. Fails on old code: no `tutorial.js` / `#tutorial-btn`.
 - Observed (screenshot 390 × 844): the vein sits just below the chamber in the Nexus light, the line at the bottom.
   Found while building: lesson 3 on cargo alone could soft-lock after an early trip home → carried + banked (D-409).
+
+## Session 334 — Audit: tutorial sweep, banner placement throttled, 09 archive (v1.25.275, D-410)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `tutorial.js`, its main.js wiring (start,
+  persist, hint key, the step + toast), `tutorial.cjs` (in smoke, runStandalone). No bug found. Checked: every bank ≥ 8
+  ends lessons 3 + 4 in the same frame (tutorialStep runs after update, before a Matrix buy can spend it), so no
+  spend-then-stuck; pickups never expire, so 8 vein cells always give ≥ 8 ◆; no other localStorage write in a run.
+- Debt carried by audit 330 fixed first (D-144): the banner measured 12 HUD boxes a frame → on show / resize / 0.25 s
+  (D-410). New `bossbar.cjs` check fails on old code (320 rect reads in 60 frames; now 40).
+- **B-161** (test only): the first full smoke failed `tutorial.cjs`'s touch walk (1154 / 1155; the run took 1673 s, so
+  300 × 100 ms wall steps ran out on the trip home); passes alone. The walk is now bounded by game time (40 s) with a
+  3000-step wall guard; same goal, no check weakened.
+- D-403…409 spot-checked against the code: match. `09` sessions 324–329 → `archive/2026-12-10-09-sessions-324-329.md`.
+- Workflow review (D-138): too much: none seen; the S-104a PR was tight (4 main.js lines). Too little: a gate for the
+  tutorial's own reach (walk it to Done on many seeds) waits for S-104b's lessons 5–6; no change (no D-xxx).
