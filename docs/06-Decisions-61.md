@@ -22,3 +22,13 @@ alternatives). D-398 on.
 - Design 327's play-test was done inside this Build (Drift form at 390 × 844, one shot viewed, `09`).
 - Rejected: keep the rotation (a Design between b and c1 would only re-read specs already refined by the owner's
   feedback, D-396); skip the Audit after M32 (four builds in a row add debt the Audit must catch).
+
+## D-400 — The boss read: one "engaged" rule, a banner placed by the HUD's free room, a beating music layer (Build 328)
+- Engaged (banner + music, both modes alike): a live Crucible / Gyre within BOSS_WAKE_R cells, or the risen Triad within
+  TRIAD_ENGAGE_R (20) cells of its Heart. One bar: plates + core by hp (8 × 16 + 40), Nodes + Heart by hp (3 × 12 + 90).
+- Banner (`bossbar.js`): top centre where free, else the first band down clear of every HUD box and the aim zone (390 ×
+  844: beside / under the bank card; 320 × 568: low left, the only room). `hudzone.cjs` checks it in all 15 viewports.
+- Music: a held pulse in the boss ring's key (root + a fifth, beating 1.25 Hz), in 0.8 s, out 1.6 s, held -46 dBFS (the
+  rumble's level, 10 dB under the sting). Outline: a pale line in a BOSS_RGB halo (Kiln orange vs its rock edge ΔE 21).
+- Rejected: fixed CSS per layout (15 viewports, Large text, card heights vary); a banner in the card; the boss's orange
+  as the outline line (fails colours.cjs); a sub-bass octave (46 Hz is silent on phones); Triad-only reads (D-396).
