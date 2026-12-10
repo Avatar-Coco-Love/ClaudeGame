@@ -3,7 +3,9 @@
 // over 600 steps on 8 seeds; a tether with one rock cell on its line is severed, an all-open one linked; a linked Node takes
 // 0 (also through the beam's hp path), an unlinked one dies at 12; re-knit at 4 s only while the other two link; all three
 // down bares the Heart (damage, faster steps, one Node back per 7 s); a Drift tether shoves + heats, no damage; loot once;
-// the save upgrade + the down flag; a mode switch keeps the fight. Browser: drawn live; page hidden mid-fight resumes.
+// the save upgrade + the down flag; a mode switch keeps the fight. S-103b Surge: the Heart steps toward the core and stops a
+// cell short; a linked tether over the core hits 10 once per 1.5 s, a severed one never; an unlinked Node fires an ember at
+// 3 s in sight (first shots staggered), none with rock between, none in Drift. Browser: drawn live; page hidden resumes.
 // Usage: node tests/triad.cjs [--browser] (TRIAD_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -14,13 +16,14 @@ async function nodeChecks(check) {
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { CELL, T, BOSS_WAKE_R } = await import('../src/config.js');
   const C2 = await import('../src/config-2.js');
+  const { TRIAD_TETHER_DMG, TRIAD_TETHER_CD_S, TRIAD_EMBER_S, TRIAD_EMBER_STAGGER } = C2;
   const { TRIAD_RISE_S, TRIAD_LEASH, TRIAD_NODE_HP, TRIAD_KNIT_S, TRIAD_KNIT_LONG_S, TRIAD_STEP_S, TRIAD_BARE_MUL, TRIAD_HEAT, TRIAD_HEART_HP, TRIAD_LOOT } = C2;
   const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const downAll = g => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: true })), false); g.triad = makeTriad(g); return g.triad; };
   const at = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.player.vx = g.player.vy = 0; };
   const run = (g, s, dt = 1 / 60) => { for (let t = 0; t < s - 1e-9; t += dt) { if (g.triad && g.triad.freeze) g.triad.ang = 0; updateTriad(g, dt); } };
   /** A live Triad in its open lair, the core 3 cells west of the centre, spin frozen (ang 0) unless asked. */
-  const live = (seed = 4242) => { const g = make(seed), t = downAll(g); at(g, t.cx - 3, t.cy); run(g, TRIAD_RISE_S + 0.05); t.freeze = true; return { g, t }; };
+  const live = (seed = 4242, mode = 'drift') => { const g = make(seed, mode), t = downAll(g); at(g, t.cx - 3, t.cy); run(g, TRIAD_RISE_S + 0.05); t.freeze = true; return { g, t }; };
 
   { // where and when
     const g160 = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160 });
@@ -88,6 +91,42 @@ async function nodeChecks(check) {
     g.mode = 'surge'; updateTriad(g, 1 / 60); const kept = t.state === 'live' && N.every(n => n.alive) && t.heart.held === TRIAD_HEART_HP;
     check('S-103a Triad Drift tether: a linked tether over the core shoves it and adds 0.15 heat, once per cooldown, no damage; a mode switch keeps the fight',
       v1 > 100 && Math.abs(h1 - TRIAD_HEAT) < 1e-9 && again === 1 && p.integrity === hull && kept, JSON.stringify({ v1, h1, again, hull, now: p.integrity, kept }));
+  }
+  { // S-103b Surge: chase, one cell short; Drift flees (unchanged)
+    const { g, t } = live(4242, 'surge'); g.god = true; at(g, t.cx - 4, t.cy); const w = g.world, core = [t.cx - 4, t.cy];
+    let onCore = 0; for (let s = 0; s < 12; s++) { t.stepT = 0; run(g, 1 / 60); if (t.hx === core[0] && t.hy === core[1]) onCore++; }
+    const gap = Math.max(Math.abs(t.hx - core[0]), Math.abs(t.hy - core[1])), surgeSteps = t.steps;
+    const d0 = live(4242); at(d0.g, d0.t.cx - 4, d0.t.cy); for (let s = 0; s < 6; s++) { d0.t.stepT = 0; run(d0.g, 1 / 60); }
+    const fled = Math.max(Math.abs(d0.t.hx - core[0]), Math.abs(d0.t.hy - core[1]));
+    check('S-103b Triad Surge: the Heart steps toward the core and stops one cell short (never on its cell); in Drift it still steps away',
+      w.get(core[0], core[1]) === T.EMPTY && gap === 1 && onCore === 0 && surgeSteps >= 3 && fled > 4, JSON.stringify({ gap, onCore, surgeSteps, fled }));
+  }
+  { // S-103b Surge tethers: a linked one over the core hits 10 once per 1.5 s; a severed one never
+    const hits = cut => {
+      const { g, t } = live(99, 'surge'), N = t.nodes, p = g.player, w = g.world; t.stepT = 1e9; run(g, 1 / 60);
+      if (cut) { const qx = Math.floor((N[0].x * 3 + N[1].x) / 4 / CELL), qy = Math.floor((N[0].y * 3 + N[1].y) / 4 / CELL); w.cells[qy * w.w + qx] = T.ROCK; }
+      const hull = p.integrity, times = []; let n = 0, kick = 0;
+      for (let k = 0; k < 200; k++) { p.x = (N[0].x + N[1].x) / 2; p.y = (N[0].y + N[1].y) / 2; p.vx = p.vy = 0; p.invuln = Math.max(0, p.invuln - 1 / 60); t.ang = 0; updateTriad(g, 1 / 60); if (t.hurts > n) { n = t.hurts; times.push(k); kick = Math.hypot(p.vx, p.vy); } }
+      return { hurts: t.hurts, lost: hull - p.integrity, times, linked: t.links[0], kick };
+    };
+    const a = hits(false), b = hits(true), gapF = a.times.length > 1 ? (a.times[1] - a.times[0]) / 60 : 0;
+    check('S-103b Triad Surge tether: a linked tether over the core hits 10 + knockback once per 1.5 s; a severed one never hurts',
+      a.linked && a.hurts === 3 && a.kick > 100 && a.lost === 3 * TRIAD_TETHER_DMG && Math.abs(gapF - TRIAD_TETHER_CD_S) < 0.05 && !b.linked && b.hurts === 0 && b.lost === 0, JSON.stringify({ a, b, gapF }));
+  }
+  { // S-103b embers: an unlinked Node fires at 3 s in sight; rock between → none; Drift → none
+    const shoot = (mode, wall) => {
+      const { g, t } = live(4242, mode), N = t.nodes, w = g.world; g.god = true; t.stepT = 1e9; run(g, 1 / 60);
+      const stag = N.map(n => n.ember).join(',');
+      for (const [a, b] of [[0, 1], [2, 0]]) { const qx = Math.floor((N[a].x + N[b].x) / 2 / CELL), qy = Math.floor((N[a].y + N[b].y) / 2 / CELL); w.cells[qy * w.w + qx] = T.ROCK; }
+      if (wall) w.cells[t.cy * w.w + t.cx - 2] = T.ROCK;
+      run(g, 1 / 60); const open = N.map(n => +n.open).join('');
+      run(g, TRIAD_EMBER_S - 0.15); const e1 = t.embers; run(g, 0.3); const e2 = t.embers, bolts = g.bolts.length; run(g, TRIAD_EMBER_S); const e3 = t.embers;
+      return { stag, open, e1, e2, e3, bolts };
+    };
+    const s = shoot('surge', false), r = shoot('surge', true), d = shoot('drift', false);
+    check('S-103b Triad embers: an unlinked Node fires an ember every 3 s at a core in sight (first shots 1 s apart); none with rock between; none in Drift; linked Nodes never',
+      s.stag === [0, 1, 2].map(k => TRIAD_EMBER_S + k * TRIAD_EMBER_STAGGER).join(',') && s.open === '100' && s.e1 === 0 && s.e2 === 1 && s.bolts === 1 && s.e3 === 2 && r.e3 === 0 && d.e3 === 0,
+      JSON.stringify({ s, r, d }));
   }
   { // down, loot once, save
     const { g, t } = live(31337); t.stepT = 1e9; run(g, 1 / 60);

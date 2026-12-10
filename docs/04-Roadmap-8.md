@@ -47,7 +47,7 @@ Order (owner, D-394, D-396): a → b → c1 → c2 → d, before S-102d. Capston
 Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D-393).
 - **S-103a** ✅ (Build 326, D-395) Drift form end to end: Heart, 3 Nodes, tethers cut by rock, re-knit, bare Heart,
   loot, `triad` flag (save 43), rise, basic draw. Probe: tunnel median 74 s, lair 33 s (top build).
-- **S-103b** Surge form: chases, linked tethers hurt, open Nodes fire embers.
+- **S-103b** ✅ (Build 327, D-398) Surge form: chases, linked tethers hurt, open Nodes fire embers.
 - **S-103c1** every boss reads as one (owner, D-396): name + health bar at the top, boss music, "not rock" outline (Gyre, Crucible, Triad).
 - **S-103c2** the Triad's reads: linked / severed look, sounds (audio.cjs ceilings), map mark + legend, Guide row, "Bosses n / 3".
 - **S-103d** `bossrun --boss=triad` gate (median 1.5–2× the Crucible's, Surge deaths med ≤ 1, ratio 0.8–1.25) + tuning; M32 ✅.
