@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -160,6 +160,9 @@ async function browserChecks(browser, url, check, errors) {
     ft && dd && ft.peakDb <= -20 && ft.peakDb > -60 && ft.peakDb <= dd.peakDb + 0.5 && ft.above4k < 1 && ft.loudS <= 0.3, JSON.stringify({ ft, dd }));
   const bs = shots['bossSting()']; // S-62: once per wake / first plate, a low two-note sine sting
   check('Boss sting: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.9 s (S-62)', bs && bs.peakDb <= -24 && bs.peakDb > -60 && bs.above2k < 1 && bs.loudS <= 0.9, JSON.stringify(bs));
+  const tri = ['triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()'].map(k => shots[k]); // S-103c2: tether snap, re-knit, rise tell, the break
+  check('S-103c2 Triad sounds: snap (noise ≤ 0.15 s loud), re-knit, rise tell, break all under the boss sting\'s peak, audible, < 1 % energy > 2 kHz; snap loud ≤ 0.15 s, knit ≤ 0.4 s, rise ≤ 1.8 s, break ≤ 0.9 s',
+    bs && tri.every(v => v && v.peakDb > -60 && v.peakDb <= bs.peakDb && v.above2k < 1) && tri[0].loudS <= 0.15 && tri[1].loudS <= 0.4 && tri[2].loudS <= 1.8 && tri[3].loudS <= 0.9, JSON.stringify({ tri, bs }));
   check('Anomaly take + end tones: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-37)',
     an.every(v => v.peakDb <= -24 && v.above2k < 1 && v.loudS <= 0.5), JSON.stringify(an));
   // S-53b: the Burrower rumble (held while one is within 4 cells), alone on the music bus at the default Music 50: on at
@@ -170,6 +173,13 @@ async function browserChecks(browser, url, check, errors) {
   const rum = { onDb: Math.max(...ruOn), quietOnDb: Math.min(...ruOn), peakDb: ru.peakDb, above2k: ru.above2k, tailDb: Math.max(...ruTail) };
   check('Burrower rumble: held ≤ -45 dBFS per 50 ms (the bed is ~-47 RMS) and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent 1 s after it leaves (S-53b)',
     rum.onDb <= -45 && rum.quietOnDb >= -60 && rum.peakDb <= -38 && rum.above2k < 1 && rum.tailDb < -80, JSON.stringify(rum));
+  // S-103c2: the Triad's Heart-bare tone (held while all three Nodes are down), alone on the music bus at Music 50: on 0–6 s,
+  // off at 6 (the Heart re-shielded). A held sound: the rumble's ceiling (≤ -45 dBFS per 50 ms, peak ≤ -38), low only, gone within 1 s.
+  const heartSt = heart => ({ ring: 4, mode: 'surge', wake: false, ending: false, rumble: 0, boss: null, heart });
+  const he = await pg.evaluate(renderMusic, [[[0, heartSt(true)], [6, heartSt(false)]], 8, { only: 'heart' }]);
+  const heOn = he.win.slice(70, 120), hrt = { onDb: Math.max(...heOn), quietOnDb: Math.min(...heOn), peakDb: he.peakDb, above2k: he.above2k, tailDb: Math.max(...he.win.slice(140)) };
+  check('S-103c2 Heart-bare tone: held ≤ -45 dBFS per 50 ms and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent within 1 s of the Heart re-shielding',
+    hrt.onDb <= -45 && hrt.quietOnDb >= -60 && hrt.peakDb <= -38 && hrt.above2k < 1 && hrt.tailDb < -80, JSON.stringify(hrt));
   // S-103c1 (D-400): the boss layer, a held low pulse while a boss is engaged, alone on the music bus at Music 50: off 0–4 s,
   // on 4–9 s (Kiln key; Drift, then Surge at 6.5: the same layer), off at 9. Held: under the boss sting's peak, beating
   // (a pulse, not a flat drone), low only; in by 1 s, silent 2 s after. Music 0 and Mute keep it silent.

@@ -105,7 +105,7 @@ async function legendChecks(browser, url, check, errors, shot) {
     fit.push(ok ? '' : `${w}x${h}${large ? 'L' : ''} ${JSON.stringify(r)}`);
     if (shot && !large) await pg.screenshot({ path: shot.replace(/(\.png)?$/, `-legend-${w}x${h}.png`) });
   }
-  check('S-76 legend: all kinds (23 with S-102b Seam; column gap 5 px, glyph 14 px + 3, portrait to the 8 px gutters) at 320×568, 360×640, 390×844 (S-102b) and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 5 lines, except Large text at 320 px ≤ 6 (D-329, D-367)',
+  check('S-76 legend: all kinds (24 with S-103c2 Triad; column gap 5 px, glyph 14 px + 3, portrait to the 8 px gutters) at 320×568, 360×640, 390×844 (S-102b) and 568×320, Large text on and off: on screen, clear of the map, the close line and each other, no scroll, portrait ≤ 5 lines, except Large text at 320 px ≤ 6 (D-329, D-367)',
     fit.every(f => !f), fit.filter(Boolean).join(' | '));
   await pg.close();
 }

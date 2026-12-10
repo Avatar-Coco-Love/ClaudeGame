@@ -17,6 +17,7 @@ import { drawBolideMarks } from './bolideview.js';
 import { drawTemperMarks } from './temperview.js';
 import { drawKnotMarks } from './knotview.js';
 import { drawSeamMarks } from './seamview.js';
+import { drawTriadMark } from './triadview.js';
 import { drawChartMarks } from './chart.js';
 import { drawRiftMark } from './rift.js';
 import { drawFeintMarks } from './feint.js';
@@ -105,6 +106,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawTemperMarks(m, g, sc, note); // S-94b2: a seen live temper vein, an ember cross-hatched square
   drawKnotMarks(m, g, sc, note); // S-99b3: a seen live knot, the ivory loop
   drawSeamMarks(m, g, sc, note); // S-102b: a seen live seam, its path in copper
+  drawTriadMark(m, g, sc, note); // S-103c2: a seen live Triad, a violet hexagon with three dots at its Heart
   drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown
   drawAnomalyMarks(m, g, sc, note); // S-37: seen sites, filled when charged, hollow while recharging
   drawRiftMark(m, g, sc); // S-57a: an open rift's pocket

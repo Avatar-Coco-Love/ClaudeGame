@@ -31,6 +31,7 @@ const read = pg => pg.evaluate(() => {
     temper: (() => { const c = g.querySelector('.g-temper'), h = g.querySelector('.g-bolide'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     seam: (() => { const c = g.querySelector('.g-seam'), h = g.querySelector('.g-knot'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     knot: (() => { const c = g.querySelector('.g-knot'), h = g.querySelector('.g-temper'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    triad: (() => { const c = g.querySelector('.g-triad'), h = [...g.querySelectorAll('h3')].find(e => e.textContent === 'Bosses'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
     craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
@@ -62,6 +63,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.seam && a.seam.after && new RegExp(`^⌐Seam A bent copper vein sealed in the Veil and Deep\\. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it\\. Cut clean, it pays ${P('shard')} ◆ and ${P('prism')} ▲\\.$`).test(a.seam.text), JSON.stringify(a.seam));
   check('S-99b3 Guide: a Knot row after the Temper row (sealed in Veil and Deep, never cut it, carve a ring, the marked cells still tie it, the pay)',
     !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
+  check('S-103c2 Guide: a Bosses heading with the Triad row (rises under the Crucible once both bosses are down; Nodes shielded while linked; rock cuts a link; break all three to bare the Heart)',
+    !!a.triad && a.triad.after && a.triad.text === '△The Triad — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.', JSON.stringify(a.triad));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));

@@ -32,7 +32,7 @@ import { drawHeat } from './heat.js';
 import { drawAnomalies } from './anomaly.js';
 import { drawVents } from './vent.js';
 import { drawLocks, drawTides } from './lock.js';
-import { drawBosses, drawBossOutlines } from './boss.js'; import { drawTriad } from './triad.js';
+import { drawBosses, drawBossOutlines } from './boss.js'; import { drawTriad } from './triadview.js';
 import { drawEcho } from './echo.js';
 import { drawBurrower, drawBurrowerTell } from './burrower.js';
 import { drawMotes } from './mote.js';
