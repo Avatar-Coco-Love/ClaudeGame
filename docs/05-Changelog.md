@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.24.271 — 2026-12-10
+- Health check. A Triad that reset while you were away and found its way home walled off (by a woven cell, say) no
+  longer stands guard forever: it finds another way or settles at once, so weather and rifts return. The Heart-bare
+  tone now stops once you are out of the fight's reach, like the boss banner and music.
+
 ## v1.24.270 — 2026-12-10
 - The Triad now shows its rules. A linked tether is a bright line with a glint running along it and its Nodes wear a
   pale shield ring; rock between two Nodes snaps the line into sparking stubs and the open Nodes flicker. Bare, the
