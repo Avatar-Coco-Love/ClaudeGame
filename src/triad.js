@@ -5,17 +5,24 @@
 // takes beam damage only while unlinked. Rule 2: a fallen Node re-forms after TRIAD_KNIT_S while the other two link.
 // Rule 3: all three down bares the Heart (it steps faster, takes damage) and they return one per TRIAD_KNIT_LONG_S. The
 // pieces join `beamFoes` (spitter.js): the beam lowers their `hp`; each frame `updateTriad` puts a shielded piece's hp back
-// (`triadHit` is the one rule). A linked tether over the core shoves + heats it (never damage). Only `game.triadDown` is
-// saved (`triad` 0 / 1): a reload puts a whole Triad back at rest. S-103c refines the look (triadview.js).
-import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, KILN_RING } from './config.js';
+// (`triadHit` is the one rule). Drift: a linked tether over the core shoves + heats it (never damage). S-103b Surge form:
+// the Heart steps toward the core (downhill, one cell short of it), a linked tether over the core hurts (TRIAD_TETHER_DMG,
+// flashing as it re-arms), and an unlinked Node fires embers at a core in sight. The mode is read each step / frame, so a
+// switch flips the form and nothing resets. Only `game.triadDown` is saved (`triad` 0 / 1): a reload puts a whole Triad
+// back at rest. S-103c refines the look (triadview.js).
+import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, KILN_RING, BOSS_EMBER_R, BOLT_SPEED, BOLT_R, BOLT_HP, BOLT_LIFE_S } from './config.js';
 import { TRIAD_R, TRIAD_SPIN, TRIAD_STEP_S, TRIAD_BARE_MUL, TRIAD_LEASH, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_KNIT_S,
   TRIAD_KNIT_LONG_S, TRIAD_RISE_S, TRIAD_RESET_S, TRIAD_HEAT, TRIAD_TETHER_CD_S, TRIAD_NODE_R, TRIAD_HEART_R, TRIAD_RGB,
-  TRIAD_LOOT } from './config-2.js';
-import { coreField, fieldAt, uphill } from './flow.js';
+  TRIAD_LOOT, TRIAD_SURGE_STEP, TRIAD_TETHER_DMG, TRIAD_TETHER_TELL_S, TRIAD_EMBER_S, TRIAD_EMBER_STAGGER } from './config-2.js';
+import { coreField, fieldAt, uphill, downhill } from './flow.js';
 import { overheat } from './heat.js';
 
 const TAU = Math.PI * 2, PAIRS = [[0, 1], [1, 2], [2, 0]];
 const bothDown = game => !!game.bosses && game.bosses.list.length >= 2 && game.bosses.list.every(B => B.down);
+const surge = game => game.mode === 'surge';
+const firstEmber = k => TRIAD_EMBER_S + k * TRIAD_EMBER_STAGGER;
+/** Seconds per Heart step: × TRIAD_BARE_MUL while bare, × TRIAD_SURGE_STEP in Surge (S-103b). */
+const stepS = (game, bare) => TRIAD_STEP_S * (bare ? TRIAD_BARE_MUL : 1) * (surge(game) ? TRIAD_SURGE_STEP : 1);
 const piece = (kind, hp, r) => ({ triad: kind, hp, held: hp, r, x: 0, y: 0, flash: 0, alive: true, open: false, knit: TRIAD_KNIT_S });
 
 /** The Triad of a world with the Crucible's lair (null otherwise). `game.triadDown` (from the save) keeps it down. */
@@ -23,9 +30,9 @@ export function makeTriad(game) {
   const L = game.bosses && game.bosses.list.find(B => B.ring === KILN_RING);
   if (!L) return null;
   const t = { cx: L.x, cy: L.y, ring: game.world.ring(L.x, L.y), state: 'rest', down: !!game.triadDown, stirred: bothDown(game),
-    nodes: [0, 1, 2].map(k => ({ ...piece('node', TRIAD_NODE_HP, TRIAD_NODE_R), k })), heart: piece('heart', TRIAD_HEART_HP, TRIAD_HEART_R),
+    nodes: [0, 1, 2].map(k => ({ ...piece('node', TRIAD_NODE_HP, TRIAD_NODE_R), k, ember: firstEmber(k) })), heart: piece('heart', TRIAD_HEART_HP, TRIAD_HEART_R),
     links: [true, true, true], cd: [0, 0, 0], ang: 0, hx: L.x, hy: L.y, stepT: TRIAD_STEP_S, riseT: 0, awayT: 0, bare: false, ret: 0,
-    homing: null, foes: [], steps: 0, shoves: 0, blocked: 0, toast: '' };
+    homing: null, foes: [], steps: 0, shoves: 0, hurts: 0, embers: 0, blocked: 0, toast: '' };
   rest(t);
   return t;
 }
@@ -36,7 +43,7 @@ function rest(t) {
   t.heart.x = (t.cx + 0.5) * CELL; t.heart.y = (t.cy + 0.5) * CELL; place(t);
 }
 function heal(t) {
-  for (const n of t.nodes) Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S });
+  for (const n of t.nodes) Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S, ember: firstEmber(n.k) });
   t.heart.hp = t.heart.held = TRIAD_HEART_HP; t.bare = false; t.ret = 0;
 }
 function place(t) {
@@ -73,7 +80,7 @@ export function triadHit(game, p, dmg) {
 function nodeDown(game, t, n) {
   n.alive = false; n.knit = TRIAD_KNIT_S;
   game.burst(n.x, n.y, 14, `rgb(${TRIAD_RGB})`, 160);
-  if (t.nodes.every(q => !q.alive) && !t.bare) { t.bare = true; t.ret = TRIAD_KNIT_LONG_S; t.stepT = Math.min(t.stepT, TRIAD_STEP_S * TRIAD_BARE_MUL); }
+  if (t.nodes.every(q => !q.alive) && !t.bare) { t.bare = true; t.ret = TRIAD_KNIT_LONG_S; t.stepT = Math.min(t.stepT, stepS(game, true)); }
 }
 
 function broken(game, t) {
@@ -101,11 +108,11 @@ export function updateTriad(game, dt) {
     if ((t.awayT += dt) >= TRIAD_RESET_S) { heal(t); t.homing = homeField(game, t); }
   } else t.awayT = 0;
   t.ang = (t.ang + TRIAD_SPIN * dt) % TAU;
-  if ((t.stepT -= dt) <= 0) { t.stepT = TRIAD_STEP_S * (t.nodes.some(n => n.alive) ? 1 : TRIAD_BARE_MUL); stepHeart(game, t); }
+  if ((t.stepT -= dt) <= 0) { t.stepT = stepS(game, !t.nodes.some(n => n.alive)); stepHeart(game, t); }
   if (t.state !== 'live') return;
-  const tx = (t.hx + 0.5) * CELL, ty = (t.hy + 0.5) * CELL, sp = CELL / (TRIAD_STEP_S * TRIAD_BARE_MUL) * dt, d = Math.hypot(tx - h.x, ty - h.y);
+  const tx = (t.hx + 0.5) * CELL, ty = (t.hy + 0.5) * CELL, sp = CELL / stepS(game, true) * dt, d = Math.hypot(tx - h.x, ty - h.y);
   if (d <= sp) { h.x = tx; h.y = ty; } else { h.x += (tx - h.x) / d * sp; h.y += (ty - h.y) / d * sp; }
-  place(t); link(game, t); knit(t, dt); shove(game, t, dt);
+  place(t); link(game, t); knit(t, dt); touch(game, t, dt); embers(game, t, dt);
   t.foes.length = 0;
   for (const n of t.nodes) if (n.alive) t.foes.push(n);
   if (!t.nodes.some(n => n.alive)) t.foes.push(h);
@@ -132,10 +139,10 @@ function knit(t, dt) {
     if ((n.knit -= dt) <= 0) revive(n);
   }
 }
-function revive(n) { Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S, open: false }); }
+function revive(n) { Object.assign(n, { alive: true, hp: TRIAD_NODE_HP, held: TRIAD_NODE_HP, knit: TRIAD_KNIT_S, open: false, ember: firstEmber(n.k) }); }
 
-/** Drift form: the Heart steps uphill on the core's flow field (away from it), only into an open cell inside the leash and
- *  the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre. */
+/** Drift form: the Heart steps uphill on the core's flow field (away from it); Surge (S-103b): downhill (toward it), never
+ *  into the core's own cell. Only into an open cell inside the leash and the ring; off the field it holds. Homing (after a reset) it walks back down its own field to the lair centre. */
 function stepHeart(game, t) {
   let next = null;
   if (t.homing) {
@@ -145,7 +152,8 @@ function stepHeart(game, t) {
   } else {
     const f = coreField(game, 0);
     if (fieldAt(f, t.hx, t.hy) < 0) return;
-    next = uphill(f, t.hx, t.hy);
+    next = surge(game) ? downhill(f, t.hx, t.hy) : uphill(f, t.hx, t.hy);
+    if (next && fieldAt(f, next[0], next[1]) === 0) return; // one cell short of the core
   }
   if (!next || !canStand(game, t, next[0], next[1])) return;
   t.hx = next[0]; t.hy = next[1]; t.steps++;
@@ -169,8 +177,9 @@ function homeField(game, t) {
   return H;
 }
 
-/** Drift form: a linked tether over the core shoves it off the line and adds TRIAD_HEAT, once per TRIAD_TETHER_CD_S each. */
-function shove(game, t, dt) {
+/** A linked tether over the core, once per TRIAD_TETHER_CD_S each. Drift: shoves it off the line and adds TRIAD_HEAT.
+ *  Surge (S-103b): hits TRIAD_TETHER_DMG + knockback (not during the hurt grace). A severed tether never touches. */
+function touch(game, t, dt) {
   const p = game.player, N = t.nodes;
   PAIRS.forEach(([a, b], k) => {
     t.cd[k] = Math.max(0, t.cd[k] - dt);
@@ -179,11 +188,32 @@ function shove(game, t, dt) {
     const qx = A.x + vx * s, qy = A.y + vy * s, d = Math.hypot(p.x - qx, p.y - qy);
     if (d > p.r + 4) return;
     const ux = d > 1e-6 ? (p.x - qx) / d : -vy / Math.hypot(vx, vy), uy = d > 1e-6 ? (p.y - qy) / d : vx / Math.hypot(vx, vy);
+    if (surge(game)) {
+      if (p.invuln > 0) return;
+      t.cd[k] = TRIAD_TETHER_CD_S; t.hurts++; game.hurtPlayer(TRIAD_TETHER_DMG, ux, uy); return;
+    }
     p.vx += ux * HURT_KNOCKBACK; p.vy += uy * HURT_KNOCKBACK;
     game.heat = Math.min(1, game.heat + TRIAD_HEAT);
     if (game.heat >= 1 - 1e-9) overheat(game);
     t.cd[k] = TRIAD_TETHER_CD_S; t.shoves++; game.addShake(3);
   });
+}
+
+/** S-103b Surge: an unlinked live Node fires an ember (the Crucible's: a Spitter bolt, beam-poppable) every TRIAD_EMBER_S
+ *  at a core in line of sight within BOSS_EMBER_R cells; the clock runs only then (a linked / blind Node holds ≥ 0.4 s, the
+ *  Crucible's rule), and first shots are TRIAD_EMBER_STAGGER s apart. A Node over rock has no line: it cannot fire. */
+function embers(game, t, dt) {
+  if (!surge(game)) return;
+  const p = game.player;
+  for (const n of t.nodes) {
+    if (!n.alive) continue;
+    const dx = p.x - n.x, dy = p.y - n.y, d = Math.hypot(dx, dy);
+    if (!n.open || d > BOSS_EMBER_R * CELL || d <= p.r + n.r || game.world.raycast(n.x, n.y, dx / d, dy / d, d - p.r)) { n.ember = Math.max(n.ember, 0.4); continue; }
+    if ((n.ember -= dt) > 0) continue;
+    n.ember = TRIAD_EMBER_S; t.embers++;
+    game.bolts.push({ bolt: true, ember: true, x: n.x, y: n.y, vx: dx / d * BOLT_SPEED, vy: dy / d * BOLT_SPEED, r: BOLT_R, hp: BOLT_HP, flash: 0, life: BOLT_LIFE_S });
+    game.audio.ember();
+  }
 }
 
 const hexPath = (ctx, x, y, R, a = 0) => { ctx.beginPath(); for (let k = 0; k < 6; k++) { const b = a + k * TAU / 6; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(b) * R, y + Math.sin(b) * R); } ctx.closePath(); };
@@ -205,7 +235,9 @@ export function drawTriad(r, ctx) {
   const N = t.nodes;
   PAIRS.forEach(([a, b], k) => {
     if (!N[a].alive || !N[b].alive) return;
-    ctx.setLineDash(t.links[k] ? [] : [6, 8]); ctx.lineWidth = t.links[k] ? 2 : 1.5; ctx.globalAlpha = t.links[k] ? 0.85 : 0.3;
+    const tell = t.links[k] && surge(g) && t.cd[k] > 0 && t.cd[k] <= TRIAD_TETHER_TELL_S; // S-103b: re-arming, it flashes
+    ctx.setLineDash(t.links[k] ? [] : [6, 8]); ctx.lineWidth = tell ? 3.5 : t.links[k] ? 2 : 1.5;
+    ctx.globalAlpha = tell ? (still ? 1 : 0.6 + 0.4 * Math.sin(r.time * 30)) : t.links[k] ? 0.85 : 0.3;
     ctx.beginPath(); ctx.moveTo(N[a].x, N[a].y); ctx.lineTo(N[b].x, N[b].y); ctx.stroke();
   });
   ctx.setLineDash([]);

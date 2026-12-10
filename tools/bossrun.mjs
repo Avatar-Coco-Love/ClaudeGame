@@ -27,7 +27,7 @@ function place(g, kind, x, y) {
 /** Which source a hit came from (the caller's file on the stack); a bolt with no live Spitter within 400 px is an ember. */
 function cause(g) {
   const st = new Error().stack.split('\n').slice(3).join('\n');
-  if (/boss\.js|gyre\.js/.test(st)) return 'boss';
+  if (/boss\.js|gyre\.js|triad\.js/.test(st)) return 'boss';
   if (/mote\.js/.test(st)) return g.swarm.motes.some(m => m.boss && Math.hypot(m.x - g.player.x, m.y - g.player.y) < m.r + g.player.r + 2) ? 'boss' : 'other';
   if (/burrower\.js/.test(st)) return 'burrower';
   if (/glitch\.js/.test(st)) return 'glitch';

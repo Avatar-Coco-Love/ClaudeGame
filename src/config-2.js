@@ -80,4 +80,8 @@ export const SEAM_WARN_S = 0.08, SEAM_TICK_S = 0.3, SEAM_PULSE_HZ = 1.2;
 export const TRIAD_R = 2.5, TRIAD_SPIN = 0.35, TRIAD_STEP_S = 0.9, TRIAD_BARE_MUL = 0.6, TRIAD_LEASH = 24;
 export const TRIAD_NODE_HP = 12, TRIAD_HEART_HP = 90, TRIAD_KNIT_S = 4, TRIAD_KNIT_LONG_S = 7, TRIAD_RISE_S = 2, TRIAD_RESET_S = 20;
 export const TRIAD_HEAT = 0.15, TRIAD_TETHER_CD_S = 1.5, TRIAD_NODE_R = 9, TRIAD_HEART_R = 11;
+// S-103b Surge form: the Heart steps toward the core (downhill) every TRIAD_STEP_S × TRIAD_SURGE_STEP, one cell short of it;
+// a linked tether over the core hits TRIAD_TETHER_DMG + knockback once per TRIAD_TETHER_CD_S (flashing its last
+// TRIAD_TETHER_TELL_S); an unlinked Node fires an ember every TRIAD_EMBER_S (first shots TRIAD_EMBER_STAGGER s apart).
+export const TRIAD_SURGE_STEP = 0.85, TRIAD_TETHER_DMG = 10, TRIAD_TETHER_TELL_S = 0.4, TRIAD_EMBER_S = 3, TRIAD_EMBER_STAGGER = 1;
 export const TRIAD_RGB = '230, 200, 255', TRIAD_HUE = '#e6c8ff', TRIAD_LOOT = { shard: 120, prism: 40, calx: 24 };
