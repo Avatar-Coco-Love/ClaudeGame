@@ -1,0 +1,141 @@
+// S-103a the Triad checks (D-393, triad.js). smoke.cjs calls nodeChecks + browserChecks. Node: none on a 160 world nor while a
+// boss stands; it rises within BOSS_WAKE_R after the tell; the Heart never enters a solid cell nor leaves the leash / ring
+// over 600 steps on 8 seeds; a tether with one rock cell on its line is severed, an all-open one linked; a linked Node takes
+// 0 (also through the beam's hp path), an unlinked one dies at 12; re-knit at 4 s only while the other two link; all three
+// down bares the Heart (damage, faster steps, one Node back per 7 s); a Drift tether shoves + heats, no damage; loot once;
+// the save upgrade + the down flag; a mode switch keeps the fight. Browser: drawn live; page hidden mid-fight resumes.
+// Usage: node tests/triad.cjs [--browser] (TRIAD_SHOT=path.png)
+const quiet = new Proxy({}, { get: () => () => {} });
+
+async function nodeChecks(check) {
+  const { Game } = await import('../src/game.js');
+  const { stampBosses } = await import('../src/boss.js');
+  const { makeTriad, updateTriad, triadHit, link } = await import('../src/triad.js');
+  const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
+  const { CELL, T, BOSS_WAKE_R } = await import('../src/config.js');
+  const C2 = await import('../src/config-2.js');
+  const { TRIAD_RISE_S, TRIAD_LEASH, TRIAD_NODE_HP, TRIAD_KNIT_S, TRIAD_KNIT_LONG_S, TRIAD_STEP_S, TRIAD_BARE_MUL, TRIAD_HEAT, TRIAD_HEART_HP, TRIAD_LOOT } = C2;
+  const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
+  const downAll = g => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: true })), false); g.triad = makeTriad(g); return g.triad; };
+  const at = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.player.vx = g.player.vy = 0; };
+  const run = (g, s, dt = 1 / 60) => { for (let t = 0; t < s - 1e-9; t += dt) { if (g.triad && g.triad.freeze) g.triad.ang = 0; updateTriad(g, dt); } };
+  /** A live Triad in its open lair, the core 3 cells west of the centre, spin frozen (ang 0) unless asked. */
+  const live = (seed = 4242) => { const g = make(seed), t = downAll(g); at(g, t.cx - 3, t.cy); run(g, TRIAD_RISE_S + 0.05); t.freeze = true; return { g, t }; };
+
+  { // where and when
+    const g160 = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 160 });
+    const g = make(), t = g.triad; at(g, t.cx, t.cy);
+    g.bosses.list[0].down = true; run(g, 3); const oneUp = t.state;
+    g.bosses.list[1].down = true; g.events.length = 0; run(g, 1 / 60); const stir = g.events.includes('triad') && /stirs/.test(t.toast);
+    const s1 = t.state; run(g, TRIAD_RISE_S - 0.1); const s2 = t.state; run(g, 0.2); const s3 = t.state;
+    const h = make(), u = downAll(h); at(h, u.cx + BOSS_WAKE_R + 1, u.cy); run(h, 3); const far = u.state;
+    check('S-103a Triad: none on a 160 world; rests while a boss stands; the second boss down toasts "stirs"; rises within BOSS_WAKE_R after a 2 s tell; rests beyond it',
+      g160.triad === null && oneUp === 'rest' && stir && s1 === 'rise' && s2 === 'rise' && s3 === 'live' && far === 'rest', JSON.stringify({ g160: g160.triad, oneUp, stir, s1, s2, s3, far }));
+  }
+  { // the Heart's walk: 600 steps on 8 seeds, tunnels dug from the lair, the core chasing
+    const bad = []; let steps = 0;
+    for (let k = 1; k <= 8; k++) {
+      const g = make(k * 104729), t = downAll(g), w = g.world, rnd = (() => { let s = k * 9973; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+      for (let n = 0; n < 6; n++) { let x = t.cx, y = t.cy; for (let s = 0; s < 40; s++) { const d = Math.floor(rnd() * 4); x += [1, -1, 0, 0][d]; y += [0, 0, 1, -1][d]; if (w.get(x, y) !== T.BEDROCK && w.get(x, y) !== T.EMPTY) w.destroy(x, y); } }
+      at(g, t.cx - 2, t.cy); run(g, TRIAD_RISE_S + 0.05);
+      for (let s = 0; s < 600; s++) {
+        if (s % 5 === 0) { const ox = Math.round((rnd() - 0.5) * 6), oy = Math.round((rnd() - 0.5) * 6); if (w.get(t.hx + ox, t.hy + oy) === T.EMPTY) at(g, t.hx + ox, t.hy + oy); }
+        t.stepT = 0; run(g, 1 / 60); t.awayT = 0;
+        if (w.get(t.hx, t.hy) !== T.EMPTY) bad.push(`${k}: solid at step ${s}`);
+        if (Math.max(Math.abs(t.hx - t.cx), Math.abs(t.hy - t.cy)) > TRIAD_LEASH || w.ring(t.hx, t.hy) !== t.ring) bad.push(`${k}: off leash`);
+      }
+      steps += t.steps;
+    }
+    check('S-103a Triad: the Heart never enters a solid cell nor leaves the 24-cell leash / its ring over 600 steps on 8 seeds (and it moves)',
+      bad.length === 0 && steps > 200, bad.slice(0, 3).join('; ') + ` steps ${steps}`);
+  }
+  { // Rule 1: links, shields
+    const { g, t } = live(), w = g.world, N = t.nodes; t.ang = 0; t.stepT = 1e9; run(g, 1 / 60);
+    const allLinked = t.links.every(Boolean) && N.every(n => !n.open);
+    const mx = Math.floor((N[0].x + N[1].x) / 2 / CELL), my = Math.floor((N[0].y + N[1].y) / 2 / CELL);
+    w.cells[my * w.w + mx] = T.ROCK; link(g, t);
+    const cut = !t.links[0] && t.links[1] && t.links[2] && N.every(n => !n.open);
+    const z = triadHit(g, N[0], 50), zHp = N[0].hp, beamPath = (N[1].hp -= 5, run(g, 1 / 60), N[1].hp === TRIAD_NODE_HP && N[1].alive);
+    const qx = Math.floor((N[2].x + N[0].x) / 2 / CELL), qy = Math.floor((N[2].y + N[0].y) / 2 / CELL);
+    w.cells[qy * w.w + qx] = T.ROCK; link(g, t);
+    const open0 = N[0].open && !N[1].open && !N[2].open;
+    const a = triadHit(g, N[0], TRIAD_NODE_HP - 0.01), aliveAt = N[0].alive; N[0].hp -= 0.02; run(g, 1 / 60);
+    check('S-103a Triad rule 1: an open lair links all three; one rock cell on a tether severs it only; a linked Node takes 0 (direct and through the beam\'s hp); an unlinked one dies at 12',
+      allLinked && cut && z === 0 && zHp === TRIAD_NODE_HP && beamPath && open0 && a > 0 && aliveAt && !N[0].alive, JSON.stringify({ allLinked, cut, z, beamPath, open0, a, aliveAt, dead: !N[0].alive }));
+    // Rule 2: N0 down; N1–N2 linked → re-knit at 4 s; severed → never
+    run(g, TRIAD_KNIT_S - 0.1); const before = N[0].alive; run(g, 0.2); const after = N[0].alive;
+    N[0].open = true; triadHit(g, N[0], 99); const down2 = !N[0].alive;
+    const rx = Math.floor((N[1].x + N[2].x) / 2 / CELL), ry = Math.floor((N[1].y + N[2].y) / 2 / CELL); w.cells[ry * w.w + rx] = T.ROCK;
+    run(g, TRIAD_KNIT_S * 2); const severedKnit = N[0].alive;
+    check('S-103a Triad rule 2: a fallen Node re-forms at 4 s (full hp) while the other two link; never while their tether is cut',
+      !before && after && down2 && !severedKnit, JSON.stringify({ before, after, down2, severedKnit }));
+  }
+  { // Rule 3: bare Heart; and the Drift tether
+    const { g, t } = live(7), N = t.nodes; t.stepT = 1e9; run(g, 1 / 60);
+    const shielded = triadHit(g, t.heart, 10) === 0 && !t.foes.includes(t.heart);
+    for (const n of N) { n.open = true; triadHit(g, n, 99); }
+    const bareStep = t.stepT <= TRIAD_STEP_S * TRIAD_BARE_MUL + 1e-9; run(g, 1 / 60);
+    const hit = triadHit(g, t.heart, 10), inFoes = t.foes.includes(t.heart);
+    run(g, TRIAD_KNIT_LONG_S - 0.1); const n1 = N.filter(n => n.alive).length; run(g, 0.2); const n2 = N.filter(n => n.alive).length;
+    const heartShut = triadHit(g, t.heart, 10) === 0; run(g, TRIAD_KNIT_LONG_S); const n3 = N.filter(n => n.alive).length;
+    check('S-103a Triad rule 3: a shielded Heart takes 0; all three Nodes down bares it (damage lands, it steps × 0.6, it joins the beam\'s foes); Nodes return one per 7 s and shut it again',
+      shielded && bareStep && hit === 10 && inFoes && n1 === 0 && n2 === 1 && heartShut && n3 === 2 && t.heart.held === TRIAD_HEART_HP - 10, JSON.stringify({ shielded, bareStep, hit, inFoes, n1, n2, heartShut, n3, hp: t.heart.held }));
+  }
+  {
+    const { g, t } = live(99), N = t.nodes, p = g.player; t.stepT = 1e9; t.ang = 0; run(g, 1 / 60); t.ang = 0;
+    const hull = p.integrity; g.heat = 0; p.x = (N[0].x + N[1].x) / 2; p.y = (N[0].y + N[1].y) / 2; p.vx = p.vy = 0;
+    updateTriad(g, 1e-6); const v1 = Math.hypot(p.vx, p.vy), h1 = g.heat; updateTriad(g, 1e-6); const again = t.shoves;
+    g.mode = 'surge'; updateTriad(g, 1 / 60); const kept = t.state === 'live' && N.every(n => n.alive) && t.heart.held === TRIAD_HEART_HP;
+    check('S-103a Triad Drift tether: a linked tether over the core shoves it and adds 0.15 heat, once per cooldown, no damage; a mode switch keeps the fight',
+      v1 > 100 && Math.abs(h1 - TRIAD_HEAT) < 1e-9 && again === 1 && p.integrity === hull && kept, JSON.stringify({ v1, h1, again, hull, now: p.integrity, kept }));
+  }
+  { // down, loot once, save
+    const { g, t } = live(31337); t.stepT = 1e9; run(g, 1 / 60);
+    for (const n of t.nodes) { n.open = true; triadHit(g, n, 99); }
+    run(g, 1 / 60); const n0 = g.pickups.length; g.events.length = 0;
+    triadHit(g, t.heart, TRIAD_HEART_HP + 5); const n1 = g.pickups.length; triadHit(g, t.heart, 50); run(g, 1); const n2 = g.pickups.length;
+    const want = Object.values(TRIAD_LOOT).reduce((a, b) => a + b, 0), toast = g.events.includes('triad') && /broken/.test(t.toast);
+    const s = g.toSave(), back = make(31337, 'drift', JSON.parse(JSON.stringify(s)));
+    const old = JSON.parse(JSON.stringify(make(5).toSave())); delete old.triad; old.v = 42;
+    const up = upgradeSave(old), fresh = up && make(5, 'drift', up);
+    check('S-103a Triad down: loot bursts once (shard 120, prism 40, calx 24), toast "broken"; saved triad 1 stays down after a reload; a format-42 save upgrades to triad 0 (SAVE_FORMAT)',
+      n1 - n0 === want && n2 === n1 && toast && g.triadDown && s.triad === 1 && back.triadDown && back.triad.down && !!up && up.v === SAVE_FORMAT && up.triad === 0 && fresh.triadDown === false && fresh.triad.state === 'rest',
+      JSON.stringify({ loot: n1 - n0, want, again: n2 - n1, toast, saved: s.triad, back: back.triadDown, up: up && [up.v, up.triad] }));
+  }
+}
+
+async function browserChecks(browser, url, check, errors, shot) {
+  const { newWorld } = require('./pinworld.cjs');
+  const pg = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  pg.on('pageerror', e => errors.push('triad: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
+  await pg.reload(); await pg.waitForTimeout(200);
+  await newWorld(pg); await pg.waitForTimeout(300);
+  await pg.evaluate(async () => {
+    const g = window.__lumen.game, w = g.world, { T } = await import('./src/config.js'), { stampBosses } = await import('./src/boss.js'), { makeTriad } = await import('./src/triad.js');
+    g.god = true; g.burrow.off = true; g.swarm.off = true; g.hunters.length = 0; g.hunt.off = true;
+    stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: true })), false); g.triad = makeTriad(g);
+    const t = g.triad;
+    for (let j = -14; j <= 14; j++) for (let i = -14; i <= 14; i++) { // rock round a 1-cell tunnel east: the Heart flees into it, the rock cuts its tethers
+      const x = t.cx + i, y = t.cy + j; if (w.get(x, y) === 0 || w.get(x, y) === T.EMPTY) w.cells[y * w.w + x] = j === 0 && i >= -5 && i <= 12 ? T.EMPTY : T.ROCK;
+      if (j === 0 && i >= -5 && i <= 12) w.cells[y * w.w + x] = T.EMPTY; w.markDirty(x, y);
+    }
+    w.breaks++; w.reveal((t.cx + 0.5) * 32, (t.cy + 0.5) * 32, 14 * 32);
+    g.player.x = (t.cx - 2.5) * 32; g.player.y = (t.cy + 0.5) * 32; g.player.vx = g.player.vy = 0;
+  });
+  await pg.waitForTimeout(9000);
+  const a = await pg.evaluate(() => { const t = window.__lumen.game.triad; return { state: t.state, steps: t.steps, drawn: window.__lumen.renderer.triadDrawn, links: t.links.map(Number).join('') }; });
+  if (shot) await pg.screenshot({ path: shot });
+  await pg.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await pg.waitForTimeout(300);
+  await pg.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
+  await pg.waitForTimeout(2500);
+  const b = await pg.evaluate(() => { const t = window.__lumen.game.triad; return { state: t.state, steps: t.steps }; });
+  check('S-103a Triad (browser): risen and drawn, it flees into the tunnel (rock cuts a tether); page hidden mid-fight resumes the fight',
+    a.state === 'live' && a.drawn === 1 && a.steps > 0 && a.links !== '111' && b.state === 'live' && b.steps > a.steps, JSON.stringify({ a, b }));
+  await pg.close();
+}
+
+module.exports = { nodeChecks, browserChecks };
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks, browser: process.argv.includes('--browser'), shot: process.env.TRIAD_SHOT });

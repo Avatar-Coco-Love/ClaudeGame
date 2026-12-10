@@ -124,7 +124,12 @@ function groups() {
   // knot (22 under deuteranopia), chord, bolide, temper and the ores by shape (D-387).
   const seM = src2.match(/SEAM_EDGE = '(#[0-9a-f]{6})'/), seam = seM && { id: 'seam', c: seM[1], shape: 'grain' };
   if (seam) for (const o of [...vd, knot, chord, bolide && { ...bolide, shape: 'hexline' }, temper, ...res].filter(Boolean)) pairs.push([seam, o]);
-  return { pairs, shapes, counts: { seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-103a: the Triad's pale violet (TRIAD_HUE) vs the Kiln fills / edges it moves over, temper and the bolide by colour alone;
+  // vs Calx by shape.
+  const trM = src2.match(/TRIAD_HUE = '(#[0-9a-f]{6})'/), triad = trM && { id: 'triad', c: trM[1], shape: 'plain' };
+  if (triad) for (const o of [...kiln, temper, bolide].filter(Boolean)) pairs.push([triad, { ...o, shape: 'plain' }]);
+  if (triad && calx) pairs.push([{ ...triad, shape: 'hexline' }, calx]); // ΔE 13 under tritanopia: the Heart's hexagon and Node triangles vs the ⬟ pickup
+  return { pairs, shapes, counts: { triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -140,6 +145,7 @@ function run() {
   out.push({ name: 'colours: read temper (S-94b1) and the 4 Kiln fills / edges, Calx and the bolide it must read apart from', ok: counts.temper === 6, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the knot (S-99b1) and the 8 Veil / Deep fills / edges, chord, bolide, temper and 5 ores it must read apart from', ok: counts.knot === 16, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seam (S-102a) and the 8 Veil / Deep fills / edges, knot, chord, bolide, temper and 5 ores it must read apart from', ok: counts.seam === 17, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the Triad (S-103a) and the 4 Kiln fills / edges, Calx, temper and the bolide it must read apart from', ok: counts.triad === 7, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
   out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',

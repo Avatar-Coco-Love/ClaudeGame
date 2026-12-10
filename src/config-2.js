@@ -69,3 +69,15 @@ export const SEAM_FILL = '#3a2616', SEAM_EDGE = '#f0b080';
 // S-102b (seamview.js): the open front's caps pulse at SEAM_PULSE_HZ; a beam held ≥ SEAM_WARN_S straight on an out-of-grain
 // seam cell ticks ≤ 1 / SEAM_TICK_S (the knot's warn rule, D-361; a graze stays quiet, D-362). In grain: never.
 export const SEAM_WARN_S = 0.08, SEAM_TICK_S = 0.3, SEAM_PULSE_HZ = 1.2;
+// S-103a the Triad (M32, D-393, triad.js): a Heart (one cell) and three Nodes at TRIAD_R cells round it, turning TRIAD_SPIN
+// rad / s. The Heart steps one open cell per TRIAD_STEP_S (× TRIAD_BARE_MUL while bare), never more than TRIAD_LEASH cells
+// (Chebyshev) from the Crucible's lair centre nor out of its ring. A Node takes beam damage only while no tether links it
+// (rock on the line between two Nodes severs theirs); TRIAD_NODE_HP. A fallen Node re-forms after TRIAD_KNIT_S while the
+// other two link; all three down bares the Heart (TRIAD_HEART_HP) and they return one per TRIAD_KNIT_LONG_S. It rises
+// TRIAD_RISE_S after the core comes within BOSS_WAKE_R of the lair centre (both bosses down); away > 2 × BOSS_WAKE_R for
+// TRIAD_RESET_S it heals whole and walks home. Drift: a linked tether over the core shoves + TRIAD_HEAT, once per
+// TRIAD_TETHER_CD_S a tether. TRIAD_RGB pale violet (colours.cjs). Loot once.
+export const TRIAD_R = 2.5, TRIAD_SPIN = 0.35, TRIAD_STEP_S = 0.9, TRIAD_BARE_MUL = 0.6, TRIAD_LEASH = 24;
+export const TRIAD_NODE_HP = 12, TRIAD_HEART_HP = 90, TRIAD_KNIT_S = 4, TRIAD_KNIT_LONG_S = 7, TRIAD_RISE_S = 2, TRIAD_RESET_S = 20;
+export const TRIAD_HEAT = 0.15, TRIAD_TETHER_CD_S = 1.5, TRIAD_NODE_R = 9, TRIAD_HEART_R = 11;
+export const TRIAD_RGB = '230, 200, 255', TRIAD_HUE = '#e6c8ff', TRIAD_LOOT = { shard: 120, prism: 40, calx: 24 };

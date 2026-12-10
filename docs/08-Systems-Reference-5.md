@@ -22,3 +22,5 @@ system's line, or a later addition to a part-4 line, goes here.
   in grain (an end / next to an open cell) the last pays SEAM_PAY, else snap to dense. Save 42 `seams` / `seamSkip`. `seam.cjs`.
   S-102b (D-388): front caps pulse, warn tick out of grain (`seamHit`), click / chime / crack, map path + legend, Guide row. `seamview.cjs`.
   S-102c (D-390): `tools/seamrun.mjs` gate (smoke) set SEAM_PAY 5◆+4▲ / 7◆+6▲ (pay ÷ mine 1.17 / 1.01, Surge ÷ Drift 0.93).
+- The Triad (S-103a, `triad.js`, D-393 / D-395): rises at the Crucible's lair once both bosses are down; Heart steps open
+  cells (Drift: away), 3 Nodes shielded while linked (rock on a tether cuts it), re-knit 4 s, bare Heart, loot once. Save 43 `triad`. `triad.cjs`.

@@ -57,3 +57,4 @@ The Triad's fight is ≈ 1.5–2× that (60–85 s at the top build), and its ha
   only while the other two link; all three down → the Heart takes damage, steps faster, Nodes return one per 7 s;
   Drift tether: shove + heat, 0 damage; loot once; save upgrade + down flag; a mode switch keeps the fight; page
   hidden mid-fight resumes. **Probe** (logged, not gated): a scratch bot downs it in Drift on 8 seeds; record the time.
+- **Built** (Build 326, D-395): as above; the Heart is bare only while no Node stands. Probe: tunnel median 74 s, lair 33 s.

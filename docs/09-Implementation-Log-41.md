@@ -70,3 +70,12 @@ Continues `09-Implementation-Log-40.md` (part 40 at 7.0 KB after session 316); s
   still opens Nodes along the open line (TRIAD_R / TRIAD_SPIN are the knobs). Map mark kept apart from the chord's
   three dots (hexagon). Q-074 / Q-075 opened. No code changed; no bugs. Next: Build 326 S-103a.
 
+## Session 326 — Build: S-103a the Triad's Drift form (v1.24.267, D-395…397)
+- `triad.js` (rise, Heart steps, Nodes, tethers, rules 1–3, reset, shove, loot, basic draw over the dark), hooks in
+  game / render / spitter (`beamFoes`) / main (toast), TRIAD_* in `config-2.js`, save 43 `triad`. `tests/triad.cjs`
+  (8 checks, smoke), `colours.cjs` Triad pairs (Calx by shape: ΔE 13 under tritanopia).
+- Probe (scratch bot, Drift, 8 seeds): lair 33 s top / 75 s mid (one stall); 1-cell tunnel 74 s top / 144 s mid, Nodes
+  open 85 %: the beam reaches them along the tunnel's line, so TRIAD_R / TRIAD_SPIN stay. Shot viewed: in a tunnel
+  three dashed tethers and hollow Nodes; drawn under the light it read as a faint shape (moved over the dark).
+- Owner feedback recorded: bosses read as terrain → S-103c1 (all three, D-396); tutorial → candidate, Q-076 (D-397).
+  No bugs. Next: Design 327.
