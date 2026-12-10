@@ -36,3 +36,14 @@ alternatives). D-406 on.
   Kiln's foes, not the boss. No tuning: mid-build runs are advice, not a gate (D-167; Q-034 closed by D-173).
 - Rejected: easing Surge for the mid build (would undercut the top-build gate's 1.5–2× band, D-405); a mid-build gate
   (a bot that never retreats measures the route, not the fight).
+
+## D-409 — S-104a as built: lesson 3 counts carried + banked; the arena's cut (Build 333)
+- Lesson 3 ends at ◆ carried + banked ≥ 8, not cargo alone: a player who flew home with part of the vein would
+  otherwise never hold 8 again (the vein is exactly 8 cells at min yield 1). Lesson 4 stays banked ≥ 8.
+- The ring is a band `TUT_BAND` 1.5 cells wide (d in [14, 15.5)), so no diagonal gap: `tutorial.cjs` floods 8-connected
+  on 64 seeds. The vein: the 8 cells nearest the chamber in a strip |across| < 1 along a seeded bearing, from 1 cell past
+  the chamber wall; anomaly sites inside are made `void`. The Tutorial button goes last in the Settings / Guide row.
+- main.js: 4 new lines (import on the toast line, the button, `makeTutorial`, the step + toast) and the hint head; the
+  HUD key carries the step, so a lesson change redraws the hint.
+- Rejected: lesson 3 on cargo only (a soft lock above); a hand-placed vein (one fixed layout reads as a level, D-407);
+  a 1-cell ring (diagonal leak risk); a `game.js` guard for weather / rifts (each roll site returns on `game.tutorial`).

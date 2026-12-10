@@ -23,7 +23,7 @@ export function weatherStarts(seed, n) {
 
 export function updateWeather(game, dt) {
   const w = game.weather, t = game.stats.time;
-  if (!Number.isFinite(t)) return;
+  if (!Number.isFinite(t) || game.tutorial) return; // S-104a: never in the tutorial arena
   while (t >= w.start + WEATHER_S) { w.start += gap(w.rng); w.k++; }
   let on = w.force === 'on' || (w.force !== 'off' && t >= w.start && w.cancel !== w.k);
   if (on && (game.wake || game.endSeq)) { on = false; if (w.force !== 'on') w.cancel = w.k; }

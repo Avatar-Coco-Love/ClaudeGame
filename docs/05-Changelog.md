@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.25.274 — 2026-12-10
+- New: a Tutorial button on the title, beside Settings and Guide. It opens a small practice cave (new each time,
+  walled in) and teaches the first four steps one line at a time: move, mine, gather 8 Shards, bring them home to
+  bank. Your saved world is never touched: back on the title, Continue picks up where you left it. Two more lessons
+  (upgrade, Surge) and a finish card come next.
+
 ## v1.25.273 — 2026-12-10
 - No change in play yet: a tutorial is planned as the next update. A Tutorial button on the title will open a small
   practice cave, new each time, with the same six short lessons in order (move, mine, gather Shards, bank them,
