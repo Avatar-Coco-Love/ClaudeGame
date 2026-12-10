@@ -5,7 +5,7 @@
 // down bares the Heart (damage, faster steps, one Node back per 7 s); a Drift tether shoves + heats, no damage; loot once;
 // the save upgrade + the down flag; a mode switch keeps the fight; the reset walks it home (B-159: even walled). S-103b Surge: the Heart steps toward the core and stops a
 // cell short; a linked tether over the core hits 10 once per 1.5 s, a severed one never; an unlinked Node fires an ember at
-// 3 s in sight (first shots staggered), none with rock between, none in Drift. Browser: drawn live; page hidden resumes.
+// 3 s in sight (first shots staggered), none with rock between, none in Drift. S-103d: the bossrun --boss=triad gate. Browser: drawn live; page hidden resumes.
 // Usage: node tests/triad.cjs [--browser] (TRIAD_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -156,6 +156,13 @@ async function nodeChecks(check) {
     check('S-103a Triad down: loot bursts once (shard 120, prism 40, calx 24), toast "broken"; saved triad 1 stays down after a reload; a format-42 save upgrades to triad 0 (SAVE_FORMAT)',
       n1 - n0 === want && n2 === n1 && toast && g.triadDown && s.triad === 1 && back.triadDown && back.triad.down && !!up && up.v === SAVE_FORMAT && up.triad === 0 && fresh.triadDown === false && fresh.triad.state === 'rest',
       JSON.stringify({ loot: n1 - n0, want, again: n2 - n1, toast, saved: s.triad, back: back.triadDown, up: up && [up.v, up.triad] }));
+  }  { // S-103d gate (D-405): tools/bossrun.mjs --boss=triad (surgebot's `triad` route), the world as played, GATE_SEEDS (8) seeds,
+    // plus time to down median 1.5–2× the Crucible's (the plain bossrun.mjs gate of the same commit), per mode
+    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=triad']), require('./gates.cjs').run('bossrun.mjs')]);
+    const med = (o, boss, mode) => { const m = o.match(new RegExp(`^${boss} ${mode}: .*?min to down med ([0-9.]+)`, 'm')); return m ? Number(m[1]) : NaN; };
+    const x = ['drift', 'surge'].map(m => med(out, 'triad', m) / med(ref, 'crucible', m)), line = out.split('\n').find(l => l.startsWith('gate')) || '';
+    check('S-103d: the bossrun.mjs --boss=triad gate passes on 8 seeds (Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, every run down), time to down 1.5–2× the Crucible\'s in each mode',
+      /PASS/.test(line) && x.every(v => v >= 1.5 && v <= 2), `× Crucible ${x.map(v => v.toFixed(2)).join(' / ')} | ` + out.trim().split('\n').map(l => l.slice(0, 70)).join(' | '));
   }
 }
 

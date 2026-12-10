@@ -7,15 +7,20 @@
 // S-61b (D-170): --boss=gyre runs the Shoal's Gyre instead: 2 Wards at ± 4, no Heat Sink (no heat in the Shoal); its rim and
 // a hit from one of its swarm motes count as boss. The same band, seeds and start.
 // S-62 (Q-034): --build=mid runs a mid base build instead (advice, logged in 09; the gate is defined on max).
-// Usage: node tools/bossrun.mjs [--boss=crucible|gyre] [--build=max|mid] [--seeds=8] [--minutes=15] [--mode=drift,surge] [--v]
+// S-103d (D-405): --boss=triad runs the Triad: Gyre + Crucible down (lairs open), the Crucible's start, Sink and Wards, and
+// surgebot's `triad` route (triadbot.mjs). Same band, seeds and deaths rule, plus time to down median 1.5–2× the Crucible's
+// (the bossrun.mjs median of the same commit: smoke passes it with --ref=<min>). Reported: Node linked share, Heart steps.
+// Usage: node tools/bossrun.mjs [--boss=crucible|gyre|triad] [--build=max|mid] [--seeds=8] [--minutes=15] [--mode=drift,surge] [--v]
 import { runBot } from './surgebot.mjs';
 const GATE_SEEDS = 8; // B-092 / D-155: the seed count every gate verdict is defined on (biomefoe.mjs runs on import)
 import { CELL } from '../src/config.js';
 import { tryPlace } from '../src/craft.js';
+import { stampBosses } from '../src/boss.js';
+import { makeTriad } from '../src/triad.js';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
 const seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 15)), modes = arg('mode', 'drift,surge').split(',');
-const V = process.argv.includes('--v'), START = 12, BOSS = arg('boss', 'crucible'), RING = BOSS === 'gyre' ? 3 : 4, BUILD = arg('build', 'max');
+const V = process.argv.includes('--v'), START = 12, BOSS = arg('boss', 'crucible'), RING = BOSS === 'gyre' ? 3 : 4, TRIAD = BOSS === 'triad', BUILD = arg('build', 'max');
 
 /** Places one of `kind` on cell (x, y) by standing the core there (the player's own B / ✦). */
 function place(g, kind, x, y) {
@@ -35,10 +40,11 @@ function cause(g) {
   return 'other';
 }
 
-export function bossRun(seed, mode, ring = RING) {
-  let game = null; const why = { boss: 0, burrower: 0, glitch: 0, other: 0 };
+export function bossRun(seed, mode, ring = RING, triad = TRIAD) {
+  let game = null; const why = { boss: 0, burrower: 0, glitch: 0, other: 0 }, linked = [0, 0, 0];
   const setup = g => {
-    game = g; const w = g.world, B = g.bosses.list.find(b => b.ring === ring), sink = ring === 4;
+    game = g;
+    if (triad) { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: true })), false); g.triad = makeTriad(g); } const w = g.world, B = g.bosses.list.find(b => b.ring === ring), sink = ring === 4;
     const placed = (!sink || place(g, 'sink', B.x + 2, B.y)) && place(g, 'ward', B.x - 4, B.y) && place(g, 'ward', B.x + 4, B.y);
     const d = Math.hypot(w.cx - B.x, w.cy - B.y), sx = Math.round(B.x + (w.cx - B.x) / d * START), sy = Math.round(B.y + (w.cy - B.y) / d * START);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) w.destroy(sx + dx, sy + dy);
@@ -47,8 +53,10 @@ export function bossRun(seed, mode, ring = RING) {
     const hurt = g.hurtPlayer.bind(g);
     g.hurtPlayer = (n, dx, dy) => { if (!g.god && g.player.integrity - n <= 0) why[cause(g)]++; hurt(n, dx, dy); };
   };
-  const r = runBot({ seed, route: 'boss', build: BUILD, mode, minutes, boss: 'on', lair: ring, rift: 'on', anomaly: 'off', setup });
-  return { ...r, why, placed: game.placed, embers: game.bosses.embers, burns: game.bosses.burns, overheats: game.heatState.overheats, swarms: game.swarm.bossSwarms, rims: game.bosses.rims };
+  const onTick = triad ? g => { const t = g.triad; if (t && t.state === 'live') t.links.forEach((l, k) => { linked[k] += l ? 1 : 0; }); linked.n = (linked.n || 0) + 1; } : null;
+  const r = runBot({ seed, route: triad ? 'triad' : 'boss', build: BUILD, mode, minutes, boss: 'on', lair: ring, rift: 'on', anomaly: 'off', setup, onTick });
+  const t = game.triad, tri = triad && t ? { linkShare: linked.map(v => +(v / Math.max(1, linked.n)).toFixed(2)), steps: t.steps, hurts: t.hurts, shoves: t.shoves, triEmbers: t.embers } : {};
+  return { ...r, ...tri, why, placed: game.placed, embers: game.bosses.embers, burns: game.bosses.burns, overheats: game.heatState.overheats, swarms: game.swarm.bossSwarms, rims: game.bosses.rims };
 }
 
 const med = v => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
@@ -61,7 +69,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     const sum = f => rows.reduce((a, r) => a + f(r), 0), why = Object.keys(rows[0].why).map(k => `${k} ${sum(r => r.why[k])}`).join(', ');
     console.log(`${BOSS} ${mode}: down ${rows.filter(r => r.down).length}/${seeds}, min to down med ${med(rows.map(r => r.minutes)).toFixed(2)} (sum ${sum(r => r.minutes).toFixed(2)}), ` +
       `deaths med ${med(rows.map(r => r.deaths))} (sum ${sum(r => r.deaths)}: ${why}), embers ${sum(r => r.embers)}, burns ${sum(r => r.burns)}, swarms ${sum(r => r.swarms)}, rims ${sum(r => r.rims)}, overheats ${sum(r => r.overheats)}, ` +
-      `kills ${sum(r => r.kills)}, placed ${rows.filter(r => r.placed).length}/${seeds}, stuck ${rows.filter(r => r.stuck > 0).length}, skipped ${sum(r => r.skipped)}`);
+      `kills ${sum(r => r.kills)}, placed ${rows.filter(r => r.placed).length}/${seeds}, stuck ${rows.filter(r => r.stuck > 0).length}, skipped ${sum(r => r.skipped)}` +
+      (TRIAD ? `; Node linked share med ${med(rows.map(r => r.linkShare.reduce((a, b) => a + b, 0) / 3)).toFixed(2)}, Heart steps med ${med(rows.map(r => r.steps))}, tether hits ${sum(r => r.hurts)}, shoves ${sum(r => r.shoves)}, Node embers ${sum(r => r.triEmbers)}` : ''));
   }
   if (res.drift && res.surge) {
     const tot = m => res[m].reduce((a, r) => a + r.minutes, 0), ratio = tot('surge') / tot('drift');

@@ -26,5 +26,7 @@ system's line, or a later addition to a part-4 line, goes here.
   cells (Drift: away), 3 Nodes shielded while linked (rock on a tether cuts it), re-knit 4 s, bare Heart, loot once. Save 43 `triad`. `triad.cjs`.
 - Triad reads (S-103c2, `triadview.js`, D-401): look per state, map mark + legend, snap / knit / rise / break, MUSIC_HEART
   while bare, Guide "Bosses" row, ending "Bosses n / 3". `triadview.cjs`, `audio.cjs`.
+- Triad gate (S-103d, `tools/triadbot.mjs` + `bossrun --boss=triad`, D-405): surgebot route `triad`, gated in `triad.cjs`
+  (8 seeds: all down, Surge ÷ Drift 0.8–1.25, Surge deaths med ≤ 1, median 1.5–2× the Crucible's per mode).
 - Boss read (S-103c1, `bossbar.js`, D-400): engaged = live Crucible / Gyre within BOSS_WAKE_R, risen Triad within TRIAD_ENGAGE_R;
   banner (name + one hp bar) placed clear of the HUD, MUSIC_BOSS layer, BOSS_OUTLINE frame over the dark. `bossbar.cjs`.

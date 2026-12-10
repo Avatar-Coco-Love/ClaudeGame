@@ -42,7 +42,7 @@ Order (D-384, D-394): S-101d → a → b → c → M32 (S-103a…d) → d. No ow
 - **S-102d** the "Grained" leaning (two of five offered, fair); M31 ✅ → v1.26 (after M32, D-394). Doubled seams: 5–6 a ring, build 1.099× (Design 322 probe).
 - Cut (D-383): partial pay (Q-073), branching or healing seams, a timed seam, unbreakable cells, Hearth seams.
 
-## M32 — The Triad: a moving third boss whose shield is the rock round it (D-393, `07-Build-Specs-47/48`) → v1.25 (D-394)
+## M32 ✅ — The Triad: a moving third boss whose shield is the rock round it (D-393, `07-Build-Specs-47/48`) → v1.25 (D-394)
 Order (owner, D-394, D-396): a → b → c1 → c2 → d, before S-102d. Capstone: 256 only, rises at the Crucible's lair once Gyre and
 Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D-393).
 - **S-103a** ✅ (Build 326, D-395) Drift form end to end: Heart, 3 Nodes, tethers cut by rock, re-knit, bare Heart,
@@ -50,7 +50,7 @@ Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D
 - **S-103b** ✅ (Build 327, D-398) Surge form: chases, linked tethers hurt, open Nodes fire embers.
 - **S-103c1** ✅ (Build 328, D-400) every boss reads as one: name + health bar at the top, boss music layer, outline.
 - **S-103c2** ✅ (Build 329, D-401) the Triad's reads: look, sounds, map mark + legend, Guide row, "Bosses n / 3".
-- **S-103d** `bossrun --boss=triad` gate (median 1.5–2× the Crucible's, Surge deaths med ≤ 1, ratio 0.8–1.25) + tuning; M32 ✅.
+- **S-103d** ✅ (Build 331, D-405) `bossrun --boss=triad` gate: Drift 1.17 / Surge 1.07 min (1.75 / 1.55× Crucible), ratio 0.841; M32 ✅ v1.25.
 - Cut (D-393): a carving Heart, Nodes that collide, other Node counts, 160 / every-ring Triads, unlock rewards, saved
   fight state, phase attacks.
 

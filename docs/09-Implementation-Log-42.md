@@ -56,3 +56,15 @@ Continues `09-Implementation-Log-41.md` (part 41 at 7.8 KB after session 326). N
 - Workflow review: 5 owner-directed boss PRs became 8 (c split mid-run, the Audit slipped): split at Design, state
   the run's total with its due sessions (D-404). Next: Build 331 S-103d, then S-102d.
 
+
+## Session 331 — Build: S-103d the Triad gate + tuning, M32 ✅ (v1.25.272, D-405)
+- Built: `tools/triadbot.mjs` (surgebot route `triad`; `tick` / `drive` take an aim; a linked Node is no foe), `bossrun
+  --boss=triad` (both bosses down, the Crucible's start / Sink / Wards; reports linked share, Heart steps, tether hits),
+  gate in `triad.cjs` (prestarted in `gates.cjs`; × Crucible from the plain bossrun of the same run).
+- Measured (8 seeds, top): 90 / 0.35: 0.60 / 0.53 min. Tuned 210 / 0.25: Drift 1.17, Surge 1.07 (1.75 / 1.55× the
+  Crucible's 0.67 / 0.69), ratio 0.841, 0 deaths, Nodes linked 6 % / 9 %, 26 / 28 Heart steps, 5 tether hits, 2 Node
+  embers (Surge stays in its lane). The × Crucible check fails on 90 / 0.35 (0.90 / 0.77×).
+- Seen: in Drift the fleeing Heart parks Nodes in rock and the beam must dig to them (slower than Surge); in open
+  caves Surge must cut its own lane. Mid build (advice, Q-034): Drift 7 / 8 down med 3.99, Surge 2 / 8 (deaths med
+  6.5, Glitches + Burrowers): the Triad is a top-build fight; next Design to judge. Probe pitfall: a goal with no path
+  searched the whole map each frame (a 10 min run); goals now cool 1 s. No game bugs. Next: S-102d.

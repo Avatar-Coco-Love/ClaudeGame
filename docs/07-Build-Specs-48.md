@@ -60,6 +60,9 @@ Part 47 holds the idea, the three rules, where it rises and S-103a. Same file ru
   Tune order on a miss: TRIAD_HEART_HP, TRIAD_KNIT_LONG_S, TRIAD_SPIN, TRIAD_R; then the Surge hurt (TRIAD_TETHER_DMG,
   TRIAD_EMBER_S). Reported, not gated: share of time each Node is linked, Heart steps, mid-build times (advice, Q-034).
 - M32 ✅ (D-394: the next minor, v1.25). `04` moves the milestone to ✅, `08-…-5` gets the system's line.
+- **Built** (Build 331, D-405): route in `tools/triadbot.mjs` (Drift herds and cuts toward open Nodes; Surge digs a
+  straight 1-cell lane the Heart follows, crosses the lair after 8 s without a hit); TRIAD_HEART_HP 210, TRIAD_SPIN
+  0.25. Gate in `triad.cjs`: Drift 1.17 / Surge 1.07 min (1.75 / 1.55× the Crucible), ratio 0.841, deaths 0.
 
 ## Cut (D-393)
 - The Heart carving its own way (then rock never shields; the strategy is gone); more or fewer Nodes than three;

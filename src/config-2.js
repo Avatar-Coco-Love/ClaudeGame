@@ -77,8 +77,8 @@ export const SEAM_WARN_S = 0.08, SEAM_TICK_S = 0.3, SEAM_PULSE_HZ = 1.2;
 // TRIAD_RISE_S after the core comes within BOSS_WAKE_R of the lair centre (both bosses down); away > 2 × BOSS_WAKE_R for
 // TRIAD_RESET_S it heals whole and walks home. Drift: a linked tether over the core shoves + TRIAD_HEAT, once per
 // TRIAD_TETHER_CD_S a tether. TRIAD_RGB pale violet (colours.cjs). Loot once.
-export const TRIAD_R = 2.5, TRIAD_SPIN = 0.35, TRIAD_STEP_S = 0.9, TRIAD_BARE_MUL = 0.6, TRIAD_LEASH = 24;
-export const TRIAD_NODE_HP = 12, TRIAD_HEART_HP = 90, TRIAD_KNIT_S = 4, TRIAD_KNIT_LONG_S = 7, TRIAD_RISE_S = 2, TRIAD_RESET_S = 20;
+export const TRIAD_R = 2.5, TRIAD_SPIN = 0.25, TRIAD_STEP_S = 0.9, TRIAD_BARE_MUL = 0.6, TRIAD_LEASH = 24;
+export const TRIAD_NODE_HP = 12, TRIAD_HEART_HP = 210, TRIAD_KNIT_S = 4, TRIAD_KNIT_LONG_S = 7, TRIAD_RISE_S = 2, TRIAD_RESET_S = 20;
 export const TRIAD_HEAT = 0.15, TRIAD_TETHER_CD_S = 1.5, TRIAD_NODE_R = 9, TRIAD_HEART_R = 11;
 // S-103b Surge form: the Heart steps toward the core (downhill) every TRIAD_STEP_S × TRIAD_SURGE_STEP, one cell short of it;
 // a linked tether over the core hits TRIAD_TETHER_DMG + knockback once per TRIAD_TETHER_CD_S (flashing its last

@@ -69,3 +69,12 @@ alternatives). D-398 on.
 - Rejected: let the rotation pause during owner runs (D-402: docs.cjs allows one slip only); bigger PRs to keep the
   count (the 3-PR cap and smoke time favour small ones).
 
+
+## D-405 — S-103d built: the Triad gate, TRIAD_HEART_HP 90 → 210, TRIAD_SPIN 0.35 → 0.25; M32 ✅ v1.25 (Build 331)
+- Bot (`triadbot.mjs`): beam an ember, else an open piece (Drift also one behind rock: the beam cuts to it). Drift
+  presses in while all link (it flees to rock). Surge digs a straight 1-cell lane away (tethers cut, Nodes cross its
+  line); 8 s without a hit → the lair's far side, a new lane. No retreat (the boss route's rule).
+- At 90 / 0.35: 0.60 / 0.53 min (0.90 / 0.77× the Crucible). HP alone (150–220) slowed Drift more (Nodes sit in rock), ratio
+  0.66; SPIN 0.25 evens it. 210 / 0.25: Drift 1.17, Surge 1.07 (1.75 / 1.55×), ratio 0.841, deaths 0.
+- Rejected: SPIN 0.2 (a Drift run stalls); TRIAD_KNIT_LONG_S 9 (ratio 0.77) or 5 (a 2.9 min run); slower Surge steps
+  (pathfinding stall); a bot stepping to see a Node in rock (rock hides it).
