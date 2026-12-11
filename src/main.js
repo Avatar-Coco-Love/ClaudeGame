@@ -45,7 +45,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard } from './tutcard.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -453,6 +453,7 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
   toast(`${MODES[game.mode].name} mode — ${MODES[game.mode].blurb}`, 3200, NOW);
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
+const tutCard = setupTutCard({ $, back, toTitle, isTut: () => !!game.tutorial }); // S-104b: the tutorial's finish card
 $('menu-btn').addEventListener('click', toTitle);
 
 // ---------- Ending (S-24, D-090) ----------
@@ -543,10 +544,10 @@ function frame(now) {
     const take = k => (paused || panelOpen || game.hitstop <= 0) && input.consume(k);
     const scan = take('scan'), beamMode = take('beamMode'), place = take('place'), echoOrder = take('echoOrder'), call = take('call'); // S-16: B / ✦ (and S-43 R / ◇) follow the same rule
     const intent = (paused || panelOpen) ? { move: { x: 0, y: 0 }, aim: null, fire: false, cancel: true } : { ...input.read(sp), scan, beamMode, place, echoOrder, call };
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open) { // S-24: the world holds still under the sequence and the card (D-191: and the map)
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open) { // S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
       else renderer.revealed(game.update(dt, intent));
-      if (game.tutorial && tutorialStep(game)) toast('Tutorial complete', 2600, KEEP); // S-104a: once, as lesson 4 ends
+      if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
       updateHud();
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }
