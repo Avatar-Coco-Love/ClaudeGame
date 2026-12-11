@@ -13,3 +13,14 @@ export function setupTutCard({ $, back, toTitle, isTut }) {
     hide,
   };
 }
+
+/** S-104d1 (B-163, D-413): in lesson 6, while still in Drift, the open Matrix brings its mode row into the sheet's view
+ *  (it sat below the fold at 320 × 568 / 360 × 640) and pulses the Surge button. Any other time (a normal world, Surge
+ *  on, the tutorial over) the pulse is cleared. Called from renderPanel, which runs before the sheet is shown: the
+ *  scroll waits a frame so it measures the open sheet. */
+export function tutorialMatrix(g) {
+  const surge = document.querySelector('#matrix .mode-toggle button[data-mode="surge"]');
+  const on = !!(g.tutorial && g.tutorial.step === 6 && g.mode === 'drift');
+  surge.classList.toggle('tut-pulse', on);
+  if (on) requestAnimationFrame(() => surge.scrollIntoView({ block: 'nearest' }));
+}

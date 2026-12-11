@@ -15,3 +15,12 @@ alternatives). D-413 on.
   often than to switch; it changes the sheet for one lesson); a second hint inside the sheet (a new read where one
   pulse does); closing the Matrix after the buy in lesson 5 (it fights a player still reading the list); folding d1
   into d2 (two new reads in one slice, D-404); a bot bound in wall-clock time (smoke load makes it flaky, B-161).
+
+## D-414 — S-104d1: lesson 6 scrolls the Surge button itself in, a frame after the Matrix renders (Build 338)
+- `tutorialMatrix(g)` (`tutcard.js`, one `renderPanel` line) toggles `.tut-pulse` on the Surge button (cyan border + the
+  `glow` keyframes; reduced motion stills it) while `g.tutorial.step === 6` in Drift, and scrolls that button
+  (`block: 'nearest'`) on the next frame: `renderPanel` runs while the sheet is still hidden, so a scroll then measures
+  nothing. The button, not `.mode-row`: at 320 Large the toggle wraps, and the row's top in view can leave Surge below.
+  Any other render clears the pulse, so a tap on Surge, a normal world or the tutorial's end needs no extra hook. B-163 fixed.
+- Rejected: reordering `openPanel` (unhide before render) for one lesson (a change to every open); a scroll on each
+  frame while open (fights the player's own scroll); scrolling `.mode-row` as specced (above).

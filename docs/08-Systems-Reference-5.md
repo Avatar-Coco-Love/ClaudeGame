@@ -32,5 +32,5 @@ system's line, or a later addition to a part-4 line, goes here.
   banner (name + one hp bar) placed clear of the HUD, MUSIC_BOSS layer, BOSS_OUTLINE frame over the dark. `bossbar.cjs`.
 - Tutorial (S-104a, `tutorial.js`, D-407 / D-409): title `#tutorial-btn` → fresh 160 Drift world, arena (bedrock band at
   TUT_R 14, seeded 8-cell vein), lessons 1–6 in the hint slot on realized state (S-104b, D-411: upgrade, Surge + one
-  Glitch down a cut lane), the finish card `tutcard.js`; never saved (`persist` skips it). `tutorial.cjs`. First-run offer (S-104c,
+  Glitch down a cut lane), the finish card `tutcard.js` (S-104d1, D-414: lesson 6 in Drift scrolls the Matrix's Surge switch in, `.tut-pulse`); never saved (`persist` skips it). `tutorial.cjs`. First-run offer (S-104c,
   D-412, `tutoffer.js`): New World with no save and `settings.tutorialAsked` unset → Tutorial / Skip; `tutoffer.cjs`.
