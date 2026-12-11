@@ -3,7 +3,7 @@
 One PR each (D-063), each usable end to end (D-139), ≤ 1 new module and ≤ 1 new player-facing read each (D-404).
 `main.js` (580), `render.js` (588), `config.js` (590), `game.js` (567) near 600: no new lines in `game.js` / `render.js`;
 ≤ 6 in `main.js` (wiring only); logic in `tutorial.js`, numbers in `config-2.js` (`TUT_*`). Run: a → Audit 334 → b →
-c → Design 337 → d = 4 slices + 2 rotation sessions = 6 sessions to M33 ✅ (v1.26), then S-102d (v1.27, D-406).
+c → Design 337 → d1 → Audit 339 → d2 (D-413) = 5 slices + 3 rotation sessions to M33 ✅ (v1.26), then S-102d (v1.27, D-406).
 
 **Design 332 play-test** (v1.25.272, 390 × 844 touch, a fresh browser): the title shows New World, Settings, Guide and
 one controls line; New World starts a 256 Drift world at once. The first hint ("Left thumb: move · Right thumb: aim +
@@ -51,8 +51,26 @@ Lessons: 1 Move · 2 Mine · 3 Shards · 4 Bank · 5 Upgrade · 6 Surge. Draws: 
   the save: no `SAVE_FORMAT` change); the title button stays for any later run.
 - Checks: shown once on a clean profile, never with a save or after either choice; Skip lands in the chosen mode.
 
-## S-104d — `tutorialrun` gate, M33 ✅ → v1.26
-- `tools/tutorialrun.mjs`: a node bot runs lessons 1–6 on 32 seeds: all finish, median ≤ `TUT_GATE_MIN` 4 min, no
-  lesson > 90 s; prestarted in `gates.cjs`. Guide row "Tutorial: from the title, any time". `MINOR_NAMES` 1.26 = M33.
+## S-104d — split in Design 337 (D-413): d1 the Surge switch in reach, then d2 the gate
+**Design 337 play-test** (v1.25.277, clean profile, touch sticks, 4 runs: 390 × 844 × 3, 320 × 568 × 1): the offer
+shows on the first New World; Tutorial → lessons 1–6 → the card, no page errors, every line in turn. Game time 10.6 /
+14.6 / 18.1 / 20.0 s (a bot: straight lines, no reading). **B-163:** lesson 6 sends the player into the Core Matrix,
+but its mode row is below the sheet's fold at 320 × 568 (toggle bottom 707 px, Large 819, sheet bottom 552) and
+360 × 640 (657 / 624); at every size the open sheet covers the hint slot, so lesson 6's line is unseen while it is open.
+
+### S-104d1 — lesson 6's switch in reach (≤ 1 new read)
+- While `g.tutorial.step === 6` and the mode is Drift, opening the Matrix (and each buy that re-renders it) scrolls
+  `.mode-row` into view (`block: 'nearest'`) and marks the Surge button `.tut-pulse` (the existing `glow` keyframes, cyan,
+  no new colour); gone once Surge is on or the tutorial ends. Logic in `tutcard.js` (`tutorialMatrix(g)`), ≤ 1 line
+  in `main.js` where the Matrix renders (437). Not in a normal world (`g.tutorial` unset: nothing).
+- Checks (in `tutorial.cjs`): at 320 × 568 Large and 360 × 640, step 6 → open Matrix: the Surge button's rect inside the
+  sheet's and the viewport; it alone has `.tut-pulse`; after the tap none has it; a normal world never adds it. Fails on
+  old code (toggle bottom > sheet bottom, measured above).
+
+### S-104d2 — `tutorialrun` gate, M33 ✅ → v1.26
+- `tools/tutorialrun.mjs`: a node bot (the `tutorial.cjs` walk: steer at the vein's far end, then home; buy; Surge; aim
+  at the Glitch) runs lessons 1–6 on 32 seeds: all finish, median game time ≤ `TUT_GATE_S` 45 s, no lesson > 30 s
+  (Design 337: 11–20 s by the bot; the old "median ≤ 4 min, no lesson > 90 s" could never fail). Prestarted in
+  `gates.cjs`. Guide row "Tutorial: from the title, any time". `MINOR_NAMES` 1.26 = M33.
 - Cut (D-407): a hand-made map, voice or characters, teaching the Scanner / beam modes / crafting / sites (the hint line
   does in play, Q-077), rewards carried into a world, a tutorial save, forcing it on a first run.

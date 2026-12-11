@@ -44,3 +44,14 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
 - Observed: the card at 320 × 568 Large fits over the title, Tutorial / Skip stacked (screenshot viewed). A reload in a
   test fires pagehide and saves the running world, so the "asked once" check clears the save without one.
   `tutoffer.cjs` (in `tutorial.cjs`): 4 checks, all fail on old code (no `#tut-offer`). No bugs found.
+
+## Session 337 — Design: the tutorial play-tested end to end; S-104d split d1 / d2 (v1.25.278, D-413)
+- Played from a clean profile with the touch sticks (Playwright): 390 × 844 × 3, 320 × 568 × 1. New World shows the
+  offer once; Tutorial → lessons 1–6 in order → the finish card; no page errors. Bot game time 10.6 / 14.6 / 18.1 /
+  20.0 s (lesson 3, the vein, is the long one: 2.5–10.8 s). Screenshots viewed: offer, vein, Matrix, Surge, card.
+- **B-163** (open → S-104d1): lesson 6 says "switch in the Core Matrix", but the mode row is below the sheet's fold at
+  320 × 568 (toggle bottom 707 px, Large 819, sheet bottom 552) and 360 × 640 (657 / 624); fine at 390 × 844. The
+  open sheet covers the hint slot at every size, so the line is unseen while it is open.
+- Seen, kept: the "+8" bank tick stays beside ◆ 0 a few seconds after the buy (the normal tick); the Surge toast sits
+  mid-screen as the Glitch comes in (the normal first-Surge toast). Q-077 stays no.
+- Specs: S-104d1 (the switch in reach) + S-104d2 (the gate: median ≤ 45 s, no lesson > 30 s; 4 min could never fail).
