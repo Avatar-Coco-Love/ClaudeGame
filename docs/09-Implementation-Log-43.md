@@ -1,20 +1,6 @@
 # 09 — Implementation Log, part 43
 
-Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). Newest last.
-
-## Session 333 — Build: S-104a the tutorial arena + lessons 1–4 (v1.25.274)
-- `tutorial.js` (new): `makeTutorial(g)` cuts a fresh 160 Drift world: rock in [6.5, 14), a bedrock band [14, 15.5),
-  an 8-cell crystal vein at a seeded bearing (`'tut-vein'`), anomaly sites inside void. `tutorialStep` / `tutorialLine`:
-  lessons 1–4 on realized state (moved 3 cells, mined 3, ◆ carried + banked 8, banked 8), "n / 6 · …" in the hint slot;
-  then "Done · ≡ → Title to leave" and a "Tutorial complete" toast, once. Numbers `TUT_*` in `config-2.js`.
-- Title: `#tutorial-btn` in the Settings / Guide row. `persist()` skips `game.tutorial`; weather / rift updates return
-  on it. main.js 580 → 584 lines; no `game.js` / `render.js` lines.
-- `tutorial.cjs` (runStandalone, in smoke): 64 seeds (ring closed 8-connected, vein reachable, nothing else inside,
-  chamber intact), lesson order on 2 seeds, no weather / rift in an hour; browser: planted save byte-equal after a
-  tutorial (deposit, page hide, ≡), Continue loads it; lessons 1–4 walked by touch sticks at 390 × 844 (~10 s);
-  320 Large title row on one line. Fails on old code: no `tutorial.js` / `#tutorial-btn`.
-- Observed (screenshot 390 × 844): the vein sits just below the chamber in the Nexus light, the line at the bottom.
-  Found while building: lesson 3 on cargo alone could soft-lock after an early trip home → carried + banked (D-409).
+Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). Newest last. Session 333 archived in audit 339 (`archive/2026-12-11-09-sessions-330-333.md`).
 
 ## Session 334 — Audit: tutorial sweep, banner placement throttled, 09 archive (v1.25.275, D-410)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `tutorial.js`, its main.js wiring (start,
@@ -63,3 +49,16 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
   Surge on and clears it; a normal world never pulses (screenshot at 320 Large viewed: Surge glows under Attractor).
   After the tap the hull row joins the list and the switch slides below the fold again (fine: the job is done).
 - `tutorial.cjs` +2 checks, both fail on old code (switch below the sheet, no pulse). **B-163 fixed.**
+
+## Session 339 — Audit: tutorial sweep clean, the Triad culled off screen, 09 archive (v1.25.280, D-415)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `tutcard.js` (the finish card,
+  `tutorialMatrix`), `tutoffer.js`, their main.js wiring (New World → offer → Skip comes back; the card's New World
+  keeps a confirm-cancel), `tutorial.cjs` (bounded by game time / frames, no wall-clock walk). No bug found. Checked:
+  the Surge button is static HTML (never null); `renderPanel` is event-driven, so lesson 6's scroll never fights the
+  player's own; leaving at step 6 leaves the pulse on a hidden button, cleared by the next render before any open.
+- Debt carried by audits 330 + 334 fixed first (D-144): `drawTriad` had no off-screen cull → padded box vs view (D-415).
+  New `triadview.cjs` check fails on old code (`[[null,true],[null,true]]`), passes now. Audits 330 / 334 debt → done.
+- D-410…414 spot-checked against the code (banner every 0.25 s, card / offer wiring, `.tut-pulse`): match.
+  `09` sessions 330–333 → `archive/2026-12-11-09-sessions-330-333.md`.
+- Workflow review (D-138): too much: none seen. Too little: a 6-line cull rode two audits as "cheap" (D-144 caught it,
+  as meant). No change (no D-xxx).

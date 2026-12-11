@@ -236,7 +236,7 @@ export class Renderer {
     ctx.save();
     ctx.translate(this.w / 2 + shx, this.h / 2 + shy); ctx.scale(s, s); ctx.translate(-this.cam.x, -this.cam.y);
     this.drawEnemies(ctx, true);
-    drawSpitterTells(this, ctx); drawTriad(this, ctx); drawBossOutlines(this, ctx, left, top, vw, vh); // S-32: the shot tell and bolts read through the dark; S-103a: so does the Triad (a body, never terrain); S-103c1: and each boss's outline
+    drawSpitterTells(this, ctx); drawTriad(this, ctx, left, top, vw, vh); drawBossOutlines(this, ctx, left, top, vw, vh); // S-32: the shot tell and bolts read through the dark; S-103a: so does the Triad (a body, never terrain); S-103c1: and each boss's outline
     drawBurrowerTell(this, ctx); // S-53: the surfacing tell reads through the dark
     drawRipples(this, ctx, left, top, vw, vh); // S-87c: its rings read through the dark too
     drawMotes(this, ctx); // S-54: motes glow, so they read through the dark
