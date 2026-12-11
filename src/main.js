@@ -45,7 +45,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -435,6 +435,7 @@ function renderPanel() {
     }
   }
   document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.classList.toggle('selected', b.dataset.mode === g.mode));
+  tutorialMatrix(g); // S-104d1 (B-163): lesson 6's Surge switch in reach, pulsing
   const spires = spiresSeen(g) ? ` · Spires ${spiresLit(g)}/${g.spires.length} lit` : ''; // S-27: once one is found
   $('stats').textContent = `Cells mined ${g.stats.mined} · Glitches cleared ${g.stats.glitches} · Time ${Math.floor(g.stats.time / 60)}m${spires}`; // minutes only: the line redraws with the sheet, not per second
   $('ending-open').classList.toggle('hidden', !g.ended); // S-24: the card stays reachable

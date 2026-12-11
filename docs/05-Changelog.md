@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.25.279 — 2026-12-11
+- Tutorial, last lesson: opening the Core Matrix now brings the Drift / Surge switch into view on small phones and makes
+  the Surge button glow until you tap it.
+
 ## v1.25.278 — 2026-12-11
 - No change in play: the tutorial was played through end to end. Next, on small phones its last lesson will bring the
   Drift / Surge switch into view in the Core Matrix and make it glow, so it is easy to find.

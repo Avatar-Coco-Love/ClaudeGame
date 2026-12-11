@@ -189,6 +189,34 @@ async function browserChecks(browser, url, check, errors, shot) {
       JSON.stringify({ seen, asked, kept, went }));
     await ctx.close();
   }
+  // S-104d1 (B-163): lesson 6 in Drift, the Matrix open at 320 × 568 Large and 360 × 640: the Surge switch scrolled into the
+  // sheet and the viewport, it alone pulsing; the tap clears it; a normal world never pulses.
+  for (const [w, h, large] of [[320, 568, true], [360, 640, false]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+    const ph = await ctx.newPage(); ph.on('pageerror', e => errors.push(`tutorial d1 ${w}: ` + e.message));
+    await ph.goto(url); await ph.evaluate(lg => { localStorage.clear(); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: lg, tutorialAsked: true })); }, large);
+    await ph.reload(); await ph.waitForTimeout(200);
+    const frames = n => ph.evaluate(async k => { for (let i = 0; i < k; i++) await new Promise(r => requestAnimationFrame(r)); }, n);
+    const read = () => ph.evaluate(() => {
+      const sheet = document.querySelector('#matrix .sheet').getBoundingClientRect(), b = document.querySelector('#matrix .mode-toggle button[data-mode="surge"]').getBoundingClientRect();
+      return { open: !document.getElementById('matrix').classList.contains('hidden'), inSheet: b.top >= sheet.top - 1 && b.bottom <= sheet.bottom + 1, inView: b.top >= 0 && b.bottom <= innerHeight,
+        pulse: [...document.querySelectorAll('.tut-pulse')].map(e => e.dataset.mode || e.id), mode: window.__lumen.game.mode, step: window.__lumen.game.tutorial && window.__lumen.game.tutorial.step };
+    });
+    await require('./pinworld.cjs').newWorld(ph); await ph.waitForTimeout(200);
+    await ph.evaluate(() => document.getElementById('matrix-btn').click()); await frames(3);
+    const normal = await read(); await ph.evaluate(() => document.getElementById('matrix-close').click());
+    await ph.click('#menu-btn'); await ph.waitForTimeout(100); await ph.click('#tutorial-btn'); await ph.waitForTimeout(300);
+    const nexus = await ph.evaluate(() => { const g = window.__lumen.game; g.tutorial.step = 6; return g.inNexus(); });
+    await ph.evaluate(() => document.getElementById('matrix-btn').click()); await frames(3);
+    const at6 = await read();
+    if (shot && w === 320) await ph.screenshot({ path: shot.replace(/\.png$/, '') + '-d1.png' });
+    await ph.click('#matrix .mode-toggle button[data-mode="surge"]'); await frames(3);
+    const after = await read();
+    check(`S-104d1 lesson 6 at ${w} × ${h}${large ? ' Large' : ''}: the open Matrix shows the Surge switch inside the sheet and the screen, it alone pulsing; the tap turns Surge on and clears it; a normal world never pulses`,
+      nexus && at6.open && at6.inSheet && at6.inView && JSON.stringify(at6.pulse) === '["surge"]' && after.mode === 'surge' && !after.pulse.length && normal.open && !normal.step && !normal.pulse.length,
+      JSON.stringify({ nexus, normal, at6, after }));
+    await ctx.close();
+  }
   // The title row at 320 × 568, Large text: three buttons, none overflowing or wrapping.
   {
     const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });

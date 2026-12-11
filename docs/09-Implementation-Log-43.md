@@ -55,3 +55,11 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
 - Seen, kept: the "+8" bank tick stays beside ◆ 0 a few seconds after the buy (the normal tick); the Surge toast sits
   mid-screen as the Glitch comes in (the normal first-Surge toast). Q-077 stays no.
 - Specs: S-104d1 (the switch in reach) + S-104d2 (the gate: median ≤ 45 s, no lesson > 30 s; 4 min could never fail).
+
+## Session 338 — Build: S-104d1 lesson 6's Surge switch in reach (v1.25.279, D-414)
+- Lesson 6 in Drift: the open Matrix scrolls the Surge button into the sheet (a frame later: the sheet is hidden while it
+  renders) and pulses it cyan; any re-render clears it once Surge is on, in a normal world, or after the tutorial.
+- Observed: 320 × 568 Large and 360 × 640: the button inside the sheet and the screen, alone pulsing; the tap turns
+  Surge on and clears it; a normal world never pulses (screenshot at 320 Large viewed: Surge glows under Attractor).
+  After the tap the hull row joins the list and the switch slides below the fold again (fine: the job is done).
+- `tutorial.cjs` +2 checks, both fail on old code (switch below the sheet, no pulse). **B-163 fixed.**
