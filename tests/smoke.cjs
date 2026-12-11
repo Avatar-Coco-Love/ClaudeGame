@@ -156,6 +156,9 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     // B-012: pin the new world's seed. A random seed let "beam mines terrain" fall to 3 cells on a dense-rock column (~1 run in 4).
     await pg.evaluate(() => { window.__rnd = Math.random; Math.random = () => 0.42; });
     await pg.focus('#new-world'); await pg.keyboard.press('Enter'); // keyboard start: Enter is the button's, not a Matrix toggle
+    const offer = await pg.evaluate(() => ({ shown: !document.getElementById('tut-offer').classList.contains('hidden'), focus: document.activeElement?.id, game: !!window.__lumen.game && !window.__lumen.game.demo }));
+    await pg.keyboard.press('Escape'); // S-104c: Esc = Skip, the world starts in the chosen mode
+    check('S-104c a clean profile\'s first New World offers the tutorial (Tutorial focused, no world yet); Esc skips it', offer.shown && offer.focus === 'tut-offer-go' && !offer.game, JSON.stringify(offer));
     await pg.evaluate(() => { Math.random = window.__rnd; });
     await pg.waitForTimeout(300);
     check('Enter on New World starts without opening the Matrix', !(await pg.isVisible('#matrix')));

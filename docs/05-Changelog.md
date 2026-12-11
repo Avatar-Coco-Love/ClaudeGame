@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.25.277 — 2026-12-11
+- New players are asked once: the first New World with no saved world offers "New here? A 3-minute tutorial first?"
+  Tutorial runs it; Skip (or back / Esc) starts your world as before. Either answer is remembered, and the Tutorial
+  button stays on the title for any later run.
+
 ## v1.25.276 — 2026-12-11
 - The Tutorial now runs to the end: after banking your first Shards it asks you to buy an upgrade in the Core Matrix,
   then to switch to Surge, where one Glitch comes down a fresh tunnel for you to beam. A small card then closes it:

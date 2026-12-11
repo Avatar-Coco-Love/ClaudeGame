@@ -52,7 +52,7 @@ async function browserChecks(browser, url, check, errors) {
     pg.on('pageerror', e => errors.push('anomalyfound: ' + e.message));
     await pg.goto(url); await pg.waitForTimeout(200);
     await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} window.__rnd = Math.random; Math.random = () => 0.42; });
-    await pg.click('#new-world'); await pg.evaluate(() => { Math.random = window.__rnd; }); await pg.waitForTimeout(200);
+    await pg.click('#new-world'); await require('./pinworld.cjs').skipOffer(pg); await pg.evaluate(() => { Math.random = window.__rnd; }); await pg.waitForTimeout(200);
     const px = await pg.evaluate(async () => {
       const g = window.__lumen.game, s = g.anomaly.sites[0], w = g.world;
       s.kind = 'lodestone'; w.explored[s.y * w.w + s.x] = 1;
@@ -69,7 +69,7 @@ async function browserChecks(browser, url, check, errors) {
     ph.on('pageerror', e => errors.push(`anomalyfound ${w}: ` + e.message));
     await ph.goto(url); await ph.waitForTimeout(200);
     await ph.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} window.__rnd = Math.random; Math.random = () => 0.42; });
-    await ph.tap('#new-world'); await ph.evaluate(() => { Math.random = window.__rnd; }); await ph.waitForTimeout(200);
+    await ph.tap('#new-world'); await require('./pinworld.cjs').skipOffer(ph); await ph.evaluate(() => { Math.random = window.__rnd; }); await ph.waitForTimeout(200);
     const lay = await ph.evaluate(async () => {
       const g = window.__lumen.game; g.research.scanner = true; g.research.wide = true; g.buffs = ['overclock', 'lodestone', 'ballast'];
       g.player.y = g.nexus.y + 400; // out of the Nexus: no Matrix button

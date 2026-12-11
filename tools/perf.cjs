@@ -48,7 +48,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
     await pg.reload(); await pg.waitForTimeout(200); await pg.click('#continue');
   } else {
     await pg.evaluate(() => { window.__rnd = Math.random; Math.random = () => 77.5 / 2 ** 31; }); // New World seed 77
-    await pg.click('#new-world');
+    await pg.click('#new-world'); await require('../tests/pinworld.cjs').skipOffer(pg);
     await pg.evaluate(() => { Math.random = window.__rnd; });
   }
   await pg.waitForTimeout(300);

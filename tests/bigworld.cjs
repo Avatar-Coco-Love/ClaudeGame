@@ -65,7 +65,7 @@ async function browserChecks(browser, url, c, errors) {
 
   // New World is 256; the dev panel shows Ring 90 / 110 there (5 rings) and hides them in a 160 world.
   // B-090 (audit 109): the draw ratio swings by seed (0.45–1.5×), so New World's random seed is pinned for this page.
-  await pg.evaluate(v => { const r = Math.random; Math.random = () => v; document.getElementById('new-world').click(); Math.random = r; },
+  await pg.evaluate(v => { const r = Math.random; Math.random = () => v; document.getElementById('new-world').click(); const o = document.getElementById('tut-offer'); if (!o.classList.contains('hidden')) document.getElementById('tut-offer-skip').click(); Math.random = r; },
     Number(process.env.BIGWORLD_RAND || 0.5));
   await pg.waitForTimeout(300);
   const panel = await pg.evaluate(() => {

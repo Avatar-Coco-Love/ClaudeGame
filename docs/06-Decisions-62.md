@@ -69,3 +69,11 @@ alternatives). D-406 on.
   Nexus burns it before the player beams); a lane cut when the arena is built (an open tunnel from the
   start pulls the eye off the vein in lessons 1–3); a
   third card button "Keep playing" (back already does it).
+
+## D-412 — The tutorial's first-run offer (Build 336, S-104c)
+- `tutoffer.js`: New World with no stored save and `settings.tutorialAsked` unset shows a card ("New here?" · Tutorial
+  / Skip, the finish card's look; Tutorial focused). Skip and back / Esc start the world in the chosen mode; Tutorial
+  runs the title's button. Either answer, and any run from the title's Tutorial button, sets `tutorialAsked` (Settings,
+  no `SAVE_FORMAT` change). main.js: 2 lines. Tests: `pinworld.newWorld` skips the offer while the seed is pinned.
+- Rejected: asking on page load (before the player picks anything); asking again after a title tutorial (they found
+  it); a "don't ask again" box (one answer already settles it); storing the flag in the save (a New World clears it).

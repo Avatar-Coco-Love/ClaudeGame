@@ -14,7 +14,7 @@ async function browserChecks(browser, url, check, errors) {
     await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
     await pg.reload(); await pg.waitForTimeout(200);
     await pg.evaluate(v => { Math.random = () => v; }, s);
-    await pg.click('#new-world'); await pg.waitForTimeout(200);
+    await pg.click('#new-world'); await require('./pinworld.cjs').skipOffer(pg); await pg.waitForTimeout(200);
     await pg.evaluate(() => { const L = window.__lumen; L.game.god = true; L.dev.maxAll(); L.dev.teleport(110); });
     await pg.waitForTimeout(300); // the camera settles on the new spot
     const aim = await pg.evaluate(() => { // the screen point of the nearest breakable solid cell
