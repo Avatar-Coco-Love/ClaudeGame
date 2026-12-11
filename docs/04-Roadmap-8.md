@@ -59,6 +59,6 @@ Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. R
 - **S-104a** ✅ (Build 333, D-409) the arena (160 world, bedrock ring at 14 cells, seeded vein) + lessons 1–4 in the hint
   slot; title-row "Tutorial" button; never saved (the stored save unchanged).
 - **S-104b** ✅ (Build 335, D-411) lessons 5–6 (Upgrade, Surge: one seeded Glitch down a cut lane) + the finish card.
-- **S-104c** the first-run offer on New World (Tutorial / Skip), a Settings flag, no save format change.
+- **S-104c** ✅ (Build 336, D-412) the first-run offer on New World (Tutorial / Skip), a Settings flag, no save format change.
 - **S-104d** `tutorialrun` gate (32 seeds, all six lessons, median ≤ 4 min), Guide row; M33 ✅ → v1.26.
 - Cut (D-407): a hand-made map, characters or voice, teaching Scanner / beam modes / crafting / sites (Q-077), rewards, a tutorial save, a forced run.

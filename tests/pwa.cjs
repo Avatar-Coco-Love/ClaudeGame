@@ -57,7 +57,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     const ver = title ? await page.textContent('#version') : '';
     if (shots) await page.screenshot({ path: path.join(shots, 'pwa-offline-title.png') });
     await page.evaluate(() => { window.__rnd = Math.random; Math.random = () => 0.42; }).catch(() => {});
-    if (title) { await page.click('#new-world'); await page.waitForTimeout(300); }
+    if (title) { await page.click('#new-world'); await require('./pinworld.cjs').skipOffer(page); await page.waitForTimeout(300); }
     const started = title && await page.evaluate(() => !!window.__lumen?.game && !window.__lumen.game.demo &&
       document.getElementById('title').classList.contains('hidden')).catch(() => false);
     check('S-38: offline reload shows the title, New World starts, no page errors', title && started && errs.length === 0,

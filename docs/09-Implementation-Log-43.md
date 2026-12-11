@@ -37,3 +37,10 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
   fits with no scroll (screenshot viewed). `tutorial.cjs`: lessons 1–6 lines + "fires once", the bot, the card check.
 - **B-162** (test only): the touch walk got stuck 1 run in 3 on the trip home (40 s, cargo 12, a tunnel corner): the
   right stick now aims home too, so the core mines its way back; 4 / 4 runs pass.
+
+## Build 336 — S-104c the tutorial's first-run offer (v1.25.277, D-412)
+- `tutoffer.js` (card `#tut-offer`), `settings.tutorialAsked`; main.js 587 lines (+2). 7 test files that start a
+  clean-profile world skip the offer (`pinworld.skipOffer`, inside the seed pin); smoke's Enter start checks it + Esc.
+- Observed: the card at 320 × 568 Large fits over the title, Tutorial / Skip stacked (screenshot viewed). A reload in a
+  test fires pagehide and saves the running world, so the "asked once" check clears the save without one.
+  `tutoffer.cjs` (in `tutorial.cjs`): 4 checks, all fail on old code (no `#tut-offer`). No bugs found.

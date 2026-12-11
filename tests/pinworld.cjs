@@ -8,9 +8,13 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const PIN_R = 0.42; // seed (0.42 * 2 ** 31) | 0: the Spire tests' world (`spire.cjs` foundChecks prove its gaps)
 
+// S-104c: a clean profile's first New World shows the tutorial offer; Skip starts the world (call it while still pinned).
+const skipOffer = page => page.evaluate(() => { const o = document.getElementById('tut-offer');
+  if (o && !o.classList.contains('hidden')) document.getElementById('tut-offer-skip').click(); });
+
 async function newWorld(page, tap = false, r = PIN_R) {
   await page.evaluate(r => { window.__rnd = Math.random; Math.random = () => r; }, r);
-  try { await (tap ? page.tap('#new-world') : page.click('#new-world')); }
+  try { await (tap ? page.tap('#new-world') : page.click('#new-world')); await skipOffer(page); }
   finally { await page.evaluate(() => { Math.random = window.__rnd; }); }
 }
 
@@ -34,7 +38,7 @@ function run() {
     detail: hits.slice(0, 12).join(', ') + (hits.length > 12 ? ` … ${hits.length} in all` : '') }];
 }
 
-module.exports = { run, unpinned, newWorld, PIN_R };
+module.exports = { run, unpinned, newWorld, skipOffer, PIN_R };
 if (require.main === module) {
   const res = run();
   for (const r of res) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : ': ' + r.detail}`);

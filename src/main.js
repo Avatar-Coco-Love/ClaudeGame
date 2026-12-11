@@ -45,7 +45,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard } from './tutcard.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -128,6 +128,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
 $('continue').addEventListener('click', () => start(store.read()));
 $('tutorial-btn').addEventListener('click', () => start(null, null, true)); // S-104a (D-407): the stored save is never touched
 const showGrow = setupGrow({ $, store, start, toast }); // S-93a (D-302): the title's Grow button
+const tutOffer = setupTutOffer({ $, back, settings, setSetting }); // S-104c (D-412)
 const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 /** S-29 (D-062), S-100a: the chooser (two seeded leanings or Plain; a cancel keeps the world), then a fresh random world one
  *  cycle on. Carries cycle, records, mode; resets everything else. `then` runs after the new world starts. */
@@ -142,6 +143,7 @@ function newCycle(save, opener, then) {
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {
+  if (!store.exists() && tutOffer.ask()) return; // S-104c: the first-run offer (once; Skip comes back here)
   if (store.exists()) {
     const msg = store.read() ? 'Start a new world? Your current world and upgrades will be replaced.'
       : 'A save this version of the game cannot read (from a newer version, or damaged) is stored. Replace it with a new world?';

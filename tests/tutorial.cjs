@@ -203,6 +203,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     check('S-104a 320 Large title row: Settings · Guide · Tutorial on one line, none overflowing', r.n === 3 && r.large && !r.over.length && r.row && r.inView && r.oneLine, JSON.stringify(r));
     await ctx.close();
   }
+  await require('./tutoffer.cjs').browserChecks(browser, url, check, errors, shot); // S-104c the first-run offer
 }
 
 module.exports = { nodeChecks, browserChecks };
