@@ -55,3 +55,17 @@ alternatives). D-406 on.
   at once on a turn to 844 × 390.
 - Rejected: a ResizeObserver on all 12 boxes (more code, misses hint text that reflows without a box resize); placing
   only on resize (the hint and action column change while the banner is up, so it could sit on a box for the fight).
+
+## D-411 — The tutorial's lessons 5–6 and finish card (Build 335, S-104b)
+- 5 Upgrade ends at `stats.upgrades` ≥ 1 (lesson 4's 8 ◆ pay level 0). 6 Surge reads "Surge: Glitches hunt · switch in
+  the Core Matrix", then "Beam the Glitch"; ends at `stats.glitches` ≥ 1. `tutorialStep` holds natural spawns in every
+  lesson (`spawnTimer` = ∞, the world is never saved) and, in lesson 6 in Surge with no Glitch alive, sends one tier-0
+  Glitch at `TUT_GLITCH_AT` 12.5 cells on a `'tut-glitch'` bearing, down a 2-wide lane cut from there to the chamber (the
+  arena is solid rock: a Glitch spawned in it could never move). A death or a give-up empties the list: it comes again.
+- The card (`tutcard.js`, `#tut-done`, the ending's look) shows on the frame lesson 6 ends and holds the world. New World
+  clicks the title's own button (its confirm; a cancel keeps the card); Title = ≡; back / Esc dismisses it in the arena.
+  The "Tutorial complete" toast is gone (the card says it). main.js: 1 new line + 3 edits.
+- Rejected: a Glitch from the normal timer (random place and time, a soft lock in rock); one spawned in the chamber (the
+  Nexus burns it before the player beams); a lane cut when the arena is built (an open tunnel from the
+  start pulls the eye off the vein in lessons 1–3); a
+  third card button "Keep playing" (back already does it).

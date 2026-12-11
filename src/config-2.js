@@ -100,3 +100,4 @@ export const MUSIC_HEART = { gain: 0.08, hz: 87, triMix: 0.3, lowpassHz: 260, wo
 // TUT_BAND wide so no diagonal gap); TUT_CHAMBER: world.js's open chamber; TUT_VEIN: crystal cells (≥ 8 ◆ at min yield 1).
 export const TUT_SIZE = 160, TUT_R = 14, TUT_BAND = 1.5, TUT_CHAMBER = 6.5, TUT_VEIN = 8, TUT_LESSONS = 6;
 export const TUT_MOVE = 3, TUT_MINE = 3, TUT_SHARDS = 8; // lesson goals: cells moved, cells mined, ◆ carried / banked
+export const TUT_GLITCH_AT = 12.5; // S-104b: lesson 6's Glitch, cells from the Nexus (the lane's outer end, inside TUT_R)

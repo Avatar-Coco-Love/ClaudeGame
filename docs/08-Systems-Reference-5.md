@@ -31,4 +31,5 @@ system's line, or a later addition to a part-4 line, goes here.
 - Boss read (S-103c1, `bossbar.js`, D-400): engaged = live Crucible / Gyre within BOSS_WAKE_R, risen Triad within TRIAD_ENGAGE_R;
   banner (name + one hp bar) placed clear of the HUD, MUSIC_BOSS layer, BOSS_OUTLINE frame over the dark. `bossbar.cjs`.
 - Tutorial (S-104a, `tutorial.js`, D-407 / D-409): title `#tutorial-btn` → fresh 160 Drift world, arena (bedrock band at
-  TUT_R 14, seeded 8-cell vein), lessons 1–4 in the hint slot on realized state; never saved (`persist` skips it). `tutorial.cjs`.
+  TUT_R 14, seeded 8-cell vein), lessons 1–6 in the hint slot on realized state (S-104b, D-411: upgrade, Surge + one
+  Glitch down a cut lane), the finish card `tutcard.js`; never saved (`persist` skips it). `tutorial.cjs`.

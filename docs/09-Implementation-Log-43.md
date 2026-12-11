@@ -29,3 +29,11 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
 - D-403…409 spot-checked against the code: match. `09` sessions 324–329 → `archive/2026-12-10-09-sessions-324-329.md`.
 - Workflow review (D-138): too much: none seen; the S-104a PR was tight (4 main.js lines). Too little: a gate for the
   tutorial's own reach (walk it to Done on many seeds) waits for S-104b's lessons 5–6; no change (no D-xxx).
+
+## Build 335 — S-104b the tutorial's lessons 5–6 + the finish card (v1.25.276, D-411)
+- `tutorial.js`: lessons 5 (upgrade) and 6 (Surge, one Glitch down a cut lane, sent again after a death); `tutcard.js`
+  the finish card; `TUT_GLITCH_AT` in `config-2.js`. main.js 585 lines (+1).
+- Observed: the node bot (8 seeds) beams the Glitch in ~1.7 s of game time once in Surge; the card at 320 × 568 Large
+  fits with no scroll (screenshot viewed). `tutorial.cjs`: lessons 1–6 lines + "fires once", the bot, the card check.
+- **B-162** (test only): the touch walk got stuck 1 run in 3 on the trip home (40 s, cargo 12, a tunnel corner): the
+  right stick now aims home too, so the core mines its way back; 4 / 4 runs pass.

@@ -1,11 +1,13 @@
-// S-104a the Tutorial (D-407): the arena + lessons 1–4. smoke.cjs calls nodeChecks + browserChecks.
+// S-104a / b the Tutorial (D-407): the arena + lessons 1–6 + the finish card. smoke.cjs calls nodeChecks + browserChecks.
+// S-104b: a node bot walks lessons 5–6 on 8 seeds (buy, switch to Surge, beam the one Glitch; a death sends it again);
+// browser: the finish card fits 320 Large, its New World asks first over a save (a cancel keeps the card).
 // Node: on 64 seeds the bedrock ring is closed (no 8-connected path out), the 8 vein cells are crystal and reachable inside,
 // nothing but chamber / rock / vein inside, the chamber intact; lessons advance on realized state, in the same order on two
 // seeds; weather and rifts never start. Browser: a planted save survives a tutorial run byte for byte; lessons 1–4 walked
 // by the touch sticks at 390 × 844; the title row (Settings · Guide · Tutorial) fits at 320 Large.
 // Usage: node tests/tutorial.cjs (node + browser checks)
 const quiet = new Proxy({}, { get: () => () => {} });
-const KEYS = { move: () => 'WASD', K: () => 'Space' };
+const KEYS = { move: () => 'WASD', K: k => (k === 'matrix' ? 'E' : 'Space') };
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
@@ -52,13 +54,39 @@ async function nodeChecks(check) {
     g.cargo.shard = 3; g.bank.shard = 4; step(); // 7 in all: still lesson 3
     g.bank.shard = 5; step(); // D-409: 3 carried + 5 banked passes lesson 3, not 4
     g.cargo.shard = 0; g.bank.shard = 8; step(); step();
+    g.stats.upgrades = 1; step(); // lesson 6, still in Drift
+    g.mode = 'surge'; step(); // natural spawns held; the lesson's own Glitch sent
+    g.stats.glitches = 1; step(); step();
     return { lines, fired: fired.map(Number).join('') };
   };
   const a = walk(11), b = walk(98765);
   const want = ['1 / 6 · WASD to move', '1 / 6 · WASD to move', '2 / 6 · Aim with mouse · hold click or Space', '3 / 6 · Cyan veins drop Shards ◆: carry 8',
-    '3 / 6 · Cyan veins drop Shards ◆: carry 8', '4 / 6 · Fly home to the Nexus to bank them', 'Done · ≡ → Title to leave', 'Done · ≡ → Title to leave'];
-  check('S-104a lessons 1–4 end on realized state, in order, the same on two seeds; "complete" fires once',
-    JSON.stringify(a.lines) === JSON.stringify(want) && JSON.stringify(b.lines) === JSON.stringify(want) && a.fired === '00000010' && b.fired === a.fired, JSON.stringify(a));
+    '3 / 6 · Cyan veins drop Shards ◆: carry 8', '4 / 6 · Fly home to the Nexus to bank them', '5 / 6 · E at the Nexus · buy an upgrade', '5 / 6 · E at the Nexus · buy an upgrade',
+    '6 / 6 · Surge: Glitches hunt · switch in the Core Matrix', '6 / 6 · Beam the Glitch', 'Done · ≡ → Title to leave', 'Done · ≡ → Title to leave'];
+  check('S-104a/b lessons 1–6 end on realized state, in order, the same on two seeds; "complete" fires once',
+    JSON.stringify(a.lines) === JSON.stringify(want) && JSON.stringify(b.lines) === JSON.stringify(want) && a.fired === '000000000010' && b.fired === a.fired, JSON.stringify(a));
+  // S-104b bot: lessons 5–6 on 8 seeds through the real update: buy at the Nexus, switch to Surge, beam the one Glitch.
+  {
+    const res = [];
+    for (let s = 1; s <= 8; s++) {
+      const g = make(s * 104729); g.tutorial.step = 5; g.bank.shard = 8;
+      const bought = g.buy('beam'); tutorialStep(g); const at6 = g.tutorial.step === 6;
+      for (let i = 0; i < 120; i++) { g.update(1 / 60, { move: { x: 0, y: 0 }, aim: null, fire: false }); tutorialStep(g); } // 2 s of Drift
+      const driftFoes = g.enemies.length; g.setMode('surge'); tutorialStep(g);
+      const sent = g.enemies.length === 1 && Math.hypot(g.enemies[0].x - g.nexus.x, g.enemies[0].y - g.nexus.y) > 12 * CELL;
+      let t = 0, done = false, most = 0;
+      while (t < 90 && !done) {
+        const p = g.player, e = g.enemies[0]; let aim = null, fire = false, move = { x: 0, y: 0 };
+        if (e) { const dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy); aim = { x: dx, y: dy }; fire = d < g.beamRange() * 0.95; if (!fire) move = { x: dx / d, y: dy / d }; }
+        g.update(1 / 60, { move, aim, fire }); t += 1 / 60; done = tutorialStep(g); most = Math.max(most, g.enemies.length);
+      }
+      // a death: the core back at the Nexus, the Glitch list emptied -> the lesson sends it again
+      const h = make(s * 104729 + 1); h.tutorial.step = 6; h.mode = 'surge'; tutorialStep(h); h.enemies = []; tutorialStep(h);
+      res.push({ s, bought, at6, driftFoes, sent, done, t: +t.toFixed(1), most, again: h.enemies.length === 1 });
+    }
+    check('S-104b bot, 8 seeds: an upgrade ends lesson 5; Surge sends one Glitch from the edge (none before, never 2), beaming it ends lesson 6 < 90 s; sent again after a death',
+      res.every(r => r.bought && r.at6 && r.driftFoes === 0 && r.sent && r.done && r.most === 1 && r.again), JSON.stringify(res.filter(r => !(r.bought && r.at6 && r.sent && r.done && r.most === 1 && r.again)).slice(0, 3)));
+  }
   {
     const g = make(5), lines = [tutorialLine(g, true, KEYS)]; g.player.y += 4 * CELL; tutorialStep(g); lines.push(tutorialLine(g, true, KEYS));
     check('S-104a touch lines: "Left thumb: move", then "Right thumb: aim + mine the rock"',
@@ -112,7 +140,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     const lines = [], add = s => { if (s && lines[lines.length - 1] !== s) lines.push(s); };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [L, R] });
     // B-161 (Audit 334): bounded by game time (40 s; the walk takes ~10 s), not 300 wall-clock steps, which ran out
-    // under a loaded smoke run's slow frames; the wall cap only guards against a stalled page
+    // under a loaded smoke run's slow frames; the wall cap only guards against a stalled page. S-104b: the right stick
+    // aims home too, so a corner of the dug tunnel never blocks the way back (1 run in 3 stuck at 40 s with cargo 12)
     for (let i = 0; i < 3000; i++) {
       const s = await ph.evaluate(() => {
         const g = window.__lumen.game, v = g.tutorial.vein, far = v[v.length - 1], home = g.cargo.shard + g.bank.shard >= 8;
@@ -120,17 +149,44 @@ async function browserChecks(browser, url, check, errors, shot) {
         return { a, home, step: g.tutorial.step, hint: document.getElementById('hint').textContent, t: g.stats.time };
       });
       add(s.hint);
-      if (s.step > 4 || s.t > 40) break;
+      if (s.step > 4 || s.t > 40) break; // lessons 5–6: the node bot above
       const m = { x: Math.cos(s.a) * 50, y: Math.sin(s.a) * 50 };
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...L, x: L.x + m.x, y: L.y + m.y }, s.home ? R : { ...R, x: R.x + m.x, y: R.y + m.y }] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...L, x: L.x + m.x, y: L.y + m.y }, { ...R, x: R.x + m.x, y: R.y + m.y }] });
       await ph.waitForTimeout(100);
     }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await ph.waitForTimeout(100);
     add(await ph.evaluate(() => document.getElementById('hint').textContent));
-    const want = ['1 / 6 · Left thumb: move', '2 / 6 · Right thumb: aim + mine the rock', '3 / 6 · Cyan veins drop Shards ◆: carry 8', '4 / 6 · Fly home to the Nexus to bank them', 'Done · ≡ → Title to leave'];
-    const toastSeen = await ph.evaluate(() => (document.getElementById('toast') || {}).textContent || '');
-    check('S-104a lessons 1–4 walked by the sticks at 390 × 844: each line in turn, then Done + the toast',
-      JSON.stringify(lines) === JSON.stringify(want) && /Tutorial complete/.test(toastSeen), JSON.stringify({ lines, toastSeen }));
+    const want = ['1 / 6 · Left thumb: move', '2 / 6 · Right thumb: aim + mine the rock', '3 / 6 · Cyan veins drop Shards ◆: carry 8', '4 / 6 · Fly home to the Nexus to bank them', '5 / 6 · Tap Core Matrix at the Nexus · buy an upgrade'];
+    check('S-104a lessons 1–4 walked by the sticks at 390 × 844: each line in turn, then lesson 5',
+      JSON.stringify(lines) === JSON.stringify(want), JSON.stringify({ lines, end: await ph.evaluate(() => [window.__lumen.game.tutorial.step, window.__lumen.game.stats.time, window.__lumen.game.bank.shard, window.__lumen.game.cargo.shard]) }));
+    await ctx.close();
+  }
+  // S-104b the finish card at 320 × 568 Large, over a save: it fits; New World asks first (a cancel keeps the card), then starts.
+  {
+    const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
+    const ph = await ctx.newPage(); ph.on('pageerror', e => errors.push('tutorial card: ' + e.message));
+    await ph.goto(url); await ph.evaluate(() => { localStorage.clear(); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true })); });
+    await ph.reload(); await ph.waitForTimeout(200);
+    await require('./pinworld.cjs').newWorld(ph); await ph.waitForTimeout(200); await ph.click('#menu-btn'); await ph.waitForTimeout(100);
+    await ph.click('#tutorial-btn'); await ph.waitForTimeout(300);
+    const seen = await ph.evaluate(async () => {
+      const g = window.__lumen.game; g.tutorial.step = 6; g.stats.glitches = 1;
+      for (let i = 0; i < 60 && document.getElementById('tut-done').classList.contains('hidden'); i++) await new Promise(r => requestAnimationFrame(r));
+      const t0 = g.stats.time; for (let i = 0; i < 10; i++) await new Promise(r => requestAnimationFrame(r));
+      const c = document.getElementById('tut-done'), sh = c.querySelector('.sheet').getBoundingClientRect(), bs = [...c.querySelectorAll('button')];
+      return { open: !c.classList.contains('hidden'), held: g.stats.time === t0, fits: sh.top >= 0 && sh.bottom <= innerHeight && sh.right <= innerWidth && sh.left >= 0,
+        noScroll: c.querySelector('.sheet').scrollHeight <= c.querySelector('.sheet').clientHeight + 1, over: bs.filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.id), text: c.textContent };
+    });
+    if (shot) await ph.screenshot({ path: shot.replace(/\.png$/, '') + '-card.png' });
+    const asked = []; ph.once('dialog', d => { asked.push(d.message()); d.dismiss(); });
+    await ph.click('#tut-done-new'); await ph.waitForTimeout(150);
+    const kept = await ph.evaluate(() => ({ tut: !!window.__lumen.game.tutorial, card: !document.getElementById('tut-done').classList.contains('hidden') }));
+    ph.once('dialog', d => { asked.push(d.message()); d.accept(); });
+    await ph.click('#tut-done-new'); await ph.waitForTimeout(300);
+    const went = await ph.evaluate(() => ({ tut: !!window.__lumen.game.tutorial, card: !document.getElementById('tut-done').classList.contains('hidden'), size: window.__lumen.game.world.w }));
+    check('S-104b finish card at 320 Large: shown as lesson 6 ends, the world held, fits with no scroll; New World asks first over a save (cancel keeps the card), then starts a world',
+      seen.open && seen.held && seen.fits && seen.noScroll && !seen.over.length && /Switch any time at the Nexus/.test(seen.text) && asked.length === 2 && kept.tut && kept.card && !went.tut && !went.card,
+      JSON.stringify({ seen, asked, kept, went }));
     await ctx.close();
   }
   // The title row at 320 × 568, Large text: three buttons, none overflowing or wrapping.
