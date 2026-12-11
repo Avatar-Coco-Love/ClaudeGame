@@ -9,6 +9,7 @@ import { TRIAD_RGB, TRIAD_HUE, TRIAD_RISE_S, TRIAD_NODE_R, TRIAD_KNIT_S, TRIAD_K
 import { solidOnLine } from './triad.js';
 
 const TAU = Math.PI * 2, PAIRS = [[0, 1], [1, 2], [2, 0]], GLINT_HZ = 0.4, PULSE_S = 1.2, STUB_MIN = CELL * 0.6, STUB_MAX = CELL * 1.2;
+const CULL_PAD = CELL * 1.6; // past the bare Heart's widest pulse ring (0.42 × 2.6 cells) plus its 10 px glow
 const hexPath = (ctx, x, y, R, a = 0) => { ctx.beginPath(); for (let k = 0; k < 6; k++) { const b = a + k * TAU / 6; ctx[k ? 'lineTo' : 'moveTo'](x + Math.cos(b) * R, y + Math.sin(b) * R); } ctx.closePath(); };
 
 /** Where the segment (x0, y0)–(x1, y1) first enters a solid cell, as a 0…1 fraction of it (1: never). */
@@ -25,11 +26,16 @@ export function rockAt(w, x0, y0, x1, y1) {
   return Math.max(0, Math.min(1, lo));
 }
 
-/** The world pass (over the darkness, beside the spitter tells). `r.triadDrawn` counts what was drawn (tests). */
-export function drawTriad(r, ctx) {
+/** The world pass (over the darkness, beside the spitter tells). `r.triadDrawn` counts what was drawn (tests); off screen
+ *  (the box round its Heart and Nodes, padded for the pulse ring and glow, misses the view) nothing is drawn and
+ *  `r.triadCulled` is set (audits 330 / 334 debt, D-415). */
+export function drawTriad(r, ctx, left = -Infinity, top = -Infinity, vw = Infinity, vh = Infinity) {
   const g = r.game, t = g.triad;
-  r.triadDrawn = null;
+  r.triadDrawn = null; r.triadCulled = false;
   if (!t || t.down || t.state === 'rest' || g.endSeq) return;
+  let x0 = t.heart.x, y0 = t.heart.y, x1 = x0, y1 = y0;
+  for (const q of t.nodes) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
+  if (x0 - CULL_PAD > left + vw || y0 - CULL_PAD > top + vh || x1 + CULL_PAD < left || y1 + CULL_PAD < top) { r.triadCulled = true; return; }
   const still = g.settings && g.settings.reducedMotion, col = `rgb(${TRIAD_RGB})`, h = t.heart, n = { rise: 0, linked: 0, stubs: 0, shields: 0, open: 0, arcs: 0, bare: 0 };
   r.triadDrawn = n;
   ctx.save();

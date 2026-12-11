@@ -112,6 +112,12 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.waitForTimeout(1500);
   const c = await drawn();
   if (shot) await pg.screenshot({ path: shot + '-bare.png' });
+  const cull = await pg.evaluate(async () => { // D-415: a view rect beside the Triad draws nothing; one just touching its pad still draws
+    const R = window.__lumen.renderer, t = window.__lumen.game.triad, { drawTriad } = await import('./src/triadview.js'), xs = [t.heart.x, ...t.nodes.map(q => q.x)];
+    const out = []; for (const left of [Math.max(...xs) + 32 * 1.7, Math.max(...xs) + 32 * 1.5]) { drawTriad(R, R.ctx, left, t.heart.y - 100, 400, 200); out.push([R.triadCulled, !!R.triadDrawn]); }
+    return out;
+  });
+  check('D-415 Triad cull: a view just past its padded box draws nothing; one inside the pad still draws', J(cull) === J([[true, false], [false, true]]), J(cull));
   await pg.evaluate(() => { const g = window.__lumen.game, t = g.triad; t.heart.hp = 0; });
   await pg.waitForTimeout(300);
   const gone = await legend(), down = await pg.evaluate(() => window.__lumen.game.triadDown);

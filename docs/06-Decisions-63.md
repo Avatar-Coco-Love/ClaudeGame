@@ -24,3 +24,12 @@ alternatives). D-413 on.
   Any other render clears the pulse, so a tap on Surge, a normal world or the tutorial's end needs no extra hook. B-163 fixed.
 - Rejected: reordering `openPanel` (unhide before render) for one lesson (a change to every open); a scroll on each
   frame while open (fights the player's own scroll); scrolling `.mode-row` as specced (above).
+
+## D-415 — The Triad is drawn only when its padded box meets the view (Audit 339)
+- `drawTriad(r, ctx, left, top, vw, vh)` (`triadview.js`) skips everything, setting `r.triadCulled`, when the box round
+  its Heart and three Nodes, padded by 1.6 cells (the bare Heart's widest pulse ring, 0.42 × 2.6 cells, plus its 10 px
+  glow), misses the view. Carried by audits 330 and 334, fixed first (D-144). A `triadview.cjs` check calls it with a view
+  just past the pad (nothing drawn) and one just inside (drawn); it fails on the old code.
+- Rejected: culling each tether / Node on its own (more tests per frame than it saves for three bodies); leaving it to
+  the canvas clip (every path and shadow was still built off screen); a cull by the Heart's cell alone (Nodes orbit out
+  of it, so a Node at the screen's edge would vanish).
