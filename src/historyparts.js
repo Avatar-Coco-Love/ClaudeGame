@@ -70,6 +70,7 @@ export const MINOR_NAMES = {
   '1.19': 'M24 Seep',
   '1.20': 'M25 Bolide',
   '1.21': 'M26 Temper',
+  '1.26': 'M33 Tutorial', // D-416: ships with S-104d2
   '1.25': 'M32 Triad', // D-394: ships with S-103d
   '1.24': 'M30 Ledger',
   '1.23': 'M29 Leanings',

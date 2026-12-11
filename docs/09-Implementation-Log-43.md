@@ -62,3 +62,11 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
   `09` sessions 330–333 → `archive/2026-12-11-09-sessions-330-333.md`.
 - Workflow review (D-138): too much: none seen. Too little: a 6-line cull rode two audits as "cheap" (D-144 caught it,
   as meant). No change (no D-xxx).
+
+## Session 340 — Build: S-104d2 `tutorialrun` gate, Guide row, M33 ✅ (v1.26.281, D-416)
+- `tools/tutorialrun.mjs`: 32 / 32 finish, median 8.8 s, range 6.8–12.2 s, lesson max 0.6 / 3.2 / 6.0 / 2.0 / 0.0 /
+  2.1 s; fails with lesson 6's Glitch unsent. ~1 s wall time. `tutorial.cjs` + `guide.cjs` checks.
+- Observed: a far-end-only walk leaves 7 ◆ on 11 / 32 seeds (one column untouched); a chase from off the lane's axis
+  pins core and Glitch either side of the chamber wall (3 / 32). Bot routes round both (D-416); a player sees them.
+- **B-164** (fixed): the Guide's Seep, Bolide, Temper, Knot, Seam and Triad rows had no CSS (16 px ink, no margin);
+  now one row style. Check fails on old code (`g-tut:16px`). Screenshot at 360 × 640 viewed.

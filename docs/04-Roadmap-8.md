@@ -54,12 +54,12 @@ Crucible are down. Supersedes M14's cut of "a roaming boss" for this one boss (D
 - Cut (D-393): a carving Heart, Nodes that collide, other Node counts, 160 / every-ring Triads, unlock rewards, saved
   fight state, phase attacks.
 
-## M33 — The Tutorial: a fenced arena from a fresh small world, six lessons in order, never saved (D-406 / D-407, `07-Build-Specs-49.md`) → v1.26
+## ✅ M33 — The Tutorial (v1.26.281): a fenced arena from a fresh small world, six lessons in order, never saved (D-406 / D-407, `07-Build-Specs-49.md`) → v1.26
 Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. Run: a → Audit 334 → b → c → Design 337 ✅ → d1 → Audit 339 → d2 (D-413).
 - **S-104a** ✅ (Build 333, D-409) the arena (160 world, bedrock ring at 14 cells, seeded vein) + lessons 1–4 in the hint
   slot; title-row "Tutorial" button; never saved (the stored save unchanged).
 - **S-104b** ✅ (Build 335, D-411) lessons 5–6 (Upgrade, Surge: one seeded Glitch down a cut lane) + the finish card.
 - **S-104c** ✅ (Build 336, D-412) the first-run offer on New World (Tutorial / Skip), a Settings flag, no save format change.
 - **S-104d1** ✅ (Build 338, D-414) lesson 6: the open Matrix scrolls the Surge switch in and pulses it (B-163 fixed).
-- **S-104d2** (Build 340) `tutorialrun` gate (32 seeds, all six lessons, median ≤ 45 s bot game time), Guide row; M33 ✅ → v1.26.
+- **S-104d2** ✅ (Build 340, D-416) `tutorialrun` gate (32 / 32, median 8.8 s ≤ 45), Guide row; M33 ✅ v1.26. B-164 fixed.
 - Cut (D-407): a hand-made map, characters or voice, teaching Scanner / beam modes / crafting / sites (Q-077), rewards, a tutorial save, a forced run.

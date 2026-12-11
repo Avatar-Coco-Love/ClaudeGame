@@ -33,3 +33,15 @@ alternatives). D-413 on.
 - Rejected: culling each tether / Node on its own (more tests per frame than it saves for three bodies); leaving it to
   the canvas clip (every path and shadow was still built off screen); a cull by the Heart's cell alone (Nodes orbit out
   of it, so a Node at the screen's edge would vanish).
+
+## D-416 — S-104d2: the tutorialrun gate (32 seeds, median ≤ 45 s, no lesson > 30 s); M33 ✅ v1.26 (Build 340)
+- `tools/tutorialrun.mjs` plays lessons 1–6 through `g.update` on 32 seeds (`TUT_GATE_S` 45, `TUT_LESSON_MAX_S` 30 in
+  `config-2.js`), prestarted in `gates.cjs`, read by `tutorial.cjs`. Measured: 32 / 32, median 8.8 s, range 6.8–12.2 s,
+  worst lesson 6.0 s (lesson 3). Fails with lesson 6's Glitch never sent (proved). Guide row `.g-tut` under Modes;
+  `MINOR_NAMES` 1.26 = M33. B-164 (Guide rows Seep…Triad unstyled, 16 px) fixed in `style.css` + a check.
+- The bot mines the nearest crystal left, not the vein's far end as specced: a one-tunnel walk to the far end left a
+  column standing on 11 of 32 seeds (7 ◆ at low yields). In lesson 6 it lines up on the lane's axis inside the chamber
+  first: chasing straight from off-axis pinned it on the chamber wall with the Glitch held in the lane (3 of 32).
+  A player sees both (cyan cells left; the lane's mouth), so neither is a game change.
+- Rejected: bounds from the bot's own times (≈ 2× median), which a slow lesson could still pass only with luck; a
+  browser walk (touch-timed, flaky under load, B-161); the far-end walk with a longer cap (stuck, never slow).
