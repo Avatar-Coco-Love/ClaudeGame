@@ -55,6 +55,8 @@ export function renderGuide(body, state, keyFor, touch) {
   const cards = list => { const box = el('div', 'guide-list'); for (const c of list) box.append(card(c, state, keyFor, touch)); return box; };
   const modes = el('div', 'guide-modes');
   for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
+  const tu = el('p', 'g-tut'); tu.append(el('b', null, 'Tutorial'), ' From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.'); // S-104d2
+  modes.append(tu);
   const ores = el('div', 'guide-ores');
   for (const k of Object.keys(RESOURCE)) {
     if (LATER.includes(k) && !state[k]) continue;

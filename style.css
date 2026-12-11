@@ -247,8 +247,8 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
 #guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
 .guide-card { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); }
-.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-ore, .g-chord { font-size: calc(13px * var(--ts)); color: var(--dim); }
-.guide-card small { display: block; } .g-mode b, .g-ore b, .g-chord b { color: var(--ink); margin-right: 4px; } .g-mode, .g-ore, .g-chord { margin: 4px 0; }
+.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad { font-size: calc(13px * var(--ts)); color: var(--dim); }
+.guide-card small { display: block; } .g-mode b, .g-tut b, .g-ore b, .g-chord b, .g-seep b, .g-bolide b, .g-temper b, .g-knot b, .g-seam b, .g-triad b { color: var(--ink); margin-right: 4px; } .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad { margin: 4px 0; }
 .g-glyph { flex: none; width: 32px; text-align: center; font-size: calc(20px * var(--ts)); color: var(--cyan); }
 .g-ore .g-glyph, .g-chord .g-glyph { display: inline-block; width: 24px; font-size: calc(16px * var(--ts)); }
 .guide-card.locked .g-glyph, .guide-card.locked b { opacity: .35; }

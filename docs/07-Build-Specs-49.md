@@ -67,7 +67,7 @@ but its mode row is below the sheet's fold at 320 × 568 (toggle bottom 707 px, 
   sheet's and the viewport; it alone has `.tut-pulse`; after the tap none has it; a normal world never adds it. Fails on
   old code (toggle bottom > sheet bottom, measured above).
 
-### S-104d2 — `tutorialrun` gate, M33 ✅ → v1.26
+### S-104d2 — `tutorialrun` gate, M33 ✅ → v1.26 — built (Build 340, D-416: the bot mines the nearest vein cell)
 - `tools/tutorialrun.mjs`: a node bot (the `tutorial.cjs` walk: steer at the vein's far end, then home; buy; Surge; aim
   at the Glitch) runs lessons 1–6 on 32 seeds: all finish, median game time ≤ `TUT_GATE_S` 45 s, no lesson > 30 s
   (Design 337: 11–20 s by the bot; the old "median ≤ 4 min, no lesson > 90 s" could never fail). Prestarted in

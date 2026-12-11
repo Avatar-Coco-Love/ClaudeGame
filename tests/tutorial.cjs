@@ -5,7 +5,7 @@
 // nothing but chamber / rock / vein inside, the chamber intact; lessons advance on realized state, in the same order on two
 // seeds; weather and rifts never start. Browser: a planted save survives a tutorial run byte for byte; lessons 1–4 walked
 // by the touch sticks at 390 × 844; the title row (Settings · Guide · Tutorial) fits at 320 Large.
-// Usage: node tests/tutorial.cjs (node + browser checks)
+// S-104d2: the tutorialrun gate (tools/tutorialrun.mjs). Usage: node tests/tutorial.cjs (node + browser checks)
 const quiet = new Proxy({}, { get: () => () => {} });
 const KEYS = { move: () => 'WASD', K: k => (k === 'matrix' ? 'E' : 'Space') };
 
@@ -86,6 +86,13 @@ async function nodeChecks(check) {
     }
     check('S-104b bot, 8 seeds: an upgrade ends lesson 5; Surge sends one Glitch from the edge (none before, never 2), beaming it ends lesson 6 < 90 s; sent again after a death',
       res.every(r => r.bought && r.at6 && r.driftFoes === 0 && r.sent && r.done && r.most === 1 && r.again), JSON.stringify(res.filter(r => !(r.bought && r.at6 && r.sent && r.done && r.most === 1 && r.again)).slice(0, 3)));
+  }
+  {
+    // S-104d2 (D-416): the tutorialrun gate, on a spare core (gates.cjs): lessons 1–6 by a bot on 32 seeds, all finish,
+    // median ≤ TUT_GATE_S, no lesson > TUT_LESSON_MAX_S. Fails with lesson 6's Glitch never sent (proved once).
+    const out = await require('./gates.cjs').run('tutorialrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    check('S-104d2 tutorialrun gate: 32 seeds finish lessons 1–6, median ≤ 45 s, no lesson > 30 s',
+      /^gate: tutorial PASS/m.test(out), [line('finished'), line('time'), line('lesson max'), line('gate')].join(' | '));
   }
   {
     const g = make(5), lines = [tutorialLine(g, true, KEYS)]; g.player.y += 4 * CELL; tutorialStep(g); lines.push(tutorialLine(g, true, KEYS));

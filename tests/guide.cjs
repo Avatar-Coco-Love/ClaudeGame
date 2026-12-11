@@ -31,6 +31,8 @@ const read = pg => pg.evaluate(() => {
     temper: (() => { const c = g.querySelector('.g-temper'), h = g.querySelector('.g-bolide'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     seam: (() => { const c = g.querySelector('.g-seam'), h = g.querySelector('.g-knot'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     knot: (() => { const c = g.querySelector('.g-knot'), h = g.querySelector('.g-temper'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    rows: [...g.querySelectorAll('.guide-modes p, .guide-ores p')].map(p => p.className + ':' + getComputedStyle(p).fontSize), // B-164
+    tut: (() => { const c = g.querySelector('.g-tut'), m = [...g.querySelectorAll('.g-mode')].pop(); return c ? { text: c.textContent, after: !!m && m.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     triad: (() => { const c = g.querySelector('.g-triad'), h = [...g.querySelectorAll('h3')].find(e => e.textContent === 'Bosses'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
@@ -65,6 +67,10 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
   check('S-103c2 Guide: a Bosses heading with the Triad row (rises under the Crucible once both bosses are down; Nodes shielded while linked; rock cuts a link; break all three to bare the Heart)',
     !!a.triad && a.triad.after && a.triad.text === '△The Triad — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.', JSON.stringify(a.triad));
+  check('B-164 Guide: every Modes / Resources / Bosses row in the one row size (Seep … Triad were unstyled, 16 px)',
+    a.rows.length >= 11 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
+  check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',
+    !!a.tut && a.tut.after && a.tut.text === 'Tutorial From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.', JSON.stringify(a.tut));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));
