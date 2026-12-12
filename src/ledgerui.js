@@ -1,6 +1,6 @@
 // S-101c the Cycles sheet (M30, D-377): the title's cycle line (cycle ≥ 1) opens a back.js layer listing every finished
 // cycle, newest first, one row each: "Cycle n", the leaning's map glyph and name (or Plain), the time, and both Spire
-// counts ("Drift n · Surge n", neither ranked: pillar 2). The list scrolls inside the sheet. No delete, no share.
+// counts ("Drift n · Surge n", neither ranked: pillar 2; S-105c: "· ✓ Hallmark" when hallmarked). The list scrolls inside the sheet. No delete, no share.
 // Text only via textContent; the ledger is read cleaned (cleanCycles, B-057).
 import { LEANINGS } from './config-2.js';
 import { validLean } from './lean.js';
@@ -15,7 +15,7 @@ const count = n => (Number.isInteger(n) && n >= 0 ? n : 0);
 export function ledgerList(records) {
   const c = cleanCycles(records && records.cycles) || {};
   return Object.entries(c).filter(([k]) => /^\d+$/.test(k)).map(([k, e]) => ({ cycle: Number(k), lean: validLean(e.lean), time: e.time,
-    drift: count(e.drift), surge: count(e.surge) })).sort((a, b) => b.cycle - a.cycle);
+    drift: count(e.drift), surge: count(e.surge), ...(e.hall ? { hall: true } : {}) })).sort((a, b) => b.cycle - a.cycle);
 }
 
 export function setupLedger(read) {
@@ -33,6 +33,7 @@ export function setupLedger(read) {
       if (L) lean.append(glyph(L.family));
       lean.append(el('span', null, L ? L.name : 'Plain'));
       li.append(el('span', 'cy-n', 'Cycle ' + r.cycle), lean, el('span', 'cy-time', fmtTime(r.time)), el('span', 'cy-spires', `Drift ${r.drift} · Surge ${r.surge}`));
+      if (r.hall) li.lastChild.append(el('span', 'cy-hall', ' · ✓ Hallmark')); // S-105c: that world was hallmarked
       body.appendChild(li);
     }
   }

@@ -23,6 +23,9 @@ export function hallmark(game) {
 /** 'made' / 'lost' / 'open' (null in a Plain world). A world with no site of its family left to count never shows made. */
 const status = h => (!h ? null : h.lost ? 'lost' : h.of && h.done === h.of ? 'made' : 'open');
 
+/** S-105c: true when this world is hallmarked now (ending.js writes it into the Ledger as `hall: true`). */
+export const hallMade = game => status(hallmark(game)) === 'made';
+
 /** The map legend's tail: "Hallmark 3 / 12", "Hallmark lost" or "Hallmarked ✓" ('' in a Plain world). */
 export function hallText(game) {
   const h = hallmark(game), st = status(h);

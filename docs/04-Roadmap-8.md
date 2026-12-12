@@ -67,5 +67,6 @@ Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. R
 ## M34 — The Hallmark: a leaning world's doubled family, every site spent well (D-418 / D-419, `07-Build-Specs-50.md`) → v1.28
 Run: a → Audit 344 → b → c → Design 347 → d. No owner step.
 - ✅ **S-105a** (Build 343, D-420) the rule (`hallmark.js`), the legend line "Hallmark n / N", one toast when made or lost; no save change.
-- ✅ **S-105b** (Build 345, D-422) the leaning's family on the map, unseen sites dim. **S-105c** the Ledger keeps it (save 44), sheet + chooser ✓.
+- ✅ **S-105b** (Build 345, D-422) the leaning's family on the map, unseen sites dim.
+- ✅ **S-105c** (Build 346, D-423) the Ledger keeps it (save 44), sheet + chooser ✓.
 - **S-105d** `hallrun` gate (≤ 40 min median, Surge ÷ Drift 0.9–1.1), Guide row; M34 ✅ v1.28.

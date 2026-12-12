@@ -4,6 +4,8 @@
 // trip; Plain → null; skipped sites do not count; a seep counts once woken (a real wake: a neighbour opened); hallNote
 // toasts made once and lost once (a reload of a done world toasts nothing). Browser: a Welling world's legend head at
 // 320×568 Large reads "Leaning: Welling · Hallmark 0 / n" on ≤ 2 lines, on screen, no overflow; the made toast shows once.
+// S-105c (save 44): a hallmarked finish records `hall: true` (else none), kept through a reload; a format-43 save keeps its
+// records; junk `hall` cleaned. Browser at 320×568 Large: the Cycles sheet's row reads "✓ Hallmark", the chooser's card a ✓.
 const J = JSON.stringify;
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -58,6 +60,22 @@ async function nodeChecks(check) {
   const hv = hallmark(v), hr = hallmark(reload(v));
   check('S-105a hallmark: a woken seep whose spring a Weave sealed (flood emptied, saved []) still counts woken after a reload (B-165)',
     sv.woke && sv.flood.length === 0 && hv.done === 1 && hr.done === 1, J({ hv, hr, flood: sv.flood.length }));
+
+  // S-105c the Ledger keeps it: a hallmarked finish records `hall: true`; an open or Plain one records none.
+  const { recordCycle } = await import('../src/ending.js'), { cleanCycles, leanHalled } = await import('../src/ledger.js');
+  const { SAVE_FORMAT } = await import('../src/save.js'), { ledgerList } = await import('../src/ledgerui.js');
+  const fin = (g, c) => { g.cycle = c; g.endedAt = 600 + c; g.ended = true; recordCycle(g); return g.records.cycles[c]; };
+  const hk2 = make(91, 160, 'knotted'); for (let i = 0; i < hk2.knots.sites.length; i++) spend(hk2, 'knot', i);
+  const ek = fin(hk2, 2), eo = fin(make(91, 160, 'knotted'), 2), ep = fin(make(91, 160, null), 2), rk = reload(hk2).records.cycles[2];
+  check('S-105c hallmark: a hallmarked Knotted finish records hall: true and keeps it through a save round trip; an open Knotted or a Plain finish records no hall',
+    ek.hall === true && rk && rk.hall === true && rk.lean === 'knotted' && !('hall' in eo) && !('hall' in ep) && leanHalled(hk2.records, 'knotted') && !leanHalled(hk2.records, 'heavy'), J({ ek, rk, eo, ep }));
+  const os = make(91, 160, 'knotted').toSave(); os.v = 43; os.cycle = 2; // pin-ok: a format-43 save
+  os.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 700, drift: 2, surge: 3, lean: 'knotted' } } };
+  const ou = upgradeSave(JSON.parse(J(os))), og = make(91, 160, 'knotted', 'drift', upgradeSave(JSON.parse(J(os))));
+  const cc = cleanCycles({ 0: { time: 1, hall: 'yes' }, 1: { time: 2, hall: false }, 2: { time: 3, lean: 'heavy', hall: true }, 3: { time: 4, lean: null, hall: true } });
+  check('S-105c hallmark: a format-43 save upgrades to SAVE_FORMAT keeping its records (no hall); cleanCycles keeps hall only when true; Plain is never hallmarked; the sheet list carries hall',
+    ou.v === SAVE_FORMAT && J(og.records.cycles) === J(os.records.cycles) && !('hall' in cc[0]) && !('hall' in cc[1]) && cc[2].hall === true
+      && !leanHalled({ cycles: cc }, null) && leanHalled({ cycles: cc }, 'heavy') && J(ledgerList({ cycles: cc }).map(r => !!r.hall)) === J([true, true, false, false]), J({ og: og.records, cc }));
 }
 
 async function browserChecks(browser, url, check, errors) {
@@ -91,6 +109,34 @@ async function browserChecks(browser, url, check, errors) {
     return [...new Set(seen)].length === 1 && seen.length >= 1 ? seen[0] : J(seen);
   });
   check('S-105a hallmark: every seep woken toasts "Hallmark: every seep woken" once (later events toast nothing)', toasts === 'Hallmark: every seep woken', toasts);
+  // S-105c: an ended save with a hallmarked Knotted cycle 1: the Cycles sheet's row and the chooser's Knotted card (320×568 Large).
+  const plant = hall => pg.evaluate(async hall => {
+    dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: 99, mode: 'drift', audio: au }).toSave(); s.ended = true; s.endedAt = 300; s.cycle = 3;
+    s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'knotted', ...(hall ? { hall: true } : {}) },
+      2: { time: 700, drift: 2, surge: 3, lean: null } } };
+    s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+    const st = JSON.parse(localStorage.getItem('lumencore.settings.v1') || '{}'); st.largeText = true; localStorage.setItem('lumencore.settings.v1', JSON.stringify(st));
+  }, hall);
+  const view = async (hall, shot) => {
+    await plant(hall); await pg.reload(); await pg.waitForTimeout(300);
+    await pg.tap('#cycle-line'); await pg.waitForTimeout(200);
+    const sheet = await pg.evaluate(() => [...document.querySelectorAll('#cycles-body .cy-row')].map(li => ({ c: Number(li.dataset.cycle), t: li.textContent, wide: li.scrollWidth <= li.clientWidth + 1 })));
+    if (shot) await pg.screenshot({ path: `${shot}/hall-cycles-320x568.png` });
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+    await pg.evaluate(async () => { const { leanOffer } = await import('/src/lean.js'); let seed = 1; while (!leanOffer(seed).includes('knotted')) seed++; Math.random = () => seed / 2 ** 31; });
+    await pg.click('#new-cycle'); await pg.waitForTimeout(200);
+    if (shot) await pg.screenshot({ path: `${shot}/hall-chooser-320x568.png` });
+    const card = await pg.evaluate(() => [...document.querySelectorAll('#lean-btns button')].map(b => { const q = b.getBoundingClientRect();
+      return { key: b.dataset.lean, t: b.textContent, mark: b.querySelectorAll('.lean-hall').length, h: Math.round(q.height), on: q.top >= 0 && q.bottom <= innerHeight && q.right <= innerWidth }; }));
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+    return { sheet, card, large: await pg.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ts').trim()) };
+  };
+  const v1 = await view(true, process.env.SPIRE_SHOT), v0 = await view(false, null), kc = v => v.card.find(b => b.key === 'knotted') || {};
+  check('S-105c hallmark: at 320×568 Large the Cycles sheet\'s hallmarked row reads "✓ Hallmark" (others not, no overflow); the chooser\'s Knotted card shows a ✓ after its name, its height unchanged (≥ 44 px, on screen); without the record, none',
+    v1.large === '1.2' && v1.sheet.length === 3 && v1.sheet.every(r => r.wide && (r.c === 1) === r.t.includes('✓ Hallmark')) && kc(v1).mark === 1 && /^Knotted ✓ — /.test(kc(v1).t)
+      && kc(v1).h === kc(v0).h && kc(v1).h >= 44 && v1.card.every(b => b.on && (b.key === 'knotted') === (b.mark === 1)) && kc(v0).mark === 0 && !v0.sheet.some(r => r.t.includes('Hallmark')), J({ v1, v0 }));
   await pg.close();
 }
 

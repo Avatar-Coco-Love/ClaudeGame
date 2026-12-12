@@ -17,7 +17,7 @@ import { framed } from './grow.js';
 import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 43;
+export const SAVE_FORMAT = 44;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -63,6 +63,7 @@ export const STEPS = [
   s => ledgerLeans(s), // 40 -> 41: S-101a the Ledger: every finish so far Plain, but this save's own ended leaning cycle
   s => ({ ...s, seamSkip: seenSeamSites(s), seams: [] }), // 41 -> 42: S-102a seams never stamp where this save has looked (D-023); the rest live
   s => ({ ...s, triad: 0 }), // 42 -> 43: S-103a the Triad: not yet broken in any save
+  s => s, // 43 -> 44: S-105c the Ledger's `records.cycles[n].hall` (absent = not hallmarked): every finish so far keeps its record
 ];
 
 // S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and

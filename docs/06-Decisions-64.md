@@ -17,3 +17,13 @@ alternatives). D-421 on.
 - Rejected: a separate outline glyph per family (five new glyphs for one read); big map only (`drawMinimap` is one path
   for both, a flag through it adds wiring in hud.js for no gain); a Hallmark-only layer drawn by hallmark.js (duplicates
   each family's glyph code).
+
+## D-423 — The Ledger keeps a Hallmark as `hall: true`, written at the Ending (Build 346, S-105c)
+- `recordCycle` adds `hall: true` when `hallMade(game)` (the world's Hallmark is made at the last Spire); absent = not
+  hallmarked. Save 44 is a no-op step (absent reads false), so format-43 records load unchanged. `cleanCycles` keeps
+  `hall` only when it is `true`; `leanHalled(records, lean)` (ledger.js; Plain never) feeds the chooser's ✓.
+- Reads: the Cycles sheet row's Spire line gains "· ✓ Hallmark"; the chooser card a cyan ✓ after the name (card height
+  unchanged at 320 × 568 Large: 99 px either way).
+- Rejected: `hall: false` on every entry (bigger saves, a junk value to clean anyway); a separate `records.halls` list
+  (a second ledger to keep in step); counting the Hallmark at the moment it is made (a world can be hallmarked and never
+  finished; the Ledger records finishes).
