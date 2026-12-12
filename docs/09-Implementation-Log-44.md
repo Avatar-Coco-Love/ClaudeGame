@@ -13,3 +13,12 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   well; one snap / shatter / silence loses it. Counts at doubled numbers: knots 16, chords 24, seams 12, seeps 12,
   bolides 8 (a Veil tow ~12 s, D-313), so "all of them" looks reachable; S-105d measures it and the fallback is the
   Plain count, not a looser bound (D-419). Specs S-105a…d in `07-…-50`. Q-073 settled (D-419), Q-078 opened.
+
+## Session 343 — Build: S-105a the Hallmark's rule (v1.27.284, D-420)
+- `hallmark.js`: counted on demand from the leaning family's site states (`HALL_FAMS` / `HALL_WORDS` in config-2);
+  seeps gain a `woke` flag (first wake notifies `seep-woke`; a load sets it from the saved flood). Map legend head
+  "Leaning: Grained · Hallmark 5 / 12" (screenshot 390 × 844 viewed: one line, centred). Toast once made / lost.
+- `tests/hallmark.cjs` (in smoke): all 5 leanings × 160 / 256 × both modes made, lost, round trips, toasts once;
+  Plain null, skip list, legend at 320 × 568 Large on one line, browser toast once. `leanview.cjs` head text updated.
+- Observed: in tests a reload must pass `g.world.seed` (Game has no `seed`); with `g.seed` the sites differ (a test
+  trap only, not a bug). Changelog v1.24.260…263 archived word for word (05 was at 7.8 KB).

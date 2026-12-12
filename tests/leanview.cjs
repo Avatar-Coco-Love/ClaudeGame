@@ -75,8 +75,8 @@ async function browserChecks(browser, url, check, errors, shots) {
   await pg.reload(); await pg.waitForTimeout(300);
   await pg.click('#continue'); await pg.waitForTimeout(400);
   const again = await pg.evaluate(() => document.getElementById('toast').textContent);
-  check('S-100b leanview: a pick toasts "Cycle 1 · <Name>: twice the …" once (Continue after a reload does not); the legend head reads "Leaning: <Name>" and with every kind at 320 Large stays on screen, clear of the map, close line and kinds (kinds ≤ 6 lines, D-367, no scroll); the Nexus tab opens on its line; the Guide card lit at cycle 1',
-    after.text === want && after.show && !again.includes(Lp.name) && leg.real === `Leaning: ${Lp.name}` && leg.heads === 1 && leg.on && leg.clear && leg.kindsOn && leg.lines <= 6 && !leg.scroll
+  check('S-100b leanview: a pick toasts "Cycle 1 · <Name>: twice the …" once (Continue after a reload does not); the legend head reads "Leaning: <Name> · Hallmark 0 / n" (S-105a) and with every kind at 320 Large stays on screen, clear of the map, close line and kinds (kinds ≤ 6 lines, D-367, no scroll); the Nexus tab opens on its line; the Guide card lit at cycle 1',
+    after.text === want && after.show && !again.includes(Lp.name) && new RegExp(`^Leaning: ${Lp.name} · Hallmark 0 / \\d+$`).test(leg.real) && leg.heads === 1 && leg.on && leg.clear && leg.kindsOn && leg.lines <= 6 && !leg.scroll
     && nx.first === 'lean-line' && nx.text === `This world leans ${Lp.name}: ${LEAN_BLURB[Lp.family]}` && !/locked/.test(lit), J({ want, after, again, leg, nx, lit }));
   if (shots) {
     const p2 = await browser.newPage({ viewport: { width: 390, height: 844 } });

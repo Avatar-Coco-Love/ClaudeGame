@@ -35,3 +35,6 @@ system's line, or a later addition to a part-4 line, goes here.
   TUT_R 14, seeded 8-cell vein), lessons 1–6 in the hint slot on realized state (S-104b, D-411: upgrade, Surge + one
   Glitch down a cut lane), the finish card `tutcard.js` (S-104d1, D-414: lesson 6 in Drift scrolls the Matrix's Surge switch in, `.tut-pulse`); never saved (`persist` skips it). `tutorial.cjs`; gate `tools/tutorialrun.mjs` (S-104d2, D-416: 32 seeds, median ≤ 45 s, lesson ≤ 30 s), Guide row `.g-tut`. First-run offer (S-104c,
   D-412, `tutoffer.js`): New World with no save and `settings.tutorialAsked` unset → Tutorial / Skip; `tutoffer.cjs`.
+- Hallmark (S-105a, `hallmark.js`, D-419 / D-420): `hallmark(game)` → null (Plain) or `{ fam, done, of, lost }` from the
+  leaning family's site states (`HALL_FAMS`, config-2; seeps by `woke`; skip list excluded); legend head "· Hallmark n / N"
+  / "lost" / "Hallmarked ✓" (`hallText`); `hallNote` toasts made / lost once a world (main.js). `hallmark.cjs`.

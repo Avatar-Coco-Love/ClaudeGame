@@ -5,7 +5,7 @@ import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
 import { createHudCard } from './hudcard.js';
-import { burrowerRumble } from './burrower.js'; import { updateBossBar } from './bossbar.js'; import { triadBare } from './triad.js';
+import { hallNote } from './hallmark.js'; import { burrowerRumble } from './burrower.js'; import { updateBossBar } from './bossbar.js'; import { triadBare } from './triad.js';
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
 import { unlockedModes } from './beam.js';
@@ -275,6 +275,7 @@ function updateHud() {
     }
     if (ev === 'destabilized') deaths++, toast('Core destabilized — your cargo scattered where you fell', 3800, KEEP);
   }
+  { const hm = hallNote(g); if (hm) toast(hm, 3200, KEEP); } // S-105a: the Hallmark made / lost, once a world
   g.events.length = 0;
 }
 

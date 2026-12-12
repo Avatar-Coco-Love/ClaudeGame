@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.27.284 — 2026-12-12
+- The **Hallmark**: in a leaning world, spend every one of its doubled sites well (every knot freed, chord resolved,
+  seam cut clean, seep woken or bolide banked) to earn it. The map's leaning line counts it ("Leaning: Grained ·
+  Hallmark 3 / 12"); a toast says when you make it, or when a shatter, silence or snap loses it for that world.
+
 ## v1.27.283 — 2026-12-12
 - No change in play: a Grained world was played on phones in Drift and Surge (no problems found). Next update: the
   **Hallmark**. In a leaning world, spend every one of its doubled sites well (every seam cut clean, every knot freed…)
@@ -95,21 +100,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.24.264 — 2026-12-07
 - Seams pay more: a clean cut now gives 5 ◆ and 4 ▲ in the Veil, 7 ◆ and 6 ▲ in the Deep (was 3 + 1 / 4 + 2),
   so one is worth about the same as mining for the time it takes, in Drift and in Surge alike.
-
-## v1.24.263 — 2026-12-07
-- Design pass: Seams play-tested on phones in Drift and Surge, Veil and Deep (cut clean, snapped, map, Guide); no bugs.
-  The next builds are planned: a balance check for the Seam's prize, then a "Grained" world leaning with twice the seams.
-
-## v1.24.262 — 2026-12-07
-- Seams now speak: a soft click for each cell cut along the grain, a copper chime when one is cut clean, a dry crack when
-  it snaps, and a warning tick if your beam rests on a cell that would snap it. The cap at the open end pulses. Seen
-  seams show on the map as a copper line ("Seam" in its legend), and the Guide has a Seam row.
-
-## v1.24.261 — 2026-12-07
-- New in the Veil and the Deep: **Seams**, short bent lines of pale copper rock with a grain line through them. Cut one
-  from an end, cell after cell along its grain, and its last cell pays shards and a prism ("Seam cut clean"). Break one
-  anywhere else and it snaps into dense rock, the prize gone. A bright cap marks each cell you can cut next. Three a ring.
-
-## v1.24.260 — 2026-12-07
-- Health check. The Cycles sheet's "No cycle finished yet." note is now a proper list row, so screen readers read the
-  sheet as one list. No change in play.

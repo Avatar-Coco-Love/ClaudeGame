@@ -66,7 +66,7 @@ export function makeSeeps(game, sites, skip) {
   const w = game.world, W = w.w;
   w.seep = new Uint8Array(W * w.h); // site id + 1 on each flooded cell
   sites.forEach((s, id) => {
-    s.on = !skip.includes(id); s.flood = []; s.t = 0;
+    s.on = !skip.includes(id); s.flood = []; s.t = 0; s.woke = false; // S-105a: woken once (the Hallmark's count)
     if (!s.on) return;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const k = (s.y + j) * W + s.x + i; w.cells[k] = i || j ? T.ROCK : T.EMPTY; w.damage[k] = 0; }
   });
@@ -83,6 +83,7 @@ export function loadSeeps(game, raw) {
     s.flood = [];
     if (!s.on) return;
     for (const c of list) if (Number.isInteger(c) && c >= 0 && c < n && w.cells[c] === T.EMPTY && !w.seep[c] && (c !== s.spring || !s.flood.length) && s.flood.length < SEEP_REACH) { s.flood.push(c); w.seep[c] = id + 1; }
+    s.woke = s.flood.length > 0; // S-105a: a saved flood was woken (not saved itself)
   });
 }
 
@@ -119,6 +120,7 @@ export function updateSeeps(game, dt) {
     if (!open(w, s.spring)) { s.t = 0; return; } // a sealed spring (a Weave on it) stops the flow until it opens
     if (!s.flood.length && !N4.some(([i, j]) => open(w, (s.y + j) * W + s.x + i))) { s.t = 0; return; } // asleep
     if (s.flood[0] !== s.spring) { s.flood.unshift(s.spring); w.seep[s.spring] = id + 1; if (s.flood.length === 1) s.t = 0; } // wakes (or reopens)
+    if (!s.woke) { s.woke = true; if (game.notify) game.notify('seep-woke'); } // S-105a: the first wake (the Hallmark's event)
     if (s.flood.length > SEEP_REACH) { const c = s.flood.pop(); w.seep[c] = 0; }
     s.t = Math.min(s.t + dt, 1); // a long frame floods 3 cells at most
     const p = game.player, hear = !!(p && game.audio) && Math.hypot(p.x / CELL - s.x - 0.5, p.y / CELL - s.y - 0.5) <= SEEP_HEAR;

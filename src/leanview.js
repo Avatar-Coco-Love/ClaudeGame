@@ -9,10 +9,10 @@ const of = lean => { const k = validLean(lean); return k ? LEANINGS[k] : null; }
 export const leanText = lean => { const L = of(lean); return L ? `${L.name}: ${LEAN_BLURB[L.family]}` : ''; };
 /** The New Cycle's start toast: "Cycle 2 · Knotted: twice the knots" ("Cycle 2" when plain). */
 export const cycleToast = g => `Cycle ${g.cycle}${of(g.lean) ? ' · ' + leanText(g.lean) : ''}`;
-/** The map legend's header line ("Leaning: Knotted"), or null when plain. */
-export function legendHead(lean) {
+/** The map legend's header line ("Leaning: Knotted · Hallmark 3 / 12"), or null when plain. */
+export function legendHead(lean, hall = '') { // S-105a: + " · Hallmark 3 / 12" (hallmark.js hallText)
   const L = of(lean); if (!L) return null;
-  const e = document.createElement('span'); e.className = 'lg-head'; e.textContent = `Leaning: ${L.name}`;
+  const e = document.createElement('span'); e.className = 'lg-head'; e.textContent = `Leaning: ${L.name}${hall ? ' · ' + hall : ''}`;
   return e;
 }
 /** The Nexus tab's top line ("This world leans Knotted: twice the knots"), or null when plain. */
