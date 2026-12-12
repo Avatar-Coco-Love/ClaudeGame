@@ -38,3 +38,4 @@ system's line, or a later addition to a part-4 line, goes here.
 - Hallmark (S-105a, `hallmark.js`, D-419 / D-420): `hallmark(game)` → null (Plain) or `{ fam, done, of, lost }` from the
   leaning family's site states (`HALL_FAMS`, config-2; seeps by `woke`; skip list excluded); legend head "· Hallmark n / N"
   / "lost" / "Hallmarked ✓" (`hallText`); `hallNote` toasts made / lost once a world (main.js). `hallmark.cjs`.
+  S-105b (D-422): `hallDim(g, fam)` → the family's draw*Marks also draw unseen live sites at `HALL_DIM` 0.35 (map + minimap). `hallmap.cjs`.

@@ -3,7 +3,7 @@
 // a chord silenced, a seam snapped) loses it for that world for good. Counted from the sites on demand: no state, no save.
 // Pays nothing; one rule in Drift and Surge. Sites in the save's skip list (D-023) do not count. A bolide's `on` turns false
 // when banked, so every family is counted by `state` (a seep's: its wake, seep.js `woke`), never by `on`.
-import { LEANINGS, HALL_FAMS, HALL_WORDS } from './config-2.js';
+import { LEANINGS, HALL_FAMS, HALL_WORDS, HALL_DIM } from './config-2.js';
 import { validLean } from './lean.js';
 
 /** `null` in a Plain world, else `{ fam, done, of, lost }` (lost: how many of the family's sites were spent badly). */
@@ -41,3 +41,7 @@ export function hallNote(game) {
   const [made, lost] = HALL_WORDS[h.fam];
   return st === 'made' ? `Hallmark: ${made}` : st === 'lost' && lost ? `Hallmark lost: ${lost}` : '';
 }
+
+/** S-105b: HALL_DIM when this world leans to `fam` (the map then draws that family's unseen live sites, dim, so the Hallmark is
+ *  a route to plan), else 0 (seen sites only, as before: a Plain world's draw calls are unchanged). */
+export function hallDim(g, fam) { const lean = validLean(g && g.lean); return lean && LEANINGS[lean].family === fam ? HALL_DIM : 0; }

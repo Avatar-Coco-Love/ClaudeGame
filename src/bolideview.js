@@ -6,6 +6,7 @@
 // deposit chime at banking. Toast: "Bolide banked +n ◆ +n ▲".
 import { CELL, RESOURCE } from './config.js';
 import { BOLIDE_R, BOLIDE_HUE, BOLIDE_TURN, BOLIDE_LINE_A, BOLIDE_TAUT_A } from './config-2.js';
+import { hallDim } from './hallmark.js';
 
 const RPX = BOLIDE_R * CELL;
 
@@ -63,9 +64,12 @@ export function drawBolides(r, ctx, left, top, vw, vh) {
 export function drawBolideMarks(m, g, sc, note) {
   const B = g.bolides;
   if (!B) return;
-  m.save();
+  m.save(); const dim = hallDim(g, 'bolide'); // S-105b: a Heavy world's unseen live bolides too, dim
   B.sites.forEach((s, id) => {
-    if (!s.on || !bolideSeen(g.world, s, B.latched === id)) return;
+    if (!s.on) return;
+    const seen = bolideSeen(g.world, s, B.latched === id);
+    if (!seen && !dim) return;
+    m.globalAlpha = seen ? 1 : dim;
     bolideMark(m, s.b.x * sc, s.b.y * sc);
     if (note) note('bolide', s.b.x, s.b.y);
   });

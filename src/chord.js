@@ -9,6 +9,7 @@ import { framed } from './grow.js';
 import { siteCount } from './lean.js';
 import { gelSites } from './gel.js';
 import { SPIRE_HALF } from './spire.js';
+import { hallDim } from './hallmark.js';
 
 const RING = { veil: 1, deep: 2 }, KEYS = Object.keys(CHORD_COUNT);
 export const CHORD_MAX = KEYS.reduce((n, k) => n + CHORD_COUNT[k], 0);
@@ -187,11 +188,14 @@ export function drawChords(r, ctx, left, top, vw, vh) {
 export function drawChordMarks(m, g, sc, note) {
   const w = g.world;
   if (!g.chords) return;
-  m.fillStyle = CHORD_EDGE;
+  m.fillStyle = CHORD_EDGE; const dim = hallDim(g, 'chord'); // S-105b: a Resonant world's unseen chords too, dim
   for (const s of g.chords.sites) {
-    if (!s.on || s.state !== 0 || !(s.seen || (s.seen = s.cells.some(c => w.explored[c])))) continue;
+    if (!s.on || s.state !== 0) continue;
+    const seen = s.seen || (s.seen = s.cells.some(c => w.explored[c]));
+    if (!seen && !dim) continue;
     const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
-    triad(m, x * sc, y * sc);
+    if (!seen) m.globalAlpha = dim;
+    triad(m, x * sc, y * sc); m.globalAlpha = 1;
     if (note) note('chord', x, y);
   }
 }
