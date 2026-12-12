@@ -22,3 +22,15 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   Plain null, skip list, legend at 320 × 568 Large on one line, browser toast once. `leanview.cjs` head text updated.
 - Observed: in tests a reload must pass `g.world.seed` (Game has no `seed`); with `g.seed` the sites differ (a test
   trap only, not a bug). Changelog v1.24.260…263 archived word for word (05 was at 7.8 KB).
+
+## Session 344 — Audit: Hallmark sweep, B-165 seep wake on reload, 09 archive (v1.27.285, D-421)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `hallmark.js`, `hallNote` in main.js (after
+  the event loop, before `events` clear), mapview / leanview legend head, `seep.js` `woke`, `hallmark.cjs`. Checked: a
+  new Game per world (so the WeakMap never carries a status across worlds), skip-list names, tutorial (no lean → null).
+- **B-165** (fixed): a woken seep whose spring a Weave sealed lost its flood (the spring is dropped first), saved [] and
+  reloaded unwoken: Hallmark 1 → 0 (node probe, Welling 160). `loadSeeps` now also reads woke from an open spring with an
+  opened neighbour (D-421). New `hallmark.cjs` check fails on old code (`hr.done` 0), passes now.
+- D-415…420 spot-checked against the code (`drawTriad` cull, `tutorialrun` gate, Grained family, `HALL_FAMS`): match.
+  No debt carried twice (audit 339: none open). `09` sessions 334–338 → `archive/2026-12-12-09-sessions-334-338.md`.
+- Workflow review (D-138): too much: none seen. Too little: S-105a's reload test only covered floods that stay
+  non-empty; a derived (unsaved) flag needs a check per way its evidence can vanish. No change (no D-xxx).

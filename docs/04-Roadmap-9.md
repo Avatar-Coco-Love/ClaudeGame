@@ -9,3 +9,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   entries → done archive. Open: none new. Watch: lesson 6's Matrix re-scrolls to Surge on each re-render (a buy or tab
   tap) while still in Drift (by design, D-414; event-driven, never per frame); audit 330's: a live Triad holds `bossAwake` through its reset
   walk home (bounded).
+- **Audit 344** (sweep in-session, D-232: S-105a `hallmark.js`, its main.js / mapview / leanview wiring, `seep.js`
+  `woke`, `hallmark.cjs`). B-165 fixed (D-421). No debt carried twice. Open: none new. Watch: a seep whose flood is
+  emptied by re-formed cells with every spring neighbour closed still reloads unwoken (no such path seen; S-105c's
+  save record can carry `woke` if one appears).

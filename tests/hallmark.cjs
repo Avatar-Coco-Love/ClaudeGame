@@ -50,6 +50,14 @@ async function nodeChecks(check) {
   const w = make(77, 160, 'welling'), hw = hallmark(w);
   check('S-105a hallmark: a Plain world has none (null, legend text "", hallNote ""); a site in the skip list does not count; a fresh Welling world\'s seeps are all asleep (0 done)',
     hallmark(p) === null && hallText(p) === '' && hallNote(p) === '' && hk.of === n - 1 && hw.done === 0 && hw.of === w.seeps.sites.length && hw.of > 0, J({ hk, hw, n }));
+
+  // B-165 (audit 344): a seep woken, then its spring sealed (a Weave holds it as WOVEN, never saved) empties its flood; the
+  // save holds [] and the reload read it as never woken (done 1 → 0). It wakes again on the next update, so it counts.
+  const { T } = await import('../src/config.js'), v = make(77, 160, 'welling'), sv = v.seeps.sites.find(x => x.on);
+  spend(v, 'seep', v.seeps.sites.indexOf(sv)); v.world.cells[sv.spring] = T.WOVEN; updateSeeps(v, 0.05);
+  const hv = hallmark(v), hr = hallmark(reload(v));
+  check('S-105a hallmark: a woken seep whose spring a Weave sealed (flood emptied, saved []) still counts woken after a reload (B-165)',
+    sv.woke && sv.flood.length === 0 && hv.done === 1 && hr.done === 1, J({ hv, hr, flood: sv.flood.length }));
 }
 
 async function browserChecks(browser, url, check, errors) {
