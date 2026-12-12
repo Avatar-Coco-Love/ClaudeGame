@@ -34,3 +34,11 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   No debt carried twice (audit 339: none open). `09` sessions 334–338 → `archive/2026-12-12-09-sessions-334-338.md`.
 - Workflow review (D-138): too much: none seen. Too little: S-105a's reload test only covered floods that stay
   non-empty; a derived (unsaved) flag needs a check per way its evidence can vanish. No change (no D-xxx).
+
+## Session 345 — Build: S-105b the family on the map (v1.27.286, D-422)
+- `hallDim(g, fam)` in `hallmark.js`, `HALL_DIM` 0.35 in config-2; knot / chord / seep / bolide / seam `draw*Marks` draw
+  the leaning family's unseen live sites at that alpha and note them for the legend. No game.js / render.js / main.js lines.
+- Observed: a fresh Heavy world (390 × 844) shows all 8 bolides faint around the Nexus, legend row "Bolide" at once
+  (screenshot viewed); the minimap shows the near ones faint too. Live counts marked: knot 16, chord 24, seep 12,
+  bolide 8, seam 12 at 160 and 256.
+- New `hallmap.cjs` (node + browser) fails on old code (stash: both FAIL), passes now. No bugs found.

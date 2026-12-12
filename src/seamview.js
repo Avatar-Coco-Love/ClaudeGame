@@ -7,6 +7,7 @@
 import { CELL, T } from './config.js';
 import { SEAM_EDGE, SEAM_WARN_S, SEAM_TICK_S, SEAM_PULSE_HZ } from './config-2.js';
 import { LIVE, PAID, inGrain } from './seam.js';
+import { hallDim } from './hallmark.js';
 
 const CAP = '#fff4e0';
 
@@ -72,12 +73,15 @@ export function seamMapMark(m, x, y) {
 /** On the map: each seen live seam's path (its standing cells, end to end) in copper, noted at its bend (paid or snapped: none). */
 export function drawSeamMarks(m, g, sc, note) {
   if (!g.seams) return;
-  const w = g.world, W = w.w;
+  const w = g.world, W = w.w, dim = hallDim(g, 'seam'); // S-105b: a Grained world's unseen live seams too, dim
   for (const s of g.seams.sites) {
-    if (!s.on || s.state !== LIVE || !s.cells.some(c => w.explored[c])) continue;
+    if (!s.on || s.state !== LIVE) continue;
+    const seen = s.cells.some(c => w.explored[c]);
+    if (!seen && !dim) continue;
     m.strokeStyle = SEAM_EDGE; m.lineWidth = 1.6; m.lineCap = m.lineJoin = 'round'; m.beginPath();
     s.cells.forEach((c, k) => { const x = ((c % W) + 0.5) * CELL * sc, y = (Math.floor(c / W) + 0.5) * CELL * sc; m[k ? 'lineTo' : 'moveTo'](x, y); });
-    m.stroke();
+    if (!seen) m.globalAlpha = dim;
+    m.stroke(); m.globalAlpha = 1;
     if (note) note('seam', (s.x + 0.5) * CELL, (s.y + 0.5) * CELL);
   }
 }

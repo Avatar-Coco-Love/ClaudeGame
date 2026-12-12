@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.27.286 — 2026-12-12
+- In a leaning world the map now shows every live site of its doubled family from the start: the ones you have not
+  found yet are drawn faint, so earning the Hallmark is a route you plan, not a hunt for the last one.
+
 ## v1.27.285 — 2026-12-12
 - Fix: in a Welling world, a seep you woke no longer counts as asleep after a reload when a Weave happened to be
   sitting on its spring as you saved, so the Hallmark count stays right.

@@ -7,6 +7,7 @@
 import { CELL, T } from './config.js';
 import { KNOT_EDGE, KNOT_TIE_SHARE, KNOT_LINE_A, KNOT_TICK_S, KNOT_HINT_S, KNOT_WARN_S } from './config-2.js';
 import { LIVE, FREED } from './knot.js';
+import { hallDim } from './hallmark.js';
 /** Sticky: a live knot is seen once its cell is explored. */
 export function knotSeen(w, s) {
   if (!s.seen && w.explored[s.y * w.w + s.x]) s.seen = true;
@@ -89,10 +90,13 @@ export function knotMapMark(m, x, y) { m.strokeStyle = KNOT_EDGE; m.lineWidth = 
 /** On the map: each seen live knot at its cell (freed or shattered: none). */
 export function drawKnotMarks(m, g, sc, note) {
   if (!g.knots) return;
+  const dim = hallDim(g, 'knot'); // S-105b: a Knotted world's unseen live knots too, dim
   for (const s of g.knots.sites) {
-    if (!liveSeen(g, s)) continue;
+    const seen = liveSeen(g, s);
+    if (!seen && !(dim && s.on && s.state === LIVE && g.world.cells[s.y * g.world.w + s.x] === T.KNOT)) continue;
     const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
-    knotMapMark(m, x * sc, y * sc);
+    if (!seen) m.globalAlpha = dim;
+    knotMapMark(m, x * sc, y * sc); m.globalAlpha = 1;
     if (note) note('knot', x, y);
   }
 }

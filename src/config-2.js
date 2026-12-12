@@ -109,3 +109,5 @@ export const TUT_GATE_S = 45, TUT_LESSON_MAX_S = 30; // S-104d2 tutorialrun gate
 export const HALL_FAMS = { knot: ['knots', 1, 2], chord: ['chords', 1, 2], seam: ['seams', 1, 2], seep: ['seeps', 1, null], bolide: ['bolides', 1, null] };
 export const HALL_WORDS = { knot: ['every knot freed', 'a knot shattered'], chord: ['every chord resolved', 'a chord fell silent'],
   seam: ['every seam cut clean', 'a seam snapped'], seep: ['every seep woken', null], bolide: ['every bolide banked', null] };
+// S-105b (D-422): in a leaning world the map draws its family's unseen live sites too, the same glyph at this alpha.
+export const HALL_DIM = 0.35;

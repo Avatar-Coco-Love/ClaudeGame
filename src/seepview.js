@@ -3,6 +3,7 @@
 // dormant spring one dim dot. No light source (Beacons own light). Map: a seen spring a dot, the flood's explored cells pale.
 // Sound: a soft drip a flooded cell while the core is within SEEP_HEAR cells, one tone when the volume is used (seep.js calls).
 import { CELL, T, SEEP_HUE, SEEP_ALPHA, SEEP_REACH } from './config.js';
+import { hallDim } from './hallmark.js';
 
 export const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN, T.TIDE, T.CALX]);
 const N4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
@@ -48,9 +49,13 @@ export function drawSeeps(r, ctx, left, top, vw, vh) {
 export function drawSeepMarks(m, g, sc, note) {
   if (!g.seeps) return;
   const w = g.world, W = w.w, cs = CELL * sc;
-  m.save(); m.fillStyle = SEEP_HUE;
+  m.save(); m.fillStyle = SEEP_HUE; const dim = hallDim(g, 'seep'); // S-105b: a Welling world's unseen unwoken springs too, dim
   for (const s of g.seeps.sites) {
-    if (!s.on || !(s.seen || (s.seen = seen3(w, s)))) continue;
+    if (!s.on) continue;
+    if (!(s.seen || (s.seen = seen3(w, s)))) {
+      if (dim && !s.woke) { m.globalAlpha = dim; seepDot(m, (s.x + 0.5) * cs, (s.y + 0.5) * cs); m.globalAlpha = 1; if (note) note('seep', (s.x + 0.5) * CELL, (s.y + 0.5) * CELL); }
+      continue;
+    }
     m.globalAlpha = 0.5;
     for (const c of s.flood) if (w.explored[c]) m.fillRect((c % W) * cs, Math.floor(c / W) * cs, cs, cs);
     m.globalAlpha = 1; seepDot(m, (s.x + 0.5) * cs, (s.y + 0.5) * cs);
