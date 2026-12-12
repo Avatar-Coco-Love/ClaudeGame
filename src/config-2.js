@@ -103,3 +103,9 @@ export const TUT_SIZE = 160, TUT_R = 14, TUT_BAND = 1.5, TUT_CHAMBER = 6.5, TUT_
 export const TUT_MOVE = 3, TUT_MINE = 3, TUT_SHARDS = 8; // lesson goals: cells moved, cells mined, ◆ carried / banked
 export const TUT_GLITCH_AT = 12.5; // S-104b: lesson 6's Glitch, cells from the Nexus (the lane's outer end, inside TUT_R)
 export const TUT_GATE_S = 45, TUT_LESSON_MAX_S = 30; // S-104d2 tutorialrun gate: median game time, any one lesson (D-416)
+// S-105a the Hallmark (M34, D-419, hallmark.js): a leaning world's doubled family, every site spent well. HALL_FAMS: family →
+// [its sites' key on Game, the done state, the lost state (null: cannot be lost)]; a seep's state is its wake (1 = woken).
+// HALL_WORDS: the toasts' words ("Hallmark: every seam cut clean" / "Hallmark lost: a seam snapped").
+export const HALL_FAMS = { knot: ['knots', 1, 2], chord: ['chords', 1, 2], seam: ['seams', 1, 2], seep: ['seeps', 1, null], bolide: ['bolides', 1, null] };
+export const HALL_WORDS = { knot: ['every knot freed', 'a knot shattered'], chord: ['every chord resolved', 'a chord fell silent'],
+  seam: ['every seam cut clean', 'a seam snapped'], seep: ['every seep woken', null], bolide: ['every bolide banked', null] };

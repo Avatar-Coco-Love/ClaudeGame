@@ -69,6 +69,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./reclaim.cjs').nodeChecks(check).catch(e => check('S-34 reclaim checks ran', false, e.message));
   await require('./cycle.cjs').nodeChecks(check).catch(e => check('S-29 cycle checks ran', false, e.message));
   await require('./lean.cjs').nodeChecks(check).catch(e => check('S-100a lean checks ran', false, e.message));
+  await require('./hallmark.cjs').nodeChecks(check).catch(e => check('S-105a hallmark checks ran', false, e.message));
   await require('./ledger.cjs').nodeChecks(check).catch(e => check('S-101a ledger checks ran', false, e.message));
   await require('./ending.cjs').nodeChecks(check).catch(e => check('S-24 ending checks ran', false, e.message));
   await require('./wake.cjs').nodeChecks(check).catch(e => check('S-23 wake checks ran', false, e.message));
@@ -420,6 +421,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('cycle', () => require('./cycle.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('lean', () => require('./lean.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('leanview', () => require('./leanview.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
+    await T('hallmark', () => require('./hallmark.cjs').browserChecks(browser, url, check, errors));
     await T('ledger', () => require('./ledger.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('reclaim', () => require('./reclaim.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('audit54', () => require('./audit54.cjs').browserChecks(browser, url, check, errors).catch(e => check('audit 54 browser checks ran', false, e.message)));

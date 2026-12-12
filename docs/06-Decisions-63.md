@@ -73,3 +73,10 @@ alternatives). D-413 on.
 - Q-073 (a snapped seam paying a share) settled **no**: a snap now also costs the Hallmark, the point of the rule.
 - Rejected: "most sites" thresholds (a number to tune, and a lost site would not matter); a Hallmark that pays (the
   family already pays, D-390); losing it on seeps / bolides left unspent (they have no wrong way to spend).
+
+## D-420 — The Hallmark counted on demand, toasted from a per-world look (Build 343, S-105a)
+- `hallmark.js` counts the family from site states each time (≤ 24 sites); a seep's "state" is a new `woke` flag,
+  set on its first wake (notify `seep-woke`) and on load from its saved flood, so no save change. main.js looks once
+  a frame (counting only on frames with events); the first look notes the world's status, so a reload toasts nothing.
+- Rejected: a saved "made / lost" flag (S-105c's record is the only save change); deriving "was" from event counts
+  alone (events are deduplicated per frame, so two knots shattered in one frame would hide the first loss).
