@@ -83,7 +83,9 @@ export function loadSeeps(game, raw) {
     s.flood = [];
     if (!s.on) return;
     for (const c of list) if (Number.isInteger(c) && c >= 0 && c < n && w.cells[c] === T.EMPTY && !w.seep[c] && (c !== s.spring || !s.flood.length) && s.flood.length < SEEP_REACH) { s.flood.push(c); w.seep[c] = id + 1; }
-    s.woke = s.flood.length > 0; // S-105a: a saved flood was woken (not saved itself)
+    // S-105a: a saved flood was woken (not saved itself); so was one saved empty that wakes on the next update anyway (its
+    // spring open, a neighbour opened): a flood emptied by a Weave sealing its spring (never saved) reloaded unwoken (B-165).
+    s.woke = s.flood.length > 0 || (open(w, s.spring) && N4.some(([i, j]) => open(w, (s.y + j) * w.w + s.x + i)));
   });
 }
 
