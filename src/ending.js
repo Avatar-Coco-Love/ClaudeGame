@@ -5,6 +5,7 @@
 import { CELL, ENDING_S, ENDING_FADE_S, ENDING_LINE_SHARE, ENDING_MARGIN_CELLS, DARK_ALPHA, SPIRE_MARK_COLOR } from './config.js';
 import { feats } from './feats.js';
 import { validLean } from './lean.js';
+import { hallMade } from './hallmark.js';
 
 
 /** Called when a Spire relights: the last one ends the world (once). */
@@ -18,7 +19,8 @@ export function checkEnding(game) {
 /** S-29 (D-062): this cycle's record, and the best time to light them all (records are clean: game.js cleanRecords). */
 export function recordCycle(game) {
   const by = m => game.spires.filter(s => s.mode === m).length, r = game.records, t = Math.round(game.endedAt);
-  r.cycles = { ...(r.cycles || {}), [game.cycle]: { time: t, drift: by('drift'), surge: by('surge'), lean: validLean(game.lean) } }; // S-101a: the Ledger's leaning (null = Plain)
+  r.cycles = { ...(r.cycles || {}), [game.cycle]: { time: t, drift: by('drift'), surge: by('surge'), lean: validLean(game.lean),
+    ...(hallMade(game) ? { hall: true } : {}) } }; // S-101a: the Ledger's leaning (null = Plain); S-105c: `hall` only when hallmarked
   r.best = Number.isFinite(r.best) && r.best >= 0 ? Math.min(r.best, t) : t;
 }
 

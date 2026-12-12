@@ -42,3 +42,11 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   (screenshot viewed); the minimap shows the near ones faint too. Live counts marked: knot 16, chord 24, seep 12,
   bolide 8, seam 12 at 160 and 256.
 - New `hallmap.cjs` (node + browser) fails on old code (stash: both FAIL), passes now. No bugs found.
+
+## Session 346 — Build: S-105c the Ledger keeps it (v1.27.287, save 44, D-423)
+- `hallMade` (hallmark.js) → `recordCycle` writes `hall: true`; `cleanCycles` keeps it only when true; `leanHalled`;
+  Cycles sheet row "· ✓ Hallmark", chooser ✓ (`.lean-hall`). Save 44: a no-op step (absent = false).
+- Observed at 320 × 568 Large (screenshots viewed): the sheet's row fits on its Spire line; the Knotted card reads
+  "Knotted ✓ — twice the knots", 99 px tall with or without the ✓. Old saves keep their records.
+- `hallmark.cjs` +3 checks (round trip, format-43 save + cleaning, sheet + chooser): all 3 FAIL on old code (stash), pass now.
+  No bugs found.

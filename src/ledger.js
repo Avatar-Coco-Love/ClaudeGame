@@ -7,16 +7,21 @@ const okTime = t => Number.isFinite(t) && t >= 0;
 const entries = records => Object.values((records && records.cycles) || {}).filter(e => e && typeof e === 'object');
 
 /** B-057: a save's `records.cycles`, cleaned: entries whose `time` is not a finite number ≥ 0 are dropped, `lean` kept
- *  only through validLean (junk → null). Returns an object, or null when `c` is not one. */
+ *  only through validLean (junk → null), `hall` only when it is `true` (S-105c). Returns an object, or null when `c` is not one. */
 export function cleanCycles(c) {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
   const out = {};
-  for (const [k, e] of Object.entries(c)) if (e && typeof e === 'object' && !Array.isArray(e) && okTime(e.time)) out[k] = { ...e, lean: validLean(e.lean) };
+  for (const [k, e] of Object.entries(c)) if (e && typeof e === 'object' && !Array.isArray(e) && okTime(e.time)) {
+    const { hall, ...rest } = e; out[k] = { ...rest, lean: validLean(e.lean), ...(hall === true ? { hall: true } : {}) };
+  }
   return out;
 }
 
 /** The finishes recorded with `lean` (null = Plain). */
 export const leanFinishes = (records, lean) => entries(records).filter(e => okTime(e.time) && validLean(e.lean) === validLean(lean));
+
+/** S-105c: true when a cycle leaning to `lean` (a LEANINGS key; Plain never) was hallmarked. */
+export const leanHalled = (records, lean) => !!validLean(lean) && leanFinishes(records, lean).some(e => e.hall === true);
 
 /** The least `time` over the cycles finished with `lean` (null = Plain), else null. */
 export function leanBest(records, lean) {

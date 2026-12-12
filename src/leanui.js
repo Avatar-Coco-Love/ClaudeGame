@@ -5,7 +5,7 @@ import { LEANINGS, LEAN_BLURB } from './config-2.js';
 import { leanOffer } from './lean.js';
 import { back } from './back.js';
 import { glyph } from './maplegend.js';
-import { leanBest } from './ledger.js';
+import { leanBest, leanHalled } from './ledger.js';
 import { fmtTime } from './ending.js';
 
 export function setupLean({ $ }) {
@@ -23,7 +23,9 @@ export function setupLean({ $ }) {
       const b = document.createElement('button'), L = key && LEANINGS[key], sub = document.createElement('small');
       b.className = key ? 'big' : 'big secondary'; b.dataset.lean = key || 'plain';
       if (L) { const gl = glyph(L.family); gl.classList.add('lean-glyph'); b.append(gl); } // S-100b: the family's map mark
-      b.append(L ? `${L.name} — ${LEAN_BLURB[L.family]}` : 'Plain');
+      b.append(L ? L.name : 'Plain');
+      if (leanHalled(records, key)) { const m = document.createElement('span'); m.className = 'lean-hall'; m.textContent = ' ✓'; m.title = 'Hallmarked'; b.append(m); } // S-105c
+      if (L) b.append(` — ${LEAN_BLURB[L.family]}`);
       const best = leanBest(records, key); sub.textContent = best !== null ? `Best ${fmtTime(best)}` : 'Not finished yet';
       b.append(sub);
       b.addEventListener('click', () => { hide(); onPick(key); });
