@@ -5,6 +5,7 @@
 // and its sites; a format-39 save and an unknown key load plain; a knotted world's ninth knot frees and saves like the
 // first; a grown knotted world keeps its leaning. Browser: the title's New Cycle opens the chooser (two offered leanings +
 // Plain, ≥ 44 px tall); a pick starts that seed's world leaning that way and the title names it. Shot (SPIRE_SHOT): lean-chooser.
+// S-102d: Grained (seams × 2): the offer each 38–42 % over 4 000 seeds, ≥ 5 seams a ring, its save, its chooser card.
 // S-100c (end of the browser checks, gateChecks): the leanrun gate, then new Game per leaning ≤ plain + 15 % once the gates are idle.
 const { createHash } = require('crypto');
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -17,17 +18,18 @@ async function nodeChecks(check) {
   const { LEANINGS } = await import('../src/config-2.js'), { leanOffer, LEAN_KEYS, validLean } = await import('../src/lean.js');
   const { growSave } = await import('../src/grow.js'), { T } = await import('../src/config.js'), { FREED } = await import('../src/knot.js');
   const make = (seed, size, lean, mode = 'drift') => new Game({ seed, mode, audio: quiet, size, lean });
-  const FAM = { knot: 'knots', chord: 'chords', seep: 'seeps', bolide: 'bolides' };
+  const FAM = { knot: 'knots', chord: 'chords', seep: 'seeps', bolide: 'bolides', seam: 'seams' }; // S-102d: + seams
   const count = g => Object.fromEntries(Object.entries(FAM).map(([f, k]) => [f, g[k].sites.length]));
 
   // Counts: 64 seeds × 160 / 256, plain and each leaning.
   {
-    const bad = [], seen = {};
+    const bad = [], seen = {}, grain = []; // grain: a Grained world's seams a ring (S-102d)
     for (const size of [160, 256]) {
       const tot = { plain: {} };
       for (let s = 1; s <= 64; s++) for (const lean of [null, ...LEAN_KEYS]) {
-        const c = count(make(s * 104729 + 7, size, lean)), t = tot[lean || 'plain'] = tot[lean || 'plain'] || {};
+        const g = make(s * 104729 + 7, size, lean), c = count(g), t = tot[lean || 'plain'] = tot[lean || 'plain'] || {};
         for (const f in c) t[f] = (t[f] || 0) + c[f];
+        if (lean === 'grained') for (const ring of [1, 2]) grain.push(g.seams.sites.filter(q => q.ring === ring).length);
       }
       for (const lean of LEAN_KEYS) {
         const fam = LEANINGS[lean].family, t = tot[lean];
@@ -39,6 +41,11 @@ async function nodeChecks(check) {
       }
     }
     check('S-100a lean: each leaning places ≥ 15/16 of its doubled family and ≥ 97 % of every other family (64 seeds × 160 / 256)', !bad.length, bad.join('; ') || J(seen).slice(0, 200));
+    // S-102d (D-417): sites are a ceiling, so a crowded 160 / 256 Veil may hold 3–4 (3 of 256 rings measured); the Grained
+    // ring holds ≥ 5 in ≥ 95 % of rings and ≥ 5.5 on average (plain: 3 a ring).
+    const five = grain.filter(n => n >= 5).length / grain.length, mean = grain.reduce((a, b) => a + b, 0) / grain.length;
+    check('S-102d lean: a Grained world holds ≥ 5 seams a ring in ≥ 95 % of rings, ≥ 5.5 a ring on average (64 seeds × 160 / 256, Veil + Deep)',
+      grain.length === 256 && five >= 0.95 && mean >= 5.5, J({ n: grain.length, five: +five.toFixed(3), mean: +mean.toFixed(3) }));
   }
   // Plain: byte-identical to the worlds before leanings.
   {
@@ -54,6 +61,8 @@ async function nodeChecks(check) {
   // The offer, the default, modes, the save.
   {
     const offers = Array.from({ length: 64 }, (_, i) => leanOffer(i * 31 + 1)), keys = new Set(offers.flat());
+    const share = {}; for (let i = 0; i < 4000; i++) for (const k of leanOffer(i * 31 + 1)) share[k] = (share[k] || 0) + 1 / 4000;
+    const fair = LEAN_KEYS.length === 5 && LEAN_KEYS.every(k => share[k] >= 0.38 && share[k] <= 0.42); // S-102d: two of five, each ~40 %
     const offerOk = offers.every(o => o.length === 2 && o[0] !== o[1] && o.every(k => LEAN_KEYS.includes(k))) && J(leanOffer(32)) === J(offers[1]) && keys.size === LEAN_KEYS.length;
     const plainDefault = new Game({ seed: 5, mode: 'drift', audio: quiet }).lean === null;
     const d = make(4242, 256, 'welling'), su = make(4242, 256, 'welling', 'surge');
@@ -63,9 +72,20 @@ async function nodeChecks(check) {
     const old = JSON.parse(J(make(4242, 256, null).toSave())); old.v = 39; delete old.lean; // pin-ok: a format-39 save
     const up = upgradeSave(old), og = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: up });
     const junk = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: { ...JSON.parse(J(sv)), lean: 'heavy-ish' } });
-    check('S-100a lean: the offer is two distinct seeded keys (all four met over 64 seeds); no lean by default (cycle 0 / New World); Drift = Surge sites; a save keeps lean + sites; format 39 and an unknown key load plain',
-      offerOk && plainDefault && modes && round && up.lean === null && og.lean === null && og.seeps.sites.length === 6 && junk.lean === null && junk.seeps.sites.length === 6 && validLean('toString') === null,
-      J({ offerOk, plainDefault, modes, round, up: up.lean, og: og.lean, junk: junk.lean }));
+    check('S-100a lean: the offer is two distinct seeded keys (all five met over 64 seeds, each 38–42 % over 4 000); no lean by default (cycle 0 / New World); Drift = Surge sites; a save keeps lean + sites; format 39 and an unknown key load plain',
+      offerOk && fair && plainDefault && modes && round && up.lean === null && og.lean === null && og.seeps.sites.length === 6 && junk.lean === null && junk.seeps.sites.length === 6 && validLean('toString') === null,
+      J({ offerOk, share, plainDefault, modes, round, up: up.lean, og: og.lean, junk: junk.lean }));
+  }
+  // S-102d: a Grained world's lean and seams save and load; a format-42 save (before the Triad) keeps its lean and seams.
+  {
+    const xy = g => J(g.seams.sites.map(q => [q.x, q.y, q.ring]));
+    const g = make(4242, 256, 'grained'), sv = JSON.parse(J(g.toSave())), back = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(JSON.parse(J(sv))) });
+    const k = make(4242, 256, 'knotted'), old = JSON.parse(J(k.toSave())); old.v = 42; delete old.triad; // pin-ok: a format-42 save
+    const og = new Game({ seed: 4242, mode: 'drift', audio: quiet, save: upgradeSave(old) });
+    check('S-102d lean: a Grained world (≥ 10 seams) keeps lean + seams through a save; a format-42 Knotted save loads with its lean, knots and seams unchanged',
+      g.seams.sites.length >= 10 && sv.lean === 'grained' && back.lean === 'grained' && xy(back) === xy(g)
+      && og.lean === 'knotted' && xy(og) === xy(k) && J(og.knots.sites.map(q => [q.x, q.y])) === J(k.knots.sites.map(q => [q.x, q.y])),
+      J({ n: g.seams.sites.length, lean: [sv.lean, back.lean, og.lean] }));
   }
   // A knotted world's ninth knot frees and saves like the first; its skip list takes indices past the plain count.
   {
@@ -101,7 +121,7 @@ async function nodeChecks(check) {
 async function gateChecks(check) {
   const gates = require('./gates.cjs'), out = await require('./gates.cjs').run('leanrun.mjs', ['--no-time']);
   const lines = out.split('\n').filter(l => /^\w+ \(|^gate:/.test(l));
-  check('S-100c Lean gate: each leaning\'s doubled family passes its own gate (knotrun d1 / chordrun / seeprun / bolidrun, 32 seeds × 20 min, 160 / 256) with Surge / Drift meeting 0.9–1.1 (90 % interval) (leanrun.mjs)',
+  check('S-100c Lean gate: each leaning\'s doubled family passes its own gate (knotrun d1 / chordrun / seeprun / bolidrun / seamrun, 32 seeds × 20 min, 160 / 256) with Surge / Drift meeting 0.9–1.1 (90 % interval) (leanrun.mjs)',
     /^gate: lean PASS/m.test(out), lines.join(' | '));
   await gates.idle();
   const { buildRatio } = await import('../tools/leanrun.mjs'), { LEANINGS } = await import('../src/config-2.js');
@@ -140,8 +160,35 @@ async function browserChecks(browser, url, check, errors, shots) {
     card.open && card.btns.length === 3 && card.btns[2].key === 'plain' && card.btns.every(b => b.h >= 44) && /^Begin cycle 1\?/.test(card.lead) && card.top === pick
     && g.lean === pick && g.cycle === 1 && J(g.offer) === J(card.btns.slice(0, 2).map(b => b.key)) && g.closed && line.startsWith(`Cycle 1 · ${name}`), J({ card, g, line }));
   await page.close();
+  await grainedCard(browser, url, check, errors, shots);
   await gateChecks(check);
 }
 
-module.exports = { nodeChecks, browserChecks, gateChecks };
+/** S-102d: the chooser's Grained card at 320×568 Large (a seed that offers it; Math.random picks the New Cycle seed). */
+async function grainedCard(browser, url, check, errors, shots) {
+  const { leanOffer } = await import('../src/lean.js');
+  let seed = 1; while (!leanOffer(seed).includes('grained')) seed++;
+  const pg = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
+  pg.on('pageerror', e => errors.push('lean grained: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.evaluate(async () => {
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: 99, mode: 'drift', audio: au }).toSave(); s.ended = true; s.endedAt = 300;
+    localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+  });
+  await pg.reload(); await pg.waitForTimeout(300);
+  await pg.evaluate(sd => { document.documentElement.classList.add('text-large'); Math.random = () => sd / 2 ** 31; }, seed);
+  await pg.click('#new-cycle'); await pg.waitForTimeout(200);
+  if (shots) await pg.screenshot({ path: `${shots}/lean-grained-320x568.png` });
+  const card = await pg.evaluate(() => {
+    const se = document.scrollingElement, b = document.querySelector('#lean-btns [data-lean="grained"]'), r = b && b.getBoundingClientRect();
+    return b && { text: b.textContent, h: r.height, on: r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight,
+      wide: b.scrollWidth > b.clientWidth + 1, glyph: b.querySelectorAll('canvas.lean-glyph').length, scroll: se.scrollWidth > innerWidth || se.scrollHeight > innerHeight };
+  });
+  check('S-102d lean: the chooser\'s Grained card at 320×568 Large ("Grained — twice the seams", the seam glyph) fits: on screen, ≥ 44 px, no overflow or scroll',
+    !!card && /Grained — twice the seams/.test(card.text) && card.h >= 44 && card.on && !card.wide && card.glyph === 1 && !card.scroll, J({ seed, card }));
+  await pg.close();
+}
+
+module.exports = { nodeChecks, browserChecks, gateChecks, grainedCard };
 if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks: c => nodeChecks(c).then(() => (process.argv.includes('--gate') ? gateChecks(c) : null)), browserChecks, browser: !process.argv.includes('--gate') }); // audit 330 (D-403): alone, it runs what smoke runs

@@ -1,6 +1,6 @@
 // S-100a Leanings (M29, D-371): a New Cycle's world leans one way. The player picks one of two seeded leanings (or Plain)
 // on the New Cycle card (leanui.js); the world then holds LEANINGS[key].x × one site family's count (knots, chords,
-// seeps or bolides). The lean is passed down to each site draw as an argument (never module state, D-369); null = plain,
+// seeps, bolides or seams). The lean is passed down to each site draw as an argument (never module state, D-369); null = plain,
 // the same sites as before leanings existed. Cycle 0 and New World never lean (the Hearth teaches the base game).
 import { LEANINGS } from './config-2.js';
 import { seededStream } from './world.js';

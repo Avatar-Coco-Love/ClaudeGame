@@ -1,5 +1,5 @@
 // S-100c (M29, D-371 / D-376): the leanrun gate: each leaning plays fair. For each leaning, the doubled family's own gate
-// (knotrun / chordrun / seeprun / bolidrun) replays in worlds leaning that way (--lean=<key>, 32 seeds; knotrun covers
+// (knotrun / chordrun / seeprun / bolidrun / seamrun) replays in worlds leaning that way (--lean=<key>, 32 seeds; knotrun and seamrun cover
 // 160 / 256 by seed bit 0, the others by --mix: odd seeds at 160, even at 256) and must print its own PASS: a doubled
 // family's sites may sit closer together, and the second site of a pair must not pay as if free. Surge ÷ Drift (that gate's
 // own worth ratio) must meet the D-002 band 0.9…1.1: its 90 % seed-resampled interval overlaps it (a 16-seed point can sit
@@ -17,7 +17,8 @@ const SEEDS = Number(arg('seeds', 32)), V = process.argv.includes('--v');
 export const BAND = [0.9, 1.1], TIME_MAX = 1.15;
 /** Each family's gate tool, its gate-line name, and the args that cover both world sizes. */
 export const GATE = { knot: ['knotrun.mjs', 'knot d1', []], chord: ['chordrun.mjs', 'chord', ['--mix']],
-  seep: ['seeprun.mjs', 'seep', ['--mix']], bolide: ['bolidrun.mjs', 'bolide', ['--mix']] };
+  seep: ['seeprun.mjs', 'seep', ['--mix']], bolide: ['bolidrun.mjs', 'bolide', ['--mix']],
+  seam: ['seamrun.mjs', 'seam', []] }; // S-102d: seamrun covers 160 / 256 by seed bit 0, as knotrun
 
 /** One gate's output → { pass, q, lo, hi }: its own verdict and its Surge / Drift point and 90 % interval. */
 export function readGate(out, name) {

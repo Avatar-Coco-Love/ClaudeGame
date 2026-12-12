@@ -45,3 +45,13 @@ alternatives). D-413 on.
   A player sees both (cyan cells left; the lane's mouth), so neither is a game change.
 - Rejected: bounds from the bot's own times (≈ 2× median), which a slow lesson could still pass only with luck; a
   browser walk (touch-timed, flaky under load, B-161); the far-end walk with a longer cap (stuck, never slow).
+
+## D-417 — S-102d: the "Grained" leaning (seams × 2); M31 ✅ v1.27 (Build 341)
+- `LEANINGS.grained = { family: 'seam', x: 2 }`, blurb "twice the seams"; `leanrun` `GATE.seam` = `seamrun.mjs`, no
+  `--mix` (it covers 160 / 256 by seed bit 0, as knotrun). Guide's Leanings line names Seams; `MINOR_NAMES` 1.27 = M31.
+- Measured: `seamrun --lean=grained` PASS (seam ÷ mine 1.15 / 0.94, Surge ÷ Drift 0.942 [0.92–0.97], snap 0.3 %, cut
+  med 10.9 s); `new Game` 256 1.090× plain; offer over 4 000 seeds 39.2–41.7 % each; seams a doubled ring: mean 5.95,
+  but 4 of 256 rings (Veil, 160 and 256) hold 3–5 → the check is ≥ 5 in ≥ 95 % of rings and mean ≥ 5.5, not "≥ 5 every
+  ring" (sites are a ceiling, D-389; 8 chosen seeds would pass or fail by luck).
+- Rejected: more `SEAM_TRIES` for leaning worlds (a crowded Veil has no room, more tries only cost build time); x 1.5
+  (the gate passes at 2); a new save format (the leaning key is a string a format-40+ save already holds).

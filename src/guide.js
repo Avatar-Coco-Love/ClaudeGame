@@ -26,7 +26,7 @@ export const CRAFT_CARDS = [
 ];
 // S-100b (D-372): what a New Cycle's pick does; dim ("Unlocks later") until a world has reached cycle 1.
 export const LEAN_CARD = { id: 'lean', glyph: '⇋', name: 'Leanings', unlock: 'cycle', key: null,
-  line: 'Each New Cycle offers two leanings or Plain: a leaning doubles one site kind (Knots, Chords, Seeps or Bolides) in that world only.' };
+  line: 'Each New Cycle offers two leanings or Plain: a leaning doubles one site kind (Knots, Chords, Seeps, Bolides or Seams) in that world only.' };
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)

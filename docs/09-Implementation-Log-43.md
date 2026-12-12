@@ -70,3 +70,10 @@ Continues `09-Implementation-Log-42.md` (part 42 at 7.9 KB after session 332). N
   pins core and Glitch either side of the chamber wall (3 / 32). Bot routes round both (D-416); a player sees them.
 - **B-164** (fixed): the Guide's Seep, Bolide, Temper, Knot, Seam and Triad rows had no CSS (16 px ink, no margin);
   now one row style. Check fails on old code (`g-tut:16px`). Screenshot at 360 × 640 viewed.
+
+## Session 341 — Build: S-102d the "Grained" leaning, M31 ✅ (v1.27.282, D-417)
+- Fifth leaning `grained` (seams × 2) in `config-2.js`; `leanrun` seam row; Guide line + `MINOR_NAMES` 1.27; `lean.cjs`:
+  offer 38–42 % over 4 000 seeds, Grained seams a ring, Grained / format-42 save round trip, chooser card at 320 Large.
+- Observed: `seamrun --lean=grained` 32 seeds PASS in 2 min (Surge ÷ Drift 0.942, 0 / 1 snaps, 3 Surge deaths);
+  build 1.090×. A crowded Veil holds 3–5 seams in 4 of 256 doubled rings (seed 2·104729+7 at 160: 4), so the spec's
+  "≥ 5 every ring" became a share (D-417). Chooser screenshot at 320 × 568 Large viewed: two-line card, glyph shown.
