@@ -55,3 +55,21 @@ alternatives). D-413 on.
   ring" (sites are a ceiling, D-389; 8 chosen seeds would pass or fail by luck).
 - Rejected: more `SEAM_TRIES` for leaning worlds (a crowded Veil has no room, more tries only cost build time); x 1.5
   (the gate passes at 2); a new save format (the leaning key is a string a format-40+ save already holds).
+
+## D-418 — M34 the Hallmark is the next milestone (Design 342)
+- With M31 done no milestone was specced past M27 (owner-parked). Picked: depth for the leanings (M29) and the Ledger
+  (M30), not a new site kind. A leaning world's doubled family becomes a goal with stakes; the snap / shatter /
+  silence rules (intent vs realized) now cost more than one site's pay. Pays nothing, unlocks nothing (layers stay
+  distinct); the same in Drift and Surge. Spec `07-…-50` (S-105a…d), roadmap `04-Roadmap-8`.
+- Rejected: a daily seed (one save slot, and a run to the Ending is long); cross-cycle carry-overs (a new layer that
+  would unlock what the Matrix / Research already do); a seventh feat (six, one per Nexus vertex, D-180); another
+  site kind (ten exist; D-181 depth over breadth).
+
+## D-419 — The Hallmark's rule and its four slices (Design 342; settles Q-073)
+- Every site of the leaning's family spent well (freed / resolved / cut clean / woken / banked); one knot shattered,
+  chord silenced or seam snapped loses it for that world. Counted from saved site states, so only the Ledger's
+  record (S-105c, save 44) changes the save. Unseen family sites show dim on the map (S-105b): a route, not a hunt.
+- `hallrun` (S-105d) measures it; a leaning too slow gets the Plain count as its target, never a looser bound.
+- Q-073 (a snapped seam paying a share) settled **no**: a snap now also costs the Hallmark, the point of the rule.
+- Rejected: "most sites" thresholds (a number to tune, and a lost site would not matter); a Hallmark that pays (the
+  family already pays, D-390); losing it on seeps / bolides left unspent (they have no wrong way to spend).

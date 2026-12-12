@@ -63,3 +63,9 @@ Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. R
 - **S-104d1** ✅ (Build 338, D-414) lesson 6: the open Matrix scrolls the Surge switch in and pulses it (B-163 fixed).
 - **S-104d2** ✅ (Build 340, D-416) `tutorialrun` gate (32 / 32, median 8.8 s ≤ 45), Guide row; M33 ✅ v1.26. B-164 fixed.
 - Cut (D-407): a hand-made map, characters or voice, teaching Scanner / beam modes / crafting / sites (Q-077), rewards, a tutorial save, a forced run.
+
+## M34 — The Hallmark: a leaning world's doubled family, every site spent well (D-418 / D-419, `07-Build-Specs-50.md`) → v1.28
+Run: a → Audit 344 → b → c → Design 347 → d. No owner step.
+- **S-105a** the rule (`hallmark.js`), the legend line "Hallmark n / N", one toast when made or lost; no save change.
+- **S-105b** the leaning's family on the map, unseen sites dim. **S-105c** the Ledger keeps it (save 44), sheet + chooser ✓.
+- **S-105d** `hallrun` gate (≤ 40 min median, Surge ÷ Drift 0.9–1.1), Guide row; M34 ✅ v1.28.
