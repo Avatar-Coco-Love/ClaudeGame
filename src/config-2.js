@@ -55,8 +55,9 @@ export const KNOT_TICK_S = 0.3, KNOT_HINT_S = 5, KNOT_WARN_S = 0.08;
 // S-100a Leanings (M29, D-371, lean.js): a New Cycle world (cycle ≥ 1) may lean one way: the player picks one of two
 // seeded keys (or Plain) on the New Cycle card; that world holds `x` × its `family`'s sites a ring (one family a world).
 export const LEANINGS = { knotted: { family: 'knot', name: 'Knotted', x: 2 }, resonant: { family: 'chord', name: 'Resonant', x: 2 },
-  welling: { family: 'seep', name: 'Welling', x: 2 }, heavy: { family: 'bolide', name: 'Heavy', x: 2 } };
-export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', seep: 'twice the seeps', bolide: 'twice the bolides' };
+  welling: { family: 'seep', name: 'Welling', x: 2 }, heavy: { family: 'bolide', name: 'Heavy', x: 2 },
+  grained: { family: 'seam', name: 'Grained', x: 2 } }; // S-102d (M31, D-389): family 'seam', the code's key
+export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', seep: 'twice the seeps', bolide: 'twice the bolides', seam: 'twice the seams' };
 // S-102a Seams (M31, D-383 / D-387, seam.js): SEAM_COUNT a ring ('seam:' + k a site, chosen after the knots), a 4-connected
 // path of SEAM_LEN cells with one right-angle bend (its index 2…len − 3), each path cell and 8-neighbour generated natural
 // rock / ore of the ring, no other site's cell, ≥ SEAM_INSET inside the ring band, every path
