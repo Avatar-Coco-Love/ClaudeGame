@@ -1,27 +1,6 @@
 # 09 — Implementation Log, part 44
 
-Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). Newest last.
-
-## Session 342 — Design: Grained play-test; M34 the Hallmark specced (v1.27.283, D-418 / D-419)
-- Play-test (Playwright, touch): a Grained 256 world (seed 4242, cycle 1) at 390 × 844 Drift and 360 × 640 Surge.
-  Title line "Cycle 1 · Grained · first Grained run"; 12 seams (6 Veil + 6 Deep), nearest two 10.8 cells apart: both on
-  one phone screen, distinct and readable. A seam cut end to end in grain paid; a mid cut on another snapped; map
-  legend "Leaning: Grained", copper marks only for live seen seams. No page errors either mode. No bug.
-- Observed: the ring toast ("Entering the Veil") sits just under the core at 360 × 640 for its few seconds; it moves
-  with nothing and hides no seam cell in these shots, so no change.
-- Next milestone (D-418): M34 the Hallmark, depth for leanings + Ledger: every site of a leaning's doubled family spent
-  well; one snap / shatter / silence loses it. Counts at doubled numbers: knots 16, chords 24, seams 12, seeps 12,
-  bolides 8 (a Veil tow ~12 s, D-313), so "all of them" looks reachable; S-105d measures it and the fallback is the
-  Plain count, not a looser bound (D-419). Specs S-105a…d in `07-…-50`. Q-073 settled (D-419), Q-078 opened.
-
-## Session 343 — Build: S-105a the Hallmark's rule (v1.27.284, D-420)
-- `hallmark.js`: counted on demand from the leaning family's site states (`HALL_FAMS` / `HALL_WORDS` in config-2);
-  seeps gain a `woke` flag (first wake notifies `seep-woke`; a load sets it from the saved flood). Map legend head
-  "Leaning: Grained · Hallmark 5 / 12" (screenshot 390 × 844 viewed: one line, centred). Toast once made / lost.
-- `tests/hallmark.cjs` (in smoke): all 5 leanings × 160 / 256 × both modes made, lost, round trips, toasts once;
-  Plain null, skip list, legend at 320 × 568 Large on one line, browser toast once. `leanview.cjs` head text updated.
-- Observed: in tests a reload must pass `g.world.seed` (Game has no `seed`); with `g.seed` the sites differ (a test
-  trap only, not a bug). Changelog v1.24.260…263 archived word for word (05 was at 7.8 KB).
+Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). Newest last. Sessions 342–343 archived in audit 349 (`archive/2026-12-13-09-sessions-339-343.md`).
 
 ## Session 344 — Audit: Hallmark sweep, B-165 seep wake on reload, 09 archive (v1.27.285, D-421)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `hallmark.js`, `hallNote` in main.js (after
@@ -72,3 +51,17 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   the beam rotation (Wide 31 / 48, Pulse 9 / 48, Arc 2, Focus 0; the gate route alike, 8 seeds) → d2 strikes with Focus.
 - Checks: leanview (the row dim on a plain world, lit at cycle 1; both FAIL on the old guide.js), hallmark (a short
   tour spends a Heavy and a Welling world through bolidrun / seeprun). No bugs.
+
+## Session 349 — Audit: Hallmark map / Ledger / tour sweep clean, 09 + changelog archives (v1.27.290)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-105b `hallDim` (knot / chord / seep /
+  seam / bolide marks: dim only in the family's leaning, alpha reset after each mark, noted for the legend like a seen
+  one), S-105c (`hallMade` at the Ending, `cleanCycles` keeps `hall` only when `true`, `leanHalled` Plain never, save
+  44 an identity step), S-105d1 (`hallTour`, `tour` in knot / chord / seep / bolide / seamrun: every no-tour branch
+  as before). No bug found.
+- D-421…425 checked against the code (seep wake on load, `HALL_DIM` on map and minimap, `hall: true`, tour option):
+  match. No debt carried twice. `09` sessions 339–343 → `archive/2026-12-13-09-sessions-339-343.md`; `05` v1.24.264–
+  v1.24.271 → `archive/changelog-v1.24.264-v1.24.271.md` (05 was 7.99 KB of 8; HISTORY_PARTS updated).
+- Workflow review (D-138): too much: none seen. Too little: Design 347 guessed ~40 min a tour, measured 2–10 (build
+  348): a tour bot was cheap and would have priced the gate before the spec. Already the rule ("measure before
+  deciding", CLAUDE.md); no change (no D-xxx). Smoke 1182 / 1182 (1941 s); a first run lost its Chromium mid-way
+  ("Target closed", 15 browser groups unrun, a tool time limit at 1800 s), rerun clean: environment, not code.

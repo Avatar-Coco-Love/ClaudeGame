@@ -13,3 +13,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   `woke`, `hallmark.cjs`). B-165 fixed (D-421). No debt carried twice. Open: none new. Watch: a seep whose flood is
   emptied by re-formed cells with every spring neighbour closed still reloads unwoken (no such path seen; S-105c's
   save record can carry `woke` if one appears).
+- **Audit 349** (sweep in-session, D-232: S-105b `hallDim` in the five map-mark draws, S-105c `hall` in ending / ledger /
+  leanui / ledgerui + save 44, S-105d1 `hallrun.mjs` + each gate tool's `tour` option). No bug. No debt carried twice
+  (audits 339 / 344: none open). Open: none new. Watch: the gate tools' no-`tour` path is unchanged only by build 348's
+  one-off md5 compare (S-105d2's gate runs the tour path, not this one); audit 344's seep watch stands.
