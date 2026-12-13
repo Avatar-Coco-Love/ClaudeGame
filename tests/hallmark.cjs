@@ -5,7 +5,7 @@
 // toasts made once and lost once (a reload of a done world toasts nothing). Browser: a Welling world's legend head at
 // 320×568 Large reads "Leaning: Welling · Hallmark 0 / n" on ≤ 2 lines, on screen, no overflow; the made toast shows once.
 // S-105c (save 44): a hallmarked finish records `hall: true` (else none), kept through a reload; a format-43 save keeps its
-// records; junk `hall` cleaned. S-105d1: a short hallrun tour spends a Heavy and a Welling world. Browser at 320×568 Large: the Cycles sheet's row reads "✓ Hallmark", the chooser's card a ✓.
+// records; junk `hall` cleaned. S-105d1: a short hallrun tour spends a Heavy and a Welling world. S-105d2: the hallrun verdict and gate. Browser at 320×568 Large: the Cycles sheet's row reads "✓ Hallmark", the chooser's card a ✓.
 const J = JSON.stringify;
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -82,6 +82,17 @@ async function nodeChecks(check) {
   const tours = ['heavy', 'welling'].map(l => hallRun(l, 1, 'drift', 10));
   check('S-105d1 hallrun: the tour spends every site of a Heavy and a Welling world (seed 1, 160, Drift, ≤ 10 min) through bolidrun / seeprun\'s own step; last spend timed',
     tours.every(r => r.all && r.of > 0 && r.done + r.lost === r.of && r.last > 0 && r.last <= 10), J(tours));
+  // S-105d2 (D-426): the verdict (fails on d1's code: no hallVerdict), then the gate itself on a spare core (gates.cjs).
+  const { hallVerdict } = await import('../tools/hallrun.mjs'), row = (k, last, lost = 0) => ({ done: 8 - lost, lost, of: 8, all: true, last: last + (k % 3) / 10 });
+  const rs = (fd, fs) => ({ drift: [...Array(16)].map((_, k) => fd(k)), surge: [...Array(16)].map((_, k) => fs(k)) });
+  const vOk = hallVerdict(rs(k => row(k, 5), k => row(k, 5.2))), vSlow = hallVerdict(rs(k => row(k, 5), k => row(k, 7))),
+    vLong = hallVerdict(rs(k => row(k, 45), k => row(k, 45))), vBad = hallVerdict(rs(k => row(k, 5, 1), k => row(k, 5, 1))),
+    vReach = hallVerdict(rs(k => ({ ...row(k, 5), all: k > 1 }), k => row(k, 5)));
+  check('S-105d2 hallrun verdict: passes a fair pair; fails Surge ÷ Drift off 0.9–1.1, a median last spend > HALL_GATE_MIN, a bad share > 10 %, < 15 / 16 worlds every site spent',
+    vOk.ok && !vSlow.ok && !vLong.ok && !vBad.ok && !vReach.ok, J([vOk.why, vSlow.why, vLong.why, vBad.why, vReach.why]));
+  const out = await require('./gates.cjs').run('hallrun.mjs'), gl = out.split('\n').filter(l => l.startsWith('gate: hall'));
+  check('S-105d2 Hallmark gate: each leaning\'s family spent on ≥ 15 / 16 worlds, bad ≤ 10 %, median last spend ≤ 40 min, Surge ÷ Drift meets 0.9–1.1 (hallrun.mjs, 16 seeds × 2 modes, 160 / 256)',
+    gl.length === 6 && gl.every(l => / PASS/.test(l)), gl.join(' | '));
 }
 
 async function browserChecks(browser, url, check, errors) {

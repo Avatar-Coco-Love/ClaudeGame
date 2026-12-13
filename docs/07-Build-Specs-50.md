@@ -48,7 +48,7 @@ seen within DETOUR, so they never spend a whole family: bolides 4–6 / 8, seeps
   dim, S-105b), Relay as knotrun's pad when the site is past the Veil; stop when none is left or at 60 min. Prints per
   leaning and mode: spent / of (well, badly), minutes to the last spend, Surge ÷ Drift. `--lean=<key>`, `--seeds`.
   Guide row under Leanings: "Hallmark: every one of the leaning's sites, spent well". No smoke gate yet.
-- **d2 the gate, M34 ✅ → v1.28.** 16 seeds × 2 modes, odd seeds 160 / even 256, prestarted in `gates.cjs`. Pass a
+- ✅ **d2 the gate, M34 ✅ → v1.28** (Build 350, D-426). 16 seeds × 2 modes, odd seeds 160 / even 256, prestarted in `gates.cjs`. Pass a
   leaning and mode: every site *spent* (well or badly) on ≥ 15 / 16 seeds (reachable); the bad-spend share of all
   spends ≤ 10 % (the family gates' own bound: a bot's slip is skill, not reach); median minutes to the last spend ≤
   `HALL_GATE_MIN` 40; Surge ÷ Drift 0.9–1.1 (90 % interval meets it). A leaning past 40 min on time only gets the Plain

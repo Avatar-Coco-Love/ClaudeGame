@@ -64,9 +64,9 @@ Owner (D-406, resolves Q-076): next after M32, before S-102d. Pillars 4 and 2. R
 - **S-104d2** ✅ (Build 340, D-416) `tutorialrun` gate (32 / 32, median 8.8 s ≤ 45), Guide row; M33 ✅ v1.26. B-164 fixed.
 - Cut (D-407): a hand-made map, characters or voice, teaching Scanner / beam modes / crafting / sites (Q-077), rewards, a tutorial save, a forced run.
 
-## M34 — The Hallmark: a leaning world's doubled family, every site spent well (D-418 / D-419, `07-Build-Specs-50.md`) → v1.28
+## M34 ✅ — The Hallmark: a leaning world's doubled family, every site spent well (D-418 / D-419, `07-Build-Specs-50.md`) → v1.28
 Run: a → Audit 344 → b → c → Design 347 → d1 → Audit 349 → d2. No owner step.
 - ✅ **S-105a** (Build 343, D-420) the rule (`hallmark.js`), the legend line "Hallmark n / N", one toast when made or lost; no save change.
 - ✅ **S-105b** (Build 345, D-422) the leaning's family on the map, unseen sites dim.
 - ✅ **S-105c** (Build 346, D-423) the Ledger keeps it (save 44), sheet + chooser ✓.
-- ✅ **S-105d1** (Build 348, D-425) `hallrun` tour (report only) + Guide row. **S-105d2** the gate (≤ 40 min, Surge ÷ Drift 0.9–1.1); M34 ✅ v1.28.
+- ✅ **S-105d1** (Build 348, D-425) `hallrun` tour (report only) + Guide row. ✅ **S-105d2** (Build 350, D-426) the `hallrun` gate in smoke (all 5 leanings PASS, last spend 2–8 min); M34 ✅ v1.28.
