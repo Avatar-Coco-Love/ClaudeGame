@@ -9,3 +9,10 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
 - Observed: the self-test caught a hole in the first measure: a sheet that scrolls y computes overflow-x auto, so "inside
   a scroller" excused everything; now a y-scroller wider than itself fails (`xscroll`). Subagent inventory for S-106b:
   `tests/colours.cjs` already checks CVD ΔE with shape proofs; gaps are listed for Design 352.
+
+## Session 352 — Design: colour-blind gaps measured, M35 specced (v1.28.293)
+- Subagent inventory of hue-only reads, then checked against `tests/colours.cjs`: most pairs already pass or have a proved
+  shape. Measured the rest with its `deltaE`: rock vs dense per ring (Hearth 20 / 8 / 2 / 21 edges, fills ≤ 9), minimap
+  ore pings (Shard / Prism 18 deuteranopia, Prism / Calx 15–17). Lair marks and mode cards are fine.
+- Looked: a Hearth screenshot beside its protanopia simulation (blue and violet read alike), and the 13 S-106a sweep
+  screenshots. Specs S-106b1 / b2 / c in `07-…-51`; `04-Roadmap-10` fixed (D-429). No bugs.

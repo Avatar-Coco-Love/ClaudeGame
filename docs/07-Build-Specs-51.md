@@ -16,3 +16,29 @@ specs S-106b (colour-blind safe reads, from an inventory of hue-only reads) and 
   failures list (each named, with a B-xxx) that only shrinks, and fix them in S-106a2.
 - Checks: the sweep itself; one screenshot of the worst overlay before / after, viewed. Fails on old code only where it
   found something; if it finds nothing, prove it can fail by shrinking a button in a test page.
+
+## Design 352: measured gaps (D-429)
+`tests/colours.cjs` (S-40) already holds every listed pair at CIE76 ΔE ≥ 25 under normal vision and the three CVD
+simulations, or proves a shape difference. Two reads escape it because their shapes vanish or never existed (ΔE normal /
+deuteranopia / protanopia / tritanopia):
+- **Rock vs dense** (no glyph, `terrain.js` skips both; `world.look`): Hearth edges 20 / 8 / **2** / 21, fills 9 / 2 / 4 / 6;
+  Kiln edges 32 / 21 / 34 / 16; Shoal 48 / 34 / 38 / 19. Dense costs more to mine and blocks the beam longer.
+- **Minimap ore pings** (1.5 px squares, `hud.js` S-11): Shard / Prism 123 / **18** / 50 / 121; Prism / Calx 47 / 15 / 17 / 61;
+  Shard / Calx 78 / 21; Shard / Tide 35 / 28 / 19. Anomaly pings are bigger (2.25 px): size already separates them.
+- Not gaps: Lair octagons (one per ring, ΔE ≥ 51); Drift / Surge cards (named); Anomaly kinds (pass, hexagram shared).
+
+### S-106b1 — dense rock reads by shape
+- A dense cell gets a mark in the terrain cache: two short inset corner ticks (or one inner square at 0.35 alpha of its
+  edge colour), drawn once per chunk, no per-frame cost. Rock unchanged. Every ring, both modes. One rule, no setting.
+- Checks: `colours.cjs` adds rock vs dense edge per ring with shape `dense` proved from the draw code (fails today:
+  Hearth 2 under protanopia, no shape); a chunk redraw count unchanged; a Hearth screenshot, normal + protanopia, viewed.
+
+### S-106b2 — minimap pings carry the ore's shape
+- On the minimap and big map, an ore ping draws its glyph at ping size (◆ ▲ ● ≈ ⬟ at 3–4 px, the pickup's path scaled)
+  instead of a square; cache and Anomaly pings unchanged. The legend's ping row shows the same shapes.
+- Checks: `colours.cjs` adds the 10 ping pairs with their shapes proved from `hud.js`; a ping draw stays O(marks).
+
+### S-106c — the old-phone budget (probe first)
+- `tools/perf.cjs` at `VP=phone`, 6× throttle, Auto: report when Auto reaches each level and L2 ÷ L0 frame time in the
+  loot and surge runs. If Auto settles at L2 within 10 s and L2 ≤ 0.6 × L0, record it and close (no code); else find
+  the costliest step at L2 (`SKIP`) and drop or cache it. Headless rasters in software: read ratios, not ms (S-15).

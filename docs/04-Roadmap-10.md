@@ -10,11 +10,11 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
    uploaded); then S-96f (asset links), the signed bundle, the closed test. Q-068 (feedback endpoint) does not block it.
 3. **M35 Launch prep: reading and devices** (accessibility before testers, not a side item). Already built: Large text
    (S-40), key remapping (S-39), reduced motion, graphics auto. Gaps to spec (Design 352):
-   - a colour-blind-safe option: every read that colour alone carries (Glitch kinds, site states, ring tints, map
-     marks, HUD bars) also differs in shape, pattern or brightness, or a Settings palette swaps the hues;
-     measured, not eyeballed (simulated deuteranopia / protanopia / tritanopia contrast between each pair);
+   - colour-blind reads: `tests/colours.cjs` (S-40) already checks every colour-only pair under three CVD simulations
+     (D-427 missed it). Design 352 measured the two that escape it: S-106b1 dense rock gets a shape (Hearth rock /
+     dense ΔE 2 under protanopia), S-106b2 minimap ore pings carry the ore's glyph (`07-…-51`, D-429). No palette setting;
    - ✅ a 320 × 568 Large-text sweep of every sheet (S-106a, Build 351, D-428: `textsweep.cjs`);
-   - an old-phone frame budget (`tools/perf.cjs` at 4–6× CPU throttle) and what `graphics: 'auto'` drops first.
+   - S-106c an old-phone frame budget, probe first (`tools/perf.cjs` phone, 6× throttle, Auto's levels).
 4. **During the closed test:** tester bugs and onboarding first; each fix a normal Build slice.
 5. **After launch, a design session plans:** a **fourth boss** first (two forms: fought in Surge, solved in Drift, same
    reward; the `bossrun` gate and S-103c1's shared boss reads exist). Cycle depth (more leanings / Ledger goals) only if
