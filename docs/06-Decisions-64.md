@@ -37,3 +37,14 @@ alternatives). D-421 on.
   1 knot in 16 is a skill slip, not an unreachable Hallmark; asking 15 / 16 clean worlds would test the bot's aim.
 - Rejected: one PR for d (too big, D-404); widening DETOUR in each gate tool (changes five passing gates); counting
   only clean worlds as reachable (gates the bot's aim, and a 5 % slip per knot fails 16 knots half the time).
+
+## D-425 — the Hallmark tour is a `tour` option on each family gate tool (Build 348, S-105d1)
+- `hallrun` imports knot / chord / seep / bolide / seamrun and passes `tour = { setup, over }`: no DETOUR, no "seen",
+  any ring, stop when no unspent site is left; a Deep Relay pad (knotrun's `ringStart`, exported) when a site is past
+  the Veil. Without `tour` every gate's output is byte-identical (checked, 2 seeds each). A seep's tour spend is its wake
+  (no line, no steep: those pay, they do not count). Guide row "Hallmark" (`HALL_CARD`) under Leanings, dim to cycle 1.
+- Report (4 seeds × 2 modes, 60 min): every site spent in all 40 worlds; median last spend 1.9–9.9 min (far under 40);
+  bad spends: knots 1 / 124, chords 46 / 192 (Wide 31 of 48, Pulse 9, Arc 2, Focus 0, also on the gate route). For d2 the
+  tour strikes chords with Focus (the beam is the player's choice; Wide's spill silencing is S-89's own rule).
+- Rejected: one shared spend-step module (rewrites five passing gates); copying each step into hallrun (drifts);
+  loosening the 10 % bad share for chords (the bound is skill; the bot's beam choice was the slip).

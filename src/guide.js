@@ -27,6 +27,9 @@ export const CRAFT_CARDS = [
 // S-100b (D-372): what a New Cycle's pick does; dim ("Unlocks later") until a world has reached cycle 1.
 export const LEAN_CARD = { id: 'lean', glyph: '⇋', name: 'Leanings', unlock: 'cycle', key: null,
   line: 'Each New Cycle offers two leanings or Plain: a leaning doubles one site kind (Knots, Chords, Seeps, Bolides or Seams) in that world only.' };
+// S-105d1 (D-424): the Hallmark's row under Leanings, dim until cycle 1 as the Leanings card.
+export const HALL_CARD = { id: 'hall', glyph: '✓', name: 'Hallmark', unlock: 'cycle', key: null,
+  line: "Every one of the leaning's sites, spent well. One spent badly loses it for that world; the Ledger keeps it." };
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
@@ -84,7 +87,7 @@ export function renderGuide(body, state, keyFor, touch) {
   const tr = el('p', 'g-triad'), tg2 = el('span', 'g-glyph', '△'); tg2.style.color = TRIAD_HUE; // S-103c2: the Bosses card
   tr.append(tg2, el('b', null, 'The Triad'), ' — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.');
   const bosses = el('div', 'guide-ores guide-bosses'); bosses.append(tr);
-  const ln = card(LEAN_CARD, state, keyFor, touch); // S-100b: dim until cycle 1
+  const ln = el('div', 'guide-list'); ln.append(card(LEAN_CARD, state, keyFor, touch), card(HALL_CARD, state, keyFor, touch)); // S-100b / S-105d1: dim until cycle 1
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';
   fm.append(el('b', null, 'Feedback'), el('small', null, 'A bug, an idea, too hard or too easy: tell the next design session.'));

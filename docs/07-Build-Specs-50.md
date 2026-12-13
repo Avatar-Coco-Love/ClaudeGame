@@ -42,7 +42,7 @@ Probe (Design 347, 4 seeds × 2 modes × 40 min, the gate routes as they are): t
 seen within DETOUR, so they never spend a whole family: bolides 4–6 / 8, seeps 6–8 / 12, chords 10–17 / 24, knots
 8–13 / 16 (1 shatter in 2 of 16 runs), seams 6–9 / 12. Nearest-neighbour tour Nexus → every site: 390–630 cells
 (bolides 800, there and back), so ~40 min looks reachable, but only with a tour layer.
-- **d1 `tools/hallrun.mjs` (report only) + Guide row.** A tour layer over each family's own spend step (knotrun's ring
+- ✅ **d1 `tools/hallrun.mjs` (report only) + Guide row** (Build 348, D-425: a `tour` option on each tool). A tour layer over each family's own spend step (knotrun's ring
   cut, chordrun's strike, seeprun's carve, bolidrun's tow, seamrun's cut; import them, no copies): from a mid build,
   after a Nexus bank, go to the nearest unspent site of the family, any ring (its position is fair: the map shows it
   dim, S-105b), Relay as knotrun's pad when the site is past the Veil; stop when none is left or at 60 min. Prints per
@@ -53,6 +53,7 @@ seen within DETOUR, so they never spend a whole family: bolides 4–6 / 8, seeps
   spends ≤ 10 % (the family gates' own bound: a bot's slip is skill, not reach); median minutes to the last spend ≤
   `HALL_GATE_MIN` 40; Surge ÷ Drift 0.9–1.1 (90 % interval meets it). A leaning past 40 min on time only gets the Plain
   count as its `need` in `HALL_FAMS` (hallmark.js then asks need of the family, not all), logged as a D-xxx, never a
-  looser bound. `MINOR_NAMES` 1.28 = M34.
+  looser bound. `MINOR_NAMES` 1.28 = M34. D-425: the tour strikes chords with Focus (Wide silenced 31 / 48); median last
+  spend 2–10 min at 4 seeds, so the 40-min bound has room.
 - Cut (D-418 / D-419): a Plain-world Hallmark (Q-078), pay or unlocks for it, a seventh feat, redeeming a lost one,
   a timer, per-ring Hallmarks.

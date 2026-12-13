@@ -5,7 +5,7 @@
 // toasts made once and lost once (a reload of a done world toasts nothing). Browser: a Welling world's legend head at
 // 320×568 Large reads "Leaning: Welling · Hallmark 0 / n" on ≤ 2 lines, on screen, no overflow; the made toast shows once.
 // S-105c (save 44): a hallmarked finish records `hall: true` (else none), kept through a reload; a format-43 save keeps its
-// records; junk `hall` cleaned. Browser at 320×568 Large: the Cycles sheet's row reads "✓ Hallmark", the chooser's card a ✓.
+// records; junk `hall` cleaned. S-105d1: a short hallrun tour spends a Heavy and a Welling world. Browser at 320×568 Large: the Cycles sheet's row reads "✓ Hallmark", the chooser's card a ✓.
 const J = JSON.stringify;
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -76,6 +76,12 @@ async function nodeChecks(check) {
   check('S-105c hallmark: a format-43 save upgrades to SAVE_FORMAT keeping its records (no hall); cleanCycles keeps hall only when true; Plain is never hallmarked; the sheet list carries hall',
     ou.v === SAVE_FORMAT && J(og.records.cycles) === J(os.records.cycles) && !('hall' in cc[0]) && !('hall' in cc[1]) && cc[2].hall === true
       && !leanHalled({ cycles: cc }, null) && leanHalled({ cycles: cc }, 'heavy') && J(ledgerList({ cycles: cc }).map(r => !!r.hall)) === J([true, true, false, false]), J({ og: og.records, cc }));
+  // S-105d1 (D-424): the hallrun tour, short. Each family's own gate step with `tour` spends every site of a seed-1 world
+  // (160) in 10 min, and the tour's clock of the last spend is inside the run.
+  const { hallRun } = await import('../tools/hallrun.mjs');
+  const tours = ['heavy', 'welling'].map(l => hallRun(l, 1, 'drift', 10));
+  check('S-105d1 hallrun: the tour spends every site of a Heavy and a Welling world (seed 1, 160, Drift, ≤ 10 min) through bolidrun / seeprun\'s own step; last spend timed',
+    tours.every(r => r.all && r.of > 0 && r.done + r.lost === r.of && r.last > 0 && r.last <= 10), J(tours));
 }
 
 async function browserChecks(browser, url, check, errors) {

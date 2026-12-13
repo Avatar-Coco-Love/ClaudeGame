@@ -25,7 +25,9 @@ const N4 = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const bankWorth = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0);
 
 /** One run: springs seen / woken, lines cut, steeped worth, banked worth. */
-export function seepRun(seed, mode, build = BUILD, minutes = MINUTES) {
+// S-105d1 `tour` (hallrun): { setup(g), over(g) }: any unwoken seep, seen or not, done once woken (no line, no steep);
+// stop once over(g). The game rides on the result.
+export function seepRun(seed, mode, build = BUILD, minutes = MINUTES, { lean = LEAN, size, tour = null } = {}) {
   let game = null, b0 = 0, cur = null, phase = '', since = 0, lastN = 0, steepW = 0;
   const st = { lines: 0, steepBreaks: 0 }, done = new Set(), skipUntil = new Map(), bad = new Set();
   const ring = s => { const W = game.world.w, o = []; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (i || j) o.push((s.y + j) * W + s.x + i); return o; };
@@ -40,14 +42,16 @@ export function seepRun(seed, mode, build = BUILD, minutes = MINUTES) {
       if (n) { steepW += n * ORE_WORTH[y0.kind]; st.steepBreaks++; }
       return broke(x, y, type, crack);
     };
+    if (tour) tour.setup(g);
   };
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now(), here = api.cellOf(p.x, p.y);
+    if (tour && tour.over(g)) return 'stop';
     if (!cur) {
       if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of g.seeps.sites) {
-        if (!s.on || done.has(s) || t < (skipUntil.get(s) || 0) || !seepFootprint(s, W).some(c => w.explored[c])) continue;
+        if (!s.on || done.has(s) || t < (skipUntil.get(s) || 0) || (tour ? s.woke : !seepFootprint(s, W).some(c => w.explored[c]))) continue;
         const d = Math.hypot(api.cx(s.spring) - p.x, api.cy(s.spring) - p.y); if (d < bd) { bd = d; cur = s; }
       }
       if (cur) { phase = 'go'; for (const c of ring(cur)) g.keepCells.delete(c); }
@@ -55,6 +59,7 @@ export function seepRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (cur) {
       const s = cur;
       if (phase === 'go') {
+        if (tour && s.woke) { done.add(s); cur = null; api.setGoal('', null); api.tick(p); return; } // the tour's spend: the wake
         if (here === s.spring || s.flood.length) { // woken: pick the line's end, beside the nearest seen ore
           let best = -1, bd = Infinity;
           for (let j = -LINE; j <= LINE; j++) for (let i = -LINE; i <= LINE; i++) {
@@ -96,10 +101,10 @@ export function seepRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', seep: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', seep: 'on', lean, size: size ?? (MIX ? (seed & 1 ? 160 : 256) : undefined), setup, brain });
   const sites = game.seeps.sites.filter(s => s.on), W = game.world.w;
   return { seed, mode, seen: sites.filter(s => seepFootprint(s, W).some(c => game.world.explored[c])).length, woken: sites.filter(s => s.flood.length).length,
-    steep: steepW, banked: bankWorth(game.bank) - b0, ...st, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes };
+    steep: steepW, banked: bankWorth(game.bank) - b0, ...st, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, ...(tour ? { game } : {}) };
 }
 
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);

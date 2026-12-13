@@ -43,15 +43,15 @@ export function ringOrder(s, d) {
   return o;
 }
 
-/** A pad on ring `ring`: its median-distance cell on the axis farthest from vaults / Spires / knots, cleared 3×3, a Relay. */
-function ringStart(g, ring) {
+/** A pad on ring `ring` (S-105d1 hallrun: its Deep Relay pad, any family): its median-distance cell on the axis farthest from vaults / Spires / knots, cleared 3×3, a Relay. */
+export function ringStart(g, ring, avoid = g.knots.sites) {
   const w = g.world, d0 = [];
   for (let i = 0; i < w.w * w.h; i++) if (w.rings[i] === ring) d0.push(Math.hypot(i % w.w - w.cx, ((i / w.w) | 0) - w.cy));
   d0.sort((a, b) => a - b); const d = d0[d0.length >> 1];
   let best = null, bd = -1;
   for (let k = 0; k < 16; k++) {
     const a = k * Math.PI / 8, x = Math.round(w.cx + Math.cos(a) * d), y = Math.round(w.cy + Math.sin(a) * d);
-    const far = Math.min(...[...w.vaults, ...g.spires, ...g.knots.sites].map(v => Math.hypot(v.x - x, v.y - y)));
+    const far = Math.min(...[...w.vaults, ...g.spires, ...avoid].map(v => Math.hypot(v.x - x, v.y - y)));
     if (w.ring(x, y) === ring && far > bd) { bd = far; best = { x, y }; }
   }
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) w.destroy(best.x + dx, best.y + dy);
@@ -60,7 +60,9 @@ function ringStart(g, ring) {
 }
 
 /** One run: knots seen / freed / shattered / given up, knot time and gain, cut times, held worth. */
-export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES, ring = 1, size = 256 } = {}) {
+// S-105d1 `tour` (hallrun): { setup(g), over(g) }: no pad (the tour sets its own), any knot in any ring, seen or not, at any
+// distance; any ring's ore only while none is pickable; stop once over(g) (no unspent knot left). The game rides on the result.
+export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES, ring = 1, size = 256, lean = LEAN, tour = null } = {}) {
   let game = null, banking = false, b0 = 0, cur = null, phase = '', startT = 0, cutS = 0, lastT = 0, hold = 0, v0 = 0, lastB = 0, lastHeld = 0, cutOn = false;
   const held = () => worthOf(game.bank) + worthOf(game.cargo); // banked + carried: a deposit moves worth, it adds none
   const st = { gain: 0, left: 0, freed: 0, shattered: 0, gaveUp: 0, pay: 0, kT: 0, cutS: [] }, skipUntil = new Map(), bad = new Set(), done = new Set();
@@ -70,7 +72,7 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
   const square = (s, d) => { const o = []; for (let j = -d; j <= d; j++) for (let i = -d; i <= d; i++) o.push((s.y + j) * game.world.w + s.x + i); return o; };
   const setup = g => {
     game = g;
-    ringStart(g, ring);
+    if (!tour) ringStart(g, ring);
     b0 = held();
     for (const s of g.knots.sites) if (s.on) keep.add(s.y * g.world.w + s.x);
     g.keepCells = keep; // paths never dig a live knot (nor, while cutting one, its plan's square)
@@ -81,15 +83,17 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
       if (ev === 'knot-shattered' && cur && cur.state === SHATTERED) { st.shattered++; close(lastB); done.add(cur); unkeep(cur); cur = null; phase = ''; }
       take(ev); void last;
     };
+    if (tour) tour.setup(g);
   };
   const unkeep = s => { for (const c of square(s, plan - 1)) if (c !== s.y * game.world.w + s.x) keep.delete(c); };
   const open = i => game.world.cells[i] === T.EMPTY || game.world.cells[i] === T.WOVEN;
-  const ore = i => game.world.rings[i] === ring && ORE_KIND[game.world.cells[i]] && !bad.has(i) && !keep.has(i);
+  const ore = i => (tour || game.world.rings[i] === ring) && ORE_KIND[game.world.cells[i]] && !bad.has(i) && !keep.has(i);
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now();
+    if (tour && tour.over(g)) return 'stop';
     // A heal trip (Surge) or a death leaves the knot: its time ends where the core left it, picked again from within DETOUR.
     // Left by distance only past LEAVE × DETOUR: a lane that bends out past DETOUR is still the trip (no pick / leave swing).
-    if (cur && (t - lastB > 0.5 || Math.hypot((cur.x + 0.5) * CELL - p.x, (cur.y + 0.5) * CELL - p.y) > LEAVE * DETOUR * CELL)) {
+    if (cur && (t - lastB > 0.5 || !tour && Math.hypot((cur.x + 0.5) * CELL - p.x, (cur.y + 0.5) * CELL - p.y) > LEAVE * DETOUR * CELL)) {
       close(lastB, lastHeld); st.left++;
       if (phase === 'collect') { st.pay += worthOf(KNOT_PAY[cur.key]); done.add(cur); } else kept.set(cur, cutS);
       cur = null; phase = ''; api.setGoal('', null);
@@ -107,8 +111,8 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
       if (g.cargoRoom() < 2 || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity, pick = null;
       for (const s of g.knots.sites) {
-        if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || !square(s, KNOT_SEAL).some(c => w.explored[c])) continue;
-        const d = Math.hypot((s.x + 0.5) * CELL - p.x, (s.y + 0.5) * CELL - p.y); if (d <= DETOUR * CELL && d < bd) { bd = d; pick = s; }
+        if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || (!tour && !square(s, KNOT_SEAL).some(c => w.explored[c]))) continue;
+        const d = Math.hypot((s.x + 0.5) * CELL - p.x, (s.y + 0.5) * CELL - p.y); if ((tour || d <= DETOUR * CELL) && d < bd) { bd = d; pick = s; }
       }
       if (pick && g.cargoRoom() < PAY_N(pick.key) + 4) { banking = true; if (api.bankRun() === 'skip') api.tick(p); return; } // bank first (to empty: no swing at the DETOUR edge)
       if (pick) { cur = pick; phase = 'go'; startT = t; cutS = kept.get(pick) || 0; v0 = held(); cutOn = false; for (const c of square(pick, plan - 1)) keep.add(c); }
@@ -139,15 +143,15 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
     }
     api.setGoal('ore', ore);
     const r = api.drive();
-    if (r === 'skip') { const e = api.end(); if (e < 0) return 'stop'; bad.add(e); api.setGoal('', null); api.tick(p); } // no path: the ring's ore is out (as surgebot's mine route)
+    if (r === 'skip') { const e = api.end(); if (e < 0) { if (!tour) return 'stop'; api.setGoal('', null); api.tick(p); return; } bad.add(e); api.setGoal('', null); api.tick(p); } // no path: the ring's ore is out (as surgebot's mine route)
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', knot: 'on', lean: LEAN, setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', knot: 'on', lean, setup, brain });
   if (cur) close(r.minutes * 60);
   if (cur && phase === 'collect') st.pay += worthOf(KNOT_PAY[cur.key]);
   const ex = game.world.explored, sites = game.knots.sites.filter(s => s.on);
   return { seed, mode, ring, size, seen: sites.filter(s => square(s, KNOT_SEAL).some(c => ex[c])).length, ...st, kMin: st.kT / 60,
-    worth: held() - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes };
+    worth: held() - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, ...(tour ? { game } : {}) };
 }
 
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
