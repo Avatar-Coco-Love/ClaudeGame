@@ -74,3 +74,11 @@ alternatives). D-421 on.
 - Found and fixed (CSS, coarse pointer): B-166 Guide ✕ 40 px; B-167 Feedback's details checkbox row 18 px.
 - Rejected: pixel diffs (brittle across fonts); Keys sheet (hidden on touch, covered by `keys.cjs`); toasts and the
   tutorial card (HUD layer, covered by `textsize.cjs` / `tutorial.cjs`).
+
+## D-429 — colour-blind reads: shapes for the two gaps, no palette setting (Design 352; corrects D-427)
+- D-427 missed `tests/colours.cjs` (S-40: every colour-only pair ΔE ≥ 25 under three CVD simulations, or a proved shape).
+  Measured what escapes it: rock vs dense (Hearth edges ΔE 2 under protanopia; no glyph) and minimap ore pings (squares;
+  Shard / Prism 18 under deuteranopia). S-106b1 gives dense a mark, S-106b2 gives pings the ore's glyph; S-106c probes
+  the old-phone budget before any code.
+- Rejected: a CVD palette setting (S-40's rule: a pair that fails gets a shape, not a new colour; one look for all; cached
+  sprites bake colours in); recolouring Hearth dense (every ring would need it, and the Kiln / Shoal pairs fail too).
