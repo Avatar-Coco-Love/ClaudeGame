@@ -111,3 +111,5 @@ export const HALL_WORDS = { knot: ['every knot freed', 'a knot shattered'], chor
   seam: ['every seam cut clean', 'a seam snapped'], seep: ['every seep woken', null], bolide: ['every bolide banked', null] };
 // S-105b (D-422): in a leaning world the map draws its family's unseen live sites too, the same glyph at this alpha.
 export const HALL_DIM = 0.35;
+// S-105d2 (D-426): the hallrun gate's bound on the median minutes from a mid build to a leaning world's last site spent.
+export const HALL_GATE_MIN = 40;

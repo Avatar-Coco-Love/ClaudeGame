@@ -41,4 +41,5 @@ system's line, or a later addition to a part-4 line, goes here.
   S-105b (D-422): `hallDim(g, fam)` → the family's draw*Marks also draw unseen live sites at `HALL_DIM` 0.35 (map + minimap). `hallmap.cjs`.
   S-105c (D-423): `recordCycle` writes `hall: true` when `hallMade`; Cycles sheet "· ✓ Hallmark", chooser ✓ (`leanHalled`); save 44.
   S-105d1 (D-425): Guide row "Hallmark" under Leanings (`HALL_CARD`); `tools/hallrun.mjs` tours a leaning world with each
-  family gate's own step (`tour` option of knot / chord / seep / bolide / seamrun), report only.
+  family gate's own step (`tour` option of knot / chord / seep / bolide / seamrun). S-105d2 (D-426): its smoke gate
+  (`hallVerdict`, 16 seeds × 2 modes; chords struck with Focus; `HALL_GATE_MIN` 40).

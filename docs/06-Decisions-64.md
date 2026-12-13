@@ -48,3 +48,20 @@ alternatives). D-421 on.
   tour strikes chords with Focus (the beam is the player's choice; Wide's spill silencing is S-89's own rule).
 - Rejected: one shared spend-step module (rewrites five passing gates); copying each step into hallrun (drifts);
   loosening the 10 % bad share for chords (the bound is skill; the bot's beam choice was the slip).
+
+## D-426 — the Hallmark gate: hallrun's verdict in smoke, M34 ✅ v1.28 (Build 350, S-105d2)
+- `hallVerdict` per leaning: every site spent on ≥ 15 / 16 worlds, bad share ≤ 10 %, median last spend ≤ `HALL_GATE_MIN`
+  40, Surge ÷ Drift of the medians meets 0.9–1.1 (90 % interval, seeds resampled in pairs). Chords struck with Focus
+  (D-425). 16 seeds × 2 modes, 160 / 256, ~35 s on 4 cores, prestarted in `gates.cjs`. No `need` cut was needed.
+- Result: all PASS; last spend medians 2.0–7.9 min; bad: knots 4 / 508, chords 22 / 768. Watch: Grained's Surge is ~13 %
+  slower on every seed (5.5 vs 4.9 min, interval 1.098–1.18, meets the band by 0.002): the Hallmark pays nothing and
+  the seam gate's own pay band holds, so no change; a design session may look at Glitches during a cut.
+- Rejected: a time bound per leaning (one rule); a looser 0.8–1.25 band like the pay gates (the spec's band holds).
+
+## D-427 — after M34, launch first (owner's brief, session 350; `04-Roadmap-10.md`)
+- Order: M34 → the Play Store owner steps (Q-067 + package id unblock S-96f) → M35 Launch prep (colour-blind safe reads,
+  a 320 × 568 Large sweep tool, an old-phone frame budget) during the closed test → tester fixes → after launch a
+  fourth boss first; cycle depth only on play data. Parked: a new ring / biome, the supporter purchase, share codes.
+- Pillar served by M35: intent vs realized state must be readable by every player (a read carried by hue alone is not).
+- Rejected: a new ring next (largest risk, players are not yet asking); more cycle depth next (three milestones running);
+  accessibility after launch (testers are the first wide device and eyesight sample).

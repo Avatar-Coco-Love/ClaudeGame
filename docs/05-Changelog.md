@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.28.291 — 2026-12-13
+- The Hallmark is finished (v1.28): checked by a bot in every leaning, in Drift and Surge, so every leaning's
+  Hallmark can be earned in about 2–8 minutes of touring from a mid-game core.
+
 ## v1.27.290 — 2026-12-13
 - Health check of the Hallmark's map, Ledger and tour work: no bugs found, no change in play. Older update notes
   moved to the Version history archive.

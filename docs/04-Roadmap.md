@@ -1,7 +1,7 @@
 # 04 — Roadmap
 
 Milestones are ordered. Each bullet is meant to be roughly one PR. Design sessions may reorder, split, or cut items. Mark done items with ✅ and the PR number.
-**v1.0 = M1–M5** (Spires, ending, New Cycle); M6–M8 are post-1.0; M9 Echo added by D-108; **M10–M14 (world, economy, enemies, events, bosses) in `04-Roadmap-3.md`** (D-119); nothing else without a design D-xxx. `VERSION`'s minor counts shipped milestones (D-046).
+**v1.0 = M1–M5** (Spires, ending, New Cycle); M6–M8 are post-1.0; M9 Echo added by D-108; **M10–M14 (world, economy, enemies, events, bosses) in `04-Roadmap-3.md`** (D-119); nothing else without a design D-xxx. **After M34: `04-Roadmap-10.md`** (launch first, D-427). `VERSION`'s minor counts shipped milestones (D-046).
 Items tagged **S-n** have a build-ready spec in `07-Build-Specs*.md`; build order (S-25, S-26, S-19, S-27, S-22, S-20, S-28, S-30, S-23, S-31, S-24, S-29 built; v1.0.0; S-34 built) M6: S-32 (#71, D-096), S-33 (#72, D-097) built: M6 ✅. M7: S-35–S-37 built: M7 ✅ (v1.2). M8: S-38 built (#79, D-104); S-39 built (#81, D-106); S-40 built (#82, D-107); S-41 built (#85, D-109); S-44 built (#90, D-115): M8 ✅ (v1.4). M9: S-42 (#87), S-43 (#88) built: M9 ✅ (D-114; v1.4 lands with M8). Every new sink must state its currency and compare it with the world's supply (see `07` header).
 
 ## M1 — Close the loop properly
