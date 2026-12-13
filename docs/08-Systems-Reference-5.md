@@ -40,3 +40,5 @@ system's line, or a later addition to a part-4 line, goes here.
   / "lost" / "Hallmarked ✓" (`hallText`); `hallNote` toasts made / lost once a world (main.js). `hallmark.cjs`.
   S-105b (D-422): `hallDim(g, fam)` → the family's draw*Marks also draw unseen live sites at `HALL_DIM` 0.35 (map + minimap). `hallmap.cjs`.
   S-105c (D-423): `recordCycle` writes `hall: true` when `hallMade`; Cycles sheet "· ✓ Hallmark", chooser ✓ (`leanHalled`); save 44.
+  S-105d1 (D-425): Guide row "Hallmark" under Leanings (`HALL_CARD`); `tools/hallrun.mjs` tours a leaning world with each
+  family gate's own step (`tour` option of knot / chord / seep / bolide / seamrun), report only.

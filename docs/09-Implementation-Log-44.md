@@ -61,3 +61,14 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   (a shatter in 2 of 16 runs), seams 6–9 / 12: one ring, DETOUR-bound, never a whole family. Tour Nexus → every site
   390–630 cells (bolides ~800 there and back). Checked: nothing but the player spends a site badly (Shatter cracks
   only ROCK / DENSE; a chord goes silent only when its cells break). S-105d → d1 tour report + Guide row, d2 gate (D-424).
+
+## Session 348 — Build: S-105d1 the Hallmark tour + Guide row (v1.27.289, D-425)
+- `tools/hallrun.mjs`: per leaning (child process each, in parallel) and mode, seeds odd 160 / even 256, 60 min, a tour
+  through each family gate's own step (`tour` option added to knot / chord / seep / bolide / seamrun; gate output
+  unchanged, md5 of 2-seed runs old vs new). Guide: "Hallmark" row under Leanings (`HALL_CARD`), dim until cycle 1.
+- Report (4 seeds): all 40 worlds fully spent. Last spend median: knots 4.2 / 4.5 min, chords 8.2 / 9.9, seeps 1.9 / 1.9,
+  bolides 3.2 / 3.3, seams 4.7 / 5.5 (Drift / Surge); Surge ÷ Drift 1.02–1.20 (4 seeds, a wide point). Design 347's
+  ~40 min guess was far off: the tour never mines between sites. Bad: knots 1 shatter; chords 24 % silenced, all from
+  the beam rotation (Wide 31 / 48, Pulse 9 / 48, Arc 2, Focus 0; the gate route alike, 8 seeds) → d2 strikes with Focus.
+- Checks: leanview (the row dim on a plain world, lit at cycle 1; both FAIL on the old guide.js), hallmark (a short
+  tour spends a Heavy and a Welling world through bolidrun / seeprun). No bugs.

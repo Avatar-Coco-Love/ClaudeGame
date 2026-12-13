@@ -24,7 +24,7 @@ const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BU
 const LEAN = arg('lean', null); // S-100c: a LEANINGS key (leanrun), default plain
 const MIX = process.argv.includes('--mix'); // S-100c: odd seeds at 160, even at 256 (leanrun), default the new-world size
 export const TURN_S = 0.25, SOLVE_SHARE = 0.8, SOLVE_LEVEL = { veil: 0, deep: 2 };
-const BEAM = ['focus', 'wide', 'pulse', 'arc'], CENTRE_PX = 4, STRIKE_S = 40, SKIP_S = 90, COLLECT = 90;
+export const BEAM = ['focus', 'wide', 'pulse', 'arc'], CENTRE_PX = 4, STRIKE_S = 40, SKIP_S = 90, COLLECT = 90;
 const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN]), WALL = new Set([T.BEDROCK, T.VAULT, T.CACHE, T.SPIRE, T.FACET, T.BOSS_PLATE, T.BOSS_CORE]);
 const up = id => UPGRADES.find(u => u.id === id);
 const payWorth = s => Object.entries(CHORD_PAY[s.key]).reduce((a, [k, n]) => a + n * ORE_WORTH[k], 0) * s.cells.length;
@@ -47,7 +47,8 @@ export function solvable(seeds = 64) {
 }
 
 /** One run: chord states and worth, banked worth, the beam mode. */
-export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES) {
+// S-105d1 `tour` (hallrun): { setup(g), over(g) }: any standing chord, seen or not; stop once over(g). The game rides on the result.
+export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES, { lean = LEAN, size, tour = null } = {}) {
   let game = null, b0 = 0, cur = null, phase = '', since = 0, hold = 0;
   const skipUntil = new Map(), bad = new Set(), st = { tries: 0, gaveUp: 0 };
   const setup = g => {
@@ -55,16 +56,18 @@ export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES) {
     if (beam !== 'focus') g.research[beam] = true;
     g.beamMode = beam;
     g.keepCells = new Set(g.chords.sites.filter(s => s.on).flatMap(s => s.cells)); // paths go round chord cells, never through
+    if (tour) tour.setup(g);
   };
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now(), here = api.cellOf(p.x, p.y);
+    if (tour && tour.over(g)) return 'stop';
     if (cur && cur.state !== 0 && phase !== 'collect') { phase = 'collect'; hold = COLLECT; } // resolved (pay to pull in) or silenced
     if (cur && phase === 'collect') { api.tick(p); if (--hold <= 0) { cur = null; phase = ''; api.setGoal('', null); } return; }
     if (!cur) {
       if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of g.chords.sites) {
-        if (!s.on || s.state !== 0 || t < (skipUntil.get(s) || 0) || !s.cells.some(c => w.explored[c])) continue;
+        if (!s.on || s.state !== 0 || t < (skipUntil.get(s) || 0) || (!tour && !s.cells.some(c => w.explored[c]))) continue;
         const d = Math.hypot(api.cx(s.y * W + s.x) - p.x, api.cy(s.y * W + s.x) - p.y); if (d < bd) { bd = d; cur = s; }
       }
       if (cur && g.cargoRoom() < Object.values(CHORD_PAY[cur.key])[0] * cur.cells.length) { cur = null; if (api.bankRun() === 'skip') api.tick(p); return; }
@@ -104,11 +107,11 @@ export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', chord: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', chord: 'on', lean, size: size ?? (MIX ? (seed & 1 ? 160 : 256) : undefined), setup, brain });
   const sites = game.chords.sites.filter(s => s.on);
   const resolved = sites.filter(s => s.state === 1), silenced = sites.filter(s => s.state === 2);
   return { seed, mode, beam, struck: resolved.length + silenced.length, resolved: resolved.length, silenced: silenced.length,
-    chordW: resolved.reduce((a, s) => a + payWorth(s), 0), banked: bankWorth(game.bank) - b0, ...st, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes };
+    chordW: resolved.reduce((a, s) => a + payWorth(s), 0), banked: bankWorth(game.bank) - b0, ...st, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, ...(tour ? { game } : {}) };
 }
 
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);

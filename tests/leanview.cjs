@@ -17,13 +17,15 @@ async function browserChecks(browser, url, check, errors, shots) {
     const L = window.__lumen; L.mapView.show(); const head = document.querySelectorAll('.lg-head').length; L.mapView.close();
     const { guideState, renderGuide } = await import('/src/guide.js'), box = document.createElement('div');
     renderGuide(box, guideState(L.game), k => k, true);
-    return { head, card: box.querySelector('[data-card="lean"]').className, line: box.querySelector('[data-card="lean"] small').textContent };
+    const hall = box.querySelector('[data-card="hall"]'); // S-105d1: the Hallmark row under Leanings, dim as its card
+    return { head, card: box.querySelector('[data-card="lean"]').className, line: box.querySelector('[data-card="lean"] small').textContent,
+      hall: hall && hall.className, hallLine: hall && hall.querySelector('small').textContent, after: !!hall && hall.previousElementSibling === box.querySelector('[data-card="lean"]') };
   });
   await pg.keyboard.press('KeyE'); await pg.waitForTimeout(150);
   await pg.click('#matrix .tabs button[data-tab="nexus"]'); await pg.waitForTimeout(150);
   const plainNexus = await pg.evaluate(() => document.querySelectorAll('#upgrade-list .lean-line').length);
-  check('S-100b leanview: a plain cycle-0 world shows no legend head and no Nexus line; the Guide\'s Leanings card is dim ("Unlocks later")',
-    plain.head === 0 && plainNexus === 0 && /locked/.test(plain.card) && plain.line === 'Unlocks later', J({ plain, plainNexus }));
+  check('S-100b leanview: a plain cycle-0 world shows no legend head and no Nexus line; the Guide\'s Leanings card is dim ("Unlocks later"), and so is the Hallmark row right under it (S-105d1)',
+    plain.head === 0 && plainNexus === 0 && /locked/.test(plain.card) && plain.line === 'Unlocks later' && /locked/.test(plain.hall) && plain.hallLine === 'Unlocks later' && plain.after, J({ plain, plainNexus }));
 
   // An ended cycle-0 save on the title (a fresh page: the plain world's pagehide would save over it): the chooser at 320 Large.
   await pg.close(); pg = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
@@ -69,15 +71,16 @@ async function browserChecks(browser, url, check, errors, shots) {
   // Guide lit from cycle 1; Continue after a reload does not toast the leaning again.
   const lit = await pg.evaluate(async () => {
     const { guideState, renderGuide } = await import('/src/guide.js'), box = document.createElement('div');
-    renderGuide(box, guideState(window.__lumen.game), k => k, true); return box.querySelector('[data-card="lean"]').className;
+    renderGuide(box, guideState(window.__lumen.game), k => k, true); const h = box.querySelector('[data-card="hall"]');
+    return box.querySelector('[data-card="lean"]').className + (h && !/locked/.test(h.className) ? ' | ' + h.querySelector('small').textContent : ' | hall dim');
   });
   await pg.evaluate(() => dispatchEvent(new Event('pagehide')));
   await pg.reload(); await pg.waitForTimeout(300);
   await pg.click('#continue'); await pg.waitForTimeout(400);
   const again = await pg.evaluate(() => document.getElementById('toast').textContent);
-  check('S-100b leanview: a pick toasts "Cycle 1 · <Name>: twice the …" once (Continue after a reload does not); the legend head reads "Leaning: <Name> · Hallmark 0 / n" (S-105a) and with every kind at 320 Large stays on screen, clear of the map, close line and kinds (kinds ≤ 6 lines, D-367, no scroll); the Nexus tab opens on its line; the Guide card lit at cycle 1',
+  check('S-100b leanview: a pick toasts "Cycle 1 · <Name>: twice the …" once (Continue after a reload does not); the legend head reads "Leaning: <Name> · Hallmark 0 / n" (S-105a) and with every kind at 320 Large stays on screen, clear of the map, close line and kinds (kinds ≤ 6 lines, D-367, no scroll); the Nexus tab opens on its line; the Guide card lit at cycle 1, the Hallmark row too ("Every one of the leaning\'s sites …", S-105d1)',
     after.text === want && after.show && !again.includes(Lp.name) && new RegExp(`^Leaning: ${Lp.name} · Hallmark 0 / \\d+$`).test(leg.real) && leg.heads === 1 && leg.on && leg.clear && leg.kindsOn && leg.lines <= 6 && !leg.scroll
-    && nx.first === 'lean-line' && nx.text === `This world leans ${Lp.name}: ${LEAN_BLURB[Lp.family]}` && !/locked/.test(lit), J({ want, after, again, leg, nx, lit }));
+    && nx.first === 'lean-line' && nx.text === `This world leans ${Lp.name}: ${LEAN_BLURB[Lp.family]}` && !/locked/.test(lit) && lit.includes(" | Every one of the leaning's sites, spent well."), J({ want, after, again, leg, nx, lit }));
   if (shots) {
     const p2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await p2.goto(url); await p2.waitForTimeout(200);

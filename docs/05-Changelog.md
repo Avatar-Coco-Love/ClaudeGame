@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.27.289 — 2026-12-13
+- The Guide's Leanings section now explains the Hallmark: every one of the leaning's sites, spent well.
+
 ## v1.27.288 — 2026-12-13
 - Design pass: the Hallmark played on phones in all five leanings (no change on screen); its last check is planned.
 

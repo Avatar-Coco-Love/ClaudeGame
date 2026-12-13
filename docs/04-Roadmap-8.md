@@ -69,4 +69,4 @@ Run: a → Audit 344 → b → c → Design 347 → d1 → Audit 349 → d2. No 
 - ✅ **S-105a** (Build 343, D-420) the rule (`hallmark.js`), the legend line "Hallmark n / N", one toast when made or lost; no save change.
 - ✅ **S-105b** (Build 345, D-422) the leaning's family on the map, unseen sites dim.
 - ✅ **S-105c** (Build 346, D-423) the Ledger keeps it (save 44), sheet + chooser ✓.
-- **S-105d1** `hallrun` tour, report only, + Guide row (D-424). **d2** the gate (≤ 40 min, Surge ÷ Drift 0.9–1.1); M34 ✅ v1.28.
+- ✅ **S-105d1** (Build 348, D-425) `hallrun` tour (report only) + Guide row. **S-105d2** the gate (≤ 40 min, Surge ÷ Drift 0.9–1.1); M34 ✅ v1.28.

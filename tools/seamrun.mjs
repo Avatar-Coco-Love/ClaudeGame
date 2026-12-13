@@ -56,7 +56,8 @@ function ringStart(g, ring) {
 }
 
 /** One run: seams seen / paid / snapped (by cause) / given up, seam time and pay, cut times, held worth. */
-export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1, size = 256 } = {}) {
+// S-105d1 `tour` (hallrun): as knotrun's: no pad, any live seam at any distance, seen or not; stop once over(g).
+export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1, size = 256, lean = LEAN, tour = null } = {}) {
   let game = null, banking = false, b0 = 0, cur = null, end = 0, phase = '', startT = 0, cutS = 0, lastT = 0, hold = 0, v0 = 0, lastB = 0, lastHeld = 0, cutOn = false, dig = -1;
   const held = () => worthOf(game.bank) + worthOf(game.cargo); // banked + carried: a deposit moves worth, it adds none
   const st = { gain: 0, left: 0, paid: 0, snapped: 0, snapOwn: 0, gaveUp: 0, pay: 0, sT: 0, cutS: [], cause: { wide: 0, pulse: 0, arc: 0, other: 0 } };
@@ -64,7 +65,7 @@ export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1
   const close = (t, h = held()) => { st.sT += t - startT; st.gain += h - v0; };
   const setup = g => {
     game = g;
-    ringStart(g, ring);
+    if (!tour) ringStart(g, ring);
     b0 = held();
     for (const s of g.seams.sites) if (s.on) for (const c of s.cells) keep.add(c);
     g.keepCells = keep; // paths never dig a live seam: the cut is the bot's own, end to end
@@ -87,13 +88,15 @@ export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1
       }
       take(ev);
     };
+    if (tour) tour.setup(g);
   };
   const open = i => game.world.cells[i] === T.EMPTY;
-  const ore = i => game.world.rings[i] === ring && ORE_KIND[game.world.cells[i]] && !bad.has(i) && !keep.has(i);
+  const ore = i => (tour || game.world.rings[i] === ring) && ORE_KIND[game.world.cells[i]] && !bad.has(i) && !keep.has(i);
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now();
+    if (tour && tour.over(g)) return 'stop';
     // A heal trip (Surge) or a death leaves the seam: its time ends where the core left it, picked again from within DETOUR.
-    if (cur && (t - lastB > 0.5 || Math.hypot((cur.x + 0.5) * CELL - p.x, (cur.y + 0.5) * CELL - p.y) > LEAVE * DETOUR * CELL)) {
+    if (cur && (t - lastB > 0.5 || !tour && Math.hypot((cur.x + 0.5) * CELL - p.x, (cur.y + 0.5) * CELL - p.y) > LEAVE * DETOUR * CELL)) {
       close(lastB, lastHeld); st.left++;
       if (phase === 'collect') { st.pay += worthOf(SEAM_PAY[cur.key]); done.add(cur); } else kept.set(cur, cutS);
       cur = null; phase = ''; api.setGoal('', null);
@@ -111,8 +114,8 @@ export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1
       if (g.cargoRoom() < 2 || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity, pick = null;
       for (const s of g.seams.sites) {
-        if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || !seamFootprint(s, W).some(c => w.explored[c])) continue;
-        const d = Math.hypot((s.x + 0.5) * CELL - p.x, (s.y + 0.5) * CELL - p.y); if (d <= DETOUR * CELL && d < bd) { bd = d; pick = s; }
+        if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || (!tour && !seamFootprint(s, W).some(c => w.explored[c]))) continue;
+        const d = Math.hypot((s.x + 0.5) * CELL - p.x, (s.y + 0.5) * CELL - p.y); if ((tour || d <= DETOUR * CELL) && d < bd) { bd = d; pick = s; }
       }
       if (pick && g.cargoRoom() < PAY_N(pick.key) + 4) { banking = true; if (api.bankRun() === 'skip') api.tick(p); return; } // bank first (to empty)
       if (pick) {
@@ -147,15 +150,15 @@ export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1
     }
     api.setGoal('ore', ore);
     const r = api.drive();
-    if (r === 'skip') { const e = api.end(); if (e < 0) return 'stop'; bad.add(e); api.setGoal('', null); api.tick(p); } // no path: the ring's ore is out
+    if (r === 'skip') { const e = api.end(); if (e < 0) { if (!tour) return 'stop'; api.setGoal('', null); api.tick(p); return; } bad.add(e); api.setGoal('', null); api.tick(p); } // no path: the ring's ore is out
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', seam: 'on', lean: LEAN, setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, size, anomaly: 'off', seam: 'on', lean, setup, brain });
   if (cur) close(r.minutes * 60);
   if (cur && phase === 'collect') st.pay += worthOf(SEAM_PAY[cur.key]);
   const ex = game.world.explored, W = game.world.w, sites = game.seams.sites.filter(s => s.on);
   return { seed, mode, ring, size, seen: sites.filter(s => seamFootprint(s, W).some(c => ex[c])).length, ...st, sMin: st.sT / 60,
-    worth: held() - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, paidAll: sites.filter(s => s.state === PAID).length };
+    worth: held() - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, paidAll: sites.filter(s => s.state === PAID).length, ...(tour ? { game } : {}) };
 }
 
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);

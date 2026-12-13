@@ -58,17 +58,21 @@ export function roadHome(g, start) {
 }
 
 /** One run: bolides seen / banked / missed, holds, bolide time and pay, banked worth. */
-export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
+// S-105d1 `tour` (hallrun): { setup(g), over(g) }: any bolide not yet banked, seen or not; a held one does not end the run;
+// stop once over(g). The game rides on the result.
+export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES, { lean = LEAN, size, tour = null } = {}) {
   let game = null, b0 = 0, cur = null, road = null, kb = 0, startT = 0, nowT = 0, progT = 0, holding = false, missed = 0;
   const st = { holds: 0, pay: 0, banked: 0, boT: 0 }, bad = new Set(), done = new Set();
   const setup = g => {
     game = g; b0 = worthOf(g.bank);
     const take = g.notify.bind(g);
     g.notify = ev => { if (ev === 'bolide' && cur) { st.pay += PAY[cur.key]; st.banked++; st.boT += nowT - startT; done.add(cur); cur = null; } take(ev); };
+    if (tour) tour.setup(g);
   };
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now(), B = g.bolides;
     nowT = t;
+    if (tour && tour.over(g)) return 'stop';
     if (B.latched >= 0 && cur !== B.sites[B.latched]) { // latched in passing (B-142: even on the way to another): tow that one
       if (!cur) startT = t;
       cur = B.sites[B.latched]; road = null;
@@ -77,7 +81,7 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
       if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of B.sites) {
-        if (!s.on || done.has(s) || !bolideFootprint(s, W).some(c => w.explored[c])) continue;
+        if (!s.on || done.has(s) || (!tour && !bolideFootprint(s, W).some(c => w.explored[c]))) continue;
         const d = Math.hypot(s.b.x - p.x, s.b.y - p.y); if (d < bd) { bd = d; cur = s; }
       }
       if (cur) startT = t;
@@ -92,13 +96,13 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
       }
       if (!road) { // plan from the block whose centre (a grid corner) is nearest the bolide
         road = roadHome(g, (Math.round(b.y / CELL) - 1) * W + Math.round(b.x / CELL) - 1);
-        if (!road) { missed++; done.add(s); cur = null; return 'stop'; }
+        if (!road) { missed++; done.add(s); cur = null; return tour ? undefined : 'stop'; }
         kb = 0; progT = t; holding = false; api.setGoal('', null);
       }
       const ctr = k => ({ x: (road[k] % W + 1) * CELL, y: (((road[k] / W) | 0) + 1) * CELL });
       for (let k = kb + 1; k < Math.min(road.length, kb + 8); k++) // the bolide's progress: the nearest block ahead
         if (Math.hypot(ctr(k).x - b.x, ctr(k).y - b.y) < Math.hypot(ctr(kb).x - b.x, ctr(kb).y - b.y)) { kb = k; progT = t; holding = false; }
-      if (t - progT > MISS_S) { missed++; st.boT += t - startT; done.add(s); cur = null; return 'stop'; } // held for good
+      if (t - progT > MISS_S) { missed++; st.boT += t - startT; done.add(s); cur = null; return tour ? undefined : 'stop'; } // held for good
       if (t - progT > HOLD_S) { // held (taut, or snagged short of it): dig the rock the bolide presses on
         const cx0 = Math.floor(b.x / CELL), cy0 = Math.floor(b.y / CELL), ux = (p.x - b.x), uy = (p.y - b.y), um = Math.hypot(ux, uy) || 1;
         let best = -1, bs = -Infinity;
@@ -130,11 +134,11 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (r === 'skip') { const e = api.end(); if (e >= 0) bad.add(e); api.setGoal('', null); api.tick(p); }
     else if (r === 'arrived') { for (let k = 0; k < 50; k++) api.tick(p); api.setGoal('', null); }
   };
-  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', bolide: 'on', lean: LEAN, size: MIX ? (seed & 1 ? 160 : 256) : undefined, setup, brain });
+  const r = runBot({ seed, route: 'hook', build, mode, minutes, anomaly: 'off', bolide: 'on', lean, size: size ?? (MIX ? (seed & 1 ? 160 : 256) : undefined), setup, brain });
   if (cur) st.boT += r.minutes * 60 - startT; // still on one at the clock: its time counts, no pay
   const W = game.world.w, sites = game.bolides.sites;
   return { seed, mode, seen: sites.filter(s => s.state === 1 || bolideFootprint(s, W).some(c => game.world.explored[c])).length,
-    missed, ...st, boMin: st.boT / 60, worth: worthOf(game.bank) - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes };
+    missed, ...st, boMin: st.boT / 60, worth: worthOf(game.bank) - b0, deaths: r.deaths, stuck: r.stuck, minutes: r.minutes, ...(tour ? { game } : {}) };
 }
 
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
