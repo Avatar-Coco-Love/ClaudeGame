@@ -27,3 +27,13 @@ alternatives). D-421 on.
 - Rejected: `hall: false` on every entry (bigger saves, a junk value to clean anyway); a separate `records.halls` list
   (a second ledger to keep in step); counting the Hallmark at the moment it is made (a world can be hallmarked and never
   finished; the Ledger records finishes).
+
+## D-424 — S-105d splits in two; "reachable" means every site spent (Design 347)
+- Probe: the five gate routes (40 min, as they are) mine one ring and spend only sites seen within DETOUR: at most
+  4–6 / 8 bolides, 8–13 / 16 knots, 10–17 / 24 chords. A Hallmark needs a tour layer (nearest unspent site of the
+  family, any ring; its place is fair, the map shows it dim since S-105b). d1 builds it report-only + the Guide row;
+  d2 sets the smoke gate and closes M34 (D-404 slice size: one tool plus a gate in one PR was too big).
+- Reachable = every site spent, well or badly; the bad share is held to the family gates' ≤ 10 %. A bot that shatters
+  1 knot in 16 is a skill slip, not an unreachable Hallmark; asking 15 / 16 clean worlds would test the bot's aim.
+- Rejected: one PR for d (too big, D-404); widening DETOUR in each gate tool (changes five passing gates); counting
+  only clean worlds as reachable (gates the bot's aim, and a 5 % slip per knot fails 16 knots half the time).

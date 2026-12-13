@@ -50,3 +50,14 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   "Knotted ✓ — twice the knots", 99 px tall with or without the ✓. Old saves keep their records.
 - `hallmark.cjs` +3 checks (round trip, format-43 save + cleaning, sheet + chooser): all 3 FAIL on old code (stash), pass now.
   No bugs found.
+
+## Session 347 — Design: the Hallmark play-tested; S-105d split (v1.27.288, D-424)
+- Play-test (Playwright, touch, seed 5150, 256): Knotted 360 × 640 Drift, Resonant 320 × 568 Surge, Welling 390 × 844,
+  Heavy 360 × 640 Surge, Grained 320 × 568. Legend heads "Leaning: X · Hallmark 0 / n" (16 / 24 / 12 / 8 / 12); the map
+  shows the whole family dim (Grained's 12 seams on one 320 screen, viewed). All but one spent → "Hallmark n−1 / n";
+  the last → "Hallmarked ✓", the site's pay toast then "Hallmark: every … " queued after it (KEEP), on screen. No page
+  errors, no bug. (A fake event without its `last` data threw in my probe only: main.js reads it; not reachable in play.)
+- Probe: the five gate routes at 40 min spend bolides 4–6 / 8, seeps 6–8 / 12, chords 10–17 / 24, knots 8–13 / 16
+  (a shatter in 2 of 16 runs), seams 6–9 / 12: one ring, DETOUR-bound, never a whole family. Tour Nexus → every site
+  390–630 cells (bolides ~800 there and back). Checked: nothing but the player spends a site badly (Shatter cracks
+  only ROCK / DENSE; a chord goes silent only when its cells break). S-105d → d1 tour report + Guide row, d2 gate (D-424).

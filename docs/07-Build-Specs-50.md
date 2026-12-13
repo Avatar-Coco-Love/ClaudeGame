@@ -3,7 +3,7 @@
 One PR each (D-063), each usable end to end (D-139), ≤ 1 new module and ≤ 1 new player-facing read each (D-404).
 `main.js` (588), `render.js` (588), `config.js` (590), `game.js` (567) near 600: no new lines in `game.js` /
 `render.js`; ≤ 3 in `main.js` (wiring only); logic in `hallmark.js`, numbers in `config-2.js` (`HALL_*`). Run: a →
-Audit 344 → b → c → Design 347 → d (4 slices + 2 rotation sessions to M34 ✅ → v1.28).
+Audit 344 → b → c → Design 347 → d1 → Audit 349 → d2 (5 slices + 3 rotation sessions to M34 ✅ → v1.28).
 
 **The rule (D-419).** A leaning world (not Plain) has one Hallmark: every site of its doubled family spent *well*:
 knots freed, chords resolved, seams cut clean, seeps woken, bolides banked. A knot shattered, a chord silenced or a
@@ -37,12 +37,22 @@ leaning world has none). A bolide's `on` turns false when banked: count it by `s
   past cycle shows a small ✓ after its name (the card's text and its ≥ 44 px height unchanged at 320 × 568 Large).
 - Checks: round trip, old save, chooser and sheet at 320 × 568 Large (fails on old code: no `hall`).
 
-### S-105d — `hallrun` gate, M34 ✅ → v1.28
-- `tools/hallrun.mjs`: per leaning, the family's own gate route (`knotrun` / `chordrun` / `seeprun` / `bolidrun` /
-  `seamrun`) from a mid build spends every site of the family; 16 seeds × 2 modes × 160 / 256. Pass: the Hallmark is
-  reachable on ≥ 15 / 16 seeds a leaning and mode; median time ≤ `HALL_GATE_MIN` 40 game minutes; Surge ÷ Drift
-  0.9–1.1. If a leaning fails on time only, its Hallmark target becomes the Plain count (`HALL_FAMS` `need`), logged
-  as a D-xxx, not a weaker bound. Prestarted in `gates.cjs`. Guide row under Leanings: "Hallmark: every one of the
-  leaning's sites, spent well". `MINOR_NAMES` 1.28 = M34.
+### S-105d — `hallrun`, refined in Design 347 (D-424): two slices
+Probe (Design 347, 4 seeds × 2 modes × 40 min, the gate routes as they are): they mine one ring and take only sites
+seen within DETOUR, so they never spend a whole family: bolides 4–6 / 8, seeps 6–8 / 12, chords 10–17 / 24, knots
+8–13 / 16 (1 shatter in 2 of 16 runs), seams 6–9 / 12. Nearest-neighbour tour Nexus → every site: 390–630 cells
+(bolides 800, there and back), so ~40 min looks reachable, but only with a tour layer.
+- **d1 `tools/hallrun.mjs` (report only) + Guide row.** A tour layer over each family's own spend step (knotrun's ring
+  cut, chordrun's strike, seeprun's carve, bolidrun's tow, seamrun's cut; import them, no copies): from a mid build,
+  after a Nexus bank, go to the nearest unspent site of the family, any ring (its position is fair: the map shows it
+  dim, S-105b), Relay as knotrun's pad when the site is past the Veil; stop when none is left or at 60 min. Prints per
+  leaning and mode: spent / of (well, badly), minutes to the last spend, Surge ÷ Drift. `--lean=<key>`, `--seeds`.
+  Guide row under Leanings: "Hallmark: every one of the leaning's sites, spent well". No smoke gate yet.
+- **d2 the gate, M34 ✅ → v1.28.** 16 seeds × 2 modes, odd seeds 160 / even 256, prestarted in `gates.cjs`. Pass a
+  leaning and mode: every site *spent* (well or badly) on ≥ 15 / 16 seeds (reachable); the bad-spend share of all
+  spends ≤ 10 % (the family gates' own bound: a bot's slip is skill, not reach); median minutes to the last spend ≤
+  `HALL_GATE_MIN` 40; Surge ÷ Drift 0.9–1.1 (90 % interval meets it). A leaning past 40 min on time only gets the Plain
+  count as its `need` in `HALL_FAMS` (hallmark.js then asks need of the family, not all), logged as a D-xxx, never a
+  looser bound. `MINOR_NAMES` 1.28 = M34.
 - Cut (D-418 / D-419): a Plain-world Hallmark (Q-078), pay or unlocks for it, a seventh feat, redeeming a lost one,
   a timer, per-ring Hallmarks.
