@@ -63,4 +63,5 @@ Continues `09-Implementation-Log-43.md` (part 43 at 7.6 KB after session 341). N
   v1.24.271 → `archive/changelog-v1.24.264-v1.24.271.md` (05 was 7.99 KB of 8; HISTORY_PARTS updated).
 - Workflow review (D-138): too much: none seen. Too little: Design 347 guessed ~40 min a tour, measured 2–10 (build
   348): a tour bot was cheap and would have priced the gate before the spec. Already the rule ("measure before
-  deciding", CLAUDE.md); no change (no D-xxx).
+  deciding", CLAUDE.md); no change (no D-xxx). Smoke 1182 / 1182 (1941 s); a first run lost its Chromium mid-way
+  ("Target closed", 15 browser groups unrun, a tool time limit at 1800 s), rerun clean: environment, not code.
