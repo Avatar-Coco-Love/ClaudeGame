@@ -303,7 +303,8 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Coarse pointers: every HUD/sheet control at least 44 px, ♪ and ≡ 8 px apart. */
 @media (pointer: coarse) {
   .buttons { gap: 8px; }
-  .buttons button, #matrix-close, #settings-close, #history-close, #feedback-close { width: 44px; height: 44px; }
+  .buttons button, #matrix-close, #settings-close, #guide-close, #history-close, #feedback-close { width: 44px; height: 44px; }
+  .fb-details label { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; } /* S-106a: the whole row is the tap target */
   .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more,
   #feedback-open, .about-link, #data-delete, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button { min-height: 44px; }
 }

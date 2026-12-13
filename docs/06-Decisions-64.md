@@ -65,3 +65,12 @@ alternatives). D-421 on.
 - Pillar served by M35: intent vs realized state must be readable by every player (a read carried by hue alone is not).
 - Rejected: a new ring next (largest risk, players are not yet asking); more cycle depth next (three milestones running);
   accessibility after launch (testers are the first wide device and eyesight sample).
+
+## D-428 — the Large-text sweep measures layout, not looks (Build 351, S-106a)
+- `tests/textsweep.cjs`: 13 overlays (title, Settings, Guide, History, Feedback, Cycles, chooser, map, 4 Matrix tabs,
+  Ending) at 320 × 568 touch Large, each opened the player's way. Fails on: page or sheet sideways scroll, an element past
+  the screen's sides (outside an x-only scroller), text clipped by overflow hidden (no ellipsis), a tappable < 44 px tall
+  whose row is too, a close control off screen. A self-test plants one of each. `KNOWN` (empty) may only shrink.
+- Found and fixed (CSS, coarse pointer): B-166 Guide ✕ 40 px; B-167 Feedback's details checkbox row 18 px.
+- Rejected: pixel diffs (brittle across fonts); Keys sheet (hidden on touch, covered by `keys.cjs`); toasts and the
+  tutorial card (HUD layer, covered by `textsize.cjs` / `tutorial.cjs`).

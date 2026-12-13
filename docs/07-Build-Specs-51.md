@@ -4,7 +4,7 @@ One PR each (D-063), each usable end to end (D-139). M35 makes the game readable
 bring. Already built, not redone: Large text (S-40), key remapping (S-39), reduced motion, graphics auto. Design 352
 specs S-106b (colour-blind safe reads, from an inventory of hue-only reads) and S-106c (old-phone frame budget).
 
-### S-106a — the Large-text sweep (a check, then the fixes it finds)
+### ✅ S-106a — the Large-text sweep (Build 351, D-428) (a check, then the fixes it finds)
 - `tests/textsweep.cjs` (browser, in smoke): at 320 × 568, touch, `text-large`, open every overlay a player can reach
   (title, Settings, Guide and each of its sections, Version history, Feedback, the map + legend, Core Matrix, Nexus,
   Research, Crafting, Cycles sheet, the New Cycle chooser, the Ending, a toast, the tutorial card): list them in one

@@ -13,7 +13,7 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
    - a colour-blind-safe option: every read that colour alone carries (Glitch kinds, site states, ring tints, map
      marks, HUD bars) also differs in shape, pattern or brightness, or a Settings palette swaps the hues;
      measured, not eyeballed (simulated deuteranopia / protanopia / tritanopia contrast between each pair);
-   - a 320 × 568 Large-text sweep of every sheet and toast (a tool, not a one-off look);
+   - ✅ a 320 × 568 Large-text sweep of every sheet (S-106a, Build 351, D-428: `textsweep.cjs`);
    - an old-phone frame budget (`tools/perf.cjs` at 4–6× CPU throttle) and what `graphics: 'auto'` drops first.
 4. **During the closed test:** tester bugs and onboarding first; each fix a normal Build slice.
 5. **After launch, a design session plans:** a **fourth boss** first (two forms: fought in Surge, solved in Drift, same

@@ -436,6 +436,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('hud.toastChecks', () => require('./hud.cjs').toastChecks(browser, url, check, errors));
     await T('quality', () => require('./quality.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-41 graphics quality browser checks ran', false, e.message)));
     await T('textsize', () => require('./textsize.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-40 text size browser checks ran', false, e.message)));
+    await T('textsweep', () => require('./textsweep.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106a Large-text sweep ran', false, e.message)));
     await T('echo', () => require('./echo.cjs').browserChecks(browser, url, check, errors, process.env.ECHO_SHOT).catch(e => check('S-42 echo browser checks ran', false, e.message)));
     await T('echoorder', () => require('./echoorder.cjs').browserChecks(browser, url, check, errors, process.env.ECHO_ORDER_SHOT).catch(e => check('S-43 echo order browser checks ran', false, e.message)));
     await T('echolevels', () => require('./echolevels.cjs').browserChecks(browser, url, check, errors, process.env.ECHO_LEVELS_SHOT).catch(e => check('S-70 echo level browser checks ran', false, e.message)));
