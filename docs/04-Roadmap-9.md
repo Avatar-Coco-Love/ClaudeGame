@@ -17,3 +17,6 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   leanui / ledgerui + save 44, S-105d1 `hallrun.mjs` + each gate tool's `tour` option). No bug. No debt carried twice
   (audits 339 / 344: none open). Open: none new. Watch: the gate tools' no-`tour` path is unchanged only by build 348's
   one-off md5 compare (S-105d2's gate runs the tour path, not this one); audit 344's seep watch stands.
+- **Audit 354** (sweep in-session, D-232: S-106b1 `paintDenseMarks` + `densemark.cjs`, S-106a `textsweep.cjs` + coarse
+  CSS, S-105d2 `hallVerdict` in `hallrun.mjs`). B-168 fixed (D-431). No debt carried twice (audits 344 / 349: none open).
+  Open: none new. Watch: audit 349's gate-tool and audit 344's seep watches stand.

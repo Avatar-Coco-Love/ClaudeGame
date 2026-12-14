@@ -2,7 +2,7 @@
 // Node: in every ring, with facets on and off, a painted chunk strokes the two corner ticks on each dense cell (and on no
 // other cell) in that ring's dense edge colour. Browser: idle frames repaint no cached chunk (the mark is in the chunk
 // cache, no per-frame cost); DENSEMARK_SHOT=path writes a Hearth screenshot, and path-prot.png the same under protanopia.
-// Fails on v1.28.293 (no ticks). Usage: node tests/densemark.cjs [--browser]
+// Fails on v1.28.293 (no ticks); the B-168 check fails on v1.28.294 (square caps). Usage: node tests/densemark.cjs [--browser]
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { paintChunk } = await import('../src/terrain.js');
@@ -45,6 +45,26 @@ async function nodeChecks(check) {
     }
   }
   check('S-106b1 densemark: in every ring, facets on and off, each dense cell of a chunk paints two corner ticks in its ring\'s dense edge; no other cell does', ok, JSON.stringify(out));
+  // B-168 (audit 354): the gel rims painted after the ticks inherited their square caps (and a reused canvas's round
+  // ones): every chunk with gel and dense, facets on and off, a context left at 'round', strokes its rims with butt caps.
+  const { GEL_RGB } = await import('../src/config.js'), rim = `rgba(${GEL_RGB}, 0.9)`, caps = new Set();
+  let both = 0;
+  for (let cy = 0; cy < w.chunksH; cy++) for (let cx = 0; cx < w.chunksW; cx++) {
+    let gel = 0, dense = 0;
+    for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
+      const gx = cx * CHUNK + x, gy = cy * CHUNK + y, t = w.get(gx, gy);
+      if (t === T.EMPTY && w.gel[gy * w.w + gx]) gel++; else if (t === T.DENSE) dense++;
+    }
+    if (!gel || !dense) continue;
+    both++;
+    for (const facets of [true, false]) {
+      strokes.length = 0; ctx.lineCap = 'round';
+      paintChunk(w, cv, cx, cy, 1, facets);
+      for (const s of strokes) if (s.style === rim) caps.add(s.cap);
+    }
+  }
+  check('B-168 densemark: gel rims in a chunk with dense cells keep butt caps (not the ticks\' square, nor a reused canvas\'s round)',
+    both > 0 && caps.size === 1 && caps.has('butt'), JSON.stringify({ chunks: both, caps: [...caps] }));
 }
 
 async function browserChecks(browser, url, check, errors, shot) {

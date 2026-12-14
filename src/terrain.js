@@ -34,7 +34,7 @@ function paintSpires(g, w, x0, y0) {
 /** S-87a: a gel cell: a translucent lime fill and a 1 px rim on each side next to rock. */
 function paintGel(g, w, gx, gy, px, py) {
   g.fillStyle = `rgba(${GEL_RGB}, ${GEL_ALPHA})`; g.fillRect(px, py, CELL, CELL);
-  g.strokeStyle = `rgba(${GEL_RGB}, 0.9)`; g.lineWidth = 1.5; g.beginPath();
+  g.strokeStyle = `rgba(${GEL_RGB}, 0.9)`; g.lineWidth = 1.5; g.lineCap = 'butt'; g.beginPath(); // B-168: own cap, not the dense ticks' square
   if (w.solid(gx, gy - 1)) { g.moveTo(px, py + 0.5); g.lineTo(px + CELL, py + 0.5); }
   if (w.solid(gx, gy + 1)) { g.moveTo(px, py + CELL - 0.5); g.lineTo(px + CELL, py + CELL - 0.5); }
   if (w.solid(gx - 1, gy)) { g.moveTo(px + 0.5, py); g.lineTo(px + 0.5, py + CELL); }
@@ -73,6 +73,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, c.width, c.height);
   g.setTransform(k, 0, 0, k, 0, 0);
+  g.lineCap = 'butt'; g.lineJoin = 'miter'; g.globalAlpha = 1; g.shadowBlur = 0; // B-168: a reused chunk canvas keeps the last paint's state
   blur = k;
   const x0 = cx * CHUNK, y0 = cy * CHUNK;
   // Pass 1: fills + subtle bevel.
