@@ -33,7 +33,7 @@ deuteranopia / protanopia / tritanopia):
 - Checks: `colours.cjs` adds rock vs dense edge per ring with shape `dense` proved from the draw code (fails today:
   Hearth 2 under protanopia, no shape); a chunk redraw count unchanged; a Hearth screenshot, normal + protanopia, viewed.
 
-### S-106b2 — minimap pings carry the ore's shape
+### ✅ S-106b2 — minimap pings carry the ore's shape (Build 355, D-432)
 - On the minimap and big map, an ore ping draws its glyph at ping size (◆ ▲ ● ≈ ⬟ at 3–4 px, the pickup's path scaled)
   instead of a square; cache and Anomaly pings unchanged. The legend's ping row shows the same shapes.
 - Checks: `colours.cjs` adds the 10 ping pairs with their shapes proved from `hud.js`; a ping draw stays O(marks).

@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.28.296 — 2026-12-14
+- Scanner pings on the minimap and the big map now show each ore's own shape (◆ ▲ ● ≈ ⬟) instead of a small square, so
+  ores read apart without relying on colour; the map key's Ping row shows the same shapes.
+
 ## v1.28.295 — 2026-12-14
 - Health check: the lime rims of gel pockets no longer poke slightly past their cell's corners next to dense rock.
 

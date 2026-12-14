@@ -37,3 +37,12 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
 - Workflow review (D-138): too much: none seen. Too little: B-168 is the second canvas-state leak across chunk paints
   (B-127 was the first): a rule broken twice gets a check, so the reset sits at the top of `paintChunk` and the check
   starts from a context left at 'round' (D-431).
+
+## Session 355 — Build: S-106b2 ore pings by shape (v1.28.296, D-432)
+- New `src/oreping.js`: the pickup paths at 0.45 scale; `hud.js` draws it for ore marks (cache / Anomaly squares kept),
+  `maplegend.js` Ping row maps colour → ore and draws the same. Node test `tests/oreping.cjs` (in smoke): 5 distinct
+  signatures 2.7–4.5 px, one draw per mark over 40 marks, legend shapes; fails on v1.28.295 (stash proved). `colours.cjs`
+  +10 ping pairs (shapes ping-*), 210 pairs pass under all four visions.
+- Looked: big map at 390 × 844 ×4 with 30 pings: ▲ ● ≈ ⬟ read at a glance, ◆ reads as a narrow tick at 2.7 px wide (fine
+  beside the others). The legend's Ping row shows 4 shapes at most (MAX_DOTS), so in a world with all five ores the fifth
+  hides there; left as is (the map itself shows all). No bugs.

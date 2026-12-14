@@ -45,3 +45,5 @@ system's line, or a later addition to a part-4 line, goes here.
   (`hallVerdict`, 16 seeds × 2 modes; chords struck with Focus; `HALL_GATE_MIN` 40).
 - **Dense mark** (S-106b1, D-430): `terrain.js paintDenseMarks` → two corner ticks per dense cell (`DENSE_MARK`), in the
   chunk cache, every ring; colours.cjs shape `dense`. `densemark.cjs`.
+- **Ore pings** (S-106b2, D-432): `oreping.js orePing` → a Scanner ore ping on the minimap / big map is its pickup glyph at
+  0.45 scale (◆ ▲ ● ≈ ⬟), one draw per mark; cache / Anomaly pings stay squares; the legend's Ping row uses it too. `oreping.cjs`.
