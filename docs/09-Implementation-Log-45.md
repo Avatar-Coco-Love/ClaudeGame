@@ -16,3 +16,11 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
   ore pings (Shard / Prism 18 deuteranopia, Prism / Calx 15–17). Lair marks and mode cards are fine.
 - Looked: a Hearth screenshot beside its protanopia simulation (blue and violet read alike), and the 13 S-106a sweep
   screenshots. Specs S-106b1 / b2 / c in `07-…-51`; `04-Roadmap-10` fixed (D-429). No bugs.
+
+## Session 353 — Build: S-106b1 dense rock reads by shape (v1.28.294)
+- `terrain.js paintDenseMarks` (D-430): two corner ticks per dense cell after the facets. `colours.cjs` adds 10 rock vs
+  dense pairs (edges + fills) with shape `dense` proved from the draw code; proven failing on the old `terrain.js`
+  (Hearth edges 2 under protanopia, fills down to 1). New `tests/densemark.cjs` (node: 5 rings × facets on / off, ticks
+  exactly on the dense cells in their edge colour; browser: 1 s idle, 0 chunk repaints), in smoke.
+- Looked: Hearth at 390 × 844 normal and through a protanopia filter: the dense cells beside the pocket show their ticks
+  where the colours merge. No bugs.

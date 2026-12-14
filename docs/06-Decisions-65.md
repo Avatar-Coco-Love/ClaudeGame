@@ -1,0 +1,13 @@
+# 06 — Decisions log, part 65
+
+Continues `06-Decisions-64.md` (part 64 at 7.9 KB after D-429; same rules: supersede, never edit; list rejected
+alternatives). D-430 on.
+
+## D-430 — dense rock's mark: two corner ticks, painted in the chunk cache (Build 353, S-106b1)
+- A dense cell gets ⌜ top left + ⌟ bottom right (inset 6, arm 8, 2 px, alpha 0.5, its ring's dense edge colour;
+  `DENSE_MARK` in `config-2.js`), drawn by `terrain.js paintDenseMarks` after the facets, every ring, facets on or off,
+  one path per colour. Rock stays plain. `tests/colours.cjs` now holds each ring's rock vs dense (edges + fills, 10 pairs)
+  by the proved shape `dense`; `tests/densemark.cjs` checks the ticks per cell and that idle frames repaint no chunk.
+- Rejected: the spec's other option, an inner square (pass 1 already strokes a faint inset square on every cell, so a
+  square reads as "more of the same"; the facets also refill it away); a per-frame overlay (a cost every frame for a
+  static read); a glyph in pass 2 with the ores (would read as ore, and glows).

@@ -1,6 +1,7 @@
 // Terrain chunk painting (S-26, split out of render.js): one CHUNK×CHUNK-cell canvas of fills, ore glyphs and neon edges.
 // The Renderer's chunk cache (render.js `getChunk`) calls this when a chunk is first seen or was mined (dirty).
 import { CELL, CHUNK, T, MATERIAL, ORE_KIND, GEL_RGB, GEL_ALPHA } from './config.js';
+import { DENSE_MARK } from './config-2.js';
 import { paintFacets } from './facets.js';
 
 let blur = 1; // shadowBlur ignores the transform: × the chunk's scale
@@ -41,6 +42,30 @@ function paintGel(g, w, gx, gy, px, py) {
   g.stroke();
 }
 
+/** S-106b1 (D-430): a dense cell's two corner ticks (⌜ top left, ⌟ bottom right) in its ring's edge colour, one path per
+ *  colour, so dense reads apart from rock by shape in every ring (tests/colours.cjs 'dense'). Rock gets none. */
+function paintDenseMarks(g, w, x0, y0) {
+  const { inset: i, arm: a, width, alpha } = DENSE_MARK, paths = new Map();
+  for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
+    if (w.get(x0 + x, y0 + y) !== T.DENSE) continue;
+    const e = w.look(x0 + x, y0 + y, T.DENSE).edge;
+    let list = paths.get(e); if (!list) paths.set(e, list = []);
+    list.push(x * CELL, y * CELL);
+  }
+  if (!paths.size) return;
+  g.shadowBlur = 0; g.lineWidth = width; g.lineCap = 'square'; g.lineJoin = 'miter'; g.globalAlpha = alpha;
+  for (const [e, list] of paths) {
+    g.strokeStyle = e; g.beginPath();
+    for (let k = 0; k < list.length; k += 2) {
+      const px = list[k], py = list[k + 1], lo = i, hi = CELL - i;
+      g.moveTo(px + lo, py + lo + a); g.lineTo(px + lo, py + lo); g.lineTo(px + lo + a, py + lo);
+      g.moveTo(px + hi, py + hi - a); g.lineTo(px + hi, py + hi); g.lineTo(px + hi - a, py + hi);
+    }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+
 /** `k` (audit 84): the canvas is pre-scaled by zoom·dpr, so draw through k and scale the (transform-free) shadow blurs.
  *  `facets` (S-80): faceted rock over the fills; off on graphics Low (quality 2), where a mined chunk's repaint costs most. */
 export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
@@ -64,6 +89,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
     }
   }
   if (facets) paintFacets(g, w, x0, y0);
+  paintDenseMarks(g, w, x0, y0); // S-106b1: after the facets (they refill solid cells)
   if (w.gel) for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) { // S-87a: after the facets (they clear open cells)
     const gx = x0 + x, gy = y0 + y;
     if (w.inBounds(gx, gy) && w.gel[gy * w.w + gx] && w.get(gx, gy) === T.EMPTY) paintGel(g, w, gx, gy, x * CELL, y * CELL);
