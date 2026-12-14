@@ -24,3 +24,16 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
   exactly on the dense cells in their edge colour; browser: 1 s idle, 0 chunk repaints), in smoke.
 - Looked: Hearth at 390 × 844 normal and through a protanopia filter: the dense cells beside the pocket show their ticks
   where the colours merge. No bugs.
+
+## Session 354 — Audit: dense ticks / Large-text sweep / hallrun gate sweep, B-168 gel rim caps, 09 archive (v1.28.295, D-431)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): S-106b1 `paintDenseMarks` + `densemark.cjs`,
+  S-106a `textsweep.cjs` + the coarse CSS rows, S-105d2 `hallVerdict` / `HALL_GATE_MIN` / Focus chords in `hallrun.mjs`.
+- **B-168** (fixed): the dense ticks leave `lineCap` 'square' on the chunk canvas, so every gel rim painted after them in a
+  chunk with dense cells overshot 0.75 px at both ends (all 8 such chunks, seed 4242 / 256, node probe); on graphics Low a
+  reused canvas gave the rims pass 3's round caps. `paintChunk` now resets cap / join / alpha / blur at its start and
+  `paintGel` sets its own cap (D-431). New `densemark.cjs` check fails on v1.28.294 (caps square), passes now.
+- D-426…430 checked against the code (gate in `gates.cjs` SMOKE, Focus tour, `textsweep` / `densemark` in smoke,
+  `DENSE_MARK`): match. No debt carried twice. `09` sessions 344–348 → `archive/2026-12-14-09-sessions-344-348.md`.
+- Workflow review (D-138): too much: none seen. Too little: B-168 is the second canvas-state leak across chunk paints
+  (B-127 was the first): a rule broken twice gets a check, so the reset sits at the top of `paintChunk` and the check
+  starts from a context left at 'round' (D-431).

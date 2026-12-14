@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.28.295 — 2026-12-14
+- Health check: the lime rims of gel pockets no longer poke slightly past their cell's corners next to dense rock.
+
 ## v1.28.294 — 2026-12-14
 - Dense rock now carries two small corner marks in every ring, so it reads apart from plain rock by shape, not only by
   colour (it costs more to mine and holds the beam longer).

@@ -11,3 +11,11 @@ alternatives). D-430 on.
 - Rejected: the spec's other option, an inner square (pass 1 already strokes a faint inset square on every cell, so a
   square reads as "more of the same"; the facets also refill it away); a per-frame overlay (a cost every frame for a
   static read); a glyph in pass 2 with the ores (would read as ore, and glows).
+
+## D-431 — a chunk paint starts from a clean canvas state (Audit 354, B-168)
+- `terrain.js paintChunk` sets `lineCap` butt, `lineJoin` miter, `globalAlpha` 1, `shadowBlur` 0 right after its
+  transform, and `paintGel` sets its own cap: a reused chunk canvas paints like a fresh one, and a pass that changes the
+  cap (the dense ticks' square, pass 3's round) cannot reach a later pass. Second leak of its kind (B-127), so it gets
+  a check: `densemark.cjs` paints every gel + dense chunk from a context left at 'round' and wants butt rims.
+- Rejected: `save()` / `restore()` around each pass (more lines per pass, and every new pass must remember it); resetting
+  only after `paintDenseMarks` (leaves the round-cap leak on graphics Low).
