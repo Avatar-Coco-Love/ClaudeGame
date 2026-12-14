@@ -27,7 +27,7 @@ deuteranopia / protanopia / tritanopia):
   Shard / Calx 78 / 21; Shard / Tide 35 / 28 / 19. Anomaly pings are bigger (2.25 px): size already separates them.
 - Not gaps: Lair octagons (one per ring, ΔE ≥ 51); Drift / Surge cards (named); Anomaly kinds (pass, hexagram shared).
 
-### S-106b1 — dense rock reads by shape
+### ✅ S-106b1 — dense rock reads by shape (Build 353, D-430)
 - A dense cell gets a mark in the terrain cache: two short inset corner ticks (or one inner square at 0.35 alpha of its
   edge colour), drawn once per chunk, no per-frame cost. Rock unchanged. Every ring, both modes. One rule, no setting.
 - Checks: `colours.cjs` adds rock vs dense edge per ring with shape `dense` proved from the draw code (fails today:

@@ -113,6 +113,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./bolidemap.cjs').nodeChecks(check).catch(e => check('S-92b bolidemap checks ran', false, e.message));
   await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
   await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
+  await require('./densemark.cjs').nodeChecks(check).catch(e => check('S-106b1 densemark checks ran', false, e.message));
   await require('./tempermap.cjs').nodeChecks(check).catch(e => check('S-94b2 tempermap checks ran', false, e.message));
   await require('./knot.cjs').nodeChecks(check).catch(e => check('S-99a knot checks ran', false, e.message));
   await require('./knotview.cjs').nodeChecks(check).catch(e => check('S-99b1 knotview checks ran', false, e.message));
@@ -457,6 +458,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('seepmap', () => require('./seepmap.cjs').browserChecks(browser, url, check, errors, process.env.SEEPMAP_SHOT).catch(e => check('S-91b seepmap browser checks ran', false, e.message)));
     await T('bolidemap', () => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
+    await T('densemark', () => require('./densemark.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106b1 densemark browser checks ran', false, e.message)));
     await T('knotview', () => require('./knotview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b1 knotview browser checks ran', false, e.message)));
     await T('knotmap', () => require('./knotmap.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b3 knotmap browser checks ran', false, e.message)));
     await T('seam', () => require('./seam.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-102a seam browser checks ran', false, e.message)));

@@ -52,6 +52,8 @@ function groups() {
     loop: /ctx\.strokeRect\(px - h, py - h, 2 \* h, 2 \* h\);[^}]*ctx\.lineTo\(px - d, py\)/.test(knotv), // S-99b1: a knot's interlaced loop (square + 45° square)
     grain: /if \(k > 0 && up\(k - 1\)\) ctx\.lineTo\(x, y\); else ctx\.moveTo\(x, y\);/.test(seamv), // S-102a: a seam's grain line through its cells
     plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
+    // S-106b1 (D-430): a dense cell's two corner ticks, painted in paintChunk after the facets, every ring
+    dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?g\.lineTo\(px \+ lo \+ a, py \+ lo\);[\s\S]*?g\.stroke\(\);/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
@@ -133,7 +135,14 @@ function groups() {
   // (the Crucible's orange BOSS_RGB is ΔE 21 to the Kiln rock edge under tritanopia, so its line is a pale ember).
   const olM = src2.match(/BOSS_OUTLINE = \{ 3: '(#[0-9a-f]{6})', 4: '(#[0-9a-f]{6})' \}/), outl = [];
   if (olM) for (const [ring, c] of [['Shoal', olM[1]], ['Kiln', olM[2]]]) for (const o of [...walls, ...ground].filter(o => o.id.startsWith(ring))) { pairs.push([{ id: ring + ' boss outline', c, shape: 'plain' }, { ...o, shape: 'plain' }]); outl.push(o.id); }
-  return { pairs, shapes, counts: { outline: outl.length, triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-106b1 (D-429/430): each ring's rock vs its own dense, edge vs edge and fill vs fill (Hearth edges ΔE 2 under protanopia):
+  // dense carries its corner ticks, rock is plain.
+  let dense = 0;
+  for (const list of [walls, ground]) for (const r of list.filter(o => / rock( fill)?$/.test(o.id))) {
+    const d = list.find(o => o.id === r.id.replace('rock', 'dense'));
+    if (d) { pairs.push([{ ...r, shape: 'plain' }, { ...d, shape: 'dense' }]); dense++; }
+  }
+  return { pairs, shapes, counts: { dense, outline: outl.length, triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -152,8 +161,9 @@ function run() {
   out.push({ name: 'colours: read the Triad (S-103a) and the 4 Kiln fills / edges, Calx, temper and the bolide it must read apart from', ok: counts.triad === 7, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the Gyre / Crucible outlines (S-103c1) and the 4 Shoal + 4 Kiln fills / edges they must read apart from', ok: counts.outline === 8, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read each ring\'s rock vs dense, edge and fill (S-106b1): 5 rings × 2', ok: counts.dense === 10, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
-  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus)',
+  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense ticks)',
     ok: !missing.length, detail: missing.join(', ') });
   const byShape = (a, b) => a.shape !== b.shape && shapes[a.shape.replace(/\d+$/, '')] && shapes[b.shape.replace(/\d+$/, '')];
   for (const vision of ['normal', 'deuteranopia', 'protanopia', 'tritanopia']) {

@@ -113,3 +113,6 @@ export const HALL_WORDS = { knot: ['every knot freed', 'a knot shattered'], chor
 export const HALL_DIM = 0.35;
 // S-105d2 (D-426): the hallrun gate's bound on the median minutes from a mid build to a leaning world's last site spent.
 export const HALL_GATE_MIN = 40;
+// S-106b1 (D-430): a dense cell's mark, so dense never rests on colour against rock (Hearth edges ΔE 2 under protanopia,
+// D-429): two corner ticks (top left, bottom right) in its edge colour, painted once per chunk (terrain.js), every ring.
+export const DENSE_MARK = { inset: 6, arm: 8, width: 2, alpha: 0.5 };
