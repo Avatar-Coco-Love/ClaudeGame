@@ -114,6 +114,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
   await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
   await require('./densemark.cjs').nodeChecks(check).catch(e => check('S-106b1 densemark checks ran', false, e.message));
+  await require('./oreping.cjs').nodeChecks(check).catch(e => check('S-106b2 oreping checks ran', false, e.message));
   await require('./tempermap.cjs').nodeChecks(check).catch(e => check('S-94b2 tempermap checks ran', false, e.message));
   await require('./knot.cjs').nodeChecks(check).catch(e => check('S-99a knot checks ran', false, e.message));
   await require('./knotview.cjs').nodeChecks(check).catch(e => check('S-99b1 knotview checks ran', false, e.message));

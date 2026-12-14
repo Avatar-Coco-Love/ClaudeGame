@@ -12,7 +12,7 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
    (S-40), key remapping (S-39), reduced motion, graphics auto. Gaps to spec (Design 352):
    - colour-blind reads: `tests/colours.cjs` (S-40) already checks every colour-only pair under three CVD simulations
      (D-427 missed it). Design 352 measured the two that escape it: ✅ S-106b1 dense rock gets corner ticks (Build 353,
-     D-430; Hearth rock / dense ΔE 2 under protanopia), S-106b2 minimap ore pings carry the ore's glyph (`07-…-51`, D-429). No palette setting;
+     D-430; Hearth rock / dense ΔE 2 under protanopia), ✅ S-106b2 minimap ore pings carry the ore's glyph (Build 355, D-432). No palette setting;
    - ✅ a 320 × 568 Large-text sweep of every sheet (S-106a, Build 351, D-428: `textsweep.cjs`);
    - S-106c an old-phone frame budget, probe first (`tools/perf.cjs` phone, 6× throttle, Auto's levels).
 4. **During the closed test:** tester bugs and onboarding first; each fix a normal Build slice.

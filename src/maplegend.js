@@ -9,6 +9,7 @@ import { knotMapMark } from './knotview.js';
 import { seamMapMark } from './seamview.js';
 import { triad } from './chord.js';
 import { triadMark } from './triadview.js';
+import { orePing, PING_KIND } from './oreping.js';
 
 const rgb = s => `rgb(${s})`;
 const poly = (m, x, y, r, n, a0) => { m.beginPath(); for (let k = 0; k < n; k++) { const t = a0 + k * Math.PI * 2 / n; m[k ? 'lineTo' : 'moveTo'](x + Math.cos(t) * r, y + Math.sin(t) * r); } m.closePath(); };
@@ -16,7 +17,7 @@ const disc = (m, x, y, r) => { m.beginPath(); m.arc(x, y, r, 0, Math.PI * 2); };
 // Each draws one mark centred on (x, y) at the map's size (the glyph canvas scales it up); `c` = the colour to draw in.
 const GLYPH = {
   nexus: (m, x, y) => { m.fillStyle = '#ffffff'; disc(m, x, y, 3); m.fill(); },
-  ping: (m, x, y, c) => { m.fillStyle = c; m.fillRect(x - 2, y - 2, 4, 4); },
+  ping: (m, x, y, c) => { if (PING_KIND[c]) orePing(m, x, y, PING_KIND[c], c, 0.5); else { m.fillStyle = c; m.fillRect(x - 2, y - 2, 4, 4); } }, // S-106b2: an ore's glyph
   current: (m, x, y) => { m.strokeStyle = rgb(UNDERTOW_RGB); m.lineWidth = 1.5; m.lineCap = m.lineJoin = 'round';
     m.beginPath(); m.moveTo(x - 4, y); m.lineTo(x + 4, y); m.moveTo(x + 1.5, y - 2.5); m.lineTo(x + 4, y); m.lineTo(x + 1.5, y + 2.5); m.stroke(); },
   vent: (m, x, y) => { m.fillStyle = rgb(VENT_RGB); m.fillRect(x - 1.75, y - 1.75, 3.5, 3.5); },

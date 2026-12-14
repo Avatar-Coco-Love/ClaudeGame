@@ -33,7 +33,7 @@ const deltaE = (a, b, vision) => { const A = lab(sim(a, vision)), B = lab(sim(b,
 // MIN_DE (S-40: "a pair that fails gets a shape difference, not a new colour"). Each shape is proved from the draw code.
 function groups() {
   const read = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8');
-  const src = read('config.js'), seepv = read('seepview.js'), bolv = read('bolideview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js'), knotv = read('knotview.js'), seamv = read('seamview.js');
+  const src = read('config.js'), seepv = read('seepview.js'), bolv = read('bolideview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js'), knotv = read('knotview.js'), seamv = read('seamview.js'), ping = read('oreping.js'), hud = read('hud.js'), lgd = read('maplegend.js');
   const list = name => JSON.parse(src.match(new RegExp(`${name} = (\\[[^\\]]*\\])`))[1].replace(/'/g, '"'));
   const shapes = {
     // world: every Anomaly site is the same hexagram (two triangles), so the kinds rest on colour alone
@@ -54,6 +54,15 @@ function groups() {
     plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
     // S-106b1 (D-430): a dense cell's two corner ticks, painted in paintChunk after the facets, every ring
     dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?g\.lineTo\(px \+ lo \+ a, py \+ lo\);[\s\S]*?g\.stroke\(\);/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
+    // S-106b2 (D-432): a minimap / big-map ore ping is its ore's glyph (oreping.js), drawn by hud.js for every non-cache,
+    // non-Anomaly mark and by the legend's Ping row; one proof per ore shape
+    ...(() => {
+      const used = /else orePing\(m, [^;]*ORE_KIND\[q\.type\], m\.fillStyle\);/.test(hud) && /ping: \(m, x, y, c\) => \{ if \(PING_KIND\[c\]\) orePing\(/.test(lgd);
+      return { pdiamond: used && /kind === 'shard'\) \{ m\.moveTo\(x, y - 5 \* s\); m\.lineTo\(x \+ 3 \* s, y\);/.test(ping),
+        ptriangle: used && /else \{ m\.moveTo\(x, y - 5 \* s\); m\.lineTo\(x \+ 4\.5 \* s, y \+ 3 \* s\);/.test(ping),
+        pcircle: used && /kind === 'lumen'\) m\.arc\(/.test(ping),
+        pwave: used && /kind === 'tide'\) \{[^}]*waves\(m,/.test(ping), ppentagon: used && /kind === 'calx'\) \{ pentagon\(m,/.test(ping) };
+    })(),
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
@@ -142,7 +151,13 @@ function groups() {
     const d = list.find(o => o.id === r.id.replace('rock', 'dense'));
     if (d) { pairs.push([{ ...r, shape: 'plain' }, { ...d, shape: 'dense' }]); dense++; }
   }
-  return { pairs, shapes, counts: { dense, outline: outl.length, triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
+  // S-106b2 (D-429/432): the 5 ore pings pairwise on the map (Shard / Prism ΔE 18 under deuteranopia as squares): by glyph.
+  const PSHAPE = { shard: 'pdiamond', prism: 'ptriangle', lumen: 'pcircle', tide: 'pwave', calx: 'ppentagon' };
+  let pings = 0;
+  for (let i = 0; i < res.length; i++) for (let j = i + 1; j < res.length; j++) {
+    pairs.push([{ ...res[i], id: res[i].id + ' ping', shape: PSHAPE[res[i].id] }, { ...res[j], id: res[j].id + ' ping', shape: PSHAPE[res[j].id] }]); pings++;
+  }
+  return { pairs, shapes, counts: { pings, dense, outline: outl.length, triad: triad ? kiln.length + 3 : 0, seam: seam ? vd.length + 4 + res.length : 0, knot: knot ? vd.length + 3 + res.length : 0, temper: temper ? kiln.length + 2 : 0, bolide: bolide ? walls.length + ground.length + 2 + res.length : 0, seep: seep ? walls.length + 7 : 0, anomaly: anomaly.length, res: res.length, glitch: glitch.length, ring: ring.length, pip: pip ? under.length + 1 : 0, decoy: decoy ? lure.length : 0, feint: feint ? kin.length : 0, woven: woven ? walls.length : 0, gel: gel ? near.length : 0, chord: chord ? walls.length + res.length : 0 } };
 }
 
 function run() {
@@ -162,8 +177,9 @@ function run() {
   out.push({ name: 'colours: read the Gyre / Crucible outlines (S-103c1) and the 4 Shoal + 4 Kiln fills / edges they must read apart from', ok: counts.outline === 8, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the seep flood (S-91b) and the 10 ring edges, gel, 5 ores and chord it must read apart from', ok: counts.seep === 17, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read each ring\'s rock vs dense, edge and fill (S-106b1): 5 rings × 2', ok: counts.dense === 10, detail: JSON.stringify(counts) });
+  out.push({ name: 'colours: read the 5 ore pings pairwise on the map (S-106b2): 10 pairs', ok: counts.pings === 10, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
-  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense ticks)',
+  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense ticks, ore pings)',
     ok: !missing.length, detail: missing.join(', ') });
   const byShape = (a, b) => a.shape !== b.shape && shapes[a.shape.replace(/\d+$/, '')] && shapes[b.shape.replace(/\d+$/, '')];
   for (const vision of ['normal', 'deuteranopia', 'protanopia', 'tritanopia']) {

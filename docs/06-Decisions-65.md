@@ -19,3 +19,11 @@ alternatives). D-430 on.
   a check: `densemark.cjs` paints every gel + dense chunk from a context left at 'round' and wants butt rims.
 - Rejected: `save()` / `restore()` around each pass (more lines per pass, and every new pass must remember it); resetting
   only after `paintDenseMarks` (leaves the round-cap leak on graphics Low).
+
+## D-432 — an ore ping is its pickup glyph at 0.45 scale (Build 355, S-106b2)
+- `oreping.js orePing` draws the pickup's own path (render.js: ◆ 3 × 5, ▲, ● r 3.5, ≈ two waves, ⬟ r 4.5) scaled 0.45, so
+  a ping is 3–4.5 px: one fill (a stroke for ≈) per mark, in `hud.js drawMinimap` for every ore mark and in the legend's Ping
+  row (colour → ore via `PING_KIND`). Cache and Anomaly pings stay 4.5 px squares. `colours.cjs` adds the 10 ping pairs
+  with shapes proved from `oreping.js` + its two callers; `oreping.cjs` counts one draw per mark and fails on v1.28.295.
+- Rejected: text glyphs at ping size (fonts hint to mush below 6 px and cost a text layout per mark); bigger squares (size
+  is the Anomaly / cache cue); a separate ping sprite cache (40 marks at most per ping, paths are cheaper than the bookkeeping).

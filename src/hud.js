@@ -2,6 +2,7 @@
 // and the touch sticks. Each takes the Renderer `r` (its canvases, camera, time and game).
 import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS, RIFT_RGB, GEL_RGB } from './config.js';
 import { noteGel } from './gel.js';
+import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
 import { BEACON_COLOR, RELAY_COLOR } from './craft.js';
 import { drawSpireMarks } from './spire.js';
@@ -83,9 +84,10 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   for (const q of g.scan.marks) { // S-11 ping blips, same lifetime as the glyphs
     const a = markAlpha(g, q);
     if (a <= 0) continue;
-    const rr = q.type === T.CACHE || q.kind ? 2.25 : 1.5; // S-12: a cache blip is white and 1.5x an ore blip (S-37: an Anomaly's, its colour)
+    const rr = 2.25; // S-12: a cache blip is a white square, 1.5x the old ore blip (S-37: an Anomaly's, its colour)
     m.globalAlpha = a; m.fillStyle = q.kind ? `rgb(${ANOMALY_KINDS[q.kind].rgb})` : q.type === T.CACHE ? '#ffffff' : RESOURCE[ORE_KIND[q.type]].color;
-    m.fillRect((q.x + 0.5) * CELL * sc - rr, (q.y + 0.5) * CELL * sc - rr, rr * 2, rr * 2);
+    if (q.kind || q.type === T.CACHE) m.fillRect((q.x + 0.5) * CELL * sc - rr, (q.y + 0.5) * CELL * sc - rr, rr * 2, rr * 2);
+    else orePing(m, (q.x + 0.5) * CELL * sc, (q.y + 0.5) * CELL * sc, ORE_KIND[q.type], m.fillStyle); // S-106b2: the ore's glyph
     if (note) note('ping', (q.x + 0.5) * CELL, (q.y + 0.5) * CELL, m.fillStyle);
   }
   m.globalAlpha = 1;
