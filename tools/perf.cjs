@@ -19,7 +19,9 @@
 // S-72: deep (Surge, d 60, a 1-cell tunnel cross, no hunters) and hunt (deep + an Echo + 2 Tracers kept out): median ≤ 1.1×.
 // Audit 159: pack (hunt + a Pincer pair kept out: A* searches every 0.5 s on top of the field): median ≤ 1.1× of deep.
 // S-93b: grown (seed 77's 160 world grown, d 78 east at the old edge, map shut): median ≤ 1.05× of far.
-// Usage: [QUALITY=0] [SECONDS=20] [RATE=4] [VP=phone] [ONLY=home|base|…|gyre|deep|hunt|pack|gel|grown (comma list)] [SKIP=drawLight,drawPickups] [FLUSH=1] node tools/perf.cjs
+// S-106c: AUTO=1 leaves Settings → Graphics on Auto (the player's default) and reports when Auto reaches each level
+// (seconds from the measured start) plus mean / median frame per level reached; QUALITY is then ignored (starts at L0).
+// Usage: [AUTO=1] [QUALITY=0] [SECONDS=20] [RATE=4] [VP=phone] [ONLY=home|base|…|gyre|deep|hunt|pack|gel|grown (comma list)] [SKIP=drawLight,drawPickups] [FLUSH=1] node tools/perf.cjs
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -30,6 +32,7 @@ const SKIP = (process.env.SKIP || '').split(',').filter(Boolean); // e.g. SKIP=d
 const server = require('../tests/serve.cjs').createServer(ROOT);
 
 const VP = process.env.VP === 'phone' ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 } : { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 };
+const AUTO = process.env.AUTO === '1';
 const QUALITY = Math.max(0, Math.min(2, Number(process.env.QUALITY) || 0));
 const STEPS = ['drawGrid', 'drawNexus', 'drawCrack', 'drawPickups', 'drawEnemies', 'drawBeam', 'drawPlayer', 'drawParticles', 'drawLight', 'drawScan'];
 
@@ -52,9 +55,12 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
     await pg.evaluate(() => { Math.random = window.__rnd; });
   }
   await pg.waitForTimeout(300);
-  await pg.evaluate(({ loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY }) => {
+  await pg.evaluate(({ loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY, AUTO }) => {
     const { game: g, renderer: R, dev, quality } = window.__lumen;
-    quality.mode = 'fixed'; R.setQuality(QUALITY); // S-41: no Auto steps mid-run
+    if (AUTO) { quality.setMode('auto'); R.setQuality(quality.level); // S-106c: log every step Auto takes, with its time
+      const set = R.setQuality; window.__steps = []; window.__lvl = quality.level;
+      R.setQuality = function (l) { window.__steps.push({ t: performance.now(), l }); window.__lvl = l; return set.call(this, l); };
+    } else { quality.mode = 'fixed'; R.setQuality(QUALITY); } // S-41: no Auto steps mid-run
     g.demo = true; dev.god(true); if (!home) dev.teleport(kiln ? 110 : shoal ? 92 : far ? 100 : deep || hunt ? 60 : 30); // S-72: deep / hunt = d 60 (Surge). S-46b2: far = d 100 (deep Shoal of a 256 world); kiln = d 110
     if (grown) dev.teleport(78, 0); // S-93b: d 78 east, the Deep side of the old edge, the map shut
     if (gel) { const s = g.gel.sites[0], w = g.world; dev.teleport(Math.round(Math.hypot(s.x + 0.5 - w.cx, s.y + 0.5 - w.cy)), Math.atan2(s.y + 0.5 - w.cy, s.x + 0.5 - w.cx)); } // S-87a: in the first pocket
@@ -94,21 +100,27 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
     for (let i = 0; i < holes; i++) { const x = g.player.x - 560 + (i % 5) * 280, y = g.player.y - 300 + Math.floor(i / 5) * 200;
       g.beacons.push({ i: Math.floor(y / 32) * g.world.w + Math.floor(x / 32), x, y, r: 140 }); }
     let last = performance.now();
-    const tick = now => { t.frames.push(now - last); last = now; fill(); requestAnimationFrame(tick); };
+    t.lvl = [];
+    const tick = now => { t.frames.push(now - last); t.lvl.push(window.__lvl || 0); last = now; fill(); requestAnimationFrame(tick); };
     fill(); requestAnimationFrame(tick);
-  }, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY });
+  }, { loot, holes, home, surge, far, kiln, shoal, scan, gyre, deep, hunt, pack, gel, grown, STEPS, SKIP, FLUSH, QUALITY, AUTO });
   const cdp = await pg.context().newCDPSession(pg);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: RATE });
   // S-80: aim at the bottom centre of the viewport ((640, 790) was off a phone's 390 px: mined 0).
   if (loot) { await pg.mouse.move(VP.viewport.width / 2, VP.viewport.height - 10); await pg.mouse.down(); await pg.keyboard.down('s'); }
-  await pg.evaluate(() => { const t = window.__perf; t.frames.length = 0; t.draw.length = 0; for (const k in t.steps) t.steps[k] = 0; });
+  await pg.evaluate(() => { const t = window.__perf; t.frames.length = 0; t.lvl.length = 0; t.draw.length = 0; t.t0 = performance.now();
+    if (window.__steps) { window.__steps.length = 0; const q = window.__lumen.quality; q.setMode('auto'); q.level = 0; window.__lumen.renderer.setQuality(0); window.__steps.length = 0; } // S-106c: Auto starts its clock at L0 with the throttle on
+    for (const k in t.steps) t.steps[k] = 0; });
   await pg.waitForTimeout(SECONDS * 1000);
   if (loot) { await pg.keyboard.up('s'); await pg.mouse.up(); }
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   const r = await pg.evaluate(() => {
     const t = window.__perf, g = window.__lumen.game, f = t.frames.slice(1).sort((a, b) => a - b), n = f.length;
     const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
-    return { n, mean: mean(f), med: f[Math.floor(n / 2)], hunt: window.__huntMax ? `hunters ≤ ${window.__huntMax}, field build ≤ ${window.__flowMs.toFixed(2)} ms, builds ${g.flow.builds}${g.hunt.searches ? `, A* ${g.hunt.searches} searches ≤ ${g.hunt.nodesMax} nodes, capped ${g.hunt.capped}` : ''}` : '', p95: f[Math.floor(n * 0.95)], max: f[n - 1], draw: mean(t.draw), drawN: t.draw.length,
+    const auto = window.__steps ? { steps: window.__steps.map(s => `L${s.l} at ${((s.t - t.t0) / 1000).toFixed(1)} s`).join(', ') || 'no step',
+      per: [0, 1, 2].map(l => { const a = t.frames.slice(1).filter((_, i) => t.lvl[i + 1] === l).sort((x, y) => x - y);
+        return a.length ? `L${l} ${a.length} frames mean ${mean(a).toFixed(1)} med ${a[a.length >> 1].toFixed(1)}` : ''; }).filter(Boolean).join('; ') } : null;
+    return { auto, n, mean: mean(f), med: f[Math.floor(n / 2)], hunt: window.__huntMax ? `hunters ≤ ${window.__huntMax}, field build ≤ ${window.__flowMs.toFixed(2)} ms, builds ${g.flow.builds}${g.hunt.searches ? `, A* ${g.hunt.searches} searches ≤ ${g.hunt.nodesMax} nodes, capped ${g.hunt.capped}` : ''}` : '', p95: f[Math.floor(n * 0.95)], max: f[n - 1], draw: mean(t.draw), drawN: t.draw.length,
       steps: t.steps, mined: g.stats.mined, pickups: g.pickups.length, lights: window.__lumen.renderer.extraLights.length,
       gyre: window.__gyreB ? `awake ${window.__gyreB.awake}, dashes ${window.__lumen.renderer.gyreDashes}, rim ${window.__lumen.renderer.gyreRim}, swarms ≤ ${window.__gyreMax}, motes ${g.swarm.motes.length}` : '' };
   });
@@ -118,6 +130,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
   console.log(`${name.padEnd(6)} frames ${r.n}  mean ${r.mean.toFixed(1)} ms  p95 ${r.p95.toFixed(1)}  max ${r.max.toFixed(1)}  ` +
     `draw ${r.draw.toFixed(1)} ms  | mined ${r.mined}, ${r.pickups} pickups, ${r.lights} extra lights${r.gyre ? ', gyre ' + r.gyre : ''}${r.hunt ? ', ' + r.hunt : ''}${errors.length ? '  ERRORS ' + errors.join('; ') : ''}`);
   console.log(`       draw split: ${split}`);
+  if (r.auto) console.log(`       Auto: ${r.auto.steps} | ${r.auto.per}`);
   return r;
 }
 
@@ -125,7 +138,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
   await new Promise(r => server.listen(0, r));
   const url = `http://localhost:${server.address().port}/`;
   const browser = await chromium.launch();
-  console.log(`S-15 perf: ${VP.viewport.width}×${VP.viewport.height} DSF ${VP.deviceScaleFactor}, L${QUALITY}, CPU ×${RATE}, seed 77, ${SECONDS} s per run${SKIP.length ? ', skipping ' + SKIP : ''}. Budget p95 ≤ 16.7 ms (see header: software canvas).`);
+  console.log(`S-15 perf: ${VP.viewport.width}×${VP.viewport.height} DSF ${VP.deviceScaleFactor}, ${AUTO ? "Auto" : "L" + QUALITY}, CPU ×${RATE}, seed 77, ${SECONDS} s per run${SKIP.length ? ', skipping ' + SKIP : ''}. Budget p95 ≤ 16.7 ms (see header: software canvas).`);
   const runs = { home: { loot: false, holes: 0, home: true }, base: { loot: false, holes: 0 }, loot: { loot: true, holes: 0 }, holes: { loot: true, holes: 20 }, surge: { loot: false, holes: 0, surge: true }, far: { loot: false, holes: 0, far: true }, kiln: { loot: false, holes: 0, kiln: true }, shoal: { loot: false, holes: 0, shoal: true } , scan: { loot: false, holes: 0, scan: true }, gyre: { loot: false, holes: 0, gyre: true }, deep: { loot: false, holes: 0, deep: true }, hunt: { loot: false, holes: 0, hunt: true }, pack: { loot: false, holes: 0, hunt: true, pack: true }, gel: { loot: false, holes: 0, gel: true }, grown: { loot: false, holes: 0, grown: true } };
   const out = {};
   for (const [k, v] of Object.entries(runs)) if (!ONLY || ONLY.split(',').includes(k)) out[k] = await run(browser, url, k, v);

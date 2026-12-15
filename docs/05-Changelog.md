@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.297 — 2026-12-15
+- Launch prep is complete (v1.29): on a slow phone, Graphics Auto drops to its lightest level within about 6 seconds and
+  then draws frames 3–4× faster, so older phones stay playable. No change on screen on a fast device.
+
 ## v1.28.296 — 2026-12-14
 - Scanner pings on the minimap and the big map now show each ore's own shape (◆ ▲ ● ≈ ⬟) instead of a small square, so
   ores read apart without relying on colour; the map key's Ping row shows the same shapes.

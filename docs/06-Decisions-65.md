@@ -20,6 +20,15 @@ alternatives). D-430 on.
 - Rejected: `save()` / `restore()` around each pass (more lines per pass, and every new pass must remember it); resetting
   only after `paintDenseMarks` (leaves the round-cap leak on graphics Low).
 
+## D-433 — the old-phone budget holds; M35 ✅ v1.29 (Build 356, S-106c)
+- Probe (`AUTO=1 VP=phone RATE=6 tools/perf.cjs`, new `AUTO` option: logs each step Auto takes and frame time per level):
+  Auto steps L0 → L1 at 3.0 s and → L2 at 6.0 s in both loot and surge. Fixed-level runs, L2 ÷ L0 mean frame: loot
+  38.3 / 127.1 = 0.30, surge 20.5 / 85.5 = 0.24 (inside the Auto run 0.24 / 0.27). Both under the spec's 10 s and 0.6 bar,
+  so no draw code changes. At L2 the loot run's biggest steps are pickups (31 %) and light (22 %): the place to look if a
+  tester's phone is still slow. S-106c was M35's last slice: M35 ✅, VERSION minor 1.29 (D-046).
+- Rejected: caching the pickup sprites anyway (the bar is met; a cache adds bookkeeping with no measured need); a smoke
+  check on Auto timing (headless software raster, minutes per run, ratios drift with machine load: a probe, not a gate).
+
 ## D-432 — an ore ping is its pickup glyph at 0.45 scale (Build 355, S-106b2)
 - `oreping.js orePing` draws the pickup's own path (render.js: ◆ 3 × 5, ▲, ● r 3.5, ≈ two waves, ⬟ r 4.5) scaled 0.45, so
   a ping is 3–4.5 px: one fill (a stroke for ≈) per mark, in `hud.js drawMinimap` for every ore mark and in the legend's Ping

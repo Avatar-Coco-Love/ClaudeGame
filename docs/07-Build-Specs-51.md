@@ -38,7 +38,7 @@ deuteranopia / protanopia / tritanopia):
   instead of a square; cache and Anomaly pings unchanged. The legend's ping row shows the same shapes.
 - Checks: `colours.cjs` adds the 10 ping pairs with their shapes proved from `hud.js`; a ping draw stays O(marks).
 
-### S-106c — the old-phone budget (probe first)
+### ✅ S-106c — the old-phone budget (probe first) (Build 356, D-433: bar met, no draw change, M35 ✅)
 - `tools/perf.cjs` at `VP=phone`, 6× throttle, Auto: report when Auto reaches each level and L2 ÷ L0 frame time in the
   loot and surge runs. If Auto settles at L2 within 10 s and L2 ≤ 0.6 × L0, record it and close (no code); else find
   the costliest step at L2 (`SKIP`) and drop or cache it. Headless rasters in software: read ratios, not ms (S-15).
