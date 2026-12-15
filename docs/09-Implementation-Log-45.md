@@ -62,3 +62,14 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
 - Looked: `TRIADVIEW_SHOT` at 390 × 844, severed tunnel state: stubs, open Nodes, banner clear of ♪ ≡ and the map. No bugs.
 - Q-067 still blocks the Play steps, so the wait is filled with the fourth boss (D-435): the Antipode (D-434), specs
   S-107a…d in `07-Build-Specs-52.md`; roadmap M36 in `04-Roadmap-10.md`, the pillar line in `01`. Next: Build 358 S-107a.
+
+## Session 358 — Build: S-107a the Antipode, Drift form end to end (v1.29.299, D-436)
+- `src/anti.js` (rise after the Gyre, mirror intent, move, pin, bore, touch, leash / reset, loot once, basic draw),
+  hooks one line each in game / render / spitter / main; save 45 `anti`; `tests/anti.cjs` (9 node + 1 browser checks).
+- Looked: `ANTI_SHOT` 1280 × 800, pinned east against bedrock: open hollow rhombus in its ring, dashed ghost at I. OK.
+- **Probe** (scratch bot, Drift, top build, 8 seeds, stand 3.3–3.5 cells out, beam while open, 60° round on unpin):
+  downed 2 / 8 (26 s, 31 s; 17 s of beam each), the other 6 never pinned. Measured: rays from C on 36 bearings find rock
+  within 4.6 cells on 12 / 36 for one seed but 0–3 / 36 on six; 18–32 / 36 find none within 7. The spec's "fresh 9 × 9
+  room" is open cave on most seeds, and pinned at a wall 4.1 cells out it is ≥ 7.4 cells from a core that can pin it,
+  near the top build's 7.9-cell reach (mid build 5.6). → Q-079, before S-107b.
+- Found + fixed in the slice: a reset that only healed left it live, so `bossAwake` (weather / rifts) stuck on: it rests.

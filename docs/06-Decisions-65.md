@@ -58,3 +58,13 @@ alternatives). D-430 on.
   (`07-Build-Specs-52.md`, S-107a…d) and the Build sessions take it in order. Once Q-067 lands, the Play steps go first.
 - Rejected: idle Build sessions on polish with no spec (D-139 wants usable slices); cycle depth first (item 5: only if
   play data shows New Cycles are played, and there is none before launch); a new ring (parked, the riskiest item).
+
+## D-436 — the Antipode as built: pinned = stopped short; a reset puts it to rest (Build 358, S-107a)
+- `anti.js` per `07-…-52`: a 12 px body moved by `body.js` (slides along rock, never inside a cell); **pinned** = I in a
+  solid cell, ≥ ANTI_PIN short, and the body realized < 0.2 of its step this frame (so it is not pinned while still
+  sliding toward a corner). The bore opens the first solid cell on the line to I (`solidOnLine`, the Triad's DDA).
+  Shut, it stays a beam target that takes 0 (the Triad Nodes' rule), so a shot at it never passes through to rock.
+- The reset (away > 2 × BOSS_WAKE_R for ANTI_RESET_S) puts it back **at rest**, whole, not just healed: a live Antipode
+  sets `bossAwake` every frame, so weather and rifts would never start again (B-159's lesson from the Triad).
+- The Triad's rise names the Gyre and the Crucible (`triad.js bothDown`), never "every boss". Save 45 `anti` 0 / 1.
+- Rejected: pinned = I solid alone (it opened while still gliding along a wall); shut = not a foe (beam passes through).
