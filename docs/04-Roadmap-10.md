@@ -14,11 +14,14 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
      (D-427 missed it). Design 352 measured the two that escape it: ✅ S-106b1 dense rock gets corner ticks (Build 353,
      D-430; Hearth rock / dense ΔE 2 under protanopia), ✅ S-106b2 minimap ore pings carry the ore's glyph (Build 355, D-432). No palette setting;
    - ✅ a 320 × 568 Large-text sweep of every sheet (S-106a, Build 351, D-428: `textsweep.cjs`);
-   - S-106c an old-phone frame budget, probe first (`tools/perf.cjs` phone, 6× throttle, Auto's levels).
+   - ✅ S-106c the old-phone budget (Build 356, D-433: Auto at L2 in 6 s, L2 ÷ L0 0.24–0.30, no draw change). **M35 ✅ v1.29.**
 4. **During the closed test:** tester bugs and onboarding first; each fix a normal Build slice.
 5. **After launch, a design session plans:** a **fourth boss** first (two forms: fought in Surge, solved in Drift, same
    reward; the `bossrun` gate and S-103c1's shared boss reads exist). Cycle depth (more leanings / Ledger goals) only if
    play data shows New Cycles are played: M29, M30 and M34 were all cycle depth.
+
+## M35 ✅ — Launch prep: reading and devices (D-427 / D-429, `07-Build-Specs-51.md`) → v1.29
+- ✅ S-106a (D-428), ✅ b1 (D-430), ✅ b2 (D-432), ✅ c (D-433): item 3 above.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
