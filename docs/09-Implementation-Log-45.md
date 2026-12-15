@@ -54,3 +54,11 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
 - Bar met (≤ 10 s, ≤ 0.6×): no draw change; M35 ✅. The two probes ran side by side, so ms are high; ratios hold.
 - B-169: the first smoke failed `history.cjs` (1.29 had no milestone name, no `## M35 ✅` heading); both added.
 - Observed: Auto never bounced back up under 6× (p90 stays above the fast bar at L2 in loot); fine, L2 is the floor. No bugs.
+
+## Session 357 — Design: the fourth boss specced, M36 the Antipode (v1.29.298, D-434 / D-435)
+- Play-test, `bossrun.mjs` 8 seeds top build: Crucible Drift 0.67 / Surge 0.69 min (1.055), Gyre 0.69 / 0.66 (0.954),
+  Triad 1.17 / 1.07 (0.841): all PASS. Surge deaths 0 in all 24 runs; Triad Node linked share med 0.06 (its shield
+  rarely holds against the bot); one Triad Surge run stuck + skipped (gate still passes, watch it in S-107d).
+- Looked: `TRIADVIEW_SHOT` at 390 × 844, severed tunnel state: stubs, open Nodes, banner clear of ♪ ≡ and the map. No bugs.
+- Q-067 still blocks the Play steps, so the wait is filled with the fourth boss (D-435): the Antipode (D-434), specs
+  S-107a…d in `07-Build-Specs-52.md`; roadmap M36 in `04-Roadmap-10.md`, the pillar line in `01`. Next: Build 358 S-107a.

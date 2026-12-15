@@ -16,12 +16,17 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
    - ✅ a 320 × 568 Large-text sweep of every sheet (S-106a, Build 351, D-428: `textsweep.cjs`);
    - ✅ S-106c the old-phone budget (Build 356, D-433: Auto at L2 in 6 s, L2 ÷ L0 0.24–0.30, no draw change). **M35 ✅ v1.29.**
 4. **During the closed test:** tester bugs and onboarding first; each fix a normal Build slice.
-5. **After launch, a design session plans:** a **fourth boss** first (two forms: fought in Surge, solved in Drift, same
+5. **After launch, a design session plans:** a **fourth boss** first (Design 357 specced it while Q-067 waits, D-435:
+   **M36 the Antipode** below; two forms: fought in Surge, solved in Drift, same
    reward; the `bossrun` gate and S-103c1's shared boss reads exist). Cycle depth (more leanings / Ledger goals) only if
    play data shows New Cycles are played: M29, M30 and M34 were all cycle depth.
 
 ## M35 ✅ — Launch prep: reading and devices (D-427 / D-429, `07-Build-Specs-51.md`) → v1.29
 - ✅ S-106a (D-428), ✅ b1 (D-430), ✅ b2 (D-432), ✅ c (D-433): item 3 above.
+
+## M36 — the Antipode, the fourth boss (D-434 / D-435, `07-Build-Specs-52.md`) → v1.30
+- S-107a the mirror, the pin, the bore (Drift form, save 45) · b Surge's mirrored beam · c reads (banner, look, sounds,
+  map, Guide, ending n / 4) · d `bossrun --boss=anti` gate + tuning, M36 ✅. Play steps still go first once Q-067 lands.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many

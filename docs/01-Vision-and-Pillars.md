@@ -63,6 +63,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   break out of grain snaps it. One rule for any carver in both modes: the path you carve is the key.
 - **M33 (D-406): the Tutorial.** A skippable title-menu run in a small fenced arena from a fresh seed, the same six
   lessons in order (move, mine, shards, bank, upgrade, Surge), never saved, so the core loop is learnt by playing it.
+- **M36 (D-434): the Antipode.** A fourth boss that stands at your mirror point and opens only when rock stops it
+  getting there; it bores toward that point, so where you stand is the fight. Solved in Drift, fought in Surge.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
