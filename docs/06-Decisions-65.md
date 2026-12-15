@@ -36,3 +36,25 @@ alternatives). D-430 on.
   with shapes proved from `oreping.js` + its two callers; `oreping.cjs` counts one draw per mark and fails on v1.28.295.
 - Rejected: text glyphs at ping size (fonts hint to mush below 6 px and cost a text layout per mark); bigger squares (size
   is the Anomaly / cache cue); a separate ping sprite cache (40 marks at most per ping, paths are cheaper than the bookkeeping).
+
+## D-434 — the fourth boss is the Antipode: it mirrors your position; pinned by rock = open (Design 357)
+- Play-test (`bossrun`, 8 seeds × 3 bosses): every boss is a rule learnt once, then a 40–70 s beam, and Surge deaths are
+  0 in all 24 runs. None of them answers where the core stands. The Antipode's one rule is the core's mirror point
+  (intent I = C − 1.5 (P − C)); it can only stand on open floor, so rock between it and I pins it, and only a pinned
+  Antipode takes damage (intent vs realized, drawn as a ghost at I). It bores toward I while pinned, so each pin ends
+  and the player must move round. Surge returns the beam from I: buried in rock when pinned, straight back when not.
+- It rises in the Gyre's open lair once the Gyre is down (no new stamp, no skip list, so no explored Shoal strands it;
+  D-023). The Triad's rise is named as Gyre + Crucible, never "all bosses". Save 45 `anti` flag; fight state unsaved (D-158).
+- Pillars: Drift and Surge get the same rule and reward (Drift never hurts, Surge's hurt is the mirror); top-down
+  geometry (a rhombus); one small complete system with no new progression unlock. The gate adds "at least one return
+  hit in 8 Surge runs" so the fourth boss can hurt.
+- Rejected: a light-eating boss (dark reads on phones, fresh off M35's accessibility work); a timing / rhythm boss
+  (taps on a beat are hard on touch and cannot be heard by every player); a rock-weaving boss (the Triad is already
+  terrain-as-shield); a new lair in the Deep (a stamp into explored worlds needs a skip list); a second mirror phase.
+
+## D-435 — the wait for Q-067 is filled with the fourth boss's specs, built as M36 (Design 357)
+- The Play steps (`04-Roadmap-10` item 2) still wait on the owner's Q-067 and package id; nothing in M27 can move
+  without them. The fourth boss was the plan's next item after launch and needs no owner step, so Design 357 specs it
+  (`07-Build-Specs-52.md`, S-107a…d) and the Build sessions take it in order. Once Q-067 lands, the Play steps go first.
+- Rejected: idle Build sessions on polish with no spec (D-139 wants usable slices); cycle depth first (item 5: only if
+  play data shows New Cycles are played, and there is none before launch); a new ring (parked, the riskiest item).

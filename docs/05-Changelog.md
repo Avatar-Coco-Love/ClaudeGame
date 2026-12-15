@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.298 — 2026-12-15
+- Design pass (no change on screen yet): a fourth boss is planned, the Antipode. It rises where the Gyre fell, always
+  tries to stand opposite you, and opens up only when rock stops it getting there.
+
 ## v1.29.297 — 2026-12-15
 - Launch prep is complete (v1.29): on a slow phone, Graphics Auto drops to its lightest level within about 6 seconds and
   then draws frames 3–4× faster, so older phones stay playable. No change on screen on a fast device.
