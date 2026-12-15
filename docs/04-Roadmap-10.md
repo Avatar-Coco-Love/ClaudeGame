@@ -20,6 +20,9 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
    reward; the `bossrun` gate and S-103c1's shared boss reads exist). Cycle depth (more leanings / Ledger goals) only if
    play data shows New Cycles are played: M29, M30 and M34 were all cycle depth.
 
+## M35 ✅ — Launch prep: reading and devices (D-427 / D-429, `07-Build-Specs-51.md`) → v1.29
+- ✅ S-106a (D-428), ✅ b1 (D-430), ✅ b2 (D-432), ✅ c (D-433): item 3 above.
+
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
   sites exist; testers are likelier to ask for less to learn than for more world.

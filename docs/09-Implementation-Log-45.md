@@ -52,4 +52,5 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
   mean / median frame per level. Phone 390 × 844 DSF 3, 6× CPU: loot L1 3.0 s, L2 6.0 s (L0 med 100, L2 med 33 ms);
   surge L1 2.9 s, L2 5.8 s (L0 med 83, L2 med 17). Fixed L0 vs L2 (20 s each): loot 127.1 → 38.3, surge 85.5 → 20.5.
 - Bar met (≤ 10 s, ≤ 0.6×): no draw change; M35 ✅. The two probes ran side by side, so ms are high; ratios hold.
+- B-169: the first smoke failed `history.cjs` (1.29 had no milestone name, no `## M35 ✅` heading); both added.
 - Observed: Auto never bounced back up under 6× (p90 stays above the fast bar at L2 in loot); fine, L2 is the floor. No bugs.
