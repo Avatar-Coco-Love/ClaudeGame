@@ -99,7 +99,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   // S-32: a bolt in flight inside FIGHT_PX is a foe too (a player beams it). Spitters count only inside FIGHT_PX, like any
   // Glitch: aiming at one out of beam reach stalled the dig (stuck on a spire run).
   const foe = () => { let best = null, bd = FIGHT_PX;
-    for (const e of beamFoes(g)) { if (e.fade !== undefined || (e.triad === 'node' && !e.open)) continue; // S-103d: a linked Node takes 0 // S-54: what the beam can hit (Glitches, bolts, a surfaced Burrower, motes)
+    for (const e of beamFoes(g)) { if (e.fade !== undefined || (e.triad === 'node' && !e.open) || (e.anti && !e.open)) continue; // S-103d: a linked Node takes 0 // S-54: what the beam can hit (Glitches, bolts, a surfaced Burrower, motes)
     const d = Math.hypot(e.x - g.player.x, e.y - g.player.y); if (d < bd) { bd = d; best = e; } } return best; };
   /** One frame toward the current goal. Returns 'arrived' | 'moving' | 'skip' (stuck twice, or no path). */
   const drive = (aim = null) => { // S-103d: `aim` = what to beam while not digging (the triad route's pick)

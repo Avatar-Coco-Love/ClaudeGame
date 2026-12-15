@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.299 — 2026-12-15
+- A fourth boss stirs: once the Gyre is down, "Something turns under the Gyre", and coming back to its lair wakes the
+  Antipode, a pale-gold rhombus that always heads for the spot opposite you. A faint outline shows where it wants to be.
+  Only when rock stops it short does its shell open to your beam, and it bores through that rock a cell at a time, so
+  keep moving round. Touching it shoves and heats the core, never hurts. Its own look, sounds and Surge form come next.
+
 ## v1.29.298 — 2026-12-15
 - Design pass (no change on screen yet): a fourth boss is planned, the Antipode. It rises where the Gyre fell, always
   tries to stand opposite you, and opens up only when rock stops it getting there.

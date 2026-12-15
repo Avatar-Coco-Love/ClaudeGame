@@ -11,7 +11,7 @@
 // switch flips the form and nothing resets. Only `game.triadDown` is saved (`triad` 0 / 1): a reload puts a whole Triad
 // back at rest. S-103c2: the look lives in triadview.js; sounds: a tether snaps (linked → severed), a Node re-knits, the
 // rise tell, the break (audio.js), and the Heart-bare tone (music.js, `triadBare`).
-import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, KILN_RING, BOSS_EMBER_R, BOLT_SPEED, BOLT_R, BOLT_HP, BOLT_LIFE_S } from './config.js';
+import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, KILN_RING, GYRE_RING, BOSS_EMBER_R, BOLT_SPEED, BOLT_R, BOLT_HP, BOLT_LIFE_S } from './config.js';
 import { TRIAD_R, TRIAD_SPIN, TRIAD_STEP_S, TRIAD_BARE_MUL, TRIAD_LEASH, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_KNIT_S,
   TRIAD_KNIT_LONG_S, TRIAD_RISE_S, TRIAD_RESET_S, TRIAD_HEAT, TRIAD_TETHER_CD_S, TRIAD_NODE_R, TRIAD_HEART_R, TRIAD_RGB,
   TRIAD_LOOT, TRIAD_SURGE_STEP, TRIAD_TETHER_DMG, TRIAD_EMBER_S, TRIAD_EMBER_STAGGER, TRIAD_ENGAGE_R } from './config-2.js';
@@ -19,7 +19,7 @@ import { coreField, fieldAt, uphill, downhill } from './flow.js';
 import { overheat } from './heat.js';
 
 const TAU = Math.PI * 2, PAIRS = [[0, 1], [1, 2], [2, 0]];
-const bothDown = game => !!game.bosses && game.bosses.list.length >= 2 && game.bosses.list.every(B => B.down);
+const bothDown = game => !!game.bosses && [GYRE_RING, KILN_RING].every(r => game.bosses.list.some(B => B.ring === r && B.down)); // the Gyre + the Crucible (never "every boss", S-107a)
 const surge = game => game.mode === 'surge';
 const firstEmber = k => TRIAD_EMBER_S + k * TRIAD_EMBER_STAGGER;
 /** Seconds per Heart step: × TRIAD_BARE_MUL while bare, × TRIAD_SURGE_STEP in Surge (S-103b). */

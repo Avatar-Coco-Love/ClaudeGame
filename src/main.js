@@ -244,7 +244,7 @@ function updateHud() {
     if (ev === 'feint-seen') { toast('A Feint reads your beam: pin it in a tunnel', 3800, KEEP); persist(); } // S-78c: once per world (saved)
     if (ev === 'feat' && g.featNew) toast(`Feat: ${g.featNew.name} (${g.featNew.done} / ${g.featNew.total})`, 3200, KEEP); // S-66b
     if (ev === 'boss') { toast(`The ${g.bossDown} is down`, 3200, KEEP); persist(); } // S-60a
-    if (ev === 'triad') { toast(g.triad.toast, 3200, KEEP); persist(); } // S-103a: stirs / broken
+    if (ev === 'triad' || ev === 'anti') { toast(g[ev].toast, 3200, KEEP); persist(); } // S-103a: stirs / broken; S-107a: turns / undone
     if (ev === 'spire') { toast(`A dormant Spire (${g.spireCount}/${g.spires.length})`, 3200, KEEP); persist(); } // S-27
     if (ev === 'spire-primed') { if (!g.wake) toast('Spire primed', 3200, KEEP); persist(); } // S-20; B-052: a Wake's own toast says it
     if (ev === 'ending') { persist(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } // S-24; B-056
