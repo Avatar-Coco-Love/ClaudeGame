@@ -49,4 +49,4 @@ system's line, or a later addition to a part-4 line, goes here.
   0.45 scale (◆ ▲ ● ≈ ⬟), one draw per mark; cache / Anomaly pings stay squares; the legend's Ping row uses it too. `oreping.cjs`.
 - **The Antipode** (S-107a, D-434 / D-436): `anti.js` → under the Gyre's lair, rises once the Gyre is down; intent = the
   core's mirror through C × ANTI_K; pinned (I solid, stopped short) = open to the beam; bores rock toward I; Drift touch
-  shoves + heats; save 45 `anti`. Numbers `config-2.js` ANTI_*. `anti.cjs`.
+  shoves + heats; save 45 `anti`; at each rise its rim re-forms as rock past 3.5 cells, a doorway kept (D-437). Numbers `config-2.js` ANTI_*. `anti.cjs`.

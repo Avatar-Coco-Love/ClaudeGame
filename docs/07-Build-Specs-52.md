@@ -11,6 +11,7 @@ severed tunnel reads clearly, banner clear of the HUD. Seen: every boss is learn
 them answers where *you* stand. The fourth boss is about your position.
 
 ## The idea: it stands where you are not (one rule, one consequence, one counter)
+- **D-437 (Audit 359):** ANTI_K is 2 and the rim re-forms as rock past 3.5 cells at each rise (a doorway kept): stand ~2 cells out.
 - **Rule (mirror).** The Antipode (a rhombus in a thin ring, ANTI_RGB pale gold: check `colours.cjs`) wants to stand at
   your mirror point through its centre C: **intent** I = C − ANTI_K × (P − C), P the core, ANTI_K 1.5 (start). It moves
   to I at ANTI_SPEED 150 px/s through open cells only (it never passes rock: it slides along it). A faint ghost of the

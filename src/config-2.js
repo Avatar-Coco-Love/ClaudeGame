@@ -123,6 +123,10 @@ export const DENSE_MARK = { inset: 6, arm: 8, width: 2, alpha: 0.5 };
 // every ANTI_BORE_S (rock / dense / woven, no yield; never past ANTI_R cells Chebyshev of C). The core past ANTI_R + 2 cells:
 // it walks back to C, shut; away > 2 × BOSS_WAKE_R for ANTI_RESET_S: at rest, whole. Drift form: a touch shoves (HURT_KNOCKBACK) +
 // ANTI_HEAT, once per ANTI_TOUCH_CD_S, never damage. ANTI_RGB pale gold. Loot once (the Crucible's).
-export const ANTI_K = 1.5, ANTI_SPEED = 150, ANTI_BODY_R = 12, ANTI_PIN = 0.75, ANTI_HP = 150, ANTI_BORE_S = 1.2, ANTI_R = 7;
+// Q-079 / D-437 (Audit 359): at each rise its rim re-forms: open cells further than ANTI_ROOM cells (Euclidean, cell centre)
+// from C and within ANTI_R (Chebyshev) turn to rock, a doorway ANTI_DOOR cells either side of the bearing to the core kept
+// (and any cell a body or a placed thing holds). ANTI_K 2: every spot in the round room mirrors into the rim, a pin ~5 cells off.
+export const ANTI_ROOM = 3.5, ANTI_DOOR = 1.2;
+export const ANTI_K = 2, ANTI_SPEED = 150, ANTI_BODY_R = 12, ANTI_PIN = 0.75, ANTI_HP = 150, ANTI_BORE_S = 1.2, ANTI_R = 7;
 export const ANTI_RISE_S = 2, ANTI_RESET_S = 20, ANTI_HEAT = 0.15, ANTI_TOUCH_CD_S = 1.5, ANTI_RGB = '255, 226, 150';
 export const ANTI_LOOT = { shard: 80, prism: 20, calx: 24 };

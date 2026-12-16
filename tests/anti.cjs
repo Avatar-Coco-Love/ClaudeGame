@@ -19,13 +19,13 @@ async function nodeChecks(check) {
   const { FREE } = await import('../src/grow.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { CELL, T, BOSS_WAKE_R, GYRE_RING, KILN_RING } = await import('../src/config.js');
-  const { ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT } = await import('../src/config-2.js');
+  const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT } = await import('../src/config-2.js');
   const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const down = (g, rings) => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: rings.includes(B.ring) })), false); g.triad = makeTriad(g); g.anti = makeAnti(g); return g.anti; };
   const at = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.player.vx = g.player.vy = 0; };
   const run = (g, s, dt = 1 / 60, each) => { for (let t = 0; t < s - 1e-9; t += dt) { if (each) each(); updateAnti(g, dt); } };
-  /** A live Antipode in the Gyre's open lair (the Gyre down, the Crucible standing), the core `dx` cells west of C. */
-  const live = (seed = 4242, mode = 'drift', dx = 2) => { const g = make(seed, mode), a = down(g, [GYRE_RING]); at(g, a.cx - dx, a.cy); run(g, ANTI_RISE_S + 0.05); return { g, a }; };
+  /** A live Antipode in the Gyre's open lair (the Gyre down, the Crucible standing), the core `dx` cells west of C (so its rim's doorway is west, D-437). */
+  const live = (seed = 4242, mode = 'drift', dx = 1) => { const g = make(seed, mode), a = down(g, [GYRE_RING]); at(g, a.cx - dx, a.cy); run(g, ANTI_RISE_S + 0.05); return { g, a }; };
   const cellOff = (a, v, c) => v / CELL - c - 0.5;
 
   { // where and when
@@ -47,7 +47,38 @@ async function nodeChecks(check) {
       const px = g.player.x, py = g.player.y, wx = cx - ANTI_K * (px - cx), wy = cy - ANTI_K * (py - cy), I = antiIntent(a, px, py);
       if (Math.abs(a.ix - wx) > 1e-6 || Math.abs(a.iy - wy) > 1e-6 || Math.abs(I.x - wx) > 1e-6 || Math.abs(I.y - wy) > 1e-6) bad.push([dx, dy, a.ix, wx]);
     }
-    check('S-107a Antipode rule: its intent is the core\'s mirror through the lair centre, × 1.5 (4 core spots)', bad.length === 0, JSON.stringify(bad));
+    check('S-107a Antipode rule: its intent is the core\'s mirror through the lair centre, × ANTI_K 2 (4 core spots; D-437)', bad.length === 0, JSON.stringify(bad));
+  }
+  { // D-437 (Q-079) the rim: at each rise, open cells past ANTI_ROOM of C (within ANTI_R) turn to rock, the doorway toward the core and
+    // body cells kept, nothing else touched; never saved. Reach: a core 2 cells out on every bearing but the door's pins it ≤ 5.6 cells
+    // away (the mid build's beam, Build 358's probe) within 1.5 s, on 8 seeds (before: 6 / 8 seeds never pinned).
+    const bad = [], far = []; let rims = 0, pins = 0, tries = 0;
+    for (let k = 1; k <= 8; k++) {
+      const g = make(k * 104729), a = down(g, [GYRE_RING]), w = g.world, cx = (a.cx + 0.5) * CELL, cy = (a.cy + 0.5) * CELL;
+      const before = []; for (let j = -ANTI_R - 1; j <= ANTI_R + 1; j++) for (let i = -ANTI_R - 1; i <= ANTI_R + 1; i++) before.push(w.get(a.cx + i, a.cy + j));
+      at(g, a.cx - 2, a.cy); run(g, ANTI_RISE_S + 0.05); rims += a.rim > 0 ? 1 : 0;
+      let n = 0;
+      for (let j = -ANTI_R - 1; j <= ANTI_R + 1; j++) for (let i = -ANTI_R - 1; i <= ANTI_R + 1; i++) {
+        const was = before[n++], now = w.get(a.cx + i, a.cy + j), ring = Math.max(Math.abs(i), Math.abs(j)), door = i < 0 && Math.abs(j) <= ANTI_DOOR;
+        const want = was !== T.EMPTY ? was : ring > ANTI_R || Math.hypot(i, j) <= ANTI_ROOM || door ? T.EMPTY : T.ROCK;
+        if (now !== want) bad.push(`${k}: (${i},${j}) ${was}→${now}`);
+      }
+      if (collides(w, g.player.x, g.player.y, g.player.r)) bad.push(`${k}: core in rock`);
+      if (k === 1) { const back = make(k * 104729, 'drift', JSON.parse(JSON.stringify(g.toSave()))); if (back.world.get(a.cx + 4, a.cy) !== T.EMPTY) bad.push('rim saved'); }
+      for (let b = 0; b < 8; b++) {
+        const ang = b * Math.PI / 4; if (Math.cos(ang) > 0.5) continue; // its mirror lies in the doorway (west)
+        tries++; g.player.x = cx + Math.cos(ang) * 2 * CELL; g.player.y = cy + Math.sin(ang) * 2 * CELL;
+        let pinned = false, d = 99; run(g, 1.5, 1 / 60, () => { if (a.pinned && !pinned) { pinned = true; d = Math.hypot(a.x - g.player.x, a.y - g.player.y) / CELL; } });
+        if (pinned && d <= 5.6) pins++; else far.push(`${k}/${b}: ${pinned ? d.toFixed(2) : 'free'}`);
+      }
+      if (k === 1) { // a re-rise after the reset re-forms the rim; the tunnel the core came in by is the new doorway
+        at(g, a.cx + 2 * BOSS_WAKE_R + 3, a.cy); run(g, ANTI_RESET_S + 0.5); w.destroy(a.cx - 5, a.cy + 4); for (let j = 4; j <= 7; j++) w.destroy(a.cx, a.cy + j); const st = a.state; // a tunnel dug in from the south
+        at(g, a.cx, a.cy + 2); run(g, ANTI_RISE_S + 0.05);
+        if (st !== 'rest' || w.get(a.cx - 5, a.cy + 4) !== T.ROCK || w.get(a.cx, a.cy + 5) !== T.EMPTY) bad.push(`re-rise: ${st} ${w.get(a.cx - 5, a.cy + 4)} ${w.get(a.cx, a.cy + 5)}`);
+      }
+    }
+    check('D-437 Antipode rim: each rise turns open cells past 3.5 cells of C (within ANTI_R) to rock, doorway toward the core kept, nothing else changed, never saved, re-formed on a re-rise; a core 2 cells out pins it ≤ 5.6 cells away on every bearing but the door\'s (8 seeds)',
+      bad.length === 0 && rims === 8 && pins === tries, bad.slice(0, 4).join('; ') + ` rims ${rims} pins ${pins}/${tries} ` + far.slice(0, 4).join(' '));
   }
   { // its walk: 1200 frames on 8 seeds, tunnels dug from the lair, the core moving; never in a solid cell; pinned only when I is solid and far
     const bad = []; let pins = 0, bores = 0, moved = 0;
@@ -68,11 +99,11 @@ async function nodeChecks(check) {
       bad.length === 0 && pins > 0 && bores > 0 && moved >= 6, bad.slice(0, 3).join('; ') + ` pins ${pins} bores ${bores} moved ${moved}`);
   }
   { // the shell: shut takes 0 (direct + beam hp), pinned it lands; a beam target either way
-    const { g, a } = live(4242, 'drift', 2), w = g.world; run(g, 1);
+    const { g, a } = live(4242, 'drift', 1), w = g.world; run(g, 1);
     const shut = !a.pinned && !a.open && antiHit(g, 10) === 0 && a.held === ANTI_HP;
     a.hp -= 5; run(g, 1 / 60); const shutBeam = a.hp === ANTI_HP && a.held === ANTI_HP, inFoes = beamFoes(g).includes(a) && antiFoes(g).includes(a);
-    for (let j = -1; j <= 1; j++) for (let i = 5; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK; // nothing to bore: it stays pinned
-    at(g, a.cx - 4, a.cy); run(g, 1);
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK; // nothing to bore: it stays pinned
+    at(g, a.cx - 3, a.cy); run(g, 1);
     const pinned = a.pinned && a.open && a.bores === 0, hit = antiHit(g, 10), after = a.held;
     a.hp -= 5; run(g, 1 / 60); const beamHit = a.held === ANTI_HP - 15 && a.hp === a.held;
     run(g, 5); const still = a.pinned && a.bores === 0;
@@ -81,8 +112,8 @@ async function nodeChecks(check) {
   }
   { // the bore: one cell per 1.2 s toward I; rock / dense / woven, no yield; never past ANTI_R; never ore / a site / bedrock
     const bore = (dx, types) => {
-      const { g, a } = live(4242, 'drift', 2), w = g.world; run(g, 0.5);
-      types.forEach((t, n) => { w.cells[a.cy * w.w + a.cx + 5 + n] = t; });
+      const { g, a } = live(4242, 'drift', 1), w = g.world; run(g, 0.5);
+      types.forEach((t, n) => { w.cells[a.cy * w.w + a.cx + 4 + n] = t; });
       const p0 = g.pickups.length; at(g, a.cx - dx, a.cy);
       let f = 0, pinAt = -1; const times = [], cells = [];
       for (; f < 60 * 12; f++) {
@@ -90,18 +121,18 @@ async function nodeChecks(check) {
         if (a.pinned && pinAt < 0) pinAt = f;
         if (a.bores > b0) { times.push(f); for (let i = 4; i <= 10; i++) if (w.get(a.cx + i, a.cy) === T.EMPTY && !cells.includes(i)) cells.push(i); }
       }
-      return { first: pinAt >= 0 && times.length ? (times[0] - pinAt + 1) / 60 : -1, bores: a.bores, cells, yield: g.pickups.length - p0, pinned: a.pinned, row: [5, 6, 7, 8, 9].map(i => w.get(a.cx + i, a.cy)).join('') };
+      return { first: pinAt >= 0 && times.length ? (times[0] - pinAt + 1) / 60 : -1, bores: a.bores, cells, yield: g.pickups.length - p0, pinned: a.pinned, row: [4, 5, 6, 7, 8].map(i => w.get(a.cx + i, a.cy)).join('') };
     };
-    const r = bore(4, [T.DENSE, T.WOVEN]), far = bore(6, [T.ROCK, T.ROCK, T.ROCK, T.ROCK]);
-    const stops = [T.CRYSTAL, T.BEDROCK, T.VAULT].map(t => bore(4, [t]));
+    const r = bore(2.5, [T.DENSE, T.WOVEN]), far = bore(4, [T.ROCK, T.ROCK, T.ROCK, T.ROCK, T.ROCK]);
+    const stops = [T.CRYSTAL, T.BEDROCK, T.VAULT].map(t => bore(3, [t]));
     check('S-107a Antipode bore: pinned, it opens the cell toward I after 1.2 s (dense, woven: no yield) until it stands at I; never a cell past 7 of C (it stays pinned, open, at the edge); ore, bedrock and a site never',
-      Math.abs(r.first - ANTI_BORE_S) <= 1 / 60 + 1e-9 && r.bores === 2 && r.yield === 0 && !r.pinned && far.bores === ANTI_R - 4 && far.row.slice(0, 3) === '000' && far.row[3] === String(T.ROCK) && far.pinned
+      Math.abs(r.first - ANTI_BORE_S) <= 1 / 60 + 1e-9 && r.bores === 2 && r.yield === 0 && !r.pinned && far.bores === ANTI_R - 3 && far.row.slice(0, 4) === '0000' && far.row[4] === String(T.ROCK) && far.pinned
         && stops.every(s => s.bores === 0 && s.pinned), JSON.stringify({ r, far, stops: stops.map(s => [s.bores, s.pinned, s.row]) }));
   }
   { // leash + reset
     const { g, a } = live(4242, 'drift', 2), w = g.world;
-    for (let j = -1; j <= 1; j++) for (let i = 5; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
-    at(g, a.cx - 4, a.cy); run(g, 1); antiHit(g, 30);
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
+    at(g, a.cx - 3, a.cy); run(g, 1); antiHit(g, 30);
     at(g, a.cx - (ANTI_R + 3), a.cy); run(g, 2); const homeD = Math.hypot(a.x - (a.cx + 0.5) * CELL, a.y - (a.cy + 0.5) * CELL) / CELL, shutHome = a.home && !a.open && antiHit(g, 5) === 0;
     at(g, a.cx + 2 * BOSS_WAKE_R + 3, a.cy); run(g, ANTI_RESET_S - 1); const mid = a.held, midState = a.state; run(g, 1.1, 1 / 60, () => { g.bossAwake = false; }); const whole = a.held, awake = g.bossAwake;
     check('S-107a Antipode leash: the core past ANTI_R + 2 cells sends it to the lair centre, shut; away > 2 × BOSS_WAKE_R for 20 s puts it back at rest, whole (not before; bossAwake off)',
@@ -115,15 +146,15 @@ async function nodeChecks(check) {
     };
     const d = touch('drift'), s = touch('surge');
     const { g, a } = live(4242, 'drift', 2), w = g.world;
-    for (let j = -1; j <= 1; j++) for (let i = 5; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
-    at(g, a.cx - 4, a.cy); run(g, 1); antiHit(g, 20); g.mode = 'surge'; run(g, 1); const kept = a.state === 'live' && a.held === ANTI_HP - 20 && a.pinned;
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
+    at(g, a.cx - 3, a.cy); run(g, 1); antiHit(g, 20); g.mode = 'surge'; run(g, 1); const kept = a.state === 'live' && a.held === ANTI_HP - 20 && a.pinned;
     check('S-107a Antipode touch: the core touching it is shoved and heated 0.15, once per cooldown, no damage (Drift and, until S-107b, Surge); a mode switch keeps the fight',
       [d, s].every(r => r.v > 100 && Math.abs(r.h - ANTI_HEAT) < 1e-9 && r.shoves === 1 && r.lost === 0) && kept, JSON.stringify({ d, s, kept }));
   }
   { // undone: loot once, toast; the Triad on Gyre + Crucible down with the Antipode alive; save
     const { g, a } = live(31337, 'drift', 2), w = g.world;
-    for (let j = -1; j <= 1; j++) for (let i = 5; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
-    at(g, a.cx - 4, a.cy); run(g, 1); g.events.length = 0;
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
+    at(g, a.cx - 3, a.cy); run(g, 1); g.events.length = 0;
     const n0 = g.pickups.length; antiHit(g, ANTI_HP + 5); const n1 = g.pickups.length; antiHit(g, 50); run(g, 1); const n2 = g.pickups.length;
     const want = Object.values(ANTI_LOOT).reduce((x, y) => x + y, 0), toast = g.events.includes('anti') && /undone/.test(a.toast);
     const s = g.toSave(), back = make(31337, 'drift', JSON.parse(JSON.stringify(s)));
@@ -151,9 +182,9 @@ async function browserChecks(browser, url, check, errors, shot) {
     g.god = true; g.burrow.off = true; g.swarm.off = true; g.hunters.length = 0; g.hunt.off = true;
     stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: B.ring === 3 })), false); g.anti = makeAnti(g);
     const a = g.anti;
-    for (let j = -1; j <= 1; j++) for (let i = 5; i <= 7; i++) { w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK; w.markDirty(a.cx + i, a.cy + j); } // it stays pinned east
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 8; i++) { w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK; w.markDirty(a.cx + i, a.cy + j); } // it stays pinned east
     w.breaks++; w.reveal((a.cx + 0.5) * 32, (a.cy + 0.5) * 32, 10 * 32);
-    g.player.x = (a.cx - 3.5) * 32; g.player.y = (a.cy + 0.5) * 32; g.player.vx = g.player.vy = 0;
+    g.player.x = (a.cx - 2.5) * 32; g.player.y = (a.cy + 0.5) * 32; g.player.vx = g.player.vy = 0;
   });
   await pg.waitForTimeout(3500);
   const a = await pg.evaluate(() => { const g = window.__lumen.game, t = g.anti; return { state: t.state, pinned: t.pinned, drawn: window.__lumen.renderer.antiDrawn, awake: g.bossAwake }; });

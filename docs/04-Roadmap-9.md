@@ -20,3 +20,6 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 354** (sweep in-session, D-232: S-106b1 `paintDenseMarks` + `densemark.cjs`, S-106a `textsweep.cjs` + coarse
   CSS, S-105d2 `hallVerdict` in `hallrun.mjs`). B-168 fixed (D-431). No debt carried twice (audits 344 / 349: none open).
   Open: none new. Watch: audit 349's gate-tool and audit 344's seep watches stand.
+- **Audit 359** (sweep in-session, D-232: S-107a `anti.js` + `anti.cjs`, S-106b2 `oreping.js`). Q-079 fixed (D-437: the
+  rim). No bug. No debt carried twice (audits 349 / 354: none open). Open: none new. Watch: a pin 2 cells out lasts one
+  bore (1.2 s), S-107d's tuning; audit 349's gate-tool and 344's seep watches stand.
