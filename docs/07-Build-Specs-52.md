@@ -82,3 +82,5 @@ them answers where *you* stand. The fourth boss is about your position.
 - A second phase that changes the mirror (axis instead of point): the bore already changes the room every pin.
 - Its own new lair stamp: would need a skip list and strand players who explored the Shoal (D-023).
 - Damage on contact in Surge: the return beam is the one hurt, so standing still is never the answer.
+
+Design 362 refines c2 and d (and the pin rule, D-440) in `07-Build-Specs-53.md`.

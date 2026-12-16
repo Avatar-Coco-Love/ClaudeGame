@@ -26,3 +26,12 @@ alternatives). D-438 on.
   side, so the rim times out with the game, not the frame rate). The rise: a ring closing in over ANTI_RISE_S.
 - Rejected: an open shell drawn only brighter (fails colour-blind reads, D-429); the banner on distance to C (the body
   roams 7 cells, so the bar would stay up while it is out of sight); the whole of c in one PR (six files + audio checks).
+
+## D-440 — the Antipode's pin: ANTI_PIN 0.75 → 0.4 (in S-107c2); one bore per pin kept (Design 362)
+- Measured (probe, 8 seeds, top build): a mirror point less than 0.75 cell inside rock left it stopped, shut and not
+  boring, its ghost half in the wall, for good: a "mirror is rock" bot stalled after 9 pins. At 0.4 (just over the body
+  radius, 0.375 cell) any I in rock with the body stopped pins; the same bot downs it in 46.7 s, never stuck.
+- Every pin lasts one bore (1.2 s), ~24–29 pins per down in ~47–50 s: kept (the dance is the fight); d may lengthen it
+  with ANTI_BORE_S only if the gate's walk between pins is slow on phones. c2 / d refined in `07-…-53`.
+- Rejected: drawing no ghost in the stalemate (hides the rule: its spot *is* rock, yet it is shut); boring while short
+  of ANTI_PIN (frees it at once, a pin the player never sees); ANTI_PIN 0 (a body sliding along a face flickers pinned).
