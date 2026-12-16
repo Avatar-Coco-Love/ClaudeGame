@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -163,6 +163,9 @@ async function browserChecks(browser, url, check, errors) {
   const tri = ['triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()'].map(k => shots[k]); // S-103c2: tether snap, re-knit, rise tell, the break
   check('S-103c2 Triad sounds: snap (noise ≤ 0.15 s loud), re-knit, rise tell, break all under the boss sting\'s peak, audible, < 1 % energy > 2 kHz; snap loud ≤ 0.15 s, knit ≤ 0.4 s, rise ≤ 1.8 s, break ≤ 0.9 s',
     bs && tri.every(v => v && v.peakDb > -60 && v.peakDb <= bs.peakDb && v.above2k < 1) && tri[0].loudS <= 0.15 && tri[1].loudS <= 0.4 && tri[2].loudS <= 1.8 && tri[3].loudS <= 0.9, JSON.stringify({ tri, bs }));
+  const ant = ['antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'].map(k => shots[k]); // S-107c2: rise, the shell opening, a bore, the undoing
+  check('S-107c2 Antipode sounds: rise, open, bore, undone all under the boss sting\'s peak, audible, < 1 % energy > 2 kHz; rise loud ≤ 1.8 s, open ≤ 0.4 s, bore ≤ 0.1 s, undone ≤ 0.9 s',
+    bs && ant.every(v => v && v.peakDb > -60 && v.peakDb <= bs.peakDb && v.above2k < 1) && ant[0].loudS <= 1.8 && ant[1].loudS <= 0.4 && ant[2].loudS <= 0.1 && ant[3].loudS <= 0.9, JSON.stringify({ ant, bs }));
   check('Anomaly take + end tones: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-37)',
     an.every(v => v.peakDb <= -24 && v.above2k < 1 && v.loudS <= 0.5), JSON.stringify(an));
   // S-53b: the Burrower rumble (held while one is within 4 cells), alone on the music bus at the default Music 50: on at

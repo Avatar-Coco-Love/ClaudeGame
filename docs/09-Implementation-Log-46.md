@@ -20,3 +20,14 @@ Continues `09-Implementation-Log-45.md` (part 45 at 7.4 KB after session 360). N
   ghost half in the wall; a "mirror is rock" bot stalls for good after 9 pins. ANTI_PIN 0.4 or 0.35: down in 46.7 s.
 - Looked (`ANTIVIEW_SHOT`, 390 × 844, pinned): banner clear under the bank card, plates read, ghost in the bedrock faint
   but visible; no minimap mark yet (c2). Specs: S-107c2 / d refined in `07-Build-Specs-53.md`. Next: Build 363 c2.
+
+## Build 363 — S-107c2: the pin fix, the Antipode's sounds, map mark, Guide row, ending n / 4 (v1.29.304)
+- ANTI_PIN 0.75 → 0.4 (D-440, B-169 fixed); new `anti.cjs` check pins a mirror 0.2 / 0.3 cell inside the rim's face
+  within 1.5 s: 0 / 16 before, 16 / 16 after. The spec's 0.5 cell passes on the old code too (gap 0.88), so not used (D-441).
+- Sounds (`audio.js`): antiRise / antiOpen (throttled 0.5 s, on each new pin) / antiBore / antiUndone; offline peaks
+  -35 / -38.5 / -39 / -32.6 dBFS, all under the sting's -31.4, < 0.2 % above 2 kHz.
+- Map: `antiMark` / `drawAntiMark` (`antiview.js`, drawn by `hud.js` for minimap + map); legend row "Antipode". It made
+  the landscape legend overflow at Large (568 × 320) → tighter columns (D-441). Viewed: the 390 × 844 minimap mark (small,
+  gold, clear of the core's arrow) and the 568 × 320 Large legend (both columns inside the map's height).
+- Guide: "The Antipode" row after the Triad's; ending counts 4 bosses (`ending.cjs`, `triadview.cjs`, `bossmarks.cjs`
+  updated from 3). Changelog v1.25.276–279 archived word for word (05 near the cap). Next: Audit 364, then Build 365 S-107d gate.

@@ -70,7 +70,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #bigmap { background: #03040c; border: 1px solid var(--line); border-radius: 12px; image-rendering: pixelated; }
 .maplegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 5px; color: var(--dim); font-size: calc(12px * var(--ts)); line-height: 1.4; }
 .maplegend:empty { display: none; }
-.maplegend.col { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.maplegend.col { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 2px 5px; line-height: 1.2; } /* D-441: landscape columns tighter, so 25+ kinds fit two columns at Large */
 .maplegend .lg-head { flex-basis: 100%; text-align: center; color: var(--ink); font-weight: 600; } .maplegend.col .lg-head { text-align: left; } /* S-100b: "Leaning: Knotted" */
 .lean-line { padding: 4px 0 10px; font-size: calc(13px * var(--ts)); color: var(--gold); text-align: center; } /* S-100b: the Nexus tab's top line */
 .maplegend .lg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
@@ -247,8 +247,8 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
 #guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
 .guide-card { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); }
-.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad { font-size: calc(13px * var(--ts)); color: var(--dim); }
-.guide-card small { display: block; } .g-mode b, .g-tut b, .g-ore b, .g-chord b, .g-seep b, .g-bolide b, .g-temper b, .g-knot b, .g-seam b, .g-triad b { color: var(--ink); margin-right: 4px; } .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad { margin: 4px 0; }
+.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad, .g-anti { font-size: calc(13px * var(--ts)); color: var(--dim); }
+.guide-card small { display: block; } .g-mode b, .g-tut b, .g-ore b, .g-chord b, .g-seep b, .g-bolide b, .g-temper b, .g-knot b, .g-seam b, .g-triad b, .g-anti b { color: var(--ink); margin-right: 4px; } .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad, .g-anti { margin: 4px 0; }
 .g-glyph { flex: none; width: 32px; text-align: center; font-size: calc(20px * var(--ts)); color: var(--cyan); }
 .g-ore .g-glyph, .g-chord .g-glyph { display: inline-block; width: 24px; font-size: calc(16px * var(--ts)); }
 .guide-card.locked .g-glyph, .guide-card.locked b { opacity: .35; }

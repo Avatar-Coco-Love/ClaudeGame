@@ -3,7 +3,7 @@
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
 import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE } from './config-2.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB } from './config-2.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -86,7 +86,9 @@ export function renderGuide(body, state, keyFor, touch) {
   ores.append(ch, sp, bo, te, kn, se);
   const tr = el('p', 'g-triad'), tg2 = el('span', 'g-glyph', '△'); tg2.style.color = TRIAD_HUE; // S-103c2: the Bosses card
   tr.append(tg2, el('b', null, 'The Triad'), ' — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.');
-  const bosses = el('div', 'guide-ores guide-bosses'); bosses.append(tr);
+  const an = el('p', 'g-anti'), ag = el('span', 'g-glyph', '◇'); ag.style.color = `rgb(${ANTI_RGB})`; // S-107c2: after the Triad
+  an.append(ag, el('b', null, 'The Antipode'), ' — rises where the Gyre fell. It stands opposite you; it opens only when rock stops it reaching that spot.');
+  const bosses = el('div', 'guide-ores guide-bosses'); bosses.append(tr, an);
   const ln = el('div', 'guide-list'); ln.append(card(LEAN_CARD, state, keyFor, touch), card(HALL_CARD, state, keyFor, touch)); // S-100b / S-105d1: dim until cycle 1
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';

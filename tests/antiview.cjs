@@ -2,7 +2,7 @@
 // per state (rise: the closing ring; free: shut, filled, no plates; pinned: two parted plates + the ghost pulsing); a real bore leaves a rim on that cell, gone after ANTI_MARK_S; off screen nothing is drawn; the banner names the
 // Antipode from its rise (not at rest), one bar by hp that falls only with an open hit, gone past BOSS_WAKE_R and once
 // undone, the same in Drift and Surge. Browser (390 × 844 phone): free, pinned and the Surge return beam drawn, the banner
-// "The Antipode" shown. Fails on v1.29.301 (no antiview.js). Usage: node tests/antiview.cjs [--browser]
+// "The Antipode" shown; S-107c2: the map mark (rise → undone) and the legend's "Antipode" row while it lives. Fails on v1.29.301 (no antiview.js). Usage: node tests/antiview.cjs [--browser]
 // (ANTIVIEW_SHOT=prefix writes prefix-free/-pinned/-beam.png)
 const J = JSON.stringify, quiet = new Proxy({}, { get: () => () => {} });
 
@@ -11,7 +11,7 @@ async function nodeChecks(check) {
   const { stampBosses } = await import('../src/boss.js');
   const { makeTriad } = await import('../src/triad.js');
   const { makeAnti, updateAnti, antiHit } = await import('../src/anti.js');
-  const { drawAnti } = await import('../src/antiview.js');
+  const { drawAnti, drawAntiMark } = await import('../src/antiview.js');
   const { bossRead } = await import('../src/bossbar.js');
   const { CELL, GYRE_RING, BOSS_WAKE_R } = await import('../src/config.js');
   const { ANTI_RISE_S, ANTI_MARK_S, ANTI_HP, ANTI_R } = await import('../src/config-2.js');
@@ -53,6 +53,15 @@ async function nodeChecks(check) {
     check('S-107c1 boss read: the Antipode engaged from its rise (not at rest), one bar by hp that a shut hit leaves whole and an open hit lowers, gone past BOSS_WAKE_R and once undone; the same in Drift and Surge',
       ok(res.drift) && ok(res.surge), J(res));
   }
+  { // S-107c2 the map mark: none at rest, one 'anti' at its body from the rise on (minimap + map share drawMinimap), none once undone
+    const g = fresh(4242), a = g.anti, m = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; } });
+    const marks = () => { const l = []; drawAntiMark(m, g, 1, (k, x, y) => l.push([k, x, y])); return l; };
+    const rest = marks().length; at(g, a.cx - 1, a.cy); run(g, 0.5); const rise = marks();
+    run(g, ANTI_RISE_S); const live = marks(), on = live.length === 1 && live[0][0] === 'anti' && live[0][1] === a.x && live[0][2] === a.y;
+    a.held = 0; a.open = true; antiHit(g, 1); const gone = marks().length;
+    check('S-107c2 Antipode map mark: none at rest; one ("anti", at its body) from the rise and while live; none once undone',
+      rest === 0 && rise.length === 1 && on && a.down && gone === 0, J({ rest, rise, live, gone, down: a.down }));
+  }
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
@@ -88,6 +97,13 @@ async function browserChecks(browser, url, check, errors, shot) {
   const beam = await pg.evaluate(() => { const g = window.__lumen.game, d = window.__lumen.renderer.antiDrawn; return { mode: g.mode, ret: d && d.ret, live: !!(g.anti.ret && g.anti.ret.live) }; });
   if (shot) await pg.screenshot({ path: shot + '-beam.png' });
   await pg.mouse.up();
+  const legend = () => pg.evaluate(() => { const L = window.__lumen; L.mapView.close(); L.mapView.show(); const r = [L.mapView.kinds.has('anti') ? 1 : 0, ...[...document.querySelectorAll('.maplegend .lg[data-kind="anti"]')].map(e => e.textContent)]; L.mapView.close(); return r; });
+  const row = await legend();
+  if (shot) { await pg.waitForTimeout(200); await pg.screenshot({ path: shot + '-minimap.png' }); }
+  await pg.evaluate(() => { const g = window.__lumen.game, a = g.anti; a.open = true; a.held = 1; g.anti.hp = 0; });
+  await pg.waitForTimeout(300);
+  const gone = await legend(), down = await pg.evaluate(() => window.__lumen.game.antiDown);
+  check('S-107c2 Antipode legend: the open map\'s legend reads "Antipode" while it lives; none once undone', J(row) === J([1, 'Antipode']) && down === true && J(gone) === J([0]), J({ row, gone, down }));
   check('S-107c1 Antipode reads (browser, 390 × 844): free drawn shut; pinned the plates part and the ghost pulses; the Surge return beam drawn bright; the banner reads "The Antipode"',
     free.state === 'live' && !free.pinned && free.drawn && free.drawn.plates === 0 && free.drawn.open === 0 && free.bar === 'The Antipode' &&
     pin.pinned && pin.drawn && pin.drawn.plates === 2 && pin.drawn.pulse === 1 && pin.bar === 'The Antipode' && beam.mode === 'surge' && beam.ret === 2 && beam.live, J({ free, pin, beam }));

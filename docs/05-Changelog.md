@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.304 — 2026-12-16
+- The Antipode can no longer get stuck shut with its outline just inside a wall: any spot of rock it can't reach now
+  pins it open. It has its own sounds (a low turning tone as it rises, two notes as its shell opens, a dry tick per
+  bore, a falling chord when undone), a gold rhombus on the minimap and map with an "Antipode" legend row, a Guide
+  entry under Bosses, and the ending now counts bosses "n / 4". The landscape map legend packs a little tighter.
+
 ## v1.29.303 — 2026-12-16
 - Design pass (no change on screen yet): the Antipode was played on phones in both modes. Found that it could get stuck
   shut with its outline just inside a wall; the next update makes any such spot pin it, then adds its sounds, map mark,
@@ -103,21 +109,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.25.280 — 2026-12-11
 - No change in play: a health check of the tutorial's newest parts found nothing wrong. The third boss is no longer
   drawn while it is off screen, a small saving each frame.
-
-## v1.25.279 — 2026-12-11
-- Tutorial, last lesson: opening the Core Matrix now brings the Drift / Surge switch into view on small phones and makes
-  the Surge button glow until you tap it.
-
-## v1.25.278 — 2026-12-11
-- No change in play: the tutorial was played through end to end. Next, on small phones its last lesson will bring the
-  Drift / Surge switch into view in the Core Matrix and make it glow, so it is easy to find.
-
-## v1.25.277 — 2026-12-11
-- New players are asked once: the first New World with no saved world offers "New here? A 3-minute tutorial first?"
-  Tutorial runs it; Skip (or back / Esc) starts your world as before. Either answer is remembered, and the Tutorial
-  button stays on the title for any later run.
-
-## v1.25.276 — 2026-12-11
-- The Tutorial now runs to the end: after banking your first Shards it asks you to buy an upgrade in the Core Matrix,
-  then to switch to Surge, where one Glitch comes down a fresh tunnel for you to beam. A small card then closes it:
-  Drift or Surge, one world, the same rewards. New World starts a real world (asking first if you have one), Title goes back.

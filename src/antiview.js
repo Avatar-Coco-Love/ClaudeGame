@@ -58,3 +58,18 @@ export function drawAnti(r, ctx, left = -Infinity, top = -Infinity, vw = Infinit
   }
   ctx.restore();
 }
+
+/** S-107c2 the map glyph: a small gold rhombus in a thin ring (legend and map). */
+export function antiMark(m, x, y) {
+  m.fillStyle = m.strokeStyle = `rgb(${ANTI_RGB})`; m.lineWidth = 1;
+  rhombus(m, x, y, 3); m.fill();
+  m.beginPath(); m.arc(x, y, 4.6, 0, TAU); m.stroke();
+}
+
+/** On the minimap and the map: the Antipode at its body while risen (rise or live) and not down; noted 'anti' for the legend. */
+export function drawAntiMark(m, g, sc, note) {
+  const a = g.anti;
+  if (!a || a.down || a.state === 'rest') return;
+  antiMark(m, a.x * sc, a.y * sc);
+  if (note) note('anti', a.x, a.y);
+}
