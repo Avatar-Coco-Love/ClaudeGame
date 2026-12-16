@@ -1,11 +1,11 @@
 // S-103c1 (D-396, D-400): every boss reads as a boss. `bossRead` is the one rule for "engaged" (the banner and the boss
 // music both follow it, the same in Drift and Surge): a live Crucible / Gyre within BOSS_WAKE_R cells of the core, or the
-// risen Triad within TRIAD_ENGAGE_R cells of its Heart. Health is one bar: the Crucible / Gyre's standing plates + core
+// risen Triad within TRIAD_ENGAGE_R cells of its Heart, or the risen Antipode within BOSS_WAKE_R of its body (S-107c1). Health is one bar: the Crucible / Gyre's standing plates + core
 // (by hp), the Triad's standing Nodes + Heart (by hp; a re-knit Node fills it back). The banner (#boss-bar) sits at the
 // top centre where it is clear of every HUD box (`place`: the first band from the top with room), so the phone layouts
 // (portrait: under the bank card, left of the action column) need no CSS of their own; tests/hudzone.cjs checks it.
-import { CELL, T, BOSS_WAKE_R, BOSS_RGB, BOSS_CORE_HP, BOSS_PLATE_HP } from './config.js';
-import { TRIAD_ENGAGE_R, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_RGB } from './config-2.js';
+import { CELL, T, BOSS_WAKE_R, GYRE_RING, BOSS_RGB, BOSS_CORE_HP, BOSS_PLATE_HP } from './config.js';
+import { TRIAD_ENGAGE_R, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_RGB, ANTI_HP, ANTI_RGB } from './config-2.js';
 import { PLATES } from './boss.js';
 
 /** The engaged boss: { name, frac (0…1 health left), rgb, ring } or null. `game.bossPin` (tests: hudzone) stands in for one. */
@@ -17,6 +17,8 @@ export function bossRead(game) {
     const hp = t.nodes.reduce((s, n) => s + (n.alive ? n.held : 0), 0) + t.heart.held;
     return { name: 'The Triad', frac: hp / (3 * TRIAD_NODE_HP + TRIAD_HEART_HP), rgb: TRIAD_RGB, ring: t.ring };
   }
+  const a = game.anti; // S-107c1: the risen Antipode within BOSS_WAKE_R of its body, one bar by hp (`held`: a shut hit never shows)
+  if (a && !a.down && (a.state === 'rise' || a.state === 'live') && d(a.x, a.y) <= BOSS_WAKE_R * CELL) return { name: 'The Antipode', frac: a.held / ANTI_HP, rgb: ANTI_RGB, ring: GYRE_RING };
   let best = null, bd = BOSS_WAKE_R * CELL;
   for (const B of game.bosses ? game.bosses.list : []) {
     const dist = d((B.x + 0.5) * CELL, (B.y + 0.5) * CELL);

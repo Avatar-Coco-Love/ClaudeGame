@@ -16,3 +16,13 @@ alternatives). D-438 on.
 - Rejected: a drain every frame ignoring the grace (a hit sound and shake per frame; stacks with other hurts); mirroring
   every Wide ray (three return lines for one beam: hard to read, triples the hurt); a lagged Pulse shot (the charge is
   already the tell).
+
+## D-439 — S-107c split c1 (banner + look) / c2 (sounds, map, Guide, ending); the look's rules (Build 361)
+- c is six reads in six files; as with the Triad (S-103c1 / c2, D-400 / D-401) it ships in two slices, each usable:
+  c1 = the banner (`bossRead`: the risen Antipode within BOSS_WAKE_R of its body, bar = `held` / ANTI_HP, so a shut hit
+  never flickers it) + `antiview.js` (the draw moved out of `anti.js`). c2 = sounds, map + legend, Guide row, ending n / 4.
+- Open = the two halves of the rhombus parted ANTI_PART 5 px with a white seam (a shape change, not only colour: CVD);
+  pinned, the ghost pulses at 7 rad / s and swells 8 %; bored cells: `a.marks`, rim fading over ANTI_MARK_S 2 s (rules
+  side, so the rim times out with the game, not the frame rate). The rise: a ring closing in over ANTI_RISE_S.
+- Rejected: an open shell drawn only brighter (fails colour-blind reads, D-429); the banner on distance to C (the body
+  roams 7 cells, so the bar would stay up while it is out of sight); the whole of c in one PR (six files + audio checks).
