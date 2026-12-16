@@ -130,3 +130,8 @@ export const ANTI_ROOM = 3.5, ANTI_DOOR = 1.2;
 export const ANTI_K = 2, ANTI_SPEED = 150, ANTI_BODY_R = 12, ANTI_PIN = 0.75, ANTI_HP = 150, ANTI_BORE_S = 1.2, ANTI_R = 7;
 export const ANTI_RISE_S = 2, ANTI_RESET_S = 20, ANTI_HEAT = 0.15, ANTI_TOUCH_CD_S = 1.5, ANTI_RGB = '255, 226, 150';
 export const ANTI_LOOT = { shard: 80, prism: 20, calx: 24 };
+// S-107b Surge form, the mirrored beam: your held beam (not Weave) is cast back from I along the opposite direction, your reach,
+// stopped by the first solid cell (pinned, I is in rock: buried). Drawn from the first frame (the tell); live after ANTI_LAG s;
+// in Surge the core on a live line takes ANTI_BEAM_DPS per s (ticks of ANTI_BEAM_DPS × HURT_INVULN_S, the hurt grace). Pulse:
+// the line shows while charging; each burst is answered by one return shot of ANTI_SHOT_DMG. Drift: drawn, never hurts.
+export const ANTI_LAG = 0.3, ANTI_BEAM_DPS = 8, ANTI_SHOT_DMG = 4;

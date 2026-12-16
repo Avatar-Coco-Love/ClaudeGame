@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.301 — 2026-12-16
+- The Antipode fights back in Surge: hold your beam on it while it roams free and, a moment later, it fires your own
+  beam back at you from its mirror spot (its line shows the instant you fire). Pin it against rock first and its beam
+  is buried in the stone. In Drift the line is drawn but never hurts.
+
 ## v1.29.300 — 2026-12-16
 - The Antipode's lair now closes round it as it rises: a round room of rock with one doorway, the way you came in. Stand
   a couple of cells from the middle and its mirror spot falls in that rock, so it is pinned within reach of an ordinary

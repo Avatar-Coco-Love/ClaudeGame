@@ -3,8 +3,9 @@
 // mirror of the core through C; its body never enters a solid cell over 1200 frames on 8 seeds (tunnels dug, the core moving),
 // pinned only with I in a solid cell and ≥ ANTI_PIN short; a beam on it shut does 0, open lands (direct and through the
 // beam's hp); it bores one cell per 1.2 s toward I (rock / dense / woven, no yield), none past ANTI_R, never ore / a site /
-// bedrock; the leash sends it home shut, the reset heals it; a Drift touch shoves + heats, no damage (both modes until
-// S-107b); a mode switch keeps the fight; loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
+// bedrock; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
+// keeps the fight; S-107b the mirrored beam (tell from the first frame, 8 / s after 0.3 s unpinned, buried pinned, stopped by
+// rock, Drift harmless, Pulse one shot, Weave none); loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
 // upgrade + the down flag + grow.js keeps the key. Browser: drawn live (ghost while pinned); page hidden resumes.
 // Usage: node tests/anti.cjs [--browser] (ANTI_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -19,7 +20,8 @@ async function nodeChecks(check) {
   const { FREE } = await import('../src/grow.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { CELL, T, BOSS_WAKE_R, GYRE_RING, KILN_RING } = await import('../src/config.js');
-  const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT } = await import('../src/config-2.js');
+  const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } = await import('../src/config-2.js');
+  const { drawAnti } = await import('../src/anti.js');
   const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const down = (g, rings) => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: rings.includes(B.ring) })), false); g.triad = makeTriad(g); g.anti = makeAnti(g); return g.anti; };
   const at = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.player.vx = g.player.vy = 0; };
@@ -148,8 +150,48 @@ async function nodeChecks(check) {
     const { g, a } = live(4242, 'drift', 2), w = g.world;
     for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
     at(g, a.cx - 3, a.cy); run(g, 1); antiHit(g, 20); g.mode = 'surge'; run(g, 1); const kept = a.state === 'live' && a.held === ANTI_HP - 20 && a.pinned;
-    check('S-107a Antipode touch: the core touching it is shoved and heated 0.15, once per cooldown, no damage (Drift and, until S-107b, Surge); a mode switch keeps the fight',
+    check('S-107a Antipode touch: the core touching it is shoved and heated 0.15, once per cooldown, no damage (Drift and Surge); a mode switch keeps the fight',
       [d, s].every(r => r.v > 100 && Math.abs(r.h - ANTI_HEAT) < 1e-9 && r.shoves === 1 && r.lost === 0) && kept, JSON.stringify({ d, s, kept }));
+  }
+  { // S-107b the mirrored beam. `hold` aims the core's beam due east (at the Antipode, which stands east of it) for `s` seconds and
+    // returns the hp lost, the first hurt time and what was drawn on the first frame and once live; the hurt grace runs down as in play.
+    const hold = (g, a, s, mode = 'focus', after) => {
+      const p = g.player, hull0 = p.integrity, r = { game: g }; let first = -1, t = 0, tell = null, lit = null, pinned = 0;
+      g.beamMode = mode; g.beam.on = true; p.angle = 0; p.invuln = 0;
+      run(g, s, 1 / 60, () => {
+        p.invuln = Math.max(0, p.invuln - 1 / 60); t += 1 / 60;
+        if (after && t > after.at && !after.done) { after.done = true; after.fn(); }
+      });
+      return { lost: hull0 - p.integrity, pinned: a.pinned, hits: a.retHits, ret: a.ret && { live: a.ret.live, len: Math.round(Math.hypot(a.ret.x1 - a.ret.x0, a.ret.y1 - a.ret.y0)) } };
+    };
+    const firstHit = (g, a) => { const p = g.player, hull0 = p.integrity, r = { game: g }; g.beamMode = 'focus'; g.beam.on = true; p.angle = 0; p.invuln = 0;
+      let t = 0, at = -1, tell = null; const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {} });
+      run(g, 1, 1 / 60, () => { t += 1 / 60; if (t < 1.5 / 60) { updateAnti(g, 0); drawAnti(r, ctx); tell = r.antiDrawn && r.antiDrawn.ret; } if (at < 0 && p.integrity < hull0) at = t; });
+      drawAnti(r, ctx); return { at: +at.toFixed(3), tell, lit: r.antiDrawn && r.antiDrawn.ret };
+    };
+    // unpinned (core 1 cell west: I 2 cells east, open), Surge: tell on frame 1, first hurt after ANTI_LAG, then 8 / s
+    const u = live(4242, 'surge', 1); run(u.g, 1); const f = firstHit(u.g, u.a);
+    const u2 = live(4242, 'surge', 1); run(u2.g, 1); const rate = hold(u2.g, u2.a, 3 + ANTI_LAG);
+    // pinned (bedrock east), Surge: buried, never
+    const q = live(4242, 'surge', 3), qw = q.g.world;
+    for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) qw.cells[(q.a.cy + j) * qw.w + q.a.cx + i] = T.BEDROCK;
+    run(q.g, 1); const pin = hold(q.g, q.a, 3);
+    // rock between (a cell at C, after it stands at I): stopped short of the core
+    const k = live(4242, 'surge', 1); run(k.g, 1); k.g.world.cells[k.a.cy * k.g.world.w + k.a.cx] = T.BEDROCK; const wall = hold(k.g, k.a, 2);
+    // Drift: drawn, never hurts; a switch to Surge mid-hold starts the hurt (only the touch of the line changes)
+    const d = live(4242, 'drift', 1); run(d.g, 1); const sw = { at: 0.5, fn: () => { d.g.mode = 'surge'; } };
+    const drift = hold(d.g, d.a, 1.4); const both = hold(d.g, d.a, 1.2, 'focus', sw);
+    // Pulse: the line while charging (not live); one shot of ANTI_SHOT_DMG per burst. Weave: none.
+    const e = live(4242, 'surge', 1); run(e.g, 1); const ep = e.g.player, eh = ep.integrity; e.g.beamMode = 'pulse'; e.g.beam.on = false; ep.angle = 0; ep.invuln = 0;
+    e.g.beam.charge = 0.5; run(e.g, 0.5); const charging = e.a.ret && !e.a.ret.live && eh === ep.integrity;
+    e.g.beam.charge = 0; e.g.beam.flashLine = { ox: 0 }; updateAnti(e.g, 1 / 60); updateAnti(e.g, 1 / 60); const pulse = { lost: eh - ep.integrity, shots: e.a.shots };
+    const v = live(4242, 'surge', 1); run(v.g, 1); const weave = hold(v.g, v.a, 1, 'weave');
+    const want = ANTI_BEAM_DPS * 3, ok = Math.abs(rate.lost - want) <= ANTI_BEAM_DPS * 0.6;
+    check('S-107b Antipode mirrored beam: drawn from the first frame (tell), unpinned a held beam at it hurts after 0.3 s at 8 / s; pinned it is buried (never); rock between stops it; Drift draws it and never hurts, a switch to Surge mid-hold hurts; Pulse: drawn while charging, one shot per burst; Weave: none',
+      f.tell === 1 && f.lit === 2 && f.at >= ANTI_LAG && f.at <= ANTI_LAG + 0.05 && ok && !rate.pinned && pin.pinned && pin.lost === 0 && pin.ret && pin.ret.len === 0 &&
+      wall.lost === 0 && !wall.pinned && wall.ret.live && wall.ret.len < 64 && drift.lost === 0 && drift.ret.live && both.lost > 0 &&
+      charging && pulse.lost === ANTI_SHOT_DMG && pulse.shots === 1 && weave.ret === null && weave.lost === 0,
+      JSON.stringify({ f, rate, want, pin, wall, drift, both, charging, pulse, weave }));
   }
   { // undone: loot once, toast; the Triad on Gyre + Crucible down with the Antipode alive; save
     const { g, a } = live(31337, 'drift', 2), w = g.world;
@@ -196,6 +238,14 @@ async function browserChecks(browser, url, check, errors, shot) {
   const b = await pg.evaluate(() => { const t = window.__lumen.game.anti; return { state: t.state, ix: Math.round(t.ix), x: Math.round(t.x) }; });
   check('S-107a Antipode (browser): risen, pinned east and drawn (body open, its ghost at the mirror point); page hidden mid-fight resumes the fight',
     a.state === 'live' && a.pinned && !!a.drawn && a.drawn.open === 1 && a.drawn.ghost === 1 && b.state === 'live', JSON.stringify({ a, b }));
+  // S-107b: the core 1 cell west of C (I open, 2 cells east), the beam held east at it: the return line is drawn bright, back at the core
+  await pg.evaluate(() => { const g = window.__lumen.game, t = g.anti; g.player.x = (t.cx - 0.5) * 32; g.player.y = (t.cy + 0.5) * 32; g.player.vx = g.player.vy = 0; });
+  await pg.waitForTimeout(600);
+  await pg.mouse.move(1100, 400); await pg.mouse.down(); await pg.waitForTimeout(800);
+  const c = await pg.evaluate(() => { const t = window.__lumen.game.anti, d = window.__lumen.renderer.antiDrawn; return { pinned: t.pinned, ret: d && d.ret, live: !!(t.ret && t.ret.live), len: t.ret && Math.round(Math.hypot(t.ret.x1 - t.ret.x0, t.ret.y1 - t.ret.y0)) }; });
+  if (process.env.ANTI_SHOT2) await pg.screenshot({ path: process.env.ANTI_SHOT2 });
+  await pg.mouse.up();
+  check('S-107b Antipode (browser): the beam held at it unpinned draws its mirrored beam bright, back toward the core', !c.pinned && c.ret === 2 && c.live && c.len > 32, JSON.stringify(c));
   await pg.close();
 }
 

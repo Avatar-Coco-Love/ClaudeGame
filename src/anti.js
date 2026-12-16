@@ -6,14 +6,15 @@
 // every ANTI_BORE_S (rock, dense, woven; no yield; ore, sites, bedrock and anything past ANTI_R cells of C stop it), so each
 // pin lasts a few bores. Leash: the core past ANTI_R + 2 cells of C sends it home, shut; away > 2 × BOSS_WAKE_R for
 // ANTI_RESET_S puts it back at rest, whole (it rises again on the next approach; weather and rifts resume meanwhile). The body joins `beamFoes` (spitter.js) while live: the beam lowers its `hp`, `updateAnti` puts a
-// shut body's hp back (`antiHit` is the one rule). Drift form (both modes until S-107b): a touch shoves + heats, never hurts.
+// shut body's hp back (`antiHit` is the one rule). A touch shoves + heats, never hurts (both modes). S-107b Surge form: your beam
+// is mirrored back from I (`mirror`): pinned, I is in rock and the return is buried; unpinned it comes straight back.
 // Only `game.antiDown` is saved (`anti` 0 / 1, format 45): a reload puts a whole Antipode back at rest (D-158).
 // Q-079 / D-437: the Gyre's lair is open cave on most seeds, so at each rise the rim re-forms (`reform`): open cells past
 // ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
-import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, GYRE_RING, VAULT_HALF } from './config.js';
+import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, HURT_INVULN_S, GYRE_RING, VAULT_HALF, BEAM_MODES, PULSE_RANGE } from './config.js';
 import { SPIRE_HALF } from './spire.js';
 import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
-  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR } from './config-2.js';
+  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } from './config-2.js';
 import { moveBody } from './body.js';
 import { solidOnLine } from './triad.js';
 import { overheat } from './heat.js';
@@ -29,14 +30,14 @@ export function makeAnti(game) {
   if (!L) return null;
   const a = { anti: 1, cx: L.x, cy: L.y, x: 0, y: 0, r: ANTI_BODY_R, hp: ANTI_HP, held: ANTI_HP, flash: 0, alive: true, state: 'rest',
     down: !!game.antiDown, stirred: gyreDown(game), ix: 0, iy: 0, pinned: false, open: false, home: false, boreT: ANTI_BORE_S, riseT: 0,
-    awayT: 0, cd: 0, foes: [], bores: 0, shoves: 0, blocked: 0, toast: '' };
+    awayT: 0, cd: 0, foes: [], bores: 0, shoves: 0, blocked: 0, toast: '', ret: null, retT: 0, retHits: 0, shots: 0, seenFlash: null };
   rest(a);
   return a;
 }
 
 function rest(a) {
   a.state = 'rest'; a.hp = a.held = ANTI_HP; a.x = a.ix = (a.cx + 0.5) * CELL; a.y = a.iy = (a.cy + 0.5) * CELL;
-  a.pinned = a.open = a.home = false; a.boreT = ANTI_BORE_S; a.awayT = 0;
+  a.pinned = a.open = a.home = false; a.boreT = ANTI_BORE_S; a.awayT = 0; a.ret = null; a.retT = 0;
 }
 
 /** What the beam can hit of the Antipode this frame (its body while live; shut it takes 0). */
@@ -93,7 +94,30 @@ export function updateAnti(game, dt) {
   if (!a.pinned) a.boreT = ANTI_BORE_S;
   else if ((a.boreT -= dt) <= 0) { a.boreT = ANTI_BORE_S; bore(game, a); }
   touch(game, a, dt);
+  mirror(game, a, dt);
   a.foes.length = 0; a.foes.push(a);
+}
+
+/** S-107b the mirrored beam. Held (any mode but Weave; Pulse while charging) your beam is cast back from I along the opposite
+ *  direction, your reach, stopped by the first solid cell: I in rock (pinned) buries it at length 0. `a.ret` is the line drawn
+ *  ({ x0, y0, x1, y1, live }), from the first frame (the tell); after ANTI_LAG held it is live, and in Surge a core on it takes
+ *  ANTI_BEAM_DPS (ticks of DPS × HURT_INVULN_S once the hurt grace is over). Pulse: each burst gets one return shot of ANTI_SHOT_DMG. */
+function mirror(game, a, dt) {
+  const b = game.beam, p = game.player, mode = BEAM_MODES[game.beamMode] || BEAM_MODES.focus;
+  const shot = !!(mode.pulse && b.flashLine && b.flashLine !== a.seenFlash);
+  if (b.flashLine !== a.seenFlash) a.seenFlash = b.flashLine;
+  const held = mode.pulse ? b.charge > 0 : b.on && !mode.weave;
+  if (!held && !shot) { a.ret = null; a.retT = 0; return; }
+  a.retT = held ? a.retT + dt : 0;
+  const ux = -Math.cos(p.angle), uy = -Math.sin(p.angle), reach = game.beamRange() * (mode.pulse ? PULSE_RANGE : mode.range);
+  const h = game.world.raycast(a.ix, a.iy, ux, uy, reach), len = h ? Math.min(reach, h.dist) : reach;
+  const live = shot || (!mode.pulse && a.retT >= ANTI_LAG);
+  a.ret = { x0: a.ix, y0: a.iy, x1: a.ix + ux * len, y1: a.iy + uy * len, live };
+  if (!live || game.mode !== 'surge' || p.invuln > 0 || len <= 0) return;
+  const vx = p.x - a.ix, vy = p.y - a.iy, t = vx * ux + vy * uy;
+  if (t < 0 || t > len + p.r || Math.abs(vx * uy - vy * ux) > p.r + 4) return;
+  a.retHits++; if (shot) a.shots++;
+  game.hurtPlayer(shot ? ANTI_SHOT_DMG : ANTI_BEAM_DPS * HURT_INVULN_S, 0, 0);
 }
 
 const inBox = (x, y, s, half) => Math.abs(x - s.x) <= half && Math.abs(y - s.y) <= half;
@@ -133,7 +157,7 @@ function bore(game, a) {
   w.destroy(c.x, c.y); a.bores++;
 }
 
-/** Drift form: the core touching it is shoved off (HURT_KNOCKBACK) and heated by ANTI_HEAT, once per ANTI_TOUCH_CD_S; no damage. */
+/** Both forms: the core touching it is shoved off (HURT_KNOCKBACK) and heated by ANTI_HEAT, once per ANTI_TOUCH_CD_S; no damage. */
 function touch(game, a, dt) {
   const p = game.player;
   a.cd = Math.max(0, a.cd - dt);
@@ -154,9 +178,10 @@ export function drawAnti(r, ctx, left = -Infinity, top = -Infinity, vw = Infinit
   const g = r.game, a = g.anti;
   r.antiDrawn = null;
   if (!a || a.down || a.state === 'rest' || g.endSeq) return;
-  const pad = CELL * 1.5, x0 = Math.min(a.x, a.ix), x1 = Math.max(a.x, a.ix), y0 = Math.min(a.y, a.iy), y1 = Math.max(a.y, a.iy);
+  const L = a.ret || { x1: a.ix, y1: a.iy }, pad = CELL * 1.5; // the return line's far end too (S-107b)
+  const x0 = Math.min(a.x, a.ix, L.x1), x1 = Math.max(a.x, a.ix, L.x1), y0 = Math.min(a.y, a.iy, L.y1), y1 = Math.max(a.y, a.iy, L.y1);
   if (x0 - pad > left + vw || y0 - pad > top + vh || x1 + pad < left || y1 + pad < top) return;
-  const col = `rgb(${ANTI_RGB})`, n = { body: 0, ghost: 0, open: 0 }, R = a.r * 1.5;
+  const col = `rgb(${ANTI_RGB})`, n = { body: 0, ghost: 0, open: 0, ret: 0 }, R = a.r * 1.5;
   r.antiDrawn = n;
   ctx.save(); ctx.strokeStyle = ctx.fillStyle = ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.lineWidth = 2;
   ctx.globalAlpha = a.state === 'rise' ? 0.4 : 1;
@@ -164,6 +189,10 @@ export function drawAnti(r, ctx, left = -Infinity, top = -Infinity, vw = Infinit
   if (a.open) { ctx.stroke(); n.open++; } else { ctx.globalAlpha *= 0.85; ctx.fill(); }
   ctx.globalAlpha = a.state === 'rise' ? 0.3 : 0.7; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.arc(a.x, a.y, R + 5, 0, Math.PI * 2); ctx.stroke(); n.body++;
+  if (a.ret && a.state === 'live') { // S-107b the mirrored beam: faint dashed tell, bright once live (Drift: drawn, harmless)
+    ctx.globalAlpha = L.live ? 0.9 : 0.35; ctx.lineWidth = L.live ? 3 : 1.5; ctx.setLineDash(L.live ? [] : [6, 5]);
+    ctx.beginPath(); ctx.moveTo(L.x0, L.y0); ctx.lineTo(L.x1, L.y1); ctx.stroke(); ctx.setLineDash([]); n.ret = L.live ? 2 : 1;
+  }
   if (a.state === 'live' && Math.hypot(a.ix - a.x, a.iy - a.y) > 2) {
     ctx.globalAlpha = 0.25; ctx.shadowBlur = 0; ctx.setLineDash([4, 4]); rhombus(ctx, a.ix, a.iy, R); ctx.stroke(); n.ghost++;
   }
