@@ -8,12 +8,17 @@
 // ANTI_RESET_S puts it back at rest, whole (it rises again on the next approach; weather and rifts resume meanwhile). The body joins `beamFoes` (spitter.js) while live: the beam lowers its `hp`, `updateAnti` puts a
 // shut body's hp back (`antiHit` is the one rule). Drift form (both modes until S-107b): a touch shoves + heats, never hurts.
 // Only `game.antiDown` is saved (`anti` 0 / 1, format 45): a reload puts a whole Antipode back at rest (D-158).
-import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, GYRE_RING } from './config.js';
+// Q-079 / D-437: the Gyre's lair is open cave on most seeds, so at each rise the rim re-forms (`reform`): open cells past
+// ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
+import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, GYRE_RING, VAULT_HALF } from './config.js';
+import { SPIRE_HALF } from './spire.js';
 import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
-  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT } from './config-2.js';
+  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR } from './config-2.js';
 import { moveBody } from './body.js';
 import { solidOnLine } from './triad.js';
 import { overheat } from './heat.js';
+import { beamFoes } from './spitter.js';
+import { bolideBodies } from './bolide.js';
 
 const BORE = new Set([T.ROCK, T.DENSE, T.WOVEN]);
 const gyreDown = game => !!game.bosses && game.bosses.list.some(B => B.ring === GYRE_RING && B.down);
@@ -68,7 +73,7 @@ export function updateAnti(game, dt) {
   if (!a || a.down || game.endSeq) return;
   if (!a.stirred) { if (!gyreDown(game)) return; a.stirred = true; a.toast = 'Something turns under the Gyre'; game.notify('anti'); }
   const p = game.player, cx = (a.cx + 0.5) * CELL, cy = (a.cy + 0.5) * CELL, dc = Math.hypot(p.x - cx, p.y - cy);
-  if (a.state === 'rest') { if (dc > BOSS_WAKE_R * CELL) return; a.state = 'rise'; a.riseT = ANTI_RISE_S; game.audio.bossSting(); }
+  if (a.state === 'rest') { if (dc > BOSS_WAKE_R * CELL) return; a.state = 'rise'; a.riseT = ANTI_RISE_S; reform(game, a); game.audio.bossSting(); }
   game.bossAwake = true; // weather and rifts wait (the bosses' rule)
   if (a.state === 'rise') { if ((a.riseT -= dt) > 0) return; a.state = 'live'; }
   if (a.held - a.hp > 0) antiHit(game, a.held - a.hp);
@@ -89,6 +94,36 @@ export function updateAnti(game, dt) {
   else if ((a.boreT -= dt) <= 0) { a.boreT = ANTI_BORE_S; bore(game, a); }
   touch(game, a, dt);
   a.foes.length = 0; a.foes.push(a);
+}
+
+const inBox = (x, y, s, half) => Math.abs(x - s.x) <= half && Math.abs(y - s.y) <= half;
+const touches = (e, x0, y0) => Math.hypot(e.x - Math.max(x0 * CELL, Math.min(e.x, (x0 + 1) * CELL)),
+  e.y - Math.max(y0 * CELL, Math.min(e.y, (y0 + 1) * CELL))) < (e.r || 6) + 2;
+
+/** D-437: the rim re-forms as the Antipode rises. Each open cell further than ANTI_ROOM cells from C (centre to centre) and
+ *  within ANTI_R (Chebyshev) becomes rock, unless it lies within ANTI_DOOR of the ray from C toward the core (the doorway)
+ *  or a body / a placed thing holds it, or it is a vault's or Spire's floor. Rock yields nothing, so a re-rise farms nothing. `a.rim` counts the cells laid. */
+function reform(game, a) {
+  const w = game.world, p = game.player, ux0 = p.x / CELL - a.cx - 0.5, uy0 = p.y / CELL - a.cy - 0.5, ul = Math.hypot(ux0, uy0);
+  const ux = ul > 1e-6 ? ux0 / ul : 1, uy = ul > 1e-6 ? uy0 / ul : 0;
+  const bodies = [p, ...beamFoes(game).filter(e => !e.bolt && !e.anti), ...game.pickups];
+  if (game.echo) bodies.push(game.echo);
+  if (game.bolides) bodies.push(...bolideBodies(game));
+  const placed = new Set();
+  for (const l of [game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes]) if (l) for (const b of l) placed.add(b.i);
+  a.rim = 0;
+  for (let j = -ANTI_R; j <= ANTI_R; j++) for (let i = -ANTI_R; i <= ANTI_R; i++) {
+    const x = a.cx + i, y = a.cy + j;
+    if (Math.hypot(i, j) <= ANTI_ROOM || !w.inBounds(x, y) || w.get(x, y) !== T.EMPTY) continue;
+    const t = i * ux + j * uy;
+    if (t > 0 && Math.abs(i * uy - j * ux) <= ANTI_DOOR) continue; // the doorway
+    if (placed.has(w.idx(x, y)) || bodies.some(e => touches(e, x, y))) continue;
+    if (w.vaults.some(v => inBox(x, y, v, VAULT_HALF)) || game.spires.some(q => inBox(x, y, q, SPIRE_HALF))) continue;
+    w.cells[w.idx(x, y)] = T.ROCK; w.damage[w.idx(x, y)] = 0; w.markDirty(x, y);
+    for (const fn of w.listeners) fn(x, y);
+    a.rim++;
+  }
+  if (a.rim) w.breaks++; // the Echo's field rebuilds
 }
 
 /** The first solid cell on the line to I: opened (no yield) if it is rock / dense / woven within ANTI_R of C; else it holds. */

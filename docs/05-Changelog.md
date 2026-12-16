@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.300 — 2026-12-16
+- The Antipode's lair now closes round it as it rises: a round room of rock with one doorway, the way you came in. Stand
+  a couple of cells from the middle and its mirror spot falls in that rock, so it is pinned within reach of an ordinary
+  beam on every side but the doorway's (before, the open cave round the lair often left it nowhere to be pinned).
+
 ## v1.29.299 — 2026-12-15
 - A fourth boss stirs: once the Gyre is down, "Something turns under the Gyre", and coming back to its lair wakes the
   Antipode, a pale-gold rhombus that always heads for the spot opposite you. A faint outline shows where it wants to be.
@@ -101,23 +106,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - The Tutorial now runs to the end: after banking your first Shards it asks you to buy an upgrade in the Core Matrix,
   then to switch to Surge, where one Glitch comes down a fresh tunnel for you to beam. A small card then closes it:
   Drift or Surge, one world, the same rewards. New World starts a real world (asking first if you have one), Title goes back.
-
-## v1.25.275 — 2026-12-10
-- A check-up pass: the boss banner now finds its place on screen a few times a second instead of every frame, so a
-  boss fight costs a little less on slow phones. It still moves at once when you turn the phone. No other change in play.
-
-## v1.25.274 — 2026-12-10
-- New: a Tutorial button on the title, beside Settings and Guide. It opens a small practice cave (new each time,
-  walled in) and teaches the first four steps one line at a time: move, mine, gather 8 Shards, bring them home to
-  bank. Your saved world is never touched: back on the title, Continue picks up where you left it. Two more lessons
-  (upgrade, Surge) and a finish card come next.
-
-## v1.25.273 — 2026-12-10
-- No change in play yet: a tutorial is planned as the next update. A Tutorial button on the title will open a small
-  practice cave, new each time, with the same six short lessons in order (move, mine, gather Shards, bank them,
-  upgrade, meet Surge). It never touches your saved world, and a first-time player can skip it.
-
-## v1.25.272 — 2026-12-10
-- Version 1.25: the Triad is finished. Its Heart is tougher (it now takes a few bared windows to break, not one or
-  two) and its Nodes turn more slowly, so a fight runs about one and a half times as long as the Crucible's, in Drift
-  and in Surge alike. Drive it into rock (Drift) or lead it down your own narrow tunnel (Surge) and cut the open Nodes.

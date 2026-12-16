@@ -68,3 +68,13 @@ alternatives). D-430 on.
   sets `bossAwake` every frame, so weather and rifts would never start again (B-159's lesson from the Triad).
 - The Triad's rise names the Gyre and the Crucible (`triad.js bothDown`), never "every boss". Save 45 `anti` 0 / 1.
 - Rejected: pinned = I solid alone (it opened while still gliding along a wall); shut = not a foe (beam passes through).
+
+## D-437 — the Antipode's rim re-forms at each rise; ANTI_K 2 (Audit 359, settles Q-079)
+- At each rise, open cells further than ANTI_ROOM 3.5 cells (centre to centre) from C and within ANTI_R 7 (Chebyshev)
+  turn to rock (no yield), except a doorway (≤ ANTI_DOOR 1.2 cells of the ray from C toward the core), cells a body or a
+  placed thing holds, and vault / Spire floors. Never saved (a reload reads generated terrain); a re-rise re-forms it.
+- ANTI_K 1.5 → 2: every spot in the round room mirrors into the rim; a core 2 cells out pins it 5.0–5.1 cells away on
+  every bearing but the door's, 8 / 8 seeds (mid build reach 5.6; before, 6 / 8 seeds never pinned). Supersedes D-434's
+  K and `07-…-52`'s "stand near a wall": stand ~2 cells out. A pin at 2 cells lasts one bore (1.2 s): S-107d tunes.
+- Rejected: a fence (the lair edge pins like rock: a second rule beside rock, never bored); a larger K alone (no rock
+  within ANTI_R on most bearings); the 9 × 9 lair's own edge (≥ 7.4 cells off, beyond mid reach).
