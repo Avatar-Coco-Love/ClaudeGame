@@ -45,3 +45,14 @@ Continues `09-Implementation-Log-45.md` (part 45 at 7.4 KB after session 360). N
   `archive/changelog-v1.25.280-v1.27.284.md` (HISTORY_PARTS updated).
 - Workflow (D-138): too little: event cursors (`seenFlash`) updated only in one state miss events from the others;
   one-off so far, noted in D-442 (a second case gets a check). Too much: nothing new. Next: Build 365 S-107d gate.
+
+## Build 365 — S-107d: the `bossrun --boss=anti` gate, ANTI_HP 240, M36 ✅ (v1.30.306, D-443)
+- `tools/antibot.mjs` (route `anti` in `surgebot.mjs`), `bossrun.mjs --boss=anti` (Gyre down, its start and Wards,
+  `--hold`), smoke check in `anti.cjs` (gate PASS + 1.0–1.5× the Crucible per mode; fails on the old ANTI_HP 150: 0.79×).
+- Results (8 seeds, max build): Drift 0.79 / Surge 0.80 min, Crucible 0.67 / 0.69 → 1.18 / 1.16×; deaths 0; return hits
+  15 (Surge); bores ~12 per down; walk median 0.27 s (gaps > 0.1 s); pinned out of reach 3–4 times per mode.
+- Observed: **B-171 (open)** the pin flickers: a core drifting a few px (settling after a step) moves I across the rim
+  face, so `pinned` toggles frame to frame (100–600 raw pins per down) and the bore clock resets each time (seed 39595:
+  0 bores in a whole fight). The shell blinks and the open sound repeats (throttled 0.5 s). Next build fixes it.
+- Observed: a mirror in ore pins it for good (it never bores ore): one pin, down in 18 s on seed 7919 (Q-080).
+- Spec's picker as written stalled (2 / 8 Drift down): the bot narrowed it (D-443). No visual change, no screenshot.

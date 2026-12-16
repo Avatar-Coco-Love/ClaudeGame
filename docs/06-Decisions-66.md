@@ -55,3 +55,15 @@ alternatives). D-438 on.
 - Rejected: shot only while `beam.flash > 0` (the flash halves with reduced motion, so the rule would hang on a
   setting); clearing `flashLine` once its fade ends (beam state changed for one reader;
   a burst in the rise's last frames would still be answered).
+
+## D-443 — S-107d: the Antipode's gate, ANTI_HP 240; M36 ✅ v1.30 (Build 365)
+- `bossrun.mjs --boss=anti` (`antibot.mjs`, surgebot route `anti`) is the gate, in smoke (`anti.cjs`): 8 seeds, all down,
+  Surge / Drift 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit over the Surge runs, median 1.0–1.5× the Crucible's.
+- Tuning: ANTI_HP 150 → 240 (first in the spec's order). At 150 it fell in 0.53 / 0.56 min (0.79 / 0.81× the
+  Crucible's 0.67 / 0.69); at 220 1.15 / 1.09×; at 240 0.79 / 0.80 min = 1.18 / 1.16×, ratio 0.93, deaths 0, 15 return
+  hits, so no `--hold`. Walks between pins: median 0.27 s (gaps > 0.1 s), far under 2 s: ANTI_BORE_S stays.
+- The bot's picker narrows the spec's: the mirror must be a cell it bores (a mirror in ore pins it for good: seed 7919
+  fell in 18 s on one pin, Q-080) and within the beam's reach (else a pin deep in a bored tunnel stalls the run); it
+  settles still on the spot (a drifting core moves I and unpins it, B-171) and steps on when pinned out of reach.
+- Rejected: the spec's picker as written (2 / 8 Drift runs down in 15 min); tuning by ANTI_BORE_S or ANTI_K first
+  (the walk is short, the spec's order puts HP first); a gate on the probe's teleport (the world as played, D-164).

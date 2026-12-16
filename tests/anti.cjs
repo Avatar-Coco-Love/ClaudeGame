@@ -6,7 +6,7 @@
 // bedrock; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
 // keeps the fight; S-107b the mirrored beam (tell from the first frame, 8 / s after 0.3 s unpinned, buried pinned, stopped by
 // rock, Drift harmless, Pulse one shot, Weave none); S-107c2 / D-440: a mirror just inside a rock face pins it; loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
-// upgrade + the down flag + grow.js keeps the key. Browser: drawn live (ghost while pinned); page hidden resumes.
+// upgrade + the down flag + grow.js keeps the key; S-107d the bossrun --boss=anti gate. Browser: drawn live (ghost while pinned); page hidden resumes.
 // Usage: node tests/anti.cjs [--browser] (ANTI_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -230,6 +230,14 @@ async function nodeChecks(check) {
     const t = make(7), u = down(t, [GYRE_RING, KILN_RING]), L = t.bosses.list.find(B => B.ring === KILN_RING);
     at(t, L.x, L.y); for (let k = 0; k < 200; k++) { updateTriad(t, 1 / 60); updateAnti(t, 1 / 60); }
     check('S-107a: the Triad still rises on Gyre + Crucible down with the Antipode alive', t.triad.state === 'live' && !u.down && !t.antiDown, JSON.stringify({ triad: t.triad.state, anti: u.state }));
+  }
+  { // S-107d gate (D-443): tools/bossrun.mjs --boss=anti (antibot.mjs), the world as played, GATE_SEEDS (8) seeds: all down,
+    // Surge / Drift 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit in the Surge runs; time to down 1.0–1.5× the Crucible's per mode
+    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=anti']), require('./gates.cjs').run('bossrun.mjs')]);
+    const med = (o, boss, mode) => { const m = o.match(new RegExp(`^${boss} ${mode}: .*?min to down med ([0-9.]+)`, 'm')); return m ? Number(m[1]) : NaN; };
+    const x = ['drift', 'surge'].map(m => med(out, 'anti', m) / med(ref, 'crucible', m)), line = out.split('\n').find(l => l.startsWith('gate')) || '';
+    check('S-107d: the bossrun.mjs --boss=anti gate passes on 8 seeds (all down, Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit), time to down 1.0–1.5× the Crucible\'s in each mode',
+      /PASS/.test(line) && x.every(v => v >= 1 && v <= 1.5), `× Crucible ${x.map(v => v.toFixed(2)).join(' / ')} | ` + out.trim().split('\n').map(l => l.slice(0, 70)).join(' | '));
   }
 }
 

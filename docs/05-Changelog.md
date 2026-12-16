@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.30.306 — 2026-12-16
+- M36 the Antipode is complete (v1.30). It is a little tougher now (240 strength, was 150): a fight that reads its
+  mirror well takes about as long as the Crucible's, in Drift and in Surge alike.
+
 ## v1.29.305 — 2026-12-16
 - Fix: the Antipode no longer answers an old Pulse burst. A burst fired before it rose (or during its rise) used to
   send a return shot the moment it woke; now only a burst fired while it is up gets one.

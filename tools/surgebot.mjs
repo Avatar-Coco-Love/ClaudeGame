@@ -22,6 +22,7 @@ import { clearKnots } from '../src/knot.js';
 import { clearSeams } from '../src/seam.js';
 import { clearBosses, bossAwake, platesLeft, PLATES } from '../src/boss.js';
 import { triadBrain } from './triadbot.mjs';
+import { antiBrain } from './antibot.mjs';
 
 /** S-23 guard helpers (one copy for surgebot, wakeprobe and tests/wake.cjs, audit 59): the live Glitch nearest the
  *  Spire core, the spot between the core and a target 3.2 cells out (clamped inside the interior), and the move toward it. */
@@ -71,7 +72,7 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
 // LEANINGS key, default plain) lets leanrun replay a family's gate in a world leaning its way.
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null }) {
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
   const g = new Game({ seed, mode, audio, size, lean }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
@@ -218,6 +219,11 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     const step = triadBrain({ g, drive, tick, setGoal, cellOf, cx, cy, wall: WALL, skip: () => { skipped++; setGoal('', null); } });
     while (g.triad && !g.triad.down && t < capT) { const t0 = t; step(); if (t === t0) tick(g.player); }
     Object.assign(out, { down: !!(g.triad && g.triad.down), toDown: g.triad && g.triad.down ? t / 60 : null });
+  } else if (route === 'anti') { // S-107d (D-443): the Antipode, a frame per call from antibot.mjs; no retreat (the boss route's)
+    const log = {}, step = antiBrain({ g, drive, tick, setGoal, cellOf, log, hold: antiHold, now: () => t, skip: () => { skipped++; setGoal('', null); } });
+    while (g.anti && !g.anti.down && t < capT) { const t0 = t; step(); if (t === t0) tick(g.player); }
+    const a = g.anti;
+    Object.assign(out, { down: !!(a && a.down), toDown: a && a.down ? t / 60 : null, ...log, retHits: a ? a.retHits : 0, bores: a ? a.bores : 0, rim: a ? a.rim : 0 });
   } else if (route === 'hook') { // S-87d (gelrun): the caller's `brain(api)` picks each step with the driver's own parts
     const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell, end: () => (plan ? plan.end : -1) }; // S-88c: end = the skipped goal's cell
     while (t < capT) { if (retreat()) continue; const t0 = t; if (brain(api) === 'stop') break; if (t === t0) tick(g.player); }
