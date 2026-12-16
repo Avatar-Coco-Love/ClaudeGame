@@ -127,7 +127,8 @@ export const DENSE_MARK = { inset: 6, arm: 8, width: 2, alpha: 0.5 };
 // from C and within ANTI_R (Chebyshev) turn to rock, a doorway ANTI_DOOR cells either side of the bearing to the core kept
 // (and any cell a body or a placed thing holds). ANTI_K 2: every spot in the round room mirrors into the rim, a pin ~5 cells off.
 export const ANTI_ROOM = 3.5, ANTI_DOOR = 1.2;
-export const ANTI_K = 2, ANTI_SPEED = 150, ANTI_BODY_R = 12, ANTI_PIN = 0.4, ANTI_HP = 150, ANTI_BORE_S = 1.2, ANTI_R = 7;
+// S-107d (D-443): ANTI_HP 150 → 240, the gate's tuning (time to down 0.79 / 0.80 min, 1.18 / 1.16× the Crucible's).
+export const ANTI_K = 2, ANTI_SPEED = 150, ANTI_BODY_R = 12, ANTI_PIN = 0.4, ANTI_HP = 240, ANTI_BORE_S = 1.2, ANTI_R = 7;
 export const ANTI_RISE_S = 2, ANTI_RESET_S = 20, ANTI_HEAT = 0.15, ANTI_TOUCH_CD_S = 1.5, ANTI_RGB = '255, 226, 150';
 export const ANTI_LOOT = { shard: 80, prism: 20, calx: 24 };
 // S-107b Surge form, the mirrored beam: your held beam (not Weave) is cast back from I along the opposite direction, your reach,
