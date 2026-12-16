@@ -31,3 +31,17 @@ Continues `09-Implementation-Log-45.md` (part 45 at 7.4 KB after session 360). N
   gold, clear of the core's arrow) and the 568 × 320 Large legend (both columns inside the map's height).
 - Guide: "The Antipode" row after the Triad's; ending counts 4 bosses (`ending.cjs`, `triadview.cjs`, `bossmarks.cjs`
   updated from 3). Changelog v1.25.276–279 archived word for word (05 near the cap). Next: Audit 364, then Build 365 S-107d gate.
+
+## Audit 364 — the Antipode sweep: B-170 a stale Pulse burst answered on waking, 09 + changelog archives (v1.29.305, D-442)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `anti.js` (rise, pin, bore, leash, touch,
+  mirror), `antiview.js` (look, map mark), its sounds, `maplegend` / `guide` / `ending` / `bossbar` wiring, `bossrun.mjs`
+  and `surgebot.mjs` anti edits. One bug: **B-170** `mirror` counts a Pulse burst by `beam.flashLine` changing, but it
+  runs only while live and the line is never cleared, so any burst from before the rise (even minutes before) fired a
+  return shot (4 hp, Surge) on the first live frame. Fixed: going live takes the current line as seen (D-442).
+- New `anti.cjs` check (a burst at rest and one mid-rise, then live 0.5 s; then a fresh burst): failed on the old code
+  (shots 1, lost 4), passes now (0, then 1). No visual change, no screenshot needed.
+- D-436…441 checked against `config-2.js` / `anti.js` / `antiview.js`: match. No debt carried twice (audits 354 / 359:
+  none open). Archives: `09` sessions 354–358 → `archive/2026-12-16-09-sessions-354-358.md`; 05 v1.25.280–v1.27.284 →
+  `archive/changelog-v1.25.280-v1.27.284.md` (HISTORY_PARTS updated).
+- Workflow (D-138): too little: event cursors (`seenFlash`) updated only in one state miss events from the others;
+  one-off so far, noted in D-442 (a second case gets a check). Too much: nothing new. Next: Build 365 S-107d gate.

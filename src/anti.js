@@ -79,7 +79,7 @@ export function updateAnti(game, dt) {
   const p = game.player, cx = (a.cx + 0.5) * CELL, cy = (a.cy + 0.5) * CELL, dc = Math.hypot(p.x - cx, p.y - cy);
   if (a.state === 'rest') { if (dc > BOSS_WAKE_R * CELL) return; a.state = 'rise'; a.riseT = ANTI_RISE_S; reform(game, a); game.audio.bossSting(); game.audio.antiRise(); }
   game.bossAwake = true; // weather and rifts wait (the bosses' rule)
-  if (a.state === 'rise') { if ((a.riseT -= dt) > 0) return; a.state = 'live'; }
+  if (a.state === 'rise') { if ((a.riseT -= dt) > 0) return; a.state = 'live'; a.seenFlash = game.beam.flashLine; } // B-170: an old burst is no shot
   if (a.held - a.hp > 0) antiHit(game, a.held - a.hp);
   a.flash = Math.max(0, a.flash - dt);
   if (a.marks.length) a.marks = a.marks.filter(m => (m.t -= dt) > 0); // S-107c1: a bored cell's rim fades over ANTI_MARK_S

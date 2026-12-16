@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.305 — 2026-12-16
+- Fix: the Antipode no longer answers an old Pulse burst. A burst fired before it rose (or during its rise) used to
+  send a return shot the moment it woke; now only a burst fired while it is up gets one.
+
 ## v1.29.304 — 2026-12-16
 - The Antipode can no longer get stuck shut with its outline just inside a wall: any spot of rock it can't reach now
   pins it open. It has its own sounds (a low turning tone as it rises, two notes as its shell opens, a dry tick per
@@ -87,25 +91,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.27.285 — 2026-12-12
 - Fix: in a Welling world, a seep you woke no longer counts as asleep after a reload when a Weave happened to be
   sitting on its spring as you saved, so the Hallmark count stays right.
-
-## v1.27.284 — 2026-12-12
-- The **Hallmark**: in a leaning world, spend every one of its doubled sites well (every knot freed, chord resolved,
-  seam cut clean, seep woken or bolide banked) to earn it. The map's leaning line counts it ("Leaning: Grained ·
-  Hallmark 3 / 12"); a toast says when you make it, or when a shatter, silence or snap loses it for that world.
-
-## v1.27.283 — 2026-12-12
-- No change in play: a Grained world was played on phones in Drift and Surge (no problems found). Next update: the
-  **Hallmark**. In a leaning world, spend every one of its doubled sites well (every seam cut clean, every knot freed…)
-  to earn it; one snap or shatter loses it. The map will show where they all are, and the Cycles sheet will keep it.
-
-## v1.27.282 — 2026-12-12
-- The Seam is complete (v1.27): a New Cycle can now offer a fifth leaning, **Grained** — twice the seams, five or six
-  a ring in the Veil and the Deep. The chooser still offers two leanings or Plain; the Guide's Leanings row names Seams.
-
-## v1.26.281 — 2026-12-11
-- The tutorial is complete (v1.26): the Guide now has a Tutorial row under Drift and Surge ("from the title, any time").
-  The Guide's Seep, Bolide, Temper, Knot, Seam and Triad rows now use the same text size as the rows above them.
-
-## v1.25.280 — 2026-12-11
-- No change in play: a health check of the tutorial's newest parts found nothing wrong. The third boss is no longer
-  drawn while it is off screen, a small saving each frame.

@@ -47,3 +47,11 @@ alternatives). D-438 on.
   more. Portrait unchanged (320 Large still ≤ 6 lines).
 - Rejected: a third landscape column (no width beside a 280 px map: 128 px columns); a smaller landscape map (the map is
   the point of the screen); dropping rows for kinds not met (already so in play; the check is the all-kinds worst case).
+
+## D-442 — the Antipode answers only bursts fired while it is up (Audit 364, B-170)
+- `mirror` sees a Pulse burst as `beam.flashLine` changing; the Antipode now takes the line as seen when it goes live,
+  so a burst from rest or the rise is no shot (D-438's "one shot per burst" means bursts it could see). A state that
+  reads an event by a cursor syncs the cursor when it starts reading (a second such bug gets a check, CLAUDE.md).
+- Rejected: shot only while `beam.flash > 0` (the flash halves with reduced motion, so the rule would hang on a
+  setting); clearing `flashLine` once its fade ends (beam state changed for one reader;
+  a burst in the rise's last frames would still be answered).
