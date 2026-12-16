@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.303 — 2026-12-16
+- Design pass (no change on screen yet): the Antipode was played on phones in both modes. Found that it could get stuck
+  shut with its outline just inside a wall; the next update makes any such spot pin it, then adds its sounds, map mark,
+  Guide entry and a "4 / 4" bosses line at the ending.
+
 ## v1.29.302 — 2026-12-16
 - The Antipode now looks the part: a banner with its name and health bar while you fight it; when rock pins it, its
   shell visibly splits into two plates and its outline at the spot it wants pulses; every cell it bores through keeps
