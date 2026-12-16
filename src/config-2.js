@@ -135,3 +135,5 @@ export const ANTI_LOOT = { shard: 80, prism: 20, calx: 24 };
 // in Surge the core on a live line takes ANTI_BEAM_DPS per s (ticks of ANTI_BEAM_DPS × HURT_INVULN_S, the hurt grace). Pulse:
 // the line shows while charging; each burst is answered by one return shot of ANTI_SHOT_DMG. Drift: drawn, never hurts.
 export const ANTI_LAG = 0.3, ANTI_BEAM_DPS = 8, ANTI_SHOT_DMG = 4;
+// S-107c1 (antiview.js): a bored cell keeps a pale-gold rim for ANTI_MARK_S; open, the shell's two plates part ANTI_PART px.
+export const ANTI_MARK_S = 2, ANTI_PART = 5;

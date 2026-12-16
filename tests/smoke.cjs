@@ -124,6 +124,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./triad.cjs').nodeChecks(check).catch(e => check('S-103a triad checks ran', false, e.message));
   await require('./triadview.cjs').nodeChecks(check).catch(e => check('S-103c2 triadview checks ran', false, e.message));
   await require('./anti.cjs').nodeChecks(check).catch(e => check('S-107a anti checks ran', false, e.message));
+  await require('./antiview.cjs').nodeChecks(check).catch(e => check('S-107c1 antiview checks ran', false, e.message));
   await require('./bossbar.cjs').nodeChecks(check).catch(e => check('S-103c1 bossbar checks ran', false, e.message));
   await require('./tutorial.cjs').nodeChecks(check).catch(e => check('S-104a tutorial checks ran', false, e.message));
   await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
@@ -468,6 +469,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('triad', () => require('./triad.cjs').browserChecks(browser, url, check, errors, process.env.TRIAD_SHOT).catch(e => check('S-103a triad browser checks ran', false, e.message)));
     await T('triadview', () => require('./triadview.cjs').browserChecks(browser, url, check, errors, process.env.TRIADVIEW_SHOT).catch(e => check('S-103c2 triadview browser checks ran', false, e.message)));
     await T('anti', () => require('./anti.cjs').browserChecks(browser, url, check, errors, process.env.ANTI_SHOT).catch(e => check('S-107a anti browser checks ran', false, e.message)));
+    await T('antiview', () => require('./antiview.cjs').browserChecks(browser, url, check, errors, process.env.ANTIVIEW_SHOT).catch(e => check('S-107c1 antiview browser checks ran', false, e.message)));
     await T('bossbar', () => require('./bossbar.cjs').browserChecks(browser, url, check, errors, process.env.BOSSBAR_SHOT).catch(e => check('S-103c1 bossbar browser checks ran', false, e.message)));
     await T('tutorial', () => require('./tutorial.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-104a tutorial browser checks ran', false, e.message)));
     await T('tempermap', () => require('./tempermap.cjs').browserChecks(browser, url, check, errors, process.env.TEMPERMAP_SHOT).catch(e => check('S-94b2 tempermap browser checks ran', false, e.message)));

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.29.302 — 2026-12-16
+- The Antipode now looks the part: a banner with its name and health bar while you fight it; when rock pins it, its
+  shell visibly splits into two plates and its outline at the spot it wants pulses; every cell it bores through keeps
+  a pale-gold rim for two seconds. As it rises, a ring closes in on it. Its sounds, map mark and Guide entry come next.
+
 ## v1.29.301 — 2026-12-16
 - The Antipode fights back in Surge: hold your beam on it while it roams free and, a moment later, it fires your own
   beam back at you from its mirror spot (its line shows the instant you fire). Pin it against rock first and its beam

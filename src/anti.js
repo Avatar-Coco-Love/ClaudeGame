@@ -8,13 +8,14 @@
 // ANTI_RESET_S puts it back at rest, whole (it rises again on the next approach; weather and rifts resume meanwhile). The body joins `beamFoes` (spitter.js) while live: the beam lowers its `hp`, `updateAnti` puts a
 // shut body's hp back (`antiHit` is the one rule). A touch shoves + heats, never hurts (both modes). S-107b Surge form: your beam
 // is mirrored back from I (`mirror`): pinned, I is in rock and the return is buried; unpinned it comes straight back.
+// S-107c1: its look is antiview.js (`a.marks`: the cells it bored, each drawn with a pale-gold rim for ANTI_MARK_S).
 // Only `game.antiDown` is saved (`anti` 0 / 1, format 45): a reload puts a whole Antipode back at rest (D-158).
 // Q-079 / D-437: the Gyre's lair is open cave on most seeds, so at each rise the rim re-forms (`reform`): open cells past
 // ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
 import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, HURT_INVULN_S, GYRE_RING, VAULT_HALF, BEAM_MODES, PULSE_RANGE } from './config.js';
 import { SPIRE_HALF } from './spire.js';
 import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
-  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } from './config-2.js';
+  ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG, ANTI_MARK_S } from './config-2.js';
 import { moveBody } from './body.js';
 import { solidOnLine } from './triad.js';
 import { overheat } from './heat.js';
@@ -30,7 +31,7 @@ export function makeAnti(game) {
   if (!L) return null;
   const a = { anti: 1, cx: L.x, cy: L.y, x: 0, y: 0, r: ANTI_BODY_R, hp: ANTI_HP, held: ANTI_HP, flash: 0, alive: true, state: 'rest',
     down: !!game.antiDown, stirred: gyreDown(game), ix: 0, iy: 0, pinned: false, open: false, home: false, boreT: ANTI_BORE_S, riseT: 0,
-    awayT: 0, cd: 0, foes: [], bores: 0, shoves: 0, blocked: 0, toast: '', ret: null, retT: 0, retHits: 0, shots: 0, seenFlash: null };
+    awayT: 0, cd: 0, foes: [], bores: 0, shoves: 0, blocked: 0, toast: '', ret: null, retT: 0, retHits: 0, shots: 0, seenFlash: null, marks: [] };
   rest(a);
   return a;
 }
@@ -38,6 +39,7 @@ export function makeAnti(game) {
 function rest(a) {
   a.state = 'rest'; a.hp = a.held = ANTI_HP; a.x = a.ix = (a.cx + 0.5) * CELL; a.y = a.iy = (a.cy + 0.5) * CELL;
   a.pinned = a.open = a.home = false; a.boreT = ANTI_BORE_S; a.awayT = 0; a.ret = null; a.retT = 0;
+  if (a.marks) a.marks.length = 0;
 }
 
 /** What the beam can hit of the Antipode this frame (its body while live; shut it takes 0). */
@@ -79,6 +81,7 @@ export function updateAnti(game, dt) {
   if (a.state === 'rise') { if ((a.riseT -= dt) > 0) return; a.state = 'live'; }
   if (a.held - a.hp > 0) antiHit(game, a.held - a.hp);
   a.flash = Math.max(0, a.flash - dt);
+  if (a.marks.length) a.marks = a.marks.filter(m => (m.t -= dt) > 0); // S-107c1: a bored cell's rim fades over ANTI_MARK_S
   if (a.down) return;
   if (dc > 2 * BOSS_WAKE_R * CELL) { if ((a.awayT += dt) >= ANTI_RESET_S) { rest(a); return; } } else a.awayT = 0; // whole, at rest (bossAwake off: B-159's lesson)
   const w = game.world, pc = [Math.floor(p.x / CELL), Math.floor(p.y / CELL)];
@@ -154,7 +157,7 @@ function reform(game, a) {
 function bore(game, a) {
   const w = game.world, c = solidOnLine(w, a.x, a.y, a.ix, a.iy);
   if (!c || !BORE.has(w.get(c.x, c.y)) || Math.max(Math.abs(c.x - a.cx), Math.abs(c.y - a.cy)) > ANTI_R) return;
-  w.destroy(c.x, c.y); a.bores++;
+  w.destroy(c.x, c.y); a.bores++; a.marks.push({ x: c.x, y: c.y, t: ANTI_MARK_S });
 }
 
 /** Both forms: the core touching it is shoved off (HURT_KNOCKBACK) and heated by ANTI_HEAT, once per ANTI_TOUCH_CD_S; no damage. */
@@ -168,33 +171,4 @@ function touch(game, a, dt) {
   game.heat = Math.min(1, game.heat + ANTI_HEAT);
   if (game.heat >= 1 - 1e-9) overheat(game);
   a.cd = ANTI_TOUCH_CD_S; a.shoves++; game.addShake(3);
-}
-
-const rhombus = (ctx, x, y, R) => { ctx.beginPath(); ctx.moveTo(x, y - R); ctx.lineTo(x + R * 0.7, y); ctx.lineTo(x, y + R); ctx.lineTo(x - R * 0.7, y); ctx.closePath(); };
-
-/** S-107a basic draw (antiview.js takes over in S-107c): the rhombus in its thin ring, filled shut / hollow open, and a faint
- *  ghost at I whenever I is not where it stands. `r.antiDrawn` counts what was drawn (tests); off screen, nothing. */
-export function drawAnti(r, ctx, left = -Infinity, top = -Infinity, vw = Infinity, vh = Infinity) {
-  const g = r.game, a = g.anti;
-  r.antiDrawn = null;
-  if (!a || a.down || a.state === 'rest' || g.endSeq) return;
-  const L = a.ret || { x1: a.ix, y1: a.iy }, pad = CELL * 1.5; // the return line's far end too (S-107b)
-  const x0 = Math.min(a.x, a.ix, L.x1), x1 = Math.max(a.x, a.ix, L.x1), y0 = Math.min(a.y, a.iy, L.y1), y1 = Math.max(a.y, a.iy, L.y1);
-  if (x0 - pad > left + vw || y0 - pad > top + vh || x1 + pad < left || y1 + pad < top) return;
-  const col = `rgb(${ANTI_RGB})`, n = { body: 0, ghost: 0, open: 0, ret: 0 }, R = a.r * 1.5;
-  r.antiDrawn = n;
-  ctx.save(); ctx.strokeStyle = ctx.fillStyle = ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.lineWidth = 2;
-  ctx.globalAlpha = a.state === 'rise' ? 0.4 : 1;
-  rhombus(ctx, a.x, a.y, R);
-  if (a.open) { ctx.stroke(); n.open++; } else { ctx.globalAlpha *= 0.85; ctx.fill(); }
-  ctx.globalAlpha = a.state === 'rise' ? 0.3 : 0.7; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.arc(a.x, a.y, R + 5, 0, Math.PI * 2); ctx.stroke(); n.body++;
-  if (a.ret && a.state === 'live') { // S-107b the mirrored beam: faint dashed tell, bright once live (Drift: drawn, harmless)
-    ctx.globalAlpha = L.live ? 0.9 : 0.35; ctx.lineWidth = L.live ? 3 : 1.5; ctx.setLineDash(L.live ? [] : [6, 5]);
-    ctx.beginPath(); ctx.moveTo(L.x0, L.y0); ctx.lineTo(L.x1, L.y1); ctx.stroke(); ctx.setLineDash([]); n.ret = L.live ? 2 : 1;
-  }
-  if (a.state === 'live' && Math.hypot(a.ix - a.x, a.iy - a.y) > 2) {
-    ctx.globalAlpha = 0.25; ctx.shadowBlur = 0; ctx.setLineDash([4, 4]); rhombus(ctx, a.ix, a.iy, R); ctx.stroke(); n.ghost++;
-  }
-  ctx.restore();
 }

@@ -47,6 +47,6 @@ system's line, or a later addition to a part-4 line, goes here.
   chunk cache, every ring; colours.cjs shape `dense`. `densemark.cjs`.
 - **Ore pings** (S-106b2, D-432): `oreping.js orePing` → a Scanner ore ping on the minimap / big map is its pickup glyph at
   0.45 scale (◆ ▲ ● ≈ ⬟), one draw per mark; cache / Anomaly pings stay squares; the legend's Ping row uses it too. `oreping.cjs`.
-- **The Antipode** (S-107a, D-434 / D-436): `anti.js` → under the Gyre's lair, rises once the Gyre is down; intent = the
+- **The Antipode** (S-107a, D-434 / D-436; look `antiview.js` + banner, S-107c1, D-439): `anti.js` → under the Gyre's lair, rises once the Gyre is down; intent = the
   core's mirror through C × ANTI_K; pinned (I solid, stopped short) = open to the beam; bores rock toward I; Drift touch
   shoves + heats; Surge: your held beam mirrored back from I (buried while pinned, 8 / s, D-438); save 45 `anti`; at each rise its rim re-forms as rock past 3.5 cells, a doorway kept (D-437). Numbers `config-2.js` ANTI_*. `anti.cjs`.

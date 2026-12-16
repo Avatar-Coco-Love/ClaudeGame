@@ -21,7 +21,7 @@ async function nodeChecks(check) {
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { CELL, T, BOSS_WAKE_R, GYRE_RING, KILN_RING } = await import('../src/config.js');
   const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } = await import('../src/config-2.js');
-  const { drawAnti } = await import('../src/anti.js');
+  const { drawAnti } = await import('../src/antiview.js');
   const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const down = (g, rings) => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: rings.includes(B.ring) })), false); g.triad = makeTriad(g); g.anti = makeAnti(g); return g.anti; };
   const at = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.player.vx = g.player.vy = 0; };

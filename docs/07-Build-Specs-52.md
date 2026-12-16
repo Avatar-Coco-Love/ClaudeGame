@@ -62,6 +62,7 @@ them answers where *you* stand. The fourth boss is about your position.
   never hurts; the tell line shows from the first frame.
 
 ## S-107c — reads: banner, look, sounds, map, Guide, ending
+- **D-439:** split. c1 ✅ = banner + look (`antiview.js`) + the 3 screenshots; c2 = sounds, map + legend, Guide, ending.
 - `bossbar.js`: engaged within BOSS_WAKE_R of the risen Antipode, name + hp bar. Look (`antiview.js`): shell plates
   part when open; the ghost pulses while pinned; bored cells get a pale-gold rim for 2 s. One screenshot per state
   (free, pinned, Surge return beam) at 390 × 844, viewed. Sounds (offline, `audio.cjs`): rise, shell open (two notes),
