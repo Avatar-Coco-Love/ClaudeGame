@@ -35,3 +35,15 @@ alternatives). D-438 on.
   with ANTI_BORE_S only if the gate's walk between pins is slow on phones. c2 / d refined in `07-…-53`.
 - Rejected: drawing no ghost in the stalemate (hides the rule: its spot *is* rock, yet it is shut); boring while short
   of ANTI_PIN (frees it at once, a pin the player never sees); ANTI_PIN 0 (a body sliding along a face flickers pinned).
+
+## D-441 — S-107c2 as built: the pin fix's check, the map mark, a tighter landscape legend (Build 363)
+- Pin check measured: the body stops 0.375 cell off a face, so a mirror 0.5 cell inside rock is 0.88 cell away and
+  pinned on the old 0.75 too (the spec's case could not fail). The check uses 0.2 / 0.3 cell inside (gaps 0.58 / 0.68):
+  0 / 16 pins on ANTI_PIN 0.75, 16 / 16 on 0.4 (8 seeds).
+- Map mark: a gold rhombus in a ring at its body from the rise until undone, no "seen" gate (you rise it by standing
+  in its lair); the legend's "Antipode" row follows the mark (D-367 rule: only kinds drawn).
+- The 25th kind overflowed landscape at Large text (568 × 320: the second column 334 px tall beside a 280 px map). The
+  landscape columns now use row gap 2 px and line-height 1.2 (was 4 px / 1.4): 14 + 11 rows inside 280 px, room for ~3
+  more. Portrait unchanged (320 Large still ≤ 6 lines).
+- Rejected: a third landscape column (no width beside a 280 px map: 128 px columns); a smaller landscape map (the map is
+  the point of the screen); dropping rows for kinds not met (already so in play; the check is the all-kinds worst case).

@@ -189,6 +189,16 @@ export class Audio {
   triadKnit() { [392, 587].forEach((f, i) => this.tone(f, 0.18, { type: 'sine', vol: 0.04, delay: i * 0.09 })); }
   triadRise() { this.tone(87, 1.6, { type: 'sine', vol: 0.05, slide: 87, throttle: 1, key: 'trise' }); }
   triadBreak() { [587, 440, 294].forEach((f, i) => this.tone(f, 0.35, { type: 'sine', vol: 0.03, delay: i * 0.12 })); this.tone(65, 0.5, { type: 'sine', vol: 0.04, slide: -20 }); }
+  // S-107c2 the Antipode (D-037; audio.cjs): the rise (a low turning tone under the sting), the shell opening on a pin (two
+  // notes, ≤ 1 / 0.5 s), a bore (a dry tick), the undoing (a falling pair over a low thud). All under the sting.
+  antiRise() { this.tone(98, 1.6, { type: 'sine', vol: 0.05, slide: -24, throttle: 1, key: 'arise' }); }
+  antiOpen() {
+    if (!this.ctx || this.muted) return; const now = this.ctx.currentTime;
+    if (this.last.aopen && now - this.last.aopen < 0.5) return; this.last.aopen = now;
+    [494, 370].forEach((f, i) => this.tone(f, 0.14, { type: 'sine', vol: 0.035, delay: i * 0.08 }));
+  }
+  antiBore() { this.noise(0.06, 500, 0.18, 919, { throttle: 0.2, key: 'abore' }); }
+  antiUndone() { [523, 392, 262].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.03, delay: i * 0.12 })); this.tone(73, 0.5, { type: 'sine', vol: 0.04, slide: -24 }); }
   enemyDie() { this.tone(420, 0.2, { type: 'triangle', vol: 0.11, slide: -300 }); }
   full() { this.tone(300, 0.18, { type: 'triangle', vol: 0.12, throttle: 1.2, key: 'full' }); }
 }

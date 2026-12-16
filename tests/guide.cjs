@@ -34,6 +34,7 @@ const read = pg => pg.evaluate(() => {
     rows: [...g.querySelectorAll('.guide-modes p, .guide-ores p')].map(p => p.className + ':' + getComputedStyle(p).fontSize), // B-164
     tut: (() => { const c = g.querySelector('.g-tut'), m = [...g.querySelectorAll('.g-mode')].pop(); return c ? { text: c.textContent, after: !!m && m.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     triad: (() => { const c = g.querySelector('.g-triad'), h = [...g.querySelectorAll('h3')].find(e => e.textContent === 'Bosses'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    anti: (() => { const c = g.querySelector('.g-anti'), t = g.querySelector('.g-triad'); return c ? { text: c.textContent, after: !!t && t.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(), // S-107c2
     chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     focus: document.activeElement && document.activeElement.id,
     craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
@@ -67,6 +68,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
   check('S-103c2 Guide: a Bosses heading with the Triad row (rises under the Crucible once both bosses are down; Nodes shielded while linked; rock cuts a link; break all three to bare the Heart)',
     !!a.triad && a.triad.after && a.triad.text === '△The Triad — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.', JSON.stringify(a.triad));
+  check('S-107c2 Guide: the Antipode row after the Triad\'s (rises where the Gyre fell; stands opposite you; opens only when rock stops it reaching that spot)',
+    !!a.anti && a.anti.after && a.anti.text === '◇The Antipode — rises where the Gyre fell. It stands opposite you; it opens only when rock stops it reaching that spot.', JSON.stringify(a.anti));
   check('B-164 Guide: every Modes / Resources / Bosses row in the one row size (Seep … Triad were unstyled, 16 px)',
     a.rows.length >= 11 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
   check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',

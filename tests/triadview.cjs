@@ -2,7 +2,7 @@
 // Node: a severed tether's stub ends where its line first enters rock (rockAt); sounds fire on their events only (a snap
 // when a link is lost, a re-knit when a Node re-forms, the rise tell once, the break once); `triadBare` only while all three
 // Nodes are down in a live fight; the map mark only for a seen, stirred, live Triad (kind 'triad', at the Heart); the ending
-// reads "Bosses n / 3" on a 256 world (the Triad counts), none on 160; Version history names 1.25. Browser (390 × 844):
+// reads "Bosses n / 4" on a 256 world (the Triad counts), none on 160; Version history names 1.25. Browser (390 × 844):
 // linked in open floor (3 lines with glints, 3 shields), severed in a tunnel (stubs, open Nodes), the Heart bare (open
 // strokes, 3 knit arcs); the legend's "Triad" row while it lives, none once broken. Fails on v1.24.269 (no triadview.js).
 // Usage: node tests/triadview.cjs [--browser] (TRIADVIEW_SHOT=prefix writes prefix-linked/-severed/-bare.png)
@@ -67,8 +67,8 @@ async function nodeChecks(check) {
   { // the ending's Bosses row
     const g = make(), s0 = endingSummary(g); downAll(g); const s1 = endingSummary(g); g.triadDown = true; const s2 = endingSummary(g);
     const small = endingSummary(make(160));
-    check('S-103c2 ending: "Bosses n / 3" on a 256 world (0 / 3, 2 / 3, 3 / 3 once the Triad is broken); a 160 world keeps no row; Version history names 1.25',
-      `${s0.bosses}/${s0.bossN}` === '0/3' && `${s1.bosses}/${s1.bossN}` === '2/3' && `${s2.bosses}/${s2.bossN}` === '3/3' && small.bosses === null && /M32/.test(MINOR_NAMES['1.25'] || ''),
+    check('S-103c2 ending: "Bosses n / 4" on a 256 world (0 / 4, 2 / 4, 3 / 4 once the Triad is broken; S-107c2: the Antipode is the 4th); a 160 world keeps no row; Version history names 1.25',
+      `${s0.bosses}/${s0.bossN}` === '0/4' && `${s1.bosses}/${s1.bossN}` === '2/4' && `${s2.bosses}/${s2.bossN}` === '3/4' && small.bosses === null && /M32/.test(MINOR_NAMES['1.25'] || ''),
       J({ s0: [s0.bosses, s0.bossN], s1: [s1.bosses, s1.bossN], s2: [s2.bosses, s2.bossN], small: small.bosses, m: MINOR_NAMES['1.25'] }));
   }
 }

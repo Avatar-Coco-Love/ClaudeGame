@@ -5,7 +5,7 @@
 // beam's hp); it bores one cell per 1.2 s toward I (rock / dense / woven, no yield), none past ANTI_R, never ore / a site /
 // bedrock; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
 // keeps the fight; S-107b the mirrored beam (tell from the first frame, 8 / s after 0.3 s unpinned, buried pinned, stopped by
-// rock, Drift harmless, Pulse one shot, Weave none); loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
+// rock, Drift harmless, Pulse one shot, Weave none); S-107c2 / D-440: a mirror just inside a rock face pins it; loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
 // upgrade + the down flag + grow.js keeps the key. Browser: drawn live (ghost while pinned); page hidden resumes.
 // Usage: node tests/anti.cjs [--browser] (ANTI_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -97,8 +97,21 @@ async function nodeChecks(check) {
       }
       bores += a.bores; moved += Math.abs(a.x - x0) > 1 ? 1 : 0;
     }
-    check('S-107a Antipode: its body never enters a solid cell over 1200 frames on 8 seeds (tunnels, the core moving); pinned (= open) only with I in a solid cell ≥ 0.75 cell away (and it pins, bores and moves)',
+    check('S-107a Antipode: its body never enters a solid cell over 1200 frames on 8 seeds (tunnels, the core moving); pinned (= open) only with I in a solid cell ≥ ANTI_PIN (0.4) cell away (and it pins, bores and moves)',
       bad.length === 0 && pins > 0 && bores > 0 && moved >= 6, bad.slice(0, 3).join('; ') + ` pins ${pins} bores ${bores} moved ${moved}`);
+  }
+  { // S-107c2 / D-440 the pin fix: a core spot whose mirror lies just inside the rim's rock face (0.2 / 0.3 cell; the body stops
+    // 0.375 cell out, so the gap is 0.58 / 0.68 cell) pins it within 1.5 s on 8 seeds. ANTI_PIN 0.75 left it stopped, shut, for good (B-169).
+    const miss = []; let pins = 0;
+    for (const din of [0.2, 0.3]) for (let k = 1; k <= 8; k++) {
+      const g = make(k * 104729), a = down(g, [GYRE_RING]), cx = (a.cx + 0.5) * CELL;
+      at(g, a.cx - 1, a.cy); run(g, ANTI_RISE_S + 0.05); // doorway west; the east rim's face 3.5 cells from C
+      g.player.x = cx - (ANTI_ROOM + din) / ANTI_K * CELL; g.player.vx = g.player.vy = 0;
+      let t0 = -1, t = 0; run(g, 1.5, 1 / 60, () => { t += 1 / 60; if (a.pinned && t0 < 0) t0 = t; });
+      if (t0 >= 0 && g.world.solidAtPx(a.ix, a.iy)) pins++; else miss.push(`${din}/${k}`);
+    }
+    check('D-440 Antipode pin fix (B-169): a mirror 0.2–0.3 cell inside the rim\'s rock face pins it within 1.5 s (ANTI_PIN 0.4; 8 seeds)',
+      ANTI_PIN === 0.4 && pins === 16, `pins ${pins}/16 ` + miss.slice(0, 4).join(' '));
   }
   { // the shell: shut takes 0 (direct + beam hp), pinned it lands; a beam target either way
     const { g, a } = live(4242, 'drift', 1), w = g.world; run(g, 1);

@@ -1,14 +1,15 @@
 // S-107a the Antipode (M36, D-434 / D-435, `07-…-52`): the fourth boss, under the Gyre's lair (256 worlds). It rises once the
 // Gyre is down and the core comes within BOSS_WAKE_R cells of the lair centre C (after an ANTI_RISE_S tell). Rule (mirror):
 // its intent I = C − ANTI_K × (P − C), P the core; it moves to I at ANTI_SPEED through open cells only (body.js, it slides
-// along rock). Consequence (pinned = open): I in a solid cell and the body stopped ≥ ANTI_PIN cells short of it: its shell
+// along rock). Consequence (pinned = open): I in a solid cell and the body stopped ≥ ANTI_PIN cells short of it (D-440: 0.4, so I in rock with the body
+// stopped always pins; 0.75 left a stalemate): its shell
 // opens and the beam hurts it; otherwise a beam does 0. Counter (it bores): pinned, it opens the first solid cell toward I
 // every ANTI_BORE_S (rock, dense, woven; no yield; ore, sites, bedrock and anything past ANTI_R cells of C stop it), so each
 // pin lasts a few bores. Leash: the core past ANTI_R + 2 cells of C sends it home, shut; away > 2 × BOSS_WAKE_R for
 // ANTI_RESET_S puts it back at rest, whole (it rises again on the next approach; weather and rifts resume meanwhile). The body joins `beamFoes` (spitter.js) while live: the beam lowers its `hp`, `updateAnti` puts a
 // shut body's hp back (`antiHit` is the one rule). A touch shoves + heats, never hurts (both modes). S-107b Surge form: your beam
 // is mirrored back from I (`mirror`): pinned, I is in rock and the return is buried; unpinned it comes straight back.
-// S-107c1: its look is antiview.js (`a.marks`: the cells it bored, each drawn with a pale-gold rim for ANTI_MARK_S).
+// S-107c2: its sounds (rise, open, bore, undone; audio.js) and its map mark (antiview.js). S-107c1: its look is antiview.js (`a.marks`: the cells it bored, each drawn with a pale-gold rim for ANTI_MARK_S).
 // Only `game.antiDown` is saved (`anti` 0 / 1, format 45): a reload puts a whole Antipode back at rest (D-158).
 // Q-079 / D-437: the Gyre's lair is open cave on most seeds, so at each rise the rim re-forms (`reform`): open cells past
 // ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
@@ -64,7 +65,7 @@ export function antiHit(game, dmg) {
 function undone(game, a) {
   a.down = true; a.alive = false; game.antiDown = true; a.foes.length = 0;
   for (const [k, n] of Object.entries(ANTI_LOOT)) for (let i = 0; i < n; i++) game.spawnPickup(a.x, a.y, k, true);
-  game.burst(a.x, a.y, 70, `rgb(${ANTI_RGB})`, 320);
+  game.burst(a.x, a.y, 70, `rgb(${ANTI_RGB})`, 320); game.audio.antiUndone();
   if (game.audio.cache) game.audio.cache();
   game.addShake(6);
   a.toast = 'The Antipode is undone'; game.notify('anti');
@@ -76,7 +77,7 @@ export function updateAnti(game, dt) {
   if (!a || a.down || game.endSeq) return;
   if (!a.stirred) { if (!gyreDown(game)) return; a.stirred = true; a.toast = 'Something turns under the Gyre'; game.notify('anti'); }
   const p = game.player, cx = (a.cx + 0.5) * CELL, cy = (a.cy + 0.5) * CELL, dc = Math.hypot(p.x - cx, p.y - cy);
-  if (a.state === 'rest') { if (dc > BOSS_WAKE_R * CELL) return; a.state = 'rise'; a.riseT = ANTI_RISE_S; reform(game, a); game.audio.bossSting(); }
+  if (a.state === 'rest') { if (dc > BOSS_WAKE_R * CELL) return; a.state = 'rise'; a.riseT = ANTI_RISE_S; reform(game, a); game.audio.bossSting(); game.audio.antiRise(); }
   game.bossAwake = true; // weather and rifts wait (the bosses' rule)
   if (a.state === 'rise') { if ((a.riseT -= dt) > 0) return; a.state = 'live'; }
   if (a.held - a.hp > 0) antiHit(game, a.held - a.hp);
@@ -92,8 +93,10 @@ export function updateAnti(game, dt) {
   let moved = 0;
   if (d > 1e-6) { const s = Math.min(1, sp / d), m = moveBody(w, a, dx * s, dy * s); moved = Math.hypot(m.x, m.y); }
   const gap = Math.hypot(I.x - a.x, I.y - a.y);
+  const was = a.pinned;
   a.pinned = !a.home && w.solidAtPx(I.x, I.y) && gap >= ANTI_PIN * CELL && moved < 0.2 * Math.min(sp, d);
   a.open = a.pinned;
+  if (a.pinned && !was) game.audio.antiOpen(); // S-107c2: the shell opens (throttled 0.5 s in audio.js)
   if (!a.pinned) a.boreT = ANTI_BORE_S;
   else if ((a.boreT -= dt) <= 0) { a.boreT = ANTI_BORE_S; bore(game, a); }
   touch(game, a, dt);
@@ -157,7 +160,7 @@ function reform(game, a) {
 function bore(game, a) {
   const w = game.world, c = solidOnLine(w, a.x, a.y, a.ix, a.iy);
   if (!c || !BORE.has(w.get(c.x, c.y)) || Math.max(Math.abs(c.x - a.cx), Math.abs(c.y - a.cy)) > ANTI_R) return;
-  w.destroy(c.x, c.y); a.bores++; a.marks.push({ x: c.x, y: c.y, t: ANTI_MARK_S });
+  w.destroy(c.x, c.y); a.bores++; game.audio.antiBore(); a.marks.push({ x: c.x, y: c.y, t: ANTI_MARK_S });
 }
 
 /** Both forms: the core touching it is shoved off (HURT_KNOCKBACK) and heated by ANTI_HEAT, once per ANTI_TOUCH_CD_S; no damage. */
