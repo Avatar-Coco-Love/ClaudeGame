@@ -64,3 +64,11 @@ Continues `09-Implementation-Log-44.md` (part 44 at 7.5 KB after session 350). N
   `archive/changelog-v1.25.272-v1.25.275.md` (HISTORY_PARTS updated).
 - Workflow (D-138): too little: Design 357 specced a pin band ("the fresh 9 × 9 room") without measuring the lair's
   surroundings on seeds; CLAUDE.md's "measure before deciding" covers it, so no new rule. Too much: nothing new.
+
+## Build 360 — S-107b the Antipode's Surge form, the mirrored beam (v1.29.301, D-438)
+- `anti.js` `mirror`: held beam (not Weave) cast back from I, opposite direction, your reach, stopped by rock (pinned:
+  buried, length 0); tell line from frame 1, live after ANTI_LAG 0.3 s; Surge hurt 4 hp per hurt grace (8 / s); Pulse:
+  line while charging, one shot of 4 per burst. `bossrun` `cause()` counts `anti.js` as boss. New `anti.cjs` checks
+  (node + browser) fail on the old code (stash-proved). Measured: 24 hp in 3 s held, first hurt 0.317 s.
+- Looked: 1280 × 800, core 1 cell west of C, beam held east: the gold return line runs from the free rhombus back onto
+  the core, over the core's own beam. Readable; S-107c's look can part the two colours. No bug.
