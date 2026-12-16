@@ -206,6 +206,15 @@ async function nodeChecks(check) {
       charging && pulse.lost === ANTI_SHOT_DMG && pulse.shots === 1 && weave.ret === null && weave.lost === 0,
       JSON.stringify({ f, rate, want, pin, wall, drift, both, charging, pulse, weave }));
   }
+  { // B-170 (audit 364): a Pulse burst fired before it went live (at rest, in its rise) is no shot; only a burst once live is
+    const g = make(4242, 'surge'), a = down(g, [GYRE_RING]), p = g.player; g.beamMode = 'pulse'; g.beam.on = false; g.beam.charge = 0;
+    g.beam.flashLine = { ox: 1 }; at(g, a.cx - 1, a.cy); p.angle = 0; p.invuln = 0; const h0 = p.integrity;
+    run(g, ANTI_RISE_S / 2); g.beam.flashLine = { ox: 2 }; run(g, ANTI_RISE_S / 2 + 0.5, 1 / 60, () => { p.angle = 0; });
+    const stale = { state: a.state, shots: a.shots, lost: h0 - p.integrity };
+    g.beam.flashLine = { ox: 3 }; updateAnti(g, 1 / 60); const fresh = { shots: a.shots, lost: h0 - p.integrity };
+    check('B-170 Antipode: a Pulse burst from before it went live (at rest or in its rise) never fires a return shot; a burst once live does (one)',
+      stale.state === 'live' && stale.shots === 0 && stale.lost === 0 && fresh.shots === 1 && fresh.lost === ANTI_SHOT_DMG, JSON.stringify({ stale, fresh }));
+  }
   { // undone: loot once, toast; the Triad on Gyre + Crucible down with the Antipode alive; save
     const { g, a } = live(31337, 'drift', 2), w = g.world;
     for (let j = -1; j <= 1; j++) for (let i = 4; i <= 7; i++) w.cells[(a.cy + j) * w.w + a.cx + i] = T.BEDROCK;
