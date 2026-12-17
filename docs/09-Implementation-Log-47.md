@@ -53,3 +53,10 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
 - Observed: a replayed code has nothing to beat (only "Best of n cycles"), the Cycles sheet's code can't be copied, and
   a never-finished player has no field for a friend's code (by design, Q-081). No bug.
 - Planned M38 the world remembered: S-109a / b (`07-Build-Specs-55.md`, D-450). Next: Build 373 S-109a.
+
+## Build 373 — S-109a this world's best (v1.31.314, D-451)
+- `worldRuns` / `worldRow` in `worldcode.js` (imports `fmtTime`; `main.js` call only widened, still 590 lines);
+  `ledgerui.js` run markers. `worldcode.cjs`: 2 Node + 2 browser checks (fail on the old code: no `worldRuns`);
+  `textsweep.cjs` plants one code played 3 times (cycle 4).
+- Observed: the label and value touched ("This worldrun 3") at 320 × 568 Large → `gap: 10px` on the code rows;
+  card still no scroll. Screenshot viewed. No bug.

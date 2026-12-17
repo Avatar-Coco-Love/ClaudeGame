@@ -7,6 +7,9 @@
 // S-108b (codeStart): the New Cycle card's "Have a world code?" field at 320×568 Large, by touch: a bad code says so and
 // never starts; Esc closes the field, not the card; a typed code (lower case, no dash) shows "Cycle n from …" and Begin
 // starts that seed and lean (cells equal a direct new Game), mode kept, the finish records that seed; the Guide row. Shot: worldcode-field.
+// S-109a (worldBest): worldRuns on 0 / 1 / 3 runs (another leaning, no seed, cycle 0 never match; a tie keeps the earlier
+// cycle); a planted 3rd run of one code finishes → the Ending's "This world" row (fits 320×568 Large, no scroll), the
+// Cycles sheet marks exactly those 3 rows "run k of 3" and the best "· best"; a first run shows no row. Shot: worldcode-best.
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -56,6 +59,61 @@ async function nodeChecks(check) {
     try { new Game({ seed: 9, mode: 'drift', audio: quiet, save: up }); } catch (e) { err = e.message; }
     check('S-108a world code: a format-45 save upgrades to SAVE_FORMAT unchanged (its rows keep no seed) and loads', up && up.v === SAVE_FORMAT && J(up.records.cycles) === J(s.records.cycles) && !err, J({ up: up && up.records, err }));
   }
+  await bestNode(check);
+}
+
+async function bestNode(check) {
+  const { worldRuns, worldRow, codeRow } = await import('../src/worldcode.js');
+  const cy = { 0: { time: 100, lean: 'heavy' }, 1: { time: 900, lean: 'heavy', seed: 5 }, 2: { time: 600, lean: 'knotted', seed: 5 }, 3: { time: 700, lean: 'heavy', seed: 5 },
+    4: { time: 700, lean: 'heavy', seed: 5 }, 5: { time: 650, lean: 'heavy', seed: 6 }, 6: { time: 400, lean: 'heavy' } };
+  const none = worldRuns(cy, 9, 'heavy'), one = worldRuns(cy, 6, 'heavy'), three = worldRuns(cy, 5, 'heavy'), other = worldRuns(cy, 5, 'knotted'), bad = worldRuns(undefined, 5, 'heavy');
+  check('S-109a this world: worldRuns counts 0 / 1 / 3 runs of a seed + leaning (another leaning, no seed, cycle 0 never match), best the shortest, a tie keeps the earlier cycle',
+    none.runs === 0 && none.best === null && one.runs === 1 && one.bestCycle === 5 && three.runs === 3 && J(three.list) === '[1,3,4]' && three.best === 700 && three.bestCycle === 3
+    && other.runs === 1 && other.bestCycle === 2 && bad.runs === 0, J({ none, one, three, other, bad }));
+  const r4 = worldRow(cy, 4), r3 = worldRow(cy, 3), r5 = worldRow(cy, 5), r1 = worldRow(cy, 1);
+  check('S-109a this world: the Ending row reads "run 3 · best 11m 40s" (a tie is not a new best), "run 2 · new best"; a first run and cycle 0 have none; codeRow adds it after the code',
+    /This world.*run 3 · best 11m 40s/.test(r4) && /run 2 · new best/.test(r3) && /run 1 · best 11m 40s/.test(r1) && r5 === '' && worldRow(cy, 0) === '' && worldRow(cy, 6) === ''
+    && codeRow(cy[4], cy, 4).endsWith(r4) && codeRow(cy[5], cy, 5) === codeRow(cy[5]), J({ r4, r3, r5, r1 }));
+}
+
+/** S-109a: a code's 3rd run finishes: the Ending's "This world" row and the Cycles sheet's run markers. */
+async function worldBest(browser, url, check, errors, shots) {
+  const { encode } = await import('../src/worldcode.js'), X = 31337, Y = 2024, code = encode(X, 'welling');
+  const pg = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+  pg.on('pageerror', e => errors.push('worldcode best: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.evaluate(async ([X, Y]) => {
+    dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: X, mode: 'drift', audio: au, lean: 'welling' }).toSave(); s.cycle = 4;
+    s.records = { best: 600, cycles: { 0: { time: 999, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'welling', seed: X },
+      2: { time: 600, drift: 2, surge: 3, lean: 'knotted', seed: Y }, 3: { time: 700, drift: 2, surge: 3, lean: 'welling', hall: true, seed: X } } };
+    s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
+    localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
+  }, [X, Y]);
+  await pg.reload(); await pg.waitForTimeout(300);
+  await pg.tap('#continue'); await pg.waitForTimeout(500);
+  await pg.evaluate(() => { window.__lumen.game.stats.time = 800; window.__lumen.dev.relightAll(); });
+  await pg.waitForTimeout(300);
+  await pg.evaluate(() => { const g = window.__lumen.game; if (g.endSeq) g.endSeq.t = 1e9; });
+  await pg.waitForTimeout(400);
+  await pg.touchscreen.tap(160, 284); await pg.waitForTimeout(400);
+  if (shots) await pg.screenshot({ path: `${shots}/worldcode-best-320x568.png` });
+  const card = await pg.evaluate(() => { const sh = document.querySelector('#ending .sheet'), c = sh.getBoundingClientRect(), w = document.querySelector('#ending-stats .end-world');
+    const q = w && w.getBoundingClientRect();
+    return { open: !document.getElementById('ending').classList.contains('hidden'), world: w && w.textContent, t: c.top, b: c.bottom, scroll: sh.scrollHeight - sh.clientHeight,
+      row: q && { l: q.left, r: q.right, h: q.height }, rec: window.__lumen.game.records.cycles[4] }; });
+  check('S-109a this world: a code\'s 3rd run (800 s, best 700 s) shows "This world · run 3 · best 11m 40s" on the Ending, one line, fitting 320×568 Large (no scroll)',
+    card.open && card.rec && card.rec.seed === X && card.world === 'This worldrun 3 · best 11m 40s' && card.row && card.row.l >= 0 && card.row.r <= 320 && card.row.h < 40
+    && card.t >= 0 && card.b <= 568 && card.scroll <= 0, J(card));
+  await pg.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await pg.reload(); await pg.waitForTimeout(300);
+  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  const rows = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('#cycles-body .cy-row')].map(li => [li.dataset.cycle, (li.querySelector('.cy-code') || {}).textContent || null])));
+  const c2 = encode(Y, 'knotted');
+  check('S-109a this world: the Cycles sheet marks exactly that code\'s 3 rows "run k of 3", its best "· best"; another code and cycle 0 unmarked',
+    rows[1] === `World code ${code} · run 1 of 3` && rows[3] === `World code ${code} · run 2 of 3 · best` && rows[4] === `World code ${code} · run 3 of 3`
+    && rows[2] === `World code ${c2}` && rows[0] === null, J({ rows, code }));
+  await pg.close();
 }
 
 async function browserChecks(browser, url, check, errors, shots) {
@@ -103,6 +161,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     by(3) === 'World code ' + want[0] && by(1) === 'World code ' + want[1] && by(2) === 'World code ' + want[2] && by(0) === null, J({ rows, want }));
   await ctx.close();
   await codeStart(browser, url, check, errors, shots);
+  await worldBest(browser, url, check, errors, shots);
 }
 
 /** S-108b: begin a New Cycle from a typed World code. */

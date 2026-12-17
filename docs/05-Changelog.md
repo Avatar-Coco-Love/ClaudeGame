@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.31.314 — 2026-12-17
+- **This world:** finish a world you began from its code again and the Ending shows "This world · run 3 · best …"
+  (or "new best"); the Cycles sheet marks each run of that code "run k of n" and its best run "· best".
+
 ## v1.31.313 — 2026-12-17
 - No change in play: a design pass. World codes were played in Drift and in Surge (same world, each in its own mode);
   next, a world played again from its code will show your best run on it, and the Ledger will let you play it again.

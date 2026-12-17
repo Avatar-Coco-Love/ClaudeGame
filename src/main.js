@@ -464,7 +464,7 @@ $('menu-btn').addEventListener('click', toTitle);
 let endingOpen = false, endSkip = false;
 function openEnding() {
   const e = endingSummary(game), row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
-  $('ending-stats').innerHTML = row('Time to light them all', e.time) + ledgerRows(game, row) + codeRow(game.records.cycles && game.records.cycles[game.cycle]) + row('Cells mined', e.mined) +
+  $('ending-stats').innerHTML = row('Time to light them all', e.time) + ledgerRows(game, row) + codeRow(game.records.cycles && game.records.cycles[game.cycle], game.records.cycles, game.cycle) + row('Cells mined', e.mined) +
     row('Spires relit in Drift', e.drift) + row('Spires relit in Surge', e.surge) + (e.restored ? row('Spires restored', e.restored) : '') +
     row('Glitches cleared', e.glitches) + (e.bosses !== null ? row('Bosses', `${e.bosses} / ${e.bossN}`) : '') + row('Feats', `${e.feats} / ${e.featN}`) + (e.cycle >= 1 && Number.isFinite(e.best) ? row(`Best of ${e.cycle + 1} cycles`, fmtTime(e.best)) : '');
   closePanel(); endingOpen = true; back.opened('ending', closeEnding); $('hint').classList.add('hidden'); $('ending').classList.remove('hidden'); $('ending-continue').focus(); // B-054: no hint under the card (B-008)

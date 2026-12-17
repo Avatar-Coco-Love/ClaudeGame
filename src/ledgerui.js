@@ -1,6 +1,6 @@
 // S-101c the Cycles sheet (M30, D-377): the title's cycle line (cycle ≥ 1) opens a back.js layer listing every finished
 // cycle, newest first, one row each: "Cycle n", the leaning's map glyph and name (or Plain), the time, and both Spire
-// counts ("Drift n · Surge n", neither ranked: pillar 2; S-105c: "· ✓ Hallmark" when hallmarked; S-108a: "World code …" when it has a seed). The list scrolls inside the sheet. No delete, no share.
+// counts ("Drift n · Surge n", neither ranked: pillar 2; S-105c: "· ✓ Hallmark" when hallmarked; S-108a: "World code …" when it has a seed; S-109a: "· run k of n · best" for a code played 2+ times). The list scrolls inside the sheet. No delete, no share.
 // Text only via textContent; the ledger is read cleaned (cleanCycles, B-057).
 import { LEANINGS } from './config-2.js';
 import { validLean } from './lean.js';
@@ -8,7 +8,7 @@ import { cleanCycles } from './ledger.js';
 import { fmtTime } from './ending.js';
 import { glyph } from './maplegend.js';
 import { back } from './back.js';
-import { codeSeed, encode } from './worldcode.js';
+import { codeSeed, encode, worldRuns } from './worldcode.js';
 
 const count = n => (Number.isInteger(n) && n >= 0 ? n : 0);
 
@@ -25,7 +25,7 @@ export function setupLedger(read) {
   let open = false;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   function fill() {
-    const save = read(), rows = ledgerList(save && save.records);
+    const save = read(), rows = ledgerList(save && save.records), all = cleanCycles(save && save.records && save.records.cycles) || {};
     body.textContent = '';
     if (!rows.length) { body.appendChild(el('li', 'cy-none', 'No cycle finished yet.')) /* B-157: a list's only children are <li> */; return; }
     for (const r of rows) {
@@ -35,7 +35,10 @@ export function setupLedger(read) {
       lean.append(el('span', null, L ? L.name : 'Plain'));
       li.append(el('span', 'cy-n', 'Cycle ' + r.cycle), lean, el('span', 'cy-time', fmtTime(r.time)), el('span', 'cy-spires', `Drift ${r.drift} · Surge ${r.surge}`));
       if (r.hall) li.lastChild.append(el('span', 'cy-hall', ' · ✓ Hallmark')); // S-105c: that world was hallmarked
-      if (r.seed !== undefined) li.append(el('span', 'cy-code', 'World code ' + encode(r.seed, r.lean))); // S-108a: that world again
+      if (r.seed !== undefined) { // S-108a: that world again; S-109a: " · run k of n", and "· best" on that code's best run
+        const w = worldRuns(all, r.seed, r.lean);
+        li.append(el('span', 'cy-code', 'World code ' + encode(r.seed, r.lean) + (w.runs >= 2 ? ` · run ${w.list.indexOf(r.cycle) + 1} of ${w.runs}` + (w.bestCycle === r.cycle ? ' · best' : '') : '')));
+      }
       body.appendChild(li);
     }
   }
