@@ -14,7 +14,8 @@ async function plant(pg) {
     const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
     const s = new Game({ seed: 4242, mode: 'drift', audio: au, size: 160, lean: 'welling' }).toSave(); s.ended = true; s.endedAt = 300; s.cycle = 3;
     s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'knotted', hall: true, seed: 2 ** 31 - 1 },
-      2: { time: 700, drift: 2, surge: 3, lean: 'welling', seed: 1337 }, 3: { time: 300, drift: 4, surge: 1, lean: 'welling', seed: 4242 } } }; // S-108a: World codes on the Ledger and the Ending
+      2: { time: 700, drift: 2, surge: 3, lean: 'welling', seed: 4242 }, 3: { time: 300, drift: 4, surge: 1, lean: 'welling', seed: 4242 } } }; // S-108a: World codes on the Ledger and the Ending
+    s.records.cycles[4] = { time: 400, drift: 3, surge: 2, lean: 'welling', seed: 4242 }; s.cycle = 4; // S-109a: one code played 3 times ("This world", "run k of 3 · best")
     localStorage.setItem(SAVE, JSON.stringify(s)); localStorage.setItem(SETTINGS, JSON.stringify({ largeText: true, tutorialAsked: true }));
   }, [SAVE, SETTINGS]);
   await pg.reload(); await pg.waitForTimeout(300);

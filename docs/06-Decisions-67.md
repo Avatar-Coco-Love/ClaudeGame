@@ -58,3 +58,10 @@ alternatives). D-445 on.
 - Rejected: a new ring and the supporter purchase (still parked, D-446: no testers, no audience); a daily world or ghost
   runs (more cycle depth / a recording system with no play data); a per-mode best (ranks the modes, pillar 2); codes on
   New World for players with no finished cycle (skips the Hearth; Q-081).
+
+## D-451 — S-109a this world's best: one row after the code, a tie is not a new best (Build 373)
+- `worldcode.js` `worldRuns` (pure) matches Ledger rows of cycle ≥ 1 by seed + leaning; `codeRow` appends "This world"
+  only at 2+ runs (a first play's card unchanged); the Cycles sheet adds " · run k of n" and "· best" to the code line.
+  An equal time keeps the earlier run as best, so "new best" means strictly faster. No save change (rows keep seed, lean).
+- Rejected: the run count on the "Best of n cycles" row (mixes every world with this one); a separate "Best" row (one
+  more line on the 320 × 568 card, which has no room to spare, D-448); a per-mode best (pillar 2, D-450).
