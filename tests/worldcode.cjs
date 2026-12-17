@@ -102,3 +102,4 @@ async function browserChecks(browser, url, check, errors, shots) {
 }
 
 module.exports = { nodeChecks, browserChecks };
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browserChecks, shot: process.env.SPIRE_SHOT });
