@@ -167,6 +167,12 @@
       <header><h2 id="lean-title">New Cycle</h2><button id="lean-close" aria-label="Close">✕</button></header>
       <p id="lean-lead"></p>
       <div id="lean-btns"></div>
+      <button id="lean-code-open" class="secondary">Have a world code?</button> <!-- S-108b: begin from a World code -->
+      <div id="lean-code" class="hidden">
+        <label for="lean-code-in">World code</label>
+        <div class="code-row"><input id="lean-code-in" type="text" inputmode="text" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX" aria-describedby="lean-code-msg"><button id="lean-code-go">Begin</button></div>
+        <p id="lean-code-msg" role="status"></p>
+      </div>
     </div>
   </div>
 

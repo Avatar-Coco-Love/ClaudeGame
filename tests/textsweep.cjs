@@ -32,6 +32,7 @@ const OVERLAYS = [
   ['feedback', '#feedback', async pg => { await pg.tap('#settings-btn'); await pg.waitForTimeout(150); await pg.tap('#feedback-open'); }, '#feedback-close'],
   ['cycles', '#cycles', async pg => pg.tap('#cycle-line'), '#cycles-close'],
   ['chooser', '#lean', async pg => pg.tap('#new-cycle'), null],
+  ['chooser code', '#lean', async pg => { await pg.tap('#new-cycle'); await pg.waitForTimeout(150); await pg.tap('#lean-code-open'); await pg.waitForTimeout(100); await pg.fill('#lean-code-in', 'WWWW-WWWW'); }, '#lean-close'], // S-108b: the field, a code that doesn't read
   ['map', '#mapview', async pg => { await inGame(pg); await pg.evaluate(async () => { const { allKinds } = await import('/src/maplegend.js'), L = window.__lumen; L.mapView.show(); L.mapView.buildLegend(allKinds()); }); }, null],
   ...['core', 'nexus', 'research', 'craft'].map(t => [`matrix ${t}`, '#matrix', tab(t), '#matrix-close']),
   ['ending', '#ending', async pg => { await atNexus(pg); await pg.tap('#matrix-btn'); await pg.waitForTimeout(200); await pg.tap('#ending-open'); }, null],

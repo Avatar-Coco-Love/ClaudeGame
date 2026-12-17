@@ -78,6 +78,7 @@ export const MINOR_NAMES = {
   '1.21': 'M26 Temper',
   '1.28': 'M34 Hallmark', // D-426: ships with S-105d2
   '1.30': 'M36 the Antipode', // D-443: ships with S-107d
+  '1.31': 'M37 the World code', // D-446: ships with S-108b
   '1.29': 'M35 Launch prep', // D-433: ships with S-106c
   '1.27': 'M31 Seam', // D-406: ships with S-102d after M33
   '1.26': 'M33 Tutorial', // D-416: ships with S-104d2

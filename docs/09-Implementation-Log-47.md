@@ -36,3 +36,12 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
   line still overflowed 39 px for wide codes → the code is the button and the lead line yields on small phones (D-448).
 - `worldcode.cjs` (6 node, 3 browser checks); `textsweep.cjs` plant gains seeds (codes on the Ending + Cycles sheet).
   Screenshot viewed (320 × 568 Large). No bug. Next: Build 371 S-108b (the code typed on the New Cycle card).
+
+## Build 371 — S-108b begin a New Cycle from a code, M37 ✅ (v1.31.312, D-449)
+- `leanui.js`: "Have a world code?" row; the field (maxlength 12, caps) replaces the leaning buttons, back layer
+  `leancode`; live line (guide / "Cycle n from …" / "doesn't read"); Begin / Enter → `onPick(lean, seed)`. `main.js`
+  passes the cycle number and starts the code's seed. Guide: World code row under Hallmark (`guide.js` `CODE_CARD`).
+- Observed: the field beside the buttons scrolled the card 68 px at 320 × 568 Large → in their place (D-449). The
+  default Begin button read as disabled (white box) → cyan fill. Screenshot viewed (320 × 568 Large).
+- `worldcode.cjs` + 4 browser checks (typo refused, Esc closes the field only, typed lower-case code = direct Game cells,
+  Surge kept, Ledger row seed, Guide row); `textsweep.cjs` 14 overlays (the field with WWWW-WWWW). No bug.

@@ -4,6 +4,9 @@
 // cleanCycles keeps only a codable seed; a format-45 save (no seeds) upgrades and loads. Browser: a cycle-3 finish's
 // ending card shows "World code XXXX-XXXX", the code a button that copies it (fits 320×568 Large, no scroll); the Cycles
 // sheet shows the code on a row with a seed, none on cycle 0. Shot: worldcode-ending.
+// S-108b (codeStart): the New Cycle card's "Have a world code?" field at 320×568 Large, by touch: a bad code says so and
+// never starts; Esc closes the field, not the card; a typed code (lower case, no dash) shows "Cycle n from …" and Begin
+// starts that seed and lean (cells equal a direct new Game), mode kept, the finish records that seed; the Guide row. Shot: worldcode-field.
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -99,6 +102,64 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('S-108a world code: the Cycles sheet shows each row\'s code (cycles 1–3), none on cycle 0',
     by(3) === 'World code ' + want[0] && by(1) === 'World code ' + want[1] && by(2) === 'World code ' + want[2] && by(0) === null, J({ rows, want }));
   await ctx.close();
+  await codeStart(browser, url, check, errors, shots);
+}
+
+/** S-108b: begin a New Cycle from a typed World code. */
+async function codeStart(browser, url, check, errors, shots) {
+  const { encode } = await import('../src/worldcode.js'), SEED = 987654321, LEAN = 'welling', code = encode(SEED, LEAN);
+  const pg = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+  pg.on('pageerror', e => errors.push('worldcode field: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.evaluate(async () => {
+    dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: 4242, mode: 'surge', audio: au }).toSave(); s.ended = true; s.endedAt = 300; s.cycle = 2;
+    localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
+  });
+  await pg.reload(); await pg.waitForTimeout(300);
+  await pg.tap('#new-cycle'); await pg.waitForTimeout(200);
+  const st = () => pg.evaluate(() => ({ card: !document.getElementById('lean').classList.contains('hidden'), field: !document.getElementById('lean-code').classList.contains('hidden'),
+    msg: document.getElementById('lean-code-msg').textContent, bad: document.getElementById('lean-code-msg').classList.contains('bad'), focus: document.activeElement && document.activeElement.id,
+    title: !document.getElementById('title').classList.contains('hidden'), seed: window.__lumen.game ? window.__lumen.game.world.seed : null }));
+  await pg.tap('#lean-code-open'); await pg.waitForTimeout(150);
+  const opened = await st();
+  const bad = code.slice(0, 8) + (code[8] === '0' ? '1' : '0'); // one character changed
+  await pg.fill('#lean-code-in', bad); await pg.tap('#lean-code-go'); await pg.waitForTimeout(300);
+  const refused = await st();
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+  const esc = await st();
+  await pg.tap('#lean-code-open'); await pg.waitForTimeout(150);
+  await pg.type('#lean-code-in', code.replace('-', '').toLowerCase()); await pg.waitForTimeout(150);
+  const fits = await pg.evaluate(() => { const sh = document.querySelector('#lean .sheet'), r = sh.getBoundingClientRect(), q = id => document.getElementById(id).getBoundingClientRect();
+    return { t: r.top, b: r.bottom, l: r.left, rt: r.right, scroll: sh.scrollHeight - sh.clientHeight, go: q('lean-code-go').height, inp: q('lean-code-in').height, goR: q('lean-code-go').right }; });
+  const good = await st();
+  if (shots) await pg.screenshot({ path: `${shots}/worldcode-field-320x568.png` });
+  await pg.tap('#lean-code-go'); await pg.waitForTimeout(600);
+  const g = await pg.evaluate(async ([SEED, LEAN]) => {
+    const L = window.__lumen.game, { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const d = new Game({ seed: SEED, mode: 'drift', audio: au, lean: LEAN });
+    const same = L.world.cells.length === d.world.cells.length && L.world.cells.every((c, i) => c === d.world.cells[i]);
+    L.stats.time = 800; window.__lumen.dev.relightAll();
+    return { seed: L.world.seed, lean: L.lean, cycle: L.cycle, mode: L.mode, same, card: !document.getElementById('lean').classList.contains('hidden') };
+  }, [SEED, LEAN]);
+  await pg.waitForTimeout(300);
+  const rec = await pg.evaluate(() => { const g = window.__lumen.game; if (g.endSeq) g.endSeq.t = 1e9; return null; });
+  await pg.waitForTimeout(400);
+  const row = await pg.evaluate(() => window.__lumen.game.records.cycles && window.__lumen.game.records.cycles[3]);
+  const guide = await pg.evaluate(async () => { const { guideState, renderGuide } = await import('/src/guide.js'), box = document.createElement('div');
+    renderGuide(box, guideState(window.__lumen.game), k => k, true); const c = box.querySelector('[data-card="wcode"]');
+    return c && { cls: c.className, text: c.textContent, after: c.previousElementSibling === box.querySelector('[data-card="hall"]') }; });
+  check('S-108b world code: the Guide\'s World code row sits under the Hallmark row, lit in cycle 3, and names the code\'s use',
+    guide && !/locked/.test(guide.cls) && guide.after && /starts that world again, for you or a friend/.test(guide.text), J({ guide }));
+  check('S-108b world code: the New Cycle card\'s "Have a world code?" opens a focused field; a one-character typo says "That code doesn\'t read" and never starts; Esc closes the field, not the card',
+    opened.card && opened.field && opened.focus === 'lean-code-in' && refused.card && refused.field && refused.bad && /doesn.t read/.test(refused.msg) && refused.title
+    && esc.card && !esc.field && esc.focus === 'lean-code-open', J({ opened, refused, esc }));
+  check('S-108b world code: a typed code (lower case, no dash) reads "Cycle 3 from <code>: Welling"; Begin starts that seed and leaning (cells equal a direct new Game), Surge kept, cycle 3; field ≥ 44 px, card fits 320×568 Large',
+    good.msg === `Cycle 3 from ${code}: Welling` && !good.bad && g.seed === SEED && g.lean === LEAN && g.same && g.cycle === 3 && g.mode === 'surge' && !g.card
+    && fits.go >= 44 && fits.inp >= 44 && fits.t >= 0 && fits.b <= 568 && fits.l >= 0 && fits.rt <= 320 && fits.goR <= 320 && fits.scroll <= 0, J({ good, g, fits, code }));
+  check('S-108b world code: a cycle begun from a code records that seed on its Ledger row (the code a friend compares)', row && row.seed === SEED && row.lean === LEAN, J({ row }));
+  await pg.close();
 }
 
 module.exports = { nodeChecks, browserChecks };

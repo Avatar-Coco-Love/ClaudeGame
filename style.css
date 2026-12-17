@@ -379,6 +379,11 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #lean .sheet { width: min(440px, 100%); background: rgb(8, 12, 32); } #lean-lead { margin: 0 0 12px; opacity: .85; } #lean-close { flex: none; background: none; border: 1px solid var(--line); border-radius: 8px; min-width: 44px; min-height: 44px; }
 #lean-btns { display: flex; flex-direction: column; gap: 10px; } #lean-btns .big { margin: 0; min-height: 44px; } #lean-btns .lean-glyph { vertical-align: middle; margin-right: 6px; } #lean-btns small { display: block; font-size: calc(12px * var(--ts)); opacity: .7; }
 #lean-btns .lean-hall, .cy-hall { color: var(--cyan); } /* S-105c: hallmarked */
+#lean-code-open { display: block; width: 100%; margin: 10px 0 0; min-height: 44px; background: none; border: 1px dashed var(--line); color: var(--cyan); } /* S-108b */
+#lean-code { margin-top: 12px; } #lean-code label { display: block; font-size: calc(13px * var(--ts)); opacity: .85; margin-bottom: 4px; }
+#lean-code .code-row { display: flex; gap: 8px; } #lean-code-go { flex: none; min-height: 44px; min-width: 76px; margin: 0; border: 1px solid var(--cyan); border-radius: 9px; background: rgba(46,242,255,.14); color: #fff; font-weight: 600; }
+#lean-code-in { flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; font: inherit; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: rgba(2,3,10,.6); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; }
+#lean-code-msg { margin: 6px 0 0; min-height: 1.3em; font-size: calc(13px * var(--ts)); color: var(--cyan); } #lean-code-msg.bad { color: var(--gold); }
 body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s; }
 #world-note { margin: -4px auto 12px; max-width: 360px; font-size: calc(12px * var(--ts)); color: var(--dim); line-height: 1.35; overflow-wrap: anywhere; } /* D-228 */
 #cycle-line { display: block; margin: -4px auto 12px; min-height: 44px; padding: 4px 12px; color: var(--cyan); letter-spacing: .08em; background: none;
