@@ -26,3 +26,13 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
   close (the Rift runner feat needs all 9, so practically never). Logged in `04-Roadmap-9`.
 - Workflow (D-138): too little: gate bots copying game rules (fixed by D-447). Too much: nothing new. Next: Build 370
   S-108a the World code.
+
+## Build 370 — S-108a the World code, kept and shown (v1.30.311, D-448)
+- `worldcode.js`: `encode(seed, lean)` → `XXXX-XXXX` (Crockford 32: 31 seed + 3 lean + 6 check bits), `decode(text)`
+  (case, spaces, dash, I / L / O read) → `{ seed, lean }` or null; `codeRow` / `copyCode` for the Ending card.
+- Save 46 (identity step): `records.cycles[n].seed`, written by `recordCycle` for cycle ≥ 1 in a fresh 256 world;
+  `cleanCycles` keeps only a codable seed. Cycles sheet (`ledgerui.js`): a "World code …" line on rows with a seed.
+- First try (dd with a Copy button) squeezed the label column and scrolled 285 px at 320 × 568 Large; then a full-width
+  line still overflowed 39 px for wide codes → the code is the button and the lead line yields on small phones (D-448).
+- `worldcode.cjs` (6 node, 3 browser checks); `textsweep.cjs` plant gains seeds (codes on the Ending + Cycles sheet).
+  Screenshot viewed (320 × 568 Large). No bug. Next: Build 371 S-108b (the code typed on the New Cycle card).

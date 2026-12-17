@@ -28,3 +28,12 @@ alternatives). D-445 on.
   own (D-443), only the rule it predicts is shared. Bot code still never feeds back into `src/`.
 - Rejected: a test comparing the two sets (one more thing to keep, when the import makes drift impossible); leaving
   the copy (its first drift was caught only because the spec named the bot).
+
+## D-448 — the World code's check and its place on the Ending card (Build 370, S-108a)
+- The 6-bit check is a weighted sum mod 61 of the data's 5-bit groups (weights 1…7), not a seeded hash: it catches
+  every one-character change (tested: 1000 seeds × 6 leans × 248 changes), a hash misses 1 in 64. A seed is recorded
+  only for a New Cycle's fresh, ungrown 256 world (a 160 or grown world is not what the code would make).
+- On the Ending card the code is one full-width line, "World code" and the code itself as the copy button (cyan, dotted
+  underline; the label reads "Copied"), and on a small phone (≤ 400 × 600) the lead line gives way to it. A separate
+  "Copy" button pushed WWWW-WWWW 39 px past 320 at Large text, and a dt / dd row widened the value column for all rows.
+- Rejected: a seeded hash (spec wording; misses 1.6 % of typos); wrapping the line (scrolled 9 px); a smaller font.

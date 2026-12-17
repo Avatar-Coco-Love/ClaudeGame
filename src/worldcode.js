@@ -1,0 +1,55 @@
+// S-108a the World code (M37, D-446 / D-448): a New Cycle's world (seed + leaning) as 8 characters, Crockford base 32,
+// shown "XXXX-XXXX". 40 bits: 31 seed bits, 3 lean bits (0 Plain, 1…5 LEAN_KEYS order), a 6-bit check. The check is a
+// weighted sum mod 61 of the data's 5-bit groups (D-448: it catches every one-character change, a hash only 63 / 64).
+// decode ignores case, spaces and dashes, reads I / L as 1 and O as 0; null on a bad length, character, check or lean.
+// No DOM at import: codeRow / copyCode serve the Ending card (main.js); the Cycles sheet (ledgerui.js) shows encode().
+import { LEAN_KEYS, validLean } from './lean.js';
+
+const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ', P = 61;
+const SEED_MAX = 2 ** 31;
+/** A seed a code can hold: an integer 0 ≤ s < 2^31 (every seed main.js draws). */
+export const codeSeed = s => Number.isInteger(s) && s >= 0 && s < SEED_MAX;
+
+// data = seed · 8 + lean (34 bits). Groups: the top 30 bits as six 5-bit groups (chars 0–5), then the low 4 bits (char 6's top).
+function check(data) {
+  let sum = 7 * (data % 16), top = Math.floor(data / 16);
+  for (let i = 5; i >= 0; i--) { sum += (i + 1) * (top % 32); top = Math.floor(top / 32); }
+  return sum % P;
+}
+
+/** "XXXX-XXXX" for `seed` and `lean` (a LEANINGS key or null = Plain); null when the seed can't be coded. */
+export function encode(seed, lean) {
+  if (!codeSeed(seed)) return null;
+  const L = validLean(lean), data = seed * 8 + (L ? LEAN_KEYS.indexOf(L) + 1 : 0);
+  let v = data * 64 + check(data), out = '';
+  for (let i = 0; i < 8; i++) { out = ABC[v % 32] + out; v = Math.floor(v / 32); }
+  return out.slice(0, 4) + '-' + out.slice(4);
+}
+
+/** `{ seed, lean }` (lean null = Plain) from typed text, or null when it doesn't read. */
+export function decode(text) {
+  if (typeof text !== 'string') return null;
+  const s = text.toUpperCase().replace(/[\s-]/g, '').replace(/[IL]/g, '1').replace(/O/g, '0');
+  if (s.length !== 8) return null;
+  let v = 0;
+  for (const ch of s) { const d = ABC.indexOf(ch); if (d < 0) return null; v = v * 32 + d; }
+  const data = Math.floor(v / 64), lean = data % 8;
+  if (v % 64 !== check(data) || lean > LEAN_KEYS.length) return null;
+  return { seed: Math.floor(data / 8), lean: lean ? LEAN_KEYS[lean - 1] : null };
+}
+
+/** The Ending card's line for the finished cycle's Ledger entry (its `seed`, S-108a): one full-width <dd> (the value column
+ *  stays as narrow as before), "World code" and the code itself as the Copy button (D-448: a separate "Copy" didn't fit
+ *  320 px at Large text); '' without a seed. */
+export function codeRow(entry) {
+  const code = entry && codeSeed(entry.seed) ? encode(entry.seed, entry.lean) : null;
+  return code ? `<dd class="end-code"><span class="code-label">World code</span><button type="button" class="code-copy" aria-label="Copy world code ${code}">${code}</button></dd>` : '';
+}
+
+/** Copy the button's code to the clipboard (its label reads "Copied" a moment); without one, or on a refusal, select it. */
+export function copyCode(btn, label) {
+  const done = () => { label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'World code'; }, 1500); };
+  const pick = () => { const r = document.createRange(); r.selectNodeContents(btn); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(btn.textContent).then(done, pick);
+  else pick();
+}

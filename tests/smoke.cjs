@@ -72,6 +72,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./hallmark.cjs').nodeChecks(check).catch(e => check('S-105a hallmark checks ran', false, e.message));
   await require('./hallmap.cjs').nodeChecks(check).catch(e => check('S-105b hallmap checks ran', false, e.message));
   await require('./ledger.cjs').nodeChecks(check).catch(e => check('S-101a ledger checks ran', false, e.message));
+  await require('./worldcode.cjs').nodeChecks(check).catch(e => check('S-108a world code checks ran', false, e.message));
   await require('./ending.cjs').nodeChecks(check).catch(e => check('S-24 ending checks ran', false, e.message));
   await require('./wake.cjs').nodeChecks(check).catch(e => check('S-23 wake checks ran', false, e.message));
   await require('./surgebot.cjs').nodeChecks(check).catch(e => check('S-30 surge bot checks ran', false, e.message));
@@ -429,6 +430,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('hallmark', () => require('./hallmark.cjs').browserChecks(browser, url, check, errors));
     await T('hallmap', () => require('./hallmap.cjs').browserChecks(browser, url, check, errors));
     await T('ledger', () => require('./ledger.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
+    await T('worldcode', () => require('./worldcode.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('reclaim', () => require('./reclaim.cjs').browserChecks(browser, url, check, errors, process.env.SPIRE_SHOT));
     await T('audit54', () => require('./audit54.cjs').browserChecks(browser, url, check, errors).catch(e => check('audit 54 browser checks ran', false, e.message)));
     await T('hud', () => require('./hud.cjs').browserChecks(browser, url, check, errors));
