@@ -29,3 +29,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   legend / Guide / ending wiring, the anti edits in `bossrun.mjs` / `surgebot.mjs`). B-170 fixed (D-442). No debt
   carried twice (audits 354 / 359: none open). Open: none new. Watch: audit 359's one-bore pin (S-107d tunes), 349's
   gate-tool and 344's seep watches stand.
+- **Audit 369** (sweep in-session, D-232: S-107d gate `antibot.mjs` / `bossrun.mjs`, B-171 ANTI_HOLD, S-107e ore bore).
+  No bug; the bot's copied bore set now imports `anti.js` `BORE` (D-447). No debt carried twice (audits 359 / 364: none
+  open). Open: none new. Watch: an open Rift in the Antipode's rim counts bored cells as taken at close (feat needs all
+  9); audit 359's one-bore pin (tuned in S-107d), 349's gate-tool and 344's seep watches stand.

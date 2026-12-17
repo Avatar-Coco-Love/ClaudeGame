@@ -23,7 +23,7 @@ import { overheat } from './heat.js';
 import { beamFoes } from './spitter.js';
 import { bolideBodies } from './bolide.js';
 
-const BORE = new Set([T.ROCK, T.DENSE, T.WOVEN, ...Object.keys(ORE_KIND).map(Number)]); // S-107e (D-445): ore too, no yield
+export const BORE = new Set([T.ROCK, T.DENSE, T.WOVEN, ...Object.keys(ORE_KIND).map(Number)]); // S-107e (D-445): ore too, no yield; antibot.mjs reads it (audit 369)
 const gyreDown = game => !!game.bosses && game.bosses.list.some(B => B.ring === GYRE_RING && B.down);
 
 /** The Antipode of a world with the Gyre's lair (null otherwise). `game.antiDown` (from the save) keeps it down. */

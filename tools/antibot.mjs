@@ -6,10 +6,9 @@
 // another spot (tried spots are skipped until the next pin); a spot whose real mirror is open, or that has not pinned it in
 // WAIT_S, is dropped; pinned out of reach or sight for OUT_S (deep in a bored tunnel), step on. `hold` s: the beam stays on
 // that long past each unpin (a late release; 0 by default). `log`: pins, walks (unpin → next pin, s), outs.
-import { CELL, T, ORE_KIND } from '../src/config.js';
+import { CELL, T } from '../src/config.js';
 import { ANTI_K } from '../src/config-2.js';
-
-const ROCK = new Set([T.ROCK, T.DENSE, T.WOVEN, ...Object.keys(ORE_KIND).map(Number)]); // what it bores (anti.js BORE)
+import { BORE as ROCK } from '../src/anti.js'; // what it bores: the one set (audit 369; the bot's copy drifted once, D-443 → D-445)
 const RADII = [2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4], WAIT_S = 3, COOL = 60, NEAR = 0.12 * CELL, SETTLE_S = 0.5, OUT_S = 0.5;
 
 const mirrorRock = (w, a, x, y) => { const ccx = (a.cx + 0.5) * CELL, ccy = (a.cy + 0.5) * CELL;
