@@ -56,3 +56,10 @@ Continues `09-Implementation-Log-45.md` (part 45 at 7.4 KB after session 360). N
   0 bores in a whole fight). The shell blinks and the open sound repeats (throttled 0.5 s). Next build fixes it.
 - Observed: a mirror in ore pins it for good (it never bores ore): one pin, down in 18 s on seed 7919 (Q-080).
 - Spec's picker as written stalled (2 / 8 Drift down): the bot narrowed it (D-443). No visual change, no screenshot.
+
+## Build 366 — B-171 fixed: the Antipode's pin holds its point (v1.30.307, D-444)
+- `anti.js`: pinned, I stays the pin point while the mirror is < ANTI_HOLD (0.5 cell, `config-2.js`) from it and that
+  cell is still rock. New `anti.cjs` check: core wobbling ± 2 / 4 / 6 px at 3 Hz, mirror 0.1 cell inside the rim face,
+  8 seeds: ≤ 2 pins and ≥ 1 bore in 6 s on 24 / 24 (old code: 17 pins, 0 bores on all 24: proven by stash).
+- Gate re-run in smoke (`bossrun --boss=anti`): PASS, Drift 0.74 / Surge 0.82 min, 1.10 / 1.19× the Crucible, deaths 0. No visual change beyond no blink, no screenshot.
+- Workflow (D-138): fine; a bug logged by a gate build was fixed the next build, as planned.

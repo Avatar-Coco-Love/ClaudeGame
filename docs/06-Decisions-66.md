@@ -67,3 +67,11 @@ alternatives). D-438 on.
   settles still on the spot (a drifting core moves I and unpins it, B-171) and steps on when pinned out of reach.
 - Rejected: the spec's picker as written (2 / 8 Drift runs down in 15 min); tuning by ANTI_BORE_S or ANTI_K first
   (the walk is short, the spec's order puts HP first); a gate on the probe's teleport (the world as played, D-164).
+
+## D-444 — B-171: the Antipode's pin holds its point (ANTI_HOLD 0.5; Build 366)
+- Pinned, its intent stays the pin point while the core's mirror is within ANTI_HOLD (0.5) cell of it and that point is
+  still rock; a larger move, the leash, or the bore opening the cell releases it. A settling core (± 2–6 px) gives one
+  pin per bore (was 17 toggles in 6 s, 0 bores; `anti.cjs` check, fails on the old code). The rule "pinned only with I
+  in rock ≥ ANTI_PIN short" still holds, since I is the held point.
+- Rejected: a time grace on unpin (open while I is in open cave breaks that rule and the buried return); smoothing the
+  core's position (lags real moves, hides intent vs realized state); a wider ANTI_PIN (B-169's stalemate).

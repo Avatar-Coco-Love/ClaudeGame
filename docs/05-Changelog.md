@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.30.307 — 2026-12-16
+- Fix: the Antipode's shell no longer blinks while you settle. Held still near the spot that pins it, small drifts used
+  to shut and reopen it every few frames (so it never bored and its open sound repeated); now it stays open until you
+  really move, and it bores through as it should.
+
 ## v1.30.306 — 2026-12-16
 - M36 the Antipode is complete (v1.30). It is a little tougher now (240 strength, was 150): a fight that reads its
   mirror well takes about as long as the Crucible's, in Drift and in Surge alike.

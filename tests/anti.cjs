@@ -5,7 +5,7 @@
 // beam's hp); it bores one cell per 1.2 s toward I (rock / dense / woven, no yield), none past ANTI_R, never ore / a site /
 // bedrock; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
 // keeps the fight; S-107b the mirrored beam (tell from the first frame, 8 / s after 0.3 s unpinned, buried pinned, stopped by
-// rock, Drift harmless, Pulse one shot, Weave none); S-107c2 / D-440: a mirror just inside a rock face pins it; loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
+// rock, Drift harmless, Pulse one shot, Weave none); S-107c2 / D-440: a mirror just inside a rock face pins it; D-444: a settling core holds the pin (B-171); loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
 // upgrade + the down flag + grow.js keeps the key; S-107d the bossrun --boss=anti gate. Browser: drawn live (ghost while pinned); page hidden resumes.
 // Usage: node tests/anti.cjs [--browser] (ANTI_SHOT=path.png)
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -20,7 +20,7 @@ async function nodeChecks(check) {
   const { FREE } = await import('../src/grow.js');
   const { upgradeSave, SAVE_FORMAT } = await import('../src/save.js');
   const { CELL, T, BOSS_WAKE_R, GYRE_RING, KILN_RING } = await import('../src/config.js');
-  const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } = await import('../src/config-2.js');
+  const { ANTI_ROOM, ANTI_DOOR, ANTI_K, ANTI_PIN, ANTI_HOLD, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT, ANTI_LOOT, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG } = await import('../src/config-2.js');
   const { drawAnti } = await import('../src/antiview.js');
   const make = (seed = 4242, mode = 'drift', save) => { const g = new Game({ seed, mode, audio: quiet, save }); g.undertow.off = true; g.vents.off = true; g.enemies.length = 0; g.spawnTimer = 1e9; g.burrow.off = true; return g; };
   const down = (g, rings) => { stampBosses(g, g.bosses.list.map(B => ({ ring: B.ring, down: rings.includes(B.ring) })), false); g.triad = makeTriad(g); g.anti = makeAnti(g); return g.anti; };
@@ -112,6 +112,19 @@ async function nodeChecks(check) {
     }
     check('D-440 Antipode pin fix (B-169): a mirror 0.2–0.3 cell inside the rim\'s rock face pins it within 1.5 s (ANTI_PIN 0.4; 8 seeds)',
       ANTI_PIN === 0.4 && pins === 16, `pins ${pins}/16 ` + miss.slice(0, 4).join(' '));
+  }
+  { // B-171 / D-444: a settling core (± 2–6 px at 3 Hz, its mirror ~0.1 cell inside the rim's face) pins it once per bore, not
+    // per wobble: the old code toggled 17 times in 6 s and never bored (8 / 8 seeds)
+    const bad = []; let ok = 0;
+    for (const amp of [2, 4, 6]) for (let k = 1; k <= 8; k++) {
+      const g = make(k * 104729), a = down(g, [GYRE_RING]), cx = (a.cx + 0.5) * CELL;
+      at(g, a.cx - 1, a.cy); run(g, ANTI_RISE_S + 0.05);
+      const x0 = cx - (ANTI_ROOM + 0.1) / ANTI_K * CELL; let edges = 0, was = false, t = 0;
+      run(g, 6, 1 / 60, () => { t += 1 / 60; g.player.x = x0 + amp * Math.sin(t * 6 * Math.PI); g.player.vx = g.player.vy = 0; if (a.pinned && !was) edges++; was = a.pinned; });
+      if (edges <= 2 && a.bores >= 1) ok++; else bad.push(`${amp}/${k}: ${edges} pins ${a.bores} bores`);
+    }
+    check('D-444 Antipode pin hold (B-171): a core settling ± 2–6 px holds the pin (≤ 2 pins in 6 s) and it bores (ANTI_HOLD 0.5; 8 seeds)',
+      ANTI_HOLD === 0.5 && ok === 24, `ok ${ok}/24 ` + bad.slice(0, 3).join('; '));
   }
   { // the shell: shut takes 0 (direct + beam hp), pinned it lands; a beam target either way
     const { g, a } = live(4242, 'drift', 1), w = g.world; run(g, 1);

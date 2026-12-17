@@ -15,7 +15,7 @@
 // ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
 import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, HURT_INVULN_S, GYRE_RING, VAULT_HALF, BEAM_MODES, PULSE_RANGE } from './config.js';
 import { SPIRE_HALF } from './spire.js';
-import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
+import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HOLD, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
   ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG, ANTI_MARK_S } from './config-2.js';
 import { moveBody } from './body.js';
 import { solidOnLine } from './triad.js';
@@ -87,7 +87,9 @@ export function updateAnti(game, dt) {
   if (dc > 2 * BOSS_WAKE_R * CELL) { if ((a.awayT += dt) >= ANTI_RESET_S) { rest(a); return; } } else a.awayT = 0; // whole, at rest (bossAwake off: B-159's lesson)
   const w = game.world, pc = [Math.floor(p.x / CELL), Math.floor(p.y / CELL)];
   a.home = Math.max(Math.abs(pc[0] - a.cx), Math.abs(pc[1] - a.cy)) > ANTI_R + 2;
-  const I = a.home ? { x: cx, y: cy } : antiIntent(a, p.x, p.y);
+  let I = a.home ? { x: cx, y: cy } : antiIntent(a, p.x, p.y);
+  // B-171 / D-444: pinned, it holds its pin point while the core drifts it < ANTI_HOLD cell (a settling core no longer flickers the pin)
+  if (a.pinned && !a.home && Math.hypot(I.x - a.ix, I.y - a.iy) < ANTI_HOLD * CELL && w.solidAtPx(a.ix, a.iy)) I = { x: a.ix, y: a.iy };
   a.ix = I.x; a.iy = I.y;
   const dx = I.x - a.x, dy = I.y - a.y, d = Math.hypot(dx, dy), sp = ANTI_SPEED * dt;
   let moved = 0;
