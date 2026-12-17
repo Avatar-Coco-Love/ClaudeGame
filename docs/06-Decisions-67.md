@@ -37,3 +37,13 @@ alternatives). D-445 on.
   underline; the label reads "Copied"), and on a small phone (≤ 400 × 600) the lead line gives way to it. A separate
   "Copy" button pushed WWWW-WWWW 39 px past 320 at Large text, and a dt / dd row widened the value column for all rows.
 - Rejected: a seeded hash (spec wording; misses 1.6 % of typos); wrapping the line (scrolled 9 px); a smaller font.
+
+## D-449 — the World code field takes the leaning buttons' place (Build 371, S-108b)
+- "Have a world code?" (a dashed full-width row under Plain) opens the field **in place of** the leaning buttons, with its
+  own back layer `leancode`: Esc / the phone's back / opening the card again bring the buttons back; ✕ still closes all.
+  Beside the field the card scrolled 68 px at 320 × 568 Large text; in their place it fits with no scroll.
+- The line under the field guides ("Eight characters …"), reads a valid code ("Cycle n from XXXX-XXXX: Welling") as it is
+  typed, and says "That code doesn't read" only from 8 characters on or at Begin / Enter, so a half-typed code isn't scolded.
+- The code's seed replaces the drawn one in the same `start()`; the mode stays the player's (D-446). M37 ✅ → v1.31.
+- Rejected: the field beside the buttons (scrolls on small phones); a second card (another layer for one field); a
+  disabled Begin until valid (a disabled button never says why).

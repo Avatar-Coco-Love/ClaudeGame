@@ -134,12 +134,12 @@ const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
  *  cycle on. Carries cycle, records, mode; resets everything else. `then` runs after the new world starts. */
 function newCycle(save, opener, then) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1, seed = (Math.random() * 2 ** 31) | 0; // the offer is this seed's
-  chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, lean => {
+  chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, (lean, code) => { // S-108b: a World code's seed in place of the drawn one
     store.clear();
-    start(null, { seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
+    start(null, { seed: code ?? seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
     toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
-  }, save.records); // S-101b: the buttons read the Ledger
+  }, save.records, next); // S-101b: the buttons read the Ledger
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {

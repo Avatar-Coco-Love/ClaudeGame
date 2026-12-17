@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.31.312 — 2026-12-17 — M37 the World code
+- **Play a world from its code:** the New Cycle card has "Have a world code?". Type a code from an Ending or the
+  Ledger (yours or a friend's) to begin that same world and leaning, in your own mode, then compare Ledger rows.
+  A mistyped code says so and starts nothing. The Guide's Leanings card has a World code row.
+
 ## v1.30.311 — 2026-12-17
 - A finished New Cycle now has a **World code** (like `1TVS-MAN5`): it names that world and its leaning. It shows on
   the Ending card (tap it to copy) and on each row of the Cycles sheet. Typing a code to play that world comes next.
