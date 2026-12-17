@@ -47,3 +47,14 @@ alternatives). D-445 on.
 - The code's seed replaces the drawn one in the same `start()`; the mode stays the player's (D-446). M37 ✅ → v1.31.
 - Rejected: the field beside the buttons (scrolls on small phones); a second card (another layer for one field); a
   disabled Begin until valid (a disabled button never says why).
+
+## D-450 — after M37: M38 the world remembered while Q-067 waits (Design 372)
+- Play steps (`11`) still go first the day Q-067 is answered (D-427). Until then **M38 the world remembered**
+  (`07-Build-Specs-55.md`): S-109a a replayed code's best run on the Ending and the Cycles sheet (from `records.cycles`,
+  no save change); S-109b the Cycles sheet's code copies and, when New Cycle is offered, "Play again" fills the field.
+- Why: Design 372's play-test showed M37 works across modes (same cells, own mode) but a replayed code has nothing to
+  beat: the Ending shows only the all-worlds best, and an old row's code must be retyped. Two small slices finish M37's
+  purpose (play it again, compare) with no new system, save shape or mode ranking.
+- Rejected: a new ring and the supporter purchase (still parked, D-446: no testers, no audience); a daily world or ghost
+  runs (more cycle depth / a recording system with no play data); a per-mode best (ranks the modes, pillar 2); codes on
+  New World for players with no finished cycle (skips the Hearth; Q-081).

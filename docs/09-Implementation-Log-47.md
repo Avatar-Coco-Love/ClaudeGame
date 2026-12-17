@@ -45,3 +45,11 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
   default Begin button read as disabled (white box) → cyan fill. Screenshot viewed (320 × 568 Large).
 - `worldcode.cjs` + 4 browser checks (typo refused, Esc closes the field only, typed lower-case code = direct Game cells,
   Surge kept, Ledger row seed, Guide row); `textsweep.cjs` 14 overlays (the field with WWWW-WWWW). No bug.
+
+## Design 372 — M37 played across modes, M38 planned (v1.31.313, D-450)
+- Play-test (scratch Playwright, 360 × 640 and 740 × 360 landscape): one code (seed 555123, Welling) begun from a Drift
+  save and a Surge save → equal cell hashes, the code's leaning, the player's mode, the same code on the Ending; Plain
+  and Knotted codes also read and begin; 0 page errors. Screenshots viewed (field, play, ending in landscape).
+- Observed: a replayed code has nothing to beat (only "Best of n cycles"), the Cycles sheet's code can't be copied, and
+  a never-finished player has no field for a friend's code (by design, Q-081). No bug.
+- Planned M38 the world remembered: S-109a / b (`07-Build-Specs-55.md`, D-450). Next: Build 373 S-109a.
