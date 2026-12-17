@@ -30,8 +30,8 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 - After: B-171 pin hold (D-444) · Design 367: Q-080 → D-445, ✅ **S-107e** the bore opens ore (no yield; `07-…-54`; Build 368).
 
 ## M37 — the World code (D-446, `07-Build-Specs-54.md`) → v1.31
-- While Q-067 waits (Play steps first the day it lands): S-108a the code (seed + leaning + check, 8 characters) kept in
-  the Ledger (save 46) and shown on the Ending and the Cycles sheet · S-108b typed on the New Cycle card to play it.
+- While Q-067 waits (Play steps first the day it lands): ✅ S-108a the code (seed + leaning + check, 8 characters) kept in
+  the Ledger (save 46) and shown on the Ending and the Cycles sheet (Build 370, D-448) · S-108b typed on the New Cycle card to play it.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many

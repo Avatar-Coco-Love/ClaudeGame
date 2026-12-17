@@ -2,10 +2,11 @@
 // draws a line to the Nexus in turn, the darkness eases DARK_ALPHA[0] -> [1]), skippable by any key or tap; reduced motion:
 // an ENDING_FADE_S fade with no lines or pull-out. Then the summary card (main.js). `game.ended` is saved, so a reload
 // skips the sequence and keeps the lifted dark; `game.endSeq` ({ t }) is not.
-import { CELL, ENDING_S, ENDING_FADE_S, ENDING_LINE_SHARE, ENDING_MARGIN_CELLS, DARK_ALPHA, SPIRE_MARK_COLOR } from './config.js';
+import { WORLD_SIZE_NEW, CELL, ENDING_S, ENDING_FADE_S, ENDING_LINE_SHARE, ENDING_MARGIN_CELLS, DARK_ALPHA, SPIRE_MARK_COLOR } from './config.js';
 import { feats } from './feats.js';
 import { validLean } from './lean.js';
 import { hallMade } from './hallmark.js';
+import { codeSeed } from './worldcode.js';
 
 
 /** Called when a Spire relights: the last one ends the world (once). */
@@ -16,11 +17,15 @@ export function checkEnding(game) {
   game.notify('ending');
 }
 
+/** S-108a (D-448): the seed a World code can name: a New Cycle's (cycle ≥ 1) fresh, ungrown world at the new size; else null
+ *  (cycle 0 / New World never lean; an old 160 or grown world is not what the code would make). */
+const codeOf = g => (g.cycle >= 1 && !g.tutorial && g.world.w === WORLD_SIZE_NEW && !g.world.frame ? g.world.seed : null);
+
 /** S-29 (D-062): this cycle's record, and the best time to light them all (records are clean: game.js cleanRecords). */
 export function recordCycle(game) {
   const by = m => game.spires.filter(s => s.mode === m).length, r = game.records, t = Math.round(game.endedAt);
   r.cycles = { ...(r.cycles || {}), [game.cycle]: { time: t, drift: by('drift'), surge: by('surge'), lean: validLean(game.lean),
-    ...(hallMade(game) ? { hall: true } : {}) } }; // S-101a: the Ledger's leaning (null = Plain); S-105c: `hall` only when hallmarked
+    ...(hallMade(game) ? { hall: true } : {}), ...(codeSeed(codeOf(game)) ? { seed: codeOf(game) } : {}) } }; // S-101a: the Ledger's leaning (null = Plain); S-105c: `hall` only when hallmarked; S-108a: `seed`
   r.best = Number.isFinite(r.best) && r.best >= 0 ? Math.min(r.best, t) : t;
 }
 

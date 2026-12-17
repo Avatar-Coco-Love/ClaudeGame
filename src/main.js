@@ -42,7 +42,7 @@ import { seamToast } from './seamview.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
-import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
+import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
@@ -464,7 +464,7 @@ $('menu-btn').addEventListener('click', toTitle);
 let endingOpen = false, endSkip = false;
 function openEnding() {
   const e = endingSummary(game), row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
-  $('ending-stats').innerHTML = row('Time to light them all', e.time) + ledgerRows(game, row) + row('Cells mined', e.mined) +
+  $('ending-stats').innerHTML = row('Time to light them all', e.time) + ledgerRows(game, row) + codeRow(game.records.cycles && game.records.cycles[game.cycle]) + row('Cells mined', e.mined) +
     row('Spires relit in Drift', e.drift) + row('Spires relit in Surge', e.surge) + (e.restored ? row('Spires restored', e.restored) : '') +
     row('Glitches cleared', e.glitches) + (e.bosses !== null ? row('Bosses', `${e.bosses} / ${e.bossN}`) : '') + row('Feats', `${e.feats} / ${e.featN}`) + (e.cycle >= 1 && Number.isFinite(e.best) ? row(`Best of ${e.cycle + 1} cycles`, fmtTime(e.best)) : '');
   closePanel(); endingOpen = true; back.opened('ending', closeEnding); $('hint').classList.add('hidden'); $('ending').classList.remove('hidden'); $('ending-continue').focus(); // B-054: no hint under the card (B-008)
@@ -473,6 +473,7 @@ function closeEnding() { back.closed('ending'); endingOpen = false; $('ending').
 $('ending-continue').addEventListener('click', closeEnding);
 $('ending-cycle').addEventListener('click', () => { persist(); newCycle(game.toSave(), $('ending-cycle'), closeEnding); });
 $('ending-open').addEventListener('click', openEnding);
+$('ending-stats').addEventListener('click', ev => { const b = ev.target.closest('.code-copy'); if (b) copyCode(b, b.previousSibling); }); // S-108a
 // Any key or tap skips the sequence (and does nothing else: the press is swallowed).
 for (const ev of ['keydown', 'pointerdown']) addEventListener(ev, e => {
   if (game && game.endSeq && !paused) { endSkip = true; if (ev === 'keydown') e.preventDefault(); } // B-056: no focused button fires

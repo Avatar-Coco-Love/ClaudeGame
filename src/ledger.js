@@ -2,17 +2,19 @@
 // LEANINGS key or null = Plain). The rule lives here; ending.js writes the entry, the ending card reads its rows.
 import { validLean, leanName } from './lean.js';
 import { fmtTime } from './ending.js';
+import { codeSeed } from './worldcode.js';
 
 const okTime = t => Number.isFinite(t) && t >= 0;
 const entries = records => Object.values((records && records.cycles) || {}).filter(e => e && typeof e === 'object');
 
 /** B-057: a save's `records.cycles`, cleaned: entries whose `time` is not a finite number ≥ 0 are dropped, `lean` kept
- *  only through validLean (junk → null), `hall` only when it is `true` (S-105c). Returns an object, or null when `c` is not one. */
+ *  only through validLean (junk → null), `hall` only when it is `true` (S-105c), `seed` only
+ *  when a World code can hold it (S-108a). Returns an object, or null when `c` is not one. */
 export function cleanCycles(c) {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return null;
   const out = {};
   for (const [k, e] of Object.entries(c)) if (e && typeof e === 'object' && !Array.isArray(e) && okTime(e.time)) {
-    const { hall, ...rest } = e; out[k] = { ...rest, lean: validLean(e.lean), ...(hall === true ? { hall: true } : {}) };
+    const { hall, seed, ...rest } = e; out[k] = { ...rest, lean: validLean(e.lean), ...(hall === true ? { hall: true } : {}), ...(codeSeed(seed) ? { seed } : {}) };
   }
   return out;
 }
