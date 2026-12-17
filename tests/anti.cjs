@@ -2,8 +2,8 @@
 // nor while the Gyre stands (the Gyre down toasts "turns"); it rises within BOSS_WAKE_R after the 2 s tell; its intent is the
 // mirror of the core through C; its body never enters a solid cell over 1200 frames on 8 seeds (tunnels dug, the core moving),
 // pinned only with I in a solid cell and ≥ ANTI_PIN short; a beam on it shut does 0, open lands (direct and through the
-// beam's hp); it bores one cell per 1.2 s toward I (rock / dense / woven, no yield), none past ANTI_R, never ore / a site /
-// bedrock; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
+// beam's hp); it bores one cell per 1.2 s toward I (rock / dense / woven / ore (S-107e), no yield / pickup / bank), none past ANTI_R,
+// never a site (Temper, vault) / bedrock; a mirror in a crystal cell frees it within 2 bores; the leash sends it home shut, the reset heals it; a touch shoves + heats, no damage (both modes); a mode switch
 // keeps the fight; S-107b the mirrored beam (tell from the first frame, 8 / s after 0.3 s unpinned, buried pinned, stopped by
 // rock, Drift harmless, Pulse one shot, Weave none); S-107c2 / D-440: a mirror just inside a rock face pins it; D-444: a settling core holds the pin (B-171); loot once; the Triad still rises on Gyre + Crucible down with it alive; the save
 // upgrade + the down flag + grow.js keeps the key; S-107d the bossrun --boss=anti gate. Browser: drawn live (ghost while pinned); page hidden resumes.
@@ -138,24 +138,31 @@ async function nodeChecks(check) {
     check('S-107a Antipode shell: unpinned a beam does 0 (direct and through the beam\'s hp), pinned it lands (10, then 5 by the beam\'s hp); it is a beam target both ways; ore / bedrock beyond: never bored, it stays pinned',
       shut && shutBeam && inFoes && pinned && hit === 10 && after === ANTI_HP - 10 && beamHit && still, JSON.stringify({ shut, shutBeam, inFoes, pinned, hit, after, held: a.held, still }));
   }
-  { // the bore: one cell per 1.2 s toward I; rock / dense / woven, no yield; never past ANTI_R; never ore / a site / bedrock
+  { // the bore: one cell per 1.2 s toward I; rock / dense / woven / ore (S-107e, D-445), no yield; never past ANTI_R; never a site / bedrock
     const bore = (dx, types) => {
       const { g, a } = live(4242, 'drift', 1), w = g.world; run(g, 0.5);
       types.forEach((t, n) => { w.cells[a.cy * w.w + a.cx + 4 + n] = t; });
-      const p0 = g.pickups.length; at(g, a.cx - dx, a.cy);
-      let f = 0, pinAt = -1; const times = [], cells = [];
+      const p0 = g.pickups.length, bank0 = JSON.stringify([g.bank, g.cargo]); at(g, a.cx - dx, a.cy);
+      let f = 0, pinAt = -1, pinS = 0; const times = [], cells = [];
       for (; f < 60 * 12; f++) {
-        const b0 = a.bores; run(g, 1 / 60);
+        const b0 = a.bores; run(g, 1 / 60); if (a.pinned) pinS++;
         if (a.pinned && pinAt < 0) pinAt = f;
         if (a.bores > b0) { times.push(f); for (let i = 4; i <= 10; i++) if (w.get(a.cx + i, a.cy) === T.EMPTY && !cells.includes(i)) cells.push(i); }
       }
-      return { first: pinAt >= 0 && times.length ? (times[0] - pinAt + 1) / 60 : -1, bores: a.bores, cells, yield: g.pickups.length - p0, pinned: a.pinned, row: [4, 5, 6, 7, 8].map(i => w.get(a.cx + i, a.cy)).join('') };
+      return { first: pinAt >= 0 && times.length ? (times[0] - pinAt + 1) / 60 : -1, bores: a.bores, cells, yield: g.pickups.length - p0, pinned: a.pinned, row: [4, 5, 6, 7, 8].map(i => w.get(a.cx + i, a.cy)).join(''),
+        bank: JSON.stringify([g.bank, g.cargo]) === bank0, pinS: pinS / 60 };
     };
     const r = bore(2.5, [T.DENSE, T.WOVEN]), far = bore(4, [T.ROCK, T.ROCK, T.ROCK, T.ROCK, T.ROCK]);
-    const stops = [T.CRYSTAL, T.BEDROCK, T.VAULT].map(t => bore(3, [t]));
-    check('S-107a Antipode bore: pinned, it opens the cell toward I after 1.2 s (dense, woven: no yield) until it stands at I; never a cell past 7 of C (it stays pinned, open, at the edge); ore, bedrock and a site never',
+    const stops = [T.BEDROCK, T.VAULT, T.TEMPER].map(t => bore(3, [t]));
+    check('S-107a Antipode bore: pinned, it opens the cell toward I after 1.2 s (dense, woven: no yield) until it stands at I; never a cell past 7 of C (it stays pinned, open, at the edge); bedrock and a site (vault, Temper) never',
       Math.abs(r.first - ANTI_BORE_S) <= 1 / 60 + 1e-9 && r.bores === 2 && r.yield === 0 && !r.pinned && far.bores === ANTI_R - 3 && far.row.slice(0, 4) === '0000' && far.row[4] === String(T.ROCK) && far.pinned
         && stops.every(s => s.bores === 0 && s.pinned), JSON.stringify({ r, far, stops: stops.map(s => [s.bores, s.pinned, s.row]) }));
+    // S-107e (D-445, Q-080): ore opens like rock (no pickup, bank unchanged); a mirror set into a crystal cell (the rim's rock
+    // around it) frees it within 2 bores (the old code: pinned the whole 12 s, 0 bores)
+    const ores = [T.CRYSTAL, T.PRISM, T.LUMEN, T.TIDE, T.CALX].map(t => bore(3, [t])), freed = bore(2, [T.CRYSTAL]);
+    check('S-107e Antipode bores ore: each ore kind (crystal, prism, lumen, tide, calx) opens like rock, no pickup, bank unchanged; a mirror in a crystal cell frees it within 2 bores',
+      ores.every(o => o.bores >= 1 && o.row[0] === String(T.EMPTY) && o.yield === 0 && o.bank) && freed.bores >= 1 && freed.bores <= 2 && !freed.pinned && freed.yield === 0 && freed.pinS < 3,
+      JSON.stringify({ ores: ores.map(o => [o.bores, o.row, o.yield, o.bank]), freed: [freed.bores, freed.pinned, freed.pinS, freed.row] }));
   }
   { // leash + reset
     const { g, a } = live(4242, 'drift', 2), w = g.world;
