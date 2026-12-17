@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.30.310 — 2026-12-17
+- No change in play: a health check of the Antipode's newest parts (its tougher shell, the steady pin, ore boring)
+  found nothing wrong. Older notes moved to the archive.
+
 ## v1.30.309 — 2026-12-17
 - The Antipode no longer stays stuck on an ore vein: pinned against crystal, prism, lumen, tide or calx, it bores through
   like rock (the ore is lost, nothing drops), so every pin ends after a few bores. Bedrock and sites still hold it.
@@ -83,29 +87,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.28.292 — 2026-12-13
 - Phones: the Guide's close button and the Feedback sheet's "Include game details" row are now full-size tap targets.
   Every screen is now checked automatically at the smallest phone size with Large text.
-
-## v1.28.291 — 2026-12-13
-- The Hallmark is finished (v1.28): checked by a bot in every leaning, in Drift and Surge, so every leaning's
-  Hallmark can be earned in about 2–8 minutes of touring from a mid-game core.
-
-## v1.27.290 — 2026-12-13
-- Health check of the Hallmark's map, Ledger and tour work: no bugs found, no change in play. Older update notes
-  moved to the Version history archive.
-
-## v1.27.289 — 2026-12-13
-- The Guide's Leanings section now explains the Hallmark: every one of the leaning's sites, spent well.
-
-## v1.27.288 — 2026-12-13
-- Design pass: the Hallmark played on phones in all five leanings (no change on screen); its last check is planned.
-
-## v1.27.287 — 2026-12-12
-- A Hallmark is now remembered: the Cycles sheet marks each hallmarked cycle "✓ Hallmark", and the New Cycle chooser
-  puts a small ✓ after any leaning you have hallmarked before. Older saves keep every record.
-
-## v1.27.286 — 2026-12-12
-- In a leaning world the map now shows every live site of its doubled family from the start: the ones you have not
-  found yet are drawn faint, so earning the Hallmark is a route you plan, not a hunt for the last one.
-
-## v1.27.285 — 2026-12-12
-- Fix: in a Welling world, a seep you woke no longer counts as asleep after a reload when a Weave happened to be
-  sitting on its spring as you saved, so the Hallmark count stays right.

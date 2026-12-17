@@ -21,3 +21,10 @@ alternatives). D-445 on.
 - Rejected: a new ring (the biggest, riskiest item; parked till testers ask); the supporter purchase (payments, no
   audience yet); more cycle depth or a fifth boss (no play data that New Cycles are played; M29 / M30 / M34 / M36
   already went there); idling until Q-067 (the owner asked for steady PRs, D-119).
+
+## D-447 — a gate bot reads the game's own rule sets, never a copy (Audit 369)
+- `antibot.mjs` imports `BORE` from `anti.js` (now exported) for the cells the Antipode bores; its copy had to be edited
+  by hand when D-445 added ore. A bot that copies a game rule tests the copy, not the game; the bot's picker stays its
+  own (D-443), only the rule it predicts is shared. Bot code still never feeds back into `src/`.
+- Rejected: a test comparing the two sets (one more thing to keep, when the import makes drift impossible); leaving
+  the copy (its first drift was caught only because the spec named the bot).
