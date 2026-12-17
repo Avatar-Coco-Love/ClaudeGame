@@ -4,7 +4,7 @@
 // along rock). Consequence (pinned = open): I in a solid cell and the body stopped ≥ ANTI_PIN cells short of it (D-440: 0.4, so I in rock with the body
 // stopped always pins; 0.75 left a stalemate): its shell
 // opens and the beam hurts it; otherwise a beam does 0. Counter (it bores): pinned, it opens the first solid cell toward I
-// every ANTI_BORE_S (rock, dense, woven; no yield; ore, sites, bedrock and anything past ANTI_R cells of C stop it), so each
+// every ANTI_BORE_S (rock, dense, woven, ore; no yield; sites, bedrock and anything past ANTI_R cells of C stop it), so each
 // pin lasts a few bores. Leash: the core past ANTI_R + 2 cells of C sends it home, shut; away > 2 × BOSS_WAKE_R for
 // ANTI_RESET_S puts it back at rest, whole (it rises again on the next approach; weather and rifts resume meanwhile). The body joins `beamFoes` (spitter.js) while live: the beam lowers its `hp`, `updateAnti` puts a
 // shut body's hp back (`antiHit` is the one rule). A touch shoves + heats, never hurts (both modes). S-107b Surge form: your beam
@@ -13,7 +13,7 @@
 // Only `game.antiDown` is saved (`anti` 0 / 1, format 45): a reload puts a whole Antipode back at rest (D-158).
 // Q-079 / D-437: the Gyre's lair is open cave on most seeds, so at each rise the rim re-forms (`reform`): open cells past
 // ANTI_ROOM of C, within ANTI_R, turn to rock, a doorway toward the core kept. Never saved (a reload reads them as generated).
-import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, HURT_INVULN_S, GYRE_RING, VAULT_HALF, BEAM_MODES, PULSE_RANGE } from './config.js';
+import { CELL, T, BOSS_WAKE_R, HURT_KNOCKBACK, HURT_INVULN_S, GYRE_RING, VAULT_HALF, BEAM_MODES, PULSE_RANGE, ORE_KIND } from './config.js';
 import { SPIRE_HALF } from './spire.js';
 import { ANTI_K, ANTI_SPEED, ANTI_BODY_R, ANTI_PIN, ANTI_HOLD, ANTI_HP, ANTI_BORE_S, ANTI_R, ANTI_RISE_S, ANTI_RESET_S, ANTI_HEAT,
   ANTI_TOUCH_CD_S, ANTI_RGB, ANTI_LOOT, ANTI_ROOM, ANTI_DOOR, ANTI_LAG, ANTI_BEAM_DPS, ANTI_SHOT_DMG, ANTI_MARK_S } from './config-2.js';
@@ -23,7 +23,7 @@ import { overheat } from './heat.js';
 import { beamFoes } from './spitter.js';
 import { bolideBodies } from './bolide.js';
 
-const BORE = new Set([T.ROCK, T.DENSE, T.WOVEN]);
+const BORE = new Set([T.ROCK, T.DENSE, T.WOVEN, ...Object.keys(ORE_KIND).map(Number)]); // S-107e (D-445): ore too, no yield
 const gyreDown = game => !!game.bosses && game.bosses.list.some(B => B.ring === GYRE_RING && B.down);
 
 /** The Antipode of a world with the Gyre's lair (null otherwise). `game.antiDown` (from the save) keeps it down. */
@@ -158,7 +158,7 @@ function reform(game, a) {
   if (a.rim) w.breaks++; // the Echo's field rebuilds
 }
 
-/** The first solid cell on the line to I: opened (no yield) if it is rock / dense / woven within ANTI_R of C; else it holds. */
+/** The first solid cell on the line to I: opened (no yield, no pickup) if it is rock / dense / woven / ore within ANTI_R of C; else it holds. */
 function bore(game, a) {
   const w = game.world, c = solidOnLine(w, a.x, a.y, a.ix, a.iy);
   if (!c || !BORE.has(w.get(c.x, c.y)) || Math.max(Math.abs(c.x - a.cx), Math.abs(c.y - a.cy)) > ANTI_R) return;

@@ -120,7 +120,7 @@ export const DENSE_MARK = { inset: 6, arm: 8, width: 2, alpha: 0.5 };
 // core comes within BOSS_WAKE_R of the lair centre C (after ANTI_RISE_S). Intent I = C − ANTI_K × (P − C), P the core; it moves
 // to I at ANTI_SPEED px/s through open cells only (a body of ANTI_BODY_R px). Pinned (I in a solid cell, stopped ≥ ANTI_PIN
 // cells short; D-440: 0.4, just over the body's 0.375 cell, so any I in rock with the body stopped pins it): its shell opens and the beam hurts it (ANTI_HP); unpinned, 0. Pinned, it bores the first solid cell toward I
-// every ANTI_BORE_S (rock / dense / woven, no yield; never past ANTI_R cells Chebyshev of C). The core past ANTI_R + 2 cells:
+// every ANTI_BORE_S (rock / dense / woven / ore (S-107e, D-445), no yield; never past ANTI_R cells Chebyshev of C). The core past ANTI_R + 2 cells:
 // it walks back to C, shut; away > 2 × BOSS_WAKE_R for ANTI_RESET_S: at rest, whole. Drift form: a touch shoves (HURT_KNOCKBACK) +
 // ANTI_HEAT, once per ANTI_TOUCH_CD_S, never damage. ANTI_RGB pale gold. Loot once (the Crucible's).
 // Q-079 / D-437 (Audit 359): at each rise its rim re-forms: open cells further than ANTI_ROOM cells (Euclidean, cell centre)

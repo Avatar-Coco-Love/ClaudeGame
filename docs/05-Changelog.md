@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.30.309 — 2026-12-17
+- The Antipode no longer stays stuck on an ore vein: pinned against crystal, prism, lumen, tide or calx, it bores through
+  like rock (the ore is lost, nothing drops), so every pin ends after a few bores. Bedrock and sites still hold it.
+
 ## v1.30.308 — 2026-12-17
 - Planning only, no change in play: the Antipode will soon bore through ore veins too (so it never stays stuck open on
   one), and the next milestone is the World code: a short code on the Ending and the Ledger that starts the same world

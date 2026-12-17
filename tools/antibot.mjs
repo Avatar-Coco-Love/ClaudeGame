@@ -1,15 +1,15 @@
 // S-107d (D-443): surgebot's `anti` route, one frame per call (bossrun.mjs --boss=anti). Rest / rise: walk in to C (it rises
 // at BOSS_WAKE_R, the rim re-forms with the door at you). Live: pick the nearest spot 2–3.4 cells from C on 15° bearings
-// whose own cell is open, whose mirror (C − ANTI_K × (S − C)) is a cell it bores (rock / dense / woven: a mirror in ore
-// pins it for good, a free kill the bot does not take) and lies within the beam's reach (only past that when none is left);
+// whose own cell is open, whose mirror (C − ANTI_K × (S − C)) is a cell it bores (rock / dense / woven / ore: S-107e, D-445,
+// dropped the bot's ore filter; a site or bedrock pins it for good, a free kill the bot does not take) and lies within the beam's reach (only past that when none is left);
 // settle on it (NEAR, else SETTLE_S) and beam **only while it is open** (`a.open`), standing still. On unpin, step to
 // another spot (tried spots are skipped until the next pin); a spot whose real mirror is open, or that has not pinned it in
 // WAIT_S, is dropped; pinned out of reach or sight for OUT_S (deep in a bored tunnel), step on. `hold` s: the beam stays on
 // that long past each unpin (a late release; 0 by default). `log`: pins, walks (unpin → next pin, s), outs.
-import { CELL, T } from '../src/config.js';
+import { CELL, T, ORE_KIND } from '../src/config.js';
 import { ANTI_K } from '../src/config-2.js';
 
-const ROCK = new Set([T.ROCK, T.DENSE, T.WOVEN]); // what it bores
+const ROCK = new Set([T.ROCK, T.DENSE, T.WOVEN, ...Object.keys(ORE_KIND).map(Number)]); // what it bores (anti.js BORE)
 const RADII = [2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4], WAIT_S = 3, COOL = 60, NEAR = 0.12 * CELL, SETTLE_S = 0.5, OUT_S = 0.5;
 
 const mirrorRock = (w, a, x, y) => { const ccx = (a.cx + 0.5) * CELL, ccy = (a.cy + 0.5) * CELL;
