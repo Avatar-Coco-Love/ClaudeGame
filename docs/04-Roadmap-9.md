@@ -24,7 +24,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   rim). No bug. No debt carried twice (audits 349 / 354: none open). Open: none new. Watch: a pin 2 cells out lasts one
   bore (1.2 s), S-107d's tuning; audit 349's gate-tool and 344's seep watches stand.
 
-- **B-171** (Build 365, open): the Antipode's pin flickers while the core settles; the bore clock resets each time. Next build.
+- ✅ **B-171** (Build 365): the Antipode's pin flickered while the core settled → fixed Build 366 (D-444, ANTI_HOLD).
 - **Audit 364** (sweep in-session, D-232: S-107b…c2 `anti.js` mirror / pin / bore, `antiview.js`, its sounds, map /
   legend / Guide / ending wiring, the anti edits in `bossrun.mjs` / `surgebot.mjs`). B-170 fixed (D-442). No debt
   carried twice (audits 354 / 359: none open). Open: none new. Watch: audit 359's one-bore pin (S-107d tunes), 349's
