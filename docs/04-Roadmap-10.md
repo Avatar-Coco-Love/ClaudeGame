@@ -27,9 +27,14 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 ## M36 ✅ — the Antipode, the fourth boss (D-434 / D-435, `07-Build-Specs-52.md`) → v1.30
 - ✅ S-107a the mirror, the pin, the bore (Drift form, save 45; D-436) · ✅ Q-079 its reach: a re-formed rim, K 2 (D-437) · ✅ b Surge's mirrored beam (D-438) · ✅ c1 banner + look (D-439) · Design 362: c2 / d refined (`07-…-53`, D-440) · ✅ c2 pin fix + reads (sounds,
   map, Guide, ending n / 4; D-441) · ✅ d `bossrun --boss=anti` gate, ANTI_HP 240 (D-443): **M36 ✅ v1.30.** Play steps still go first once Q-067 lands.
+- After: B-171 pin hold (D-444) · Design 367: Q-080 → D-445, **S-107e** the bore opens ore (no yield; `07-…-54`).
+
+## M37 — the World code (D-446, `07-Build-Specs-54.md`) → v1.31
+- While Q-067 waits (Play steps first the day it lands): S-108a the code (seed + leaning + check, 8 characters) kept in
+  the Ledger (save 46) and shown on the Ending and the Cycles sheet · S-108b typed on the New Cycle card to play it.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
   sites exist; testers are likelier to ask for less to learn than for more world.
 - The cosmetic supporter purchase (D-324): Play Billing in a TWA is a payments integration; only with an audience.
-- A seeded share code (compare runs without accounts): small, no accounts; a design session decides.
+- ~~A seeded share code~~ → M37 the World code (D-446).
