@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.30.308 — 2026-12-17
+- Planning only, no change in play: the Antipode will soon bore through ore veins too (so it never stays stuck open on
+  one), and the next milestone is the World code: a short code on the Ending and the Ledger that starts the same world
+  again, for you or a friend.
+
 ## v1.30.307 — 2026-12-16
 - Fix: the Antipode's shell no longer blinks while you settle. Held still near the spot that pins it, small drifts used
   to shut and reopen it every few frames (so it never bored and its open sound repeated); now it stays open until you

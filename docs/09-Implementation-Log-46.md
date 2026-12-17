@@ -63,3 +63,14 @@ Continues `09-Implementation-Log-45.md` (part 45 at 7.4 KB after session 360). N
   8 seeds: ≤ 2 pins and ≥ 1 bore in 6 s on 24 / 24 (old code: 17 pins, 0 bores on all 24: proven by stash).
 - Gate re-run in smoke (`bossrun --boss=anti`): PASS, Drift 0.74 / Surge 0.82 min, 1.10 / 1.19× the Crucible, deaths 0. No visual change beyond no blink, no screenshot.
 - Workflow (D-138): fine; a bug logged by a gate build was fixed the next build, as planned.
+
+## Design 367 — the Antipode replayed after D-444; Q-080 settled; M37 the World code planned (v1.30.308, D-445 / D-446)
+- `bossrun --boss=anti` (8 seeds × 2): all down, Drift 0.74 / Surge 0.82 min, deaths 0, return hits 66, pins 60–72 per
+  down, ~10 bores per down, walk median 0.15 s, no blink. Screenshots 390 × 844 (free / pinned / beam), viewed: reads
+  hold; ore (crystal, prism) sits in the rim box. No bug found.
+- Q-080 probe (scratch, rim as re-formed, 9 seeds): random-spot players hit a never-ending ore pin in 149 / 360 fights
+  (41 %); with ore bored 0 / 360 → D-445, S-107e. (The bot's ore filter, D-443, hid this from the gate.)
+- After M36 (D-446): Q-067 still unanswered, so M37 the World code (S-108a / b) is next after S-107e; Play steps first
+  the day it lands. Specs: `07-Build-Specs-54.md`; new parts `06-…-67`.
+- Workflow (D-138): too little: a gate bot that avoids a trap (the ore filter) hides it from the gate; a narrowed bot
+  now gets a probe of the un-narrowed player in the next design session (this one did). Too much: nothing new.
