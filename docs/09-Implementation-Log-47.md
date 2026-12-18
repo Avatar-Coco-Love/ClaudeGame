@@ -1,17 +1,6 @@
 # 09 — Implementation Log, part 47
 
-Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). Newest last.
-
-## Build 368 — S-107e the Antipode bores ore (v1.30.309, D-445)
-- `anti.js` `BORE` gains the five ore tiles (`ORE_KIND` keys): opened by `w.destroy` like rock, no yield, no pickup, no
-  stat. Bedrock, sites (vault, Temper, …) and cells past ANTI_R still hold it. Header comments in `anti.js` / `config-2.js`.
-- `anti.cjs`: the bore check's stops are now bedrock / vault / Temper; new check: each ore kind opens (no pickup, bank and
-  cargo unchanged) and a mirror set in a crystal cell frees it in 1 bore (1.2 s). Proven to fail on the old code (0 bores,
-  pinned 11.75 of 12 s).
-- `antibot.mjs` drops its ore filter (D-443; ore mirrors are now spots like rock). `bossrun --boss=anti` 8 seeds × 2:
-  Drift 0.73 / Surge 0.82 min (was 0.74 / 0.82), pins med 60.5 / 72 (was 60–72), bores 82 / 84 in all, deaths 0,
-  return hits 67: PASS (ratio 1.19). No change worth tuning.
-- No bug found. Next: Audit 369 (the counter), then M37 S-108a.
+Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). Newest last. Session 368 archived in audit 374 (`archive/2026-12-18-09-sessions-364-368.md`).
 
 ## Audit 369 — the Antipode gate / pin hold / ore bore sweep, 09 + changelog archives (v1.30.310, D-447)
 - No subagent tool: sweep in-session, newest code + gate tools first (D-232): `anti.js` ANTI_HOLD (B-171) + ore `BORE`,
@@ -60,3 +49,16 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
   `textsweep.cjs` plants one code played 3 times (cycle 4).
 - Observed: the label and value touched ("This worldrun 3") at 320 × 568 Large → `gap: 10px` on the code rows;
   card still no scroll. Screenshot viewed. No bug.
+
+## Audit 374 — the World code / Ledger / leaning card sweep, B-172, 09 + changelog archives (v1.31.315)
+- No subagent tool: sweep in-session, newest code + gate tools first (D-232): `worldcode.js` (encode / decode /
+  `worldRuns` / `worldRow` / `copyCode`), `ledgerui.js`, `leanui.js` (+ the `leancode` back layer), `worldcode.cjs`.
+- **B-172 (fixed):** a second tap on the Ending's code within 1.5 s: the first tap's timer reset "Copied" to "World code"
+  early. `copyCode` keeps one timer and restarts it. New check in `worldcode.cjs` fails on the old code (proved).
+- Checked, no bug: closing the card with the code field open closes `leancode` too (back.js closes layers above);
+  Begin from a code the same; `worldRuns` ignores cycle 0 and rows without a seed on both the Ending and the sheet;
+  a tie keeps the earlier best (D-451). D-447…451 match the code. No debt carried twice (audits 364 / 369: none open).
+- Archives: `09` sessions 364–368 → `archive/2026-12-18-09-sessions-364-368.md`; 05 v1.28.292–v1.29.299 →
+  `archive/changelog-v1.28.292-v1.29.299.md` (HISTORY_PARTS updated).
+- Workflow (D-138): too much: nothing new. Too little: nothing new; the M37 / M38 slices came with their own checks, so
+  the sweep found only a timing edge. Next: Build 375 S-109b "Play again".
