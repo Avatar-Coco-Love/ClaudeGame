@@ -65,3 +65,11 @@ alternatives). D-445 on.
   An equal time keeps the earlier run as best, so "new best" means strictly faster. No save change (rows keep seed, lean).
 - Rejected: the run count on the "Best of n cycles" row (mixes every world with this one); a separate "Best" row (one
   more line on the 320 × 568 card, which has no room to spare, D-448); a per-mode best (pillar 2, D-450).
+
+## D-452 — S-109b Play again: the field filled, Begin focused; only on an ended save (Build 375)
+- The Cycles sheet's code is the Ending's copy button (`copyCode`, label "Copied"; the label span sits before it).
+  On an ended save (the title offers New Cycle) each coded row adds "Play again": it closes the sheet and calls
+  `newCycle(save, #new-cycle, null, code)`; `chooseLean`'s new `code` opens the `leancode` field filled with Begin
+  focused (no phone keyboard pops up), so Esc goes back to the leaning buttons. M38 ✅ v1.32.
+- Rejected: "Play again" starting the world at once (skips the card that says the bank and Spires start over); offering
+  it mid-cycle (throws away a world from the Ledger, `07-…-55`); focusing the field (a keyboard over the card on phones).

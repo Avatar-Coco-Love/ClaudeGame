@@ -62,3 +62,12 @@ Continues `09-Implementation-Log-46.md` (part 46 at 7.5 KB after session 367). N
   `archive/changelog-v1.28.292-v1.29.299.md` (HISTORY_PARTS updated).
 - Workflow (D-138): too much: nothing new. Too little: nothing new; the M37 / M38 slices came with their own checks, so
   the sweep found only a timing edge. Next: Build 375 S-109b "Play again".
+
+## Build 375 — S-109b "Play again" from the Cycles sheet, M38 ✅ (v1.32.316)
+- `ledgerui.js`: the row's code is a `.code-copy` button (copies, "Copied"); on an ended save each coded row has
+  "Play again" (`.cy-again`, 44 px) → `setupLedger`'s `onPlay(code)` → `newCycle(…, code)` → `chooseLean(…, code)`
+  opens the `leancode` field filled, Begin focused (`leanui.js` `openField`). `historyparts` 1.32, Guide row line.
+- Checks (`worldcode.cjs` `playAgain`): mid-cycle no Play again + copy; ended: 3 buttons ≥ 44 px, sheet closed, field
+  "Cycle 4 from EPYD-2RP4: Welling", Begin focused, Esc → leaning buttons; Begin = that seed / lean / cells, Surge kept.
+  Fails on the old code (proved). `textsweep.cjs` row "play again" (15 overlays, all fit 320 × 568 Large).
+- Observed (screenshot viewed): at Large text "· best" wraps under the code on a 320 px row; readable, left as is. No bug.

@@ -34,9 +34,11 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
   the Ledger (save 46) and shown on the Ending and the Cycles sheet (Build 370, D-448) · ✅ S-108b typed on the New Cycle card to play it
   (Build 371, D-449): M37 ✅ v1.31.
 
-## M38 — the world remembered (D-450, `07-Build-Specs-55.md`) → v1.32
+## M38 — the world remembered (D-450, `07-Build-Specs-55.md`) → v1.32 ✅
 - While Q-067 waits (Play steps first the day it lands): ✅ S-109a a replayed code's best run on the Ending and the Cycles
-  sheet (no save change; Build 373, D-451) · S-109b the Cycles sheet's code copies; "Play again" fills the New Cycle field.
+  sheet (no save change; Build 373, D-451) · ✅ S-109b the Cycles sheet's code copies; "Play again" fills the New Cycle
+  field (Build 375, D-452): M38 ✅ v1.32.
+- Next: nothing specced. Design pulls a milestone from Parked or Q-081 (after Q-067's Play steps, if answered).
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many

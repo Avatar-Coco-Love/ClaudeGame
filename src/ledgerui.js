@@ -1,6 +1,7 @@
 // S-101c the Cycles sheet (M30, D-377): the title's cycle line (cycle ≥ 1) opens a back.js layer listing every finished
 // cycle, newest first, one row each: "Cycle n", the leaning's map glyph and name (or Plain), the time, and both Spire
 // counts ("Drift n · Surge n", neither ranked: pillar 2; S-105c: "· ✓ Hallmark" when hallmarked; S-108a: "World code …" when it has a seed; S-109a: "· run k of n · best" for a code played 2+ times). The list scrolls inside the sheet. No delete, no share.
+// S-109b: the code is the Ending's copy button; on an ended save each coded row adds "Play again" (New Cycle, field filled).
 // Text only via textContent; the ledger is read cleaned (cleanCycles, B-057).
 import { LEANINGS } from './config-2.js';
 import { validLean } from './lean.js';
@@ -8,7 +9,7 @@ import { cleanCycles } from './ledger.js';
 import { fmtTime } from './ending.js';
 import { glyph } from './maplegend.js';
 import { back } from './back.js';
-import { codeSeed, encode, worldRuns } from './worldcode.js';
+import { codeSeed, encode, worldRuns, copyCode } from './worldcode.js';
 
 const count = n => (Number.isInteger(n) && n >= 0 ? n : 0);
 
@@ -19,7 +20,8 @@ export function ledgerList(records) {
     drift: count(e.drift), surge: count(e.surge), ...(e.hall ? { hall: true } : {}), ...(Number(k) >= 1 && codeSeed(e.seed) ? { seed: e.seed } : {}) })).sort((a, b) => b.cycle - a.cycle);
 }
 
-export function setupLedger(read) {
+/** `onPlay(code)` (S-109b): a row's "Play again" (only on an ended save, when the title offers New Cycle); the sheet closes first. */
+export function setupLedger(read, onPlay) {
   const $ = id => document.getElementById(id);
   const panel = $('cycles'), body = $('cycles-body'), line = $('cycle-line');
   let open = false;
@@ -37,7 +39,11 @@ export function setupLedger(read) {
       if (r.hall) li.lastChild.append(el('span', 'cy-hall', ' · ✓ Hallmark')); // S-105c: that world was hallmarked
       if (r.seed !== undefined) { // S-108a: that world again; S-109a: " · run k of n", and "· best" on that code's best run
         const w = worldRuns(all, r.seed, r.lean);
-        li.append(el('span', 'cy-code', 'World code ' + encode(r.seed, r.lean) + (w.runs >= 2 ? ` · run ${w.list.indexOf(r.cycle) + 1} of ${w.runs}` + (w.bestCycle === r.cycle ? ' · best' : '') : '')));
+        const code = encode(r.seed, r.lean), c = el('span', 'cy-code'), copy = el('button', 'code-copy', code); // S-109b: the code copies, as on the Ending
+        copy.type = 'button'; copy.setAttribute('aria-label', 'Copy world code ' + code);
+        c.append(el('span', 'code-label', 'World code'), ' ', copy, w.runs >= 2 ? ` · run ${w.list.indexOf(r.cycle) + 1} of ${w.runs}` + (w.bestCycle === r.cycle ? ' · best' : '') : '');
+        li.append(c);
+        if (onPlay && save && save.ended) { const p = el('button', 'secondary cy-again', 'Play again'); p.type = 'button'; p.dataset.code = code; li.append(p); } // S-109b: only when New Cycle is offered
       }
       body.appendChild(li);
     }
@@ -55,5 +61,9 @@ export function setupLedger(read) {
   line.addEventListener('click', show);
   $('cycles-close').addEventListener('click', hide);
   panel.addEventListener('click', e => { if (e.target === panel) hide(); });
+  body.addEventListener('click', e => { // S-109b
+    const b = e.target.closest('.code-copy'); if (b) { copyCode(b, b.previousSibling.previousSibling); return; }
+    const p = e.target.closest('.cy-again'); if (p && onPlay) { const code = p.dataset.code; hide(); onPlay(code); }
+  });
   return { get open() { return open; }, hide };
 }

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.32.316 — 2026-12-18 — M38 the world remembered
+- **Play again:** on the Cycles sheet each World code now copies with a tap, as on the Ending. When your world is
+  finished, each coded cycle also has "Play again": it opens New Cycle with that code already filled in; tap Begin.
+- The Guide's World code row adds "The Cycles sheet keeps each world's best run". Milestone M38 complete.
+
 ## v1.31.315 — 2026-12-18
 - Tapping the World code twice in a row now keeps "Copied" on screen its full moment (before, the first tap's timer
   could switch it back early). A health check of the newest screens found nothing else.

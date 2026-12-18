@@ -4,6 +4,7 @@
 // S-108b (M37, D-446 / D-449): "Have a world code?" opens a field in place of the leaning buttons (its own back layer 'leancode': Esc or the
 // phone's back closes the field, not the card); a code that reads shows "Cycle n from XXXX-XXXX: <leaning>" and Begin
 // calls `onPick(lean, seed)` with the code's world; one that doesn't says so inline and never starts.
+// S-109b: the Ledger's "Play again" opens the card with the field already filled (chooseLean's `code`).
 import { LEANINGS, LEAN_BLURB } from './config-2.js';
 import { leanOffer } from './lean.js';
 import { back } from './back.js';
@@ -30,15 +31,17 @@ export function setupLean({ $ }) {
       : final || len >= 8 ? 'That code doesn\u2019t read' : 'Eight characters, as on an Ending or the Ledger';
     return c;
   }
-  ask.addEventListener('click', () => { ask.classList.add('hidden'); btns.classList.add('hidden'); codeBox.classList.remove('hidden'); field.value = ''; read(false); back.opened('leancode', closeField); field.focus(); });
+  /** S-109b: `code` given (the Ledger's "Play again"), the field opens filled and Begin takes the focus (no phone keyboard). */
+  function openField(code) { ask.classList.add('hidden'); btns.classList.add('hidden'); codeBox.classList.remove('hidden'); field.value = code || ''; read(false); back.opened('leancode', closeField); (code ? go : field).focus(); }
+  ask.addEventListener('click', () => openField(''));
   field.addEventListener('input', () => read(false));
   const begin = () => { const c = read(true); if (!c || !pick) return; const f = pick; hide(); f(c.lean, c.seed); };
   go.addEventListener('click', begin);
   field.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); begin(); } });
   /** Opens the chooser for the world `seed` will make; `opener` gets the focus back on a cancel. S-101b (D-381): each
    *  button's small line is the Ledger's: "Best <time>" for that leaning (or Plain) from `records`, else "Not finished yet".
-   *  `next`: the cycle the pick begins (the code line names it, S-108b). */
-  return function chooseLean(seed, text, opener, onPick, records, next) {
+   *  `next`: the cycle the pick begins (the code line names it, S-108b). `code` (S-109b): open with the field filled. */
+  return function chooseLean(seed, text, opener, onPick, records, next, code) {
     pick = onPick; cycleN = next || 1; codeBox.classList.add('hidden'); btns.classList.remove('hidden'); ask.classList.remove('hidden');
     $('lean-lead').textContent = text; btns.textContent = '';
     for (const key of [...leanOffer(seed), null]) {
@@ -54,5 +57,6 @@ export function setupLean({ $ }) {
       btns.append(b);
     }
     from = opener || null; open = true; back.opened('lean', cancel); root.classList.remove('hidden'); btns.firstChild.focus();
+    if (code) openField(code);
   };
 }
