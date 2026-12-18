@@ -152,6 +152,12 @@ async function browserChecks(browser, url, check, errors, shots) {
   const copied = await page.evaluate(async () => { let clip = null; try { clip = await navigator.clipboard.readText(); } catch (e) { clip = 'err ' + e.message; }
     return { clip, sel: String(getSelection()), label: document.querySelector('#ending-stats .code-label').textContent }; });
   check('S-108a world code: tapping the code copies it (label "Copied") or selects it', (copied.clip === want[0] && copied.label === 'Copied') || copied.sel === want[0], J({ copied, want }));
+  if (copied.label === 'Copied') { // B-172: a second tap 1 s on keeps "Copied" its full 1.5 s (the first tap's timer doesn't cut it)
+    await page.waitForTimeout(700); await page.tap('#ending-stats .code-copy'); await page.waitForTimeout(900);
+    const again = await page.evaluate(() => document.querySelector('#ending-stats .code-label').textContent);
+    await page.waitForTimeout(900); const after = await page.evaluate(() => document.querySelector('#ending-stats .code-label').textContent);
+    check('B-172 world code: a second tap restarts "Copied" (still shown 0.9 s after it, 1.9 s after the first), then "World code"', again === 'Copied' && after === 'World code', J({ again, after }));
+  }
   // The Cycles sheet: the title's cycle line.
   await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await page.reload(); await page.waitForTimeout(300);
   await page.tap('#cycle-line'); await page.waitForTimeout(250);

@@ -1,6 +1,7 @@
 // S-96a (D-326): Version History's data. The archived changelog parts, newest first (history.cjs checks this list
 // against docs/archive), and each minor's milestone name, one line per minor (D-046 / D-108: minor = milestones shipped).
 export const HISTORY_PARTS = [
+  'changelog-v1.28.292-v1.29.299.md',
   'changelog-v1.27.285-v1.28.291.md',
   'changelog-v1.25.280-v1.27.284.md',
   'changelog-v1.25.276-v1.25.279.md',

@@ -77,9 +77,11 @@ export function codeRow(entry, cycles, cycle) {
   return code ? `<dd class="end-code"><span class="code-label">World code</span><button type="button" class="code-copy" aria-label="Copy world code ${code}">${code}</button></dd>` + worldRow(cycles, cycle) : '';
 }
 
-/** Copy the button's code to the clipboard (its label reads "Copied" a moment); without one, or on a refusal, select it. */
+/** Copy the button's code to the clipboard (its label reads "Copied" a moment); without one, or on a refusal, select it.
+ *  B-172 (audit 374): a second tap restarts the moment (one timer), so an earlier tap's timer can't cut it short. */
+let copiedT = 0;
 export function copyCode(btn, label) {
-  const done = () => { label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'World code'; }, 1500); };
+  const done = () => { label.textContent = 'Copied'; clearTimeout(copiedT); copiedT = setTimeout(() => { label.textContent = 'World code'; }, 1500); };
   const pick = () => { const r = document.createRange(); r.selectNodeContents(btn); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(btn.textContent).then(done, pick);
   else pick();
