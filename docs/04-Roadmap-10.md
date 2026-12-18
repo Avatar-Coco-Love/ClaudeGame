@@ -38,7 +38,11 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 - While Q-067 waits (Play steps first the day it lands): ✅ S-109a a replayed code's best run on the Ending and the Cycles
   sheet (no save change; Build 373, D-451) · ✅ S-109b the Cycles sheet's code copies; "Play again" fills the New Cycle
   field (Build 375, D-452): M38 ✅ v1.32.
-- Next: nothing specced. Design pulls a milestone from Parked or Q-081 (after Q-067's Play steps, if answered).
+
+## M39 — the world link (D-453, `07-Build-Specs-56.md`) → v1.33
+- While Q-067 waits (Play steps first the day it lands): S-110a a `?w=` address opens that world (an ended save: New
+  Cycle filled; else it waits in settings with a title line) · S-110b the copied text carries the link; "Play again"
+  once per world (its best run).
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
