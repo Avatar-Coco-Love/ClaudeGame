@@ -132,14 +132,14 @@ const tutOffer = setupTutOffer({ $, back, settings, setSetting }); // S-104c (D-
 const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 /** S-29 (D-062), S-100a: the chooser (two seeded leanings or Plain; a cancel keeps the world), then a fresh random world one
  *  cycle on. Carries cycle, records, mode; resets everything else. `then` runs after the new world starts. */
-function newCycle(save, opener, then) {
+function newCycle(save, opener, then, code) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1, seed = (Math.random() * 2 ** 31) | 0; // the offer is this seed's
   chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, (lean, code) => { // S-108b: a World code's seed in place of the drawn one
     store.clear();
     start(null, { seed: code ?? seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
     toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
-  }, save.records, next); // S-101b: the buttons read the Ledger
+  }, save.records, next, code); // S-101b: the buttons read the Ledger; S-109b: `code` fills the field
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {
@@ -507,7 +507,7 @@ function closeSettings() { back.closed('settings'); settingsOpen = false; keys.c
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
-setupLedger(() => store.read()); // S-101c: the title's cycle line → the Cycles sheet
+setupLedger(() => store.read(), code => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle'), null, code); }); // S-101c: the title's cycle line → the Cycles sheet; S-109b: Play again
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
 setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });

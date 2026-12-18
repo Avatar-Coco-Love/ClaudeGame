@@ -33,6 +33,7 @@ const OVERLAYS = [
   ['feedback', '#feedback', async pg => { await pg.tap('#settings-btn'); await pg.waitForTimeout(150); await pg.tap('#feedback-open'); }, '#feedback-close'],
   ['cycles', '#cycles', async pg => pg.tap('#cycle-line'), '#cycles-close'],
   ['chooser', '#lean', async pg => pg.tap('#new-cycle'), null],
+  ['play again', '#lean', async pg => { await pg.tap('#cycle-line'); await pg.waitForTimeout(250); await pg.tap('#cycles-body .cy-again'); }, '#lean-close'], // S-109b: the Ledger's Play again, the field filled
   ['chooser code', '#lean', async pg => { await pg.tap('#new-cycle'); await pg.waitForTimeout(150); await pg.tap('#lean-code-open'); await pg.waitForTimeout(100); await pg.fill('#lean-code-in', 'WWWW-WWWW'); }, '#lean-close'], // S-108b: the field, a code that doesn't read
   ['map', '#mapview', async pg => { await inGame(pg); await pg.evaluate(async () => { const { allKinds } = await import('/src/maplegend.js'), L = window.__lumen; L.mapView.show(); L.mapView.buildLegend(allKinds()); }); }, null],
   ...['core', 'nexus', 'research', 'craft'].map(t => [`matrix ${t}`, '#matrix', tab(t), '#matrix-close']),

@@ -167,6 +167,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     by(3) === 'World code ' + want[0] && by(1) === 'World code ' + want[1] && by(2) === 'World code ' + want[2] && by(0) === null, J({ rows, want }));
   await ctx.close();
   await codeStart(browser, url, check, errors, shots);
+  await playAgain(browser, url, check, errors, shots);
   await worldBest(browser, url, check, errors, shots);
 }
 
@@ -225,6 +226,59 @@ async function codeStart(browser, url, check, errors, shots) {
     && fits.go >= 44 && fits.inp >= 44 && fits.t >= 0 && fits.b <= 568 && fits.l >= 0 && fits.rt <= 320 && fits.goR <= 320 && fits.scroll <= 0, J({ good, g, fits, code }));
   check('S-108b world code: a cycle begun from a code records that seed on its Ledger row (the code a friend compares)', row && row.seed === SEED && row.lean === LEAN, J({ row }));
   await pg.close();
+}
+
+/** S-109b: the Cycles sheet's code copies; "Play again" only when New Cycle is offered; it fills the New Cycle card's field. */
+async function playAgain(browser, url, check, errors, shots) {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+  const pg = await ctx.newPage();
+  pg.on('pageerror', e => errors.push('worldcode again: ' + e.message));
+  await pg.goto(url); await pg.waitForTimeout(200);
+  const put = ended => pg.evaluate(async ended => {
+    dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
+    const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
+    const s = new Game({ seed: 4242, mode: 'surge', audio: au }).toSave(); s.cycle = 3; if (ended) { s.ended = true; s.endedAt = 300; }
+    s.records = { best: 500, cycles: { 0: { time: 500, drift: 5, surge: 0, lean: null }, 1: { time: 900, drift: 3, surge: 2, lean: 'welling', seed: 987654321 },
+      2: { time: 700, drift: 2, surge: 3, lean: null, seed: 77 }, 3: { time: 650, drift: 2, surge: 3, lean: null, seed: 77 } } };
+    localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
+  }, ended);
+  const { encode } = await import('../src/worldcode.js'), code = encode(987654321, 'welling');
+  await put(false); await pg.reload(); await pg.waitForTimeout(300);
+  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  const mid = await pg.evaluate(() => ({ again: document.querySelectorAll('#cycles-body .cy-again').length, copies: document.querySelectorAll('#cycles-body .code-copy').length,
+    newCycle: !document.getElementById('new-cycle').classList.contains('hidden') }));
+  await pg.tap('#cycles-body li[data-cycle="1"] .code-copy'); await pg.waitForTimeout(300);
+  const copied = await pg.evaluate(async () => { let clip = null; try { clip = await navigator.clipboard.readText(); } catch (e) { clip = 'err ' + e.message; }
+    return { clip, sel: String(getSelection()), label: document.querySelector('#cycles-body li[data-cycle="1"] .code-label').textContent, open: !document.getElementById('cycles').classList.contains('hidden') }; });
+  check('S-109b play again: mid-cycle the Cycles sheet has no "Play again" (New Cycle hidden); tapping a row\'s code copies it (label "Copied") or selects it, the sheet stays open',
+    mid.again === 0 && mid.copies === 3 && !mid.newCycle && copied.open && ((copied.clip === code && copied.label === 'Copied') || copied.sel === code), J({ mid, copied, code }));
+  await put(true); await pg.reload(); await pg.waitForTimeout(300);
+  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  const btn = await pg.evaluate(() => { const b = document.querySelector('#cycles-body li[data-cycle="1"] .cy-again'), r = b && b.getBoundingClientRect(), sh = document.querySelector('#cycles .sheet').getBoundingClientRect();
+    return { n: document.querySelectorAll('#cycles-body .cy-again').length, h: r && r.height, l: r && r.left, rt: r && r.right, sl: sh.left, sr: sh.right }; });
+  if (shots) await pg.screenshot({ path: `${shots}/worldcode-again-320x568.png` });
+  const st = () => pg.evaluate(() => ({ sheet: !document.getElementById('cycles').classList.contains('hidden'), card: !document.getElementById('lean').classList.contains('hidden'),
+    field: !document.getElementById('lean-code').classList.contains('hidden'), btns: !document.getElementById('lean-btns').classList.contains('hidden'), val: document.getElementById('lean-code-in').value,
+    msg: document.getElementById('lean-code-msg').textContent, focus: document.activeElement && document.activeElement.id }));
+  await pg.tap('#cycles-body li[data-cycle="1"] .cy-again'); await pg.waitForTimeout(250);
+  const filled = await st();
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+  const esc = await st();
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+  check('S-109b play again: on an ended save each coded row has "Play again" (≥ 44 px, inside the sheet); it closes the sheet and opens New Cycle with the field filled, "Cycle 4 from <code>: Welling", Begin focused; Esc returns to the leaning buttons, not the sheet',
+    btn.n === 3 && btn.h >= 44 && btn.l >= btn.sl && btn.rt <= btn.sr && !filled.sheet && filled.card && filled.field && !filled.btns && filled.val === code && filled.msg === `Cycle 4 from ${code}: Welling`
+    && filled.focus === 'lean-code-go' && esc.card && !esc.field && esc.btns && !esc.sheet, J({ btn, filled, esc }));
+  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  await pg.tap('#cycles-body li[data-cycle="1"] .cy-again'); await pg.waitForTimeout(250);
+  await pg.tap('#lean-code-go'); await pg.waitForTimeout(600);
+  const g = await pg.evaluate(async () => {
+    const L = window.__lumen.game, { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} }), d = new Game({ seed: 987654321, mode: 'drift', audio: au, lean: 'welling' });
+    return { seed: L.world.seed, lean: L.lean, cycle: L.cycle, mode: L.mode, same: L.world.cells.length === d.world.cells.length && L.world.cells.every((c, i) => c === d.world.cells[i]),
+      card: !document.getElementById('lean').classList.contains('hidden') };
+  });
+  check('S-109b play again: one tap on Begin starts that world (seed, Welling, cells equal a direct new Game), cycle 4, Surge kept', g.seed === 987654321 && g.lean === 'welling' && g.same && g.cycle === 4 && g.mode === 'surge' && !g.card, J({ g }));
+  await ctx.close();
 }
 
 module.exports = { nodeChecks, browserChecks };
