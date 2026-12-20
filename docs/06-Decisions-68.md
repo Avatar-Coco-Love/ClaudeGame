@@ -74,3 +74,10 @@ alternatives). D-453 on.
   also shortens a friend link's wait honestly, so Q-081 stays **no**.
 - Rejected: a map pointer to the nearest Spire (undoes exploration; the Scanner is that reward); a tutorial lesson 7
   (fenced arena, no Spire); moving Spires nearer (reshapes every world and the boss / gate numbers for a reading gap).
+
+## D-460 — S-111a the goal line reads seen Spires, not `spireCount` (Build 383)
+- `goalHint` (`spirehint.js`) is on outside the tutorial, with ≥ 1 upgrade and no Spire `seen`; after the ▲-wall line, before
+  the ◆ line. Seen is `spiresSeen(g)`: `g.spireCount` (S-111a's wording) is set only on a sighting this session, so a reloaded
+  save with a found Spire would have shown the line again. Guide "Spires" paragraph (in Modes, after Tutorial); finish card line.
+- Rejected: initialising `spireCount` on load (a second source of truth for one fact); the line from mined count instead of
+  an upgrade (the first minutes keep their mining lines, D-459).

@@ -54,3 +54,5 @@ system's line, or a later addition to a part-4 line, goes here.
   mod 61); a New Cycle's finish keeps `records.cycles[n].seed` (save 46); shown on the Ending card (tap to copy) and the Cycles sheet; S-108b (D-449): typed on the New Cycle card (`leanui.js`) it begins that world. S-109a (D-451): `worldRuns` → "This world" on the Ending, "run k of n · best" on the sheet. `worldcode.cjs`. S-110a (D-457): `?w=` → `worldlink.js` (`worldlink.cjs`).
 - **The ▲ wall** (S-110c, D-454 / D-456): `prismwall.js` `prismWall` → `prismHint(mode)` (`config.js`, `PRISM_D` 32) ends the
   Core tab; `prismWallHint` puts it in the hint slot before the ◆ line until a ▲ is carried or banked. `prismwall.cjs`.
+- **The goal line** (S-111a, D-459 / D-460): `spirehint.js` `goalHint` → `goalLine()` in the hint slot after the ▲ wall, from the
+  first upgrade until a Spire is seen (not the tutorial); Guide "Spires"; finish card line. `spirehint.cjs`.
