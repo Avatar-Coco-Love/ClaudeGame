@@ -256,6 +256,11 @@ async function playAgain(browser, url, check, errors, shots) {
   const share = `Lumen Core world ${code} ${copied.at}?w=${code}`;
   check('S-109b / S-110b play again: mid-cycle the Cycles sheet has no "Play again" (New Cycle hidden); tapping a row\'s code copies the share text (label "Copied") or selects the code, the sheet stays open',
     mid.again === 0 && mid.copies === 3 && !mid.newCycle && copied.open && ((copied.clip === share && copied.label === 'Copied') || copied.sel === code), J({ mid, copied, code }));
+  if (copied.label === 'Copied') { // B-174 (audit 384): a second row's tap must not strand the first row's "Copied" (one timer per label)
+    await pg.tap('#cycles-body li[data-cycle="2"] .code-copy'); await pg.waitForTimeout(1700);
+    const labels = await pg.evaluate(() => [1, 2].map(n => document.querySelector(`#cycles-body li[data-cycle="${n}"] .code-label`).textContent));
+    check('B-174 world code: tapping a second row\'s code 0.3 s on, both labels read "World code" again 1.7 s later', labels.every(t => t === 'World code'), J({ labels }));
+  }
   if (copied.clip === share) { // S-110b: the copied address opens as S-110a (mid-cycle: the world waits on the title)
     await pg.goto(share.split(' ').pop()); await pg.waitForTimeout(400);
     const land = await pg.evaluate(() => ({ line: document.getElementById('link-line').textContent, search: location.search }));

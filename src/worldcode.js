@@ -100,9 +100,9 @@ export function shareText(code, loc) {
 
 /** Copy the button's code, as S-110b's share text, to the clipboard (its label reads "Copied" a moment); without one, or on
  *  a refusal, select the code. B-172 (audit 374): a second tap restarts the moment (one timer), so an earlier tap's timer can't cut it short. */
-let copiedT = 0;
+const copiedT = new WeakMap(); // B-174 (audit 384): one timer per label, so a second row's tap can't strand the first "Copied"
 export function copyCode(btn, label) {
-  const done = () => { label.textContent = 'Copied'; clearTimeout(copiedT); copiedT = setTimeout(() => { label.textContent = 'World code'; }, 1500); };
+  const done = () => { label.textContent = 'Copied'; clearTimeout(copiedT.get(label)); copiedT.set(label, setTimeout(() => { label.textContent = 'World code'; }, 1500)); };
   const pick = () => { const r = document.createRange(); r.selectNodeContents(btn); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareText(btn.textContent, location)).then(done, pick);
   else pick();
