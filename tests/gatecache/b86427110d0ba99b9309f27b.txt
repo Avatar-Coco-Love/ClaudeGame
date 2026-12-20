@@ -1,0 +1,4 @@
+finished: 32 / 32
+time: median 8.8 s (≤ 45), range 6.8–12.2 s
+lesson max: 0.6 / 3.2 / 6.0 / 2.0 / 0.0 / 2.1 s (each ≤ 30)
+gate: tutorial PASS (S-104d2, 32 seeds, lessons 1–6)

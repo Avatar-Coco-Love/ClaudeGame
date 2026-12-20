@@ -23,10 +23,19 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
 - Bugs: B-173 the Guide's ▲ line names Research (it costs ● Lumen). Decided S-110c (D-454) ahead of S-110a.
 - Next: Build 378 = S-110c (`07-Build-Specs-56.md`).
 
-## Build 378 — S-110c the ▲ wall says where Prisms grow (v1.32.319, D-455)
+## Session 378 (owner ask: a faster full test suite) — gate cache (v1.32.319, D-455)
+- Measured first: a full smoke was 30+ min here, not "~500 s" (`02`); node phase 1,009 s waiting on gates. Gates alone,
+  4 at a time: 2,939 CPU-s; slowest `huntrun --decoy --feint` 369 s, `echobot --orders` 355, `temperrun` 272.
+- Built the gate cache (D-455) + 4 smoke checks. Cold run: 1,244 / 1,244 PASS, 1,596 s, `GATES 0 from cache, 30 ran`.
+  Warm run: 1,245 / 1,245 PASS, 868 s (node phase 117 s), `GATES 29 from cache, 1 ran`. `huntrun --seed=9` is never cached (weave.cjs expects it to refuse; < 1 s).
+- Observed: browser phase ~750 s, serial in one Chromium (touch 71 s, hudzone 48, quality 42); ~860 fixed
+  `waitForTimeout` calls (≥ 273 s if each ran once). Both logged as debt in `04-Roadmap-9`.
+- Next: Build 379 = S-110c (the Build due at 378, deferred by this owner ask; D-235).
+
+## Build 379 — S-110c the ▲ wall says where Prisms grow (v1.32.320, D-456)
 - `prismwall.js` (main.js at 592 lines), `PRISM_D` + `prismHint` in `config.js` (world.js reads it; the pinned seed's
   cells hash the same before and after), Guide ▲ line "Rarer, past 32 cells: Core levels 3+, Nexus, crafting." (B-173 fixed).
-- New `prismwall.cjs` (node + browser, in smoke; fails on v1.32.318: no module); `textsweep.cjs` gains a "matrix prism
+- New `prismwall.cjs` (node + browser, in smoke; fails on v1.32.319: no module); `textsweep.cjs` gains a "matrix prism
   wall" overlay (17 at 320 × 568 Large, clean). Screenshot viewed: the gold line under Integrity, above Mode, Surge wording.
-- Observed: Drift's Integrity row, hidden at 0, costs no ▲; counted, the line would never show in Drift (D-455).
-- Next: Audit 379 is due by the rotation (379 % 5 = 4); then Build 380 = S-110a (`07-Build-Specs-56.md`).
+- Observed: Drift's Integrity row, hidden at 0, costs no ▲; counted, the line would never show in Drift (D-456).
+- Next: Build 380 = S-110a (`07-Build-Specs-56.md`).

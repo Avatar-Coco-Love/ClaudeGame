@@ -1,6 +1,6 @@
 // S-110c (D-454, B-173): the ▲ wall says where Prisms grow. With every Core row at level 2, 40 ◆ and 0 ▲ (▲ the only thing in the
 // way), the Core tab ends with prismHint and the hint slot shows it outside the Nexus (Surge adds the Glitch drop); 3 ▲ or 10 ◆
-// (◆ the limit) shows neither; PRISM_D left a pinned world's cells as they were. Fails on v1.32.318 (no prismwall.js).
+// (◆ the limit) shows neither; PRISM_D left a pinned world's cells as they were. Fails on v1.32.319 (no prismwall.js).
 // smoke.cjs calls both. Usage: node tests/prismwall.cjs   (PRISMWALL_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });

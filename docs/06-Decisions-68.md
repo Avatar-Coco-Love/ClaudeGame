@@ -27,7 +27,21 @@ alternatives). D-453 on.
   for a reading problem); a map arrow to the nearest ▲ (the Scanner's job, a Research reward); a tutorial lesson 7 (the
   wall comes ~4 min in, long after the 6 lessons; the arena has no Veil).
 
-## D-455 — S-110c built: the ▲ wall rule (Build 378)
+## D-455 — the bot gates are cached by what they read (session 378, owner ask)
+- `tests/gates.cjs` stores each passing gate's stdout in `tests/gatecache/<key>.txt` (committed). Key = sha256 of the
+  tool, its args, the Node version, and the path + bytes of every file the tool imports (static and dynamic imports
+  followed through `tools/` and `src/`; a tool that uses `child_process` keys on every tool's closure). `src/config.js`'s
+  `VERSION` line is left out (every PR bumps it; no gate imports it, checked), so a PR reruns only gates it touched. A failing
+  gate is never cached. `GATES=fresh` ignores the cache. The smoke prunes keys no SMOKE gate has, ignores the cache
+  in its "no file changed" check (D-380), and prints a `GATES` line (from cache / ran).
+- Why: measured 4 cores: the 30 gates are ~2,940 CPU-s (7 of them 60 %), the node phase 832–1,009 s of a 1,596 s run.
+  The sims are seeded (D-082), so the same files give the same stdout: a smoke check reruns `featrun` and compares.
+- Checks: imports followed transitively, VERSION ignored (both fail on the unfixed code, proven), key differs by args,
+  fresh = cached.
+- Rejected: hashing all of `src/` (any UI change reruns every gate); fewer seeds in smoke (weakens the gates: a
+  design decision, logged as debt); caching outside the repo (dies with the container, so only reruns gain).
+
+## D-456 — S-110c built: the ▲ wall rule (Build 379)
 - `prismwall.js prismWall(g)`: the Core rows the tab shows (Drift's hidden Integrity at 0 skipped), not maxed; none
   affordable; each short of ▲; the bank covers the rest of the cheapest. The hint (`prismWallHint`) also needs 0 ▲
   carried and banked; the tab line does not (1 ▲ of 3 still reads the wall). `PRISM_D` in `config.js`, cells unchanged.

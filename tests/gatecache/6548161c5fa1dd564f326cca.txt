@@ -1,0 +1,7 @@
+deep drift: haul on/off 1.092 (◆-eq/min on 99.2, off 90.9), rifts 26, cells mined 158/234
+deep surge: haul on/off 1.089 (◆-eq/min on 122.5, off 112.4), rifts 26, cells mined 157/234
+deep gap 0.003: pass
+kiln drift: haul on/off 1.079 (◆-eq/min on 131.1, off 121.5), rifts 26, cells mined 147/234
+kiln surge: haul on/off 1.077 (◆-eq/min on 147.7, off 137.1), rifts 25, cells mined 139/225
+kiln gap 0.002: pass
+gate (1.04–1.12 each, modes within 0.05; Deep + Kiln): PASS

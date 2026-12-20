@@ -1,0 +1,3 @@
+gyre drift: down 8/8, min to down med 0.69 (sum 5.53), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 0, kills 0, placed 8/8, stuck 0, skipped 0
+gyre surge: down 8/8, min to down med 0.66 (sum 5.28), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 16, rims 78, overheats 0, kills 10, placed 8/8, stuck 0, skipped 0
+gate gyre (time surge/drift 0.8–1.25, Surge deaths median ≤ 1, all down): PASS (ratio 0.954, deaths med 0, all down true)

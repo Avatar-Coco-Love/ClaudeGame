@@ -36,3 +36,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 374** (sweep in-session, D-232: S-108a / b + S-109a `worldcode.js`, `ledgerui.js`, `leanui.js`, `worldcode.cjs`).
   B-172 fixed (Copied timer). No debt carried twice (audits 364 / 369: none open). Open: none new. Watch: audit 369's
   Rift-in-rim, 349's gate-tool and 344's seep watches stand.
+- **Session 378 (owner ask, D-455)** smoke time: gate cache built. Open: run browser files in 2–3 parallel workers
+  once gates are cached (timing tests like `quality` / `drawcost` stay alone); swap fixed `waitForTimeout` for
+  `waitForFunction` / in-page stepping file by file (touch, hudzone, worldcode first); fewer gate seeds in smoke with
+  full seeds in Design / Audit (needs a design decision).
