@@ -14,6 +14,9 @@ async function nodeChecks(check) {
   check('S-110a linkCode: none → null; a good code, lower case / no dash, among other params → "XXXX-XXXX"; a bad check character or empty → "bad"',
     J(got) === J([null, null, c, c, c, 'bad', 'bad', null]), J({ got, c, badc }));
   const drops = [dropLink('?w=' + c), dropLink('?dev&w=' + c), dropLink('?w=x&dev&x=1'), dropLink(''), dropLink('?dev'), dropLink('?w')];
+  const { shareText } = await import('../src/worldcode.js'), txt = shareText(c, { origin: 'https://a.example', pathname: '/ClaudeGame/' });
+  check('S-110b shareText: "Lumen Core world <code> <origin + path>?w=<code>", and S-110a\'s linkCode reads the code back from that address',
+    txt === `Lumen Core world ${c} https://a.example/ClaudeGame/?w=${c}` && linkCode(new URL(txt.split(' ').pop()).search) === c, J({ txt }));
   check('S-110a dropLink: `w` gone, every other param kept as written (`?dev` stays `?dev`)', J(drops) === J(['', '?dev', '?dev&x=1', '', '?dev', '']), J(drops));
 }
 

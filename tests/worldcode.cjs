@@ -150,8 +150,9 @@ async function browserChecks(browser, url, check, errors, shots) {
     && card.t >= 0 && card.bt <= 568 && card.scroll <= 0, J({ card, want }));
   await page.tap('#ending-stats .code-copy'); await page.waitForTimeout(300);
   const copied = await page.evaluate(async () => { let clip = null; try { clip = await navigator.clipboard.readText(); } catch (e) { clip = 'err ' + e.message; }
-    return { clip, sel: String(getSelection()), label: document.querySelector('#ending-stats .code-label').textContent }; });
-  check('S-108a world code: tapping the code copies it (label "Copied") or selects it', (copied.clip === want[0] && copied.label === 'Copied') || copied.sel === want[0], J({ copied, want }));
+    return { clip, sel: String(getSelection()), label: document.querySelector('#ending-stats .code-label').textContent, at: location.origin + location.pathname }; });
+  check('S-108a / S-110b world code: tapping the code copies "Lumen Core world <code> <address>?w=<code>" (label "Copied") or selects the code',
+    (copied.clip === `Lumen Core world ${want[0]} ${copied.at}?w=${want[0]}` && copied.label === 'Copied') || copied.sel === want[0], J({ copied, want }));
   if (copied.label === 'Copied') { // B-172: a second tap 1 s on keeps "Copied" its full 1.5 s (the first tap's timer doesn't cut it)
     await page.waitForTimeout(700); await page.tap('#ending-stats .code-copy'); await page.waitForTimeout(900);
     const again = await page.evaluate(() => document.querySelector('#ending-stats .code-label').textContent);
@@ -250,13 +251,21 @@ async function playAgain(browser, url, check, errors, shots) {
     newCycle: !document.getElementById('new-cycle').classList.contains('hidden') }));
   await pg.tap('#cycles-body li[data-cycle="1"] .code-copy'); await pg.waitForTimeout(300);
   const copied = await pg.evaluate(async () => { let clip = null; try { clip = await navigator.clipboard.readText(); } catch (e) { clip = 'err ' + e.message; }
-    return { clip, sel: String(getSelection()), label: document.querySelector('#cycles-body li[data-cycle="1"] .code-label').textContent, open: !document.getElementById('cycles').classList.contains('hidden') }; });
-  check('S-109b play again: mid-cycle the Cycles sheet has no "Play again" (New Cycle hidden); tapping a row\'s code copies it (label "Copied") or selects it, the sheet stays open',
-    mid.again === 0 && mid.copies === 3 && !mid.newCycle && copied.open && ((copied.clip === code && copied.label === 'Copied') || copied.sel === code), J({ mid, copied, code }));
+    return { clip, sel: String(getSelection()), label: document.querySelector('#cycles-body li[data-cycle="1"] .code-label').textContent, open: !document.getElementById('cycles').classList.contains('hidden'),
+      at: location.origin + location.pathname }; });
+  const share = `Lumen Core world ${code} ${copied.at}?w=${code}`;
+  check('S-109b / S-110b play again: mid-cycle the Cycles sheet has no "Play again" (New Cycle hidden); tapping a row\'s code copies the share text (label "Copied") or selects the code, the sheet stays open',
+    mid.again === 0 && mid.copies === 3 && !mid.newCycle && copied.open && ((copied.clip === share && copied.label === 'Copied') || copied.sel === code), J({ mid, copied, code }));
+  if (copied.clip === share) { // S-110b: the copied address opens as S-110a (mid-cycle: the world waits on the title)
+    await pg.goto(share.split(' ').pop()); await pg.waitForTimeout(400);
+    const land = await pg.evaluate(() => ({ line: document.getElementById('link-line').textContent, search: location.search }));
+    check('S-110b share link: opening the copied address lands as S-110a: "World <code> waits: finish this world …", `w` dropped', land.line.includes(`World ${code} waits: finish this world`) && land.search === '', J({ land }));
+  }
   await put(true); await pg.reload(); await pg.waitForTimeout(300);
   await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
   const btn = await pg.evaluate(() => { const b = document.querySelector('#cycles-body li[data-cycle="1"] .cy-again'), r = b && b.getBoundingClientRect(), sh = document.querySelector('#cycles .sheet').getBoundingClientRect();
-    return { n: document.querySelectorAll('#cycles-body .cy-again').length, h: r && r.height, l: r && r.left, rt: r && r.right, sl: sh.left, sr: sh.right }; });
+    const at = n => !!document.querySelector(`#cycles-body li[data-cycle="${n}"] .cy-again`);
+    return { n: document.querySelectorAll('#cycles-body .cy-again').length, on: [1, 2, 3].map(at), best: document.querySelector('#cycles-body li[data-cycle="3"] .cy-code').textContent.includes('· best'), h: r && r.height, l: r && r.left, rt: r && r.right, sl: sh.left, sr: sh.right }; });
   if (shots) await pg.screenshot({ path: `${shots}/worldcode-again-320x568.png` });
   const st = () => pg.evaluate(() => ({ sheet: !document.getElementById('cycles').classList.contains('hidden'), card: !document.getElementById('lean').classList.contains('hidden'),
     field: !document.getElementById('lean-code').classList.contains('hidden'), btns: !document.getElementById('lean-btns').classList.contains('hidden'), val: document.getElementById('lean-code-in').value,
@@ -266,8 +275,8 @@ async function playAgain(browser, url, check, errors, shots) {
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
   const esc = await st();
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
-  check('S-109b play again: on an ended save each coded row has "Play again" (≥ 44 px, inside the sheet); it closes the sheet and opens New Cycle with the field filled, "Cycle 4 from <code>: Welling", Begin focused; Esc returns to the leaning buttons, not the sheet',
-    btn.n === 3 && btn.h >= 44 && btn.l >= btn.sl && btn.rt <= btn.sr && !filled.sheet && filled.card && filled.field && !filled.btns && filled.val === code && filled.msg === `Cycle 4 from ${code}: Welling`
+  check('S-109b / S-110b play again: on an ended save one "Play again" per world, on its best run (cycle 1 played once; 77 on cycle 3, "· best", not cycle 2), ≥ 44 px, inside the sheet; it closes the sheet and opens New Cycle with the field filled, "Cycle 4 from <code>: Welling", Begin focused; Esc returns to the leaning buttons, not the sheet',
+    btn.n === 2 && J(btn.on) === J([true, false, true]) && btn.best && btn.h >= 44 && btn.l >= btn.sl && btn.rt <= btn.sr && !filled.sheet && filled.card && filled.field && !filled.btns && filled.val === code && filled.msg === `Cycle 4 from ${code}: Welling`
     && filled.focus === 'lean-code-go' && esc.card && !esc.field && esc.btns && !esc.sheet, J({ btn, filled, esc }));
   await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
   await pg.tap('#cycles-body li[data-cycle="1"] .cy-again'); await pg.waitForTimeout(250);

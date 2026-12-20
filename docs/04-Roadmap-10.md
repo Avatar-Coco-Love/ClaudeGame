@@ -39,11 +39,11 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
   sheet (no save change; Build 373, D-451) · ✅ S-109b the Cycles sheet's code copies; "Play again" fills the New Cycle
   field (Build 375, D-452): M38 ✅ v1.32.
 
-## M39 — the world link (D-453, `07-Build-Specs-56.md`) → v1.33
+## M39 — the world link (D-453, `07-Build-Specs-56.md`) → v1.33 ✅
 - First (Design 377, D-454; onboarding, item 4): S-110c the ▲ wall says where ▲ grows (Core tab + hint slot; B-173 Guide) ✅ (D-456).
 - While Q-067 waits (Play steps first the day it lands): ✅ S-110a a `?w=` address opens that world (an ended save: New
-  Cycle filled; else it waits in settings with a title line; Build 380, D-457) · S-110b the copied text carries the link; "Play again"
-  once per world (its best run).
+  Cycle filled; else it waits in settings with a title line; Build 380, D-457) · ✅ S-110b the copied text carries the link; "Play again"
+  once per world (its best run; Build 381, D-458): M39 ✅ v1.33.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
