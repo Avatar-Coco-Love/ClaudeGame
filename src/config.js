@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.33.323';
+export const VERSION = '1.33.324';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -138,6 +138,7 @@ export const VAULT_LOOT = { shard: 20, prism: 6 };
 export const SPIRE_COUNT = 5;
 export const PLACE_BURST = { n: 24, speed: 160 }; // S-16/S-22/S-34: the particle burst when a Beacon or Relay is placed or lifted
 export const SPIRE_D = [64, 74];     // centre distance from the Nexus, in cells
+export const SPIRE_WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][SPIRE_COUNT], goalLine = () => `${SPIRE_WORD} dormant Spires wait past ${SPIRE_D[0]} cells out: find and relight them`; // S-111a (D-459)
 export const SPIRE_TRIES = 40;       // candidates per sector (seed-only, like vaultSites)
 export const SPIRE_VAULT_GAP = 12;   // min cells from a Spire centre to every vault centre
 export const SPIRE_GAP = 12;         // min cells between Spire centres (two sectors meet at a line)

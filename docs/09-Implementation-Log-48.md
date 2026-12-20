@@ -69,3 +69,12 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
   4 / 24 runs (34–552 s), range 25–94 cells (Spires at 64–74).
 - Decided M40 (D-459): S-111a the goal line, S-111b the 80 ▲ need (`07-Build-Specs-57.md`). No bug found.
 - Next: Build 383 = S-111a.
+
+## Build 383 — S-111a the goal line (v1.33.324, D-460)
+- New `spirehint.js` `goalHint`; `config.js` `SPIRE_WORD` + `goalLine()`; `main.js` hint slot (after the ▲ wall) and HUD key;
+  Guide "Spires" paragraph; tutorial finish card lead. New `spirehint.cjs` (node + browser, in smoke); `textsweep.cjs` adds the
+  tutorial finish card (18 overlays, 0 open). Fails on v1.33.323 (no `spirehint.js`).
+- Observed (320 × 568 Large, screenshot viewed): the line takes 2 lines in the hint slot, clear of the HUD. Found while
+  building: `g.spireCount` is unset after a load (only the sighting in `game.js` sets it); harmless today (the toast reads it after
+  setting) but not a seen-test, so the hint reads `spiresSeen` (D-460). No bug ID: nothing player-visible was wrong.
+- Next: Audit 384, then Build 385 = S-111b.

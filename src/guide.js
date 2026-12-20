@@ -1,7 +1,7 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
-import { PRISM_D, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
+import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
 import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB } from './config-2.js';
 
@@ -62,7 +62,8 @@ export function renderGuide(body, state, keyFor, touch) {
   const modes = el('div', 'guide-modes');
   for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
   const tu = el('p', 'g-tut'); tu.append(el('b', null, 'Tutorial'), ' From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.'); // S-104d2
-  modes.append(tu);
+  const gl = el('p', 'g-tut g-spires'); gl.append(el('b', null, 'Spires'), ` The world's goal. ${SPIRE_WORD} dormant Spires stand ${SPIRE_D[0]}–${SPIRE_D[1]} cells out. Inside one, ▲ feeds it (${SPIRE_PRISMS} each); then beam its 8 facets lit (in Surge, guard its Wake). Light all ${SPIRE_WORD.toLowerCase()} to end the world.`); // S-111a
+  modes.append(tu, gl);
   const ores = el('div', 'guide-ores');
   for (const k of Object.keys(RESOURCE)) {
     if (LATER.includes(k) && !state[k]) continue;
