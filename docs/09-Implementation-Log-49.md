@@ -2,6 +2,13 @@
 
 Continues `09-Implementation-Log-48.md` (part 48 at 7.3 KB after session 383). Newest last.
 
+## Build 388 — S-112a the goal line says how far you are (v1.34.329, D-465)
+- `goalText`: "Relight five dormant Spires, 64–74 cells out (you: n)", n live via the HUD key. `spirehint.cjs`: 0 / 41 /
+  70 cells in both modes; a 5-cell move shows within 0.3 s (fails on v1.34.328: no `goalText`). Screenshot viewed at
+  320 × 568 Large: 2 lines, whole.
+- **B-177** (open, debt): at 320 × 568 Large, Surge's ▲ wall line ("Pink Prisms ▲ grow past 32 cells…") takes 3 lines
+  and reaches Core Matrix inside the Nexus; found widening `hintwrap.cjs` to 320. Logged in `04-Roadmap-9` Debt.
+
 ## Design 387 — the goal's distance measured; M41 the way out specced (v1.34.328, D-464)
 - Played a pinned fresh world on iPhone 12 touch (390 × 844): one upgrade, the core 40 cells out: the goal line reads
   whole on 2 lines (B-176 holds); the map view (N) shows explored blobs and the Nexus, nothing of how far 64 cells is.

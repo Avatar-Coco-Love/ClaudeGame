@@ -43,3 +43,5 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   once gates are cached (timing tests like `quality` / `drawcost` stay alone); swap fixed `waitForTimeout` for
   `waitForFunction` / in-page stepping file by file (touch, hudzone, worldcode first); fewer gate seeds in smoke with
   full seeds in Design / Audit (needs a design decision).
+- **B-177 (Build 388)** at 320 × 568 Large text, Surge's ▲ wall line takes 3 lines and reaches Core Matrix inside the
+  Nexus (`hintwrap.cjs` sweeps 320 for the goal line only). Fix: shorten the line or let the slot sit lower at ≤ 340 px.

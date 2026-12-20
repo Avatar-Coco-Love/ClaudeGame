@@ -2,9 +2,13 @@
 // first minutes keep their mining lines) the hint slot says it until a Spire is seen. Not in the tutorial (no Spires there).
 // Seen is read from the Spires themselves (`spiresSeen`), not `g.spireCount`, which is only set on a sighting this session.
 import { spiresSeen, spireHere } from './spire.js';
-import { SPIRE_PRISMS, PRISM_D } from './config.js';
+import { SPIRE_PRISMS, PRISM_D, SPIRE_WORD, SPIRE_D, CELL } from './config.js';
 
 export const goalHint = g => !g.tutorial && g.spires.length > 0 && g.stats.upgrades > 0 && spiresSeen(g) === 0;
+// S-112a (M41, D-464): the goal line says how far you are. "you" = the core's distance from the Nexus centre in whole cells
+// (the measure the rings and SPIRE_D use); main.js puts it in the HUD key so the line updates live, a DOM write only on change.
+export const coreCells = g => Math.floor(Math.hypot(g.player.x - g.nexus.x, g.player.y - g.nexus.y) / CELL);
+export const goalText = g => `Relight ${SPIRE_WORD.toLowerCase()} dormant Spires, ${SPIRE_D[0]}–${SPIRE_D[1]} cells out (you: ${coreCells(g)})`;
 
 // S-111b (M40, D-459): a found Spire says what it needs. In an unlit, unfed Spire's interior the slot reads what is fed and
 // whether ▲ is on hand ('' elsewhere). Outside every Spire, after one is seen, with none primed and < 80 ▲ held in all,
