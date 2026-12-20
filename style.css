@@ -388,6 +388,8 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
 #world-note { margin: -4px auto 12px; max-width: 360px; font-size: calc(12px * var(--ts)); color: var(--dim); line-height: 1.35; overflow-wrap: anywhere; } /* D-228 */
 #cycle-line { display: block; margin: -4px auto 12px; min-height: 44px; padding: 4px 12px; color: var(--cyan); letter-spacing: .08em; background: none;
   border: 1px solid rgba(90,120,255,.25); border-radius: 10px; } #cycle-line::after { content: ' ›'; } /* S-101c: opens the Cycles sheet */
+#link-line { margin: -4px auto 12px; max-width: 360px; font-size: calc(13px * var(--ts)); color: var(--cyan); line-height: 1.35; overflow-wrap: anywhere; } /* S-110a */
+#link-forget { margin-left: 6px; min-height: 32px; padding: 4px 12px; font-size: inherit; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-weight: 600; } @media (pointer: coarse) { #link-forget { min-height: 44px; } }
 /* S-101c (D-382): the Cycles sheet, newest first; the sheet scrolls, its header stays */
 #cycles { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 6; }
 #cycles .sheet { width: min(440px, 100%); background: rgb(8, 12, 32); }

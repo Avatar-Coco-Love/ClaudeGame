@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.32.321 — 2026-12-20
+- A world code now opens from a link: add `?w=` and the code to the game's address. If your world has ended, the
+  New Cycle card opens with that code filled in. Otherwise the title says the world waits until you finish this one
+  (with Forget), and the next New Cycle offers it. A mistyped link says so and keeps nothing.
+
 ## v1.32.320 — 2026-12-20
 - When pink Prisms ▲ are all that stand between you and a Core upgrade, the Core Matrix now ends with a line saying
   where they grow (past 32 cells, in the Veil; in Surge, Glitches drop them too), and the hint at the bottom says it

@@ -41,6 +41,21 @@ export function decode(text) {
   return { seed: Math.floor(data / 8), lean: lean ? LEAN_KEYS[lean - 1] : null };
 }
 
+/** S-110a (M39, D-453): the World code in a page address's `?w=` (`search` as location.search gives it): "XXXX-XXXX" when it
+ *  reads (via decode, so case / spaces / no dash work), 'bad' when it doesn't, null without a `w`. Other params are ignored. Pure. */
+export function linkCode(search) {
+  const w = typeof search === 'string' ? new URLSearchParams(search).get('w') : null;
+  if (w === null) return null;
+  const d = decode(w);
+  return d ? encode(d.seed, d.lean) : 'bad';
+}
+
+/** S-110a: `search` without its `w` params, every other part kept as written (`?dev` stays `?dev`); '' when nothing is left. */
+export function dropLink(search) {
+  const rest = String(search || '').replace(/^\?/, '').split('&').filter(p => p && !/^w(=|$)/.test(p));
+  return rest.length ? '?' + rest.join('&') : '';
+}
+
 /** S-109a: the Ledger runs of one world: `{ runs, best, bestCycle, list }` from `cycles` (records.cycles) rows of cycle ≥ 1
  *  with this `seed` and leaning (a row without a seed never matches); `list` is their cycle numbers, oldest first; best is
  *  the shortest time (a tie keeps the earlier cycle); best / bestCycle null with no run. Pure. */

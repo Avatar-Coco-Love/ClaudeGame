@@ -47,3 +47,13 @@ alternatives). D-453 on.
   carried and banked; the tab line does not (1 ▲ of 3 still reads the wall). `PRISM_D` in `config.js`, cells unchanged.
 - Rejected: counting the hidden Drift Integrity row (its level 0 costs no ▲, so the line would never show in Drift);
   a pink style for the line (the spec's `.research-hint` gold matches the Research tab's Lumen line, one look for both).
+
+## D-457 — S-110a built: the world link rule (Build 380)
+- `worldcode.js` `linkCode(search)` (via `decode`: "XXXX-XXXX", 'bad', or null) and `dropLink` (every other param kept
+  as written, so `?dev` stays `?dev`, not `?dev=`). `worldlink.js` (main.js at 592 lines) reads it once on load,
+  `history.replaceState` drops `w`; a good code is kept in settings `linkCode` (shape-checked in `settings.js`), never the save.
+- An ended save opens New Cycle filled at once; any New Cycle's field is filled from `linkCode`, any Begin clears it.
+  Mid-cycle / cycle 0 / no save: the title line ("finish this world" from cycle 1, "your first world" before) + Forget.
+- Beyond the spec: with an ended save the kept code's line reads "World … waits: New Cycle begins it" (a cancelled card
+  would otherwise leave the code invisible). Rejected: rewriting the address with URLSearchParams (turns `?dev` into
+  `?dev=`); keeping a bad code to show later (nothing to begin; the note lasts one load).

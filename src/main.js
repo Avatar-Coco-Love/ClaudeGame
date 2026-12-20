@@ -42,7 +42,7 @@ import { seamToast } from './seamview.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
-import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
+import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
@@ -97,7 +97,7 @@ function showTitle() {
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
   const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0; // S-101d: a leaning world names its own best
-  $('cycle-line').classList.toggle('hidden', cyc < 1); $('cycle-line').textContent = save ? cycleLine(cyc, save.lean, save.records) : '';
+  $('cycle-line').classList.toggle('hidden', cyc < 1); $('cycle-line').textContent = save ? cycleLine(cyc, save.lean, save.records) : ''; link.show(save); // S-110a
 }
 
 function selectMode(mode) {
@@ -135,11 +135,11 @@ const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 function newCycle(save, opener, then, code) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1, seed = (Math.random() * 2 ** 31) | 0; // the offer is this seed's
   chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, (lean, code) => { // S-108b: a World code's seed in place of the drawn one
-    store.clear();
+    store.clear(); link.clear(); // S-110a: Begin clears a waiting linked world
     start(null, { seed: code ?? seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
     toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
-  }, save.records, next, code); // S-101b: the buttons read the Ledger; S-109b: `code` fills the field
+  }, save.records, next, code || link.code()); // S-101b: the buttons read the Ledger; S-109b: `code` fills the field (S-110a: or a waiting link's)
 }
 $('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {
@@ -510,6 +510,7 @@ $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
 setupLedger(() => store.read(), code => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle'), null, code); }); // S-101c: the title's cycle line → the Cycles sheet; S-109b: Play again
+const link = setupWorldLink({ $, settings, setSetting, openCycle: (s, code) => newCycle(s, $('new-cycle'), null, code) }); // S-110a: `?w=` opens a world
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
 setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
@@ -581,7 +582,7 @@ addEventListener('pagehide', persist);
 game = new Game({ seed: 1337, mode: 'drift', save: null, settings, audio: new Proxy({}, { get: () => () => {} }) }); // silent
 game.demo = true; // background world for the title screen — never saved
 renderer.attach(game);
-showTitle();
+showTitle(); link.start(store.read()); // S-110a: an ended save + a link → the New Cycle card
 requestAnimationFrame(frame);
 requestAnimationFrame(() => requestAnimationFrame(registerOffline)); // S-38: after the first frame is drawn
 
