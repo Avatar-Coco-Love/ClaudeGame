@@ -1,7 +1,9 @@
 // S-111a (M40, D-459): the goal said. After the first upgrade and before any Spire is seen, the hint slot reads goalLine
 // ("Five dormant Spires wait past 64 cells out …"), both modes; 0 upgrades, a seen Spire or the tutorial: not; the ▲ wall
 // line wins over it. At 320 × 568 Large text the line takes ≤ 2 lines. Fails on v1.33.323 (no spirehint.js).
-// smoke.cjs calls both. Usage: node tests/spirehint.cjs   (SPIREHINT_SHOT=path.png)
+// S-111b (D-459): inside an unlit, unfed Spire the slot reads "This Spire needs 80 ▲ (n fed): bring Prisms" (no ▲ on hand) or
+// "Feeding the Spire: n / 80 ▲" (live); at 80 the primed line as before; outside, after a Spire is seen with none primed and
+// < 80 ▲ held, "Spires take 80 ▲ each: Prisms grow past 32 cells". Fails on v1.34.325 (no spireNeed). smoke.cjs calls both. Usage: node tests/spirehint.cjs   (SPIREHINT_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
@@ -21,6 +23,22 @@ async function nodeChecks(check) {
   check('S-111a goalHint: 1 upgrade, no Spire seen → on (both modes); 0 upgrades, a seen Spire (also from a loaded save) or the tutorial → off',
     J(out) === J({ drift: true, surge: true, none: false, seen: false, loaded: false, tut: false }), J(out));
   check('S-111a goalLine: from SPIRE_COUNT and SPIRE_D[0]', goalLine() === LINE, goalLine());
+  const { spireNeed, spireTip } = await import('../src/spirehint.js');
+  const { CELL } = await import('../src/config.js');
+  const b = {};
+  for (const mode of ['drift', 'surge']) {
+    const g = make(mode, 1), s = g.spires[0]; s.seen = true; g.bank.prism = 0; g.cargo.prism = 0;
+    const at = sp => { g.player.x = (sp.x + 0.5) * CELL; g.player.y = (sp.y + 0.5) * CELL; };
+    const r = {}; at(s); r.empty = spireNeed(g); g.bank.prism = 10; s.fed = 23; r.feed = spireNeed(g); s.fed = 80; r.full = spireNeed(g);
+    s.fed = 0; g.player.x = g.nexus.x; g.player.y = g.nexus.y; g.bank.prism = 0; r.out = spireNeed(g); r.tip = spireTip(g);
+    g.bank.prism = 80; r.tipRich = spireTip(g); g.bank.prism = 0; s.mask = 5; r.tipPrimed = spireTip(g); s.mask = null;
+    for (const t of g.spires) t.lit = true; r.tipAllLit = spireTip(g); for (const t of g.spires) t.lit = false;
+    at(s); g.tutorial = makeTutorial(g); r.tut = spireNeed(g) + '|' + spireTip(g);
+    b[mode] = r;
+  }
+  const want = { empty: 'This Spire needs 80 ▲ (0 fed): bring Prisms', feed: 'Feeding the Spire: 23 / 80 ▲', full: '', out: '', tip: true, tipRich: false, tipPrimed: false, tipAllLit: false, tut: '|false' };
+  check('S-111b spireNeed / spireTip: unfed Spire, no ▲ → needs line; ▲ on hand → Feeding n / 80; full → none; outside after a sighting, < 80 ▲, none primed → the tip (not with 80 ▲, a primed Spire, all lit, or the tutorial); both modes',
+    J(b.drift) === J(want) && J(b.surge) === J(want), J(b));
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
@@ -47,6 +65,24 @@ async function browserChecks(browser, url, check, errors, shot) {
   await set('drift', 12, true); await pg.waitForTimeout(250); out.wall = (await hint()).t;
   check('S-111a goal line (browser, 320 × 568 Large): in the hint slot after an upgrade (both modes, ≤ 2 lines); not at 0 upgrades or once a Spire is seen; the ▲ wall line wins',
     out.drift.t === LINE && out.surge.t === LINE && out.drift.lines >= 1 && out.drift.lines <= 2 && out.none !== LINE && out.seen !== LINE && out.wall.startsWith('Pink Prisms ▲'), J(out));
+  const sb = {};
+  const atSpire = (mode, bank) => pg.evaluate(([mode, bank]) => {
+    const g = window.__lumen.game; g.god = true; g.mode = mode; g.wake = null; g.wakeBlock = null; g.stats.mined = 50; g.stats.upgrades = 1; g.cargo.prism = 0; g.bank.prism = bank; for (const k in g.upgrades) g.upgrades[k] = 0; g.bank.shard = 0; // off the ▲ wall
+    const s = g.spires.find(t => !t.lit); s.fed = 0; s.mask = null; s.seen = true; g.player.x = (s.x + 0.5) * 32; g.player.y = (s.y + 0.5) * 32; g.player.vx = 0; g.player.vy = 0;
+  }, [mode, bank]);
+  for (const mode of ['drift', 'surge']) {
+    await atSpire(mode, 0); await pg.waitForTimeout(250); sb[mode + 'Empty'] = await hint();
+    await atSpire(mode, 10); await pg.waitForTimeout(60); sb[mode + 'Feed'] = (await hint()).t;
+    await pg.waitForTimeout(2000); sb[mode + 'After'] = (await hint()).t;
+  }
+  if (shot) await pg.screenshot({ path: shot.replace(/\.png$/, '-need.png') });
+  await atSpire('drift', 80); await pg.waitForTimeout(12000); sb.primed = (await hint()).t;
+  await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x + 300; g.player.y = g.nexus.y; g.bank.prism = 0; }); await pg.waitForTimeout(250); sb.primedOut = (await hint()).t;
+  await pg.evaluate(() => { const g = window.__lumen.game; for (const s of g.spires) if (!s.lit) { s.mask = null; s.fed = 0; } }); await pg.waitForTimeout(250); sb.tip = await hint();
+  check('S-111b (browser, 320 × 568 Large): in an unfed Spire "needs 80 ▲ (0 fed)" (≤ 2 lines); with 10 ▲ "Feeding", fed rising to 10 over 2 s; at 80 the primed line; outside with a primed Spire no tip; none primed → the 80 ▲ tip (≤ 2 lines); both modes',
+    ['drift', 'surge'].every(m => sb[m + 'Empty'].t === 'This Spire needs 80 ▲ (0 fed): bring Prisms' && sb[m + 'Empty'].lines <= 2 && /^Feeding the Spire: \d \/ 80 ▲$/.test(sb[m + 'Feed'])
+      && sb[m + 'After'] === 'This Spire needs 80 ▲ (10 fed): bring Prisms')
+    && sb.primed.startsWith('Beam a facet') && !sb.primedOut.startsWith('Spires take') && sb.tip.t === 'Spires take 80 ▲ each: Prisms grow past 32 cells' && sb.tip.lines <= 2, J(sb));
   const texts = await pg.evaluate(() => ({ card: document.querySelector('#tut-done .end-lead').textContent, guide: '' }));
   await pg.goto(url); await pg.waitForTimeout(200); await pg.click('#guide-btn'); await pg.waitForTimeout(200);
   texts.guide = await pg.evaluate(() => { const e = document.querySelector('#guide .g-spires'); return e ? e.textContent : ''; });

@@ -14,3 +14,12 @@ alternatives). D-461 on.
 - B-175 (`pwa.cjs`): the offline check waits till the warm cache stops growing, not only for 3 files (stricter, not weaker).
 - Rejected: a timer stored on the label element (an expando on a DOM node); dropping the label change on the sheet
   (the Ending and the sheet should read alike, S-109b).
+
+## D-462 — S-111b: a found Spire says what it needs; M40 ✅ v1.34
+- `spireNeed(g)` (`spirehint.js`): in an unlit Spire's interior with fed < 80, "This Spire needs 80 ▲ (n fed): bring
+  Prisms" with no ▲ held, else "Feeding the Spire: n / 80 ▲"; right after the primed lines in `hint()`. The string is
+  in the HUD key, so fed updates live. `spireTip(g)`: outside every Spire, ≥ 1 seen, some unlit, none primed, < 80 ▲
+  held → "Spires take 80 ▲ each: Prisms grow past 32 cells" as the slot's last line. Not in the tutorial.
+- Spec reading: "the slot's last line" = the final fallback (after the Cyan-veins line, exclusive in practice).
+- Rejected: the tip while a primed Spire waits (the primed Spire is the task, not more ▲); counting fed ▲ toward
+  the 80 held (the tip is about where ▲ comes from); a pointer to the Spire (cut in `07-…-57`).

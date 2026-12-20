@@ -55,4 +55,4 @@ system's line, or a later addition to a part-4 line, goes here.
 - **The ▲ wall** (S-110c, D-454 / D-456): `prismwall.js` `prismWall` → `prismHint(mode)` (`config.js`, `PRISM_D` 32) ends the
   Core tab; `prismWallHint` puts it in the hint slot before the ◆ line until a ▲ is carried or banked. `prismwall.cjs`.
 - **The goal line** (S-111a, D-459 / D-460): `spirehint.js` `goalHint` → `goalLine()` in the hint slot after the ▲ wall, from the
-  first upgrade until a Spire is seen (not the tutorial); Guide "Spires"; finish card line. `spirehint.cjs`.
+  first upgrade until a Spire is seen (not the tutorial); Guide "Spires"; finish card line. S-111b (D-462): `spireNeed` in an unfed Spire (fed live), `spireTip` last. `spirehint.cjs`.
