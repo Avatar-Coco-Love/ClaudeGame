@@ -1,0 +1,3 @@
+deep drift: time cost 0.0 % ± NaN % (sd NaN % a seed) (◆-eq/min with 90.0, without 90.0), hunters 1 (pairs 0), reached 0, gave up 0, kills 1, taken 0, Tracers met 0/0 (ghost Glitch 0), ends tracer killed 1, deaths with 0 / without 0, stuck 0
+reach: Tracers 0 % of 0 that met or gave up, a ghost Glitch from the same spots 0 % (report); where the ghost gives up, Tracers 0 % of 0 (≥ 80) FAIL
+gate: no verdict (1 seeds < 8, B-092; --seed=2, B-125)

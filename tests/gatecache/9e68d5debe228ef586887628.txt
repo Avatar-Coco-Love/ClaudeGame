@@ -1,0 +1,3 @@
+160: full route min 32.7 % median 38.6 %; bare (Spires) median 33.5 % max 38.8 % → bare × 1.3 43.5 %; chart 40.0 %: full reaches it on 1/8; unreachable goals 0: pass
+256: full route min 20.6 % median 22.9 %; bare (Spires) median 13.5 % max 14.4 % → bare × 1.3 17.6 %; chart 20.0 %: full reaches it on 8/8; unreachable goals 0: pass
+chart gate (bare route never reaches chart; 256 full route on every seed): PASS

@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.32.318 — 2026-12-20
+- Behind the scenes: the game's health check now remembers the results of its long balance simulations and reruns
+  them only when the game code they read changes, so checks finish sooner and fixes reach the site faster. Nothing
+  changed on screen.
+
 ## v1.32.317 — 2026-12-18
 - Design pass: Play again and the Cycles sheet were played on three phone sizes (all worked). Next up, milestone M39:
   a World code you share will become a link that opens that world in the game, and the Cycles sheet will show one

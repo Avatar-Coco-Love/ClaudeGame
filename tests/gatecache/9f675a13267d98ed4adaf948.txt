@@ -1,0 +1,4 @@
+mid drift: Geode worth/min 8.27 (grown 8.39), banked worth/min 43.84, share 18.9 %, pay back median 13.9 min (never 0 of 96), Geodes placed 96 (Deep 32), detours 544, deaths 0 (on detours 0), slots lost 9, stuck 0
+mid surge: Geode worth/min 7.19 (grown 7.58), banked worth/min 47.98, share 15.0 %, pay back median 13.9 min (never 18 of 96), Geodes placed 96 (Deep 32), detours 472, deaths 0 (on detours 0), slots lost 81, stuck 0
+mid band: Drift / Surge Geode worth/min 1.149 [90 % interval 1.10–1.21, 99.5 % of 4000 draws in band, meets it] (0.8–1.25) ok; share ≤ 20 % (drift 18.9 %, surge 15.0 %) ok; pay back ≤ 15 min (drift 13.9, surge 13.9) ok
+gate: geode PASS (S-88c, 32 seeds × 20 min, GEODE_RATE 3)

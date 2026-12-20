@@ -1,0 +1,4 @@
+d2 drift: knot worth/min 34.44 (pay 17.29), mine worth/min 58.49, knot / mine 0.589 (0.8–1.5) reported, seen 109 freed 106 shattered 0 gave up 0 left 0, cut med 11.6 s, knot time med 20.8 s a freed knot, deaths 0, stuck 0
+d2 surge: knot worth/min 44.35 (pay 16.47), mine worth/min 64.34, knot / mine 0.689 (0.8–1.5) reported, seen 115 freed 112 shattered 1 gave up 0 left 4, cut med 11.1 s, knot time med 21.5 s a freed knot, deaths 0, stuck 0
+d2 band: Surge / Drift knot worth/min 1.288 [90 % interval 1.11–1.50, 39.3 % of 4000 draws in band, meets it; leave-one-seed-out 1.22–1.32 off band] (0.8–1.25) reported; worth the trip in both modes reported; shatter 0.5 % (≤ 10 %) ok; cut med 11.2 s (≤ 20) ok
+gate: knot d2 PASS (S-99c, 32 seeds × 20 min, KNOT_HP 6, KNOT_PAY Veil 2◆+1▲ Deep 3◆+2▲)

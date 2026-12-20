@@ -36,6 +36,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   require('./gates.cjs').prestart(); // audit 129: the bot gates start now, on spare cores
   for (const r of require('./docs.cjs').run()) check(r.name, r.ok, r.detail);
   require('./gates.cjs').nodeChecks(check);
+  await require('./gates.cjs').cacheChecks(check).catch(e => check('D-454 gate cache checks ran', false, e.message));
   for (const r of require('./share.cjs').run()) check(r.name, r.ok, r.detail);
   pwa.nodeChecks(check);
   for (const r of require('./store.cjs').run()) check(r.name, r.ok, r.detail); // S-96d
@@ -574,6 +575,8 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     check('smoke run completed', false, e.message);
   } finally {
     check('no page errors', errors.length === 0, errors.slice(0, 5).join(' | '));
+    const gates = require('./gates.cjs'), pruned = await gates.prune().catch(() => 0); // D-454
+    console.log(`GATES  ${gates.stats.cached} from cache, ${gates.stats.ran} ran${pruned ? `, ${pruned} stale pruned` : ''} (GATES=fresh reruns all)`);
     const moved = unchanged.changed(before); // D-380: an edit mid-run makes other FAILs unreliable: rerun after editing
     check('no repo file changed during the smoke run (else rerun it)', moved.length === 0, moved.slice(0, 5).join(', '));
     await browser.close();

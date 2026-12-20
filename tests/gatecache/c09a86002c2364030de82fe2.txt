@@ -1,0 +1,3 @@
+anti drift: down 8/8, min to down med 0.73 (sum 7.33), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 0, kills 0, placed 8/8, stuck 0, skipped 0; pins med 60.5, walk med 0.15 s (gaps > 0.1 s: 0.30 s), out of reach 30, bores 82, return hits 0, hold 0 s
+anti surge: down 8/8, min to down med 0.82 (sum 8.72), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 0, kills 0, placed 8/8, stuck 0, skipped 0; pins med 72, walk med 0.15 s (gaps > 0.1 s: 0.32 s), out of reach 10, bores 84, return hits 67, hold 0 s
+gate anti (time surge/drift 0.8–1.25, Surge deaths median ≤ 1, all down, ≥ 1 return hit): PASS (ratio 1.189, deaths med 0, all down true, return hits 67)

@@ -15,3 +15,17 @@ alternatives). D-453 on.
 - Rejected: a new ring and the supporter purchase (still parked, D-446); a daily world and ghost runs (cycle depth /
   a recording system with no play data, D-450); `navigator.share` and a time to beat in the link (Q-082); a link that
   starts the world at once with no card (skips the card that says the bank and Spires start over, as D-452).
+
+## D-454 — the bot gates are cached by what they read (session 377, owner ask)
+- `tests/gates.cjs` stores each passing gate's stdout in `tests/gatecache/<key>.txt` (committed). Key = sha256 of the
+  tool, its args, the Node version, and the path + bytes of every file the tool imports (static and dynamic imports
+  followed through `tools/` and `src/`; a tool that uses `child_process` keys on every tool's closure). `src/config.js`'s
+  `VERSION` line is left out (every PR bumps it; no gate imports it, checked), so a PR reruns only gates it touched. A failing
+  gate is never cached. `GATES=fresh` ignores the cache. The smoke prunes keys no SMOKE gate has, ignores the cache
+  in its "no file changed" check (D-380), and prints a `GATES` line (from cache / ran).
+- Why: measured 4 cores: the 30 gates are ~2,940 CPU-s (7 of them 60 %), the node phase 832–1,009 s of a 1,596 s run.
+  The sims are seeded (D-082), so the same files give the same stdout: a smoke check reruns `featrun` and compares.
+- Checks: imports followed transitively, VERSION ignored (both fail on the unfixed code, proven), key differs by args,
+  fresh = cached.
+- Rejected: hashing all of `src/` (any UI change reruns every gate); fewer seeds in smoke (weakens the gates: a
+  design decision, logged as debt); caching outside the repo (dies with the container, so only reruns gain).
