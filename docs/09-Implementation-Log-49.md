@@ -68,3 +68,15 @@ Continues `09-Implementation-Log-48.md` (part 48 at 7.3 KB after session 383). N
   frame (a filter over 5 Spires), the `linkCode` setting pattern, the bad-link line. D-451…D-460 match the code.
 - Workflow review (D-138): two audits, one bug each, both in the newest UI; rule added for reused stateful helpers (D-461).
 - Archives: `09` sessions 369–373 → `archive/2026-12-20-09-sessions-369-373.md`. 05 at 4.3 KB: no changelog archive.
+
+## Build 390 — S-112b the map view rings the Spire band; M41 ✅ v1.35 (v1.35.331, D-467)
+- Owner (chat, today): wants it on the Play Store and loved: fun, engaging, relaxing, challenging, rewarding (→ Q-083, Design 392).
+- `drawSpireBand` in `spirehint.js`, called from `drawMinimap` for the map view only: two dashed rings at 64 / 74 cells
+  while a Spire is unseen; gone once all are seen; never in the tutorial. Screenshot viewed (1280 × 800, a fresh world):
+  both rings faint and even, the Nexus in the middle, the legend row "Spires" with its ring glyph.
+- Observed: the 25-kind legend has no width left at 320 × 568 Large (6 lines, D-367). A separate band row, or a longer
+  Spire word, adds a line every time: the band shares the Spire row (D-467). Watch: the next legend kind needs a layout
+  change (two columns in portrait, or shorter words), not a looser ceiling.
+- New `spireband.cjs` (node: arcs at 2048 / 2368 px at sc 1, none all-seen or tutorial, 256 / 160, both modes; browser:
+  69 / 69 points on the 64-cell circle brighter than all-seen, the row "Spires" / "Spire"). Fails on v1.34.330.
+  `spirehint.cjs` Guide check extended. Also caught: a test file with a syntax error printed no FAIL line; count exits too.

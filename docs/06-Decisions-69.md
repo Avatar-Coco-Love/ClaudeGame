@@ -62,3 +62,13 @@ alternatives). D-461 on.
   49 s → 36 s alone; the first slice of session 378's smoke-time debt (carried by two audits, D-144).
 - Rejected: letting the slot sit lower at ≤ 340 px (moves the hint into the play area on every short phone for one
   line); dropping " · Glitches drop them too" (the Surge-only way to get ▲, D-454); a 3-line allowance (D-463).
+
+## D-467 — Build 390: S-112b the map view rings the Spire band; the band shares the legend's Spire row
+- `spirehint.js` `drawSpireBand` (called by `hud.js` `drawMinimap` for the map view only, under the marks): two dashed
+  circles at `SPIRE_D` about the Nexus, `SPIRE_MARK_COLOR` at `SPIRE_BAND_ALPHA` 0.3, while `bandShown` (a Spire unseen,
+  not the tutorial). Both modes; a 160 world too. Guide "Spires" ends "The map (N) rings the band until you've found all five."
+- Legend: not a 26th row. The band notes the `spire` kind with a `band` token; that row shows one glyph (a small hexagon
+  in a dashed ring) and reads "Spires" while the band is drawn, "Spire" after. Measured: at 320 × 568 Large the 25-kind
+  legend sits at its line ceiling (D-367); the spec's sentence, "Spire band 64–74", "Spire band" and even a separate
+  "Band" row each took one more line (and the landscape columns ran off screen). `spire.js` now notes its hexagon colour.
+- Rejected: raising the legend's line ceiling (a check, not a knob); the band on the minimap (D-459 cut); a bearing.

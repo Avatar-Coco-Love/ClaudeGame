@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.331 — 2026-12-20
+- The map (N) now rings the Spire band: two faint dashed circles about the Nexus, 64 and 74 cells out, show where the
+  five Spires stand until you've found them all. The legend's Spire row reads "Spires" beside a dashed ring, and the
+  Guide says so too. The minimap is unchanged.
+
 ## v1.34.330 — 2026-12-20
 - The "Prisms ▲ grow past 32 cells…" hint is a word shorter, so on the smallest phones with Large text it fits on two
   lines and no longer runs into the Core Matrix button.

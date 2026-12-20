@@ -11,6 +11,7 @@ import { triad } from './chord.js';
 import { triadMark } from './triadview.js';
 import { antiMark } from './antiview.js';
 import { orePing, PING_KIND } from './oreping.js';
+import { bandWord, BAND } from './spirehint.js';
 
 const rgb = s => `rgb(${s})`;
 const poly = (m, x, y, r, n, a0) => { m.beginPath(); for (let k = 0; k < n; k++) { const t = a0 + k * Math.PI * 2 / n; m[k ? 'lineTo' : 'moveTo'](x + Math.cos(t) * r, y + Math.sin(t) * r); } m.closePath(); };
@@ -42,7 +43,9 @@ const GLYPH = {
   triad: (m, x, y) => triadMark(m, x, y), // S-103c2: the Heart's hexagon and its three Nodes
   anti: (m, x, y) => antiMark(m, x, y), // S-107c2: the Antipode's gold rhombus
   edge: (m, x, y) => { m.strokeStyle = 'rgba(255,255,255,0.6)'; m.lineWidth = 1; m.setLineDash([2.5, 2]); m.beginPath(); m.moveTo(x - 4.5, y); m.lineTo(x + 4.5, y); m.stroke(); m.setLineDash([]); }, // S-93b: the old edge, a short dash
-  spire: (m, x, y) => { m.strokeStyle = SPIRE_MARK_COLOR; m.lineWidth = 1.25; poly(m, x, y, 3.5, 6, Math.PI / 6); m.stroke(); },
+  spire: (m, x, y, c) => { m.strokeStyle = SPIRE_MARK_COLOR; m.lineWidth = 1.25; poly(m, x, y, c === BAND ? 2.2 : 3.5, 6, Math.PI / 6); m.stroke();
+    if (c !== BAND) return; // S-112b (D-467): the band, a dashed ring about a small hexagon, in one glyph
+    m.globalAlpha = 0.7; m.lineWidth = 0.8; m.setLineDash([1.4, 1.1]); disc(m, x, y, 4.2); m.stroke(); m.setLineDash([]); m.globalAlpha = 1; },
 };
 /** The legend's kinds, in order, with their one word. */
 export const LEGEND = [['nexus', 'Nexus'], ['ping', 'Ping'], ['current', 'Current'], ['vent', 'Vent'], ['beacon', 'Beacon'],
@@ -56,6 +59,7 @@ export function allKinds() {
   Object.values(ANOMALY_KINDS).forEach(a => k.get('anomaly').add(rgb(a.rgb)));
   Object.values(BOSS_RGB).forEach(c => k.get('lair').add(rgb(c)));
   [T.CRYSTAL, T.PRISM].forEach(t => k.get('geode').add(MATERIAL[t].edge));
+  [SPIRE_MARK_COLOR, BAND].forEach(c => k.get('spire').add(c)); // S-112b: a seen Spire and the band, one row
   return k;
 }
 
@@ -78,7 +82,8 @@ export function fillLegend(el, kinds, head = null) {
     if (!kinds.has(id)) continue;
     const e = document.createElement('span');
     e.className = 'lg'; e.dataset.kind = id;
-    e.append(glyph(id, kinds.get(id)), word);
+    const band = id === 'spire' && kinds.get(id).has(BAND); // D-467: the band shares the Spire row, one glyph
+    e.append(glyph(id, band ? new Set([BAND]) : kinds.get(id)), band ? bandWord() : word);
     el.append(e);
   }
 }
