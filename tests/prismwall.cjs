@@ -24,8 +24,8 @@ async function nodeChecks(check) {
     J(out.wall) === '[true,true]' && J(out.prisms) === '[false,false]' && J(out.poor) === '[false,false]' && J(out.carried) === '[true,false]'
     && J(out.surge) === '[true,true]' && J(out.maxed) === '[false,false]' && J(out.driftHull) === '[true,true]', J(out));
   check('S-110c prismHint: Drift says where (past PRISM_D cells, the Veil); Surge adds the Glitch drop',
-    PRISM_D === 32 && prismHint('drift') === 'Pink Prisms ▲ grow past 32 cells out, in the Veil'
-    && prismHint('surge') === 'Pink Prisms ▲ grow past 32 cells out, in the Veil · Glitches drop them too', J([prismHint('drift'), prismHint('surge')]));
+    PRISM_D === 32 && prismHint('drift') === 'Prisms ▲ grow past 32 cells out, in the Veil'
+    && prismHint('surge') === 'Prisms ▲ grow past 32 cells out, in the Veil · Glitches drop them too', J([prismHint('drift'), prismHint('surge')]));
   const g = new Game({ seed: (0.42 * 2 ** 31) | 0, mode: 'drift', audio: quiet, size: 256 });
   let h = 2166136261; for (const c of g.world.cells) h = Math.imul(h ^ c, 16777619) >>> 0;
   check('S-110c PRISM_D: the pinned world\'s cells unchanged', h === WORLD_HASH, String(h));
@@ -53,7 +53,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   if (shot) { await pg.click('#matrix-btn'); await pg.waitForTimeout(200); await pg.evaluate(() => document.querySelector('#upgrade-list .prism-wall').scrollIntoView()); await pg.waitForTimeout(100); await pg.screenshot({ path: shot }); await pg.click('#matrix-close'); }
   await set('drift', 40, 3, 300); await pg.waitForTimeout(250); out.prismHint = await hint(); out.prismTab = await tab();
   await set('drift', 10, 0, 300); await pg.waitForTimeout(250); out.poorHint = await hint(); out.poorTab = await tab();
-  const D = 'Pink Prisms ▲ grow past 32 cells out, in the Veil', S = D + ' · Glitches drop them too';
+  const D = 'Prisms ▲ grow past 32 cells out, in the Veil', S = D + ' · Glitches drop them too';
   check('S-110c prismwall (browser): the wall puts the line in the hint slot and at the end of the Core tab (Surge wording in Surge); 3 ▲ or 10 ◆ shows neither',
     out.hint === D && out.tab === D && out.surgeHint === S && out.surgeTab === S && !out.prismHint.includes('Prisms') && !out.prismTab && !out.poorHint.includes('Prisms') && !out.poorTab, J(out));
   await pg.close();

@@ -2,7 +2,8 @@
 // so at 390 px (the common phone) the goal line lost "relight them" and Surge's ▲ line lost "Glitches drop them too". Every
 // hint string (the plain literals in main.js hint() and tutorial.js, plus the built lines) is set in the slot at 360–480 px,
 // normal and Large text, touch: never ellipsized, at most 2 lines, and inside the Nexus the slot stays below Core Matrix.
-// Fails on v1.34.326 (390 px: goal line cut). smoke.cjs calls browserChecks. Usage: node tests/hintwrap.cjs   (HINTWRAP_SHOT=path.png)
+// Fails on v1.34.326 (390 px: goal line cut). Audit 389 (B-177): all lines at 320 × 568 Large too; fails on v1.34.329
+// (Surge's ▲ wall line took 3 lines and reached Core Matrix). smoke.cjs calls browserChecks. Usage: node tests/hintwrap.cjs   (HINTWRAP_SHOT=path.png)
 const fs = require('fs');
 const path = require('path');
 const { newWorld } = require('./pinworld.cjs');
@@ -28,7 +29,7 @@ async function lines() {
 async function browserChecks(browser, url, check, errors, shot) {
   const all = await lines(), bad = [];
   check('hintwrap: the sweep has the long lines (goal line, Surge ▲ line, tutorial)', all.length >= 20 && all.some(t => t.endsWith('(you: 199)')), all.length);
-  for (const large of [false, true]) for (const [w, h] of large ? [[320, 568], ...WIDTHS] : WIDTHS) { // S-112a: 320 × 568 Large too
+  for (const large of [false, true]) for (const [w, h] of large ? [[320, 568], ...WIDTHS] : WIDTHS) { // S-112a: 320 × 568 Large too; Audit 389 (B-177): every line there
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('hintwrap: ' + e.message));
@@ -48,12 +49,12 @@ async function browserChecks(browser, url, check, errors, shot) {
         if (cut || n > 2 || over) res.push({ t: t.slice(0, 30), cut, n, over });
       }
       return res;
-    }, w === 320 ? all.filter(t => t.endsWith('(you: 199)')) : all); // 320 × 568 Large: the goal line only (B-177 logged: Surge ▲ line takes 3)
+    }, all);
     for (const o of out) bad.push({ w, large, ...o });
     if (shot && w === 390 && !large) { await pg.evaluate(t => { document.getElementById('hint').textContent = t; }, all.find(t => t.endsWith('(you: 199)'))); await pg.screenshot({ path: shot }); }
     await ctx.close();
   }
-  check('B-176 / S-112a hint slot at 360–480 px (normal + Large, touch; the goal line "(you: 199)" also at 320 × 568 Large): no line cut by "…", ≤ 2 lines, clear of Core Matrix', bad.length === 0, J(bad.slice(0, 8)));
+  check('B-176 / S-112a hint slot at 360–480 px (normal + Large, touch) and 320 × 568 Large (B-177): no line cut by "…", ≤ 2 lines, clear of Core Matrix', bad.length === 0, J(bad.slice(0, 8)));
 }
 
 module.exports = { browserChecks };
