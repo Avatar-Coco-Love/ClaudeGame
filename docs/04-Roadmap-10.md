@@ -49,6 +49,10 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 - Onboarding (item 4; Design 382 found no screen names the goal before a Spire is met): S-111a the goal line ✅ (D-460; hint,
   Guide, tutorial card) · S-111b a found Spire says it needs 80 ▲ ✅ (D-462, Build 385): M40 ✅ v1.34. Play steps first the day Q-067 lands.
 
+## M41 — the way out (Design 387, D-464, `07-Build-Specs-58.md`) → v1.35
+- Onboarding (item 4; no screen measures the goal's 64 cells): S-112a the goal line says how far you are (live
+  "(you: n)") · S-112b the map view rings the Spire band while any is unseen: M41 → v1.35. Play steps first the day Q-067 lands.
+
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
   sites exist; testers are likelier to ask for less to learn than for more world.

@@ -2,6 +2,16 @@
 
 Continues `09-Implementation-Log-48.md` (part 48 at 7.3 KB after session 383). Newest last.
 
+## Design 387 — the goal's distance measured; M41 the way out specced (v1.34.328, D-464)
+- Played a pinned fresh world on iPhone 12 touch (390 × 844): one upgrade, the core 40 cells out: the goal line reads
+  whole on 2 lines (B-176 holds); the map view (N) shows explored blobs and the Nexus, nothing of how far 64 cells is.
+  Screenshots viewed; no page errors.
+- Measured (scratch, 200 seeds × 120 bearings): a straight dig to r 80 sees a Spire on 32 % of bearings; a miss then
+  sweeps median 35 cells (p90 79) along the band; Drift start build digs Deep rock ~0.8 cells / s. Surgebot `mine`
+  start: 43 ◆ / min both modes, so the 8 ◆ first upgrade is ~11 s in (Build 386's read: no change).
+- Specced M41 (`07-…-58`): S-112a the goal line's live "(you: n)", S-112b the map's Spire band. No new B-xxx. Watch: the first
+  full smoke failed S-100c's build-time gate once (grained 1.153× vs 1.15, loaded); alone 1.067×, the rerun passed.
+
 ## Build 386 — play-test to the first Spire; B-176 the hint wraps on portrait phones (v1.34.327, D-463)
 - Played a fresh world (seed 0.42) in both modes with Playwright: desktop 390 px, iPhone 12 touch; real controls for the
   first mine, then a mid build driven to the nearest Spire (~15 s out). Matrix, HUD, hull, tutorial
