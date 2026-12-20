@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.32.318 — 2026-12-20
+- Design pass: a fresh world's first ten minutes were played in Drift and Surge on a phone. Next up: once every Core
+  upgrade needs pink Prisms ▲, the game will say where they grow; the Guide's Prism line gets fixed (Research costs ●).
+
 ## v1.32.317 — 2026-12-18
 - Design pass: Play again and the Cycles sheet were played on three phone sizes (all worked). Next up, milestone M39:
   a World code you share will become a link that opens that world in the game, and the Cycles sheet will show one

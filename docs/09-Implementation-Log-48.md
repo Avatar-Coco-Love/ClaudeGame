@@ -12,3 +12,13 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
 - Decided: M39 the world link (D-453): S-110a, S-110b in `07-Build-Specs-56.md`; Q-081 still no; Q-082 opened (share
   sheet / time in the link). No bug found; no gameplay code changed.
 - Next: Design 377 is due by the rotation (377 % 5 = 2): a fresh New World's first 10 minutes on a phone, both modes.
+
+## Design 377 — a fresh world's first 10 minutes, both modes; the ▲ wall (v1.32.318, D-454)
+- Scratch Playwright run, 360 × 640 touch, clean profile, Drift then Surge: title → New World → Skip → world, first hint
+  "Left thumb: move · Right thumb: aim + mine"; at a planted wall (rows at 2, 40 ◆, 0 ▲) the Core tab shows six greyed
+  "◆23 ▲3" rows and no word on ▲; the hint slot reads only "Tap Core Matrix". No page errors. Screenshots viewed.
+- Node bot (surgebot `mine`, start build, all sites on, buys the cheapest row at the Nexus), 12 seeds × 2 modes, 10 min:
+  first bank median ~55 s (two Drift seeds 208 / 283 s), 0 Drift deaths, 1 Surge death; all 12 rows bought by ~245 s
+  median, then nothing to buy; a ▲ banked on 2 / 12 Drift and 7 / 12 Surge seeds. A prism-seeking bot: 3 ▲ in ~155 s.
+- Bugs: B-173 the Guide's ▲ line names Research (it costs ● Lumen). Decided S-110c (D-454) ahead of S-110a.
+- Next: Build 378 = S-110c (`07-Build-Specs-56.md`).
