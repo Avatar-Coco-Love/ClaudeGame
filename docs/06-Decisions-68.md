@@ -64,3 +64,13 @@ alternatives). D-453 on.
 - The Cycles sheet's "Play again" sits only on a world's `bestCycle` (no timed run: its latest row). Rejected: a
   "Share" button beside the code (a second control per row, against the sheet's height problem); the full `href`
   (it would carry `?dev` or other params into a friend's link).
+
+## D-459 — M40 the goal said: S-111a / b, onboarding before a fifth feature (Design 382)
+- M39 played end to end on phones: copy → link → each of the three title states, as specced. The gap found is older:
+  no screen names the world's goal before a Spire is met, Spires stand 64–74 cells out, and a near-ore bot saw one on
+  4 / 24 fifteen-minute runs. **M40** (`07-Build-Specs-57.md`): S-111a the goal line (hint after the first upgrade,
+  Guide "Spires" paragraph, tutorial card line), S-111b a found Spire says it needs 80 ▲. Build 383 = S-111a. → v1.34.
+- Why now: `04-Roadmap-10` item 4 (onboarding first) and D-454's lesson: a missing sentence, not a missing system. It
+  also shortens a friend link's wait honestly, so Q-081 stays **no**.
+- Rejected: a map pointer to the nearest Spire (undoes exploration; the Scanner is that reward); a tutorial lesson 7
+  (fenced arena, no Spire); moving Spires nearer (reshapes every world and the boss / gate numbers for a reading gap).

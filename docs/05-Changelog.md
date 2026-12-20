@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.33.323 — 2026-12-20
+- Design pass: sharing a world link was played from copy to open on phones. Next up: the game will say the world's
+  goal (find and relight the five Spires) before you stumble on one, and a Spire will say how much ▲ it needs.
+
 ## v1.33.322 — 2026-12-20 — M39 the world link
 - Copying a world code now copies a link too: "Lumen Core world 008F-1SPB" and the game's address with that code, so
   a friend who taps it opens that world. The Cycles sheet now shows one "Play again" per world, on its best run.
