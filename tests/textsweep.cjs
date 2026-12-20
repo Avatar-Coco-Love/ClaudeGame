@@ -27,6 +27,7 @@ const tab = t => async pg => { await atNexus(pg); await pg.tap('#matrix-btn'); a
 // [name, root selector, open(pg) from a fresh title screen, close selector]
 const OVERLAYS = [
   ['title', '#title', async () => {}, null],
+  ['title link', '#title', async pg => { await pg.evaluate(() => { localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true, linkCode: '008F-1SPB' })); const s = JSON.parse(localStorage.getItem('lumencore.save.v1')); s.ended = false; localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); }); await pg.reload(); await pg.waitForTimeout(300); if (await pg.$('#link-line.hidden')) throw new Error('no waiting line'); }, null], // S-110a: the waiting line, measured
   ['settings', '#settings', async pg => pg.tap('#settings-btn'), '#settings-close'],
   ['guide', '#guide', async pg => pg.tap('#guide-btn'), '#guide-close'],
   ['history', '#history', async pg => { await pg.tap('#settings-btn'); await pg.waitForTimeout(150); await pg.tap('#history-open'); }, '#history-close'],

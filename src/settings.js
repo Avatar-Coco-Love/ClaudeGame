@@ -10,7 +10,7 @@ const LEGACY_MUTED = 'lumencore.muted'; // pre-S-3 mute pref, folded in on first
 function defaults() {
   let reduced = false;
   try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* no matchMedia */ }
-  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, graphics: 'auto', keys: defaultKeys(), seenVersion: '', tutorialAsked: false };
+  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, graphics: 'auto', keys: defaultKeys(), seenVersion: '', tutorialAsked: false, linkCode: '' };
 }
 
 // Keep only known keys with the right types, so a damaged or hand-edited entry can't break the game.
@@ -30,6 +30,7 @@ function clean(s) {
     graphics: GRAPHICS.includes(s.graphics) ? s.graphics : d.graphics, // S-41: Auto / High / Low
     seenVersion: typeof s.seenVersion === 'string' && /^\d+\.\d+\.\d+$/.test(s.seenVersion) ? s.seenVersion : d.seenVersion, // S-96a: Version History's "New"
     tutorialAsked: typeof s.tutorialAsked === 'boolean' ? s.tutorialAsked : d.tutorialAsked, // S-104c: the first-run offer, once
+    linkCode: typeof s.linkCode === 'string' && /^[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(s.linkCode) ? s.linkCode : d.linkCode, // S-110a: a linked world that waits (never the save)
     keys: cleanKeys(s.keys), // S-39: action -> KeyboardEvent.code; a bad entry falls back to its default
   };
 }

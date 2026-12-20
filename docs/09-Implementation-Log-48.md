@@ -39,3 +39,13 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
   wall" overlay (17 at 320 × 568 Large, clean). Screenshot viewed: the gold line under Integrity, above Mode, Surge wording.
 - Observed: Drift's Integrity row, hidden at 0, costs no ▲; counted, the line would never show in Drift (D-456).
 - Next: Build 380 = S-110a (`07-Build-Specs-56.md`).
+
+## Build 380 — S-110a a `?w=` link opens that world (v1.32.321, D-457)
+- `worldcode.js` `linkCode` / `dropLink`, new `worldlink.js` (title line + Forget, New Cycle fill, Begin clears),
+  settings `linkCode` (no save change), `#link-line` under the cycle line (Forget 44 px on touch).
+- New `worldlink.cjs` (node + browser, in smoke; fails on v1.32.320: no `linkCode`): ended save → card filled, Begin =
+  that seed / lean (cells equal), `?x=1` kept, `w` dropped; mid-cycle → line, kept across reload, later New Cycle filled,
+  Begin clears; Forget; bad → note, nothing kept. `textsweep.cjs` gains "title link" (17 overlays at 320 × 568 Large, clean).
+- Observed (screenshot viewed, 320 × 568 Large): the line wraps to two lines under the cycle button, Forget beside it.
+  URLSearchParams would rewrite `?dev` as `?dev=` (hence `dropLink`). No bug found.
+- Next: Build 381 = S-110b (M39 → v1.33).

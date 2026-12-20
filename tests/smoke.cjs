@@ -116,6 +116,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
   await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
   await require('./prismwall.cjs').nodeChecks(check).catch(e => check('S-110c prismwall checks ran', false, e.message));
+  await require('./worldlink.cjs').nodeChecks(check).catch(e => check('S-110a worldlink checks ran', false, e.message));
   await require('./densemark.cjs').nodeChecks(check).catch(e => check('S-106b1 densemark checks ran', false, e.message));
   await require('./oreping.cjs').nodeChecks(check).catch(e => check('S-106b2 oreping checks ran', false, e.message));
   await require('./tempermap.cjs').nodeChecks(check).catch(e => check('S-94b2 tempermap checks ran', false, e.message));
@@ -466,6 +467,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('bolidemap', () => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('prismwall', () => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
+    await T('worldlink', () => require('./worldlink.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110a worldlink browser checks ran', false, e.message)));
     await T('densemark', () => require('./densemark.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106b1 densemark browser checks ran', false, e.message)));
     await T('knotview', () => require('./knotview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b1 knotview browser checks ran', false, e.message)));
     await T('knotmap', () => require('./knotmap.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b3 knotmap browser checks ran', false, e.message)));
