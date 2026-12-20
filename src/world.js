@@ -1,5 +1,5 @@
 // Terrain grid: generation, damage, and destruction. Pure data — rendering lives in render.js.
-import { CELL, worldProfile, CHUNK, T, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, WORLD_PROFILES, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES } from './config.js';
+import { CELL, worldProfile, CHUNK, T, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, WORLD_PROFILES, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES, PRISM_D } from './config.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -188,7 +188,7 @@ export class World {
         const o = ore(x / 6, y / 6);
         const crystalCut = d < 22 ? 0.64 : 0.7;
         if (o > crystalCut) type = T.CRYSTAL;
-        if (d > 32 && ore2(x / 5, y / 5) > 0.76 - Math.min(0.06, (d - 32) / 600)) type = T.PRISM;
+        if (d > PRISM_D && ore2(x / 5, y / 5) > 0.76 - Math.min(0.06, (d - PRISM_D) / 600)) type = T.PRISM;
         if ((type === T.ROCK || type === T.DENSE) && d >= LUMEN_D && lumen(x / 5, y / 5) > LUMEN_CUT) type = T.LUMEN;
         this.cells[i] = type;
       }

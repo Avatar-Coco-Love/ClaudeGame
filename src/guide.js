@@ -1,7 +1,7 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
 // is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
-import { BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
+import { PRISM_D, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
 import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB } from './config-2.js';
 
@@ -33,7 +33,7 @@ export const HALL_CARD = { id: 'hall', glyph: '✓', name: 'Hallmark', unlock: '
 // S-108b (D-446): the World code's row, third under Leanings, dim until cycle 1 as the others.
 export const CODE_CARD = { id: 'wcode', glyph: '#', name: 'World code', unlock: 'cycle', key: null,
   line: 'A world code on the Ending or the Ledger starts that world again, for you or a friend: New Cycle, "Have a world code?". The Cycles sheet keeps each world\'s best run.' };
-const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: 'Rarer: Nexus, Research, crafting.', lumen: 'Buys Research.',
+const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: `Rarer, past ${PRISM_D} cells: Core levels 3+, Nexus, crafting.`, lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
 const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];

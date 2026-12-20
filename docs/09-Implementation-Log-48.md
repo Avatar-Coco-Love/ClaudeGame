@@ -22,3 +22,11 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
   median, then nothing to buy; a ▲ banked on 2 / 12 Drift and 7 / 12 Surge seeds. A prism-seeking bot: 3 ▲ in ~155 s.
 - Bugs: B-173 the Guide's ▲ line names Research (it costs ● Lumen). Decided S-110c (D-454) ahead of S-110a.
 - Next: Build 378 = S-110c (`07-Build-Specs-56.md`).
+
+## Build 378 — S-110c the ▲ wall says where Prisms grow (v1.32.319, D-455)
+- `prismwall.js` (main.js at 592 lines), `PRISM_D` + `prismHint` in `config.js` (world.js reads it; the pinned seed's
+  cells hash the same before and after), Guide ▲ line "Rarer, past 32 cells: Core levels 3+, Nexus, crafting." (B-173 fixed).
+- New `prismwall.cjs` (node + browser, in smoke; fails on v1.32.318: no module); `textsweep.cjs` gains a "matrix prism
+  wall" overlay (17 at 320 × 568 Large, clean). Screenshot viewed: the gold line under Integrity, above Mode, Surge wording.
+- Observed: Drift's Integrity row, hidden at 0, costs no ▲; counted, the line would never show in Drift (D-455).
+- Next: Audit 379 is due by the rotation (379 % 5 = 4); then Build 380 = S-110a (`07-Build-Specs-56.md`).

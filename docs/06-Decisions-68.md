@@ -26,3 +26,10 @@ alternatives). D-453 on.
 - Rejected: cheaper level 3 (◆ only) or prism nearer the Hearth (reshapes every world's economy and the gates' numbers
   for a reading problem); a map arrow to the nearest ▲ (the Scanner's job, a Research reward); a tutorial lesson 7 (the
   wall comes ~4 min in, long after the 6 lessons; the arena has no Veil).
+
+## D-455 — S-110c built: the ▲ wall rule (Build 378)
+- `prismwall.js prismWall(g)`: the Core rows the tab shows (Drift's hidden Integrity at 0 skipped), not maxed; none
+  affordable; each short of ▲; the bank covers the rest of the cheapest. The hint (`prismWallHint`) also needs 0 ▲
+  carried and banked; the tab line does not (1 ▲ of 3 still reads the wall). `PRISM_D` in `config.js`, cells unchanged.
+- Rejected: counting the hidden Drift Integrity row (its level 0 costs no ▲, so the line would never show in Drift);
+  a pink style for the line (the spec's `.research-hint` gold matches the Research tab's Lumen line, one look for both).
