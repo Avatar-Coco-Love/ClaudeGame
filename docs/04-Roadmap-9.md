@@ -47,3 +47,5 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 389** (sweep in-session, D-232: S-111a…S-112a `spirehint.js`, `prismwall.js`, `hint()` + HUD key, `hintwrap.cjs`).
   B-177 fixed. Debt carried twice (session 378's smoke time): slice 1 `hudzone.cjs` waits on state (49 → 36 s). Open: the
   rest of 378's list (parallel workers; `touch` / `worldcode` sleeps; fewer gate seeds needs a Design decision).
+  Build 391: slice 2 ✅ `touch` / `worldcode` wait on state (`waits.cjs`, D-468; 75 → 50 s, 23 → 17 s). Open: one world
+  per viewport loop (`setViewportSize`, `touch` makes 29), parallel workers, fewer gate seeds (Design).

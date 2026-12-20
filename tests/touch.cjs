@@ -2,6 +2,7 @@
 // the ⟂ label, the second-finger stick handoff, and (audit 39) sheet tap targets at three phone sizes. smoke.cjs calls browserChecks.
 const { newWorld } = require('./pinworld.cjs');
 const { devices } = require('playwright');
+const { titleUp, inGame, until, settle } = require('./waits.cjs'); // Build 391 (session 378 debt, D-468): waits on state, not fixed sleeps
 
 const rect = (page, sel) => page.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect();
   return { l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom), w: Math.round(r.width), h: Math.round(r.height) }; }, sel);
@@ -9,11 +10,12 @@ const rect = (page, sel) => page.evaluate(s => { const r = document.querySelecto
 // Start a world with Scanner + Wide unlocked so ◎ and ⟂ are on screen, the core parked in the Nexus.
 async function intoGame(page) {
   await page.evaluate(() => { try { localStorage.clear(); } catch {} });
-  await page.reload(); await page.waitForTimeout(300);
-  await newWorld(page, true); await page.waitForTimeout(200);
+  await page.reload(); await titleUp(page);
+  await newWorld(page, true); await inGame(page);
   await page.evaluate(() => { const g = window.__lumen.game; g.research.scanner = true; g.research.wide = true; g.demo = true;
     g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; });
-  await page.waitForTimeout(200);
+  await until(page, () => !document.getElementById('scan-btn').classList.contains('hidden') && !document.getElementById('mode-btn').classList.contains('hidden'));
+  await settle(page);
 }
 
 async function browserChecks(browser, url, check, errors, shots) {
@@ -24,11 +26,11 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch title: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     if (shots && vp.width === 844) await pg.screenshot({ path: `${shots}/title-844x390.png` });
     const h1 = await rect(pg, '#title h1');
     await pg.evaluate(() => { const t = document.getElementById('title'); t.scrollTop = t.scrollHeight; });
-    await pg.waitForTimeout(50);
+    await settle(pg, 1);
     const foot = await rect(pg, '.foot'), ver = await pg.textContent('#version');
     check(`landscape title ${vp.width}×${vp.height}: logo on screen, version line reachable (S-17)`,
       h1.t >= 0 && foot.t >= 0 && foot.b <= vp.height && /v\d/.test(ver), JSON.stringify({ h1Top: h1.t, h1H: h1.h, foot, ver }));
@@ -39,7 +41,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   {
     const ctx = await phone({ width: 844, height: 390 }), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch hud: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     if (shots) await pg.screenshot({ path: `${shots}/hud-844x390.png` });
     const r = {};
@@ -52,9 +54,9 @@ async function browserChecks(browser, url, check, errors, shots) {
       JSON.stringify({ ...Object.fromEntries(btns.map(s => [s, r[s]])), mini: r['#minimap'].l, panel: r['.top-left'].r, gap }));
     // ⟂ names the mode and follows a tap; the Matrix close and mode toggles are 44 px tall on a coarse pointer.
     const before = await pg.textContent('#mode-name');
-    await pg.tap('#mode-btn'); await pg.waitForTimeout(150);
+    await pg.tap('#mode-btn'); await until(pg, b => document.getElementById('mode-name').textContent !== b, before);
     const after = await pg.textContent('#mode-name');
-    await pg.evaluate(() => window.__lumen.input.pressed.add('matrix')); await pg.waitForTimeout(150);
+    await pg.evaluate(() => window.__lumen.input.pressed.add('matrix')); await until(pg, () => !document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
     const sizes = await pg.evaluate(() => [...document.querySelectorAll('#matrix-close, .mode-toggle button')]
       .map(e => { const b = e.getBoundingClientRect(); return [e.id || e.dataset.mode, Math.round(b.width), Math.round(b.height)]; }));
     check('⟂ reads Focus, then Wide after a tap (S-17)', before === 'Focus' && after === 'Wide', `${before} → ${after}`);
@@ -68,13 +70,13 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 568, height: 320 }, { width: 640, height: 360 }, { width: 667, height: 375 }, { width: 844, height: 390 }, { width: 320, height: 568 }, { width: 412, height: 915 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push(`touch row ${vp.width}: ` + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     // portrait: a 256 world's realistic top (◆ ▲ 4 digits, ● ≈ ⬟ 3: its whole supply is ~6000 / 5000 / 550 / 300 / 350)
     await pg.evaluate(tall => { const { game: g, dev } = window.__lumen; dev.setMode('surge'); g.demo = true; g.enemies = [];
       Object.assign(g.bank, tall ? { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 } : { shard: 8888, prism: 8888, lumen: 8888 });
       g.craft.beacon = 3; g.research.echo = true; g.nexusLevels.lens = 1; }, vp.height > vp.width);
-    await pg.waitForTimeout(250);
+    await until(pg, () => !document.getElementById('beacon-btn').classList.contains('hidden') && !document.getElementById('echo-btn').classList.contains('hidden')); await settle(pg);
     if (shots && vp.width === 568) await pg.screenshot({ path: `${shots}/hud-568x320.png` });
     const sels = ['.top-left', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn'], r = {}; // S-43: ◇ too
     for (const s of sels) r[s] = await rect(pg, s);
@@ -92,10 +94,10 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 320, height: 568 }, { width: 568, height: 320 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push(`touch text ${vp.width}: ` + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     await pg.evaluate(() => { const { game: g, dev } = window.__lumen; dev.setMode('surge'); g.demo = true; g.enemies = []; g.craft.beacon = 3; });
-    await pg.waitForTimeout(250);
+    await until(pg, () => !document.getElementById('beacon-btn').classList.contains('hidden')); await settle(pg);
     const res = await pg.evaluate(() => {
       const over = [...document.querySelectorAll('#hud *')].filter(e => e.offsetParent && !e.children.length && e.textContent.trim() && e.clientWidth > 0)
         .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `${e.id || e.tagName}:${e.textContent.trim().slice(0, 12)} ${e.scrollWidth}>${e.clientWidth}`);
@@ -115,13 +117,13 @@ async function browserChecks(browser, url, check, errors, shots) {
   {
     const ctx = await phone({ width: 320, height: 568 }), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch portrait: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await pg.evaluate(() => { try { localStorage.clear(); } catch {} });
-    await pg.reload(); await pg.waitForTimeout(300);
+    await pg.reload(); await titleUp(pg);
     if (shots) await pg.screenshot({ path: `${shots}/title-320x568.png` });
-    await newWorld(pg, true); await pg.waitForTimeout(300);
+    await newWorld(pg, true); await inGame(pg);
     await pg.evaluate(() => { const g = window.__lumen.game; g.research.scanner = true; g.research.wide = true; });
-    await pg.waitForTimeout(200);
+    await until(pg, () => !document.getElementById('scan-btn').classList.contains('hidden') && /thumb/i.test(document.getElementById('hint').textContent)); await settle(pg);
     if (shots) await pg.screenshot({ path: `${shots}/hud-320x568.png` });
     const h = await pg.evaluate(() => { const e = document.getElementById('hint'), r = e.getBoundingClientRect(), lh = parseFloat(getComputedStyle(e).lineHeight);
       return { text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth, sh: e.scrollHeight, ch: e.clientHeight, l: Math.round(r.left), r: Math.round(r.right),
@@ -145,20 +147,20 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 320, height: 568 }, { width: 412, height: 839 }, { width: 844, height: 390 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch targets: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.bank, { shard: 99999, prism: 9999, lumen: 999 }); window.__lumen.input.pressed.add('matrix'); });
-    await pg.waitForTimeout(150);
+    await until(pg, () => !document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
     const small = [];
     for (const tab of ['core', 'nexus', 'research']) {
-      await pg.evaluate(t => document.querySelector(`.tabs [data-tab="${t}"]`).click(), tab); await pg.waitForTimeout(80);
+      await pg.evaluate(t => document.querySelector(`.tabs [data-tab="${t}"]`).click(), tab); await settle(pg);
       small.push(...await pg.evaluate(t => { const sr = document.querySelector('#matrix .sheet').getBoundingClientRect().right;
         return [...document.querySelectorAll('#matrix button, #matrix-bank')].filter(e => e.offsetParent)
           .map(e => { const b = e.getBoundingClientRect(); return [t + ':' + (e.id || e.dataset.tab || e.dataset.mode || e.className || e.textContent.trim().slice(0, 8)), Math.round(b.width), Math.round(b.height), Math.round(sr - b.right)]; })
           .filter(([n, w, h, room]) => room < 0 || (n !== t + ':matrix-bank' && (w < 44 || h < 44))); }, tab));
     }
-    await pg.evaluate(() => { window.__lumen.input.pressed.add('matrix'); }); await pg.waitForTimeout(100);
-    await pg.evaluate(() => document.getElementById('settings-btn').click()).catch(() => {}); await pg.waitForTimeout(100);
+    await pg.evaluate(() => { window.__lumen.input.pressed.add('matrix'); }); await until(pg, () => document.getElementById('matrix').classList.contains('hidden'));
+    await pg.evaluate(() => document.getElementById('settings-btn').click()).catch(() => {}); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
     small.push(...await pg.evaluate(() => [...document.querySelectorAll('#settings button')].filter(e => e.offsetParent)
       .map(e => { const b = e.getBoundingClientRect(); return ['settings:' + (e.id || e.textContent.trim().slice(0, 8)), Math.round(b.width), Math.round(b.height)]; })
       .filter(([, w, h]) => w < 44 || h < 44)));
@@ -170,17 +172,17 @@ async function browserChecks(browser, url, check, errors, shots) {
   {
     const ctx = await phone({ width: 412, height: 839 }), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch fingers: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     const cdp = await ctx.newCDPSession(pg);
     const A = { x: 300, y: 600, id: 1 }, B = { x: 340, y: 500, id: 2 };
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [A] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [A, B] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [A] }); // CDP: the listed point lifts (A); B stays down
-    await pg.waitForTimeout(50);
+    await settle(pg, 1);
     const mid = await pg.evaluate(() => { const s = window.__lumen.input.sticks.aim; return s && { ox: s.ox, oy: s.oy }; });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...B, y: B.y - 50 }] }); // B drags straight up
-    await pg.waitForTimeout(50);
+    await settle(pg, 1);
     const aim = await pg.evaluate(() => window.__lumen.input.read({ x: 0, y: 0 }));
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     check('second finger: lift the first aim touch, the second one steers from its own spot (S-17)',
@@ -190,12 +192,12 @@ async function browserChecks(browser, url, check, errors, shots) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [A2] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [A2, S] });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [A2] });
-    await pg.waitForTimeout(50);
+    await settle(pg, 1);
     const adopted = await pg.evaluate(() => { const s = window.__lumen.input.sticks.aim; return s && s.id; });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [S] });
-    await pg.waitForTimeout(50);
+    await settle(pg, 1);
     const C = { x: 300, y: 650, id: 5 };
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [C] }); await pg.waitForTimeout(50);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [C] }); await settle(pg, 1);
     const fresh = await pg.evaluate(() => { const s = window.__lumen.input.sticks.aim; return s && Math.round(s.oy); });
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [C] });
     check('second finger: a touch resting on ◎ is not adopted; the next aim touch still takes the stick (B-030)', adopted == null && fresh === C.y,
@@ -209,7 +211,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 568, height: 320 }, { width: 667, height: 375 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch sheets: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     const sheet = () => pg.evaluate(() => {
       const r = e => e.getBoundingClientRect(), sh = r(document.querySelector('#matrix .sheet')), x = r(document.getElementById('matrix-close'));
@@ -218,16 +220,16 @@ async function browserChecks(browser, url, check, errors, shots) {
       const ok = [x, ...tabs].every(b => b.width >= 44 && b.height >= 44 && b.top >= sh.top && b.bottom <= sh.bottom && b.right <= sh.right);
       return { rows, ok, title: document.getElementById('matrix-title').textContent };
     });
-    await pg.evaluate(() => window.__lumen.input.pressed.add('matrix')); await pg.waitForTimeout(150);
+    await pg.evaluate(() => window.__lumen.input.pressed.add('matrix')); await until(pg, () => !document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
     const plain = await sheet();
     if (shots && vp.width === 568) await pg.screenshot({ path: `${shots}/matrix-568x320.png` });
     await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.bank, { shard: 2750, prism: 1470, lumen: 141 }); g.stats.lumen = 1;
       document.documentElement.classList.add('text-large'); document.querySelector('[data-tab=core]').click(); });
-    await pg.waitForTimeout(100);
+    await settle(pg);
     const large = await sheet();
     await pg.evaluate(() => { document.documentElement.classList.remove('text-large'); window.__lumen.input.pressed.add('matrix'); });
-    await pg.waitForTimeout(100);
-    await pg.tap('#menu-btn'); await pg.waitForTimeout(150); await pg.tap('#settings-btn'); await pg.waitForTimeout(150);
+    await until(pg, () => document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
+    await pg.tap('#menu-btn'); await settle(pg); await pg.tap('#settings-btn'); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
     const set = await pg.evaluate(() => { const sh = document.querySelector('#settings .sheet').getBoundingClientRect();
       const rows = [...document.querySelectorAll('#settings .sheet > .set-row')].filter(e => e.getBoundingClientRect().height > 0);
       return { total: rows.length, below: rows.filter(e => e.getBoundingClientRect().bottom > sh.bottom + 0.5).length }; });
@@ -242,11 +244,11 @@ async function browserChecks(browser, url, check, errors, shots) {
     const ctx = await browser.newContext({ isMobile, hasTouch, deviceScaleFactor: 2, userAgent, viewport: { width: 320, height: 568 } });
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch bank: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     await pg.evaluate(() => { const g = window.__lumen.game; g.setMode('surge'); g.enemies = []; g.spawnTimer = 1e9;
       Object.assign(g.bank, { shard: 2750, prism: 1470, lumen: 141 }); g.stats.lumen = 1; });
-    await pg.waitForTimeout(250);
+    await until(pg, () => /2750/.test(document.querySelector('.bank').textContent) && /141\b/.test(document.querySelector('.bank').textContent)); await settle(pg);
     if (shots) await pg.screenshot({ path: `${shots}/bank-320x568.png` });
     const panel = await rect(pg, '.top-left'), mini = await rect(pg, '#minimap');
     const bank = await pg.evaluate(() => document.querySelector('.bank').textContent.replace(/\s+/g, ' ').trim());
@@ -260,7 +262,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 320, height: 568 }, { width: 375, height: 667 }, { width: 412, height: 915 }, { width: 568, height: 320 }, { width: 667, height: 375 }, { width: 740, height: 360 }, { width: 844, height: 390 }, { width: 915, height: 412 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('touch toast: ' + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     // Surge: the integrity row makes the bank panel its tallest. Wait for the camera to settle on the core first.
     // Audit 134: the camera rests 36 px ahead of the core (render.js look-ahead), so wait on that spot; a wait on
@@ -269,7 +271,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     const settled = await pg.waitForFunction(() => { const L = window.__lumen, p = L.game.player, c = L.renderer.cam;
       return Math.hypot(c.x - p.x - Math.cos(p.angle) * 36, c.y - p.y - Math.sin(p.angle) * 36) < 2; }, null, { timeout: 5000 }).then(() => true, () => false);
     await pg.evaluate(() => { document.getElementById('integrity-row').classList.remove('hidden'); window.__lumen.game.notify('destabilized'); }); // the row main.js shows in Surge
-    await pg.waitForTimeout(450);
+    await until(pg, () => /destabilized/.test(document.getElementById('toast').textContent)); await settle(pg);
     const measure = () => pg.evaluate(() => {
       const box = el => { const r = el.getBoundingClientRect(); return { id: el.id || el.className, l: r.left, t: r.top, r: r.right, b: r.bottom }; };
       const vis = el => !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
@@ -291,7 +293,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     const mode = await measure();
     // Audit 84 (B-079): Large text makes the Surge panel ~8 px taller; the toast moves down with it.
     await pg.evaluate(() => { document.documentElement.classList.add('text-large'); document.getElementById('toast').textContent = 'Core destabilized — your cargo scattered where you fell'; });
-    await pg.waitForTimeout(100);
+    await settle(pg);
     const large = await measure();
     check(`${vp.width}×${vp.height}: a long toast covers no HUD control, panel, hint or the core; the panel clears the buttons, also Large (B-047, B-078, B-079)`,
       settled && /destabilized/.test(death.text) && death.buttons >= 8 && !death.hits.length && !mode.hits.length && !large.hits.length, JSON.stringify({ settled, death: death.hits, mode: mode.hits, large: large.hits, t: large.t }));
@@ -304,14 +306,15 @@ async function browserChecks(browser, url, check, errors, shots) {
   for (const vp of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 568, height: 320 }, { width: 667, height: 375 }, { width: 740, height: 360 }, { width: 844, height: 390 }]) {
     const ctx = await phone(vp), pg = await ctx.newPage(), bad = [];
     pg.on('pageerror', e => errors.push(`touch ores ${vp.width}: ` + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300);
+    await pg.goto(url); await titleUp(pg);
     await intoGame(pg);
     await pg.evaluate(() => { const g = window.__lumen.game; g.setMode('surge'); g.enemies = []; g.spawnTimer = 1e9; g.craft.beacon = 1; g.research.echo = true; g.nexusLevels.lens = 1;
       g.buffs = ['overclock', 'lodestone', 'ballast']; Object.assign(g.bank, { shard: 2750, prism: 1470, lumen: 141, tide: 359, calx: 477 }); g.stats.lumen = g.stats.tide = g.stats.calx = 1;
       document.getElementById('integrity-row').classList.remove('hidden'); g.notify('destabilized'); });
     for (const large of [false, true]) {
       await pg.evaluate(l => document.documentElement.classList.toggle('text-large', l), large);
-      await pg.waitForTimeout(450);
+      if (!large) await until(pg, () => /destabilized/.test(document.getElementById('toast').textContent));
+      await settle(pg);
       const r = await pg.evaluate(() => {
         const out = {};
         for (const s of ['.top-left', '#toast', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#matrix-btn', '#hint']) {

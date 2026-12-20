@@ -95,7 +95,7 @@ async function setup(pg, touch) {
     && document.getElementById('boss-bar').getClientRects().length > 0);
   await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); // two frames: the HUD settles
 }
-const TITLE_UP = () => window.__lumen && window.__lumen.game && document.getElementById('new-world').getClientRects().length > 0; // any-seed: a visibility wait, no click
+const { TITLE_UP } = require('./waits.cjs'); // Build 391 (D-468): one shared copy with touch / worldcode
 const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { const e = document.querySelector(s);
   if (!e || !e.getClientRects().length) return [s, null]; const b = e.getBoundingClientRect();
   return [s, { l: b.left, t: b.top, r: b.right, b: b.bottom }]; })), BOXES);

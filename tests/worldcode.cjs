@@ -10,6 +10,7 @@
 // S-109a (worldBest): worldRuns on 0 / 1 / 3 runs (another leaning, no seed, cycle 0 never match; a tie keeps the earlier
 // cycle); a planted 3rd run of one code finishes → the Ending's "This world" row (fits 320×568 Large, no scroll), the
 // Cycles sheet marks exactly those 3 rows "run k of 3" and the best "· best"; a first run shows no row. Shot: worldcode-best.
+const { titleUp, inGame, until, settle } = require('./waits.cjs'); // Build 391 (session 378 debt, D-468): waits on state, not fixed sleeps
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
 const ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -81,7 +82,7 @@ async function worldBest(browser, url, check, errors, shots) {
   const { encode } = await import('../src/worldcode.js'), X = 31337, Y = 2024, code = encode(X, 'welling');
   const pg = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   pg.on('pageerror', e => errors.push('worldcode best: ' + e.message));
-  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.goto(url); await titleUp(pg);
   await pg.evaluate(async ([X, Y]) => {
     dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
     const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
@@ -91,13 +92,13 @@ async function worldBest(browser, url, check, errors, shots) {
     s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
     localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
   }, [X, Y]);
-  await pg.reload(); await pg.waitForTimeout(300);
-  await pg.tap('#continue'); await pg.waitForTimeout(500);
+  await pg.reload(); await titleUp(pg);
+  await pg.tap('#continue'); await inGame(pg);
   await pg.evaluate(() => { window.__lumen.game.stats.time = 800; window.__lumen.dev.relightAll(); });
-  await pg.waitForTimeout(300);
+  await until(pg, () => !!window.__lumen.game.endSeq);
   await pg.evaluate(() => { const g = window.__lumen.game; if (g.endSeq) g.endSeq.t = 1e9; });
-  await pg.waitForTimeout(400);
-  await pg.touchscreen.tap(160, 284); await pg.waitForTimeout(400);
+  await until(pg, () => !document.getElementById('ending').classList.contains('hidden'));
+  await pg.touchscreen.tap(160, 284); await settle(pg);
   if (shots) await pg.screenshot({ path: `${shots}/worldcode-best-320x568.png` });
   const card = await pg.evaluate(() => { const sh = document.querySelector('#ending .sheet'), c = sh.getBoundingClientRect(), w = document.querySelector('#ending-stats .end-world');
     const q = w && w.getBoundingClientRect();
@@ -106,8 +107,8 @@ async function worldBest(browser, url, check, errors, shots) {
   check('S-109a this world: a code\'s 3rd run (800 s, best 700 s) shows "This world · run 3 · best 11m 40s" on the Ending, one line, fitting 320×568 Large (no scroll)',
     card.open && card.rec && card.rec.seed === X && card.world === 'This worldrun 3 · best 11m 40s' && card.row && card.row.l >= 0 && card.row.r <= 320 && card.row.h < 40
     && card.t >= 0 && card.b <= 568 && card.scroll <= 0, J(card));
-  await pg.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await pg.reload(); await pg.waitForTimeout(300);
-  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  await pg.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await pg.reload(); await titleUp(pg);
+  await pg.tap('#cycle-line'); await until(pg, () => !document.getElementById('cycles').classList.contains('hidden')); await settle(pg);
   const rows = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('#cycles-body .cy-row')].map(li => [li.dataset.cycle, (li.querySelector('.cy-code') || {}).textContent || null])));
   const c2 = encode(Y, 'knotted');
   check('S-109a this world: the Cycles sheet marks exactly that code\'s 3 rows "run k of 3", its best "· best"; another code and cycle 0 unmarked',
@@ -121,7 +122,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('worldcode: ' + e.message));
-  await page.goto(url); await page.waitForTimeout(200);
+  await page.goto(url); await titleUp(page);
   await page.evaluate(async () => {
     dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
     const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
@@ -131,14 +132,14 @@ async function browserChecks(browser, url, check, errors, shots) {
     s.settings = undefined; localStorage.setItem('lumencore.save.v1', JSON.stringify(s));
     localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
   });
-  await page.reload(); await page.waitForTimeout(300);
+  await page.reload(); await titleUp(page);
   const want = await page.evaluate(async () => { const { encode } = await import('/src/worldcode.js'); return [encode(123456789, 'resonant'), encode(2024, 'knotted'), encode(77, 'resonant')]; });
-  await page.tap('#continue'); await page.waitForTimeout(500);
+  await page.tap('#continue'); await inGame(page);
   await page.evaluate(() => { window.__lumen.game.stats.time = 800; window.__lumen.dev.relightAll(); });
-  await page.waitForTimeout(300);
+  await until(page, () => !!window.__lumen.game.endSeq);
   await page.evaluate(() => { const g = window.__lumen.game; if (g.endSeq) g.endSeq.t = 1e9; });
-  await page.waitForTimeout(400);
-  await page.touchscreen.tap(160, 284); await page.waitForTimeout(400);
+  await until(page, () => !document.getElementById('ending').classList.contains('hidden'));
+  await page.touchscreen.tap(160, 284); await settle(page);
   if (shots) await page.screenshot({ path: `${shots}/worldcode-ending-320x568.png` });
   const card = await page.evaluate(() => { const sh = document.querySelector('#ending .sheet'), c = sh.getBoundingClientRect(), b = document.querySelector('#ending-stats .code-copy');
     const q = b && b.getBoundingClientRect();
@@ -160,8 +161,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     check('B-172 world code: a second tap restarts "Copied" (still shown 0.9 s after it, 1.9 s after the first), then "World code"', again === 'Copied' && after === 'World code', J({ again, after }));
   }
   // The Cycles sheet: the title's cycle line.
-  await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await page.reload(); await page.waitForTimeout(300);
-  await page.tap('#cycle-line'); await page.waitForTimeout(250);
+  await page.evaluate(() => { dispatchEvent(new Event('pagehide')); }); await page.reload(); await titleUp(page);
+  await page.tap('#cycle-line'); await until(page, () => !document.getElementById('cycles').classList.contains('hidden')); await settle(page);
   const rows = await page.evaluate(() => [...document.querySelectorAll('#cycles-body .cy-row')].map(li => ({ n: li.dataset.cycle, code: (li.querySelector('.cy-code') || {}).textContent || null })));
   const by = n => (rows.find(x => x.n === String(n)) || {}).code;
   check('S-108a world code: the Cycles sheet shows each row\'s code (cycles 1–3), none on cycle 0',
@@ -177,14 +178,14 @@ async function codeStart(browser, url, check, errors, shots) {
   const { encode } = await import('../src/worldcode.js'), SEED = 987654321, LEAN = 'welling', code = encode(SEED, LEAN);
   const pg = await browser.newPage({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   pg.on('pageerror', e => errors.push('worldcode field: ' + e.message));
-  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.goto(url); await titleUp(pg);
   await pg.evaluate(async () => {
     dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
     const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
     const s = new Game({ seed: 4242, mode: 'surge', audio: au }).toSave(); s.ended = true; s.endedAt = 300; s.cycle = 2;
     localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
   });
-  await pg.reload(); await pg.waitForTimeout(300);
+  await pg.reload(); await titleUp(pg);
   await pg.tap('#new-cycle'); await pg.waitForTimeout(200);
   const st = () => pg.evaluate(() => ({ card: !document.getElementById('lean').classList.contains('hidden'), field: !document.getElementById('lean-code').classList.contains('hidden'),
     msg: document.getElementById('lean-code-msg').textContent, bad: document.getElementById('lean-code-msg').classList.contains('bad'), focus: document.activeElement && document.activeElement.id,
@@ -235,7 +236,7 @@ async function playAgain(browser, url, check, errors, shots) {
   await ctx.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   const pg = await ctx.newPage();
   pg.on('pageerror', e => errors.push('worldcode again: ' + e.message));
-  await pg.goto(url); await pg.waitForTimeout(200);
+  await pg.goto(url); await titleUp(pg);
   const put = ended => pg.evaluate(async ended => {
     dispatchEvent(new Event('pagehide')); if (window.__lumen && window.__lumen.game) window.__lumen.game.demo = true;
     const { Game } = await import('/src/game.js'), au = new Proxy({}, { get: () => () => {} });
@@ -245,8 +246,8 @@ async function playAgain(browser, url, check, errors, shots) {
     localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true }));
   }, ended);
   const { encode } = await import('../src/worldcode.js'), code = encode(987654321, 'welling');
-  await put(false); await pg.reload(); await pg.waitForTimeout(300);
-  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  await put(false); await pg.reload(); await titleUp(pg);
+  await pg.tap('#cycle-line'); await until(pg, () => !document.getElementById('cycles').classList.contains('hidden')); await settle(pg);
   const mid = await pg.evaluate(() => ({ again: document.querySelectorAll('#cycles-body .cy-again').length, copies: document.querySelectorAll('#cycles-body .code-copy').length,
     newCycle: !document.getElementById('new-cycle').classList.contains('hidden') }));
   await pg.tap('#cycles-body li[data-cycle="1"] .code-copy'); await pg.waitForTimeout(300);
@@ -266,8 +267,8 @@ async function playAgain(browser, url, check, errors, shots) {
     const land = await pg.evaluate(() => ({ line: document.getElementById('link-line').textContent, search: location.search }));
     check('S-110b share link: opening the copied address lands as S-110a: "World <code> waits: finish this world …", `w` dropped', land.line.includes(`World ${code} waits: finish this world`) && land.search === '', J({ land }));
   }
-  await put(true); await pg.reload(); await pg.waitForTimeout(300);
-  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  await put(true); await pg.reload(); await titleUp(pg);
+  await pg.tap('#cycle-line'); await until(pg, () => !document.getElementById('cycles').classList.contains('hidden')); await settle(pg);
   const btn = await pg.evaluate(() => { const b = document.querySelector('#cycles-body li[data-cycle="1"] .cy-again'), r = b && b.getBoundingClientRect(), sh = document.querySelector('#cycles .sheet').getBoundingClientRect();
     const at = n => !!document.querySelector(`#cycles-body li[data-cycle="${n}"] .cy-again`);
     return { n: document.querySelectorAll('#cycles-body .cy-again').length, on: [1, 2, 3].map(at), best: document.querySelector('#cycles-body li[data-cycle="3"] .cy-code').textContent.includes('· best'), h: r && r.height, l: r && r.left, rt: r && r.right, sl: sh.left, sr: sh.right }; });
@@ -283,7 +284,7 @@ async function playAgain(browser, url, check, errors, shots) {
   check('S-109b / S-110b play again: on an ended save one "Play again" per world, on its best run (cycle 1 played once; 77 on cycle 3, "· best", not cycle 2), ≥ 44 px, inside the sheet; it closes the sheet and opens New Cycle with the field filled, "Cycle 4 from <code>: Welling", Begin focused; Esc returns to the leaning buttons, not the sheet',
     btn.n === 2 && J(btn.on) === J([true, false, true]) && btn.best && btn.h >= 44 && btn.l >= btn.sl && btn.rt <= btn.sr && !filled.sheet && filled.card && filled.field && !filled.btns && filled.val === code && filled.msg === `Cycle 4 from ${code}: Welling`
     && filled.focus === 'lean-code-go' && esc.card && !esc.field && esc.btns && !esc.sheet, J({ btn, filled, esc }));
-  await pg.tap('#cycle-line'); await pg.waitForTimeout(250);
+  await pg.tap('#cycle-line'); await until(pg, () => !document.getElementById('cycles').classList.contains('hidden')); await settle(pg);
   await pg.tap('#cycles-body li[data-cycle="1"] .cy-again'); await pg.waitForTimeout(250);
   await pg.tap('#lean-code-go'); await pg.waitForTimeout(600);
   const g = await pg.evaluate(async () => {

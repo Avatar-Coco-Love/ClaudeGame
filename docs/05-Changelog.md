@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.332 — 2026-12-20
+- Behind the scenes: the phone-layout and world-code checks wait for the game to be ready instead of sleeping a fixed
+  time, so every update reaches you a little sooner. Nothing changes on screen.
+
 ## v1.35.331 — 2026-12-20
 - The map (N) now rings the Spire band: two faint dashed circles about the Nexus, 64 and 74 cells out, show where the
   five Spires stand until you've found them all. The legend's Spire row reads "Spires" beside a dashed ring, and the
