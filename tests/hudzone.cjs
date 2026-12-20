@@ -85,14 +85,17 @@ function judge(r, w, h, touch) {
 async function setup(pg, touch) {
   const { newWorld } = require('./pinworld.cjs');
   await pg.evaluate(() => { try { localStorage.clear(); } catch {} });
-  await pg.reload(); await pg.waitForTimeout(300);
-  await newWorld(pg, touch); await pg.waitForTimeout(200);
+  await pg.reload(); await pg.waitForFunction(TITLE_UP); // Audit 389 (session 378 debt): waits on state, not fixed sleeps
+  await newWorld(pg, touch); await pg.waitForFunction(() => document.getElementById('title').classList.contains('hidden') && window.__lumen.game.player);
   await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.research, { scanner: true, wide: true, echo: true });
     g.nexusLevels.lens = 1; g.craft.beacon = 1; g.craft.relay = 1; g.demo = true; g.bossPin = { name: 'The Crucible', frac: 0.6, rgb: '255, 120, 40', ring: 4 }; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40;
     Object.assign(g.bank, innerHeight > innerWidth ? { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 } : { shard: 8888, prism: 8888, lumen: 8888 }); });
   // B-149: touch.cjs's 4-digit bank (an empty card hid its width; ♪ ≡ lay on it at 375 / 390 portrait)
-  await pg.waitForTimeout(400);
+  await pg.waitForFunction(() => document.getElementById('bank-shard').textContent === '8888' && !document.getElementById('matrix-btn').classList.contains('hidden')
+    && document.getElementById('boss-bar').getClientRects().length > 0);
+  await pg.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); // two frames: the HUD settles
 }
+const TITLE_UP = () => window.__lumen && window.__lumen.game && document.getElementById('new-world').getClientRects().length > 0; // any-seed: a visibility wait, no click
 const measure = pg => pg.evaluate(sels => Object.fromEntries(sels.map(s => { const e = document.querySelector(s);
   if (!e || !e.getClientRects().length) return [s, null]; const b = e.getBoundingClientRect();
   return [s, { l: b.left, t: b.top, r: b.right, b: b.bottom }]; })), BOXES);
@@ -104,7 +107,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       : { viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
-    await pg.goto(url); await pg.waitForTimeout(300); await setup(pg, touch);
+    await pg.goto(url); await pg.waitForFunction(TITLE_UP); await setup(pg, touch);
     const r = await measure(pg), missing = ['#matrix-btn', '#boss-bar', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
     const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(!touch ? desk(r, h) : h <= 480 || (h <= 640 && w > 480) ? rows(r) : order(r, w, h))];
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);

@@ -68,7 +68,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await set('drift', 1, false, true); await pg.waitForTimeout(250); out.seen = (await hint()).t;
   await set('drift', 12, true); await pg.waitForTimeout(250); out.wall = (await hint()).t;
   check('S-111a / S-112a goal line (browser, 320 × 568 Large): "(you: 9)" in the hint slot after an upgrade (both modes, ≤ 2 lines); not at 0 upgrades or once a Spire is seen; the ▲ wall line wins',
-    out.drift.t === LINE(9) && out.surge.t === LINE(9) && out.drift.lines >= 1 && out.drift.lines <= 2 && !out.none.startsWith('Relight') && !out.seen.startsWith('Relight') && out.wall.startsWith('Pink Prisms ▲'), J(out));
+    out.drift.t === LINE(9) && out.surge.t === LINE(9) && out.drift.lines >= 1 && out.drift.lines <= 2 && !out.none.startsWith('Relight') && !out.seen.startsWith('Relight') && out.wall.startsWith('Prisms ▲ grow'), J(out));
   check('S-112a (browser): the core moved 5 cells out → "(you: 14)" within 0.3 s (the number is in the HUD key)', out.moved === LINE(14), out.moved);
   const sb = {};
   const atSpire = (mode, bank) => pg.evaluate(([mode, bank]) => {

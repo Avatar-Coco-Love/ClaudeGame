@@ -53,3 +53,12 @@ alternatives). D-461 on.
 - `hintwrap.cjs` sweeps the line at its widest ("(you: 199)"), also at 320 × 568 Large (that width: the goal line only).
 - Rejected: one decimal ("41.3": churns the DOM every frame for nothing); the ring's name beside it (D-464); counting
   from the Nexus edge (the rings and SPIRE_D measure from the centre).
+
+## D-466 — Audit 389: the ▲ wall line drops "Pink" (B-177); hintwrap sweeps every line at 320 × 568 Large
+- At 320 × 568 Large, Surge's ▲ wall line took 3 lines and reached Core Matrix inside the Nexus. `prismHint`: "Prisms ▲
+  grow past 32 cells out, in the Veil" (+ " · Glitches drop them too" in Surge): 2 lines there. Supersedes D-465's
+  "that width: the goal line only": `hintwrap.cjs` now sets all 24 lines at 320 × 568 Large too (fails on v1.34.329).
+- `hudzone.cjs` waits on state (title up, world started, bank + boss banner shown, two frames), not fixed sleeps:
+  49 s → 36 s alone; the first slice of session 378's smoke-time debt (carried by two audits, D-144).
+- Rejected: letting the slot sit lower at ≤ 340 px (moves the hint into the play area on every short phone for one
+  line); dropping " · Glitches drop them too" (the Surge-only way to get ▲, D-454); a 3-line allowance (D-463).
