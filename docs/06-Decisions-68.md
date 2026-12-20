@@ -15,3 +15,14 @@ alternatives). D-453 on.
 - Rejected: a new ring and the supporter purchase (still parked, D-446); a daily world and ghost runs (cycle depth /
   a recording system with no play data, D-450); `navigator.share` and a time to beat in the link (Q-082); a link that
   starts the world at once with no card (skips the card that says the bank and Spires start over, as D-452).
+
+## D-454 — the ▲ wall gets a sentence first: S-110c before S-110a (Design 377)
+- A fresh New World's first 10 minutes (bot, 12 seeds × both modes; Playwright 360 × 640) reach every Core row at level 2
+  by ~4 min; level 3 needs ▲, which grows only past 32 cells (Surge also drops it from Glitches), and nothing on screen
+  says so. **S-110c** (`07-Build-Specs-56.md`) adds one line on the Core tab and in the hint slot while ▲ alone blocks
+  every row, and fixes the Guide's ▲ line (B-173). Build 378 = S-110c; then S-110a, S-110b (M39) as planned.
+- Why first: `04-Roadmap-10` item 4 puts onboarding before testers; a prism-seeking bot clears the wall in ~2.5 min, so
+  the gap is information, not tuning. It also evens the modes: Drift saw no ▲ by 10 min on 10 / 12 seeds, Surge on 5.
+- Rejected: cheaper level 3 (◆ only) or prism nearer the Hearth (reshapes every world's economy and the gates' numbers
+  for a reading problem); a map arrow to the nearest ▲ (the Scanner's job, a Research reward); a tutorial lesson 7 (the
+  wall comes ~4 min in, long after the 6 lessons; the arena has no Veil).
