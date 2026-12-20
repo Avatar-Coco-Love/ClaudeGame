@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.34.326 — 2026-12-20
+- A found Spire says what it needs: standing inside one reads "This Spire needs 80 ▲ (n fed): bring Prisms", or
+  "Feeding the Spire: n / 80 ▲" while your ▲ flows in. Away from the Spires, once you've met one, the hint says
+  "Spires take 80 ▲ each: Prisms grow past 32 cells". M40 the goal said is complete (v1.34).
+
 ## v1.33.325 — 2026-12-20
 - Health check: on the Cycles sheet, copying a second world code right after the first no longer leaves the first
   row's label stuck on "Copied".

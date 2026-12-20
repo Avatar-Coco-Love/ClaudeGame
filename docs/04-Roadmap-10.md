@@ -45,9 +45,9 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
   Cycle filled; else it waits in settings with a title line; Build 380, D-457) · ✅ S-110b the copied text carries the link; "Play again"
   once per world (its best run; Build 381, D-458): M39 ✅ v1.33.
 
-## M40 — the goal said (D-459, `07-Build-Specs-57.md`) → v1.34
+## M40 — the goal said (D-459, `07-Build-Specs-57.md`) → v1.34 ✅
 - Onboarding (item 4; Design 382 found no screen names the goal before a Spire is met): S-111a the goal line ✅ (D-460; hint,
-  Guide, tutorial card) · S-111b a found Spire says it needs 80 ▲: M40 → v1.34. Play steps first the day Q-067 lands.
+  Guide, tutorial card) · S-111b a found Spire says it needs 80 ▲ ✅ (D-462, Build 385): M40 ✅ v1.34. Play steps first the day Q-067 lands.
 
 ## Parked (not cut; revisit after launch)
 - A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many

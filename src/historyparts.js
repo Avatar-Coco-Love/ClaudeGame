@@ -82,6 +82,7 @@ export const MINOR_NAMES = {
   '1.30': 'M36 the Antipode', // D-443: ships with S-107d
   '1.31': 'M37 the World code', // D-446: ships with S-108b
   '1.33': 'M39 the world link', // D-458: ships with S-110b
+  '1.34': 'M40 the goal said', // D-462: ships with S-111b
   '1.32': 'M38 the world remembered', // D-452: ships with S-109b
   '1.29': 'M35 Launch prep', // D-433: ships with S-106c
   '1.27': 'M31 Seam', // D-406: ships with S-102d after M33
