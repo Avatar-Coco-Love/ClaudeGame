@@ -17,18 +17,18 @@ function literals(file, from, to) {
 }
 
 async function lines() {
-  const { goalLine, prismHint } = await import('../src/config.js');
-  const { spireTipLine } = await import('../src/spirehint.js');
+  const { prismHint } = await import('../src/config.js');
+  const { spireTipLine, goalText } = await import('../src/spirehint.js');
   const main = literals('main.js', 'function hint()', '\n}\n');
   const tut = literals('tutorial.js', 'const LESSONS', 'export').map(t => '5 / 6 · ' + t);
-  return [...new Set([...main, ...tut, goalLine(), prismHint('drift'), prismHint('surge'), spireTipLine(),
+  return [...new Set([...main, ...tut, goalText({ player: { x: 199 * 32, y: 0 }, nexus: { x: 0, y: 0 } }), prismHint('drift'), prismHint('surge'), spireTipLine(),
     'This Spire needs 80 ▲ (79 fed): bring Prisms', 'Feeding the Spire: 79 / 80 ▲'])];
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
   const all = await lines(), bad = [];
-  check('hintwrap: the sweep has the long lines (goal line, Surge ▲ line, tutorial)', all.length >= 20 && all.some(t => t.startsWith('Five dormant')), all.length);
-  for (const large of [false, true]) for (const [w, h] of WIDTHS) {
+  check('hintwrap: the sweep has the long lines (goal line, Surge ▲ line, tutorial)', all.length >= 20 && all.some(t => t.endsWith('(you: 199)')), all.length);
+  for (const large of [false, true]) for (const [w, h] of large ? [[320, 568], ...WIDTHS] : WIDTHS) { // S-112a: 320 × 568 Large too
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push('hintwrap: ' + e.message));
@@ -48,12 +48,12 @@ async function browserChecks(browser, url, check, errors, shot) {
         if (cut || n > 2 || over) res.push({ t: t.slice(0, 30), cut, n, over });
       }
       return res;
-    }, all);
+    }, w === 320 ? all.filter(t => t.endsWith('(you: 199)')) : all); // 320 × 568 Large: the goal line only (B-177 logged: Surge ▲ line takes 3)
     for (const o of out) bad.push({ w, large, ...o });
-    if (shot && w === 390 && !large) { await pg.evaluate(t => { document.getElementById('hint').textContent = t; }, all.find(t => t.startsWith('Five dormant'))); await pg.screenshot({ path: shot }); }
+    if (shot && w === 390 && !large) { await pg.evaluate(t => { document.getElementById('hint').textContent = t; }, all.find(t => t.endsWith('(you: 199)'))); await pg.screenshot({ path: shot }); }
     await ctx.close();
   }
-  check('B-176 hint slot at 360–480 px (normal + Large, touch): no line cut by "…", ≤ 2 lines, clear of Core Matrix', bad.length === 0, J(bad.slice(0, 8)));
+  check('B-176 / S-112a hint slot at 360–480 px (normal + Large, touch; the goal line "(you: 199)" also at 320 × 568 Large): no line cut by "…", ≤ 2 lines, clear of Core Matrix', bad.length === 0, J(bad.slice(0, 8)));
 }
 
 module.exports = { browserChecks };

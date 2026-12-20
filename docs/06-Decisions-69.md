@@ -45,3 +45,11 @@ alternatives). D-461 on.
 - Rejected: naming the ring instead ("in the Deep": the Deep is 48–80, the Spires only 64–74); a "Spires lie ahead"
   toast on entering the Deep (once, then gone); a wider Spire sight radius (every site's finding changes); a fourth
   Parked item (new ring, supporter purchase, daily world) before launch: still Parked (D-427, D-450).
+
+## D-465 — Build 388: S-112a the goal line carries the core's live distance
+- `spirehint.js` `goalText(g)` replaces config `goalLine()` (removed: no other caller): count + band from `SPIRE_WORD` /
+  `SPIRE_D`, "(you: n)" = `coreCells(g)`, the core's whole cells from the Nexus centre; `coreCells` joins the HUD key
+  (only while `goalHint`), so the slot rewrites only when the number changes. Guide / finish card unchanged.
+- `hintwrap.cjs` sweeps the line at its widest ("(you: 199)"), also at 320 × 568 Large (that width: the goal line only).
+- Rejected: one decimal ("41.3": churns the DOM every frame for nothing); the ring's name beside it (D-464); counting
+  from the Nexus edge (the rings and SPIRE_D measure from the centre).
