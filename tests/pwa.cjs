@@ -41,10 +41,12 @@ async function browserChecks(browser, url, check, errors, shots) {
     const warm = await page.evaluate(async () => {
       const ready = await Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(r, 5000, false))]);
       if (!ready) return { names: await caches.keys(), n: 0, ready };
-      for (let i = 0; i < 100; i++) { // the worker caches what the page loaded before it existed (warm list)
+      let last = -1, still = 0; // B-175 (audit 384): under a loaded smoke the warm list was still filling when the test went offline
+      for (let i = 0; i < 200; i++) { // the worker caches what the page loaded before it existed (warm list); wait till it stops growing
         const names = await caches.keys(), c = names.length && await caches.open(names[0]);
         const keys = c ? (await c.keys()).map(r => new URL(r.url).pathname) : [];
-        if (keys.includes('/') && keys.includes('/src/main.js') && keys.includes('/style.css')) return { names, n: keys.length };
+        still = keys.length === last ? still + 1 : 0; last = keys.length;
+        if (keys.includes('/') && keys.includes('/src/main.js') && keys.includes('/style.css') && still >= 10) return { names, n: keys.length };
         await new Promise(r => setTimeout(r, 50));
       }
       return { names: await caches.keys(), n: 0 };

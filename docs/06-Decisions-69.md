@@ -1,0 +1,16 @@
+# 06 — Decisions log, part 69
+
+Continues `06-Decisions-68.md` (part 68 at 7.9 KB after D-460; same rules: supersede, never edit; list rejected
+alternatives). D-461 on.
+
+## D-461 — Audit 384: one "Copied" timer per label (B-174); a reused helper is tested twice at once
+- B-174: `copyCode` (`worldcode.js`) kept one module timer for "Copied" (B-172). S-109b reused it for every row of the
+  Cycles sheet, so a second row's tap cleared the first row's reset and its label stayed "Copied" until the sheet
+  redrew. Now a `WeakMap` keeps one timer per label; B-172's restart on the same label holds. `worldcode.cjs` taps two
+  rows 0.3 s apart and needs both labels back after 1.7 s (fails on the old code).
+- Workflow review (D-138): the last two audits each found one bug, both in the newest UI, and B-174 is B-172's fix
+  undone by reuse. Rule (here, not CLAUDE.md: it sits at its 8 KB cap): a helper with module state that a PR reuses in a list gets a check with
+  two instances at once. Too much: none found this round (the sweep was ~10 files). Too little: nothing new.
+- B-175 (`pwa.cjs`): the offline check waits till the warm cache stops growing, not only for 3 files (stricter, not weaker).
+- Rejected: a timer stored on the label element (an expando on a DOM node); dropping the label change on the sheet
+  (the Ending and the sheet should read alike, S-109b).
