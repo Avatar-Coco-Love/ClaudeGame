@@ -6,6 +6,7 @@ import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
 import { BEACON_COLOR, RELAY_COLOR } from './craft.js';
 import { drawSpireMarks } from './spire.js';
+import { drawSpireBand } from './spirehint.js';
 import { drawAnomalyMarks } from './anomaly.js';
 import { drawBossMarks } from './boss.js';
 import { drawSinkMarks } from './heatsink.js';
@@ -80,6 +81,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   m.drawImage(r.mini, ox / CELL, oy / CELL, win / CELL, win / CELL, 0, 0, size, size);
   m.translate(-ox * sc, -oy * sc); // every mark below draws at x * sc as before; those outside the window fall off the canvas
   if (view && w.frame) drawOldEdge(m, w, sc, ox, oy, win, kinds); // S-93b: the big map only (1 px dashes are noise on the minimap)
+  if (view) drawSpireBand(m, g, sc, kinds); // S-112b: the map view only, under the marks, while a Spire is unseen
   m.fillStyle = '#ffffff'; // the Nexus (D-123: a 160 window in a 256 world always holds it, so no edge arrow)
   m.beginPath(); m.arc(g.nexus.x * sc, g.nexus.y * sc, 3, 0, Math.PI * 2); m.fill();
   for (const q of g.scan.marks) { // S-11 ping blips, same lifetime as the glyphs

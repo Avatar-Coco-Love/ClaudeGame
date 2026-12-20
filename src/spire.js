@@ -165,7 +165,7 @@ export function drawSpireMarks(m, g, sc, note) {
   for (const s of g.spires) {
     if (!s.seen) continue;
     const x = (s.x + 0.5) * CELL * sc, y = (s.y + 0.5) * CELL * sc;
-    if (note) note('spire', (s.x + 0.5) * CELL, (s.y + 0.5) * CELL); // S-76 legend
+    if (note) note('spire', (s.x + 0.5) * CELL, (s.y + 0.5) * CELL, SPIRE_MARK_COLOR); // S-76 legend (S-112b: the hexagon glyph; 'band' the rings)
     m.beginPath();
     for (let k = 0; k < 6; k++) { const t = Math.PI / 6 + k * Math.PI / 3; m[k ? 'lineTo' : 'moveTo'](x + Math.cos(t) * 3.5, y + Math.sin(t) * 3.5); }
     m.closePath(); m.stroke();

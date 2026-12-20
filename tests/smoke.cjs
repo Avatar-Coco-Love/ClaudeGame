@@ -117,6 +117,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
   await require('./prismwall.cjs').nodeChecks(check).catch(e => check('S-110c prismwall checks ran', false, e.message));
   await require('./spirehint.cjs').nodeChecks(check).catch(e => check('S-111a spirehint checks ran', false, e.message));
+  await require('./spireband.cjs').nodeChecks(check).catch(e => check('S-112b spireband checks ran', false, e.message));
   await require('./worldlink.cjs').nodeChecks(check).catch(e => check('S-110a worldlink checks ran', false, e.message));
   await require('./densemark.cjs').nodeChecks(check).catch(e => check('S-106b1 densemark checks ran', false, e.message));
   await require('./oreping.cjs').nodeChecks(check).catch(e => check('S-106b2 oreping checks ran', false, e.message));
@@ -469,6 +470,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('prismwall', () => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
     await T('spirehint', () => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
+    await T('spireband', () => require('./spireband.cjs').browserChecks(browser, url, check, errors, process.env.SPIREBAND_SHOT).catch(e => check('S-112b spireband browser checks ran', false, e.message)));
     await T('hintwrap', () => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));
     await T('worldlink', () => require('./worldlink.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110a worldlink browser checks ran', false, e.message)));
     await T('densemark', () => require('./densemark.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106b1 densemark browser checks ran', false, e.message)));

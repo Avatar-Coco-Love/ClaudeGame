@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.34.330';
+export const VERSION = '1.35.331';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -138,6 +138,7 @@ export const VAULT_LOOT = { shard: 20, prism: 6 };
 export const SPIRE_COUNT = 5;
 export const PLACE_BURST = { n: 24, speed: 160 }; // S-16/S-22/S-34: the particle burst when a Beacon or Relay is placed or lifted
 export const SPIRE_D = [64, 74];     // centre distance from the Nexus, in cells
+export const SPIRE_BAND_ALPHA = 0.3; // S-112b: the map view's two dashed band rings (≤ 0.35, under the marks)
 export const SPIRE_WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][SPIRE_COUNT]; // S-111a (D-459); the goal line is spirehint.js goalText (S-112a)
 export const SPIRE_TRIES = 40;       // candidates per sector (seed-only, like vaultSites)
 export const SPIRE_VAULT_GAP = 12;   // min cells from a Spire centre to every vault centre
