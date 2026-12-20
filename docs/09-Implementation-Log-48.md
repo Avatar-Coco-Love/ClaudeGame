@@ -22,3 +22,12 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
   median, then nothing to buy; a ▲ banked on 2 / 12 Drift and 7 / 12 Surge seeds. A prism-seeking bot: 3 ▲ in ~155 s.
 - Bugs: B-173 the Guide's ▲ line names Research (it costs ● Lumen). Decided S-110c (D-454) ahead of S-110a.
 - Next: Build 378 = S-110c (`07-Build-Specs-56.md`).
+
+## Session 378 (owner ask: a faster full test suite) — gate cache (v1.32.319, D-455)
+- Measured first: a full smoke was 30+ min here, not "~500 s" (`02`); node phase 1,009 s waiting on gates. Gates alone,
+  4 at a time: 2,939 CPU-s; slowest `huntrun --decoy --feint` 369 s, `echobot --orders` 355, `temperrun` 272.
+- Built the gate cache (D-455) + 4 smoke checks. Cold run: 1,244 / 1,244 PASS, 1,596 s, `GATES 0 from cache, 30 ran`.
+  Warm run: 1,245 / 1,245 PASS, 868 s (node phase 117 s), `GATES 29 from cache, 1 ran`. `huntrun --seed=9` is never cached (weave.cjs expects it to refuse; < 1 s).
+- Observed: browser phase ~750 s, serial in one Chromium (touch 71 s, hudzone 48, quality 42); ~860 fixed
+  `waitForTimeout` calls (≥ 273 s if each ran once). Both logged as debt in `04-Roadmap-9`.
+- Next: Build 379 = S-110c (the Build due at 378, deferred by this owner ask; D-235).

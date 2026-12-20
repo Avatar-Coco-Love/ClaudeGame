@@ -1,0 +1,3 @@
+drift: haul with/without 0.866 (◆-eq/min with 107.9, without 124.6), spawned 124, lunges 0, kills 108, eaten 24, bitten 503, lost 263, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 0, med haul 1097/1165
+surge: haul with/without 0.905 (◆-eq/min with 127.1, without 140.3), spawned 97, lunges 94, kills 72, eaten 18, bitten 0, lost 181, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 0, med haul 1342/1450
+gate (0.85–0.95 each, modes within 0.05): PASS (gap 0.039)

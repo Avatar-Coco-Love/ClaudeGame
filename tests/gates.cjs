@@ -2,16 +2,54 @@
 // returns a promise of its stdout (rejects on a non-zero exit, as execFileSync threw). smoke.cjs calls prestart() first,
 // so the gates run on spare cores beside the rest of the smoke (they were ~130 s of its node phase, back to back);
 // a test file run alone just starts its own. The bots are seeded sims: running beside other work changes no result.
+// D-455 (owner ask): a gate that passed is cached in tests/gatecache/<key>.txt (committed, so the next session reuses it).
+// The key hashes the tool, its args, the Node version and every source file the tool imports (static + dynamic, followed
+// through tools/ and src/; a tool that spawns children keys on every tool's closure). Same key = same seeded sim = same
+// output, so the ~50 CPU-minutes of gates rerun only when a file they read changes. A failing gate is never cached.
+// GATES=fresh ignores the cache (still writes it). prune() keeps exactly the current SMOKE keys.
 const { execFile } = require('child_process');
+const crypto = require('crypto');
+const fs = require('fs');
 const path = require('path');
-const started = new Map();
+const ROOT = path.join(__dirname, '..');
+const CACHE = path.join(__dirname, 'gatecache');
+const started = new Map(), keys = new Map(), stats = { cached: 0, ran: 0 };
+
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+/** Every repo file `file` reads through relative imports (static `from '...'` and dynamic `import('...')`), itself included. */
+function closure(file, seen = new Set()) {
+  if (seen.has(file)) return seen;
+  seen.add(file);
+  const src = fs.readFileSync(file, 'utf8');
+  for (const m of src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)['"](\.{1,2}\/[^'"]+)['"]/gm)) closure(path.resolve(path.dirname(file), m[1]), seen);
+  if (/child_process/.test(src)) // a tool that runs other tools: every tool (and what it imports) counts
+    for (const f of fs.readdirSync(path.join(ROOT, 'tools')).filter(f => /\.m?js$/.test(f))) closure(path.join(ROOT, 'tools', f), seen);
+  return seen;
+}
+/** File bytes as the key sees them: config.js's VERSION line (bumped every PR, read only by UI files, checked below) left out. */
+const bytes = (rel, buf) => (rel === 'src/config.js' ? buf.toString('utf8').replace(/^export const VERSION = .*$/m, '') : buf);
+/** The cache key of one gate: tool + args + Node version + the path and bytes of every file in its closure. */
+function key(tool, args = []) {
+  const files = [...closure(path.join(ROOT, 'tools', tool))].sort();
+  return sha([tool, ...args, process.version, ...files.map(f => path.relative(ROOT, f) + '\0' + sha(bytes(path.relative(ROOT, f), fs.readFileSync(f))))].join('\n')).slice(0, 24);
+}
 
 function run(tool, args = []) {
-  const key = [tool, ...args].join(' ');
-  if (!started.has(key)) started.set(key, new Promise((resolve, reject) =>
-    execFile(process.execPath, [path.join(__dirname, '../tools', tool), ...args], { encoding: 'utf8', maxBuffer: 1 << 24 },
-      (err, stdout) => (err ? reject(err) : resolve(stdout)))));
-  return started.get(key);
+  const id = [tool, ...args].join(' ');
+  if (!started.has(id)) {
+    const k = key(tool, args), file = path.join(CACHE, k + '.txt');
+    keys.set(id, k);
+    if (process.env.GATES !== 'fresh' && fs.existsSync(file)) { stats.cached++; started.set(id, Promise.resolve(fs.readFileSync(file, 'utf8'))); }
+    else started.set(id, new Promise((resolve, reject) => {
+      stats.ran++;
+      execFile(process.execPath, [path.join(ROOT, 'tools', tool), ...args], { encoding: 'utf8', maxBuffer: 1 << 24 }, (err, stdout) => {
+        if (err) return reject(err);
+        try { fs.mkdirSync(CACHE, { recursive: true }); fs.writeFileSync(file, stdout); } catch { /* a read-only checkout still passes */ }
+        resolve(stdout);
+      });
+    }));
+  }
+  return started.get(id);
 }
 // Every gate a smoke test awaits (same tool + args as the test, or it simply runs twice). Unawaited rejections are held.
 const SMOKE = [['eventrun.mjs'], ['eventrun.mjs', '--call'], ['biomefoe.mjs', '--biome=kiln'], ['biomefoe.mjs', '--biome=shoal', '--seeds=8'], ['biomefoe.mjs', '--biome=kiln', '--wards=2'], ['bossrun.mjs'], ['bossrun.mjs', '--boss=gyre'], ['bossrun.mjs', '--boss=triad'], ['bossrun.mjs', '--boss=anti'], ['echobot.mjs', '--orders'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seeds=32'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seeds=16'], ['huntrun.mjs', '--no-echo', '--seeds=32'], ['huntrun.mjs', '--no-echo', '--decoy', '--feint', '--seeds=16'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--weave', '--why', '--seeds=1', '--minutes=2'], ['huntrun.mjs', '--rings=deep', '--mode=drift', '--no-echo', '--seed=2', '--minutes=1'], ['huntrun.mjs', '--rings=deep', '--no-echo', '--seed=9'], ['featrun.mjs'], ['gelrun.mjs'], ['geoderun.mjs'], ['chordrun.mjs'], ['seeprun.mjs'], ['bolidrun.mjs'], ['temperrun.mjs'], ['knotrun.mjs'], ['knotrun.mjs', '--plan=d2'], ['seamrun.mjs'], ['tutorialrun.mjs'], ['leanrun.mjs', '--no-time'], ['hallrun.mjs']];
@@ -19,6 +57,14 @@ const SMOKE = [['eventrun.mjs'], ['eventrun.mjs', '--call'], ['biomefoe.mjs', '-
  *  timed budget measures the game, not the smoke's own bot processes on the same cores. */
 const idle = () => Promise.allSettled([...started.values()]);
 function prestart() { for (const [t, ...a] of SMOKE) run(t, a).catch(() => {}); }
+/** After a full smoke: delete cache files that are no SMOKE gate's current key (old code, renamed args). Returns the count. */
+async function prune() {
+  await idle();
+  const live = new Set(SMOKE.map(([t, ...a]) => keys.get([t, ...a].join(' ')) || key(t, a)));
+  let n = 0;
+  for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []) if (!live.has(f.replace(/\.txt$/, ''))) { fs.unlinkSync(path.join(CACHE, f)); n++; }
+  return n;
+}
 
 /** Smoke check: every run(...) in a test file is in SMOKE (else prestart misses it and it runs back to back again), and no
  *  test file still runs a tool with execFileSync. */
@@ -35,4 +81,23 @@ function nodeChecks(check) {
     calls.length >= SMOKE.length && !missing.length && !sync.length, `calls ${calls.length}, missing ${missing.join('; ') || '—'}, sync ${sync.join(', ') || '—'}`);
 }
 
-module.exports = { run, prestart, idle, SMOKE, nodeChecks };
+/** D-455 smoke checks: the cache key follows imports and args, and a cheap gate rerun fresh matches its cached stdout. */
+async function cacheChecks(check) {
+  const rel = t => [...closure(path.join(ROOT, 'tools', t))].map(f => path.relative(ROOT, f)), sb = rel('surgebot.mjs'), lr = rel('leanrun.mjs');
+  const allTools = fs.readdirSync(path.join(ROOT, 'tools')).filter(f => /\.m?js$/.test(f)).every(f => lr.includes('tools/' + f));
+  check('D-455 gate cache key: imports followed (surgebot reads src/game.js + config.js, not hud.js; huntrun reaches antibot through surgebot); a tool that spawns keys on all tools/',
+    sb.includes('src/game.js') && sb.includes('src/config.js') && rel('huntrun.mjs').includes('tools/antibot.mjs') /* only via surgebot: transitive */ && !sb.includes('src/hud.js') && allTools,
+    `surgebot ${sb.length} files, leanrun ${lr.length}`);
+  const reads = [...new Set(SMOKE.flatMap(([t]) => rel(t)))].filter(f => f !== 'src/config.js' && /import\s*\{[^}]*\bVERSION\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  const cfg = fs.readFileSync(path.join(ROOT, 'src/config.js'), 'utf8'), bumped = Buffer.from(cfg.replace(/VERSION = '[^']*'/, "VERSION = '9.9.9'"));
+  check('D-455 a VERSION bump keeps the gate cache: no gate reads VERSION outside config.js, and the key ignores that line',
+    !reads.length && bumped.toString() !== cfg && bytes('src/config.js', bumped) === bytes('src/config.js', Buffer.from(cfg)), reads.join(', '));
+  check('D-455 gate cache key: stable, and differs by args', key('bossrun.mjs') === key('bossrun.mjs') && key('bossrun.mjs') !== key('bossrun.mjs', ['--boss=gyre']));
+  const t = ['featrun.mjs'], cached = await run(...[t[0], []]).catch(e => 'ERR ' + e.message);
+  const fresh = await new Promise(r => execFile(process.execPath, [path.join(ROOT, 'tools', t[0])], { encoding: 'utf8' }, (e, out) => r(e ? 'ERR ' + e.message : out)));
+  check('D-455 a gate rerun fresh prints exactly its cached output (the sims are deterministic)', cached === fresh && !/^ERR/.test(fresh), `${cached.length} vs ${fresh.length} chars`);
+  const bad = (fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []).filter(f => !/^[0-9a-f]{24}\.txt$/.test(f));
+  check('D-455 tests/gatecache holds only <24-hex key>.txt files', !bad.length, bad.join(', '));
+}
+
+module.exports = { run, cacheChecks, prestart, idle, prune, key, closure, stats, SMOKE, nodeChecks, CACHE };

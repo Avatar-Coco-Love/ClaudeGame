@@ -1,0 +1,3 @@
+crucible drift: down 8/8, min to down med 0.67 (sum 5.34), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 15, kills 0, placed 8/8, stuck 0, skipped 0
+crucible surge: down 8/8, min to down med 0.69 (sum 5.63), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 77, swarms 0, rims 0, overheats 38, kills 9, placed 8/8, stuck 0, skipped 0
+gate crucible (time surge/drift 0.8–1.25, Surge deaths median ≤ 1, all down): PASS (ratio 1.055, deaths med 0, all down true)
