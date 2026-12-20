@@ -469,6 +469,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('prismwall', () => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
     await T('spirehint', () => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
+    await T('hintwrap', () => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));
     await T('worldlink', () => require('./worldlink.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110a worldlink browser checks ran', false, e.message)));
     await T('densemark', () => require('./densemark.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106b1 densemark browser checks ran', false, e.message)));
     await T('knotview', () => require('./knotview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-99b1 knotview browser checks ran', false, e.message)));

@@ -2,6 +2,16 @@
 
 Continues `09-Implementation-Log-48.md` (part 48 at 7.3 KB after session 383). Newest last.
 
+## Build 386 — play-test to the first Spire; B-176 the hint wraps on portrait phones (v1.34.327, D-463)
+- Played a fresh world (seed 0.42) in both modes with Playwright: desktop 390 px, iPhone 12 touch; real controls for the
+  first mine, then a mid build driven to the nearest Spire (~15 s out). Matrix, HUD, hull, tutorial
+  offer fine; `spireloop` (start build, bank 0): primed 1 / 6 per mode, bot stuck on the rest (bot limit, not the game).
+- **B-176** (fixed): at 390 px the hint slot cut the goal line ("…find and…"), Surge's ▲-wall line and the facet line:
+  nowrap + "…" above 380 px. `style.css`: the wrap block now ≤ 480 px. `hintwrap.cjs` (24 lines × 5 widths × 2 sizes)
+  fails on the old CSS (390 / 412 / 430 px cuts), passes on the fix.
+- Observed, not fixed: a desktop window ≤ 480 px wide now wraps the first line too (fine); the 8 s first mine gives
+  4 ◆ against the 8 ◆ first upgrade (a balance read for Design 387, not a bug).
+
 ## Build 385 — S-111b a found Spire says what it needs; M40 ✅ (v1.34.326, D-462)
 - `spirehint.js` `spireNeed` / `spireTip`; `main.js` `hint()` two lines + the HUD key (595 lines). `spirehint.cjs`
   node + browser: inside an unfed Spire at 320 × 568 Large the line takes 2 lines; with 10 ▲ banked "Feeding" then

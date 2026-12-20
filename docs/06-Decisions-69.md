@@ -23,3 +23,13 @@ alternatives). D-461 on.
 - Spec reading: "the slot's last line" = the final fallback (after the Cyan-veins line, exclusive in practice).
 - Rejected: the tip while a primed Spire waits (the primed Spire is the task, not more ▲); counting fed ▲ toward
   the 80 held (the tip is about where ▲ comes from); a pointer to the Spire (cut in `07-…-57`).
+
+## D-463 — B-176: the hint wraps on every portrait phone (≤ 480 px), not only ≤ 380 px
+- Play-test (Build 386, iPhone 12 390 × 844): the goal line was cut to "…find and…", Surge's ▲-wall line and the primed
+  Spire's facet line too: nowrap + ellipsis above 380 px. The ≤ 380 px wrap + Core Matrix clearance (84 px; Large 92 px)
+  now cover ≤ 480 px; the Large-only hint wrap at ≤ 420 px is folded in. Above 480 px the slot stays one line.
+- Check: `hintwrap.cjs` sets every hint string (plain literals in `hint()` and the lesson table, plus the built lines)
+  at 360–480 px, normal + Large: no "…", ≤ 2 lines, below Core Matrix. A new long hint is swept automatically (D-318
+  shortened one line by hand: a rule broken twice gets a check).
+- Rejected: wrapping at every width (desktop has room; the button's clearance stays put there); shortening the lines
+  again (the goal line is the world's purpose, D-459); a 3-line allowance (pushes Core Matrix up the screen).
