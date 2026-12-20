@@ -2,7 +2,7 @@
 // returns a promise of its stdout (rejects on a non-zero exit, as execFileSync threw). smoke.cjs calls prestart() first,
 // so the gates run on spare cores beside the rest of the smoke (they were ~130 s of its node phase, back to back);
 // a test file run alone just starts its own. The bots are seeded sims: running beside other work changes no result.
-// D-454 (owner ask): a gate that passed is cached in tests/gatecache/<key>.txt (committed, so the next session reuses it).
+// D-455 (owner ask): a gate that passed is cached in tests/gatecache/<key>.txt (committed, so the next session reuses it).
 // The key hashes the tool, its args, the Node version and every source file the tool imports (static + dynamic, followed
 // through tools/ and src/; a tool that spawns children keys on every tool's closure). Same key = same seeded sim = same
 // output, so the ~50 CPU-minutes of gates rerun only when a file they read changes. A failing gate is never cached.
@@ -81,23 +81,23 @@ function nodeChecks(check) {
     calls.length >= SMOKE.length && !missing.length && !sync.length, `calls ${calls.length}, missing ${missing.join('; ') || '—'}, sync ${sync.join(', ') || '—'}`);
 }
 
-/** D-454 smoke checks: the cache key follows imports and args, and a cheap gate rerun fresh matches its cached stdout. */
+/** D-455 smoke checks: the cache key follows imports and args, and a cheap gate rerun fresh matches its cached stdout. */
 async function cacheChecks(check) {
   const rel = t => [...closure(path.join(ROOT, 'tools', t))].map(f => path.relative(ROOT, f)), sb = rel('surgebot.mjs'), lr = rel('leanrun.mjs');
   const allTools = fs.readdirSync(path.join(ROOT, 'tools')).filter(f => /\.m?js$/.test(f)).every(f => lr.includes('tools/' + f));
-  check('D-454 gate cache key: imports followed (surgebot reads src/game.js + config.js, not hud.js; huntrun reaches antibot through surgebot); a tool that spawns keys on all tools/',
+  check('D-455 gate cache key: imports followed (surgebot reads src/game.js + config.js, not hud.js; huntrun reaches antibot through surgebot); a tool that spawns keys on all tools/',
     sb.includes('src/game.js') && sb.includes('src/config.js') && rel('huntrun.mjs').includes('tools/antibot.mjs') /* only via surgebot: transitive */ && !sb.includes('src/hud.js') && allTools,
     `surgebot ${sb.length} files, leanrun ${lr.length}`);
   const reads = [...new Set(SMOKE.flatMap(([t]) => rel(t)))].filter(f => f !== 'src/config.js' && /import\s*\{[^}]*\bVERSION\b/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
   const cfg = fs.readFileSync(path.join(ROOT, 'src/config.js'), 'utf8'), bumped = Buffer.from(cfg.replace(/VERSION = '[^']*'/, "VERSION = '9.9.9'"));
-  check('D-454 a VERSION bump keeps the gate cache: no gate reads VERSION outside config.js, and the key ignores that line',
+  check('D-455 a VERSION bump keeps the gate cache: no gate reads VERSION outside config.js, and the key ignores that line',
     !reads.length && bumped.toString() !== cfg && bytes('src/config.js', bumped) === bytes('src/config.js', Buffer.from(cfg)), reads.join(', '));
-  check('D-454 gate cache key: stable, and differs by args', key('bossrun.mjs') === key('bossrun.mjs') && key('bossrun.mjs') !== key('bossrun.mjs', ['--boss=gyre']));
+  check('D-455 gate cache key: stable, and differs by args', key('bossrun.mjs') === key('bossrun.mjs') && key('bossrun.mjs') !== key('bossrun.mjs', ['--boss=gyre']));
   const t = ['featrun.mjs'], cached = await run(...[t[0], []]).catch(e => 'ERR ' + e.message);
   const fresh = await new Promise(r => execFile(process.execPath, [path.join(ROOT, 'tools', t[0])], { encoding: 'utf8' }, (e, out) => r(e ? 'ERR ' + e.message : out)));
-  check('D-454 a gate rerun fresh prints exactly its cached output (the sims are deterministic)', cached === fresh && !/^ERR/.test(fresh), `${cached.length} vs ${fresh.length} chars`);
+  check('D-455 a gate rerun fresh prints exactly its cached output (the sims are deterministic)', cached === fresh && !/^ERR/.test(fresh), `${cached.length} vs ${fresh.length} chars`);
   const bad = (fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : []).filter(f => !/^[0-9a-f]{24}\.txt$/.test(f));
-  check('D-454 tests/gatecache holds only <24-hex key>.txt files', !bad.length, bad.join(', '));
+  check('D-455 tests/gatecache holds only <24-hex key>.txt files', !bad.length, bad.join(', '));
 }
 
 module.exports = { run, cacheChecks, prestart, idle, prune, key, closure, stats, SMOKE, nodeChecks, CACHE };

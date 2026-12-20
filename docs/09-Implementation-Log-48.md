@@ -13,11 +13,21 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
   sheet / time in the link). No bug found; no gameplay code changed.
 - Next: Design 377 is due by the rotation (377 % 5 = 2): a fresh New World's first 10 minutes on a phone, both modes.
 
-## Session 377 (owner ask: a faster full test suite) — gate cache (v1.32.318, D-454)
+## Design 377 — a fresh world's first 10 minutes, both modes; the ▲ wall (v1.32.318, D-454)
+- Scratch Playwright run, 360 × 640 touch, clean profile, Drift then Surge: title → New World → Skip → world, first hint
+  "Left thumb: move · Right thumb: aim + mine"; at a planted wall (rows at 2, 40 ◆, 0 ▲) the Core tab shows six greyed
+  "◆23 ▲3" rows and no word on ▲; the hint slot reads only "Tap Core Matrix". No page errors. Screenshots viewed.
+- Node bot (surgebot `mine`, start build, all sites on, buys the cheapest row at the Nexus), 12 seeds × 2 modes, 10 min:
+  first bank median ~55 s (two Drift seeds 208 / 283 s), 0 Drift deaths, 1 Surge death; all 12 rows bought by ~245 s
+  median, then nothing to buy; a ▲ banked on 2 / 12 Drift and 7 / 12 Surge seeds. A prism-seeking bot: 3 ▲ in ~155 s.
+- Bugs: B-173 the Guide's ▲ line names Research (it costs ● Lumen). Decided S-110c (D-454) ahead of S-110a.
+- Next: Build 378 = S-110c (`07-Build-Specs-56.md`).
+
+## Session 378 (owner ask: a faster full test suite) — gate cache (v1.32.319, D-455)
 - Measured first: a full smoke was 30+ min here, not "~500 s" (`02`); node phase 1,009 s waiting on gates. Gates alone,
   4 at a time: 2,939 CPU-s; slowest `huntrun --decoy --feint` 369 s, `echobot --orders` 355, `temperrun` 272.
-- Built the gate cache (D-454) + 4 smoke checks. Cold run: 1,244 / 1,244 PASS, 1,596 s, `GATES 0 from cache, 30 ran`.
+- Built the gate cache (D-455) + 4 smoke checks. Cold run: 1,244 / 1,244 PASS, 1,596 s, `GATES 0 from cache, 30 ran`.
   Warm run: 1,245 / 1,245 PASS, 868 s (node phase 117 s), `GATES 29 from cache, 1 ran`. `huntrun --seed=9` is never cached (weave.cjs expects it to refuse; < 1 s).
 - Observed: browser phase ~750 s, serial in one Chromium (touch 71 s, hudzone 48, quality 42); ~860 fixed
   `waitForTimeout` calls (≥ 273 s if each ran once). Both logged as debt in `04-Roadmap-9`.
-- Next: Design 378 (the Design due at 377; the owner's ask took 377).
+- Next: Build 379 = S-110c (the Build due at 378, deferred by this owner ask; D-235).

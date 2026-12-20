@@ -9,7 +9,7 @@ const root = path.join(__dirname, '..');
 /** path → "size:mtime" for every tracked and untracked (not ignored) file; null when git is missing. */
 function snap() {
   let list;
-  try { list = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(f => f && !f.startsWith('tests/gatecache/')); } catch { return null; } // D-454: the run writes its own gate cache
+  try { list = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(f => f && !f.startsWith('tests/gatecache/')); } catch { return null; } // D-455: the run writes its own gate cache
   const out = new Map();
   for (const f of list) { try { const s = fs.statSync(path.join(root, f)); out.set(f, `${s.size}:${s.mtimeMs}`); } catch { out.set(f, 'gone'); } }
   return out;

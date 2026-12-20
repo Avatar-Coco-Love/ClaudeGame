@@ -13,8 +13,7 @@ Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.ym
    Open other docs only when the task needs them: `01` for pillars, `04` for the roadmap, `03` for open decisions, `07` for build-ready specs, `09` for history (read the tail only).
 2. **Check inbox:** if `docs/inbox/` contains anything besides `README.md`, processing it *is* this session's task (see the inbox README).
 3. **Do exactly one PR-sized unit** of the session type that's due (below). If the task turns out bigger, split it. Ship the first slice and put the rest in the roadmap.
-4. **Verify:** `node tests/smoke.cjs` must pass (300+ checks, headless Chromium, no install needed). Add or extend checks for what you built.
-   Commit `tests/gatecache/` with the PR: passing bot gates are cached by the files they read, so the next run skips them (D-454).
+4. **Verify:** `node tests/smoke.cjs` must pass (commit `tests/gatecache/`, D-455). Add or extend checks for what you built.
    Look at the result: take a screenshot with Playwright and actually view it at least once for any visual change.
 5. **Record (every PR, no exceptions; see "Tracking across versions"):** bump `VERSION`, add a `docs/05` changelog entry,
    update `docs/02` (increment the session counter, set exactly one next task), add an entry to `docs/09` (what changed, what you observed, bugs as B-xxx).
