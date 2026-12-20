@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.34.327 — 2026-12-20
+- On phones 381–480 px wide (most phones in portrait) the hint now wraps onto a second line instead of being cut with
+  "…": the goal line ("…find and relight them"), Surge's ▲ line ("…Glitches drop them too") and the facet line read whole.
+
 ## v1.34.326 — 2026-12-20
 - A found Spire says what it needs: standing inside one reads "This Spire needs 80 ▲ (n fed): bring Prisms", or
   "Feeding the Spire: n / 80 ▲" while your ▲ flows in. Away from the Spires, once you've met one, the hint says
