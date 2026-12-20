@@ -43,7 +43,7 @@ export function setupLedger(read, onPlay) {
         copy.type = 'button'; copy.setAttribute('aria-label', 'Copy world code ' + code);
         c.append(el('span', 'code-label', 'World code'), ' ', copy, w.runs >= 2 ? ` · run ${w.list.indexOf(r.cycle) + 1} of ${w.runs}` + (w.bestCycle === r.cycle ? ' · best' : '') : '');
         li.append(c);
-        if (onPlay && save && save.ended) { const p = el('button', 'secondary cy-again', 'Play again'); p.type = 'button'; p.dataset.code = code; li.append(p); } // S-109b: only when New Cycle is offered
+        if (onPlay && save && save.ended && (w.bestCycle === null ? w.list[w.list.length - 1] : w.bestCycle) === r.cycle) { const p = el('button', 'secondary cy-again', 'Play again'); p.type = 'button'; p.dataset.code = code; li.append(p); } // S-109b: only when New Cycle is offered; S-110b: one per world, on its best run (no timed run: its latest)
       }
       body.appendChild(li);
     }

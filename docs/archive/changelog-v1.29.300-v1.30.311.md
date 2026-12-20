@@ -1,0 +1,58 @@
+# Changelog archive: v1.29.300–v1.30.311 (moved word for word from `05` in Build 381)
+
+## v1.30.311 — 2026-12-17
+- A finished New Cycle now has a **World code** (like `1TVS-MAN5`): it names that world and its leaning. It shows on
+  the Ending card (tap it to copy) and on each row of the Cycles sheet. Typing a code to play that world comes next.
+
+## v1.30.310 — 2026-12-17
+- No change in play: a health check of the Antipode's newest parts (its tougher shell, the steady pin, ore boring)
+  found nothing wrong. Older notes moved to the archive.
+
+## v1.30.309 — 2026-12-17
+- The Antipode no longer stays stuck on an ore vein: pinned against crystal, prism, lumen, tide or calx, it bores through
+  like rock (the ore is lost, nothing drops), so every pin ends after a few bores. Bedrock and sites still hold it.
+
+## v1.30.308 — 2026-12-17
+- Planning only, no change in play: the Antipode will soon bore through ore veins too (so it never stays stuck open on
+  one), and the next milestone is the World code: a short code on the Ending and the Ledger that starts the same world
+  again, for you or a friend.
+
+## v1.30.307 — 2026-12-16
+- Fix: the Antipode's shell no longer blinks while you settle. Held still near the spot that pins it, small drifts used
+  to shut and reopen it every few frames (so it never bored and its open sound repeated); now it stays open until you
+  really move, and it bores through as it should.
+
+## v1.30.306 — 2026-12-16
+- M36 the Antipode is complete (v1.30). It is a little tougher now (240 strength, was 150): a fight that reads its
+  mirror well takes about as long as the Crucible's, in Drift and in Surge alike.
+
+## v1.29.305 — 2026-12-16
+- Fix: the Antipode no longer answers an old Pulse burst. A burst fired before it rose (or during its rise) used to
+  send a return shot the moment it woke; now only a burst fired while it is up gets one.
+
+## v1.29.304 — 2026-12-16
+- The Antipode can no longer get stuck shut with its outline just inside a wall: any spot of rock it can't reach now
+  pins it open. It has its own sounds (a low turning tone as it rises, two notes as its shell opens, a dry tick per
+  bore, a falling chord when undone), a gold rhombus on the minimap and map with an "Antipode" legend row, a Guide
+  entry under Bosses, and the ending now counts bosses "n / 4". The landscape map legend packs a little tighter.
+
+## v1.29.303 — 2026-12-16
+- Design pass (no change on screen yet): the Antipode was played on phones in both modes. Found that it could get stuck
+  shut with its outline just inside a wall; the next update makes any such spot pin it, then adds its sounds, map mark,
+  Guide entry and a "4 / 4" bosses line at the ending.
+
+## v1.29.302 — 2026-12-16
+- The Antipode now looks the part: a banner with its name and health bar while you fight it; when rock pins it, its
+  shell visibly splits into two plates and its outline at the spot it wants pulses; every cell it bores through keeps
+  a pale-gold rim for two seconds. As it rises, a ring closes in on it. Its sounds, map mark and Guide entry come next.
+
+## v1.29.301 — 2026-12-16
+- The Antipode fights back in Surge: hold your beam on it while it roams free and, a moment later, it fires your own
+  beam back at you from its mirror spot (its line shows the instant you fire). Pin it against rock first and its beam
+  is buried in the stone. In Drift the line is drawn but never hurts.
+
+## v1.29.300 — 2026-12-16
+- The Antipode's lair now closes round it as it rises: a round room of rock with one doorway, the way you came in. Stand
+  a couple of cells from the middle and its mirror spot falls in that rock, so it is pinned within reach of an ordinary
+  beam on every side but the doorway's (before, the open cave round the lair often left it nowhere to be pinned).
+

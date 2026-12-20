@@ -57,3 +57,10 @@ alternatives). D-453 on.
 - Beyond the spec: with an ended save the kept code's line reads "World … waits: New Cycle begins it" (a cancelled card
   would otherwise leave the code invisible). Rejected: rewriting the address with URLSearchParams (turns `?dev` into
   `?dev=`); keeping a bad code to show later (nothing to begin; the note lasts one load).
+
+## D-458 — S-110b built: the share text and one "Play again" per world; M39 ✅ v1.33 (Build 381)
+- `worldcode.js` `shareText(code, location)` = "Lumen Core world <code> <origin + path>?w=<code>"; `copyCode` writes it
+  (the selection fallback still selects the bare code, which is what is on screen). S-110a's `linkCode` reads it back.
+- The Cycles sheet's "Play again" sits only on a world's `bestCycle` (no timed run: its latest row). Rejected: a
+  "Share" button beside the code (a second control per row, against the sheet's height problem); the full `href`
+  (it would carry `?dev` or other params into a friend's link).

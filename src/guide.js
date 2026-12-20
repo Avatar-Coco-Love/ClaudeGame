@@ -32,7 +32,7 @@ export const HALL_CARD = { id: 'hall', glyph: '✓', name: 'Hallmark', unlock: '
   line: "Every one of the leaning's sites, spent well. One spent badly loses it for that world; the Ledger keeps it." };
 // S-108b (D-446): the World code's row, third under Leanings, dim until cycle 1 as the others.
 export const CODE_CARD = { id: 'wcode', glyph: '#', name: 'World code', unlock: 'cycle', key: null,
-  line: 'A world code on the Ending or the Ledger starts that world again, for you or a friend: New Cycle, "Have a world code?". The Cycles sheet keeps each world\'s best run.' };
+  line: 'A world code on the Ending or the Ledger starts that world again, for you or a friend: New Cycle, "Have a world code?". The Cycles sheet keeps each world\'s best run. Share it as a link: the game opens it.' };
 const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: `Rarer, past ${PRISM_D} cells: Core levels 3+, Nexus, crafting.`, lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)

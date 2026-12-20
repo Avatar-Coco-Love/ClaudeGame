@@ -49,3 +49,13 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
 - Observed (screenshot viewed, 320 × 568 Large): the line wraps to two lines under the cycle button, Forget beside it.
   URLSearchParams would rewrite `?dev` as `?dev=` (hence `dropLink`). No bug found.
 - Next: Build 381 = S-110b (M39 → v1.33).
+
+## Build 381 — S-110b the copied code carries its link; one "Play again" per world; M39 ✅ (v1.33.322, D-458)
+- `shareText` + `copyCode` (`worldcode.js`), `ledgerui.js` Play again only on the best run, Guide World code row adds
+  "Share it as a link: the game opens it.", `historyparts.js` 1.33 "M39 the world link".
+- Checks: `worldlink.cjs` node shareText ↔ linkCode; `worldcode.cjs` the clipboard holds the share text, opening its
+  address lands as S-110a (title "World … waits"), 3 runs of one code + 1 other → 2 buttons, on cycle 1 and the "· best"
+  row (fails on v1.32.321: 3 buttons). Screenshot viewed (320 × 568 Large): the sheet is one 44 px row shorter.
+- Records: `02`'s health history moved word for word to `archive/2026-12-20-02-health-history.md`; changelog
+  v1.29.300–v1.30.311 archived. No bug found.
+- Next: Design 382.
