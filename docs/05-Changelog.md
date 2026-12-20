@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.34.328 — 2026-12-20
+- Design pass: the road to the first Spire was played and measured. Next up: the goal line will say how far out you
+  are, and the map will ring the band where the Spires stand until you've found them all.
+
 ## v1.34.327 — 2026-12-20
 - On phones 381–480 px wide (most phones in portrait) the hint now wraps onto a second line instead of being cut with
   "…": the goal line ("…find and relight them"), Surge's ▲ line ("…Glitches drop them too") and the facet line read whole.

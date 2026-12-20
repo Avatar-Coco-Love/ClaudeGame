@@ -33,3 +33,15 @@ alternatives). D-461 on.
   shortened one line by hand: a rule broken twice gets a check).
 - Rejected: wrapping at every width (desktop has room; the button's clearance stays put there); shortening the lines
   again (the goal line is the world's purpose, D-459); a 3-line allowance (pushes Core Matrix up the screen).
+
+## D-464 — Design 387: M41 the way out (the goal's distance said; the band on the map); first upgrade unchanged
+- Play-test + measure (`07-Build-Specs-58.md`): no screen measures "64 cells"; a straight dig to the Deep's edge sees a
+  Spire on 32 % of bearings, the rest sweep a median 35 cells (p90 79). M41 (onboarding, `04-Roadmap-10` item 4):
+  S-112a the goal line carries the core's live distance ("Relight five dormant Spires, 64–74 cells out (you: 41)");
+  S-112b the map view rings the Spire band (64 / 74 cells) while any is unseen. Closes → v1.35.
+- Supersedes D-459's cut "a map ring toward unseen Spires" in part: a ring at the band's radius, on the map view only,
+  gives distance without bearing (the measured gap); a pointer and a minimap ring stay cut.
+- Balance (Build 386's read): the 8 ◆ first upgrade comes ~11 s of mining in (Surgebot 43 ◆ / min, both modes): unchanged.
+- Rejected: naming the ring instead ("in the Deep": the Deep is 48–80, the Spires only 64–74); a "Spires lie ahead"
+  toast on entering the Deep (once, then gone); a wider Spire sight radius (every site's finding changes); a fourth
+  Parked item (new ring, supporter purchase, daily world) before launch: still Parked (D-427, D-450).
