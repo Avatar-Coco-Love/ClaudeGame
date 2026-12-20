@@ -59,3 +59,13 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
 - Records: `02`'s health history moved word for word to `archive/2026-12-20-02-health-history.md`; changelog
   v1.29.300–v1.30.311 archived. No bug found.
 - Next: Design 382.
+
+## Design 382 — M39 played end to end; M40 the goal said specced (v1.33.323, D-459)
+- Scratch Playwright, touch: a sender at 360 × 640 ends cycle 2 and taps the Ending's code (clipboard "Lumen Core world
+  000F-9MQT <address>?w=000F-9MQT"); the link on a fresh profile, a mid-cycle save (320 × 568) and an ended save gives
+  the three S-110a states; `w` always dropped; no page errors. Screenshots viewed (Ending card, fresh title).
+- Found: no screen names the goal before a Spire is met (title, tutorial, finish card, Guide: no Spire row; hint slot
+  silent, also inside an unfed Spire). Surgebot `mine`, start build, 15 min, 12 seeds × 2 modes: a Spire seen on
+  4 / 24 runs (34–552 s), range 25–94 cells (Spires at 64–74).
+- Decided M40 (D-459): S-111a the goal line, S-111b the 80 ▲ need (`07-Build-Specs-57.md`). No bug found.
+- Next: Build 383 = S-111a.
