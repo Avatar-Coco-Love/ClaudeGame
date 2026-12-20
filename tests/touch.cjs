@@ -259,11 +259,14 @@ async function browserChecks(browser, url, check, errors, shots) {
   // ---- B-047 (audit 54 T1): a long toast (the death line, the longest mode line) never covers a HUD control, the bank panel,
   // the hint or the core, portrait or landscape. Old CSS (top 30% everywhere): at 320×568 the death toast covered ◎ (230–308 × 164–208).
   // Audit 74: with all three Anomaly chips showing (the panel's tallest state) — at +100 px the toast overlapped the panel by 2–4 px.
+  // Audit 394 (session 378 debt, slice 3): one world for all eight sizes, resized in place (setViewportSize), not eight.
+  { const toastCtx = await phone({ width: 320, height: 568 }), pg = await toastCtx.newPage();
+  pg.on('pageerror', e => errors.push('touch toast: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
   for (const vp of [{ width: 320, height: 568 }, { width: 375, height: 667 }, { width: 412, height: 915 }, { width: 568, height: 320 }, { width: 667, height: 375 }, { width: 740, height: 360 }, { width: 844, height: 390 }, { width: 915, height: 412 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push('touch toast: ' + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    await pg.setViewportSize(vp);
+    await pg.evaluate(async () => { document.documentElement.classList.remove('text-large'); (await import('/src/toast.js')).clearToasts(); document.getElementById('toast').textContent = ''; }); // the last size's toast gone, not queued behind
     // Surge: the integrity row makes the bank panel its tallest. Wait for the camera to settle on the core first.
     // Audit 134: the camera rests 36 px ahead of the core (render.js look-ahead), so wait on that spot; a wait on
     // the core itself (< 2 px) could never pass and burned its 5 s timeout at every size (59 of this file's 108 s).
@@ -297,8 +300,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     const large = await measure();
     check(`${vp.width}×${vp.height}: a long toast covers no HUD control, panel, hint or the core; the panel clears the buttons, also Large (B-047, B-078, B-079)`,
       settled && /destabilized/.test(death.text) && death.buttons >= 8 && !death.hits.length && !mode.hits.length && !large.hits.length, JSON.stringify({ settled, death: death.hits, mode: mode.hits, large: large.hits, t: large.t }));
-    await ctx.close();
   }
+  await toastCtx.close(); }
   // ---- B-089 (audit 104): with ≈ / ⬟ held (S-49) the five-chip bank ran under the minimap (portrait, 12–315 vs 212 at
   // 320 px) and under ◎ ⟂ ◇ (568–844 landscape). Phones lay it out 3 + 2. Surge, Echo + 3 buffs, every button shown,
   // plain and Large: the panel overlaps no button or the minimap (portrait: ≥ 6 px clear of it), and the death toast

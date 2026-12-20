@@ -49,3 +49,7 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   rest of 378's list (parallel workers; `touch` / `worldcode` sleeps; fewer gate seeds needs a Design decision).
   Build 391: slice 2 ✅ `touch` / `worldcode` wait on state (`waits.cjs`, D-468; 75 → 50 s, 23 → 17 s). Open: one world
   per viewport loop (`setViewportSize`, `touch` makes 29), parallel workers, fewer gate seeds (Design).
+- **Audit 394** (sweep in-session, D-232: S-113a refract, first session at 320 × 568, `textsweep` / `touch`). B-179
+  fixed (D-471). Debt carried twice (378): slice 3 ✅ touch's toast loop one world (13 → 2.6 s). Open: other touch loops
+  one world each, parallel workers, fewer gate seeds (Design); `pacerun` Drift 1 / 5 / 6 > 3 min (S-113c).
+
