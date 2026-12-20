@@ -181,6 +181,8 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .buy { min-width: 92px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--cyan); background: rgba(46,242,255,.1); font-weight: 600; white-space: nowrap; }
 .buy:disabled { opacity: .4; cursor: default; border-color: var(--line); }
 .buy:not(:disabled):hover { background: rgba(46,242,255,.22); }
+.buys { display: flex; flex-direction: column; gap: 4px; align-items: stretch; } /* S-113a: the refract price under the row's own */
+.buy.refract { border-style: dashed; font-weight: 500; }
 .mode-row { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(90,120,255,.15); font-size: calc(13px * var(--ts)); color: var(--dim); }
 .mode-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
 .mode-toggle button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; font-size: calc(13px * var(--ts)); }

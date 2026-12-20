@@ -39,6 +39,7 @@ const OVERLAYS = [
   ['map', '#mapview', async pg => { await inGame(pg); await pg.evaluate(async () => { const { allKinds } = await import('/src/maplegend.js'), L = window.__lumen; L.mapView.show(); L.mapView.buildLegend(allKinds()); }); }, null],
   ...['core', 'nexus', 'research', 'craft'].map(t => [`matrix ${t}`, '#matrix', tab(t), '#matrix-close']),
   ['matrix prism wall', '#matrix', async pg => { await atNexus(pg); await pg.evaluate(() => { const g = window.__lumen.game; for (const k in g.upgrades) g.upgrades[k] = 2; Object.assign(g.bank, { shard: 40, prism: 0 }); }); await pg.tap('#matrix-btn'); await pg.waitForTimeout(200); if (!(await pg.$('#upgrade-list .prism-wall'))) throw new Error('no ▲ wall line'); }, '#matrix-close'], // S-110c: the line, measured
+  ['matrix refract', '#matrix', async pg => { await atNexus(pg); await pg.evaluate(() => { const g = window.__lumen.game; for (const k in g.upgrades) g.upgrades[k] = 2; Object.assign(g.bank, { shard: 200, prism: 0 }); }); await pg.tap('#matrix-btn'); await pg.waitForTimeout(200); if (!(await pg.$('#upgrade-list .buy.refract'))) throw new Error('no refract price'); }, '#matrix-close'], // S-113a: the "or n ◆" price, measured
   ['tutorial done', '#tut-done', async pg => { await inGame(pg); await pg.evaluate(() => document.getElementById('tut-done').classList.remove('hidden')); }, '#tut-done-title'], // S-111a: the finish card's lead
   ['ending', '#ending', async pg => { await atNexus(pg); await pg.tap('#matrix-btn'); await pg.waitForTimeout(200); await pg.tap('#ending-open'); }, null],
 ];

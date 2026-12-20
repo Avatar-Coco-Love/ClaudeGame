@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.334 — 2026-12-20
+- Refract: once a Core Matrix row needs Prisms ▲ you don't have, it shows a second price, "or ◆n", that pays the missing
+  ▲ in Shards ◆ (12 ◆ each; your own ▲ go first). Your Shards always have a use, and going out for ▲ still pays far better.
+- The hint now says where ▲ grow, and that you can refract, even when an anomaly is near.
+
 ## v1.35.333 — 2026-12-20
 - Planning: the next stretch is about steady rewards. Soon, once the first upgrades are bought, Shards ◆ will be able to
   stand in for missing Prisms ▲ at a price, and phones will buzz gently as you mine. Nothing changes on screen yet.

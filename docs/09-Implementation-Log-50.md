@@ -18,3 +18,12 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
   > 13.9 min, ◆ idle (167 at 4 min on the phone, 443–496 at 15 min). Rewarding is the weakest of the five words.
 - B-178: the anomaly hint outranks the ▲ wall line (`hint()`), so "Prisms ▲ grow past 32 cells" was hidden at 4 min.
 - No haptics anywhere (`navigator.vibrate` unused). Specs S-113a…c in `07-…-59`; "a new ring or biome" cut.
+
+## Build 393 — S-113a refract (v1.35.334, D-470)
+- `refractCost` / `canRefract` (`prismwall.js`), `game.buy(id, { refract })`, the "or ◆n" button (`main.js`, `.buys` in
+  `style.css`), `REFRACT_RATE` 12, Guide ▲ line names refract. B-178 fixed: the wall line sits above the knot line in `hint()`.
+- The first wording (+ " · or refract ◆ at the Nexus") wrapped to 3 lines at 320 Large in both modes (`hintwrap` failed):
+  shortened (D-470). New `tests/refract.cjs` (node, browser, a pacerun pair) fails on v1.35.333; `textsweep` measures the
+  row at 320 Large (passes). Screenshot viewed: the dashed "or ◆59" button under each ▲-short row's price.
+- `tools/pacerun.mjs`: refract on 2.0–3.7 min worst gap (12 runs), off 7.9–13.0 (Design 392: 6.5–13.9). Opening (last
+  ◆-only row) 2.0–4.6 min with this bot, slower than Design 392's scratch probe (1.1–1.8).
