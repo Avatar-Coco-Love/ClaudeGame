@@ -53,9 +53,12 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 - Onboarding (item 4; no screen measures the goal's 64 cells): S-112a ✅ the goal line says how far you are (live
   "(you: n)", D-465) · S-112b ✅ the map view rings the Spire band while any is unseen (D-467): M41 ✅ v1.35. Play steps first the day Q-067 lands.
 
+## M42 — the steady glow (Design 392, D-469, `07-Build-Specs-59.md`) → v1.36
+- Rewarding first (Q-083; no 15-min stretch with nothing to buy): S-113a refract ◆ for a row's missing ▲ + B-178 the ▲
+  wall line wins the hint slot · S-113b haptics on touch · S-113c the `pacerun` gate: M42 → v1.36. Play steps first the day Q-067 lands.
+
 ## Parked (not cut; revisit after launch)
-- A new ring or biome: the biggest, riskiest item (world gen, save upgrade, both-mode gates) while five rings and many
-  sites exist; testers are likelier to ask for less to learn than for more world.
+- ~~A new ring or biome~~ cut (Design 392, D-469: a steadier reward serves the five words first).
 - The cosmetic supporter purchase (D-324): Play Billing in a TWA is a payments integration; only with an audience.
 - ~~A seeded share code~~ → M37 the World code (D-446).
 - A daily world, ghost runs (D-450: cycle depth with no play data).

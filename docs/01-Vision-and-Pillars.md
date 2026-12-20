@@ -65,6 +65,8 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
   lessons in order (move, mine, shards, bank, upgrade, Surge), never saved, so the core loop is learnt by playing it.
 - **M36 (D-434): the Antipode.** A fourth boss that stands at your mirror point and opens only when rock stops it
   getting there; it bores toward that point, so where you stand is the fight. Solved in Drift, fought in Surge.
+- **M42 (D-469): the steady glow.** The owner's five words (Q-083: fun, engaging, relaxing, challenging, rewarding)
+  score every item; the weakest, rewarding, goes first: no stretch of play where banked ◆ can buy nothing.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
