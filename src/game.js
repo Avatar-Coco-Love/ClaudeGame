@@ -42,6 +42,7 @@ import { loadKnots, saveKnots } from './knot.js';
 import { loadSeams, saveSeams } from './seam.js';
 import { loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide } from './bolide.js';
 import { spireHere, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim } from './spire.js';
+import { refractCost } from './prismwall.js'; // S-113a
 import { setupWorld } from './worldsetup.js';
 import { cleanCycles } from './ledger.js';
 
@@ -185,10 +186,11 @@ export class Game {
     const c = matrixCost(u, lvl);
     return KINDS.every(k => this.bank[k] >= (c[k] || 0));
   }
-  buy(id) {
-    if (!this.canAfford(id)) return false;
+  buy(id, { refract = false } = {}) { // S-113a: refract pays the ▲ it lacks in ◆ (prismwall.js), the bank's ▲ first
+    const r = refract && !this.canAfford(id) ? refractCost(this, id) : 0;
+    if (!r && !this.canAfford(id)) return false;
     const c = matrixCost(UPGRADES.find(u => u.id === id), this.upgrades[id]);
-    for (const k of KINDS) this.bank[k] -= c[k] || 0;
+    if (r) { this.bank.shard -= r; this.bank.prism = 0; } else for (const k of KINDS) this.bank[k] -= c[k] || 0;
     this.upgrades[id]++;
     this.stats.upgrades++;
     if (id === 'hull') this.player.integrity = this.stat('hull');

@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
+import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -174,11 +174,11 @@ function hint() {
   if (g.inNexus()) return touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
+  if (prismWallHint(g)) return prismHint(g.mode); // S-110c (B-173): ▲ is all that stops an upgrade; S-113a (B-178): above knot / temper / heat / anomaly
   if (knotHint(g)) return "Knot: carve a ring round it; don't hit it"; // S-99b1: the first hit on a seen knot, KNOT_HINT_S
   if (temperHint(g)) return 'Temper: keep beaming until heat passes the tick'; // S-94b2 (D-318): before the cool-down hint
   if (g.heat > 0.3 && !g.heatState.taught) return 'Kiln rock heats your beam: let it cool'; // S-48a: until the first overheat ends
   if (g.anomaly.near) return 'Anomaly — fly into it; it lasts until you deposit'; // S-37: until the first take this session
-  if (prismWallHint(g)) return prismHint(g.mode); // S-110c (B-173): ▲ is all that stops an upgrade
   if (goalHint(g)) return goalText(g); // S-111a (D-459): after the ▲ wall, until a Spire is seen; S-112a: with "(you: n)"
   if (g.stats.mined < 12) return 'Cyan crystal veins drop Shards ◆';
   return spireTip(g) ? spireTipLine() : ''; // S-111b: after a Spire is seen, where ▲ comes from
@@ -358,7 +358,7 @@ function researchRow(r) {
 // S-63: why a Lens call was refused (nothing is spent)
 const CALL_REFUSAL = { nexus: () => 'No rift can open inside the Nexus', open: () => 'A rift is already open', busy: () => 'The caves are too restless to call a rift',
   cooldown: g => `The Lens recharges — ${callCooldown(g)} s`, prisms: () => `A call needs ${RIFT_CALL_COST} ▲`, site: () => 'No rock here to open a rift in' };
-function upgradeRow(u, lvl, cost, affordable, onBuy, top = u.max) {
+function upgradeRow(u, lvl, cost, affordable, onBuy, top = u.max, refract = 0) { // S-113a: refract = the "or n ◆" price (0: none)
   const maxed = lvl >= top;
   const row = document.createElement('div');
   row.className = 'upgrade';
@@ -368,13 +368,13 @@ function upgradeRow(u, lvl, cost, affordable, onBuy, top = u.max) {
   row.innerHTML = `
     <div class="u-main"><div class="u-name">${u.name}</div><div class="u-desc">${u.desc}</div>
       <div class="u-val">${now}${next}</div><div class="pips">${pips}</div></div>
-    <button class="buy" ${affordable ? '' : 'disabled'}>${maxed ? 'MAX' : costHtml(cost)}</button>`;
+    <div class="buys"><button class="buy" ${affordable ? '' : 'disabled'}>${maxed ? 'MAX' : costHtml(cost)}</button>${refract ? `<button class="buy refract">or <span class="shard">${RESOURCE.shard.glyph}${refract}</span></button>` : ''}</div>`;
   row.dataset.id = u.id;
-  row.querySelector('.buy').addEventListener('click', () => {
-    if (!onBuy()) return;
+  row.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () => {
+    if (!onBuy(b.classList.contains('refract'))) return;
     renderPanel(); persist();
     $('upgrade-list').querySelector(`[data-id="${u.id}"]`)?.classList.add('flash'); // S-4: the bought pip row brightens
-  });
+  }));
   return row;
 }
 // The sheet's bank line alone: cheap enough to redo on every deposit tick without rebuilding the rows under the pointer (B-025).
@@ -435,7 +435,7 @@ function renderPanel() {
       if (u.id === 'hull' && g.mode !== 'surge' && g.upgrades.hull === 0) continue;
       const lvl = g.upgrades[u.id];
       const top = g.topLevel(u);
-      list.appendChild(upgradeRow(u, lvl, lvl < top ? matrixCost(u, lvl) : null, g.canAfford(u.id), () => g.buy(u.id), top));
+      list.appendChild(upgradeRow(u, lvl, lvl < top ? matrixCost(u, lvl) : null, g.canAfford(u.id), refract => g.buy(u.id, { refract }), top, refractCost(g, u.id)));
     }
     if (prismWall(g)) { const tip = document.createElement('div'); tip.className = 'research-hint prism-wall'; tip.textContent = prismHint(g.mode); list.appendChild(tip); } // S-110c
   }

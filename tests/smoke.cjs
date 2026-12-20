@@ -103,44 +103,16 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./ore.cjs').nodeChecks(check).catch(e => check('S-49 ore checks ran', false, e.message));
   await require('./overdrive.cjs').nodeChecks(check).catch(e => check('S-50 overdrive checks ran', false, e.message));
   await require('./heatsink.cjs').nodeChecks(check).catch(e => check('S-51 heat sink checks ran', false, e.message));
-  await require('./chart.cjs').nodeChecks(check).catch(e => check('S-52 chart checks ran', false, e.message));
-  await require('./ward.cjs').nodeChecks(check).catch(e => check('S-56 ward checks ran', false, e.message));
-  await require('./geode.cjs').nodeChecks(check).catch(e => check('S-88a geode checks ran', false, e.message));
-  await require('./geodemap.cjs').nodeChecks(check).catch(e => check('S-88b geodemap checks ran', false, e.message));
-  await require('./chord.cjs').nodeChecks(check).catch(e => check('S-89a chord checks ran', false, e.message));
-  await require('./chordmap.cjs').nodeChecks(check).catch(e => check('S-89b chordmap checks ran', false, e.message));
-  await require('./seep.cjs').nodeChecks(check).catch(e => check('S-91a seep checks ran', false, e.message));
-  await require('./bolide.cjs').nodeChecks(check).catch(e => check('S-92a bolide checks ran', false, e.message));
-  await require('./seepmap.cjs').nodeChecks(check).catch(e => check('S-91b seepmap checks ran', false, e.message));
-  await require('./bolidemap.cjs').nodeChecks(check).catch(e => check('S-92b bolidemap checks ran', false, e.message));
-  await require('./temper.cjs').nodeChecks(check).catch(e => check('S-94a temper checks ran', false, e.message));
-  await require('./temperview.cjs').nodeChecks(check).catch(e => check('S-94b1 temperview checks ran', false, e.message));
-  await require('./prismwall.cjs').nodeChecks(check).catch(e => check('S-110c prismwall checks ran', false, e.message));
-  await require('./spirehint.cjs').nodeChecks(check).catch(e => check('S-111a spirehint checks ran', false, e.message));
-  await require('./spireband.cjs').nodeChecks(check).catch(e => check('S-112b spireband checks ran', false, e.message));
-  await require('./worldlink.cjs').nodeChecks(check).catch(e => check('S-110a worldlink checks ran', false, e.message));
-  await require('./densemark.cjs').nodeChecks(check).catch(e => check('S-106b1 densemark checks ran', false, e.message));
-  await require('./oreping.cjs').nodeChecks(check).catch(e => check('S-106b2 oreping checks ran', false, e.message));
-  await require('./tempermap.cjs').nodeChecks(check).catch(e => check('S-94b2 tempermap checks ran', false, e.message));
-  await require('./knot.cjs').nodeChecks(check).catch(e => check('S-99a knot checks ran', false, e.message));
-  await require('./knotview.cjs').nodeChecks(check).catch(e => check('S-99b1 knotview checks ran', false, e.message));
-  await require('./knotmap.cjs').nodeChecks(check).catch(e => check('S-99b3 knotmap checks ran', false, e.message));
-  await require('./seam.cjs').nodeChecks(check).catch(e => check('S-102a seam checks ran', false, e.message));
-  await require('./seamview.cjs').nodeChecks(check).catch(e => check('S-102b seamview checks ran', false, e.message));
-  await require('./triad.cjs').nodeChecks(check).catch(e => check('S-103a triad checks ran', false, e.message));
-  await require('./triadview.cjs').nodeChecks(check).catch(e => check('S-103c2 triadview checks ran', false, e.message));
-  await require('./anti.cjs').nodeChecks(check).catch(e => check('S-107a anti checks ran', false, e.message));
-  await require('./antiview.cjs').nodeChecks(check).catch(e => check('S-107c1 antiview checks ran', false, e.message));
-  await require('./bossbar.cjs').nodeChecks(check).catch(e => check('S-103c1 bossbar checks ran', false, e.message));
-  await require('./tutorial.cjs').nodeChecks(check).catch(e => check('S-104a tutorial checks ran', false, e.message));
-  await require('./grow.cjs').nodeChecks(check).catch(e => check('S-93a grow checks ran', false, e.message));
-  await require('./burrower.cjs').nodeChecks(check).catch(e => check('S-53 burrower checks ran', false, e.message));
-  await require('./mote.cjs').nodeChecks(check).catch(e => check('S-54 mote checks ran', false, e.message));
-  await require('./tracer.cjs').nodeChecks(check).catch(e => check('S-72 tracer checks ran', false, e.message));
-  await require('./decoy.cjs').nodeChecks(check).catch(e => check('S-77a decoy checks ran', false, e.message));
-  await require('./pincer.cjs').nodeChecks(check).catch(e => check('S-73a pincer checks ran', false, e.message));
-  await require('./feint.cjs').nodeChecks(check).catch(e => check('S-78a feint checks ran', false, e.message));
-  await require('./weave.cjs').nodeChecks(check).catch(e => check('S-79a weave checks ran', false, e.message));
+  // One line per test file: [file, spec id]; the label reads '<id> <file> checks ran' (the old per-line form, Build 393)
+  for (const [f, id] of [
+    ['chart', 'S-52'], ['ward', 'S-56'], ['geode', 'S-88a'], ['geodemap', 'S-88b'], ['chord', 'S-89a'], ['chordmap', 'S-89b'], ['seep', 'S-91a'],
+    ['bolide', 'S-92a'], ['seepmap', 'S-91b'], ['bolidemap', 'S-92b'], ['temper', 'S-94a'], ['temperview', 'S-94b1'], ['prismwall', 'S-110c'],
+    ['refract', 'S-113a'], ['spirehint', 'S-111a'], ['spireband', 'S-112b'], ['worldlink', 'S-110a'], ['densemark', 'S-106b1'],
+    ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
+    ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
+    ['tutorial', 'S-104a'], ['grow', 'S-93a'], ['burrower', 'S-53'], ['mote', 'S-54'], ['tracer', 'S-72'], ['decoy', 'S-77a'], ['pincer', 'S-73a'],
+    ['feint', 'S-78a'], ['weave', 'S-79a'],
+  ]) await require(`./${f}.cjs`).nodeChecks(check).catch(e => check(`${id} ${f} checks ran`, false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
   await require('./placepick.cjs').nodeChecks(check).catch(e => check('S-95 place picker checks ran', false, e.message));
@@ -469,6 +441,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('bolidemap', () => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
     await T('temperview', () => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     await T('prismwall', () => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
+    await T('refract', () => require('./refract.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113a refract browser checks ran', false, e.message)));
     await T('spirehint', () => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
     await T('spireband', () => require('./spireband.cjs').browserChecks(browser, url, check, errors, process.env.SPIREBAND_SHOT).catch(e => check('S-112b spireband browser checks ran', false, e.message)));
     await T('hintwrap', () => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));

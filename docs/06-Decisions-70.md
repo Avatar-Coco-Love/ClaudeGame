@@ -24,3 +24,14 @@ alternatives). D-468 on.
 - Rejected: Prisms nearer (PRISM_D 32 → 24: undoes D-454's push outward and the Veil's identity); ▲ in the first two
   levels' price (moves the wall to 20 s, a worse cliff); a cheaper rate (≤ 6 ◆: going out stops paying); a ◆ → ▲
   exchange into the bank (would feed Spires: the goal bought by grinding); a daily world first (no play data, D-450).
+
+## D-470 — Build 393: S-113a refract as specced (12 ◆ per ▲), the wall line shortened to fit
+- `REFRACT_RATE` 12; `prismwall.js` `refractCost` / `canRefract`, `game.buy(id, { refract })`: normal Matrix levels only, the
+  bank's ▲ first; a second "or ◆n" button under the row's price. Nexus, Spires, crafting never take ◆ for ▲.
+- The wall line wins over the knot / temper / heat / anomaly lines (B-178). To stay ≤ 2 lines at 320 × 568 Large
+  (`hintwrap`): Drift "Prisms ▲ grow 32+ cells out, in the Veil · or refract ◆ at the Nexus", Surge "Prisms ▲ grow 32+
+  cells out · Glitches drop them · or refract ◆" (Surge drops "in the Veil": the Glitch drop is its nearer source).
+- `tools/pacerun.mjs` (surgebot's mine route, start build, greedy shop; 12 runs): worst gap 7.9–13.0 min without refract,
+  2.0–3.7 with it (3 Drift seeds over 3.0: 3.1, 3.2, 3.7, all past minute 10). Rates 10 / 11 did not fix it (4.4 / 4.0 on
+  Drift seed 6: run noise, not the rate), so 12 stays; S-113c settles the bar (pacing, not the bound).
+- Rejected: one combined price ("◆59" alone hides that ▲ is the real cost); refract in the Nexus / Spires (D-469).
