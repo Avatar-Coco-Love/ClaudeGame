@@ -40,3 +40,10 @@ alternatives). D-453 on.
   fresh = cached.
 - Rejected: hashing all of `src/` (any UI change reruns every gate); fewer seeds in smoke (weakens the gates: a
   design decision, logged as debt); caching outside the repo (dies with the container, so only reruns gain).
+
+## D-456 — S-110c built: the ▲ wall rule (Build 379)
+- `prismwall.js prismWall(g)`: the Core rows the tab shows (Drift's hidden Integrity at 0 skipped), not maxed; none
+  affordable; each short of ▲; the bank covers the rest of the cheapest. The hint (`prismWallHint`) also needs 0 ▲
+  carried and banked; the tab line does not (1 ▲ of 3 still reads the wall). `PRISM_D` in `config.js`, cells unchanged.
+- Rejected: counting the hidden Drift Integrity row (its level 0 costs no ▲, so the line would never show in Drift);
+  a pink style for the line (the spec's `.research-hint` gold matches the Research tab's Lumen line, one look for both).

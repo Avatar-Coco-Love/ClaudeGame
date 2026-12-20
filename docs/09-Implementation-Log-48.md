@@ -31,3 +31,11 @@ Continues `09-Implementation-Log-47.md` (part 47 at 6.9 KB after session 375). N
 - Observed: browser phase ~750 s, serial in one Chromium (touch 71 s, hudzone 48, quality 42); ~860 fixed
   `waitForTimeout` calls (≥ 273 s if each ran once). Both logged as debt in `04-Roadmap-9`.
 - Next: Build 379 = S-110c (the Build due at 378, deferred by this owner ask; D-235).
+
+## Build 379 — S-110c the ▲ wall says where Prisms grow (v1.32.320, D-456)
+- `prismwall.js` (main.js at 592 lines), `PRISM_D` + `prismHint` in `config.js` (world.js reads it; the pinned seed's
+  cells hash the same before and after), Guide ▲ line "Rarer, past 32 cells: Core levels 3+, Nexus, crafting." (B-173 fixed).
+- New `prismwall.cjs` (node + browser, in smoke; fails on v1.32.319: no module); `textsweep.cjs` gains a "matrix prism
+  wall" overlay (17 at 320 × 568 Large, clean). Screenshot viewed: the gold line under Integrity, above Mode, Surge wording.
+- Observed: Drift's Integrity row, hidden at 0, costs no ▲; counted, the line would never show in Drift (D-456).
+- Next: Build 380 = S-110a (`07-Build-Specs-56.md`).

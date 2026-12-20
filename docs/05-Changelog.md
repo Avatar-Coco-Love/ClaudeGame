@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.32.320 — 2026-12-20
+- When pink Prisms ▲ are all that stand between you and a Core upgrade, the Core Matrix now ends with a line saying
+  where they grow (past 32 cells, in the Veil; in Surge, Glitches drop them too), and the hint at the bottom says it
+  until you carry or bank one. The Guide's Prism line now says where they grow and what they buy.
+
 ## v1.32.319 — 2026-12-20
 - Behind the scenes: the game's health check now remembers the results of its long balance simulations and reruns
   them only when the game code they read changes, so checks finish sooner and fixes reach the site faster. Nothing

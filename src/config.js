@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.32.319';
+export const VERSION = '1.32.320';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -285,6 +285,8 @@ export const ECHO_AUTO_S = 0.25, ECHO_AUTO_HOLD = 2; // S-69 Auto: threat check 
 export const ORE_WORTH = { shard: 1, prism: 3, lumen: 4, tide: 12, calx: 12 }; // S-69: Mine scores worth / (cells + 2); eventrun's VALUE
 export const ECHO_GUARD_DMG = 0.8, ECHO_SHOT_S = 0.12; // shot: drawn this long
 export const RESEARCH_HINT = `Gold Lumen ● hides past ${LUMEN_D} cells, in the Deep`;
+// S-110c (D-454): Prisms ▲ grow only past PRISM_D cells (world.js); the Core tab + hint line when ▲ is all that stops an upgrade.
+export const PRISM_D = 32, prismHint = mode => `Pink Prisms ▲ grow past ${PRISM_D} cells out, in the Veil` + (mode === 'surge' ? ' · Glitches drop them too' : '');
 
 // Beam modes (S-13, D-036), in Q / ⟂ cycle order. Rays are parallel, `offsets` px sideways; range and damage are multipliers
 // on the Core Matrix stats (per ray, per cell: a cell or Glitch under two rays takes damage once). Wide: ~1.35× cells/s, 2.2× slower each.
