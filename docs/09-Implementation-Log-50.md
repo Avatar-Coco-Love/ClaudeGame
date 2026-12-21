@@ -41,3 +41,11 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
   kept: a sweep's self-test plants each exemption's edge too. 05 at 7.1 KB: archive it past 7.5 (`02`).
 - Archives: `09` sessions 384–388 → `archive/2026-12-20-09-sessions-384-388.md`.
 
+## Session 395 — Build: S-113b haptics (v1.35.336)
+- `haptics.js` + a Settings "Vibration" row (touch devices that can vibrate). `haptics.cjs` (stubbed vibrate log): three
+  breaks buzz twice at 40 / 120 ms gaps (8 ms, ≥ 90 ms apart); deposit / upgrade / hit / relit log 15, [30,40,30], 40,
+  [60,50,120]; off survives a reload and logs nothing; desktop hides the row and logs nothing. Fails on the old code.
+- `touch.cjs` caught 568 × 320 Settings one row too tall with the new cell (D-472 fix); screenshot viewed: 6 rows fit,
+  the title beside Volume. Portrait 320 × 568 already scrolls (About row 189 px), unchanged.
+- Observed: "Version history" wraps to two lines in the landscape About cell (old). Not felt here: the patterns are guesses
+  until a phone play-test (Q-083 scoring session).

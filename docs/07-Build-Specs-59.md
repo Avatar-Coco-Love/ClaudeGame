@@ -33,7 +33,7 @@ banks when full and buys every affordable Core Matrix row at the Nexus; 15 game-
   320 × 568 Large. Probe check (`tools/pacerun.mjs`, new): the scratch probe above, seeds 1–6 × both modes, prints the
   longest upgrade gap in the first 15 min; expected ≤ 3 min on every seed (fails on the old code: 6.5–13.9).
 
-## S-113b — the core in your hand: haptics on a phone (no save change; settings only)
+## S-113b — the core in your hand: haptics on a phone (no save change; settings only) — built (D-472)
 - `src/haptics.js` `buzz(kind)`: `navigator.vibrate` when it exists and input is touch and Settings "Vibration" is on
   (default on; a settings key, not the save, so no format change). Kinds and patterns (ms) in `config.js`: cell broken
   8 (at most one per 90 ms), deposit 15, upgrade [30, 40, 30], hit taken 40, Spire relit [60, 50, 120]. Same in both

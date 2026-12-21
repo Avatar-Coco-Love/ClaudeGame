@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.336 — 2026-12-21
+- On a phone the core now buzzes in your hand: a light tick as cells break, a pulse when you bank cargo, a triple pulse for
+  an upgrade, a knock when you take a hit, a long swell when a Spire relights. Settings → Vibration turns it off.
+
 ## v1.35.335 — 2026-12-20
 - On phones the title screen's Settings, Guide and Tutorial buttons, and the tutorial card's Title button, are now full
   finger-size (44 px), like every other button.

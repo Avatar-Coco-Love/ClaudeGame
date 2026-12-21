@@ -43,7 +43,7 @@ import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
-import { setupPrivacy } from './privacy.js';
+import { setupPrivacy } from './privacy.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
@@ -499,14 +499,14 @@ function applySettings() {
   $('set-volume').value = settings.volume;
   $('set-volume-val').textContent = settings.volume;
   $('set-music').value = settings.music; $('set-music-val').textContent = settings.music;
-  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText', 'hudAlways', 'facets']) { // S-83: hudAlways, S-84: facets
+  for (const k of ['muted', 'shake', 'reducedMotion', 'largeText', 'hudAlways', 'facets', 'vibration']) { // S-83: hudAlways, S-84: facets, S-113b
     const b = document.querySelector(`#settings [data-setting="${k}"]`);
     b.setAttribute('aria-checked', settings[k]); b.textContent = settings[k] ? 'On' : 'Off';
   }
 }
 function setSetting(k, v) { settings[k] = v; saveSettings(settings); applySettings(); }
 let settingsOpen = false;
-function openSettings() { settingsOpen = true; back.opened('settings', closeSettings); applySettings(); keys.opened(); $('settings').classList.remove('hidden'); $('settings-close').focus(); }
+function openSettings() { settingsOpen = true; back.opened('settings', closeSettings); applySettings(); haptics.show(); keys.opened(); $('settings').classList.remove('hidden'); $('settings-close').focus(); }
 function closeSettings() { back.closed('settings'); settingsOpen = false; keys.closed(); $('settings').classList.add('hidden'); $('settings-btn').focus(); }
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
@@ -515,6 +515,7 @@ setupLedger(() => store.read(), code => { const s = store.read(); if (s && s.end
 const link = setupWorldLink({ $, settings, setSetting, openCycle: (s, code) => newCycle(s, $('new-cycle'), null, code) }); // S-110a: `?w=` opens a world
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
 setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
+const haptics = setupHaptics({ audio, settings, input, row: $('vibration-row') }); // S-113b (D-472): buzzes ride the Audio cues
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;

@@ -140,3 +140,7 @@ export const ANTI_LOOT = { shard: 80, prism: 20, calx: 24 };
 export const ANTI_LAG = 0.3, ANTI_BEAM_DPS = 8, ANTI_SHOT_DMG = 4;
 // S-107c1 (antiview.js): a bored cell keeps a pale-gold rim for ANTI_MARK_S; open, the shell's two plates part ANTI_PART px.
 export const ANTI_MARK_S = 2, ANTI_PART = 5;
+// S-113b (D-472): phone haptics, ms (a number, or a navigator.vibrate pattern). Same in both modes; Settings "Vibration".
+// A cell broken buzzes at most once per HAPTIC_BREAK_GAP_MS (a Wide beam breaks several cells a frame).
+export const HAPTICS = { break: 8, deposit: 15, upgrade: [30, 40, 30], hurt: 40, relit: [60, 50, 120] };
+export const HAPTIC_BREAK_GAP_MS = 90;
