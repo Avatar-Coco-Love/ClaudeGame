@@ -44,3 +44,11 @@ alternatives). D-468 on.
   toast queued the next death toast ~3.7 s): 13 → 2.6 s (session 378 debt, slice 3).
 - Rejected: a second, normal-text pass of the whole sweep (doubles its time; both sizes found the same five buttons).
 
+## D-472 — S-113b: haptics ride the Audio cues; one more Settings cell on landscape phones
+- `haptics.js` wraps five Audio methods (break, depositDone, upgrade, hurt, spireRelit) on the live instance, so every
+  place that plays the sound buzzes too and the game code stays untouched. "Deposit" is the bank chime (once a trip, and
+  the Spire / Knot / Temper / Bolide pays that reuse it), not each item tick: a 15 ms buzz per item would hum.
+- Patterns in `config-2.js` (`config.js` is at 595 lines). Vibration is its own Settings key, default on, and works muted.
+- The twelfth Settings cell made 568 × 320 scroll (touch.cjs: 1 row below): while the Vibration row shows, the title
+  shares Volume's row (one grid cell) and the sheet's bottom padding is 6 px; 300 / 300 px, no scroll.
+- Rejected: buzz calls inside game.js and each system (12 call sites, easy to miss one); hiding Mute on landscape phones.

@@ -436,6 +436,7 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
   #settings .sheet { width: min(680px, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-content: start; }
   #settings .sheet > header, #settings .sheet > #keys-view, #settings .sheet > :not(.set-row) { grid-column: 1 / -1; }
   #settings header { margin-bottom: 4px; }
+  #settings .sheet:has(> #vibration-row:not(.hidden)) { padding-bottom: 6px; } #settings .sheet:not(.keys-view):has(> #vibration-row:not(.hidden)) > header { grid-column: auto; margin-bottom: 0; } /* S-113b: the twelfth cell; the title shares Volume's row, so 568×320 needs no scroll */
   #settings .set-row { min-height: 44px; } /* S-84: the ninth touch row (Faceted rock) makes 5 grid rows */
 }
 /* D-235 (owner, session 192): the S-75 thumb arc sat in the bottom-right, where the aim thumb works. Touch keeps the

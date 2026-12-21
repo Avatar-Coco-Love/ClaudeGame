@@ -55,7 +55,7 @@ specs (`07`) before its build slices. The Debt list stays in `04-Roadmap-9.md`.
 
 ## M42 — the steady glow (Design 392, D-469, `07-Build-Specs-59.md`) → v1.36
 - Rewarding first (Q-083; no 15-min stretch with nothing to buy): S-113a ✅ refract (D-470) + B-178 ✅ the ▲
-  wall line wins the hint slot · S-113b haptics on touch · S-113c the `pacerun` gate: M42 → v1.36. Play steps first the day Q-067 lands.
+  wall line wins the hint slot · S-113b ✅ haptics on touch (D-472) · S-113c the `pacerun` gate: M42 → v1.36. Play steps first the day Q-067 lands.
 
 ## Parked (not cut; revisit after launch)
 - ~~A new ring or biome~~ cut (Design 392, D-469: a steadier reward serves the five words first).
