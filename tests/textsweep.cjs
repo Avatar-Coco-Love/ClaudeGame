@@ -1,7 +1,7 @@
 // S-106a (M35, D-427): the Large-text sweep. At 320×568, touch, Large text, every overlay a player can reach is opened
 // (one line each in OVERLAYS: a new sheet is one line) and measured: no sideways scroll on the page or in a sheet, no element out past
 // the screen's sides (unless inside a sideways scroller), no text clipped by overflow: hidden (unless it ellipsizes),
-// every button / tappable ≥ 44 px tall (or its row is), and the overlay's close control on screen. KNOWN lists findings
+// every button / tappable ≥ 44 px tall (or its label / switch row is: a tall row of buttons isn't, B-179), and the overlay's close control on screen. KNOWN lists findings
 // still open (each with a B-xxx): it may only shrink. smoke.cjs calls browserChecks.
 const J = JSON.stringify;
 const SETTINGS = 'lumencore.settings.v1', SAVE = 'lumencore.save.v1';
@@ -65,7 +65,7 @@ function measure([root, close]) {
       && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)) out.push(`clipped ${sel(e)} ${e.scrollWidth}×${e.scrollHeight}>${e.clientWidth}×${e.clientHeight}`);
     if (e.matches('button, [role=button], [role=tab], a[href], input, select, summary') && !e.disabled) {
       const row = e.parentElement.getBoundingClientRect();
-      if (r.height < 44 && row.height < 44) out.push(`small ${sel(e)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+      if (r.height < 44 && !(row.height >= 44 && e.parentElement.matches('label, [role=switch]'))) /* B-179: only a label row is the target */ out.push(`small ${sel(e)} ${Math.round(r.width)}×${Math.round(r.height)}`);
     }
   }
   if (close) { const c = document.querySelector(close), r = c && c.getBoundingClientRect();
@@ -93,11 +93,11 @@ async function browserChecks(browser, url, check, errors, shotDir = null) {
   await plant(pg); await pg.tap('#settings-btn'); await pg.waitForTimeout(150);
   const self = await pg.evaluate(([fn, root]) => {
     const R = document.querySelector(root + ' .sheet') || document.querySelector(root), d = document.createElement('div');
-    d.innerHTML = '<div id="sw-wide" style="width:400px;height:4px"></div><p id="sw-clip" style="overflow:hidden;height:10px;width:60px;white-space:nowrap">a long clipped line of text</p><div><button id="sw-small" style="height:20px;min-height:0">x</button></div>';
+    d.innerHTML = '<div id="sw-wide" style="width:400px;height:4px"></div><p id="sw-clip" style="overflow:hidden;height:10px;width:60px;white-space:nowrap">a long clipped line of text</p><div><button id="sw-small" style="height:20px;min-height:0">x</button></div><div style="height:50px"><button id="sw-row" style="height:20px;min-height:0">y</button></div>';
     R.appendChild(d); const m = (0, eval)('(' + fn + ')')([root, null]); d.remove(); return m.out.join(' | ');
   }, [measure.toString(), '#settings']);
-  check('S-106a sweep self-test: a planted wide box, clipped line and 20 px button are each found',
-    /(offside #sw-wide|xscroll)/.test(self) && /clipped #sw-clip/.test(self) && /small #sw-small/.test(self), self);
+  check('S-106a sweep self-test: a planted wide box, clipped line, 20 px button and 20 px button in a 50 px row (B-179) are each found',
+    /(offside #sw-wide|xscroll)/.test(self) && /clipped #sw-clip/.test(self) && /small #sw-small/.test(self) && /small #sw-row/.test(self), self);
   await pg.close();
   const open = found.filter(f => !KNOWN.some(k => f.startsWith(k))), stale = KNOWN.filter(k => !found.some(f => f.startsWith(k)));
   if (shotDir || process.env.SWEEP_V) console.log(found.join('\n'));

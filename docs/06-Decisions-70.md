@@ -35,3 +35,12 @@ alternatives). D-468 on.
   2.0–3.7 with it (3 Drift seeds over 3.0: 3.1, 3.2, 3.7, all past minute 10). Rates 10 / 11 did not fix it (4.4 / 4.0 on
   Drift seed 6: run noise, not the rate), so 12 stays; S-113c settles the bar (pacing, not the bound).
 - Rejected: one combined price ("◆59" alone hides that ▲ is the real cost); refract in the Nexus / Spires (D-469).
+
+## D-471 — Audit 394: a tall row exempts a small tap target only if the row is the target; touch's toast loop in one world
+- `textsweep` used to pass a < 44 px button whose parent row was ≥ 44 px: the title's three `.big.secondary` buttons
+  (39 px, 42 Large) and the finish card's Title button slipped through (B-179). Now only a `label` / `[role=switch]` row
+  counts; its self-test plants a 20 px button in a 50 px row. `.big.secondary` joins the coarse 44 px list.
+- `touch.cjs` toast loop (8 sizes): one world resized with `setViewportSize`, `clearToasts()` between sizes (the old
+  toast queued the next death toast ~3.7 s): 13 → 2.6 s (session 378 debt, slice 3).
+- Rejected: a second, normal-text pass of the whole sweep (doubles its time; both sizes found the same five buttons).
+

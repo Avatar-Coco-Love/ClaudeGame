@@ -27,3 +27,17 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
   row at 320 Large (passes). Screenshot viewed: the dashed "or ◆59" button under each ▲-short row's price.
 - `tools/pacerun.mjs`: refract on 2.0–3.7 min worst gap (12 runs), off 7.9–13.0 (Design 392: 6.5–13.9). Opening (last
   ◆-only row) 2.0–4.6 min with this bot, slower than Design 392's scratch probe (1.1–1.8).
+
+## Audit 394 — refract / first-session / touch sweep, B-179, touch toast loop, 09 archive (v1.35.335, D-471)
+- No subagent tool: sweep in-session (D-232), newest first: S-113a `refractCost` / `buy({ refract })` / the "or ◆n" row
+  (base levels cost ◆ ▲ only, so dropping ▲ to 0 is exact; Overdrive / hidden Drift hull / affordable rows show none);
+  320 × 568 Large Core tab screenshot viewed: both buttons 103 × 44, nothing clipped. No bug in refract.
+- First session on a 320 × 568 phone: title screenshot viewed. B-179: Settings / Guide / Tutorial 39 px tall (42 Large),
+  the finish card's Title too; `textsweep` missed them (row exemption). Fixed + the sweep tightened (D-471); the
+  tightened sweep fails on the old CSS (5 buttons, both text sizes).
+- Debt carried twice (session 378 smoke time): slice 3, touch's toast loop in one world, the file 43 → 32 s (D-471).
+- Open, logged: `pacerun` Drift seeds 1 / 5 / 6 at 3.1–3.7 min (S-113c). Landscape title scrolls (411 > 320 px, old).
+- D-466…D-470 match the code. Workflow review (D-138): the sweep had a blind spot its self-test never planted; rule
+  kept: a sweep's self-test plants each exemption's edge too. 05 at 7.1 KB: archive it past 7.5 (`02`).
+- Archives: `09` sessions 384–388 → `archive/2026-12-20-09-sessions-384-388.md`.
+
