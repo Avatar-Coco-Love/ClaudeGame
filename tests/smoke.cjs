@@ -117,6 +117,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
   await require('./placepick.cjs').nodeChecks(check).catch(e => check('S-95 place picker checks ran', false, e.message));
   await require('./history.cjs').nodeChecks(check).catch(e => check('S-96a history checks ran', false, e.message));
+  await require('./road.cjs').nodeChecks(check).catch(e => check('S-117a road checks ran', false, e.stack));
   await require('./log.cjs').nodeChecks(check).catch(e => check('S-115a Log checks ran', false, e.stack));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   await require('./feedback.cjs').nodeChecks(check).catch(e => check('S-96b feedback checks ran', false, e.message));
@@ -477,6 +478,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('mapzoom', () => require('./mapzoom.cjs').browserChecks(browser, url, check, errors, process.env.MAPZOOM_SHOT).catch(e => check('S-82 map zoom browser checks ran', false, e.message)));
     await T('hudcard', () => require('./hudcard.cjs').browserChecks(browser, url, check, errors, process.env.HUDCARD_SHOT).catch(e => check('S-83 HUD card browser checks ran', false, e.message)));
     await T('history', () => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
+    await T('road', () => require('./road.cjs').browserChecks(browser, url, check, errors, process.env.ROAD_SHOT).catch(e => check('S-117a road browser checks ran', false, e.message)));
     await T('log', () => require('./log.cjs').browserChecks(browser, url, check, errors, process.env.LOG_SHOT).catch(e => check('S-115a Log browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('feedback', () => require('./feedback.cjs').browserChecks(browser, url, check, errors, process.env.FEEDBACK_SHOT).catch(e => check('S-96b Feedback browser checks ran', false, e.message)));

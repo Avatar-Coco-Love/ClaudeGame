@@ -27,3 +27,7 @@ line, or a later addition to an earlier line, goes here.
   (key `lumencore.log.v1`: `{ met, done }`; `tick` per played frame, scans each `LOG_SCAN_S`; `look` in `persist`; `fill` once from an
   old save). Sheet `logui.js`, any `[data-open="log"]` button. The Guide rows named in part 5 (Knot … Antipode) are Log rows
   now. A new site kind needs a `LOG` row. `log.cjs`.
+- **Light roads** (S-117a, D-479): `road.js` `roadGraph(game)` → `{ links, powered }`, derived from `game.beacons` + cells, rebuilt only when
+  the Beacons differ or a watched cell changes (`game.road.watch`, world listeners: a cell change without a listener call is
+  missed). `roadSpeed` in `game.update` (`ROAD_*`, `config-2.js`), `drawRoads`, `drawRoadMarks` (both maps, no legend row).
+  `craft.js` `beaconAt` / `pickUpBeacon`; `BEACON_STOCK` 5. `powered` holds the lit Beacons' cells (S-117b reads it). `road.cjs`.

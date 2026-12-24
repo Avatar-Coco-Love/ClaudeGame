@@ -40,6 +40,7 @@ import { updateRipples, resetRipples } from './ripple.js';
 import { loadTempers, saveTempers } from './temper.js';
 import { loadKnots, saveKnots } from './knot.js';
 import { loadSeams, saveSeams } from './seam.js';
+import { makeRoad, roadSpeed } from './road.js';
 import { loadBolides, saveBolides, updateBolides, towDrag, unlatchBolide } from './bolide.js';
 import { spireHere, markSpiresSeen, spiresSeen, updateSpireFeed, updateFacetAim } from './spire.js';
 import { refractCost } from './prismwall.js'; // S-113a
@@ -78,6 +79,7 @@ export class Game {
     this.scan = emptyScan(); // S-11: the live ping (never saved)
     this.craft = { beacon: 0, relay: 0, sink: 0, ward: 0, decoy: 0, geode: 0, last: 'beacon' }; // S-16, S-22: crafted, not yet placed; `last` = what B / ✦ places
     this.beacons = [];          // S-16: placed, [{ i, x, y, r }] (craft.js); also the Renderer's lightSets[0] (light.js)
+    this.road = makeRoad(this); // S-117a: which Beacons join (road.js); derived, never saved
     this.sinks = [];            // S-51: placed Heat Sinks, [{ i, x, y }] (heatsink.js)
     this.wards = [];            // S-56: placed Wards, [{ i, x, y, t, shot }] (ward.js)
     this.decoys = [];           // S-77a: placed Decoys, [{ i, x, y, hold }] (decoy.js)
@@ -221,7 +223,7 @@ export class Game {
     const p = this.player;
 
     // -- Movement: intent -> target -> realized --
-    const speed = this.stat('thrust') * towDrag(this); // S-92a: towing a bolide drags
+    const speed = roadSpeed(this, this.stat('thrust') * towDrag(this), dt); // S-92a: towing a bolide drags; S-117a: a light road speeds
     p.targetVx = intent.move.x * speed;
     p.targetVy = intent.move.y * speed;
     updateGel(this, dt); // S-87a: the gel's cling scales accel and step only (intent and target untouched)

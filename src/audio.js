@@ -125,7 +125,7 @@ export class Audio {
   spireRelit() { [392, 494, 587].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.07, delay: i * 0.1 })); }
   anomaly() { [523, 659, 784].forEach((f, i) => this.tone(f, 0.16, { type: 'sine', vol: 0.06, slide: 120, delay: i * 0.06 })); } // S-35: a rising take tone
   anomalyEnd() { [784, 659, 523].forEach((f, i) => this.tone(f, 0.14, { type: 'sine', vol: 0.045, slide: -80, delay: 0.35 + i * 0.06 })); } // S-37: the take tone falling, after the deposit chime
-  beacon() { this.tone(660, 0.22, { type: 'sine', vol: 0.07, slide: 220 }); } // S-16: a soft rising placement tone
+  beacon(up = false) { this.tone(up ? 832 : 660, 0.22, { type: 'sine', vol: 0.07, slide: up ? 277 : 220 }); } // S-117a: joined, a third higher. // S-16: a soft rising placement tone
   geode() { [659, 880].forEach((f, i) => this.tone(f, 0.22, { type: 'sine', vol: 0.045, delay: i * 0.11 })); } // S-88b: a Geode grew, a soft two-note rise
   // S-89b: a struck chord cell rings one note (break order), a resolve all of the site's at once, a silence a low damped thud.
   // Every one under the pickup tick's peak (audio.cjs): the resolve's notes sum, so each is quiet.

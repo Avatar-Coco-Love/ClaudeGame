@@ -20,7 +20,7 @@ export const GUIDE_CARDS = [
 // S-95 (D-317): Beacon / Relay cards say where B's choice is made; `line(k)` gets the bound key (touch: ✦).
 const PICK = k => `pick which one ${k} places in the Craft tab.`;
 export const CRAFT_CARDS = [
-  { id: 'beacon', glyph: '✦', name: 'Beacon', line: k => `Light you set down for good; ${PICK(k)}`, key: 'place', unlock: 'beacon' },
+  { id: 'beacon', glyph: '✦', name: 'Beacon', line: k => `A lamp you set down; in a clear line they join into a fast road; ${PICK(k)}`, key: 'place', unlock: 'beacon' },
   { id: 'relay', glyph: '⊕', name: 'Relay', line: k => `Banks cargo where it stands, ≥ ${RELAY_MIN_D} cells from the Nexus; ${PICK(k)}`, key: 'place', unlock: 'relay' },
   { id: 'geode', glyph: '⬢', name: 'Geode', line: 'Craft at the Nexus; set it in a rock alcove and ore grows beside it.', key: 'place', unlock: 'lumen' },
 ];

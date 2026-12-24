@@ -10,8 +10,8 @@ async function nodeChecks(check) {
   const { craftBeacon, placeRefusal, tryPlace } = await import('../src/craft.js');
   const g = new Game({ seed: 77, mode: 'drift', audio }), w = g.world;
   g.bank.prism = 100;
-  const crafted = [0, 1, 2, 3].map(() => craftBeacon(g));
-  check('crafting spends exactly 5▲ a Beacon and stops at 3 carried (S-16)', crafted.join() === 'true,true,true,false' && g.bank.prism === 100 - 3 * BEACON_COST
+  const crafted = [0, 1, 2, 3, 4, 5].map(() => craftBeacon(g));
+  check('crafting spends exactly 5▲ a Beacon and stops at 5 carried (S-16, S-117a)', crafted.join() === 'true,true,true,true,true,false' && g.bank.prism === 100 - 5 * BEACON_COST
     && g.craft.beacon === BEACON_STOCK, JSON.stringify({ crafted, prism: g.bank.prism, stock: g.craft.beacon }));
 
   // A strip of open floor 20 cells east of the Nexus: carve it, then try each refusal on the core's cell.
@@ -25,14 +25,14 @@ async function nodeChecks(check) {
   at(23); const near = place();
   at(24); const gap = place();
   check('place: open floor works; inside the Nexus ring, in rock, 3 cells from a beacon refused; 4 cells ok (S-16)',
-    inRing === 'nexus' && rockCell === 'blocked' && first === 'placed' && near === 'near' && gap === 'placed' && g.beacons.length === 2 && g.craft.beacon === 1,
+    inRing === 'nexus' && rockCell === 'blocked' && first === 'placed' && near === 'near' && gap === 'placed' && g.beacons.length === 2 && g.craft.beacon === 3,
     JSON.stringify({ inRing, rockCell, first, near, gap, placed: g.beacons.length, stock: g.craft.beacon }));
   check('a placed beacon lights 140 px at its cell centre and reveals cells within 5 (S-16)', g.beacons[0].r === BEACON_LIGHT
     && g.beacons[0].x === (cx + 20.5) * CELL && revealed === 81, `revealed ${revealed}`); // a 5-cell disc (world.reveal) = 81 cells
 
   // Save + load, then a format-8 save.
   const h = new Game({ seed: 77, mode: 'surge', audio, save: upgradeSave(JSON.parse(JSON.stringify(g.toSave()))) });
-  check('beacons and carried stock survive save + load (S-16)', h.beacons.map(b => b.i).join() === g.beacons.map(b => b.i).join() && h.craft.beacon === 1
+  check('beacons and carried stock survive save + load (S-16)', h.beacons.map(b => b.i).join() === g.beacons.map(b => b.i).join() && h.craft.beacon === 3
     && h.beacons[1].x === g.beacons[1].x, JSON.stringify({ beacons: h.beacons.length, stock: h.craft.beacon }));
   const old = new Game({ seed: 77, mode: 'drift', audio, size: 160 }).toSave();
   old.v = 8; delete old.craft; delete old.beacons;
@@ -77,7 +77,7 @@ async function browserChecks(browser, url, check, errors, plantSaveAndReload) {
   await pg.click('#upgrade-list .buy'); await pg.click('#upgrade-list .buy'); await pg.waitForTimeout(50);
   const tab = await pg.evaluate(() => ({ title: document.getElementById('matrix-title').textContent, val: document.querySelector('#upgrade-list .u-val').textContent,
     disabled: document.querySelector('#upgrade-list .buy').disabled, prism: window.__lumen.game.bank.prism }));
-  check('Craft tab: two Beacons for 10▲, then the button locks at 2▲ (S-16)', tab.title === 'Craft' && /Carried 2\/3/.test(tab.val) && tab.disabled && tab.prism === 2, JSON.stringify(tab));
+  check('Craft tab: two Beacons for 10▲, then the button locks at 2▲ (S-16)', tab.title === 'Craft' && /Carried 2\/5/.test(tab.val) && tab.disabled && tab.prism === 2, JSON.stringify(tab));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   await pg.keyboard.press('b'); await pg.waitForTimeout(100);
   const inRing = await pg.evaluate(() => ({ r: window.__lumen.game.placeResult, toast: document.getElementById('toast').textContent, btn: document.getElementById('beacon-btn').textContent }));
@@ -138,9 +138,9 @@ async function browserChecks(browser, url, check, errors, plantSaveAndReload) {
       return { w: Math.round(bb.width), h: Math.round(bb.height), right: Math.round(bb.right), overlaps: [...onBank, ...others], inView: bb.right <= innerWidth && bb.bottom <= innerHeight };
     });
     await ph.tap('#beacon-btn'); await ph.waitForTimeout(150);
-    const t = await ph.evaluate(() => ({ r: window.__lumen.game.placeResult, n: window.__lumen.game.beacons.length, hidden: document.getElementById('beacon-btn').classList.contains('hidden') }));
-    check(`phone ${w}×${h}: Craft tab fits (≥ 44 px); ✦ is ≥ 44 px, clear of the HUD; a tap places and hides it (S-16)`,
-      fit.length === 0 && lay.h >= 44 && lay.w >= 44 && lay.inView && lay.overlaps.length === 0 && t.r === 'placed' && t.n === 1 && t.hidden,
+    const t = await ph.evaluate(() => ({ r: window.__lumen.game.placeResult, n: window.__lumen.game.beacons.length, lift: document.getElementById('beacon-count').textContent }));
+    check(`phone ${w}×${h}: Craft tab fits (≥ 44 px); ✦ is ≥ 44 px, clear of the HUD; a tap places, then it is the pick-up ✦↑ (S-16, S-117a)`,
+      fit.length === 0 && lay.h >= 44 && lay.w >= 44 && lay.inView && lay.overlaps.length === 0 && t.r === 'placed' && t.n === 1 && t.lift === '↑',
       JSON.stringify({ fit, lay, t }));
     await ctx.close();
   }

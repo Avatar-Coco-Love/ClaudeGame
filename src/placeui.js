@@ -1,7 +1,7 @@
 // S-16, S-22: what the HUD, the hints and the toasts say about placeables (moved out of main.js at S-114b, D-476), plus the
 // Geode's "it works by itself" line (players thought a placed Geode was broken and kept picking it up).
-import { BEACON_MAX, RELAY_MAX, RELAY_STOCK, HEATSINK_MAX, HEATSINK_STOCK, WARD_MAX, WARD_STOCK, DECOY_MAX, DECOY_STOCK, GEODE_MAX, GEODE_STOCK, RESOURCE, MATERIAL } from './config.js';
-import { relayAt, PLACE_GLYPH } from './craft.js';
+import { BEACON_MAX, BEACON_STOCK, RELAY_MAX, RELAY_STOCK, HEATSINK_MAX, HEATSINK_STOCK, WARD_MAX, WARD_STOCK, DECOY_MAX, DECOY_STOCK, GEODE_MAX, GEODE_STOCK, RESOURCE, MATERIAL } from './config.js';
+import { beaconAt, relayAt, PLACE_GLYPH } from './craft.js';
 import { sinkAt } from './heatsink.js';
 import { wardAt } from './ward.js';
 import { decoyAt } from './decoy.js';
@@ -9,7 +9,7 @@ import { geodeAt, geodeWork, GEODE_TOAST } from './geode.js';
 
 export const PLACE_NAME = { beacon: 'Beacon', relay: 'Relay', sink: 'Heat Sink', ward: 'Ward', decoy: 'Decoy', geode: 'Geode' };
 export const PLACE_MAX = { beacon: BEACON_MAX, relay: RELAY_MAX, sink: HEATSINK_MAX, ward: WARD_MAX, decoy: DECOY_MAX, geode: GEODE_MAX };
-const STOCK = { relay: RELAY_STOCK, sink: HEATSINK_STOCK, ward: WARD_STOCK, decoy: DECOY_STOCK, geode: GEODE_STOCK };
+const STOCK = { beacon: BEACON_STOCK, relay: RELAY_STOCK, sink: HEATSINK_STOCK, ward: WARD_STOCK, decoy: DECOY_STOCK, geode: GEODE_STOCK };
 
 /** Placement outcomes, short so they read mid-run (D-060). */
 export function placeToast(kind = 'beacon', why, g = null) {
@@ -23,11 +23,12 @@ export function placeToast(kind = 'beacon', why, g = null) {
 }
 
 /** S-34, S-51: the kind B / ✦ would pick up here, or null (tryPlace's order). */
-export const liftKind = g => relayAt(g) ? 'relay' : sinkAt(g) ? 'sink' : wardAt(g) ? 'ward' : decoyAt(g) ? 'decoy' : geodeAt(g) ? 'geode' : null;
+export const liftKind = g => beaconAt(g) ? 'beacon' : relayAt(g) ? 'relay' : sinkAt(g) ? 'sink' : wardAt(g) ? 'ward' : decoyAt(g) ? 'decoy' : geodeAt(g) ? 'geode' : null;
 
 /** The hint while the core is on something B / ✦ picks up ('' when there is no room for it, or on a Relay with cargo). */
 export function liftHint(g, touch, keys) {
   const kind = liftKind(g);
+  if (kind === 'beacon' && Math.hypot(g.player.realizedVx, g.player.realizedVy) > 40) return ''; // S-117a: not at every post of a road flown past
   if (kind === 'geode') { // S-114b: first what it is doing; the pick-up comes second, and only with room for it
     const w = geodeWork(g, geodeAt(g)), o = RESOURCE[MATERIAL[geodeAt(g).kind].yield.kind].glyph;
     const says = w.state === 'grow' ? `Geode: next ${o} in ${Math.ceil(w.left)} s, by itself` : w.state === 'full' ? `Geode: full. Mine the ${o} round it and it grows more` : 'Geode: no plain rock beside it to grow in';

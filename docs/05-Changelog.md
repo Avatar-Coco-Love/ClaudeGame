@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.342 — 2026-12-24
+**Light roads.** Beacons now do more than glow.
+- Set Beacons up to 9 cells apart with nothing but open floor between them and a line of light joins them. Bring that line to
+  the Nexus ring and it lights up: **you fly 40 % faster along it**, in Drift and in Surge.
+- A rock left in the way breaks the line; mine it and the road joins at once. A chain that doesn't reach the Nexus yet is dim.
+- Roads show on the map. Beacons you have already placed in a row join by themselves.
+- You can carry 5 Beacons (was 3), and Place on a Beacon picks it up again.
+
 ## v1.35.341 — 2026-12-24
 **The Log.** A new page that keeps track of what you have met and done.
 - 17 rows: every site, event and boss. A kind you haven't met is a "?" with the ring it lives in; once you meet it, the row
