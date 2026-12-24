@@ -521,6 +521,3 @@ body.touch #beacon-count { position: absolute; top: -7px; right: -7px; margin: 0
 #place-ring button i { position: absolute; top: -2px; right: -2px; min-width: 20px; border-radius: 10px; font-style: normal; font-size: 12px; line-height: 20px; background: rgb(20, 44, 56); border: 1px solid #bff8ff; }
 #place-ring button.off { border-style: dashed; color: var(--dim); }
 #place-ring button.on { background: #bff8ff; color: #04121c; border-style: solid; } #place-ring button.on i { color: #bff8ff; }
-#beam-label { position: absolute; left: 0; top: 0; max-width: calc(100vw - 16px); padding: 3px 8px; border-radius: 8px; background: rgba(3,4,12,.78); pointer-events: none; text-align: center; line-height: 1.25; }
-#beam-label b { display: block; font-size: calc(13px * var(--ts)); font-weight: 600; } #beam-label small { display: block; font-size: calc(12px * var(--ts)); color: var(--dim); }
-#beam-label small:empty { display: none; }

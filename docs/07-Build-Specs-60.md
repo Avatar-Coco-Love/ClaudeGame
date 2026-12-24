@@ -40,7 +40,7 @@ and 6 stuck early and are left out):
   hostile is within 8 cells, during a Wake or a boss, and before the first upgrade (the opening stays the tutorial's).
 - First done: "Chord learned · 4 of 17" and the feat note. Later meetings stay silent. Existing first-time toasts (Burrower,
   Mote, Tracer) and the Anomaly hint are untouched (no second toast for those).
-- It names the site; S-114b's label names the cell under the beam. The toast never repeats the label's words.
+- A kind that gets this toast drops its `BEAM_NOTE` row (set it null, D-483): Chord, Seam, Vault wall, boss plate. Never two voices.
 - Checks: planted Chord + Knot met in the same second → two toasts ≥ 12 s apart; a second Chord: none; a Glitch at 5 cells delays it;
   a New World: none. `audio.cjs`: the cue at or below a pickup's RMS.
 

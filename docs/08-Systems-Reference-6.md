@@ -21,8 +21,8 @@ line, or a later addition to an earlier line, goes here.
   layer, the world held; its pick is `intent.place = kind` → `tryPlace(game, kind)` (never a pick-up). With one kind B acts on
   the way down, else a tap acts on the way up. `settings.placeTaught` ends its hint. Words: `placeui.js` (`placeToast`, `liftHint`).
 - **Geode at work** (S-114b): `geode.js` `geodeWork` (grow / full / stuck, the next cell) feeds the dial, thread and hint.
-- **Beam label** (S-114b): `beamlabel.js`, `#beam-label`: `BEAM_LABEL` per cell type (a new `T` needs a row), the use said
-  `LABEL_FULL` times a session, plain rock only those times. Foes aren't named. `placemenu.cjs` checks all three.
+- **Beam note** (D-483, was S-114b's label): `beamnote.js`: `BEAM_NOTE` per cell type (a new `T` needs a row; null = none), said once
+  ever (`settings.told`) for `BEAM_NOTE_S` in `#hint`. Dense crack = `terrain.js` `hatchPart`. `beamnote.cjs`: no words near the beam.
 - **The Log** (S-115a, D-478): `log.js` `LOG` (17 rows: glyph, rule ≤ 90 characters (D-480), ring, `met`, `count` or `on` event), `scanLog`, `LogBook`
   (key `lumencore.log.v1`: `{ met, done }`; `tick` per played frame, scans each `LOG_SCAN_S`; `look` in `persist`; `fill` once from an
   old save). Sheet `logui.js`, any `[data-open="log"]` button. The Guide rows named in part 5 (Knot … Antipode) are Log rows

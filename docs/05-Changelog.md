@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.344 — 2026-12-24
+**Nothing written where you mine.** The label that sat over the cell under your beam ("Rock", "Dense rock" and the rest) is gone.
+- **Dense rock shows itself:** it is the grey hatched stone, and as your beam works on it the hatch lights up line by line until it
+  breaks. Plain rock cracks from its middle, as before.
+- What a new kind of rock or crystal is for is said **once**, for 5 seconds, in the hint line at the bottom of the screen, then never again.
+- On a phone, a quick tap on ✦ right after sliding on its ring now always places the item.
+
 ## v1.35.343 — 2026-12-24
 **A shorter Log.** Twelve of its rules are cut to two lines on a phone, so the page is quicker to read. Nothing a rule tells you is gone.
 

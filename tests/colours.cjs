@@ -53,7 +53,7 @@ function groups() {
     grain: /if \(k > 0 && up\(k - 1\)\) ctx\.lineTo\(x, y\); else ctx\.moveTo\(x, y\);/.test(seamv), // S-102a: a seam's grain line through its cells
     plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
     // S-106b1 (D-430): a dense cell's diagonal hatch (S-114b, D-476), painted in paintChunk after the facets, every ring
-    dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?g\.moveTo\(px \+ a, py \+ s - a\); g\.lineTo\(px \+ b, py \+ s - b\);[\s\S]*?g\.stroke\(\);/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
+    dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?hatchLine\(g, list\[k\], list\[k \+ 1\], s\);[\s\S]*?g\.stroke\(\);/.test(terr) && /function hatchLine[^}]*g\.moveTo\(px \+ a, py \+ s - a\); g\.lineTo\(px \+ b, py \+ s - b\);\n\}/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
     // S-106b2 (D-432): a minimap / big-map ore ping is its ore's glyph (oreping.js), drawn by hud.js for every non-cache,
     // non-Anomaly mark and by the legend's Ping row; one proof per ore shape
     ...(() => {

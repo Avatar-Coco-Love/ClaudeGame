@@ -1,6 +1,6 @@
-// S-114b (D-476, players' feedback): the place ring, the Geode at work, the beam's label. smoke.cjs calls nodeChecks +
+// S-114b (D-476, players' feedback): the place ring, the Geode at work (the beam's note: beamnote.cjs). smoke.cjs calls nodeChecks +
 // browserChecks. Node: a chosen kind is placed, never the last crafted one, and never a pick-up; geodeWork counts to the cell
-// that is really turned; every cell type has a label and the label's timing holds. Browser: B tapped places the next kind on
+// that is really turned. Browser: B tapped places the next kind on
 // the way up, B held opens the ring with the world held, a point + let go places that kind, letting go alone or Esc places
 // nothing, one kind carried still places at once; touch: hold ✦, lift, tap, and hold, slide, lift. The hint names the hold
 // until it was used. Fails on v1.35.338 (no ring). Usage: node tests/placemenu.cjs (SHOTS=dir for screenshots)
@@ -8,8 +8,7 @@ const { newWorld } = require('./pinworld.cjs');
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js'), { tryPlace } = await import('../src/craft.js'), { T, CELL } = await import('../src/config.js');
-  const { geodeWork, updateGeodes, makeGeode } = await import('../src/geode.js'), { BEAM_LABEL, labelState } = await import('../src/beamlabel.js');
-  const { LABEL_IN_S, LABEL_OUT_S, LABEL_FULL } = await import('../src/config-2.js');
+  const { geodeWork, updateGeodes, makeGeode } = await import('../src/geode.js');
   const quiet = new Proxy({}, { get: () => () => {} });
   const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 256 }), w = g.world, p = g.player;
   // a 5×5 pocket 30 cells west of the Nexus, rock round it
@@ -35,15 +34,6 @@ async function nodeChecks(check) {
   const lone = makeGeode(w, cy * w.w + cx); // in the middle of the open pocket: nothing beside it
   check('S-114b geodeWork: progress climbs to 1 and names the very cell that turns, 3 growths in a row; with no rock beside it, "stuck"',
     right === 3 && geodeWork(g, lone).state === 'stuck', JSON.stringify({ right, seen }));
-  const types = Object.values(T).filter(t => t !== T.EMPTY), bad = types.filter(t => !BEAM_LABEL[t] || !BEAM_LABEL[t][0] || !BEAM_LABEL[t][1] || BEAM_LABEL[t].join('').length > 48);
-  check('S-114b every cell type the beam can meet has a name and a use, ≤ 48 characters', !bad.length, JSON.stringify(bad));
-  const L = labelState(), cell = type => ({ x: 1, y: 1, type }), hold = (c, t) => { let r = null; for (let k = 0; k < Math.round(t * 60); k++) r = L.step(1 / 60, c); return r && { ...r }; };
-  const early = hold(cell(T.DENSE), LABEL_IN_S / 2), first = hold(cell(T.DENSE), LABEL_IN_S), stay = hold(null, LABEL_OUT_S / 2), gone = hold(null, LABEL_OUT_S);
-  for (let k = 1; k < LABEL_FULL; k++) { hold(cell(T.DENSE), 0.3); hold(null, 1); }
-  const later = hold(cell(T.DENSE), 0.3); hold(null, 1);
-  let rock = 0; for (let k = 0; k < LABEL_FULL + 3; k++) { if (hold(cell(T.ROCK), 0.3)) rock++; hold(null, 1); }
-  check('S-114b label: on after a moment, stays a little, its use said the first times then the name alone; plain rock only those first times',
-    !early && first && first.use && stay && !gone && later && later.name === 'Dense rock' && later.use === '' && rock === LABEL_FULL, JSON.stringify({ early, first, stay, gone, later, rock }));
 }
 
 const setup = pg => pg.evaluate(() => { // a clear floor 30 cells west of the Nexus, everything hostile off
@@ -91,15 +81,6 @@ async function browserChecks(browser, url, check, errors, shots) {
   await pg.evaluate(() => { const g = window.__lumen.game; g.craft.beacon = 1; g.player.x -= 6 * 32; g.geodes[0].t = 25; g.relays.length = 0; }); await pg.waitForTimeout(80);
   await pg.keyboard.down('b'); await pg.waitForTimeout(100); const one = await state(pg); await pg.keyboard.up('b');
   check('S-114b one kind carried: B places on the way down, no ring', one.beacons === 1 && !one.open, JSON.stringify(one));
-  // The label: beam the dense wall to the east.
-  const box = await pg.evaluate(() => { const g = window.__lumen.game; g.player.y -= 64; g.player.x += 5 * 32; return true; });
-  await pg.mouse.move(1200, 400); await pg.mouse.down(); await pg.waitForTimeout(450);
-  const l = await pg.evaluate(() => { const e = document.getElementById('beam-label'), r = e.getBoundingClientRect(), g = window.__lumen.game, t = g.beam.target, p = t && window.__lumen.renderer.worldToScreen((t.x + 0.5) * 32, (t.y + 0.5) * 32);
-    return { hidden: e.classList.contains('hidden'), text: e.innerText, dx: p && Math.abs(r.left + r.width / 2 - p.x), dy: p && p.y - r.bottom }; });
-  if (shots) await pg.screenshot({ path: shots + '/label.png' });
-  await pg.mouse.up(); await pg.waitForTimeout(1100);
-  check('S-114b the beam on dense rock names it over the cell, with its use; it goes once the beam is off',
-    box && !l.hidden && /Dense rock\s+just harder/.test(l.text) && l.dx < 6 && l.dy > 0 && l.dy < 60 && await pg.evaluate(() => document.getElementById('beam-label').classList.contains('hidden')), JSON.stringify(l));
   await pg.evaluate(() => localStorage.clear()); await pg.close();
 
   const { userAgent } = devices['Pixel 7'];

@@ -25,3 +25,13 @@ Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supe
 - **The home gate is a new `homerun`** at the mid build: `haulrun` can't measure it. The prototype reads 1.21 Drift, 1.27 Surge at level 5, inside 1.3.
 - **Old works are smaller in the Veil** (18 cells) and may lie along any axis, or they don't fit beside the other sites.
 - **The first meeting is silent for kinds that already speak** (Anomaly, Rift, Weather, Spire, Triad, Antipode).
+
+## D-483 — No words where the player mines (owner's feedback; supersedes D-476's label)
+- **Rule for every UI piece: no persistent text at the point of action** (the core, the beam, the cell it hits). The thing shows it by
+  shape, colour or motion; words go to the screen's edge, once. Brief event toasts stay where D-235 put them. `beamnote.cjs` checks it.
+- **Dense rock:** D-476's grey hatch stays; the beam now lights that hatch line by line as the cell gives, so slow reads as progress.
+- **Each kind's use is one note, once ever per player, 5 s, in the hint slot.** Urgent hints go first; a note that got no turn comes back
+  later. Plain rock has none; Knot, Temper and a Spire facet keep their own hints. The tutorial shows none.
+- Rejected: a fainter, smaller or shifted label (still in the way); a fixed readout at the edge (always changing, says what the block shows);
+  new sparks or sounds for dense (the hatch is enough); no words at all (what ● or ⬟ is for can't be seen).
+- **CLAUDE.md:** a message that says go is the OK; subagents and lean context are a given (owner).

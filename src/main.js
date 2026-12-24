@@ -14,7 +14,7 @@ import { sinksOn, canCraftSink, craftSink } from './heatsink.js';
 import { canCraftWard, craftWard } from './ward.js';
 import { PLACE_NAME, PLACE_MAX, placeToast, liftKind, liftHint } from './placeui.js';
 import { setupPlaceMenu, carried } from './placemenu.js';
-import { setupBeamLabel } from './beamlabel.js';
+import { setupBeamNote } from './beamnote.js';
 import { canCraftGeode, craftGeode } from './geode.js';
 import { WEAVE_REFUSAL } from './weave.js';
 import { chartOn } from './chart.js';
@@ -174,6 +174,7 @@ function hint() {
   if (g.inNexus()) return touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
+  if (beamNote.line()) return beamNote.line(); // D-483: a kind of cell met for the first time
   if (prismWallHint(g)) return prismHint(g.mode); // S-110c (B-173): ▲ is all that stops an upgrade; S-113a (B-178): above knot / temper / heat / anomaly
   if (knotHint(g)) return "Knot: carve a ring round it; don't hit it"; // S-99b1: the first hit on a seen knot, KNOT_HINT_S
   if (temperHint(g)) return 'Temper: keep beaming until heat passes the tick'; // S-94b2 (D-318): before the cool-down hint
@@ -193,7 +194,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), goalHint(g) && coreCells(g), spireNeed(g), spireTip(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), beamNote.line(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), goalHint(g) && coreCells(g), spireNeed(g), spireTip(g)].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -441,7 +442,7 @@ $('mode-btn').addEventListener('click', () => input.pressed.add('beamMode'));
 let placeWant = null; // S-114b: the kind picked in the place ring; the next played frame places it
 const placeMenu = setupPlaceMenu({ $, back, input, settings, saveSettings, game: () => game, choose: k => { placeWant = k; },
   live: () => !paused && !panelOpen && !endingOpen && !game.endSeq && back.top() === 'play' });
-const beamLabel = setupBeamLabel($('beam-label'), renderer); // S-114b: the name of what the beam hits
+const beamNote = setupBeamNote($('hint'), settings, saveSettings); // D-483: what a cell is for, once, in the hint slot
 $('echo-btn').addEventListener('click', () => input.pressed.add('echoOrder')); // S-43
 $('call-btn').addEventListener('click', () => input.pressed.add('call')); // S-63
 input.mapEl = $('minimap'); // D-252: the input layer tells a tap on the minimap (opens the map) from a swipe (aims)
@@ -563,7 +564,7 @@ function frame(now) {
       audio.beam(false); game.beam.charge = 0; // S-14: pausing drops a Pulse charge unfired
     }
     renderer.draw(dt, input);
-    beamLabel.update(game, dt, !paused && !panelOpen && !endingOpen && !game.endSeq && !mapView.open && !pause.open && !placeMenu.open && !tutCard.open); // S-114b
+    beamNote.update(game, dt, !game.tutorial && !paused && !panelOpen && !endingOpen && !game.endSeq && !mapView.open && !pause.open && !placeMenu.open && !tutCard.open); // D-483
     mapView.draw(); // D-191
     // S-41 (D-109): the real (unclamped) gap between played frames, which includes the browser's canvas raster
     if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && !placeMenu.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
