@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.35.346';
+export const VERSION = '1.35.347';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -227,9 +227,10 @@ export const OVERDRIVE_COST = [{ shard: 120, tide: 5, calx: 5 }, { shard: 200, t
 export const matrixCost = (u, level) => level < u.max ? upgradeCost(level) : OVERDRIVE_COST[level - u.max];
 
 // Nexus Development (S-1, D-009): upgrades to the base itself, paid in Prisms only. cost(level) is the NEXT level's price.
-// Radiance only widens the Nexus light + explored disc; deposit and Glitch-repel radii stay fixed (D-002: no Surge-only safety buff).
+// Radiance widens the Nexus light + explored disc, and from level 1 ore broken inside that light banks itself (S-116a, D-486, home.js);
+// the deposit, heal and Glitch-repel radii stay fixed (D-002: no Surge-only safety buff).
 export const NEXUS_UPGRADES = [
-  { id: 'radiance', name: 'Radiance', desc: 'Light and map more caves round the Nexus, so you can see the ore there', max: 5,
+  { id: 'radiance', name: 'Radiance', desc: 'More light round the Nexus, and ore you break in it banks itself', max: 5,
     value: l => 320 + 96 * l, fmt: inCells,
     cost: l => ({ shard: 0, prism: [6, 12, 20, 30, 45][l] }) },
   // S-52 (D-143, supersedes D-009's "Prisms only" for this row): minimap knowledge only; a world with a Kiln only (chart.js).

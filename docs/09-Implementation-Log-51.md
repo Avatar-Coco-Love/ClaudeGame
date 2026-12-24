@@ -53,3 +53,12 @@ Continues `09-Implementation-Log-50.md` (part 50 at 7.7 KB after session 400). N
 - Cost: 58 links + 3 preview lines 0.04 ms a frame. Nothing is worked out while the core stands still.
 - The cost check first passed with no preview on show (20 laid = none left to place); it now uses 19 and asserts 3 lines are shown.
 - Screenshots viewed: 1280 × 800 and 390 × 844, one rock on the line and one beside it: only the first is outlined, readable at a glance.
+
+## Session 406 — Build: S-116a the Nexus's light banks its ore (v1.35.347, D-486)
+- New `home.js` (`banksHome`, `yieldOne`, `drawHomeRing`); all four yield rolls and a Wake's lane go through `yieldOne`. No save change.
+- `homerun` (12 seeds × 12 min, mid build), level 1 / 3 / 5 ÷ 0: Drift 1.04 / 1.11 / 1.20, Surge 1.04 / 1.09 / 1.19. Start build 1.02 / 1.13 / 1.28 and
+  1.04 / 1.14 / 1.26. Close to Design 402's prototype. The gate takes about 40 s once, then the cache.
+- `homelight.cjs`: 9 of its checks fail on the old `game.js`. The old streak was drawn from the core, not from where it was made; home ore's
+  has `fixed` and leaves the broken cell.
+- The Nexus stands on a cell corner, so "13 cells" is the 13th cell out (centre 12.5), level 5 the 25th.
+- Screenshots viewed: 1280 × 800 and 390 × 844, the ring reads against rock and dark floor, clear of the dashed deposit ring.
