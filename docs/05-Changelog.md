@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.338 — 2026-12-24
+- Nothing new on screen: a planning update. Next from players' feedback: a Log of everything you have met and done, Beacons
+  that join into fast roads of light, a Nexus whose light banks the ore you break in it, and old broken roads to repair.
+
 ## v1.35.337 — 2026-12-24
 Straight from players' feedback:
 - **The map is easy to find yourself on.** You are a gold arrow marked "You", pointing where you point, on the minimap too.

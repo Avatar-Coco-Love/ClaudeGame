@@ -61,3 +61,12 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
 - Not heard here: the title bed is the Hearth's own, the tick is quieter than a pickup (`audio.cjs`); the owner judges by ear.
 - Owner rule recorded: plan first, wait for an OK, all work by subagents (D-474, `CLAUDE.md`).
 - 05: v1.31.312–v1.33.324 → `archive/changelog-v1.31.312-v1.33.324.md`.
+
+## Session 397 — Design: the players' big four specced (v1.35.338, D-475)
+- Play-test: screenshots of the Nexus tab, the Craft tab and a dug road with 3 Beacons (viewed: three lamps, nothing joins them),
+  no page errors; a scratch probe (surgebot's mine route + shopping, every system on, 25 min): numbers in `07-Build-Specs-60.md`.
+  Seeds 2 and 6 got stuck before 13 min in both modes and were left out of the counts; the bot doesn't try to solve sites, so
+  "few solved" is not evidence, "not named on sight" is (read in main.js's hint line and toasts: only the Anomaly is).
+- Geometry over 24 seeds: ore in the Nexus light per Radiance level; free headings for the old works' halls.
+- Noticed: a placed Beacon can't be picked up (Relays, Sinks, Wards, Decoys, Geodes can); S-117a fixes it.
+- `02`'s one-line history of Builds 386–396 moved word for word to `archive/2026-12-20-02-health-history.md`.
