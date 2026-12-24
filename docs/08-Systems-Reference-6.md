@@ -17,3 +17,9 @@ line, or a later addition to an earlier line, goes here.
 - **You on the map** (S-114a): `hud.js` `drawYou`, over every mark. The map view is up to `MAP_MAX_PX` (1200); past
   `MAP_BASE_PX` (560) its marks scale with it; landscape keeps `MAP_SIDE_PX` each side for the legend. Keys: M map, N mute;
   `keys.js` `mapOnM` swaps an old saved pair once (`settings.keysV` 2, not the world save).
+- **Place ring** (S-114b, D-476): `placemenu.js`, `#place-menu`: B / ✦ held `PLACE_HOLD_S` with 2+ choices; one `back.js`
+  layer, the world held; its pick is `intent.place = kind` → `tryPlace(game, kind)` (never a pick-up). With one kind B acts on
+  the way down, else a tap acts on the way up. `settings.placeTaught` ends its hint. Words: `placeui.js` (`placeToast`, `liftHint`).
+- **Geode at work** (S-114b): `geode.js` `geodeWork` (grow / full / stuck, the next cell) feeds the dial, thread and hint.
+- **Beam label** (S-114b): `beamlabel.js`, `#beam-label`: `BEAM_LABEL` per cell type (a new `T` needs a row), the use said
+  `LABEL_FULL` times a session, plain rock only those times. Foes aren't named. `placemenu.cjs` checks all three.

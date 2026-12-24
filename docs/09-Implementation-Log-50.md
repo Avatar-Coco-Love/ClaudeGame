@@ -70,3 +70,11 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
 - Geometry over 24 seeds: ore in the Nexus light per Radiance level; free headings for the old works' halls.
 - Noticed: a placed Beacon can't be picked up (Relays, Sinks, Wards, Decoys, Geodes can); S-117a fixes it.
 - `02`'s one-line history of Builds 386–396 moved word for word to `archive/2026-12-20-02-health-history.md`.
+
+## Session 398 — Build: S-114b place ring, Geode at work, dense as stone, beam label (v1.35.339, D-476)
+- New `placemenu.js`, `placeui.js` (words moved out of `main.js`, 598 → 590 lines), `beamlabel.js`; `placemenu.cjs`.
+- Dense against rock, colour alone, Hearth edges under protanopia: was ΔE 2, now ≥ 25. The hatch still carries the fills.
+- `densemark.cjs` and `colours.cjs` now read the hatch in place of the corner ticks (same strength: every dense cell, no other).
+- Screenshots viewed: Hearth dense, ring at 1280 × 800, 320 × 568 and 568 × 320 Large, label + Geode dial. Nothing clipped.
+- Found on the way: a Geode put down with no plain rock beside it never said so; the toast and the hint now do.
+- Observed: a Geode inside a Relay's ring can't be picked up until the Relay is (pick-up order, old); left as is.

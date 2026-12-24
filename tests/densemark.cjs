@@ -1,8 +1,10 @@
-// S-106b1 dense rock reads by shape (D-430, terrain.js paintDenseMarks). smoke.cjs calls nodeChecks + browserChecks.
-// Node: in every ring, with facets on and off, a painted chunk strokes the two corner ticks on each dense cell (and on no
-// other cell) in that ring's dense edge colour. Browser: idle frames repaint no cached chunk (the mark is in the chunk
-// cache, no per-frame cost); DENSEMARK_SHOT=path writes a Hearth screenshot, and path-prot.png the same under protanopia.
-// Fails on v1.28.293 (no ticks); the B-168 check fails on v1.28.294 (square caps). Usage: node tests/densemark.cjs [--browser]
+// S-106b1 dense rock reads by shape (D-430), S-114b as a hatched mass (D-476, terrain.js paintDenseMarks). smoke.cjs calls
+// nodeChecks + browserChecks. Node: in every ring, with facets on and off, a painted chunk strokes the diagonal hatch on each
+// dense cell (and on no other cell) in that ring's dense edge colour, every line on x + y = gap / 2 (mod gap) so it runs on
+// into the next cell; and dense is greyer than its ring's old gem hues (Hearth / Veil / Deep: chroma under Prism's by half).
+// Browser: idle frames repaint no cached chunk (the mark is in the chunk cache, no per-frame cost); DENSEMARK_SHOT=path writes
+// a Hearth screenshot, and path-prot.png the same under protanopia. The hatch checks fail on v1.35.338 (corner ticks, violet
+// and pink). Usage: node tests/densemark.cjs [--browser]
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
   const { paintChunk } = await import('../src/terrain.js');
@@ -12,8 +14,8 @@ async function nodeChecks(check) {
   const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 256 }), w = g.world;
   // A recording 2D context: each stroke keeps its style, alpha, cap and the moveTo points since beginPath.
   const strokes = [], ctx = new Proxy({ moves: [] }, {
-    get: (o, k) => k === 'beginPath' ? () => { o.moves = []; } : k === 'moveTo' ? (x, y) => { o.moves.push(`${x},${y}`); }
-      : k === 'stroke' ? () => { strokes.push({ style: o.strokeStyle, alpha: o.globalAlpha, cap: o.lineCap, moves: o.moves }); }
+    get: (o, k) => k === 'beginPath' ? () => { o.moves = []; } : k === 'moveTo' ? (x, y) => { o.at = [x, y]; } : k === 'lineTo' ? (x, y) => { o.moves.push([...o.at, x, y]); o.at = [x, y]; }
+      : k === 'stroke' ? () => { strokes.push({ style: o.strokeStyle, alpha: o.globalAlpha, width: o.lineWidth, cap: o.lineCap, moves: o.moves }); }
       : k in o ? o[k] : () => {},
     set: (o, k, v) => { o[k] = v; return true; },
   });
@@ -32,19 +34,26 @@ async function nodeChecks(check) {
     const [cx, cy] = best, want = new Map();
     for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
       const gx = cx * CHUNK + x, gy = cy * CHUNK + y;
-      if (w.get(gx, gy) === T.DENSE) want.set(`${x * CELL + DENSE_MARK.inset},${y * CELL + DENSE_MARK.inset + DENSE_MARK.arm}`, w.look(gx, gy, T.DENSE).edge);
+      if (w.get(gx, gy) === T.DENSE) want.set(`${x},${y}`, w.look(gx, gy, T.DENSE).edge);
     }
     for (const facets of [true, false]) {
       strokes.length = 0;
       paintChunk(w, cv, cx, cy, 1, facets);
       const got = new Map();
-      for (const s of strokes) if (s.alpha === DENSE_MARK.alpha && s.cap === 'square') for (let i = 0; i < s.moves.length; i += 2) got.set(s.moves[i], s.style);
-      const same = got.size === want.size && [...want].every(([k, e]) => got.get(k) === e);
+      let joined = true; const lines = new Map();
+      for (const s of strokes) if (s.alpha === DENSE_MARK.alpha && s.width === DENSE_MARK.width) for (const [ax, ay, bx, by] of s.moves) {
+        const c = `${Math.floor((ax + bx) / 2 / CELL)},${Math.floor((ay + by) / 2 / CELL)}`; got.set(c, s.style); lines.set(c, (lines.get(c) || 0) + 1);
+        if (ax + ay !== bx + by || (ax + ay) % DENSE_MARK.gap !== DENSE_MARK.gap / 2) joined = false;
+      }
+      const same = joined && [...lines.values()].every(n => n === 2 * CELL / DENSE_MARK.gap) && got.size === want.size && [...want].every(([k, e]) => got.get(k) === e);
       out[`${RINGS[r].name}${facets ? '' : ' flat'}`] = `${got.size}/${want.size}`;
       if (!same) ok = false;
     }
   }
-  check('S-106b1 densemark: in every ring, facets on and off, each dense cell of a chunk paints two corner ticks in its ring\'s dense edge; no other cell does', ok, JSON.stringify(out));
+  check('S-106b1 densemark: in every ring, facets on and off, each dense cell of a chunk is hatched in its ring\'s dense edge, the lines joined across cells (S-114b); no other cell is', ok, JSON.stringify(out));
+  const chroma = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return Math.max(...v) - Math.min(...v); }, { MATERIAL } = await import('../src/config.js');
+  const greys = RINGS.slice(0, 3).map(r => chroma(r.denseEdge)), gem = chroma(MATERIAL[T.PRISM].edge);
+  check('S-114b dense rock is grey stone, not a gem hue: Hearth, Veil and Deep dense edges under a third of the Prism\'s chroma', greys.every(c => c < gem / 3), JSON.stringify({ greys, gem }));
   // B-168 (audit 354): the gel rims painted after the ticks inherited their square caps (and a reused canvas's round
   // ones): every chunk with gel and dense, facets on and off, a context left at 'round', strokes its rims with butt caps.
   const { GEL_RGB } = await import('../src/config.js'), rim = `rgba(${GEL_RGB}, 0.9)`, caps = new Set();
@@ -63,7 +72,7 @@ async function nodeChecks(check) {
       for (const s of strokes) if (s.style === rim) caps.add(s.cap);
     }
   }
-  check('B-168 densemark: gel rims in a chunk with dense cells keep butt caps (not the ticks\' square, nor a reused canvas\'s round)',
+  check('B-168 densemark: gel rims in a chunk with dense cells keep butt caps (nor a reused canvas\'s round)',
     both > 0 && caps.size === 1 && caps.has('butt'), JSON.stringify({ chunks: both, caps: [...caps] }));
 }
 
@@ -96,7 +105,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     await new Promise(res => setTimeout(res, 1000));
     return { n, before, after: R.chunks.size };
   });
-  check('S-106b1 densemark (browser): a second of idle frames repaints no cached chunk and adds none (the ticks live in the chunk cache)',
+  check('S-106b1 densemark (browser): a second of idle frames repaints no cached chunk and adds none (the hatch lives in the chunk cache)',
     paints.n === 0 && paints.after === paints.before, JSON.stringify(paints));
   if (shot) {
     await pg.screenshot({ path: shot });

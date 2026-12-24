@@ -111,7 +111,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
     ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
     ['tutorial', 'S-104a'], ['grow', 'S-93a'], ['burrower', 'S-53'], ['mote', 'S-54'], ['tracer', 'S-72'], ['decoy', 'S-77a'], ['pincer', 'S-73a'],
-    ['feint', 'S-78a'], ['weave', 'S-79a'],
+    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'],
   ]) await require(`./${f}.cjs`).nodeChecks(check).catch(e => check(`${id} ${f} checks ran`, false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
@@ -444,6 +444,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('refract', () => require('./refract.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113a refract browser checks ran', false, e.message)));
     await T('haptics', () => require('./haptics.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113b haptics browser checks ran', false, e.message)));
     await T('menus', () => require('./menus.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-114a menus browser checks ran', false, e.message)));
+    await T('placemenu', () => require('./placemenu.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-114b placemenu browser checks ran', false, e.message)));
     await T('spirehint', () => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
     await T('spireband', () => require('./spireband.cjs').browserChecks(browser, url, check, errors, process.env.SPIREBAND_SHOT).catch(e => check('S-112b spireband browser checks ran', false, e.message)));
     await T('hintwrap', () => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));
