@@ -1,7 +1,7 @@
 // D-483 (owner's feedback): nothing is written where the player mines. smoke.cjs calls nodeChecks + browserChecks. Node: every
 // cell type has its note or none by choice, ≤ 60 characters; a note is said once ever, only the time it really shows counts,
 // and one that never got its turn comes back. Browser, desktop and phone (touch): with the beam held on each kind of cell, no
-// HUD words and no canvas words within CLEAR px of the cell or the core (toasts are brief events, not counted); the note sits
+// HUD words and no canvas words within CLEAR px of the cell or the core (toasts: their own check, D-484); the note sits
 // in the bottom hint slot once, then never; dense rock's crack is its hatch, plain rock's isn't.
 // Fails on v1.35.343 (the label over the cell). Usage: node tests/beamnote.cjs (SHOTS=dir for screenshots)
 const { newWorld } = require('./pinworld.cjs');
@@ -9,12 +9,15 @@ const CLEAR = 60;
 
 async function nodeChecks(check) {
   const { BEAM_NOTE, noteState } = await import('../src/beamnote.js'), { T } = await import('../src/config.js');
-  const { BEAM_NOTE_IN_S, BEAM_NOTE_S } = await import('../src/config-2.js');
+  const { BEAM_NOTE_IN_S, BEAM_NOTE_S, BEAM_NOTE_READ_S } = await import('../src/config-2.js');
   const bad = Object.values(T).filter(t => t !== T.EMPTY && (BEAM_NOTE[t] === undefined || (BEAM_NOTE[t] && BEAM_NOTE[t].length > 60)));
   check('D-483 every cell type has a note of ≤ 60 characters, or null by choice', !bad.length && !BEAM_NOTE[T.ROCK] && !!BEAM_NOTE[T.DENSE], JSON.stringify(bad));
+  const cut = [], m = noteState(cut, t => cut.push(t)), go = s => { for (let k = 0; k < Math.round(s * 60); k++) m.step(1 / 60, { x: 1, y: 1, type: T.DENSE }, !!m.line()); return m.line(); };
+  go(0.5); m.clear(); const cutTold = cut.length, back = go(0.5); go(BEAM_NOTE_READ_S);
+  check('B-183 a note a sheet covers before it could be read comes back at the next meeting; read, it is told', cutTold === 0 && back === BEAM_NOTE[T.DENSE] && cut.join() === String(T.DENSE), JSON.stringify({ cutTold, back, cut }));
   const told = [], n = noteState(told, t => told.push(t)), run = (type, s, showing = true) => { for (let k = 0; k < Math.round(s * 60); k++) n.step(1 / 60, type && { x: 1, y: 1, type }, showing && !!n.line()); return n.line(); };
   const early = run(T.DENSE, BEAM_NOTE_IN_S / 2), hid = run(T.DENSE, BEAM_NOTE_S * 2, false), dropped = run(0, 0.1, false), none = told.length;
-  const first = run(T.DENSE, 0.5), after = run(T.CRYSTAL, 1), gone = run(0, BEAM_NOTE_S), again = run(T.DENSE, 1), rock = run(T.ROCK, 1), next = run(T.CRYSTAL, 1);
+  const first = run(T.DENSE, 0.5), after = run(T.CRYSTAL, 1), gone = run(0, BEAM_NOTE_S), again = run(T.DENSE, 1), rock = run(T.ROCK, 1), next = run(T.CRYSTAL, 2);
   check('D-483 a note waits for its turn, is said once, stays its time after the beam moves on, and never comes back',
     !early && hid === BEAM_NOTE[T.DENSE] && !dropped && none === 0 && first === hid && after === hid && !gone && !again && !rock && next === BEAM_NOTE[T.CRYSTAL] && told.join() === [T.DENSE, T.CRYSTAL].join(),
     JSON.stringify({ early, hid, dropped, none, first, after, gone, again, rock, next, told }));
@@ -43,6 +46,20 @@ const look = (pg, clear) => pg.evaluate(clear => {
   const h = document.getElementById('hint');
   return { on: !!(g.beam.on && t), near, hint: h.classList.contains('hidden') ? '' : h.textContent, hintGap: Math.round(h.getBoundingClientRect().top - pts[0].y) };
 }, clear);
+
+/** D-484: the longest toast, up: px from the core's centre, and whether it is on the screen, or on the hint, ⊕ or a boss's bar. */
+const toastGap = (pg, large, boss) => pg.evaluate(async ([large, boss]) => {
+  const L = window.__lumen, g = L.game, T = await import('/src/toast.js'), frames = n => new Promise(r => { const f = () => (n-- ? requestAnimationFrame(f) : r()); f(); });
+  document.documentElement.classList.toggle('text-large', large); g.bossPin = boss ? { name: 'The Crucible', frac: 0.5, rgb: '255,120,40', ring: 4 } : null;
+  Object.assign(g.research, { scanner: true, wide: true, echo: true }); g.nexusLevels.lens = 1; g.craft.beacon = 1; Object.assign(g.bank, { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 }); // every button and chip up
+  if (boss) window.__wall(1); else { g.player.x = g.nexus.x; g.player.y = g.nexus.y; } T.clearToasts(); T.toast('Core destabilized — your cargo scattered where you fell', 9000, 'keep'); // home: ⊕ and its hint are up too; a boss is never near home
+  await new Promise(r => setTimeout(r, 700)); await frames(2);
+  const box = s => { const e = document.querySelector(s); return e && e.checkVisibility() ? e.getBoundingClientRect() : null; };
+  const t = box('#toast'), p = { x: innerWidth / 2, y: innerHeight / 2 }, hits = ['#matrix-btn', '#hint', '#boss-bar', '.top-left', '#minimap'].filter(s => { const b = box(s); return b && t.left < b.right && b.left < t.right && t.top < b.bottom && b.top < t.bottom; });
+  if (t.left < 0 || t.right > innerWidth || t.bottom > innerHeight) hits.push('edge');
+  const bar = box('#boss-bar'), gap = Math.round(Math.hypot(Math.max(t.left - p.x, 0, p.x - t.right), Math.max(t.top - p.y, 0, p.y - t.bottom)));
+  document.documentElement.classList.remove('text-large'); g.bossPin = null; T.clearToasts(); return { gap, hits, bar: !!bar };
+}, [large, boss]);
 
 async function browserChecks(browser, url, check, errors, shots) {
   const { devices } = require('playwright'), { BEAM_NOTE } = await import('../src/beamnote.js'), { T } = await import('../src/config.js');
@@ -75,6 +92,13 @@ async function browserChecks(browser, url, check, errors, shots) {
         return { dense: draw(2), rock: draw(1) }; });
       check('D-483 no words needed: dense rock lights up along its hatch as it gives, plain rock splits from the middle', px.dense >= 6 && px.rock <= 2, JSON.stringify(px));
     }
+    const far = [], gaps = [];
+    for (const [W, H, min] of vw === 390 ? [[390, 844, 160], [320, 568, 60]] : vw === 1280 ? [[1280, 800, 160], [1920, 1000, 160]] : [[568, 320, 40]]) for (const large of [false, true]) for (const boss of [false, true]) {
+      await pg.setViewportSize({ width: W, height: H }); const r = await toastGap(pg, large, boss), low = W === 320 && boss; // that phone's boss bar takes the bottom: the toast stays 44 px under the core
+      gaps.push(`${W}${large ? 'L' : ''}${boss ? 'B' : ''} ${r.gap}`); if (r.gap < (low ? 40 : min) || r.hits.length || r.bar !== boss) far.push(gaps.at(-1) + ' ' + r.hits.join());
+    }
+    check(`D-484 ${vw}×${vh}: a toast stands at the edge, clear of the core and the beam, on nothing else`, !far.length, far.join(' | ') || gaps.join(', '));
+    if (shots) await pg.screenshot({ path: `${shots}/end-${vw}.png` });
     await ctx.close();
   }
 }

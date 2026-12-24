@@ -2,7 +2,7 @@
 // by line as it gives (render.js drawCrackAt). What a kind of cell is for is said once ever, for BEAM_NOTE_S, in the hint slot
 // at the bottom edge. It reads `beam.target` (Pulse: the first cell on the aim) and changes nothing in the game.
 import { T, RESOURCE, PULSE_RANGE } from './config.js';
-import { BEAM_NOTE_IN_S, BEAM_NOTE_S } from './config-2.js';
+import { BEAM_NOTE_IN_S, BEAM_NOTE_S, BEAM_NOTE_READ_S } from './config-2.js';
 
 const R = k => `${RESOURCE[k].glyph} `;
 /** Cell type → its one note; null = no words: rock is the plain case, a Knot, Temper and a facet have their own hints (main.js hint).
@@ -35,21 +35,21 @@ export function beamCell(g) {
   return null;
 }
 
-/** Which note is up. `told` = the cell types already said (kept in the settings), `tell(type)` records one. No DOM:
+/** Which note is up. `told` = the cell types already said (kept in the settings), `tell(type)` records one, once it has shown long enough to read. No DOM:
  *  step(dt, cell, showing): `showing` = the hint slot really shows it (a more urgent hint goes first, and costs it no time). */
 export function noteState(told, tell) {
-  let want = 0, held = 0, now = 0, left = 0, seen = false;
+  let want = 0, held = 0, now = 0, left = 0, seen = false, said = false;
   return {
     line: () => (now ? BEAM_NOTE[now] : ''),
     step(dt, c, showing) {
       const type = c && BEAM_NOTE[c.type] ? c.type : 0;
       if (now) {
-        if (showing) { left -= dt; if (!seen) { seen = true; tell(now); } }
+        if (showing) { left -= dt; seen = true; if (!said && BEAM_NOTE_S - left >= BEAM_NOTE_READ_S) { said = true; tell(now); } }
         if (left <= 0 || (!seen && type !== now)) now = 0; // never got its turn: said at a later meeting
         return;
       }
       held = type && type === want ? held + dt : 0; want = type;
-      if (type && held >= BEAM_NOTE_IN_S && !told.includes(type)) { now = type; left = BEAM_NOTE_S; seen = false; }
+      if (type && held >= BEAM_NOTE_IN_S && !told.includes(type)) { now = type; left = BEAM_NOTE_S; seen = said = false; }
     },
     clear() { now = want = held = 0; },
   };

@@ -138,7 +138,8 @@ body:not(.touch) #place-more:empty { display: none; }
 .touch kbd { display: none; }
 kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-left: 6px; opacity: .7; }
 @keyframes glow { 50% { box-shadow: 0 0 28px rgba(46,242,255,.6); } }
-#toast { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -10px); opacity: 0; transition: opacity .25s, transform .25s;
+/* D-484 (Audit 404): at the bottom edge over ⊕ and the hint, well clear of the core and the beam (was 30% from the top; on a portrait phone 44 px under the core) */
+#toast { position: absolute; bottom: calc(max(70px, env(safe-area-inset-bottom) + 58px) + 58px); left: 50%; transform: translate(-50%, 10px); opacity: 0; transition: opacity .25s, transform .25s;
   padding: 8px 16px; font-size: calc(14px * var(--ts)); letter-spacing: .03em; color: #fff; text-shadow: 0 0 10px var(--cyan); text-align: center;
   width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box;
   background: var(--panel); border-radius: 10px; pointer-events: none; } /* T3: not capped at half the screen by left: 50%. Audit 99: a backing plate, so a ring toast reads over lit terrain */
@@ -350,16 +351,19 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
   .bank { font-size: 15px; column-gap: 10px; } /* S-40: not scaled by Large (already ≥ 15 px) */
 }
 /* Audit 54 (T1): on phones the toast keeps to a band no HUD control uses. At top 30% it covered ◎ ⟂ in the portrait column
-   (320×568) and the minimap + ✦ by the landscape row (568×320). Portrait: just below the core (it sits ≤ 32 px from the
-   centre, camera look-ahead). Landscape: under the bank panel (Surge height + 3 Anomaly chips, audit 74: +110), left of the core.
+   (320×568) and the minimap + ✦ by the landscape row (568×320). Portrait: over ⊕ (D-484). Landscape: under the bank panel (Surge height + 3 Anomaly chips, audit 74: +110), left of the core.
    tests/touch.cjs checks the overlap. */
-@media (orientation: portrait) and (max-width: 700px) { #toast { top: calc(50% + 44px); } } /* D-235: below the core again (the thumb arc is gone) */
+@media (max-width: 480px) { /* D-484: ⊕ stands higher here (a 2-line hint) */
+  #toast { bottom: calc(max(84px, env(safe-area-inset-bottom) + 72px) + 56px); } .text-large #toast { bottom: calc(max(92px, env(safe-area-inset-bottom) + 80px) + 62px); }
+}
+@media (orientation: portrait) { .boss-low #toast { bottom: auto; top: calc(50% + 44px); } } /* D-484: the smallest phones (320 × 568) hold a boss's bar right over ⊕ (bossbar.js) */
 @media (max-height: 480px) and (pointer: coarse) {
-  #toast { top: calc(max(12px, env(safe-area-inset-top)) + 110px); left: max(16px, env(safe-area-inset-left)); max-width: calc(50% - 64px);
+  #toast { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 110px); left: max(16px, env(safe-area-inset-left)); max-width: calc(50% - 64px);
     transform: translate(0, -10px); text-align: left; padding-left: 10px; }
   #toast.show { transform: translate(0, 0); }
   .text-large #toast { top: calc(max(12px, env(safe-area-inset-top)) + 126px); } /* audit 84 (B-079): Large Surge panel ends at 130 (123 ≤ 700 px) */
 }
+@media (max-height: 480px) and (pointer: coarse) { .boss-left #hud #toast { top: calc(var(--boss-b) + 5px); padding-top: 2px; padding-bottom: 2px; line-height: 1.2; font-size: 14px; } } /* B-184: 568 × 320, the bar stands under the bank card too; Large not scaled: 3 lines must end above the hint */
 /* Audit 104 (B-089): with ≈ / ⬟ (S-49) the bank is up to five chips, which ran under the minimap (portrait) or ◎ ⟂ ◇
    (landscape). Phones lay it out 3 + 2, so the panel is as wide as the three-kind bank B-034 / B-039 pin, one row taller;
    the landscape toast moves down by that row. tests/touch.cjs checks both with the five kinds shown. */
@@ -510,7 +514,7 @@ body.touch #mode-btn.named .mode-name { opacity: 1; }
 }
 body.touch #beacon-count { position: absolute; top: -7px; right: -7px; margin: 0; min-width: 18px; padding: 0 4px; border-radius: 9px;
   font-size: 11px; line-height: 18px; background: rgba(20, 44, 56, .95); border: 1px solid #bff8ff; }
-/* S-114b (D-476): the place ring (placemenu.js) and the name of what the beam hits (beamlabel.js) */
+/* S-114b (D-476): the place ring (placemenu.js) */
 #beacon-btn { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 #place-menu { position: fixed; inset: 0; z-index: 4; background: rgba(2,3,10,.6); touch-action: none; user-select: none; -webkit-user-select: none; }
 #place-ring { position: absolute; width: 0; height: 0; }

@@ -61,7 +61,7 @@ export function updateBossBar(game, hide) {
   el = el || document.getElementById('boss-bar');
   if (!el) return read;
   const on = !!read && !hide;
-  if (!on) { if (shownKey) { el.classList.add('hidden'); shownKey = ''; } return read; }
+  if (!on) { if (shownKey) { el.classList.add('hidden'); document.body.classList.remove('boss-low', 'boss-left'); shownKey = ''; } return read; }
   const fresh = shownKey !== read.name;
   if (fresh) {
     el.querySelector('b').textContent = read.name; el.style.setProperty('--c', read.rgb);
@@ -76,6 +76,11 @@ export function updateBossBar(game, hide) {
     .filter(b => b.r > b.l && b.b > b.t);
   const at = place(boxes, innerWidth, innerHeight, el.offsetHeight || 34);
   el.classList.toggle('hidden', !at);
+  // D-484: where the bar takes the toast's own place the toast steps aside (style.css): low on the smallest portrait phone, under the
+  // bank card on a small landscape one (B-184)
+  document.body.classList.toggle('boss-low', !!at && at.top > innerHeight / 2);
+  document.body.classList.toggle('boss-left', !!at && at.left + at.width <= innerWidth / 2);
+  if (at) document.body.style.setProperty('--boss-b', at.top + el.offsetHeight + 'px');
   if (at) { el.style.left = at.left + 'px'; el.style.top = at.top + 'px'; el.style.width = at.width + 'px'; }
   return read;
 }

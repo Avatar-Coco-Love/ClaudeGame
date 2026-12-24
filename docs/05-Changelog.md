@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.345 — 2026-12-24
+**Messages keep out of the way.** "Deposited", "A rift opened nearby" and the like now show at the bottom of the screen, above the hint line, not next to
+your core.
+- On the smallest phones held sideways, a message no longer covers a boss's health bar.
+- The one-time note about a new kind of rock comes back if you opened a menu before you could read it.
+
 ## v1.35.344 — 2026-12-24
 **Nothing written where you mine.** The label that sat over the cell under your beam ("Rock", "Dense rock" and the rest) is gone.
 - **Dense rock shows itself:** it is the grey hatched stone, and as your beam works on it the hatch lights up line by line until it
@@ -84,28 +90,3 @@ Straight from players' feedback:
 - The map (N) now rings the Spire band: two faint dashed circles about the Nexus, 64 and 74 cells out, show where the
   five Spires stand until you've found them all. The legend's Spire row reads "Spires" beside a dashed ring, and the
   Guide says so too. The minimap is unchanged.
-
-## v1.34.330 — 2026-12-20
-- The "Prisms ▲ grow past 32 cells…" hint is a word shorter, so on the smallest phones with Large text it fits on two
-  lines and no longer runs into the Core Matrix button.
-
-## v1.34.329 — 2026-12-20
-- The goal line now says how far you are: "Relight five dormant Spires, 64–74 cells out (you: 41)", the number counting
-  up live as you dig away from the Nexus.
-
-## v1.34.328 — 2026-12-20
-- Design pass: the road to the first Spire was played and measured. Next up: the goal line will say how far out you
-  are, and the map will ring the band where the Spires stand until you've found them all.
-
-## v1.34.327 — 2026-12-20
-- On phones 381–480 px wide (most phones in portrait) the hint now wraps onto a second line instead of being cut with
-  "…": the goal line ("…find and relight them"), Surge's ▲ line ("…Glitches drop them too") and the facet line read whole.
-
-## v1.34.326 — 2026-12-20
-- A found Spire says what it needs: standing inside one reads "This Spire needs 80 ▲ (n fed): bring Prisms", or
-  "Feeding the Spire: n / 80 ▲" while your ▲ flows in. Away from the Spires, once you've met one, the hint says
-  "Spires take 80 ▲ each: Prisms grow past 32 cells". M40 the goal said is complete (v1.34).
-
-## v1.33.325 — 2026-12-20
-- Health check: on the Cycles sheet, copying a second world code right after the first no longer leaves the first
-  row's label stuck on "Copied".
