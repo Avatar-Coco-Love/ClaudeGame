@@ -73,9 +73,10 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.waitForFunction(() => { const s = window.__lumen.game.geodes[0]; return s && s.grown.length >= 1; }, null, { timeout: 3000 }).catch(() => {});
   await pg.waitForTimeout(200);
   const after = await legend();
-  const px = await pg.evaluate(() => {
-    const L = window.__lumen, g = L.game, r = L.renderer, s = g.geodes[0], mw = r.miniWin;
-    if (!s || !mw) return null;
+  const px = await pg.evaluate(async () => { // drawn from 12 cells off: the player's own arrow (S-114a) lies over a mark within ~4 cells
+    const { drawMinimap } = await import('/src/hud.js'), L = window.__lumen, g = L.game, r = L.renderer, s = g.geodes[0];
+    if (!s) return null;
+    g.player.x -= 12 * 32; drawMinimap(r); g.player.x += 12 * 32; const mw = r.miniWin;
     const d = r.mctx.getImageData(Math.round((s.x - mw.ox) * mw.sc), Math.round((s.y - mw.oy) * mw.sc), 1, 1).data;
     return { rgb: [d[0], d[1], d[2]], kind: s.kind, grown: s.grown.length };
   });

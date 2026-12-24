@@ -7,7 +7,7 @@ const fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
 
 async function nodeChecks(check) {
-  const { defaultKeys, cleanKeys, bindKey, eventCode, keyLabel, moveLabel } = await import('../src/keys.js');
+  const { defaultKeys, cleanKeys, bindKey, eventCode, keyLabel, moveLabel, mapOnM } = await import('../src/keys.js');
   const d = defaultKeys();
   const k = defaultKeys(); bindKey(k, 'scan', 'KeyG');
   const s = defaultKeys(); bindKey(s, 'scan', 'KeyE'); // E is the Core Matrix: the two swap
@@ -20,11 +20,17 @@ async function nodeChecks(check) {
     c.scan === 'KeyF' && c.mine === 'Space' && c.up === 'KeyZ' && c.left === 'KeyA' && c.beamMode === 'KeyQ' && c.place === 'KeyB'
       && !('bogus' in c) && JSON.stringify(cleanKeys('junk')) === JSON.stringify(d) && clash.scan === 'KeyF' && clash.matrix === 'KeyE',
     JSON.stringify({ c, clash }));
-  // B-106 (audit 154): a save from before D-191 with call (or any action) on N kept it; the new Map key took a free one.
-  const old = { ...d, call: 'KeyN' }; delete old.map;
+  // B-106 (audit 154): a save from before D-191 with an action on the Map's key kept it; the new Map key took a free one.
+  const old = { ...d, call: 'KeyM' }; delete old.map;
   const up = cleanKeys(old), upv = Object.values(up);
-  check('B-106 cleanKeys: an older save with N bound keeps its choice; Map (added later) takes a free key, no clash',
-    up.call === 'KeyN' && up.map && up.map !== 'KeyN' && up.map !== 'KeyC' && new Set(upv).size === upv.length && up.scan === 'KeyF', JSON.stringify(up));
+  check('B-106 cleanKeys: an older save with M bound keeps its choice; Map (added later) takes a free key, no clash',
+    up.call === 'KeyM' && up.map && up.map !== 'KeyM' && up.map !== 'KeyC' && new Set(upv).size === upv.length && up.scan === 'KeyF', JSON.stringify(up));
+  // S-114a (D-473): M is the map, N mutes. Settings saved with the old pair swap once; a moved key stays where it was put.
+  const was = { ...d, mute: 'KeyM', map: 'KeyN' }, sw2 = cleanKeys(mapOnM(was)), noMap = { ...was }; delete noMap.map;
+  const own = cleanKeys(mapOnM({ ...was, map: 'KeyG' })), took = cleanKeys(mapOnM({ ...noMap, scan: 'KeyN' }));
+  check('S-114a keys: the old M / N pair swaps (also from before the Map key); a player\'s own choice stays',
+    sw2.map === 'KeyM' && sw2.mute === 'KeyN' && cleanKeys(mapOnM(noMap)).map === 'KeyM' && own.map === 'KeyG' && own.mute === 'KeyM'
+      && took.scan === 'KeyN' && took.mute === 'KeyM' && new Set(Object.values(took)).size === Object.keys(d).length, JSON.stringify({ sw2, own, took }));
   check('S-39 eventCode prefers e.code; key-only events map to codes; labels',
     eventCode({ code: 'KeyW', key: 'z' }) === 'KeyW' && eventCode({ key: 'Enter' }) === 'Enter' && eventCode({ key: 'g' }) === 'KeyG'
       && eventCode({ key: ' ' }) === 'Space' && keyLabel('KeyG') === 'G' && keyLabel('ShiftLeft') === 'Shift' && moveLabel(d) === 'WASD');
@@ -77,7 +83,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('S-39 Settings: binding a key another action holds swaps the two', sw.matrix === 'KeyG' && sw.scan === 'KeyE', JSON.stringify(sw));
   await page.click('#keys-reset'); await page.waitForTimeout(50);
   const reset = await page.evaluate(() => JSON.stringify(window.__lumen.settings.keys));
-  check('S-39 Reset keys restores every default', reset === JSON.stringify({ up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', mine: 'Space', matrix: 'KeyE', scan: 'KeyF', beamMode: 'KeyQ', place: 'KeyB', mute: 'KeyM', echoOrder: 'KeyR', call: 'KeyC', map: 'KeyN' }), reset); // S-43 added R, S-63 C, D-191 N
+  check('S-39 Reset keys restores every default', reset === JSON.stringify({ up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', mine: 'Space', matrix: 'KeyE', scan: 'KeyF', beamMode: 'KeyQ', place: 'KeyB', mute: 'KeyN', echoOrder: 'KeyR', call: 'KeyC', map: 'KeyM' }), reset); // S-43 added R, S-63 C; D-473 M map, N mute
   await page.click('[data-bind="scan"]'); await page.keyboard.press('g'); await page.waitForTimeout(50);
   if (shots) await page.screenshot({ path: path.join(ROOT, 'keys-view.png') });
   await page.keyboard.press('Escape'); await page.waitForTimeout(100); // not capturing now: back to Settings' main view (S-96c2, one order with back)

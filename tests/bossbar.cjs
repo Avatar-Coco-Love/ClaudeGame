@@ -81,8 +81,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('Audit 334 banner: HUD boxes measured ≤ 5 times in 60 frames (was every frame), re-placed at once on a turn to 844 × 390',
     meas.n <= 5 * 12 && turned.shown && turned.on === 0 && turned.inScreen, JSON.stringify({ meas, turned }));
   await pg.evaluate(() => { window.__lumen.game.mode = 'surge'; }); await pg.waitForTimeout(300); const surge = await read();
-  await pg.keyboard.press('n'); await pg.waitForTimeout(300); const map = await read();
-  await pg.keyboard.press('n'); await pg.waitForTimeout(300);
+  await pg.keyboard.press('m'); await pg.waitForTimeout(300); const map = await read();
+  await pg.keyboard.press('m'); await pg.waitForTimeout(300);
   await go(14); await pg.waitForTimeout(300); const far = await read();
   await go(3); await pg.evaluate(() => { const g = window.__lumen.game, B = g.bosses.list.find(b => b.ring === 4), w = g.world;
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (i || j) w.destroy(B.x + i, B.y + j); w.destroy(B.x, B.y); });

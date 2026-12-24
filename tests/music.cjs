@@ -130,14 +130,16 @@ async function browserChecks(browser, url, check, errors) {
   await pg.evaluate(() => { localStorage.clear(); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ volume: 70, muted: false })); });
   await pg.reload(); await pg.waitForTimeout(300);
   const title = await pg.evaluate(() => ({ s: window.__lumen.settings.music, ui: document.getElementById('set-music').value, playing: window.__lumen.music.playing }));
+  await pg.mouse.click(5, 5); await pg.waitForTimeout(300);
+  const pressed = await pg.evaluate(() => window.__lumen.music.playing);
   await newWorld(pg); await pg.waitForTimeout(600);
   const inWorld = await pg.evaluate(() => ({ playing: window.__lumen.music.playing, notes: window.__lumen.music.notes.length }));
   await pg.$eval('#set-music', el => { el.value = 0; el.dispatchEvent(new Event('input', { bubbles: true })); });
   await pg.waitForTimeout(100);
   const off = await pg.evaluate(() => ({ level: window.__lumen.music.level, playing: window.__lumen.music.playing, stored: JSON.parse(localStorage.getItem('lumencore.settings.v1')).music }));
-  check('music in game: old settings load 50, silent on the title, plays in a world, slider 0 saves and stops it (S-44)',
-    title.s === 50 && title.ui === '50' && !title.playing && inWorld.playing && inWorld.notes >= 3 && off.level === 0 && !off.playing && off.stored === 0,
-    JSON.stringify({ title, inWorld, off }));
+  check('music in game: old settings load 50, the title plays only after a first press (S-114a), plays in a world, slider 0 saves and stops it (S-44)',
+    title.s === 50 && title.ui === '50' && !title.playing && pressed && inWorld.playing && inWorld.notes >= 3 && off.level === 0 && !off.playing && off.stored === 0,
+    JSON.stringify({ title, pressed, inWorld, off }));
   await pg.close();
   return sc;
 }

@@ -66,19 +66,20 @@ async function browserChecks(browser, url, check, errors) {
   // Play: the map and the Core panel close on back; then back saves and goes to the title (≡).
   await newWorld(pg); await pg.waitForTimeout(500);
   await pg.evaluate(() => { window.__lumen.game.demo = false; localStorage.removeItem('lumencore.save.v1'); });
-  await pg.keyboard.press('n'); await pg.waitForTimeout(120);
+  await pg.keyboard.press('m'); await pg.waitForTimeout(120);
   const m0 = await st(pg);
   await goBack(pg); const m1 = await st(pg);
   await pg.keyboard.press('e'); await pg.waitForTimeout(120);
   const p0 = await st(pg);
   await goBack(pg); const p1 = await st(pg);
+  await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const pm = await st(pg); // S-114a: Esc in play opens the pause menu, a second Esc closes it
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const p2 = await st(pg);
   await goBack(pg); const q = await st(pg);
   const saved = await pg.evaluate(() => !!localStorage.getItem('lumencore.save.v1'));
-  check('S-96c2 back in play: map → play, Core panel → play, Esc alone stays in play, then back = ≡ (saved, title)',
+  check('S-96c2 back in play: map → play, Core panel → play, Esc opens and closes the pause menu, then back = ≡ (saved, title)',
     m0.map && m0.ids === 'play,map' && !m1.map && !m1.title && p0.panel && p0.ids === 'play,panel' && !p1.panel && !p1.title && p1.ids === 'play'
-      && !p2.title && p2.ids === 'play' && q.title && q.ids === '' && saved,
-    JSON.stringify({ m0, m1, p0, p1, p2, q, saved }));
+      && pm.ids === 'play,pause' && !p2.title && p2.ids === 'play' && q.title && q.ids === '' && saved,
+    JSON.stringify({ m0, m1, p0, p1, pm, p2, q, saved }));
   await pg.close();
 
   const reloadLeaves = async open => {

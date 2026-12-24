@@ -4,16 +4,24 @@
 export const KEY_ACTIONS = [
   ['up', 'Move up', 'KeyW'], ['left', 'Move left', 'KeyA'], ['down', 'Move down', 'KeyS'], ['right', 'Move right', 'KeyD'],
   ['mine', 'Mine', 'Space'], ['matrix', 'Core Matrix', 'KeyE'], ['scan', 'Scanner ping', 'KeyF'],
-  ['beamMode', 'Beam mode', 'KeyQ'], ['place', 'Place / pick up', 'KeyB'], ['mute', 'Mute', 'KeyM'],
+  ['beamMode', 'Beam mode', 'KeyQ'], ['place', 'Place / pick up', 'KeyB'], ['mute', 'Mute', 'KeyN'],
   ['echoOrder', 'Echo order', 'KeyR'], // S-43: hidden in play until the Echo is researched
   ['call', 'Call a rift', 'KeyC'], // S-63: hidden in play until the Lens is built
-  ['map', 'Map', 'KeyN'], // D-191: the map view (also a tap on the minimap)
+  ['map', 'Map', 'KeyM'], // D-191: the map view (also a tap on the minimap); D-473: M, and Mute moved to N
 ];
 const FIXED_CODES = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape', 'Enter', 'NumpadEnter', 'Tab']; // Tab keeps moving focus
 // B-106: free keys for an action whose default a saved choice already holds (first unused wins).
 const LATE_ACTIONS = ['echoOrder', 'call', 'map']; // added after S-39: older saved bindings lack them
 const SPARE_CODES = ['KeyG', 'KeyH', 'KeyT', 'KeyV', 'KeyX', 'KeyZ', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'KeyJ', 'KeyK', 'KeyL'];
 const CODE_RE = /^[A-Za-z][A-Za-z0-9]{1,23}$/;
+
+/** D-473: M opens the map and N mutes (they were the other way round). Settings saved before that hold the old pair as if
+ *  chosen: it swaps once (settings.js `keysV`); a player who had moved either key keeps their own. */
+export function mapOnM(k) {
+  if (!k || typeof k !== 'object' || k.mute !== 'KeyM' || (k.map !== undefined && k.map !== 'KeyN')) return k;
+  if (Object.keys(k).some(a => a !== 'map' && k[a] === 'KeyN')) return k;
+  return { ...k, mute: 'KeyN', map: 'KeyM' };
+}
 
 export function defaultKeys() { return Object.fromEntries(KEY_ACTIONS.map(([a, , c]) => [a, c])); }
 
@@ -25,7 +33,7 @@ export function cleanKeys(k) {
     const c = k[a];
     if (typeof c === 'string' && CODE_RE.test(c) && !FIXED_CODES.includes(c)) out[a] = c;
   }
-  // B-106: an action added after S-39 (LATE_ACTIONS: D-191's Map on N) that an older save lacks, whose default a kept
+  // B-106: an action added after S-39 (LATE_ACTIONS: D-191's Map) that an older save lacks, whose default a kept
   // choice already uses, takes a free key instead, so the player's own binding survives (the rule below would reset both).
   for (const a of LATE_ACTIONS) {
     if (a in k || !Object.keys(out).some(b => b !== a && out[b] === out[a])) continue;

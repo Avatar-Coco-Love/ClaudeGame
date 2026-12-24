@@ -33,8 +33,8 @@
       <div class="chips"><span id="echo-chip" class="chip echo hidden" style="--c:216,251,255"><span class="chip-glyph">◇</span><span class="chip-name" id="echo-name"> Mine</span></span><div id="buffs"></div></div>
     </div>
     <div class="top-right">
-      <canvas id="minimap" width="140" height="140" title="Map (N)" aria-label="Open the map"></canvas>
-      <div class="buttons"><button id="mute-btn" title="Mute (M)">♪</button><button id="menu-btn" title="Menu">≡</button></div>
+      <canvas id="minimap" width="140" height="140" title="Map (M)" aria-label="Open the map"></canvas>
+      <div class="buttons"><button id="mute-btn" title="Mute (N)">♪</button><button id="menu-btn" title="Menu">≡</button></div>
       <div class="pair"><button id="scan-btn" class="hidden" title="Scanner ping (F)" aria-label="Scanner ping">◎ <kbd data-key="scan">F</kbd></button><button id="echo-btn" class="hidden" title="Echo order (R)" aria-label="Switch Echo order">◇ <kbd data-key="echoOrder">R</kbd></button><button id="call-btn" class="hidden" title="Call a rift (C)" aria-label="Call a rift">❖ <kbd data-key="call">C</kbd></button></div> <!-- S-43: ◇ sits left of ◎ (portrait column) -->
       <button id="mode-btn" class="hidden" title="Beam mode (Q)" aria-label="Switch beam mode"><span id="mode-glyph">⟂</span><span class="mode-name" id="mode-name">Focus</span> <kbd data-key="beamMode">Q</kbd></button>
       <button id="beacon-btn" class="hidden" title="Place a Beacon (B)" aria-label="Place a Beacon"><span id="place-glyph">✦</span><span id="beacon-count">0</span><span id="place-more" aria-hidden="true"></span> <kbd data-key="place">B</kbd></button>
@@ -44,7 +44,7 @@
     <div id="toast"></div>
     <div id="boss-bar" class="hidden" role="status"><b></b><i><span></span></i></div> <!-- S-103c1: the engaged boss, placed by bossbar.js -->
   </div>
-  <div id="mapview" class="hidden" aria-label="Map — tap to close"><canvas id="bigmap" width="140" height="140"></canvas><small>Tap to close<span class="map-key"> · <kbd data-key="map">N</kbd></span></small></div>
+  <div id="mapview" class="hidden" aria-label="Map — tap to close"><canvas id="bigmap" width="140" height="140"></canvas><small>Tap to close<span class="map-key"> · <kbd data-key="map">M</kbd></span></small></div>
 
   <div id="matrix" class="hidden">
     <div class="sheet">
@@ -101,8 +101,17 @@
       </div>
       <button id="new-world" class="big">New World</button>
       <div class="title-row"><button id="settings-btn" class="big secondary">Settings</button><button id="guide-btn" class="big secondary">Guide</button><button id="tutorial-btn" class="big secondary">Tutorial</button></div> <!-- S-81: the Guide beside Settings -->
-      <p class="controls">Desktop: <span data-key="move">WASD</span> move · mouse aim · click/<span data-key="mine">Space</span> mine · <span data-key="matrix">E</span> Core Matrix<br>Touch: left thumb move · right thumb aim + mine</p>
+      <p class="controls">Desktop: <span data-key="move">WASD</span> move · mouse aim · click/<span data-key="mine">Space</span> mine · <span data-key="matrix">E</span> Core Matrix · <span data-key="map">M</span> map · Esc menu<br>Touch: left thumb move · right thumb aim + mine</p>
       <p class="foot">Designed &amp; built by Claude. You can switch modes any time at the Nexus. <span id="version"></span></p>
+    </div>
+  </div>
+
+  <div id="pause" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-h"> <!-- S-114a: Esc in play (pausemenu.js) -->
+    <div class="sheet">
+      <header><h2 id="pause-h">Paused</h2></header>
+      <button id="pause-resume" class="big">Resume</button>
+      <div class="title-row"><button id="pause-settings" class="big secondary">Settings</button><button id="pause-guide" class="big secondary">Guide</button></div>
+      <button id="pause-title" class="big secondary">Quit to title<small id="pause-saved">Your world is saved</small></button>
     </div>
   </div>
 
@@ -111,7 +120,7 @@
       <header><h2 id="settings-title">Settings</h2><button id="settings-close" aria-label="Close">✕</button></header>
       <label class="set-row"><span>Volume</span><input id="set-volume" type="range" min="0" max="100" step="5"><output id="set-volume-val"></output></label>
       <label class="set-row"><span>Music</span><input id="set-music" type="range" min="0" max="100" step="5"><output id="set-music-val"></output></label>
-      <div class="set-row"><span>Mute <kbd data-key="mute">M</kbd></span><button data-setting="muted" role="switch"></button></div>
+      <div class="set-row"><span>Mute <kbd data-key="mute">N</kbd></span><button data-setting="muted" role="switch"></button></div>
       <div class="set-row" id="vibration-row"><span>Vibration</span><button data-setting="vibration" role="switch"></button></div> <!-- S-113b: touch devices that can vibrate -->
       <div class="set-row"><span>Screen shake</span><button data-setting="shake" role="switch"></button></div>
       <div class="set-row"><span>Reduced motion<small>No shake, no glow pulses</small></span><button data-setting="reducedMotion" role="switch"></button></div>
@@ -158,9 +167,10 @@
       <span class="fb-field">How's the game feeling? <small>optional</small></span><div class="fb-chips" id="fb-feel"></div>
       <div class="fb-details"><label><input type="checkbox" id="fb-incl" checked> Include game details</label><button id="fb-show" aria-expanded="false">Show</button></div>
       <pre id="fb-detail-text" class="hidden"></pre>
-      <button id="fb-send">Open GitHub issue</button>
-      <small class="fb-sub">Public on GitHub; needs a free account.</small>
-      <div class="fb-alt"><button id="fb-copy">Copy text</button><a id="fb-email" class="hidden" role="button">Email</a></div>
+      <button id="fb-send">Send on GitHub</button>
+      <small class="fb-sub">GitHub is the website this game is built on. It opens in a new tab with your message filled in: press its green button to post it. Free account needed; anyone can read it.</small>
+      <small class="fb-sub">No account? Copy your message and send it to whoever showed you the game.</small>
+      <div class="fb-alt"><button id="fb-copy">Copy my message</button><a id="fb-email" class="hidden" role="button">Email</a></div>
       <p id="fb-status" role="status"></p>
     </div>
   </div>

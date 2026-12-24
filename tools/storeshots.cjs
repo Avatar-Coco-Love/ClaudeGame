@@ -88,7 +88,7 @@ const SCENES = {
       for (const [d, a, r] of [[0, 0, 26], [30, 0.4, 12], [44, 0.6, 10], [34, 2.3, 12], [52, 2.6, 9], [28, 4.1, 11], [40, 5.3, 12], [60, 5.5, 8]])
         g.revealQueue.push(...w.reveal(n.x + Math.cos(a) * d * C, n.y + Math.sin(a) * d * C, r * C));
       L.dev.teleport(40, 5.3);`);
-    await pg.waitForTimeout(800); await pg.keyboard.press('KeyN'); await pg.waitForTimeout(700);
+    await pg.waitForTimeout(800); await pg.keyboard.press('KeyM'); await pg.waitForTimeout(700);
   },
   async upgrades(pg) {
     await play(pg);

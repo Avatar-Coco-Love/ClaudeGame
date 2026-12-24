@@ -77,7 +77,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));
-  check('S-81 Guide: keys shown on desktop (map N, scan F, Core Matrix E)', a.keys.map === 'N' && a.keys.scan === 'F' && a.keys.matrix === 'E', JSON.stringify(a.keys));
+  check('S-81 Guide: keys shown on desktop (map M, scan F, Core Matrix E)', a.keys.map === 'M' && a.keys.mute === 'N' && a.keys.scan === 'F' && a.keys.matrix === 'E', JSON.stringify(a.keys));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   const b = await read(pg);
   check('S-81 Guide: Escape closes, focus returns to the Guide button', !b.open && b.focus === 'guide-btn', JSON.stringify(b));

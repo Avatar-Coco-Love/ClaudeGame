@@ -1,6 +1,6 @@
 // D-191 map view checks (owner feedback, session 153). smoke.cjs calls browserChecks. Desktop: a click on the minimap
 // opens the map (≥ 3× the minimap's side, the core drawn), never fires the beam, the world holds still while it is open;
-// a click on it closes it; N opens and Escape closes. Phone (landscape, touch): a tap on the minimap opens the map and
+// a click on it closes it; M opens and Escape closes. Phone (landscape, touch): a tap on the minimap opens the map and
 // starts no aim stick; a tap closes it. D-252: a swipe from the minimap aims and opens no map. Usage: node tests/mapview.cjs [--browser] (MAP_SHOT=path for a screenshot)
 async function browserChecks(browser, url, check, errors, shot) {
   const st = pg => pg.evaluate(() => { const L = window.__lumen, g = L.game, b = document.getElementById('bigmap'), m = document.getElementById('minimap').getBoundingClientRect();
@@ -22,14 +22,14 @@ async function browserChecks(browser, url, check, errors, shot) {
     if (shot) await pg.screenshot({ path: shot });
     await pg.mouse.click(20, 400); await pg.waitForTimeout(150);
     const b = await st(pg); await pg.waitForTimeout(300); const b2 = await st(pg);
-    await pg.keyboard.press('KeyN'); await pg.waitForTimeout(150); const c = await st(pg);
+    await pg.keyboard.press('KeyM'); await pg.waitForTimeout(150); const c = await st(pg);
     await pg.setViewportSize({ width: 900, height: 420 }); await pg.waitForTimeout(150); // audit 154: resized (or a phone turned) while open
     const fit = await pg.evaluate(() => ({ h: document.getElementById('bigmap').getBoundingClientRect().height, bottom: document.querySelector('#mapview small').getBoundingClientRect().bottom }));
     await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(100);
     check('Audit 154 map: resized while open, it re-fits (560 → ≤ 380 px at 900×420, the close line stays on screen)',
       c.open && fit.h <= 380 && fit.h >= 300 && fit.bottom <= 420, JSON.stringify(fit));
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(150); const e = await st(pg);
-    check('D-191 map: a click on the minimap opens the map (≥ 3× its side, core drawn), no beam, world held; a click closes it; N opens, Escape closes',
+    check('D-191 map: a click on the minimap opens the map (≥ 3× its side, core drawn), no beam, world held; a click closes it; M opens, Escape closes',
       cur === 'zoom-in' && a.open && a.side >= 3 * a.mini && a.gold > 0 && !a.firing && a2.t === a.t && !b.open && b2.t > b.t && c.open && !e.open,
       JSON.stringify({ cur, a, a2: a2.t, b, b2: b2.t, c: c.open, e: e.open }));
     await pg.close();

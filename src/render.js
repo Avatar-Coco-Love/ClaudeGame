@@ -179,7 +179,8 @@ export class Renderer {
 
     const vw = this.w / s, vh = this.h / s;
     const left = this.cam.x - vw / 2, top = this.cam.y - vh / 2;
-    this.drawGrid(ctx, left, top, vw, vh);
+    const kc = this.chunkK, ox = (this.w / 2 + shx) * this.dpr - this.cam.x * kc, oy = (this.h / 2 + shy) * this.dpr - this.cam.y * kc;
+    this.drawGrid(ctx, left, top, vw, vh, ox, oy);
     drawLightGlow(this, ctx, left, top, vw, vh); // S-25: under the walls, dimmed by the light layer like the floor
 
     const w = game.world;
@@ -189,7 +190,6 @@ export class Renderer {
     // Audit 84: identity transform, whole-pixel blits of the pre-scaled chunk canvases (getChunk).
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    const kc = this.chunkK, ox = (this.w / 2 + shx) * this.dpr - this.cam.x * kc, oy = (this.h / 2 + shy) * this.dpr - this.cam.y * kc;
     for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
       ctx.drawImage(this.getChunk(cx, cy), Math.round(ox + cx * CHUNK_PX * kc), Math.round(oy + cy * CHUNK_PX * kc));
     }
@@ -250,14 +250,17 @@ export class Renderer {
     drawMinimap(this);
   }
 
-  drawGrid(ctx, left, top, vw, vh) {
-    const step = CELL * 2;
-    ctx.strokeStyle = 'rgba(70, 90, 200, 0.07)';
-    ctx.lineWidth = 1;
+  // S-114a (D-473): each line is a whole number of device px on a whole device px. Stroked at the camera's sub-pixel spot, a
+  // line was smeared over two pixels or landed on one, so some read twice as bright as their neighbours and shimmered.
+  // One path, one fill: crossings are no brighter than the lines.
+  drawGrid(ctx, left, top, vw, vh, ox, oy) {
+    const step = CELL * 2, k = this.chunkK, lw = Math.max(1, Math.round(k)), W = this.canvas.width, H = this.canvas.height;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = 'rgba(70, 90, 200, 0.07)';
     ctx.beginPath();
-    for (let x = Math.floor(left / step) * step; x < left + vw; x += step) { ctx.moveTo(x, top); ctx.lineTo(x, top + vh); }
-    for (let y = Math.floor(top / step) * step; y < top + vh; y += step) { ctx.moveTo(left, y); ctx.lineTo(left + vw, y); }
-    ctx.stroke();
+    for (let x = Math.floor(left / step) * step; x < left + vw + step; x += step) ctx.rect(Math.round(ox + x * k), 0, lw, H);
+    for (let y = Math.floor(top / step) * step; y < top + vh + step; y += step) ctx.rect(0, Math.round(oy + y * k), W, lw);
+    ctx.fill(); ctx.restore();
   }
 
   drawNexus(ctx, left, top, vw, vh) {

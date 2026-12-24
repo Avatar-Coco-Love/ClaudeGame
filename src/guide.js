@@ -62,7 +62,7 @@ export function renderGuide(body, state, keyFor, touch) {
   const modes = el('div', 'guide-modes');
   for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
   const tu = el('p', 'g-tut'); tu.append(el('b', null, 'Tutorial'), ' From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.'); // S-104d2
-  const gl = el('p', 'g-tut g-spires'); gl.append(el('b', null, 'Spires'), ` The world's goal. ${SPIRE_WORD} dormant Spires stand ${SPIRE_D[0]}–${SPIRE_D[1]} cells out. Inside one, ▲ feeds it (${SPIRE_PRISMS} each); then beam its 8 facets lit (in Surge, guard its Wake). Light all ${SPIRE_WORD.toLowerCase()} to end the world. The map (N) rings the band until you've found all ${SPIRE_WORD.toLowerCase()}.`); // S-111a; S-112b
+  const gl = el('p', 'g-tut g-spires'); gl.append(el('b', null, 'Spires'), ` The world's goal. ${SPIRE_WORD} dormant Spires stand ${SPIRE_D[0]}–${SPIRE_D[1]} cells out. Inside one, ▲ feeds it (${SPIRE_PRISMS} each); then beam its 8 facets lit (in Surge, guard its Wake). Light all ${SPIRE_WORD.toLowerCase()} to end the world. The map${touch ? '' : ` (${keyFor('map')})`} rings the band until you've found all ${SPIRE_WORD.toLowerCase()}.`); // S-111a; S-112b
   modes.append(tu, gl);
   const ores = el('div', 'guide-ores');
   for (const k of Object.keys(RESOURCE)) {

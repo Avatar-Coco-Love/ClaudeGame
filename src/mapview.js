@@ -1,11 +1,11 @@
-// Map view (owner feedback, session 153, D-191): a tap or click on the minimap (or the Map key, N) opens the same map
+// Map view (owner feedback, session 153, D-191): a tap or click on the minimap (or the Map key, M) opens the same map
 // drawn 3-4x larger in the middle of the screen, so its marks stop overlapping. D-252: the minimap lets touches through
 // (a swipe from it aims, like under the left HUD); input.js opens the map on a short still tap or a click there. While the map is open the world holds still (like the ending card): reading it in
 // Surge should never cost Integrity. A tap anywhere, the key again or Escape closes it.
 // S-82 (owner, session 207): one finger or a mouse drag pans, two fingers pinch, the wheel zooms about the cursor; a drag
 // or pinch never closes. ⌖ re-centres. The view (`mapgesture.js`) resets on every open and is never saved.
 import { drawMinimap } from './hud.js';
-import { MAP_MAX_PX } from './config.js';
+import { MAP_MAX_PX, MAP_BASE_PX, MAP_SIDE_PX } from './config.js';
 import { fillLegend } from './maplegend.js';
 import { MapGesture } from './mapgesture.js';
 import { back } from './back.js';
@@ -23,8 +23,9 @@ export class MapView {
     this.gesture = new MapGesture(this); // S-82: pan / pinch / wheel and the ⌖ button; a click closes unless it was a drag
     root.addEventListener('click', e => { if (!this.gesture.eatClick(e)) this.close(); });
   }
-  /** The side that fits: 92 % of the width, the height less 40 px for the close line (portrait: and the legend), at most MAP_MAX_PX. */
-  side() { return Math.max(140, Math.min(MAP_MAX_PX, Math.floor(innerWidth * 0.92), innerHeight - 40 - (innerWidth > innerHeight ? 0 : LEGEND_RESERVE))); }
+  /** The side that fits: 92 % of the width, the height less 40 px for the close line (portrait: and the legend), at most MAP_MAX_PX.
+   *  S-114a: past MAP_BASE_PX, landscape also keeps MAP_SIDE_PX each side for the legend's columns. */
+  side() { return Math.max(140, Math.min(MAP_MAX_PX, innerWidth > innerHeight ? Math.max(MAP_BASE_PX, innerWidth - 2 * MAP_SIDE_PX) : MAP_MAX_PX, Math.floor(innerWidth * 0.92), innerHeight - 40 - (innerWidth > innerHeight ? 0 : LEGEND_RESERVE))); }
   show() { this.open = true; back.opened('map', () => this.close()); this.legendKey = null; this.gesture.reset(); this.root.classList.remove('hidden'); this.draw(); }
   /** Audit 154: re-fit on every draw, so a phone turned while the map is open never pushes it off screen. */
   fit() {
