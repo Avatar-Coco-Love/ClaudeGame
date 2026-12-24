@@ -32,3 +32,5 @@ line, or a later addition to an earlier line, goes here.
   the Beacons differ or a watched cell changes (`game.road.watch`, world listeners: a cell change without a listener call is
   missed). `roadSpeed` in `game.update` (`ROAD_*`, `config-2.js`), `drawRoads`, `drawRoadMarks` (both maps, no legend row).
   `craft.js` `beaconAt` / `pickUpBeacon`; `BEACON_STOCK` 5. `powered` holds the lit Beacons' cells (S-117b reads it). `road.cjs`.
+- **Road preview** (S-117d, D-485): `roadPreview(game)` → `[{ x0, y0, x1, y1, open, blocks }]`, kept in `game.road.pv` and worked out anew only on a
+  new core cell, carried state, road build, or a change to a cell on it. `drawRoadPreview` draws it over the darkness, explored cells only.

@@ -45,3 +45,11 @@ Continues `09-Implementation-Log-50.md` (part 50 at 7.7 KB after session 400). N
 - D-478…D-483 match the code (`BEACON_COST` is still 5: D-481's 2 ▲ comes with S-117d). Screenshots viewed: 1280 × 800, 390 × 844, 568 × 320 with a boss.
 - Workflow review (D-138): both text complaints (label, toasts) sat behind a test comment that excused them ("brief, not counted"): an exemption in
   a check needs a number behind it. Too little: measuring what a player sees over ten minutes, not one frame.
+
+## Session 405 — Build: S-117d a road shows what it needs (v1.35.346, D-485)
+- `road.js`: `roadPreview`, `drawRoadPreview`, chain ids in `build`. No save change. `BEACON_COST` 5 → 2, new Craft text.
+- `road.cjs` + 8 node checks and a real-screen one on desktop and phone (outline pixels, no words). On the old code: no `roadPreview`, and
+  `craft.cjs` fails on the price. `craft.cjs`'s two price checks changed with the price (4 ▲ for two), not weakened.
+- Cost: 58 links + 3 preview lines 0.04 ms a frame. Nothing is worked out while the core stands still.
+- The cost check first passed with no preview on show (20 laid = none left to place); it now uses 19 and asserts 3 lines are shown.
+- Screenshots viewed: 1280 × 800 and 390 × 844, one rock on the line and one beside it: only the first is outlined, readable at a glance.

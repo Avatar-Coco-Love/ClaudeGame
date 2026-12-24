@@ -3,7 +3,10 @@
 // that reaches the Nexus the core flies ROAD_SPEED × faster (eased); a chain that doesn't shows dim and gives nothing.
 // All of it is derived from `game.beacons` and the cells, so nothing is saved. `roadGraph` rebuilds only when the set of
 // Beacons differs from the last one built, or a cell on or beside a possible link changed (the world's listeners).
-import { CELL, T, NEXUS_RADIUS, BEACON_RGB } from './config.js';
+// S-117d (D-485): `roadPreview` is the line a Beacon laid here would make, and the cells in the way of one that is still dark.
+import { CELL, T, NEXUS_RADIUS, BEACON_GAP, BEACON_RGB } from './config.js';
+import { placeKind, placeRefusal } from './craft.js';
+import { liftKind } from './placeui.js';
 import { ROAD_LINK, ROAD_SPEED, ROAD_EASE_S, ROAD_W, BOLIDE_LINE, BOLIDE_TAUT, BOLIDE_K } from './config-2.js';
 
 const EPS = 1e-6;
@@ -11,8 +14,9 @@ const EPS = 1e-6;
 const TOW_MAX = 0.95 * (BOLIDE_TAUT - BOLIDE_LINE) * CELL * Math.sqrt(BOLIDE_K) / 2;
 
 export function makeRoad(game) {
-  const R = { links: [], powered: new Set(), ids: null, watch: new Set(), dirty: false, builds: 0, k: 0, join: null, told: { on: false, dim: false }, say: '' };
-  game.world.listeners.push((x, y) => { if (R.watch.has(game.world.idx(x, y))) R.dirty = true; });
+  const R = { links: [], powered: new Set(), ids: null, watch: new Set(), dirty: false, builds: 0, k: 0, join: null, told: { on: false, dim: false }, say: '',
+    chain: new Map(), pv: { lines: [], cell: -1, lay: false, dark: null, builds: -1, watch: new Set(), edge: [], dirty: false, n: 0 } };
+  game.world.listeners.push((x, y) => { if (R.watch.has(game.world.idx(x, y))) R.dirty = true; if (R.pv.watch.has(game.world.idx(x, y))) R.pv.dirty = true; });
   return R;
 }
 
@@ -32,6 +36,9 @@ export function lineCells(w, x0, y0, x1, y1) {
   return out;
 }
 
+/** Where the straight line from (x, y) meets the Nexus's ring. */
+const ringPoint = (n, x, y, d) => ({ x: n.x + (x - n.x) * NEXUS_RADIUS / d, y: n.y + (y - n.y) * NEXUS_RADIUS / d });
+
 function build(game, R) {
   const w = game.world, n = game.nexus, bs = game.beacons, links = [], adj = bs.map(() => []), old = new Set(R.links.map(l => l.key)), first = !R.ids, lit = R.powered.size;
   R.watch = new Set(); R.ids = bs.map(b => b.i); R.dirty = false; R.builds++;
@@ -44,14 +51,16 @@ function build(game, R) {
   };
   R.powered = new Set(); const queue = [];
   bs.forEach((a, i) => {
-    const d = Math.hypot(a.x - n.x, a.y - n.y);
-    if (d <= NEXUS_RADIUS + ROAD_LINK * CELL + EPS && d > NEXUS_RADIUS && line(a, null, n.x + (a.x - n.x) * NEXUS_RADIUS / d, n.y + (a.y - n.y) * NEXUS_RADIUS / d)) { R.powered.add(a.i); queue.push(i); }
+    const d = Math.hypot(a.x - n.x, a.y - n.y), q = ringPoint(n, a.x, a.y, d);
+    if (d <= NEXUS_RADIUS + ROAD_LINK * CELL + EPS && d > NEXUS_RADIUS && line(a, null, q.x, q.y)) { R.powered.add(a.i); queue.push(i); }
     for (let j = i + 1; j < bs.length; j++) {
       const b = bs[j];
       if (Math.hypot(a.x - b.x, a.y - b.y) <= ROAD_LINK * CELL + EPS && line(a, b, b.x, b.y)) { adj[i].push(j); adj[j].push(i); }
     }
   });
   while (queue.length) for (const j of adj[queue.pop()]) if (!R.powered.has(bs[j].i)) { R.powered.add(bs[j].i); queue.push(j); }
+  R.chain = new Map();
+  bs.forEach((b, i) => { if (R.chain.has(b.i)) return; for (const todo = [i]; todo.length;) { const k = todo.pop(); if (!R.chain.has(bs[k].i)) { R.chain.set(bs[k].i, i); todo.push(...adj[k]); } } });
   for (const l of links) l.on = R.powered.has(l.a); // both ends of a link are in one chain
   R.links = links;
   if (first) { R.told.on = links.some(l => l.on); R.told.dim = links.length > 0; } // a loaded world with a road needs no telling
@@ -63,6 +72,46 @@ export function roadGraph(game) {
   const R = game.road, bs = game.beacons;
   if (R.dirty || !R.ids || R.ids.length !== bs.length || bs.some((b, k) => b.i !== R.ids[k])) build(game, R);
   return R;
+}
+
+/** S-117d: how far along (0…1) the segment enters cell (cx, cy). */
+function enters(x0, y0, x1, y1, cx, cy) {
+  let t = 0;
+  for (const [p, d, c] of [[x0, x1 - x0, cx], [y0, y1 - y0, cy]]) if (d) t = Math.max(t, Math.min((c * CELL - p) / d, ((c + 1) * CELL - p) / d));
+  return Math.min(1, t);
+}
+
+/** S-117d: the lines to show now, [{ x0, y0, x1, y1, open, blocks }]. Where a Beacon would be laid: its ≤ 3 nearest links
+ *  (`open`: it would join). By a laid Beacon that is dark (≤ BEACON_GAP cells): its line to the ring or a lit Beacon, else to
+ *  the nearest one outside its chain. `blocks`: the solid cells on it; at an unexplored cell the line stops, so it tells
+ *  nothing the player hasn't seen. Worked out anew only when the core's cell, what is carried, the roads or a cell on it change. */
+export function roadPreview(game) {
+  const R = roadGraph(game), V = R.pv, w = game.world, n = game.nexus, p = game.player, bs = game.beacons, cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL);
+  const home = game.inNexus(), lay = !home && placeKind(game) === 'beacon' && !liftKind(game) && !placeRefusal(game, 'beacon');
+  let dark = null, best = BEACON_GAP * CELL + EPS;
+  if (!home) for (const b of bs) { const d = R.powered.has(b.i) ? Infinity : Math.hypot(b.x - p.x, b.y - p.y); if (d <= best) { best = d; dark = b; } }
+  const cell = w.idx(cx, cy);
+  if (!V.dirty && V.cell === cell && V.lay === lay && V.dark === dark && V.builds === R.builds && !V.edge.some(i => w.explored[i])) return V.lines;
+  Object.assign(V, { lines: [], cell, lay, dark, builds: R.builds, watch: new Set(), edge: [], dirty: false }); V.n++;
+  const reach = ROAD_LINK * CELL + EPS;
+  const from = (x, y) => { // every end in reach, the ring's too, nearest first
+    const d = Math.hypot(x - n.x, y - n.y), ends = bs.map(b => ({ b, x: b.x, y: b.y, d: Math.hypot(b.x - x, b.y - y) }));
+    if (d > NEXUS_RADIUS) ends.push({ b: null, ...ringPoint(n, x, y, d), d: d - NEXUS_RADIUS });
+    return ends.filter(e => e.d <= reach && e.d > 0).sort((a, b) => a.d - b.d);
+  };
+  const show = (x0, y0, e) => {
+    const cells = lineCells(w, x0, y0, e.x, e.y), cut = cells.findIndex(c => !w.explored[c]), seen = cut < 0 ? cells : cells.slice(0, cut);
+    const blocks = seen.filter(c => w.cells[c] !== T.EMPTY), t = cut < 0 ? 1 : enters(x0, y0, e.x, e.y, cells[cut] % w.w, Math.floor(cells[cut] / w.w));
+    for (const c of seen) V.watch.add(c);
+    if (cut >= 0) V.edge.push(cells[cut]);
+    V.lines.push({ x0, y0, x1: x0 + (e.x - x0) * t, y1: y0 + (e.y - y0) * t, open: cut < 0 && !blocks.length, blocks });
+  };
+  if (lay) { const x = (cx + 0.5) * CELL, y = (cy + 0.5) * CELL; for (const e of from(x, y).slice(0, 3)) show(x, y, e); }
+  if (dark) {
+    const ends = from(dark.x, dark.y).filter(e => !e.b || R.chain.get(e.b.i) !== R.chain.get(dark.i)), e = ends.find(q => !q.b || R.powered.has(q.b.i)) || ends[0];
+    if (e) show(dark.x, dark.y, e);
+  }
+  return V.lines;
 }
 
 /** A link was made since the last look: say so the first time in a world (a lit road; a chain still short of the Nexus). */
@@ -108,6 +157,25 @@ export function drawRoads(r, ctx, left, top, vw, vh) {
     ctx.globalAlpha = 0.9; ctx.lineWidth = 3; ctx.setLineDash([6, 58]); ctx.lineDashOffset = run; ctx.stroke(); ctx.setLineDash([]);
   }
   ctx.restore();
+}
+
+/** S-117d, over the darkness: dotted lines (bright: it would join; dim: something is in the way) and a thin outline on each
+ *  cell in the way. No words (D-483). It keeps clear of the core and still. */
+export function drawRoadPreview(r, ctx) {
+  const lines = roadPreview(r.game);
+  if (!lines.length) return;
+  const w = r.game.world, cells = new Set();
+  ctx.save();
+  ctx.strokeStyle = `rgb(${BEACON_RGB})`; ctx.lineCap = 'round'; ctx.lineWidth = 2.5; ctx.setLineDash([0.1, 9]);
+  for (const l of lines) {
+    for (const c of l.blocks) cells.add(c);
+    const d = Math.hypot(l.x1 - l.x0, l.y1 - l.y0), k = Math.min(1, 22 / (d || 1));
+    ctx.globalAlpha = l.open ? 0.9 : 0.4;
+    ctx.beginPath(); ctx.moveTo(l.x0 + (l.x1 - l.x0) * k, l.y0 + (l.y1 - l.y0) * k); ctx.lineTo(l.x1, l.y1); ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 0.8; ctx.lineWidth = 1.5; ctx.beginPath();
+  for (const c of cells) ctx.rect((c % w.w) * CELL + 2, Math.floor(c / w.w) * CELL + 2, CELL - 4, CELL - 4);
+  ctx.stroke(); ctx.restore();
 }
 
 /** Both maps, under the marks: the same lines, 1 px, dim while the chain is short of the Nexus. */
