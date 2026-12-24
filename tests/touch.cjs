@@ -306,11 +306,15 @@ async function browserChecks(browser, url, check, errors, shots) {
   // 320 px) and under ◎ ⟂ ◇ (568–844 landscape). Phones lay it out 3 + 2. Surge, Echo + 3 buffs, every button shown,
   // plain and Large: the panel overlaps no button or the minimap (portrait: ≥ 6 px clear of it), and the death toast
   // covers neither the panel, a button, ⊕ nor the hint. Large 740×360 also failed before with any 4-digit bank (21.6 px bank font).
+  // Audit 399 (session 378 debt, slice 4): one world for all six sizes, as the toast loop above.
+  const oreCtx = await phone({ width: 320, height: 568 }), pg = await oreCtx.newPage();
+  pg.on('pageerror', e => errors.push('touch ores: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
   for (const vp of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 568, height: 320 }, { width: 667, height: 375 }, { width: 740, height: 360 }, { width: 844, height: 390 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage(), bad = [];
-    pg.on('pageerror', e => errors.push(`touch ores ${vp.width}: ` + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    const bad = [];
+    await pg.setViewportSize(vp);
+    await pg.evaluate(async () => { document.documentElement.classList.remove('text-large'); (await import('/src/toast.js')).clearToasts(); document.getElementById('toast').textContent = ''; }); // as above: the last size's toast gone
     await pg.evaluate(() => { const g = window.__lumen.game; g.setMode('surge'); g.enemies = []; g.spawnTimer = 1e9; g.craft.beacon = 1; g.research.echo = true; g.nexusLevels.lens = 1;
       g.buffs = ['overclock', 'lodestone', 'ballast']; Object.assign(g.bank, { shard: 2750, prism: 1470, lumen: 141, tide: 359, calx: 477 }); g.stats.lumen = g.stats.tide = g.stats.calx = 1;
       document.getElementById('integrity-row').classList.remove('hidden'); g.notify('destabilized'); });
@@ -338,8 +342,8 @@ async function browserChecks(browser, url, check, errors, shots) {
       if (shots && vp.width === 320 && !large) await pg.screenshot({ path: `${shots}/ores-320x568.png` });
     }
     check(`${vp.width}×${vp.height} Surge, ◆ ▲ ● ≈ ⬟ banked: the bank goes 3 + 2 and clears the minimap, buttons and toast, also Large (B-089)`, !bad.length, bad.join(', '));
-    await ctx.close();
   }
+  await oreCtx.close();
 }
 
 module.exports = { browserChecks };

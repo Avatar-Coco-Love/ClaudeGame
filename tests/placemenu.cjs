@@ -22,6 +22,8 @@ async function nodeChecks(check) {
   go(2, 0); const c = tryPlace(g, 'geode');
   check('S-114b a chosen kind goes down whatever was crafted last: a Relay before the Geode, and a Beacon inside the Relay\'s ring (no pick-up)',
     a && g.relays.length === 1 && relays === 1 && inRing && g.beacons.length === 1 && c && g.geodes.length === 1, JSON.stringify({ a, inRing, relays, c }));
+  go(-2, 0); const none = tryPlace(g, 'beacon'); // audit 399: the Beacon is gone from the hands, the core on the Relay
+  check('audit 399 a choice no longer carried does nothing: no pick-up of the Relay underfoot', !none && g.relays.length === 1 && g.craft.relay === 0, JSON.stringify({ none, relays: g.relays.length }));
   const s = g.geodes[0], seen = [];
   let right = 0;
   for (let n = 0; n < 3; n++) {
@@ -76,6 +78,12 @@ async function browserChecks(browser, url, check, errors, shots) {
   await pg.keyboard.up('b'); await pg.waitForTimeout(100); const f = await state(pg);
   check('S-114b with two kinds a move key points at the left one; Esc closes the ring, opens no pause menu, places nothing',
     e.on === 'beacon' && !e2.open && f.relays === 1 && f.beacons === 0 && await pg.evaluate(() => document.getElementById('pause').classList.contains('hidden')), JSON.stringify({ e, e2, f }));
+  // B-180 (audit 399): the page loses focus with ← held (its key up never comes); the next ring still points right.
+  await pg.keyboard.down('b'); await pg.waitForTimeout(400); await pg.keyboard.down('ArrowLeft'); await pg.evaluate(() => {
+    dispatchEvent(new Event('blur')); addEventListener('keyup', e => { if (e.code === 'ArrowLeft') e.stopImmediatePropagation(); }, { capture: true, once: true }); });
+  await pg.keyboard.up('ArrowLeft'); await pg.keyboard.up('b'); const u0 = await state(pg);
+  await pg.keyboard.down('b'); await pg.waitForTimeout(400); await pg.keyboard.press('ArrowRight'); const u = await state(pg); await pg.keyboard.press('Escape'); await pg.keyboard.up('b'); await pg.waitForTimeout(80);
+  check('B-180 the ring closed by a lost focus keeps no direction: opened again, → points at the right one', !u0.open && u.open && u.on === 'geode', JSON.stringify({ u0, u }));
   await pg.evaluate(() => { const g = window.__lumen.game; g.player.x += 3.4 * 32; g.player.y += 64; g.craft.last = 'geode'; }); await pg.waitForTimeout(80);
   await pg.keyboard.press('b'); await pg.waitForTimeout(150); const t = await state(pg);
   check('S-114b a tap of B still places the next kind (the Geode); the hint then says it works by itself, before the pick-up',

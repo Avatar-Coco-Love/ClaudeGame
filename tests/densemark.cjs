@@ -1,7 +1,7 @@
 // S-106b1 dense rock reads by shape (D-430), S-114b as a hatched mass (D-476, terrain.js paintDenseMarks). smoke.cjs calls
 // nodeChecks + browserChecks. Node: in every ring, with facets on and off, a painted chunk strokes the diagonal hatch on each
 // dense cell (and on no other cell) in that ring's dense edge colour, every line on x + y = gap / 2 (mod gap) so it runs on
-// into the next cell; and dense is greyer than its ring's old gem hues (Hearth / Veil / Deep: chroma under Prism's by half).
+// into the next cell and spans the whole cell; and dense is greyer than its ring's old gem hues (Hearth / Veil / Deep: chroma under a third of Prism's).
 // Browser: idle frames repaint no cached chunk (the mark is in the chunk cache, no per-frame cost); DENSEMARK_SHOT=path writes
 // a Hearth screenshot, and path-prot.png the same under protanopia. The hatch checks fail on v1.35.338 (corner ticks, violet
 // and pink). Usage: node tests/densemark.cjs [--browser]
@@ -40,12 +40,12 @@ async function nodeChecks(check) {
       strokes.length = 0;
       paintChunk(w, cv, cx, cy, 1, facets);
       const got = new Map();
-      let joined = true; const lines = new Map();
+      let joined = true; const lines = new Map(), whole = Array.from({ length: 2 * CELL / DENSE_MARK.gap }, (_, i) => { const s = (i + 0.5) * DENSE_MARK.gap, a = Math.max(0, s - CELL); return `${a},${s - a},${s - a},${a}`; }).sort().join(' ');
       for (const s of strokes) if (s.alpha === DENSE_MARK.alpha && s.width === DENSE_MARK.width) for (const [ax, ay, bx, by] of s.moves) {
-        const c = `${Math.floor((ax + bx) / 2 / CELL)},${Math.floor((ay + by) / 2 / CELL)}`; got.set(c, s.style); lines.set(c, (lines.get(c) || 0) + 1);
+        const c = `${Math.floor((ax + bx) / 2 / CELL)},${Math.floor((ay + by) / 2 / CELL)}`; got.set(c, s.style); const [ox, oy] = c.split(',').map(n => n * CELL); if (!lines.has(c)) lines.set(c, []); lines.get(c).push([ax - ox, ay - oy, bx - ox, by - oy].join());
         if (ax + ay !== bx + by || (ax + ay) % DENSE_MARK.gap !== DENSE_MARK.gap / 2) joined = false;
       }
-      const same = joined && [...lines.values()].every(n => n === 2 * CELL / DENSE_MARK.gap) && got.size === want.size && [...want].every(([k, e]) => got.get(k) === e);
+      const same = joined && [...lines.values()].every(l => l.sort().join(' ') === whole) && got.size === want.size && [...want].every(([k, e]) => got.get(k) === e);
       out[`${RINGS[r].name}${facets ? '' : ' flat'}`] = `${got.size}/${want.size}`;
       if (!same) ok = false;
     }

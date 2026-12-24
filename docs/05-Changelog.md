@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.340 — 2026-12-24
+Small fixes:
+- On iPhones, title music and menu sounds should now start from your first tap, and come back after a call.
+- The place ring always follows your arrow keys, even after you switched to another window with one held.
+- The Guide says you can hold Place to choose what to set down.
+
 ## v1.35.339 — 2026-12-24
 More from players' feedback:
 - **Choose what to place.** Hold **B** (or hold ✦ on a phone) and a ring shows everything you carry: point and let go, or

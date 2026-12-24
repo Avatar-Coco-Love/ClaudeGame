@@ -13,7 +13,7 @@ export const GUIDE_CARDS = [
   { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },
   { id: 'call', glyph: '❖', name: 'Call a rift', line: `Spend ${RIFT_CALL_COST} ▲ to open a rift where you stand.`, key: 'call', unlock: 'lens' },
   { id: 'beamMode', glyph: '⟂', name: 'Beam mode', line: 'Cycle the beam modes you have researched. Pulse: release when the cell is marked.', key: 'beamMode', unlock: 'modes' },
-  { id: 'place', glyph: '✦', name: 'Place', line: 'Set down what you carry; on a placed one, pick it up.', key: 'place', unlock: 'place' },
+  { id: 'place', glyph: '✦', name: 'Place', line: 'Set down what you carry (hold to choose which); on a placed one, pick it up.', key: 'place', unlock: 'place' },
   { id: 'matrix', glyph: '⬡', name: 'Core Matrix', line: 'At the Nexus: upgrades, Nexus, Research, Craft.', key: 'matrix' },
 ];
 // S-88b: crafted things that grow the game past the HUD buttons, dim until their price can first be met (● banked).
