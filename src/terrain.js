@@ -42,10 +42,11 @@ function paintGel(g, w, gx, gy, px, py) {
   g.stroke();
 }
 
-/** S-106b1 (D-430): a dense cell's two corner ticks (⌜ top left, ⌟ bottom right) in its ring's edge colour, one path per
- *  colour, so dense reads apart from rock by shape in every ring (tests/colours.cjs 'dense'). Rock gets none. */
+/** S-106b1 (D-430), S-114b (D-476): a dense cell's diagonal hatch (/) in its ring's edge colour, one path per colour, so
+ *  dense reads apart from rock by shape in every ring (tests/colours.cjs 'dense'). The lines join across cells, so a dense
+ *  patch is one hatched mass and never a row of gems. Rock gets none. */
 function paintDenseMarks(g, w, x0, y0) {
-  const { inset: i, arm: a, width, alpha } = DENSE_MARK, paths = new Map();
+  const { gap, width, alpha } = DENSE_MARK, paths = new Map();
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     if (w.get(x0 + x, y0 + y) !== T.DENSE) continue;
     const e = w.look(x0 + x, y0 + y, T.DENSE).edge;
@@ -53,13 +54,12 @@ function paintDenseMarks(g, w, x0, y0) {
     list.push(x * CELL, y * CELL);
   }
   if (!paths.size) return;
-  g.shadowBlur = 0; g.lineWidth = width; g.lineCap = 'square'; g.lineJoin = 'miter'; g.globalAlpha = alpha;
+  g.shadowBlur = 0; g.lineWidth = width; g.lineCap = 'butt'; g.lineJoin = 'miter'; g.globalAlpha = alpha;
   for (const [e, list] of paths) {
     g.strokeStyle = e; g.beginPath();
-    for (let k = 0; k < list.length; k += 2) {
-      const px = list[k], py = list[k + 1], lo = i, hi = CELL - i;
-      g.moveTo(px + lo, py + lo + a); g.lineTo(px + lo, py + lo); g.lineTo(px + lo + a, py + lo);
-      g.moveTo(px + hi, py + hi - a); g.lineTo(px + hi, py + hi); g.lineTo(px + hi - a, py + hi);
+    for (let k = 0; k < list.length; k += 2) for (let s = gap / 2; s < CELL * 2; s += gap) { // the line x + y = s, cut to the cell
+      const px = list[k], py = list[k + 1], a = Math.max(0, s - CELL), b = Math.min(CELL, s);
+      g.moveTo(px + a, py + s - a); g.lineTo(px + b, py + s - b);
     }
     g.stroke();
   }

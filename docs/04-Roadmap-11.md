@@ -15,7 +15,7 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
 - ✅ Esc doesn't open a menu: it opens the pause menu.
 - ◐ "Radiance: why do we need it lit?" The text now says why; more use for it comes with the Nexus work below.
 
-## S-114b, session 398 (Build)
+## S-114b ✅, session 398 (Build, D-476): all four done
 - Geode and Relay share B: hold B opens a radial menu of what can be placed, and the game says so. He felt he had to place the
   Geode before the Relay. A touch equivalent on ✦.
 - A placed Geode must show it is working through its 40–90 s (progress, "it works by itself"): players think it is broken

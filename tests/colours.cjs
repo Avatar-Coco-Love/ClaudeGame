@@ -52,8 +52,8 @@ function groups() {
     loop: /ctx\.strokeRect\(px - h, py - h, 2 \* h, 2 \* h\);[^}]*ctx\.lineTo\(px - d, py\)/.test(knotv), // S-99b1: a knot's interlaced loop (square + 45° square)
     grain: /if \(k > 0 && up\(k - 1\)\) ctx\.lineTo\(x, y\); else ctx\.moveTo\(x, y\);/.test(seamv), // S-102a: a seam's grain line through its cells
     plain: /if \(!\(t in ORE_KIND\) && t !== T\.CACHE && t !== T\.CHORD && t !== T\.TEMPER\) continue;/.test(terr), // rock / dense: no glyph (pass 2 skips them)
-    // S-106b1 (D-430): a dense cell's two corner ticks, painted in paintChunk after the facets, every ring
-    dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?g\.lineTo\(px \+ lo \+ a, py \+ lo\);[\s\S]*?g\.stroke\(\);/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
+    // S-106b1 (D-430): a dense cell's diagonal hatch (S-114b, D-476), painted in paintChunk after the facets, every ring
+    dense: /function paintDenseMarks[\s\S]*?!== T\.DENSE\) continue;[\s\S]*?g\.moveTo\(px \+ a, py \+ s - a\); g\.lineTo\(px \+ b, py \+ s - b\);[\s\S]*?g\.stroke\(\);/.test(terr) && /\n  paintDenseMarks\(g, w, x0, y0\);/.test(terr),
     // S-106b2 (D-432): a minimap / big-map ore ping is its ore's glyph (oreping.js), drawn by hud.js for every non-cache,
     // non-Anomaly mark and by the legend's Ping row; one proof per ore shape
     ...(() => {
@@ -145,7 +145,7 @@ function groups() {
   const olM = src2.match(/BOSS_OUTLINE = \{ 3: '(#[0-9a-f]{6})', 4: '(#[0-9a-f]{6})' \}/), outl = [];
   if (olM) for (const [ring, c] of [['Shoal', olM[1]], ['Kiln', olM[2]]]) for (const o of [...walls, ...ground].filter(o => o.id.startsWith(ring))) { pairs.push([{ id: ring + ' boss outline', c, shape: 'plain' }, { ...o, shape: 'plain' }]); outl.push(o.id); }
   // S-106b1 (D-429/430): each ring's rock vs its own dense, edge vs edge and fill vs fill (Hearth edges ΔE 2 under protanopia):
-  // dense carries its corner ticks, rock is plain.
+  // dense carries its hatch, rock is plain.
   let dense = 0;
   for (const list of [walls, ground]) for (const r of list.filter(o => / rock( fill)?$/.test(o.id))) {
     const d = list.find(o => o.id === r.id.replace('rock', 'dense'));
@@ -179,7 +179,7 @@ function run() {
   out.push({ name: 'colours: read each ring\'s rock vs dense, edge and fill (S-106b1): 5 rings × 2', ok: counts.dense === 10, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the 5 ore pings pairwise on the map (S-106b2): 10 pairs', ok: counts.pings === 10, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
-  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense ticks, ore pings)',
+  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense hatch, ore pings)',
     ok: !missing.length, detail: missing.join(', ') });
   const byShape = (a, b) => a.shape !== b.shape && shapes[a.shape.replace(/\d+$/, '')] && shapes[b.shape.replace(/\d+$/, '')];
   for (const vision of ['normal', 'deuteranopia', 'protanopia', 'tritanopia']) {

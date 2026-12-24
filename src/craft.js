@@ -91,8 +91,10 @@ export function placeRefusal(game, kind = placeKind(game)) {
   return null;
 }
 
-/** Realize a placement. Sets `game.placeKind` + `game.placeResult` ('placed' or a refusal) and notifies the HUD either way. */
-export function tryPlace(game) {
+/** Realize a placement. Sets `game.placeKind` + `game.placeResult` ('placed' or a refusal) and notifies the HUD either way.
+ *  `want` (S-114b, the place ring's choice): place that carried kind here, never a pick-up. */
+export function tryPlace(game, want) {
+  if (want && pickPlace(game, want)) return placeNow(game);
   const at = relayAt(game);
   if (at) return pickUpRelay(game, at); // S-34 (D-092): B / ✦ inside a Relay's ring picks it up instead
   const sink = sinkAt(game);
@@ -103,6 +105,9 @@ export function tryPlace(game) {
   if (decoy) return pickUpDecoy(game, decoy); // S-77a: and on a Decoy
   const geode = geodeAt(game);
   if (geode) return pickUpGeode(game, geode); // S-88a: and on a Geode
+  return placeNow(game);
+}
+function placeNow(game) {
   const kind = placeKind(game), why = placeRefusal(game, kind);
   game.placeKind = kind;
   game.placeResult = why || 'placed';

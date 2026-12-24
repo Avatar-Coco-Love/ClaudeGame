@@ -113,9 +113,10 @@ export const HALL_WORDS = { knot: ['every knot freed', 'a knot shattered'], chor
 export const HALL_DIM = 0.35;
 // S-105d2 (D-426): the hallrun gate's bound on the median minutes from a mid build to a leaning world's last site spent.
 export const HALL_GATE_MIN = 40;
-// S-106b1 (D-430): a dense cell's mark, so dense never rests on colour against rock (Hearth edges ΔE 2 under protanopia,
-// D-429): two corner ticks (top left, bottom right) in its edge colour, painted once per chunk (terrain.js), every ring.
-export const DENSE_MARK = { inset: 6, arm: 8, width: 2, alpha: 0.5 };
+// S-106b1 (D-430), S-114b (D-476): a dense cell's mark, so dense never rests on colour against rock: diagonal hatch lines in
+// its edge colour, `gap` px apart, that run on from cell to cell (a texture, as in a section drawing), never one sign per
+// cell: players read the old corner ticks as ore. Painted once per chunk (terrain.js), every ring. CELL / gap is whole.
+export const DENSE_MARK = { gap: 8, width: 1.5, alpha: 0.4 };
 // S-107a the Antipode (M36, D-434 / D-435, anti.js): under the Gyre's lair (256 worlds), it rises once the Gyre is down and the
 // core comes within BOSS_WAKE_R of the lair centre C (after ANTI_RISE_S). Intent I = C − ANTI_K × (P − C), P the core; it moves
 // to I at ANTI_SPEED px/s through open cells only (a body of ANTI_BODY_R px). Pinned (I in a solid cell, stopped ≥ ANTI_PIN
@@ -144,3 +145,9 @@ export const ANTI_MARK_S = 2, ANTI_PART = 5;
 // A cell broken buzzes at most once per HAPTIC_BREAK_GAP_MS (a Wide beam breaks several cells a frame).
 export const HAPTICS = { break: 8, deposit: 15, upgrade: [30, 40, 30], hurt: 40, relit: [60, 50, 120] };
 export const HAPTIC_BREAK_GAP_MS = 90;
+// S-114b (D-476) the place ring (placemenu.js): B / ✦ held PLACE_HOLD_S opens it, its items PLACE_RING_PX from its middle; a
+// point counts past PLACE_POINT_PX. The hint that names it goes once it was opened, or after PLACE_HINT_S of showing.
+export const PLACE_HOLD_S = 0.25, PLACE_RING_PX = 84, PLACE_POINT_PX = 18, PLACE_HINT_S = 40;
+// S-114b the beam's label (beamlabel.js): on after LABEL_IN_S on one kind of cell, off LABEL_OUT_S after the beam leaves it;
+// a kind's use is said its first LABEL_FULL times a session.
+export const LABEL_IN_S = 0.12, LABEL_OUT_S = 0.7, LABEL_FULL = 3;

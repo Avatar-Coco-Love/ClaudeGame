@@ -18,3 +18,15 @@ Continues `06-Decisions-70.md` (part 70 at 7.2 KB after D-474). Same rules: supe
 - They replace nothing built; they go ahead of `04-Roadmap-10.md`'s queue.
 - Rejected: more site kinds; fast travel (it deletes the haul); hidden room bonuses; timed contracts; a building menu only
   Drift has; the Log as another Guide section (the Guide is already a wall of text).
+
+## D-476 — S-114b: choose what to place, a Geode that shows its work, dense rock as stone, the beam names its target
+- **Hold B / ✦ = a ring of what you carry; a tap is as before.** With two or more choices the tap answers on release (≤ 0.25 s
+  later); with one kind it still answers at once. The choice places the thing (choosing and then pressing again was one step
+  too many), even where a tap would pick something up. The world holds still: choosing is reading, not a reflex test, the same
+  in Drift and Surge. Rejected: number keys per item; cycling with the wheel (hides what you hold); a ring always on screen.
+- **A Geode keeps its 40–90 s** (its rate is balance, D-280): it shows a dial, a thread to the next cell, and "next ◆ in n s,
+  by itself" ahead of the pick-up key. Rejected: hiding the pick-up; a faster first growth.
+- **Dense rock is grey and hatched** (supersedes D-430's corner ticks and the Hearth / Veil / Deep violet and pink, D-022). The
+  lines run on across cells, so a patch is one mass, not a row of signs. Shape still tells it from rock in all four colour
+  visions (D-430's rule stands). Shoal and Kiln keep their hues, already far from ore. Rejected: hatching alone (still pink).
+- **The label** is for cells only; foes and sites are the first meeting's (S-115b). It says the use 3 times, then the name.

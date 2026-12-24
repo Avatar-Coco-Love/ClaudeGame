@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, RELAY_MAX, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, WARD_COST, WARD_STOCK, WARD_MAX, GEODE_COST, GEODE_STOCK, GEODE_MAX, DECOY_STOCK, DECOY_MAX, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
+import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -9,11 +9,13 @@ import { hallNote } from './hallmark.js'; import { burrowerRumble } from './burr
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
 import { unlockedModes } from './beam.js';
-import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, relayAt, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
-import { sinksOn, canCraftSink, craftSink, sinkAt } from './heatsink.js';
-import { canCraftWard, craftWard, wardAt } from './ward.js';
-import { decoyAt } from './decoy.js';
-import { geodeAt, canCraftGeode, craftGeode, GEODE_TOAST } from './geode.js';
+import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
+import { sinksOn, canCraftSink, craftSink } from './heatsink.js';
+import { canCraftWard, craftWard } from './ward.js';
+import { PLACE_NAME, PLACE_MAX, placeToast, liftKind, liftHint } from './placeui.js';
+import { setupPlaceMenu, carried } from './placemenu.js';
+import { setupBeamLabel } from './beamlabel.js';
+import { canCraftGeode, craftGeode } from './geode.js';
 import { WEAVE_REFUSAL } from './weave.js';
 import { chartOn } from './chart.js';
 import { feats, featProgress } from './feats.js';
@@ -166,11 +168,8 @@ function hint() {
     : g.wake ? 'Another Spire is waking — go back and guard it' : g.wakeBlock ? 'Step out and back in to wake the Spire again' : '';
   if (primedHere(g)) return 'Beam a facet: it flips with its two neighbours. Light all 8.'; // S-28 (D-080), both input kinds
   if (spireNeed(g)) return spireNeed(g); // S-111b (D-459): what this Spire needs, fed live
-  if (relayAt(g) && g.cargoTotal() === 0 && g.craft.relay < RELAY_STOCK) return touch ? `Tap ${PLACE_GLYPH.relay}↑ to pick up this Relay` : `${keys.K('place')}: pick up this Relay`; // S-34: the button shows ⊕↑ here
-  if (sinkAt(g) && g.craft.sink < HEATSINK_STOCK) return touch ? `Tap ${PLACE_GLYPH.sink}↑ to pick up this Heat Sink` : `${keys.K('place')}: pick up this Heat Sink`; // S-51
-  if (wardAt(g) && g.craft.ward < WARD_STOCK) return touch ? `Tap ${PLACE_GLYPH.ward}↑ to pick up this Ward` : `${keys.K('place')}: pick up this Ward`; // S-56
-  if (geodeAt(g) && g.craft.geode < GEODE_STOCK) return touch ? `Tap ${PLACE_GLYPH.geode}↑ to pick up this Geode` : `${keys.K('place')}: pick up this Geode`; // S-88a
-  if (decoyAt(g) && g.craft.decoy < DECOY_STOCK) return touch ? `Tap ${PLACE_GLYPH.decoy}↑ to pick up this Decoy` : `${keys.K('place')}: pick up this Decoy`; // S-77a
+  const lift = liftHint(g, touch, keys); if (lift) return lift; // S-34, S-51, S-56, S-77a, S-88a, S-114b
+  if (placeMenu.hintOn()) return touch ? `Hold ${PLACE_GLYPH[placeKind(g)]} to choose what to place` : `Hold ${keys.K('place')} to choose what to place`; // S-114b
   if (g.inNexus()) return touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
@@ -193,7 +192,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, !!sinkAt(g), !!wardAt(g), !!decoyAt(g), !!geodeAt(g), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, !!relayAt(g), endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), goalHint(g) && coreCells(g), spireNeed(g), spireTip(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), goalHint(g) && coreCells(g), spireNeed(g), spireTip(g)].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -219,7 +218,7 @@ function updateHud() {
     $('mode-name').textContent = BEAM_MODES[g.beamMode].name; // S-17: the button names the current mode
     $('mode-glyph').textContent = BEAM_MODES[g.beamMode].glyph || '⟂'; // S-55: Arc shows a zigzag
     const pk = placeKind(g), pn = PLACE_NAME[pk]; // S-16, S-22: shown while anything is carried: the item B / ✦ places, and its count
-    const lift = relayAt(g) ? 'relay' : sinkAt(g) ? 'sink' : wardAt(g) ? 'ward' : decoyAt(g) ? 'decoy' : geodeAt(g) ? 'geode' : null; // S-34, S-51: on a Relay / Heat Sink the same button picks it up (touch players have no B key)
+    const lift = liftKind(g); // S-34, S-51: on a Relay / Heat Sink the same button picks it up (touch players have no B key)
     $('beacon-btn').classList.toggle('hidden', g.craft.beacon + g.craft.relay + g.craft.sink + g.craft.ward + g.craft.decoy + g.craft.geode < 1 && !lift);
     $('place-glyph').textContent = PLACE_GLYPH[lift || pk];
     $('beacon-count').textContent = lift ? '↑' : g.craft[pk];
@@ -256,7 +255,7 @@ function updateHud() {
     if (ev === 'wake-failed') { toast('Wake failed — step out and back in', 3800, KEEP); persist(); }
     if (ev === 'beam-mode') { toast(BEAM_MODES[g.beamMode].name, 1200, NOW); flashModeName(); }
     if (ev === 'echo-order') { toast(`Echo: ${orderLabel(g)}`, 1400, NOW); persist(); } // S-43
-    if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
+    if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult, g), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
     if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
     if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
     if (ev === 'weave-refused') toast(WEAVE_REFUSAL[g.weave.refused], 1600, NOW); // S-79a: once per hold
@@ -308,23 +307,12 @@ function closePanel() {
 let panelTab = 'core'; // last Matrix tab, remembered for this page session (S-1)
 function seen(g, k) { return g.stats[k] > 0 || g.bank[k] > 0; } // a later ore's chip shows once it was ever held (Lumen's rule, S-10)
 const costHtml = c => KINDS.filter(k => c[k]).map(k => `<span class="${k}">${RESOURCE[k].glyph}${c[k]}</span>`).join(' ');
-// S-16, S-22: placement outcomes, short so they read mid-run (D-060).
-const PLACE_NAME = { beacon: 'Beacon', relay: 'Relay', sink: 'Heat Sink', ward: 'Ward', decoy: 'Decoy', geode: 'Geode' };
-const PLACE_MAX = { beacon: BEACON_MAX, relay: RELAY_MAX, sink: HEATSINK_MAX, ward: WARD_MAX, decoy: DECOY_MAX, geode: GEODE_MAX };
-function placeToast(kind = 'beacon', why) {
-  const n = PLACE_NAME[kind];
-  return { placed: `${n} placed`, none: `No ${n}s — craft at the Nexus`, blocked: 'Blocked', nexus: 'Too near the Nexus',
-    near: `Too near a ${n}`, vault: 'Too near a vault', spire: 'Too near a Spire', max: `${n} limit (${PLACE_MAX[kind]})`,
-    kiln: 'Only on Kiln floor', ...GEODE_TOAST, // S-51, S-88a
-    picked: kind === 'relay' ? 'Relay picked up — place it further out' : `${n} picked up`,
-    carrying: kind === 'relay' ? 'Already carrying a Relay' : `Already carrying ${{ ward: WARD_STOCK, decoy: DECOY_STOCK, geode: GEODE_STOCK }[kind] || HEATSINK_STOCK} ${n}s` }[why] || ''; // S-34
-}
 // S-16, S-22: the Craft tab's rows. Stock, not levels: the value line says what is carried and placed.
 function craftRow(id, desc, stock, cost, can, craftIt) {
   const g = game, row = document.createElement('div'), list = { beacon: g.beacons, relay: g.relays, sink: g.sinks, ward: g.wards, decoy: g.decoys, geode: g.geodes }[id];
   row.className = 'upgrade'; row.dataset.id = id;
   row.innerHTML = `
-    <div class="u-main"><div class="u-name">${PLACE_NAME[id]}</div><div class="u-desc">${desc} ${input.usingTouch ? `Tap ${PLACE_GLYPH[id]}` : `Press ${keys.K('place')}`} out in the caves</div>
+    <div class="u-main"><div class="u-name">${PLACE_NAME[id]}</div><div class="u-desc">${desc} ${input.usingTouch ? `Tap ${PLACE_GLYPH[id]}` : `Press ${keys.K('place')}`} out in the caves${carried(g).length > 1 ? ' (hold it to choose)' : ''}</div>
       <div class="u-val">Carried <b>${g.craft[id]}/${stock}</b> · Placed ${list.length}/${PLACE_MAX[id]}</div>
       ${g.craft[id] > 0 ? `<button class="pick${placeKind(g) === id ? ' on' : ''}">${placeKind(g) === id ? 'Places next' : 'Place this next'}</button>` : ''}</div>
     <button class="buy" ${can(g) ? '' : 'disabled'}>${costHtml(cost)}</button>`;
@@ -448,7 +436,10 @@ function renderPanel() {
 $('matrix-btn').addEventListener('click', openPanel);
 $('scan-btn').addEventListener('click', () => input.pressed.add('scan'));
 $('mode-btn').addEventListener('click', () => input.pressed.add('beamMode'));
-$('beacon-btn').addEventListener('click', () => input.pressed.add('place'));
+let placeWant = null; // S-114b: the kind picked in the place ring; the next played frame places it
+const placeMenu = setupPlaceMenu({ $, back, input, settings, saveSettings, game: () => game, choose: k => { placeWant = k; },
+  live: () => !paused && !panelOpen && !endingOpen && !game.endSeq && back.top() === 'play' });
+const beamLabel = setupBeamLabel($('beam-label'), renderer); // S-114b: the name of what the beam hits
 $('echo-btn').addEventListener('click', () => input.pressed.add('echoOrder')); // S-43
 $('call-btn').addEventListener('click', () => input.pressed.add('call')); // S-63
 input.mapEl = $('minimap'); // D-252: the input layer tells a tap on the minimap (opens the map) from a swipe (aims)
@@ -555,11 +546,11 @@ function frame(now) {
     const sp = renderer.worldToScreen(game.player.x, game.player.y);
     // S-11/S-13: F or Q pressed while paused or under the Matrix is dropped, never queued; during a hitstop it waits (B-024).
     const take = k => (paused || panelOpen || game.hitstop <= 0) && input.consume(k);
-    const scan = take('scan'), beamMode = take('beamMode'), place = take('place'), echoOrder = take('echoOrder'), call = take('call'); // S-16: B / ✦ (and S-43 R / ◇) follow the same rule
+    const scan = take('scan'), beamMode = take('beamMode'), place = take('place') || placeWant, echoOrder = take('echoOrder'), call = take('call'); // S-16: B / ✦ (and S-43 R / ◇) follow the same rule
     const intent = (paused || panelOpen) ? { move: { x: 0, y: 0 }, aim: null, fire: false, cancel: true } : { ...input.read(sp), scan, beamMode, place, echoOrder, call };
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open && !pause.open) { // S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open && !pause.open && !placeMenu.open) { // S-114b: + the place ring; S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
-      else renderer.revealed(game.update(dt, intent));
+      else { renderer.revealed(game.update(dt, intent)); placeWant = null; placeMenu.tick(dt); }
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
       updateHud();
       saveTimer += dt;
@@ -569,9 +560,10 @@ function frame(now) {
       audio.beam(false); game.beam.charge = 0; // S-14: pausing drops a Pulse charge unfired
     }
     renderer.draw(dt, input);
+    beamLabel.update(game, dt, !paused && !panelOpen && !endingOpen && !game.endSeq && !mapView.open && !pause.open && !placeMenu.open && !tutCard.open); // S-114b
     mapView.draw(); // D-191
     // S-41 (D-109): the real (unclamped) gap between played frames, which includes the browser's canvas raster
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && !placeMenu.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
   }
   // S-44: the music bed follows the world (silent under the Ending sequence / card); on the title the calm Hearth bed plays (S-114a).
   const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open || pause.open); // S-103c1: banner + boss music, one rule

@@ -12,6 +12,7 @@
 // `game.geodeLoose` (saved; ordinary ore, never re-crusted).
 import { CELL, T, NEXUS_RADIUS, MATERIAL, ORE_WORTH, ORE_KIND, RESOURCE, GEODE_COST, GEODE_STOCK, GEODE_MAX, GEODE_GAP, GEODE_PICK_R,
   GEODE_RATE, GEODE_HOLD, GEODE_TOAST_S, PLACE_BURST } from './config.js';
+const GEODE_DIAL_R = 15; // S-114b: the progress dial's radius, px
 import { seededStream } from './world.js';
 
 const NBR = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
@@ -101,6 +102,17 @@ export function recrust(game, x, y) {
   w.retype(x, y, T.ROCK);
 }
 
+/** The cell its next growth turns, or -1: full, or no plain rock beside it. Pure (a fresh stream per growth count). */
+function nextCell(w, s) {
+  const free = s.grown.length < GEODE_HOLD ? rockNbrs(w, s) : [];
+  return free.length ? free[Math.floor(seededStream(w.seed, 'geode:' + s.i + ':' + s.n)() * free.length)] : -1;
+}
+/** S-114b (D-476): what a placed Geode is doing: 'grow' (k 0…1 to the next cell, `left` s, the cell), 'full' or 'stuck'. */
+export function geodeWork(game, s) {
+  const cell = nextCell(game.world, s), P = growS(s.kind);
+  return cell >= 0 ? { state: 'grow', k: Math.min(1, s.t / P), left: Math.max(0, P - s.t), cell } : { state: s.grown.length ? 'full' : 'stuck', k: s.grown.length ? 1 : 0, left: 0, cell };
+}
+
 /** Once a frame, after every beam (core, Echo) and before the pickups move: grow, and lift yield out of re-crusted rock. */
 export function updateGeodes(game, dt) {
   const gs = game.geodes, w = game.world;
@@ -116,13 +128,12 @@ export function updateGeodes(game, dt) {
   for (const s of gs) {
     s.pulse = Math.max(0, s.pulse - dt);
     s.grown = s.grown.filter(c => w.cells[c] === s.kind); // a lair restamp or other retype took it back
-    const free = s.grown.length < GEODE_HOLD ? rockNbrs(w, s) : [];
-    if (!free.length) { s.t = 0; continue; }
+    const c = nextCell(w, s);
+    if (c < 0) { s.t = 0; continue; }
     s.t += dt;
     const P = growS(s.kind);
     if (s.t < P) continue;
     s.t -= P;
-    const c = free[Math.floor(seededStream(w.seed, 'geode:' + s.i + ':' + s.n)() * free.length)];
     s.n++;
     s.grown.push(c);
     w.retype(c % w.w, Math.floor(c / w.w), s.kind);
@@ -173,7 +184,8 @@ function hexagon(ctx, x, y, r) {
   ctx.closePath();
 }
 
-/** World pass: a filled hexagon in its ore's edge colour, a ring that swells once per growth. */
+/** World pass: a filled hexagon in its ore's edge colour, a ring that swells once per growth. S-114b (D-476): round it a dial
+ *  that fills to the next growth, and a thread that creeps to the cell being turned, so a placed Geode is seen to work. */
 export function drawGeodes(r, ctx, left, top, vw, vh) {
   const gs = r.game.geodes;
   if (!gs.length) return;
@@ -185,6 +197,14 @@ export function drawGeodes(r, ctx, left, top, vw, vh) {
     ctx.fillStyle = col; ctx.strokeStyle = col;
     ctx.globalAlpha = 0.75; hexagon(ctx, s.x, s.y, 8); ctx.fill();
     ctx.globalAlpha = 0.95; ctx.lineWidth = 2; hexagon(ctx, s.x, s.y, 11); ctx.stroke();
+    const q = geodeWork(r.game, s), noon = -Math.PI / 2;
+    ctx.globalAlpha = 0.25; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(s.x, s.y, GEODE_DIAL_R, 0, Math.PI * 2); ctx.stroke();
+    if (q.k > 0) { ctx.globalAlpha = 0.95; ctx.beginPath(); ctx.arc(s.x, s.y, GEODE_DIAL_R, noon, noon + Math.PI * 2 * q.k); ctx.stroke(); }
+    if (q.state === 'grow') {
+      const w = r.game.world, tx = (q.cell % w.w + 0.5) * CELL, ty = (Math.floor(q.cell / w.w) + 0.5) * CELL, d = Math.hypot(tx - s.x, ty - s.y), a = GEODE_DIAL_R / d, b = a + (1 - a) * q.k;
+      ctx.globalAlpha = 0.6; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(s.x + (tx - s.x) * a, s.y + (ty - s.y) * a); ctx.lineTo(s.x + (tx - s.x) * b, s.y + (ty - s.y) * b); ctx.stroke();
+      ctx.globalAlpha = 0.15 + 0.35 * q.k; ctx.strokeRect(tx - CELL / 2 + 3, ty - CELL / 2 + 3, CELL - 6, CELL - 6);
+    }
     if (k > 0) { ctx.globalAlpha = 0.8 * k; ctx.lineWidth = 2; hexagon(ctx, s.x, s.y, 11 + (1 - k) * 12); ctx.stroke(); }
   }
   ctx.restore();

@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.35.338';
+export const VERSION = '1.35.339';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -173,9 +173,9 @@ export const SPIRE_WAKE_RGB = '255, 122, 61'; // the charge ring + clock facets 
 // S-8 depth rings (D-022). d = cells from the Nexus centre; a cell belongs to the last ring whose r0 ≤ d (the corners are Deep).
 // Each ring recolours ROCK/DENSE and multiplies only their hp; ore, bedrock and the cell layout are the same everywhere.
 export const RINGS = [
-  { name: 'Hearth', r0: 0,  rockFill: '#17215a', rockEdge: '#3d6bff', denseFill: '#231658', denseEdge: '#8a5cff', hpMul: 1 },
-  { name: 'Veil',   r0: 24, rockFill: '#0f2c40', rockEdge: '#2fc4b0', denseFill: '#26164e', denseEdge: '#a070ff', hpMul: 1.4 },
-  { name: 'Deep',   r0: 48, rockFill: '#1c1048', rockEdge: '#6a4dff', denseFill: '#33103f', denseEdge: '#e04cc8', hpMul: 2 },
+  { name: 'Hearth', r0: 0,  rockFill: '#17215a', rockEdge: '#3d6bff', denseFill: '#141a34', denseEdge: '#6f7fa8', hpMul: 1 },
+  { name: 'Veil',   r0: 24, rockFill: '#0f2c40', rockEdge: '#2fc4b0', denseFill: '#12222c', denseEdge: '#5f8494', hpMul: 1.4 },
+  { name: 'Deep',   r0: 48, rockFill: '#1c1048', rockEdge: '#6a4dff', denseFill: '#181432', denseEdge: '#7d76a0', hpMul: 2 },
   // S-46a (D-122): only a 256 world (profile rings 5) reaches these. Edges held ΔE ≥ 25 from the ore, Anomaly amber and
   // the other new ring under 3 colour-blind sims (tests/colours.cjs). Shoal glassy mint + ice, Kiln ember + rose.
   { name: 'Shoal',  r0: 80, rockFill: '#0c2a26', rockEdge: '#3a9a80', denseFill: '#0e1c30', denseEdge: '#3f6890', hpMul: 2.2 },

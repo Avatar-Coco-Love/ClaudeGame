@@ -263,7 +263,7 @@ export class Game {
     updateScan(this, dt);
     if (intent.scan) tryScan(this);
     if (intent.beamMode && cycleBeamMode(this)) this.notify('beam-mode');
-    if (intent.place) tryPlace(this); // S-16
+    if (intent.place) tryPlace(this, typeof intent.place === 'string' ? intent.place : null); // S-16; S-114b: a kind = the place ring's choice
     if (intent.echoOrder && cycleEchoOrder(this)) this.notify('echo-order'); // S-43
     if (intent.call && this.nexusLevels.lens) { this.callResult = callRift(this); if (this.callResult) this.notify('rift-call'); } // S-63: a refusal says why
     this.updateBeam(dt, intent);

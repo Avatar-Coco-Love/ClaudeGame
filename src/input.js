@@ -32,7 +32,8 @@ export class Input {
         if (act === 'matrix' || ((code === 'Enter' || code === 'NumpadEnter') && !(e.target instanceof HTMLButtonElement))) this.pressed.add('matrix');
         if (code === 'Escape') this.pressed.add('escape');
         // map (D-191); mute; scan (S-11, ignored until unlocked); beamMode (S-13); place (S-16, refused with a toast when there is none); echoOrder (S-43); call (S-63)
-        if (act === 'mute' || act === 'scan' || act === 'beamMode' || act === 'place' || act === 'echoOrder' || act === 'call' || act === 'map') this.pressed.add(act);
+        if (act === 'place' && this.onPlace?.()) { /* S-114b: placemenu.js answers on the key's way up (a tap) or at its hold */ }
+        else if (act === 'mute' || act === 'scan' || act === 'beamMode' || act === 'place' || act === 'echoOrder' || act === 'call' || act === 'map') this.pressed.add(act);
       }
       this.keys.add(code);
       if (code === this.bindings.mine || code === 'Space' || code.startsWith('Arrow')) e.preventDefault();
