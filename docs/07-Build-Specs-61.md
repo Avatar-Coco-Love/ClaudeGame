@@ -4,7 +4,7 @@ Continues `07-Build-Specs-60.md` (play-test, build order). **M44 light roads:** 
 **M45 old works:** structures that teach it. One PR each; the same rule in both modes; new code in new modules
 (`game.js`, `main.js`, `config.js` and `render.js` are near 600 lines), numbers in `config-2.js`.
 
-## S-117a — light roads: Beacons that see each other join (no save change)
+## S-117a ✅ (D-479) — light roads: Beacons that see each other join (no save change)
 - Two Beacons join when they are ≤ `ROAD_LINK` 9 cells apart and the straight line between them crosses only open floor; a Beacon joins
   the Nexus when that line reaches its ring (≤ 9 cells from the ring). Joined = a thin cyan line on the floor and on both maps. So the
   road is what you **carve**: a bend needs a Beacon, a leftover rock breaks the line, and you see at once which.

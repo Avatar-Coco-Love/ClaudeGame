@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, BEACON_LIGHT, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
+import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -257,6 +257,7 @@ function updateHud() {
     if (ev === 'beam-mode') { toast(BEAM_MODES[g.beamMode].name, 1200, NOW); flashModeName(); }
     if (ev === 'echo-order') { toast(`Echo: ${orderLabel(g)}`, 1400, NOW); persist(); } // S-43
     if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult, g), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
+    if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
     if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
     if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
     if (ev === 'weave-refused') toast(WEAVE_REFUSAL[g.weave.refused], 1600, NOW); // S-79a: once per hold
@@ -391,7 +392,7 @@ function renderPanel() {
   const list = $('upgrade-list');
   list.innerHTML = '';
   if (panelTab === 'craft') {
-    list.appendChild(craftRow('beacon', `Placed light: brightens ${BEACON_LIGHT} px for good and marks the map.`, BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
+    list.appendChild(craftRow('beacon', 'A lamp you leave for good. In a clear line, up to 9 cells apart, Beacons join into a road: fly 40 % faster on it.', BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
     list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
     list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56

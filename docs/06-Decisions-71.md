@@ -51,3 +51,17 @@ Continues `06-Decisions-70.md` (part 70 at 7.2 KB after D-474). Same rules: supe
   it is the world's goal, not a find. Two lines was the wish; at 390 px the longest rules take three (cutting them would cut rules).
 - Rejected: `SAVE_FORMAT` + the save (a New World would forget); a hook in every pay function (17 places to miss); names on "?"
   rows (spoils the find); building a Game on every title load to fill it early (paid by everyone, for one moment).
+
+## D-479 — S-117a light roads: what a clear line is, and what the road does not do (v1.35.342)
+- **The line runs cell centre to cell centre** and every cell it crosses must be open floor. Where it passes exactly through a
+  corner, the two cells beside it count too: the core can't fly between two rocks that touch at a corner, so neither can light.
+- **To the Nexus:** ≤ 9 cells from the ring, and the line stops at the ring.
+- **Told twice, not once:** the spec's toast says "fly faster", which is untrue of a chain still short of the Nexus. That one says
+  "Joined. Lead the light to the Nexus to use it"; the first lit road says the spec's line. Each once; a loaded world that
+  has a road is not told again (derived, nothing saved). The higher cue also plays when mining the last rock joins a line.
+- **B lifts a Beacon within 1 cell**, not the other kinds' 1.5, and before a Relay whose ring holds it (its spot is the smallest).
+  Its hint waits until the core is nearly still, else every post of a road would flash it.
+- **A tow is sped up only as far as its line holds** (≤ 338 px/s): at top Thrusters × 1.4 the bolide would lag past
+  `BOLIDE_TAUT` and jerk the core back.
+- Rejected: no boost at all while towing (a road home is what a hauler wants); a wider reach to the Nexus than between
+  Beacons (one number is easier to learn); marking the rock that blocks a line (the missing line already says it).

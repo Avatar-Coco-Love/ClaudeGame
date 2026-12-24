@@ -5,6 +5,8 @@
 // `attach` puts `game.beacons` itself in `renderer.lightSets`. World drawing of the beacon glyph is here too.
 import { CELL, T, NEXUS_RADIUS, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_GAP, BEACON_LIGHT, BEACON_REVEAL, BEACON_RGB,
   RELAY_COST, RELAY_STOCK, RELAY_MAX, RELAY_MIN_D, RELAY_GAP, RELAY_R, RELAY_LIGHT, RELAY_RGB, PLACE_BURST } from './config.js';
+import { BEACON_PICK_R } from './config-2.js';
+import { roadJoined } from './road.js';
 import { SPIRE_HALF } from './spire.js';
 import { sinkRefusal, sinkAt, pickUpSink, makeSink, SINK_COLOR } from './heatsink.js';
 import { wardRefusal, wardAt, pickUpWard, makeWard, WARD_COLOR } from './ward.js';
@@ -95,6 +97,8 @@ export function placeRefusal(game, kind = placeKind(game)) {
  *  `want` (S-114b, the place ring's choice): place that carried kind here, never a pick-up. */
 export function tryPlace(game, want) {
   if (want) return pickPlace(game, want) && placeNow(game);
+  const beacon = beaconAt(game);
+  if (beacon) return pickUpBeacon(game, beacon); // S-117a: on a Beacon (first: its spot is the smallest, a Relay's ring may hold it)
   const at = relayAt(game);
   if (at) return pickUpRelay(game, at); // S-34 (D-092): B / ✦ inside a Relay's ring picks it up instead
   const sink = sinkAt(game);
@@ -115,7 +119,7 @@ function placeNow(game) {
   if (why) return false;
   const p = game.player, w = game.world, i = Math.floor(p.y / CELL) * w.w + Math.floor(p.x / CELL);
   game.craft[kind]--;
-  game.audio.beacon();
+  if (kind !== 'beacon') game.audio.beacon();
   if (kind === 'sink') {
     const s = makeSink(w, i);
     game.sinks.push(s);
@@ -148,8 +152,27 @@ function placeNow(game) {
   }
   const b = makeBeacon(w, i);
   game.beacons.push(b);
+  game.audio.beacon(roadJoined(game)); // S-117a: a third higher when it joins another or the Nexus
   game.revealQueue.push(...w.reveal(b.x, b.y, BEACON_REVEAL * CELL));
   if (game.motionOn()) game.burst(b.x, b.y, PLACE_BURST.n, BEACON_COLOR, PLACE_BURST.speed);
+  return true;
+}
+
+/** S-117a: the Beacon the core is on (within BEACON_PICK_R cells), or null. */
+export function beaconAt(game) {
+  const p = game.player;
+  return game.beacons.find(b => Math.hypot(p.x - b.x, p.y - b.y) < BEACON_PICK_R * CELL) || null;
+}
+/** S-117a: a placed Beacon back into stock, free, so a road can be re-laid. Spliced in place (the Renderer's light set). */
+function pickUpBeacon(game, b) {
+  game.placeKind = 'beacon';
+  if (game.craft.beacon >= BEACON_STOCK) { game.placeResult = 'carrying'; game.notify('beacon'); return false; }
+  game.beacons.splice(game.beacons.indexOf(b), 1);
+  game.craft.beacon++; game.craft.last = 'beacon';
+  game.placeResult = 'picked';
+  game.audio.beacon();
+  if (game.motionOn()) game.burst(b.x, b.y, PLACE_BURST.n, BEACON_COLOR, PLACE_BURST.speed);
+  game.notify('beacon');
   return true;
 }
 

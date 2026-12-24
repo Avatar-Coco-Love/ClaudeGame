@@ -152,5 +152,10 @@ export const PLACE_HOLD_S = 0.25, PLACE_RING_PX = 84, PLACE_POINT_PX = 18, PLACE
 // a kind's use is said its first LABEL_FULL times a session.
 export const LABEL_IN_S = 0.12, LABEL_OUT_S = 0.7, LABEL_FULL = 3;
 
+// S-117a light roads (D-479, road.js): Beacons join up to ROAD_LINK cells apart (centre to centre; to the Nexus: from its ring); on
+// a road that reaches the Nexus, within ROAD_W cells of the line, the core flies ROAD_SPEED × faster, eased over ROAD_EASE_S.
+export const ROAD_LINK = 9, ROAD_SPEED = 1.4, ROAD_W = 1, ROAD_EASE_S = 0.3;
+export const BEACON_PICK_R = 1; // B / ✦ within this many cells of a Beacon picks it up (under BEACON_GAP / 2, so never two)
+
 // S-115a the Log (log.js): how often the live world is looked at for a kind newly met or done.
 export const LOG_SCAN_S = 0.5;

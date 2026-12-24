@@ -32,7 +32,7 @@ S-115b, S-117b, S-116b, S-118b, S-117c.
 2. **A glossary of events that shows which you have done:** S-115a ✅ the Log ("?", met, done; survives a New World).
 3. **The Nexus does more than be a hub, Radiance included:** S-116a ore broken in its light banks itself · S-116b the Nexus
    asks for a site you have met and not done.
-4. **Drift needs love, building:** S-117a light roads (Beacons in line join; fly 1.4 × on them) · S-117b a road powers what
+4. **Drift needs love, building:** S-117a ✅ (D-479) light roads (Beacons in line join; fly 1.4 × on them) · S-117b a road powers what
    stands beside it · S-117c set rock, walls that stay. The same rules in Surge.
 
 Milestones, versions given in the order they close (as M31 / M33): **M43 the Log and the living Nexus** (S-115a, b, S-116a, b) ·

@@ -4,7 +4,7 @@ import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS
 import { noteGel } from './gel.js';
 import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
-import { BEACON_COLOR, RELAY_COLOR } from './craft.js';
+import { BEACON_COLOR, RELAY_COLOR } from './craft.js'; import { drawRoadMarks } from './road.js';
 import { drawSpireMarks } from './spire.js';
 import { drawSpireBand } from './spirehint.js';
 import { drawAnomalyMarks } from './anomaly.js';
@@ -98,6 +98,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawChartMarks(m, g, sc, mw); // S-52: charted currents / seen vents (Nexus Chart), under the placed marks
   if (note && g.chartArrows && g.nexusLevels.chart) note('current', g.nexus.x, g.nexus.y); // chart lists hold in-window chunks only
   if (note && g.chartVents && (g.nexusLevels.chart || 0) >= 2) note('vent', g.nexus.x, g.nexus.y);
+  drawRoadMarks(m, g, sc); // S-117a: the light roads, under the Beacons' dots
   m.fillStyle = BEACON_COLOR; // S-16: placed beacons, always shown
   for (const b of g.beacons) { m.beginPath(); m.arc(b.x * sc, b.y * sc, 2, 0, Math.PI * 2); m.fill(); }
   m.strokeStyle = RELAY_COLOR; m.lineWidth = 1.5; // S-22: placed Relays, a cyan ring, always shown
