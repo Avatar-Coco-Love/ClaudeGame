@@ -29,3 +29,19 @@ Continues `09-Implementation-Log-50.md` (part 50 at 7.7 KB after session 400). N
 - **B-182** a tap on ✦ right after a slide on its ring did nothing (about 1 in 2 with a fast finger; Chromium takes it as stopping a fling and
   sends no click). The lift now counts. It also made `placemenu.cjs` fail at random on `main`: 0 of 4 runs after.
 - Screenshots viewed: 1280 × 800 and 390 × 844, dense and plain rock under the beam: the cell is clear, grey hatch against teal facets.
+
+## Audit 404 — the Log, light roads, beam note, ✦ tap sweep; toasts leave the core (v1.35.345, D-484)
+- No subagent tool: sweep in-session (D-232): `beamnote`, `log`, `logui`, `road`, `placemenu`, `placeui`, `craft`, the hatch crack, their tests,
+  `bossbar`, `toast`, privacy page. `road.js`, `log.js` (fill, New World / New Cycle / Grow, count bases) and B-182's lift: no bug found.
+- **B-183** (fixed): a cell's one note counted as said on its first frame, so opening the map or the pause menu over it lost it for good. Now 1.5 s.
+- **B-184** (fixed): on a 568 × 320 phone a toast in a boss fight lay on the boss's health bar (both under the bank card).
+- **Toasts measured** (surgebot, 6 seeds × 10 min, start and mid build, both modes): 1.0–1.1 a minute, 3 s each, up 5–8 % of the time the beam
+  is on; most often "Deposited", rifts, weather, rings, Anomalies. Gap to the core: portrait 44 px, 1280 × 800 127 px (4 cells above, where
+  the beam reaches). Now 232 / 94 (320 × 568) / 239 px. Fails on v1.35.344 at every size. Other persistent text near the core: none.
+- `docs.cjs` read only `###` decision headings: 250 of 481 were never checked for a double number (none was). Fixed; it now fails if it reads < 90 %.
+- Perf (`tools/perf.cjs`, phone, against v1.35.340): home, base, loot and 20 Beacons the same within run-to-run noise.
+- Privacy page: names the one-time hints and the Log among what is kept and deleted.
+- Debt (378), slice 5: touch's title and HUD-row loops in one page each, the file 48 → 37 s, same 39 checks.
+- D-478…D-483 match the code (`BEACON_COST` is still 5: D-481's 2 ▲ comes with S-117d). Screenshots viewed: 1280 × 800, 390 × 844, 568 × 320 with a boss.
+- Workflow review (D-138): both text complaints (label, toasts) sat behind a test comment that excused them ("brief, not counted"): an exemption in
+  a check needs a number behind it. Too little: measuring what a player sees over ten minutes, not one frame.

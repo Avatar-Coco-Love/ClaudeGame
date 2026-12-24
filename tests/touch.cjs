@@ -23,10 +23,11 @@ async function browserChecks(browser, url, check, errors, shots) {
   const phone = vp => browser.newContext({ isMobile, hasTouch, deviceScaleFactor, userAgent, viewport: vp });
 
   // ---- Landscape title at 844×390 and 667×375: h1 starts on screen; scrolling #title to its end shows the version line.
+  { const ctx = await phone({ width: 844, height: 390 }), pg = await ctx.newPage(); // audit 404 (378's debt, slice 5): one page for both
+  pg.on('pageerror', e => errors.push('touch title: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
   for (const vp of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push('touch title: ' + e.message));
-    await pg.goto(url); await titleUp(pg);
+    await pg.setViewportSize(vp); await pg.evaluate(() => { document.getElementById('title').scrollTop = 0; }); await settle(pg);
     if (shots && vp.width === 844) await pg.screenshot({ path: `${shots}/title-844x390.png` });
     const h1 = await rect(pg, '#title h1');
     await pg.evaluate(() => { const t = document.getElementById('title'); t.scrollTop = t.scrollHeight; });
@@ -34,8 +35,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     const foot = await rect(pg, '.foot'), ver = await pg.textContent('#version');
     check(`landscape title ${vp.width}×${vp.height}: logo on screen, version line reachable (S-17)`,
       h1.t >= 0 && foot.t >= 0 && foot.b <= vp.height && /v\d/.test(ver), JSON.stringify({ h1Top: h1.t, h1H: h1.h, foot, ver }));
-    await ctx.close();
   }
+  await ctx.close(); }
 
   // ---- Landscape HUD at 844×390: ♪ over ≡ left of the minimap (S-97b), all above y 110; targets ≥ 44 px; ♪/≡ ≥ 8 px apart.
   {
@@ -67,11 +68,12 @@ async function browserChecks(browser, url, check, errors, shots) {
   // ---- B-034 (S-25): four landscape phones, Surge, ◆ ▲ ● at 4 digits, ◎ ⟂ ✦ shown: no two HUD rects overlap, ◎ starts ≥ 8 px
   // right of the bank panel, every button ≥ 44 px. At 568×320 ◎ used to start at 168 px, inside the 12–239 px panel.
   // Audit 139: plus 320×568 and 412×915 portrait (the column; ◎ sits under the panel there, so no ◎ gap rule).
+  { const ctx = await phone({ width: 568, height: 320 }), pg = await ctx.newPage(); // audit 404 (378's debt, slice 5): one world for all six
+  pg.on('pageerror', e => errors.push('touch row: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
   for (const vp of [{ width: 568, height: 320 }, { width: 640, height: 360 }, { width: 667, height: 375 }, { width: 844, height: 390 }, { width: 320, height: 568 }, { width: 412, height: 915 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push(`touch row ${vp.width}: ` + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    await pg.setViewportSize(vp);
     // portrait: a 256 world's realistic top (◆ ▲ 4 digits, ● ≈ ⬟ 3: its whole supply is ~6000 / 5000 / 550 / 300 / 350)
     await pg.evaluate(tall => { const { game: g, dev } = window.__lumen; dev.setMode('surge'); g.demo = true; g.enemies = [];
       Object.assign(g.bank, tall ? { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 } : { shard: 8888, prism: 8888, lumen: 8888 });
@@ -86,8 +88,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     check(`${vp.width}×${vp.height} ${vp.width > vp.height ? 'landscape' : 'portrait'}, Surge, 4-digit bank, ◎ ⟂ ◇ ❖ ✦: no HUD overlap, ◎ ≥ 8 px past the bank, buttons ≥ 44 px (B-034)`,
       shown && !overlaps.length && !small.length && gap >= 8 && Object.values(r).every(x => x.l >= 0 && x.r <= vp.width && x.b <= vp.height),
       JSON.stringify({ overlaps, small, gap, panel: r['.top-left'], scan: r['#scan-btn'], mode: r['#mode-btn'], echo: r['#echo-btn'], call: r['#call-btn'], beacon: r['#beacon-btn'], mini: r['#minimap'] }));
-    await ctx.close();
   }
+  await ctx.close(); }
 
   // ---- B-035 (audit 44): no HUD text wider than its box at the narrowest portrait and landscape phones, Surge, all buttons shown.
   // "INTEGRITY" was 64 px of ink in a 46 / 54 px label and ran into its bar. Checks every visible leaf text node in #hud.

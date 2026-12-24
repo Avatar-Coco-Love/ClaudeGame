@@ -35,3 +35,11 @@ Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supe
 - Rejected: a fainter, smaller or shifted label (still in the way); a fixed readout at the edge (always changing, says what the block shows);
   new sparks or sounds for dense (the hatch is enough); no words at all (what ● or ⬟ is for can't be seen).
 - **CLAUDE.md:** a message that says go is the OK; subagents and lean context are a given (owner).
+
+## D-484 — Audit 404: toasts stand at the bottom edge, over ⊕ and the hint (supersedes D-235's and D-483's place for them)
+- **One place on desktop, tablet and portrait phones:** bottom centre, just above ⊕'s spot. A beam reaches the old places. Landscape phones keep the
+  left column under the bank card (≥ 48 px clear). Where a boss's bar takes the spot (320 × 568), the toast stays 44 px under the core.
+- `beamnote.cjs` measures it: ≥ 160 px to the core (60 at 320 × 568, 40 in landscape and beside a boss's bar), on no other piece.
+- **An exemption in a check carries a measured number** ("brief" was 5–8 % of mining time), or it isn't one.
+- Rejected: fewer toasts (one a minute is few; each says something new); the top edge (bank card, minimap and boss bar leave no room on a phone);
+  moving into the hint line (a toast would hide what to do next).

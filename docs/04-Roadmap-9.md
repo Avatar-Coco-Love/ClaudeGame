@@ -55,3 +55,6 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 399** (sweep in-session: S-114a / b, #407's tests). B-180, B-181 fixed (D-477). 378's list: slice 4 ✅ touch's
   ores loop one world (36 → 30 s). Open: touch's title / Matrix-tab / sheet loops one world each, parallel workers, fewer gate
   seeds (Design); title sound on a real iPhone (B-181, owner's ear).
+- **Audit 404** (sweep in-session: S-115a, S-117a, D-483, B-182). B-183, B-184, toasts moved (D-484). 378's list: slice 5 ✅ touch's title and
+  HUD-row loops (48 → 37 s). Open: touch's text / Matrix-tab / sheet loops one world each, parallel workers, fewer gate seeds (Design); `beamnote.cjs`
+  takes 60 s (fixed waits, one world a size); one new number in `config-2.js` reran every gate (smoke 2,877 s, 1,596 when last noted); a toast beside a boss's bar on 320 × 568 is still 44 px from the core.

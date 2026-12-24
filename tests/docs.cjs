@@ -39,8 +39,8 @@ function run() {
   check('changelog versions are unique', new Set(entries).size === entries.length);
 
   const dec = docs.filter(f => /^docs\/06-Decisions(-\d+)?\.md$/.test(f)).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
-  const ids = [...dec.matchAll(/^### (D-\d{3})/gm)].map(m => m[1]);
-  check('decision IDs are unique', new Set(ids).size === ids.length && ids.length > 0, `${ids.length} decisions`);
+  const ids = [...dec.matchAll(/^###? (D-\d+)\b/gm)].map(m => m[1]), top = Math.max(...ids.map(d => +d.slice(2))); // Audit 404: most headings since about D-230 are ##, and 250 of them were never read
+  check('decision IDs are unique', new Set(ids).size === ids.length && ids.length > 0.9 * top, `${ids.length} decisions, last D-${top}`);
 
   const code = ['src', 'tests'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).filter(f => /\.c?js$/.test(f)).map(f => d + '/' + f));
   const long = code.map(f => [f, fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').length]).filter(([, n]) => n > CODE_CAP);

@@ -149,7 +149,8 @@ export const HAPTIC_BREAK_GAP_MS = 90;
 // point counts past PLACE_POINT_PX. The hint that names it goes once it was opened, or after PLACE_HINT_S of showing.
 export const PLACE_HOLD_S = 0.25, PLACE_RING_PX = 84, PLACE_POINT_PX = 18, PLACE_HINT_S = 40;
 // D-483 the beam's note (beamnote.js): after BEAM_NOTE_IN_S on a kind of cell never met, the hint slot says it for BEAM_NOTE_S, once ever.
-export const BEAM_NOTE_IN_S = 0.12, BEAM_NOTE_S = 5;
+// Shown less than BEAM_NOTE_READ_S (a sheet opened over it), it doesn't count as said (B-183).
+export const BEAM_NOTE_IN_S = 0.12, BEAM_NOTE_S = 5, BEAM_NOTE_READ_S = 1.5;
 
 // S-117a light roads (D-479, road.js): Beacons join up to ROAD_LINK cells apart (centre to centre; to the Nexus: from its ring); on
 // a road that reaches the Nexus, within ROAD_W cells of the line, the core flies ROAD_SPEED × faster, eased over ROAD_EASE_S.
