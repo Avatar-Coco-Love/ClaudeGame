@@ -71,3 +71,11 @@ Sessions 391–393 → `archive/2026-12-24-09-sessions-389-393.md` (audit 399).
 - Debt (378's smoke time), slice 4: `touch.cjs` ores loop in one world, the file 36 → 30 s.
 - D-471…D-476 match the code. Workflow review (D-138): keys were changed without a grep of `README`, the one player text no
   test reads; rule D-477. Archives: `09` sessions 389–393.
+
+## Session 400 — Build: S-115a the Log (v1.35.341, D-478)
+- New `log.js`, `logui.js`, `log.cjs`; `guide.js` lost its eight site / boss paragraphs. `main.js` 590 → 593.
+- Caught while building: `persist()` runs inside the event loop, so an Anomaly's event would have counted twice in a frame; only the
+  frame's own `tick` reads events (checked).
+- `guide.cjs`: the eight row checks became eight word-for-word checks of the Log's rules; the row-size check covers what is left.
+- Screenshots viewed: 390 × 844 with every rule showing, 320 × 568 Large, the pause menu, Guide and Nexus tab. Text fits.
+- Observed: the longest rules (Temper, Seam, Gel) are 3 lines on a phone; S-115b's toasts need their own ≤ 60-character lines.

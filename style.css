@@ -245,14 +245,24 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .fb-alt { display: flex; gap: 8px; margin-top: 10px; } #fb-email { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
 #fb-status { margin: 10px 0 0; color: var(--cyan); } #fb-status:empty { display: none; }
 .guide-fb button { flex: none; min-height: 40px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
+/* S-115a (D-478): the Log, rows from log.js; over the pause menu, the Guide or the Matrix */
+#log { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 6; }
+#log .sheet { width: min(480px, 100%); background: rgb(8, 12, 32); } #log-close { flex: none; width: 40px; height: 40px; background: none; border: 1px solid var(--line); border-radius: 8px; }
+#log .sheet > header { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 10px; padding: 12px 16px 8px; background: rgb(8, 12, 32); border-bottom: 1px solid rgba(90,120,255,.15); }
+#log-head { margin: 0 0 6px; color: var(--ink); } #log-body { list-style: none; margin: 0; padding: 0; }
+.log-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); } .log-row .g-main { flex: 1; min-width: 0; }
+.log-row small { display: block; text-wrap: pretty; font-size: calc(13px * var(--ts)); color: var(--dim); } .log-top { display: flex; align-items: baseline; gap: 0 8px; }
+.log-ring { font-size: calc(12px * var(--ts)); color: var(--dim); } .log-mark { flex: none; margin-left: auto; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.log-row.unmet .g-glyph, .log-row.unmet b { opacity: .35; }
+.feats-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .feats-head button { min-height: 32px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; }
 /* S-81 (D-254): the Guide, cards from guide.js; Settings and Guide share one title row */
 .title-row { display: flex; gap: 10px; } .title-row .big { flex: 1 1 0; min-width: 0; }
 #guide { z-index: 5; } #guide .sheet { width: min(460px, 100%); }
 .guide-card { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); }
-.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad, .g-anti { font-size: calc(13px * var(--ts)); color: var(--dim); }
-.guide-card small { display: block; } .g-mode b, .g-tut b, .g-ore b, .g-chord b, .g-seep b, .g-bolide b, .g-temper b, .g-knot b, .g-seam b, .g-triad b, .g-anti b { color: var(--ink); margin-right: 4px; } .g-mode, .g-tut, .g-ore, .g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad, .g-anti { margin: 4px 0; }
+.guide-card .g-main { flex: 1; min-width: 0; } .guide-card small, .g-mode, .g-tut, .g-ore { font-size: calc(13px * var(--ts)); color: var(--dim); }
+.guide-card small { display: block; } .g-mode b, .g-tut b, .g-ore b { color: var(--ink); margin-right: 4px; } .g-mode, .g-tut, .g-ore { margin: 4px 0; }
 .g-glyph { flex: none; width: 32px; text-align: center; font-size: calc(20px * var(--ts)); color: var(--cyan); }
-.g-ore .g-glyph, .g-chord .g-glyph { display: inline-block; width: 24px; font-size: calc(16px * var(--ts)); }
+.g-ore .g-glyph { display: inline-block; width: 24px; font-size: calc(16px * var(--ts)); }
 .guide-card.locked .g-glyph, .guide-card.locked b { opacity: .35; }
 #guide kbd { flex: none; font-size: calc(13px * var(--ts)); }
 #guide h3 { margin: 12px 0 4px; font-size: calc(13px * var(--ts)); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
@@ -310,10 +320,10 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Coarse pointers: every HUD/sheet control at least 44 px, ♪ and ≡ 8 px apart. */
 @media (pointer: coarse) {
   .buttons { gap: 8px; }
-  .buttons button, #matrix-close, #settings-close, #guide-close, #history-close, #feedback-close { width: 44px; height: 44px; }
+  .buttons button, #matrix-close, #settings-close, #guide-close, #history-close, #feedback-close, #log-close { width: 44px; height: 44px; }
   .fb-details label { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; } /* S-106a: the whole row is the tap target */
   .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more,
-  #feedback-open, .about-link, #data-delete, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button, .big.secondary { min-height: 44px; } /* audit 394 (B-179): .big.secondary was 39 px */
+  #feedback-open, .feats-head button, .about-link, #data-delete, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button, .big.secondary { min-height: 44px; } /* audit 394 (B-179): .big.secondary was 39 px */
 }
 /* Audit 79 (B-070, B-071): Large text up to 420 px wide: the four tabs go 2 × 2 instead of spilling (the hint: the 480 px block). */
 @media (max-width: 420px) {
@@ -367,7 +377,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* S-24 ending card */
 #ending { z-index: 5; }
 #ending .sheet { width: min(440px, 100%); }
-#pause .sheet { width: min(400px, 100%); display: flex; flex-direction: column; gap: 10px; } #pause .title-row { margin: 0; } #pause small { display: block; font-size: calc(12px * var(--ts)); opacity: .7; } #pause .big { margin: 0; width: 100%; } /* S-114a */
+#pause .sheet { width: min(400px, 100%); display: flex; flex-direction: column; gap: 10px; } #pause .title-row { margin: 0; } #pause .title-row .big { flex: 1 1 auto; width: auto; padding-left: 6px; padding-right: 6px; } /* S-115a: three fit 320 px Large */ #pause small { display: block; font-size: calc(12px * var(--ts)); opacity: .7; } #pause .big { margin: 0; width: 100%; } /* S-114a */
 #tut-done, #tut-offer { z-index: 5; } #tut-done .sheet, #tut-offer .sheet { width: min(400px, 100%); } /* S-104b: the tutorial's finish card, the ending's look */
 .end-lead { margin: 0 0 12px; opacity: .85; }
 #ending-stats { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; }
@@ -415,8 +425,8 @@ body.ending-seq #hud { opacity: 0; pointer-events: none; transition: opacity .4s
    the bank + ✕ join the tab row (they wrap under it when the bank is long), rows put the value beside the name, and
    Settings runs in two columns. tests/touch.cjs measures 568×320 and 667×375. */
 @media (max-height: 480px) and (pointer: coarse) {
-  #matrix, #settings, #guide, #history, #feedback { padding: 8px; }
-  #history .sheet > header, #feedback .sheet > header { top: -10px; margin: -10px -14px 8px; padding: 8px 14px 6px; }
+  #matrix, #settings, #guide, #history, #feedback, #log { padding: 8px; }
+  #history .sheet > header, #feedback .sheet > header, #log .sheet > header { top: -10px; margin: -10px -14px 8px; padding: 8px 14px 6px; }
   #about-row { padding: 0; } #about-row > span { display: none; } /* S-96b: one grid cell, buttons only (the version is on the title) */
   .about-btns { flex-wrap: nowrap; } .about-btns > * { padding: 0 8px; min-width: 0; }
   /* S-96c (D-338): one line here; Delete all game data sits past Privacy and the cell scrolls sideways to it */

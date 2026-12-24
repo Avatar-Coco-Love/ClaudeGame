@@ -112,7 +112,7 @@
     <div class="sheet">
       <header><h2 id="pause-h">Paused</h2></header>
       <button id="pause-resume" class="big">Resume</button>
-      <div class="title-row"><button id="pause-settings" class="big secondary">Settings</button><button id="pause-guide" class="big secondary">Guide</button></div>
+      <div class="title-row"><button id="pause-settings" class="big secondary">Settings</button><button id="pause-guide" class="big secondary">Guide</button><button id="pause-log" class="big secondary" data-open="log">Log</button></div>
       <button id="pause-title" class="big secondary">Quit to title<small id="pause-saved">Your world is saved</small></button>
     </div>
   </div>
@@ -143,6 +143,14 @@
     <div class="sheet">
       <header><h2 id="guide-title">Guide</h2><button id="guide-close" aria-label="Close">✕</button></header>
       <div id="guide-body"></div>
+    </div>
+  </div>
+
+  <div id="log" class="hidden" role="dialog" aria-modal="true" aria-labelledby="log-title"> <!-- S-115a (D-478): rows from log.js -->
+    <div class="sheet">
+      <header><h2 id="log-title">Log</h2><button id="log-close" aria-label="Close">✕</button></header>
+      <p id="log-head"></p>
+      <ul id="log-body"></ul>
     </div>
   </div>
 

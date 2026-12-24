@@ -18,7 +18,7 @@ and 6 stuck early and are left out):
   35 / 72 / 107 / 144 / 213 / 260 ore cells at levels 0–5 (median, 24 seeds), all below the ▲ line (32 cells).
 - **Drift building:** six placeables, none of which knows about another. Three Beacons in a row are three separate lamps.
 
-## S-115a — the Log: what you have met, what you have done (first; no save change)
+## S-115a ✅ (D-478) — the Log: what you have met, what you have done (first; no save change)
 - A **Log** sheet, opened from the pause menu, the title's Guide and the Nexus tab's Feats heading. One row per kind, in the
   order the world offers them: Anomaly, Vault, Rift, Weather (Aurora / Storm), Chord, Seep, Bolide, Knot, Seam, Gel and Ripple,
   Spire, Temper, Locks (Tide / Flare), the four bosses. Three states: **"?"** (glyph dim, "Not met yet", and the ring it lives in,

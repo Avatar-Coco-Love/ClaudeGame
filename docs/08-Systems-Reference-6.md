@@ -23,3 +23,7 @@ line, or a later addition to an earlier line, goes here.
 - **Geode at work** (S-114b): `geode.js` `geodeWork` (grow / full / stuck, the next cell) feeds the dial, thread and hint.
 - **Beam label** (S-114b): `beamlabel.js`, `#beam-label`: `BEAM_LABEL` per cell type (a new `T` needs a row), the use said
   `LABEL_FULL` times a session, plain rock only those times. Foes aren't named. `placemenu.cjs` checks all three.
+- **The Log** (S-115a, D-478): `log.js` `LOG` (17 rows: glyph, rule, ring, `met`, `count` or `on` event), `scanLog`, `LogBook`
+  (key `lumencore.log.v1`: `{ met, done }`; `tick` per played frame, scans each `LOG_SCAN_S`; `look` in `persist`; `fill` once from an
+  old save). Sheet `logui.js`, any `[data-open="log"]` button. The Guide rows named in part 5 (Knot … Antipode) are Log rows
+  now. A new site kind needs a `LOG` row. `log.cjs`.

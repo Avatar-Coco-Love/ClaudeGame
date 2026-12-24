@@ -30,6 +30,7 @@ const OVERLAYS = [
   ['title link', '#title', async pg => { await pg.evaluate(() => { localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true, tutorialAsked: true, linkCode: '008F-1SPB' })); const s = JSON.parse(localStorage.getItem('lumencore.save.v1')); s.ended = false; localStorage.setItem('lumencore.save.v1', JSON.stringify(s)); }); await pg.reload(); await pg.waitForTimeout(300); if (await pg.$('#link-line.hidden')) throw new Error('no waiting line'); }, null], // S-110a: the waiting line, measured
   ['settings', '#settings', async pg => pg.tap('#settings-btn'), '#settings-close'],
   ['guide', '#guide', async pg => pg.tap('#guide-btn'), '#guide-close'],
+  ['log', '#log', async pg => { await pg.evaluate(async () => { const { LOG } = await import('/src/log.js'); localStorage.setItem('lumencore.log.v1', JSON.stringify({ met: Object.fromEntries(LOG.map(r => [r.id, 1])), done: { spire: 5, anomaly: 128 } })); }); await pg.reload(); await pg.waitForTimeout(250); await pg.tap('#guide-btn'); await pg.waitForTimeout(150); await pg.tap('#guide [data-open="log"]'); }, '#log-close'], // S-115a: every rule showing
   ['history', '#history', async pg => { await pg.tap('#settings-btn'); await pg.waitForTimeout(150); await pg.tap('#history-open'); }, '#history-close'],
   ['feedback', '#feedback', async pg => { await pg.tap('#settings-btn'); await pg.waitForTimeout(150); await pg.tap('#feedback-open'); }, '#feedback-close'],
   ['cycles', '#cycles', async pg => pg.tap('#cycle-line'), '#cycles-close'],
