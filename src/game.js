@@ -20,7 +20,7 @@ import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
-import { shatter } from './shatter.js';
+import { shatter } from './shatter.js'; import { yieldOne } from './home.js';
 import { updateVents } from './vent.js';
 import { updateLocks } from './lock.js';
 import { stampBosses, updateBosses, healBosses } from './boss.js'; import { makeTriad, updateTriad } from './triad.js'; import { makeAnti, updateAnti } from './anti.js';
@@ -365,8 +365,8 @@ export class Game {
       this.notify('cache');
     } else if (MATERIAL[type].yield) {
       for (let i = 1 + riftBonus(this, x, y); i > 0; i--) this.dropYield(x, y, type); // S-57a: a rift cell rolls its yield twice
-      for (let i = seepBonus(this, x, y); i > 0; i--) this.spawnPickup(cx, cy, MATERIAL[type].yield.kind); // S-91a: steeped ore
-      for (let i = auroraBonus(this, cx, cy, type); i > 0; i--) this.spawnPickup(cx, cy, MATERIAL[type].yield.kind); // S-33
+      for (let i = seepBonus(this, x, y); i > 0; i--) yieldOne(this, x, y, MATERIAL[type].yield.kind); // S-91a: steeped ore
+      for (let i = auroraBonus(this, cx, cy, type); i > 0; i--) yieldOne(this, x, y, MATERIAL[type].yield.kind); // S-33
       this.audio.break(MATERIAL[type].yield.kind);
       if (this.motionOn() && this.stats.time - this.lastHitstop >= HITSTOP_GAP_S) { this.hitstop = HITSTOP_S; this.lastHitstop = this.stats.time; }
     } else {
@@ -375,12 +375,12 @@ export class Game {
     }
   }
 
-  /** An ore cell's yield as floor loot at its centre (a beam break, or an S-23 Wake lane clearing it). Non-ore: nothing. */
+  /** An ore cell's yield (a beam break, or an S-23 Wake lane clearing it): floor loot, or banked in the Nexus's light (home.js). Non-ore: nothing. */
   dropYield(x, y, type) {
     const mat = MATERIAL[type];
     if (!mat || !mat.yield) return;
     const n = mat.yield.min + Math.floor(this.rng.yield() * (mat.yield.max - mat.yield.min + 1));
-    for (let i = 0; i < n; i++) this.spawnPickup((x + 0.5) * CELL, (y + 0.5) * CELL, mat.yield.kind);
+    for (let i = 0; i < n; i++) yieldOne(this, x, y, mat.yield.kind);
   }
 
   // `force` tags a pickup `kept`: the player's own cargo and cache loot never vanish (B-005) and never count toward the cap.

@@ -27,7 +27,7 @@ Continues `07-Build-Specs-60.md` / `-61.md`; where they differ, this part wins (
   joined and gone; 10 cells off: nothing; an unexplored block is never outlined; no rebuild while standing still; 2 ▲ spent;
   ≤ 0.1 ms a frame with 20 Beacons. Screenshot on a phone. Fails on the old code.
 
-## S-116a — refinements (measured with a prototype: `spawnPickup` banks inside the light)
+## S-116a ✅ (D-486) — refinements (measured with a prototype: `spawnPickup` banks inside the light)
 - **Bank at birth; the flight is only a streak** (`type: 'streak'`, as `updateDeposit`). So nothing is in the air to save, lose or
   double: drop the spec's `home` pickup and its "hidden mid-flight" case; the reload check stays.
 - Where: `onCellBroken` spawns a cell's yield in four places (`dropYield`, Seep, Aurora, Rift's second roll). Route all four through one

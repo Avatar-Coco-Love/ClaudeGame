@@ -26,11 +26,11 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
 
 ## Design 397 ✅ the big four, specced (D-475; `07-Build-Specs-60.md` / `-61.md`)
 What they asked → what gets built. Build order, one PR each (Design 402, D-481): S-115a ✅, S-117a ✅, S-117d ✅ (roads show what they
-need, D-485), S-116a, S-118a, S-117b, S-115b, S-116b, S-118b, S-117c. Changes to the specs: `07-Build-Specs-62.md`.
+need, D-485), S-116a ✅ (D-486), S-118a, S-117b, S-115b, S-116b, S-118b, S-117c. Changes to the specs: `07-Build-Specs-62.md`.
 1. **More events and encounters, more structures, a sense of learning:** S-118a old works (a broken light road to repair) ·
    S-118b the Wanderer (a visitor to keep company) · S-115b the first meeting says what a thing is.
 2. **A glossary of events that shows which you have done:** S-115a ✅ the Log ("?", met, done; survives a New World).
-3. **The Nexus does more than be a hub, Radiance included:** S-116a ore broken in its light banks itself · S-116b the Nexus
+3. **The Nexus does more than be a hub, Radiance included:** S-116a ✅ ore broken in its light banks itself · S-116b the Nexus
    asks for a site you have met and not done.
 4. **Drift needs love, building:** S-117a ✅ (D-479) light roads (Beacons in line join; fly 1.4 × on them) · S-117b a road powers what
    stands beside it · S-117c set rock, walls that stay. The same rules in Surge.

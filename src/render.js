@@ -5,7 +5,7 @@ import { drawPulseMarks } from './beam.js';
 import { CELL, CHUNK, T, RESOURCE, ORE_KIND, NEXUS_RADIUS, LIGHT_RADIUS, GLITCH_FADE_S, GLITCH_R, GLITCH_COLORS, SCAN_RADIUS, SCAN_SPEED, SCAN_RING_GLOW, PULSE_RANGE, BEACON_GLOW, WAKE_FRAME_PX, ANOMALY_KINDS, PICKUP_FRAMES } from './config.js';
 import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
-import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js';
+import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js';
 import { drawSinks } from './heatsink.js';
 import { drawWards } from './ward.js';
 import { drawDecoys } from './decoy.js';
@@ -241,6 +241,7 @@ export class Renderer {
     drawRipples(this, ctx, left, top, vw, vh); // S-87c: its rings read through the dark too
     drawMotes(this, ctx); // S-54: motes glow, so they read through the dark
     drawHunters(this, ctx); // S-72: Tracers + their trail, likewise
+    drawHomeRing(this, ctx, left, top, vw, vh); // S-116a: how far ore banks itself
     drawRoadPreview(this, ctx); // S-117d: only cells already explored
     this.drawScan(ctx);
     ctx.restore();
@@ -554,8 +555,8 @@ export class Renderer {
       ctx.fillStyle = q.color;
       if (q.type === 'streak') {
         const t = 1 - a, e = t * t;
-        const x = this.game.player.x + (q.tx - this.game.player.x) * e;
-        const y = this.game.player.y + (q.ty - this.game.player.y) * e;
+        const from = q.fixed ? q : this.game.player; // S-116a: home ore flies from its cell, a deposit from the core
+        const x = from.x + (q.tx - from.x) * e, y = from.y + (q.ty - from.y) * e;
         ctx.beginPath(); ctx.arc(x, y, q.size, 0, Math.PI * 2); ctx.fill();
       } else {
         ctx.fillRect(q.x - q.size / 2, q.y - q.size / 2, q.size, q.size);

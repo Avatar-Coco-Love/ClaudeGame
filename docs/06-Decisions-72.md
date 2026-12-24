@@ -53,3 +53,12 @@ Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supe
 - **`BEACON_COST` 5 → 2 ▲** (D-481). A lair's refund follows the constant.
 - With 20 Beacons laid (the most) nothing can be placed, so no preview; the dark Beacon's line still shows.
 - Rejected: a text line at the core or a toast per refusal (D-483); a watched cell rebuilding the whole road (the preview has its own watch list).
+
+## D-486 — S-116a: ore broken in the Nexus's light banks itself (supersedes D-009's fixed banking reach)
+- **From Radiance 1, by where the cell is**, not where the core is: any break counts (beam, Pulse, Arc, the Echo, a Wake's lane, a Geode's cell). Kills,
+  caches, Knots, Seams and scattered cargo still drop. Level 0 is as before, so the first minutes and the tutorial don't move.
+- **It isn't a deposit:** cargo, buffs, the Lure's Decoys and Geode pick-ups are untouched, and no toast. The bank card's "+n" says it.
+- **A thin still ring over the darkness** marks the reach, in the Nexus's hue: the light itself fades out before its edge. No words (D-483).
+- **The gate asks for > 1 as well as ≤ 1.3:** a level that did nothing would pass a cap alone. Measured at level 5, mid build: Drift × 1.20, Surge × 1.19.
+- Rejected: a dashed ring (reads as a second deposit ring); the ring under the darkness (all but gone at the edge); a one-time note (the row that
+  sells it says it).

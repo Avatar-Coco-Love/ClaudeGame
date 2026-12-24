@@ -34,3 +34,5 @@ line, or a later addition to an earlier line, goes here.
   `craft.js` `beaconAt` / `pickUpBeacon`; `BEACON_STOCK` 5. `powered` holds the lit Beacons' cells (S-117b reads it). `road.cjs`.
 - **Road preview** (S-117d, D-485): `roadPreview(game)` → `[{ x0, y0, x1, y1, open, blocks }]`, kept in `game.road.pv` and worked out anew only on a
   new core cell, carried state, road build, or a change to a cell on it. `drawRoadPreview` draws it over the darkness, explored cells only.
+- **Home ore** (S-116a, D-486): `home.js` `yieldOne(game, x, y, kind)`: every item an ore cell yields goes through it; inside `nexusLight()` with
+  Radiance ≥ 1 it goes to the bank at once (the streak is only a picture), else `spawnPickup`. `drawHomeRing` draws the reach. `homelight.cjs`, gate `homerun`.

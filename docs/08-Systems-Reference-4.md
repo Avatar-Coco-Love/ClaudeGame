@@ -11,7 +11,7 @@ and add new systems here (or a new part) rather than in `02`.
 - Mining beam: grid raycast from the core's centre, damage over time, crack overlay, particles, and pickups that the Attractor pulls in.
 - Cargo limit, auto-deposit inside the Nexus ring, and a Core Matrix with 6 upgrades (beam, range, thrust, cargo, attractor, integrity).
   Overdrive (S-50, D-140): a 256 world, 2 levels past each max (`OVERDRIVE_COST` ◆ ≈ ⬟, `Game.topLevel`).
-- Nexus tab: Radiance (5 levels, ▲, D-009): +96 px light / level. Chart (S-52, D-143, `chart.js`, 256 only): L1 ≈24 ▲10 minimap current arrows (explored Shoal chunks), L2 ⬟24 ▲10 seen vents, bright in the tell.
+- Nexus tab: Radiance (5 levels, ▲, D-009): +96 px light / level, home ore (part 6). Chart (S-52, D-143, `chart.js`, 256 only): L1 ≈24 ▲10 minimap current arrows (explored Shoal chunks), L2 ⬟24 ▲10 seen vents, bright in the tell.
   Lens (S-63, D-176, ▲ 40, all sizes): C / ❖ (D-177) calls a rift for ▲ 30 (150 s cooldown, unsaved; own site stream). `08-…-2`.
   Rings (S-65, D-179, `nexusview.js`): a hexagon per structure built (`08-…-2`).
 - Modes: Drift (calm) and Surge (Glitches that chase you, contact damage, cargo scatters where you fall and can be recovered, the Nexus repels Glitches and heals you).
