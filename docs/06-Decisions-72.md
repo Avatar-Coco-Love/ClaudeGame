@@ -43,3 +43,13 @@ Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supe
 - **An exemption in a check carries a measured number** ("brief" was 5–8 % of mining time), or it isn't one.
 - Rejected: fewer toasts (one a minute is few; each says something new); the top edge (bank card, minimap and boss bar leave no room on a phone);
   moving into the hint line (a toast would hide what to do next).
+
+## D-485 — S-117d: a road shows what it needs, without words
+- **Dotted lines and outlines only** (D-483): bright = it would join, dim = something is in the way, a thin outline on each cell in the way. The rule
+  in words is in the Craft tab. The dots start 22 px off the core, stand still, and there are at most 3 + the dark Beacon's one.
+- **A dark Beacon points at the ring or a lit Beacon first**, only then at the nearest one outside its chain (the spec said just "nearest": with
+  two dark ones 9 cells either side it could point away from the Nexus). Beacons already in one chain never point at each other.
+- **Drawn over the darkness**, explored cells only; at an unexplored cell the line stops and stays dim, even over open floor.
+- **`BEACON_COST` 5 → 2 ▲** (D-481). A lair's refund follows the constant.
+- With 20 Beacons laid (the most) nothing can be placed, so no preview; the dark Beacon's line still shows.
+- Rejected: a text line at the core or a toast per refusal (D-483); a watched cell rebuilding the whole road (the preview has its own watch list).

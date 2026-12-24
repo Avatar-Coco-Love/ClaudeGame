@@ -11,7 +11,7 @@ async function nodeChecks(check) {
   const g = new Game({ seed: 77, mode: 'drift', audio }), w = g.world;
   g.bank.prism = 100;
   const crafted = [0, 1, 2, 3, 4, 5].map(() => craftBeacon(g));
-  check('crafting spends exactly 5▲ a Beacon and stops at 5 carried (S-16, S-117a)', crafted.join() === 'true,true,true,true,true,false' && g.bank.prism === 100 - 5 * BEACON_COST
+  check('crafting spends exactly 2▲ a Beacon (S-117d) and stops at 5 carried (S-16, S-117a)', crafted.join() === 'true,true,true,true,true,false' && BEACON_COST === 2 && g.bank.prism === 100 - 5 * BEACON_COST
     && g.craft.beacon === BEACON_STOCK, JSON.stringify({ crafted, prism: g.bank.prism, stock: g.craft.beacon }));
 
   // A strip of open floor 20 cells east of the Nexus: carve it, then try each refusal on the core's cell.
@@ -71,13 +71,13 @@ async function browserChecks(browser, url, check, errors, plantSaveAndReload) {
   await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
   await pg.reload(); await pg.waitForTimeout(200);
   await newWorld(pg); await pg.waitForTimeout(200);
-  await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; g.bank.prism = 12; });
+  await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 40; g.bank.prism = 5; });
   await pg.keyboard.press('e'); await pg.waitForTimeout(100);
   await pg.click('#matrix .tabs button[data-tab="craft"]');
   await pg.click('#upgrade-list .buy'); await pg.click('#upgrade-list .buy'); await pg.waitForTimeout(50);
   const tab = await pg.evaluate(() => ({ title: document.getElementById('matrix-title').textContent, val: document.querySelector('#upgrade-list .u-val').textContent,
     disabled: document.querySelector('#upgrade-list .buy').disabled, prism: window.__lumen.game.bank.prism }));
-  check('Craft tab: two Beacons for 10▲, then the button locks at 2▲ (S-16)', tab.title === 'Craft' && /Carried 2\/5/.test(tab.val) && tab.disabled && tab.prism === 2, JSON.stringify(tab));
+  check('Craft tab: two Beacons for 4▲, then the button locks at 1▲ (S-16, S-117d)', tab.title === 'Craft' && /Carried 2\/5/.test(tab.val) && tab.disabled && tab.prism === 1, JSON.stringify(tab));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   await pg.keyboard.press('b'); await pg.waitForTimeout(100);
   const inRing = await pg.evaluate(() => ({ r: window.__lumen.game.placeResult, toast: document.getElementById('toast').textContent, btn: document.getElementById('beacon-btn').textContent }));

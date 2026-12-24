@@ -1,7 +1,8 @@
 // S-117a light roads checks (road.js, D-479). smoke.cjs calls both. Node: what joins (distance, rock, corners, Weave), what is
 // powered, the realized speed on and off a road, a wall at top speed, a tow, pick-up and re-lay, an old save, rebuild count.
 // Browser: carve and place with the real B key, the line on the floor and the minimap, the toast once, the cost a frame.
-// ROAD_SHOT=file writes a 1280×720 screenshot.
+// S-117d (D-485) `previewChecks`: what the preview shows, what it outlines, when it is worked out anew; on the real screen too.
+// ROAD_SHOT=file writes a 1280×720 screenshot; ROAD_SHOT2=prefix writes the preview's, desktop and phone.
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 const go = (x = 0, y = 0, more = {}) => ({ move: { x, y }, aim: null, fire: false, ...more });
@@ -12,7 +13,7 @@ async function nodeChecks(check) {
   const { upgradeSave } = await import('../src/save.js');
   const { T, CELL, BEACON_STOCK, NEXUS_RADIUS, UPGRADES } = await import('../src/config.js');
   const { ROAD_LINK, ROAD_SPEED, WEAVE_LIFE_S } = { ...(await import('../src/config.js')), ...(await import('../src/config-2.js')) };
-  const { roadGraph, lineCells, onRoad } = await import('../src/road.js');
+  const { roadGraph, lineCells, onRoad, roadPreview } = await import('../src/road.js');
   const { layWoven } = await import('../src/weave.js');
   const cues = [], audio = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'beacon') cues.push(!!a[0]); } });
   /** A quiet world, all rock but an open hall round the Nexus's row (dy -3…3, out to dx 60). `lay` sets Beacons through B. */
@@ -95,6 +96,29 @@ async function nodeChecks(check) {
   if (s) { H.at(40); s.on = true; Object.assign(s.b, { x: H.g.player.x + 44, y: H.g.player.y, vx: 0, vy: 0 }); H.g.bolides.latched = H.g.bolides.sites.indexOf(s);
     for (let k = 0; k < 70; k++) { H.step(go(-1)); taut = Math.max(taut, Math.hypot(s.b.x - H.g.player.x, s.b.y - H.g.player.y) / CELL); if (k >= 50) mean += -H.g.player.realizedVx / 20; } }
   check('S-117a a tow on a road at top Thrusters: faster than off it (318 px / s), its line never taut (3 cells)', !!s && taut < 3 && mean > 325, JSON.stringify({ taut, mean, latched: H.g.bolides.latched }));
+
+  // S-117d: the preview. The whole world explored but where a check says so.
+  const P = (opts) => { const Q = world(opts); Q.w.explored.fill(1); Q.idx = (dx, dy = 0) => Q.w.idx(Q.cx + dx, Q.cy + dy); Q.pv = () => roadPreview(Q.g).map(l => ({ o: l.open, b: l.blocks.map(c => c - Q.idx(0)), x: Math.round((l.x1 / CELL - Q.cx) * 10) / 10 })); return Q; };
+  const carry = (Q, dx, n = 1) => { Q.g.craft.beacon = n; Q.g.craft.last = 'beacon'; Q.at(dx); };
+  const J = P(); J.lay(13); carry(J, 22); const clear = J.pv(); J.rock(16);
+  const shut = J.pv(), mid = roadGraph(J.g).links.length; J.step(go(0, 0, { place: true })); const laid = { r: J.g.placeResult, c: J.g.craft.beacon, lit: roadGraph(J.g).powered.size, pv: J.pv() };
+  J.at(26); const four = J.pv().length; J.at(27); const five = J.pv().length;
+  J.at(22); J.w.destroy(J.cx + 16, J.cy); const mined = { pv: J.pv(), lit: roadGraph(J.g).powered.size };
+  check('S-117d carrying a Beacon 9 cells from a laid one: one bright line; a rock on it: dim, that one cell outlined', clear.length === 1 && clear[0].o && !clear[0].b.length && clear[0].x === 13.5 && shut.length === 1 && !shut[0].o && shut[0].b.join() === '16' && mid === 1, JSON.stringify({ clear, shut }));
+  check('S-117d laid unjoined with none left to carry, the cell stays outlined (≤ 4 cells off, not 5); mined, the line joins and it is gone',
+    laid.r === 'placed' && laid.c === 0 && laid.lit === 1 && laid.pv.length === 1 && laid.pv[0].b.join() === '16' && four === 1 && five === 0 && mined.pv.length === 0 && mined.lit === 2, JSON.stringify({ laid, four, five, mined }));
+  const K = P(); K.lay(13); carry(K, 23); const ten = K.pv(); carry(K, 13); const lift = K.pv(); carry(K, 15); const near4 = K.pv(); carry(K, 3); const ring = K.pv(); carry(K, 21); const ok = K.pv().length; K.g.craft.relay = 1; K.g.craft.last = 'relay'; const other = K.pv();
+  check('S-117d nothing 10 cells off, on a Beacon, where it would be refused, in the Nexus ring, or with another item next', !ten.length && !lift.length && !near4.length && !ring.length && ok === 1 && !other.length, JSON.stringify({ ten, lift, near4, ring, ok, other }));
+  const L = P(); carry(L, 13); const toRing = L.pv();
+  const M = P(); for (const d of [28, 32, 40, 44]) M.lay(d); carry(M, 36); const three = M.pv();
+  check('S-117d the line to the ring ends on it; of 4 ends in reach the nearest 3 are shown', toRing.length === 1 && toRing[0].o && Math.abs(toRing[0].x - NEXUS_RADIUS / CELL) < 0.1
+    && three.length >= 3 && three.slice(0, 3).map(l => l.x).join() === '32.5,40.5,28.5' && three.filter(l => l.x === 44.5).length === 0, JSON.stringify({ toRing, three }));
+  const N = P(); N.lay(13); N.rock(16); N.rock(18); carry(N, 22); N.w.explored[N.idx(17)] = 0; const hid = N.pv(); N.w.explored[N.idx(17)] = 1; const seen = N.pv();
+  check('S-117d the line stops at the dark: rock past an unexplored cell is not outlined until it is seen', hid.length === 1 && !hid[0].o && hid[0].b.join() === '18' && hid[0].x === 18 && seen[0].b.join() === '18,16', JSON.stringify({ hid, seen }));
+  const O = P(); O.lay(31); O.lay(13); O.rock(17); O.rock(27); O.lay(22); O.at(22, 1); const nex = O.pv();
+  check('S-117d a dark Beacon between two shows the way to the lit one', nex.length === 1 && nex[0].b.join() === '17', JSON.stringify(nex));
+  const n0 = O.g.road.pv.n, b0 = O.g.road.builds; O.step(go(), 60); roadPreview(O.g); const still = O.g.road.pv.n - n0 + O.g.road.builds - b0; O.rock(40, 2); roadPreview(O.g); const farOff = O.g.road.pv.n - n0;
+  check('S-117d worked out once while the core stands still, whatever breaks elsewhere', still === 0 && farOff === 0, JSON.stringify({ still, farOff }));
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
@@ -104,7 +128,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.evaluate(() => { try { localStorage.clear(); } catch {} });
   await pg.reload(); await pg.waitForTimeout(200);
   await newWorld(pg); await pg.waitForTimeout(200);
-  await pg.evaluate(() => { const g = window.__lumen.game, w = g.world, cx = w.w / 2, cy = w.h / 2; g.ringsSeen = new Set([0, 1, 2, 3, 4]); g.bank.prism = 25;
+  await pg.evaluate(() => { const g = window.__lumen.game, w = g.world, cx = w.w / 2, cy = w.h / 2; g.ringsSeen = new Set([0, 1, 2, 3, 4]); g.bank.prism = 10;
     for (let x = cx; x <= cx + 40; x++) for (let y = cy - 1; y <= cy + 1; y++) if (w.cells[w.idx(x, y)]) w.destroy(x, y);
     for (let k = 0; k <= 70; k++) for (const j of [0, 1]) { const x = Math.floor(cx + 22.5 + k / 14) + j, y = Math.floor(cy + 0.5 - k / 10); if (w.cells[w.idx(x, y)]) w.destroy(x, y); }
     window.__put = (dx, dy = 0) => Object.assign(g.player, { x: (cx + dx + 0.5) * 32, y: (cy + dy + 0.5) * 32, vx: 0, vy: 0 }); window.__put(0, 1); });
@@ -129,22 +153,49 @@ async function browserChecks(browser, url, check, errors, shot) {
     return { lit: g.road.powered.size, line: maxCol(cx + 28, cy + 0.5), off: maxCol(cx + 28, cy + 20) };
   });
   check('S-117a in play: 5 Beacons crafted, 3 laid with B, all lit; the line is on the minimap; "Joined" said once',
-    /Carried 5\/5/.test(row) && /clear line, up to 9 cells apart/.test(row) && r.lit === 3 && r.line > r.off + 60 && toasts.filter(t => t === 'Joined: fly faster along the light').length === 1, JSON.stringify({ row, r, toasts }));
+    /Carried 5\/5/.test(row) && /up to 9 cells apart in a clear line join; joined to the Nexus/.test(row) && /2/.test(row) && r.lit === 3 && r.line > r.off + 60 && toasts.filter(t => t === 'Joined: fly faster along the light').length === 1, JSON.stringify({ row, r, toasts }));
   await place(27, -7); await pg.evaluate(() => window.__put(24, 0)); await pg.waitForTimeout(600);
   if (shot) await pg.screenshot({ path: shot });
-  const cost = await pg.evaluate(async () => { // 20 Beacons in one lit web: the whole cost of roads in a frame, drawing off and on
-    const { roadGraph, roadSpeed, drawRoads, drawRoadMarks } = await import('/src/road.js'), g = window.__lumen.game, R = window.__lumen.renderer, w = g.world, cx = w.w / 2, cy = w.h / 2, keep = [...g.beacons];
+  const cost = await pg.evaluate(async () => { // 19 Beacons in one lit web, a 20th carried: the whole cost of roads in a frame, drawing off and on
+    const { roadGraph, roadSpeed, drawRoads, drawRoadMarks, drawRoadPreview, roadPreview } = await import('/src/road.js'), g = window.__lumen.game, R = window.__lumen.renderer, w = g.world, cx = w.w / 2, cy = w.h / 2, keep = [...g.beacons];
     g.beacons.length = 0;
-    for (let k = 0; k < 20; k++) { const x = cx + 8 + (k % 5) * 5, y = cy - 8 + Math.floor(k / 5) * 5; g.beacons.push({ i: w.idx(x, y), x: (x + 0.5) * 32, y: (y + 0.5) * 32, r: 140 }); }
+    for (let k = 0; k < 19; k++) { const x = cx + 8 + (k % 5) * 5, y = cy - 8 + Math.floor(k / 5) * 5; g.beacons.push({ i: w.idx(x, y), x: (x + 0.5) * 32, y: (y + 0.5) * 32, r: 140 }); }
     for (let x = cx; x < cx + 32; x++) for (let y = cy - 10; y < cy + 10; y++) if (w.cells[w.idx(x, y)]) w.cells[w.idx(x, y)] = 0;
-    g.road.dirty = true; const links = roadGraph(g).links.length, all = [], builds = [];
-    for (let k = 0; k < 400; k++) { const t = performance.now(); for (let j = 0; j < 5; j++) { roadSpeed(g, 190, 1 / 60); drawRoads(R, R.ctx, g.player.x - 640, g.player.y - 360, 1280, 720); drawRoadMarks(R.mctx, g, 0.03); } all.push((performance.now() - t) / 5); }
+    window.__put(32, 0); g.craft.beacon = 1; g.craft.last = 'beacon'; for (let i = 0; i < w.explored.length; i++) w.explored[i] = 1;
+    g.road.dirty = true; const links = roadGraph(g).links.length, all = [], builds = [], shown = roadPreview(g).length;
+    for (let k = 0; k < 400; k++) { const t = performance.now(); for (let j = 0; j < 5; j++) { roadSpeed(g, 190, 1 / 60); drawRoads(R, R.ctx, g.player.x - 640, g.player.y - 360, 1280, 720); drawRoadMarks(R.mctx, g, 0.03); drawRoadPreview(R, R.ctx); } all.push((performance.now() - t) / 5); }
     for (let k = 0; k < 60; k++) { g.road.dirty = true; const t = performance.now(); roadGraph(g); builds.push(performance.now() - t); }
     const med = a => a.sort((x, y) => x - y)[a.length >> 1]; g.beacons.length = 0; g.beacons.push(...keep);
-    return { links, frame: med(all), build: med(builds) }; });
-  check('S-117a 20 Beacons in a lit web add ≤ 0.2 ms of script a frame; a rebuild ≤ 2 ms', cost.links > 25 && cost.frame <= 0.2 && cost.build <= 2, JSON.stringify(cost));
+    return { links, shown, frame: med(all), build: med(builds) }; });
+  check('S-117a 19 Beacons in a lit web + the S-117d preview of the 20th add ≤ 0.2 ms of script a frame; a rebuild ≤ 2 ms', cost.links > 25 && cost.shown >= 3 && cost.frame <= 0.2 && cost.build <= 2, JSON.stringify(cost));
   console.log(`     road cost: ${cost.links} links, ${cost.frame.toFixed(3)} ms a frame, rebuild ${cost.build.toFixed(3)} ms`);
   await pg.close();
+  await previewScreen(browser, url, check, errors);
+}
+
+/** S-117d on the real screen, desktop and phone: a Beacon carried, one rock in the way; pixels of its outline and of the dots; no words. */
+async function previewScreen(browser, url, check, errors) {
+  for (const [name, width, height] of [['desktop', 1280, 800], ['phone', 390, 844]]) {
+    const pg = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, ...(name === 'phone' ? { hasTouch: true, isMobile: true } : {}) });
+    pg.on('pageerror', e => errors.push('road preview: ' + e.message));
+    await pg.goto(url); await pg.waitForTimeout(200); await pg.evaluate(() => { try { localStorage.clear(); } catch {} }); await pg.reload(); await pg.waitForTimeout(200);
+    await newWorld(pg); await pg.waitForTimeout(200);
+    await pg.evaluate(() => { const g = window.__lumen.game, w = g.world, cx = w.w / 2, cy = w.h / 2; g.ringsSeen = new Set([0, 1, 2, 3, 4]); g.spawnTimer = 1e9; g.scan.marks.length = 0; g.settings && (g.settings.shake = 0);
+      for (let x = cx - 2; x <= cx + 2; x++) for (let y = cy; y <= cy + 24; y++) if (w.cells[w.idx(x, y)]) w.destroy(x, y);
+      w.retype(cx, cy + 17, 1); w.retype(cx - 1, cy + 19, 1); for (let x = cx - 4; x <= cx + 4; x++) for (let y = cy; y <= cy + 26; y++) w.explored[w.idx(x, y)] = 1;
+      const put = y => Object.assign(g.player, { x: (cx + 0.5) * 32, y: (cy + y + 0.5) * 32, vx: 0, vy: 0 });
+      put(13); g.craft.beacon = 2; g.craft.last = 'beacon'; g.placeResult = null; window.__pp = put; });
+    await pg.keyboard.press('b'); await pg.waitForFunction(() => window.__lumen.game.beacons.length === 1, null, { timeout: 3000 }).catch(() => {});
+    await pg.evaluate(() => window.__pp(22)); await pg.waitForTimeout(700);
+    if (process.env.ROAD_SHOT2) await pg.screenshot({ path: `${process.env.ROAD_SHOT2}-${name}.png` });
+    const a = await pg.evaluate(async () => { const { roadPreview } = await import('/src/road.js'), g = window.__lumen.game, R = window.__lumen.renderer, w = g.world, cx = w.w / 2, cy = w.h / 2;
+      const px = (x, y) => { const s = R.scale || R.chunkK / (window.devicePixelRatio || 1), k = R.chunkK, X = Math.round(R.canvas.width / 2 + (x - R.cam.x) * k), Y = Math.round(R.canvas.height / 2 + (y - R.cam.y) * k), d = R.ctx.getImageData(X - 2, Y - 2, 5, 5).data; let m = 0; for (let i = 0; i < d.length; i += 4) m = Math.max(m, d[i + 1]); return m; };
+      await new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q)));
+      const L = roadPreview(g), edge = y => px((cx + 0.5) * 32, (cy + y) * 32 + 2);
+      return { n: L.length, open: L[0] && L[0].open, blocks: L[0] ? L[0].blocks.length : -1, on: edge(17), off: px((cx - 0.5) * 32, (cy + 19) * 32 + 2), text: [...document.querySelectorAll('body *')].filter(e => !e.children.length && e.offsetParent && /join|in the way|road|clear line/i.test(e.textContent) && getComputedStyle(e).opacity !== '0').map(e => e.textContent).join('|') }; });
+    check(`S-117d on a ${name}: the rock in the way is outlined, the one beside the line is not, and no words`, a.n === 1 && a.open === false && a.blocks === 1 && a.on > a.off + 40 && !/in the way|clear line/i.test(a.text), JSON.stringify(a));
+    await pg.close();
+  }
 }
 
 module.exports = { nodeChecks, browserChecks };
