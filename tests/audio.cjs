@@ -83,7 +83,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'ui()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 

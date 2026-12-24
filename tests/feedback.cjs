@@ -64,7 +64,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.evaluate(() => { window.open = u => { window.__fbUrl = u; return null; }; });
   await pg.click('#fb-send'); await pg.waitForTimeout(100);
   const e = await st(pg), sent = await pg.evaluate(() => ({ u: window.__fbUrl || '', draft: localStorage.getItem('lumencore.feedbackDraft') }));
-  check('S-96b Open GitHub issue: the prefilled issue URL, thanks line, draft cleared, send dim again',
+  check('S-96b Send on GitHub: the prefilled issue URL, thanks line, draft cleared, send dim again',
     /^https:\/\/github\.com\/avatar-coco-love\/ClaudeGame\/issues\/new\?labels=feedback&title=%5BBug%5D/.test(sent.u) && sent.u.includes('to%20slide')
       && /^Thanks/.test(e.status) && sent.draft === null && e.sendOff && e.text === '', JSON.stringify({ e, u: sent.u.slice(0, 120) }));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);

@@ -105,6 +105,8 @@ export class Audio {
   feat() { this.tone(1319, 0.18, { type: 'triangle', vol: 0.13, delay: 0.3 }); }
   // S-4: a short rising sine sweep when the beam switches on (not repeated while it stays on).
   beamStart() { this.tone(330, 0.12, { type: 'sine', vol: 0.1, slide: 330 }); }
+  // S-114a: a soft tick under a menu button (title, sheets, pause); quieter than a pickup.
+  ui() { this.tone(740, 0.06, { type: 'sine', vol: 0.07, slide: 180, throttle: 0.05, key: 'ui' }); }
   upgrade() {
     [523, 784, 1047, 1568].forEach((f, i) => this.tone(f, 0.25, { type: 'triangle', vol: 0.14, delay: i * 0.07 }));
   }

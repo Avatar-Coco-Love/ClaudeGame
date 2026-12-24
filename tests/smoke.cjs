@@ -443,6 +443,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('prismwall', () => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
     await T('refract', () => require('./refract.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113a refract browser checks ran', false, e.message)));
     await T('haptics', () => require('./haptics.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113b haptics browser checks ran', false, e.message)));
+    await T('menus', () => require('./menus.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-114a menus browser checks ran', false, e.message)));
     await T('spirehint', () => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
     await T('spireband', () => require('./spireband.cjs').browserChecks(browser, url, check, errors, process.env.SPIREBAND_SHOT).catch(e => check('S-112b spireband browser checks ran', false, e.message)));
     await T('hintwrap', () => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));

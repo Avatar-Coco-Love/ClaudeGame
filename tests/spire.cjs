@@ -188,8 +188,10 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('first sight toasts "A dormant Spire (1/5)" (S-27)', /A dormant Spire \(1\/5\)/.test(toastText), toastText);
   // Minimap: the brightest pixel in a 9×9 box at a Spire's centre. The mark (#e4dcff, sum 703) is brighter than any
   // explored Spire cell (shell 510); an unseen Spire's box stays dark.
-  const mini = await page.evaluate(() => {
-    const L = window.__lumen, g = L.game, c = L.renderer.minimap, m = c.getContext('2d'), mw = L.renderer.miniWin; // S-46b window
+  // Drawn from 12 cells off: the player's own arrow (S-114a) lies over a mark within ~4 cells.
+  const mini = await page.evaluate(async () => {
+    const { drawMinimap } = await import('/src/hud.js'), L = window.__lumen, g = L.game; g.player.y += 12 * 32; drawMinimap(L.renderer); g.player.y -= 12 * 32;
+    const c = L.renderer.minimap, m = c.getContext('2d'), mw = L.renderer.miniWin; // S-46b window
     const at = s => { const d = m.getImageData(Math.round(((s.x + 0.5) * 32 - mw.ox) * mw.sc) - 4, Math.round(((s.y + 0.5) * 32 - mw.oy) * mw.sc) - 4, 9, 9).data;
       let v = 0; for (let i = 0; i < d.length; i += 4) v = Math.max(v, d[i] + d[i + 1] + d[i + 2]); return v; };
     return { seen: at(g.spires[0]), unseen: at(g.spires[1]), flags: g.spires.map(s => s.seen), seed: g.world.seed, sp: g.spires.map(s => [s.x, s.y]), p: [g.player.x / 32 | 0, g.player.y / 32 | 0] };

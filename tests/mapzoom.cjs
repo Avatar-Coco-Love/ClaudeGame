@@ -66,7 +66,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     pg.on('pageerror', e => errors.push('mapzoom desktop: ' + e.message));
     await pg.goto(url); await pg.waitForTimeout(200);
     await require('./spire.cjs').pinnedNewWorld(pg); await pg.waitForTimeout(300);
-    await pg.keyboard.press('KeyN'); await pg.waitForTimeout(150);
+    await pg.keyboard.press('KeyM'); await pg.waitForTimeout(150);
     const m = await pg.evaluate(() => { const r = document.getElementById('bigmap').getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width }; });
     const a = await st(pg), px = m.l + m.w * 0.3, py = m.t + m.w * 0.6;
     const under = s => ({ x: s.cx - s.cells / 2 + (px - m.l) / m.w * s.cells, y: s.cy - s.cells / 2 + (py - m.t) / m.w * s.cells });

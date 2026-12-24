@@ -45,7 +45,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -295,7 +295,7 @@ function buffFlash(ids) {
 
 // ---------- Core Matrix panel ----------
 function openPanel() {
-  if (!game || paused || !game.inNexus()) return; // never over the title screen (B-003)
+  if (!game || paused || pause.open || !game.inNexus()) return; // never over the title screen (B-003)
   panelOpen = true; back.opened('panel', closePanel);
   renderPanel();
   $('matrix').classList.remove('hidden');
@@ -462,6 +462,7 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
 const tutCard = setupTutCard({ $, back, toTitle, isTut: () => !!game.tutorial }); // S-104b: the tutorial's finish card
+const pause = setupPause({ $, back, toTitle, isTut: () => !!game.tutorial }); setupMenuSound(audio); // S-114a: Esc in play; the menus' sound
 $('menu-btn').addEventListener('click', toTitle);
 
 // ---------- Ending (S-24, D-090) ----------
@@ -546,16 +547,17 @@ function frame(now) {
       endSkip = false;
     }
     if (input.consume('mute')) $('mute-btn').click();
-    if (input.consume('map')) { if (mapView.open) mapView.close(); else if (!paused && !panelOpen && !endingOpen && !game.endSeq) mapView.show(); } // D-191
+    if (input.consume('map')) { if (mapView.open) mapView.close(); else if (!paused && !panelOpen && !endingOpen && !pause.open && !tutCard.open && !game.endSeq) mapView.show(); } // D-191
     if (input.consume('matrix')) { mapView.close(); panelOpen ? closePanel() : openPanel(); }
-    input.consume('escape'); // S-96c2: Esc closes layers in back.js (one order with Android back)
+    // S-96c2: Esc closes layers in back.js (one order with Android back); with none open in play it opens the pause menu (S-114a)
+    if (input.consume('escape') && !paused && !panelOpen && !endingOpen && !game.endSeq && back.top() === 'play') pause.show();
     if (panelOpen && !game.inNexus()) closePanel();
     const sp = renderer.worldToScreen(game.player.x, game.player.y);
     // S-11/S-13: F or Q pressed while paused or under the Matrix is dropped, never queued; during a hitstop it waits (B-024).
     const take = k => (paused || panelOpen || game.hitstop <= 0) && input.consume(k);
     const scan = take('scan'), beamMode = take('beamMode'), place = take('place'), echoOrder = take('echoOrder'), call = take('call'); // S-16: B / ✦ (and S-43 R / ◇) follow the same rule
     const intent = (paused || panelOpen) ? { move: { x: 0, y: 0 }, aim: null, fire: false, cancel: true } : { ...input.read(sp), scan, beamMode, place, echoOrder, call };
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open) { // S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open && !pause.open) { // S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
       else renderer.revealed(game.update(dt, intent));
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
@@ -569,11 +571,11 @@ function frame(now) {
     renderer.draw(dt, input);
     mapView.draw(); // D-191
     // S-41 (D-109): the real (unclamped) gap between played frames, which includes the browser's canvas raster
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
   }
-  // S-44: the music bed follows the world (silent on the title and under the Ending sequence / card).
-  const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open); // S-103c1: banner + boss music, one rule
-  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game) } : null);
+  // S-44: the music bed follows the world (silent under the Ending sequence / card); on the title the calm Hearth bed plays (S-114a).
+  const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open || pause.open); // S-103c1: banner + boss music, one rule
+  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game) } : TITLE_MUSIC);
   tickToast(dt);
   requestAnimationFrame(frame);
 }

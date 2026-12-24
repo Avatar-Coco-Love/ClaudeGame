@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.35.336';
+export const VERSION = '1.35.337';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -23,7 +23,7 @@ export const MINIMAP_WINDOW_CELLS = 160; // S-46b: the minimap shows this many c
 export const MAP_TAP_MS = 300; // D-252: a touch on the minimap opens the map only if it lifts within this many ms ...
 export const MAP_TAP_PX = 12;  // ... and never moved farther than this (CSS px); anything else is an aim swipe
 export const MAP_MIN_CELLS = 32; // S-82: the map view zooms in to a window this many cells wide (out: MINIMAP_WINDOW_CELLS)
-export const MAP_MAX_PX = 560; // D-191: the map view's largest side (CSS px, drawn 1:1 so marks keep their size; audit 154 moved it here)
+export const MAP_MAX_PX = 1200, MAP_BASE_PX = 560, MAP_SIDE_PX = 140; // S-114a (D-473): the map view's largest side, CSS px (was 560); past MAP_BASE_PX its marks grow with it; landscape keeps MAP_SIDE_PX each side for the legend
 // rings: how many of RINGS the world uses; vaults: vaultSites count; anomalies: Anomaly sites per ring (ANOMALY_D).
 // 160 = the pre-M10 numbers word for word (tests/worldsize.cjs pins the result). 256 (S-46a, D-122): 5 rings, 4 more vaults
 // (outerVaults, VAULT_D_OUTER) and Anomalies in Shoal / Kiln, both drawn after the old lists with their own salts.
@@ -197,19 +197,20 @@ export const emptyKinds = () => Object.fromEntries(KINDS.map(k => [k, 0])); // a
 // Ore cell type -> the resource it yields: the one ore set the Scanner (research.js) and the glyph drawing (render.js) share.
 export const ORE_KIND = { [T.CRYSTAL]: 'shard', [T.PRISM]: 'prism', [T.LUMEN]: 'lumen', [T.TIDE]: 'tide', [T.CALX]: 'calx' };
 
+const inCells = v => +(v / CELL).toFixed(1) + ' cells'; // S-114a: a distance the player can count, never px
 // Core Matrix upgrades. value(level) gives the live stat; cost(level) the price of the NEXT level.
 export const UPGRADES = [
-  { id: 'beam',   name: 'Beam Power',  desc: 'Mining + combat damage per second', max: 8, over: 2,
-    value: l => 1 + 0.55 * l, fmt: v => v.toFixed(2) + ' dps' },
-  { id: 'range',  name: 'Beam Range',  desc: 'How far the beam reaches', max: 6, over: 2,
-    value: l => 96 + 24 * l, fmt: v => Math.round(v) + ' px' },
-  { id: 'thrust', name: 'Thrusters',   desc: 'Top speed of the core', max: 6, over: 2,
-    value: l => 190 + 26 * l, fmt: v => Math.round(v) + ' px/s' },
-  { id: 'cargo',  name: 'Cargo Lattice', desc: 'Resources carried before returning', max: 8, over: 2,
+  { id: 'beam',   name: 'Beam Power',  desc: 'Mine faster, hit harder', max: 8, over: 2,
+    value: l => 1 + 0.55 * l, fmt: v => Math.round(v * 100) + ' %' },
+  { id: 'range',  name: 'Beam Range',  desc: 'Your beam reaches further', max: 6, over: 2,
+    value: l => 96 + 24 * l, fmt: inCells },
+  { id: 'thrust', name: 'Thrusters',   desc: 'Fly faster', max: 6, over: 2,
+    value: l => 190 + 26 * l, fmt: v => Math.round(v / 1.9) + ' %' },
+  { id: 'cargo',  name: 'Cargo Lattice', desc: 'Carry more before going home', max: 8, over: 2,
     value: l => 20 + 15 * l, fmt: v => Math.round(v) + ' slots' },
-  { id: 'magnet', name: 'Attractor',   desc: 'Pickup pull radius', max: 6, over: 2,
-    value: l => 64 + 28 * l, fmt: v => Math.round(v) + ' px' },
-  { id: 'hull',   name: 'Integrity',   desc: 'Hit points (matters in Surge)', max: 6, over: 2,
+  { id: 'magnet', name: 'Attractor',   desc: 'Pull loot in from further away', max: 6, over: 2,
+    value: l => 64 + 28 * l, fmt: inCells },
+  { id: 'hull',   name: 'Integrity',   desc: 'Survive more hits (Surge only)', max: 6, over: 2,
     value: l => 100 + 30 * l, fmt: v => Math.round(v) + ' hp' },
 ];
 
@@ -228,19 +229,19 @@ export const matrixCost = (u, level) => level < u.max ? upgradeCost(level) : OVE
 // Nexus Development (S-1, D-009): upgrades to the base itself, paid in Prisms only. cost(level) is the NEXT level's price.
 // Radiance only widens the Nexus light + explored disc; deposit and Glitch-repel radii stay fixed (D-002: no Surge-only safety buff).
 export const NEXUS_UPGRADES = [
-  { id: 'radiance', name: 'Radiance', desc: 'How far the Nexus lights the caves', max: 5,
-    value: l => 320 + 96 * l, fmt: v => Math.round(v) + ' px',
+  { id: 'radiance', name: 'Radiance', desc: 'Light and map more caves round the Nexus, so you can see the ore there', max: 5,
+    value: l => 320 + 96 * l, fmt: inCells,
     cost: l => ({ shard: 0, prism: [6, 12, 20, 30, 45][l] }) },
   // S-52 (D-143, supersedes D-009's "Prisms only" for this row): minimap knowledge only; a world with a Kiln only (chart.js).
-  { id: 'chart', name: 'Chart', desc: 'The minimap marks Shoal currents, then Kiln vents', max: 2, kiln: true,
+  { id: 'chart', name: 'Chart', desc: 'Your map shows currents (Shoal), then fire vents (Kiln)', max: 2, kiln: true,
     value: l => l, fmt: v => ['Uncharted', 'Currents', 'Currents + vents'][v],
     cost: l => [{ tide: 24, prism: 10 }, { calx: 24, prism: 10 }][l] },
   // S-63 (D-175): the only way to call a rift (rift.js callRift), every world size; each call costs RIFT_CALL_COST ▲ more.
-  { id: 'lens', name: 'Lens', desc: 'Call a rift where you stand', max: 1,
+  { id: 'lens', name: 'Lens', desc: 'Open a rift where you stand: a short, rich ore pocket', max: 1,
     value: l => l, fmt: v => ['Not built', 'Built'][v],
     cost: () => ({ shard: 0, prism: 40 }) },
   // S-77b2 (D-218): the only source of Decoys; with it built every deposit (Nexus or Relay) refills the stock (decoy.js).
-  { id: 'lure', name: 'Lure', desc: 'A Decoy stock, refilled at every deposit', max: 1,
+  { id: 'lure', name: 'Lure', desc: 'Free Decoys every time you bank: drop one to distract hunters', max: 1,
     value: l => l, fmt: v => ['Not built', 'Built'][v],
     cost: () => ({ shard: 0, prism: LURE_COST }) },
 ];
@@ -255,12 +256,12 @@ export const SCAN_SHOW_S = 6;
 export const SCAN_SPEED = 600;     // px/s, the ring's growth
 export const SCAN_RING_GLOW = [[12, 0.15], [7, 0.3], [3, 1]]; // [lineWidth px, alpha ×] strokes of the ring, widest first (audit 124, D-160: no shadowBlur)
 export const RESEARCH = [
-  { id: 'scanner', name: 'Scanner', desc: `Ping: shows ore and vault caches within ${SCAN_RADIUS} cells for a few seconds`, cost: 10 },
-  { id: 'wide', name: 'Wide Beam', desc: 'A 3-cell swath: slower per cell, carves wide halls', cost: 25 },
-  { id: 'pulse', name: 'Pulse Beam', desc: 'Hold to charge, release to fire: 1.5× reach, pierces 3 cells', cost: 40 },
-  { id: 'arc', name: 'Arc Beam', desc: 'Hits jump to 2 more of the same kind nearby: ore veins, creature packs', cost: 35 }, // S-55 (D-151)
-  { id: 'weave', name: 'Weave Beam', desc: 'Lay short-lived rock: seal a route, pin a hunter', cost: 45 }, // S-79a (D-237)
-  { id: 'echo', name: 'Echo', desc: 'A lesser core that follows you: Mine, Defend, or Auto (it picks)', cost: 30 }, // S-42 (D-108), S-69
+  { id: 'scanner', name: 'Scanner', desc: 'Press to see nearby ore and vaults through rock', cost: 10 },
+  { id: 'wide', name: 'Wide Beam', desc: 'Beam mode: cuts 3 cells wide, a little slower', cost: 25 },
+  { id: 'pulse', name: 'Pulse Beam', desc: 'Beam mode: hold, then release a long shot through 3 cells', cost: 40 },
+  { id: 'arc', name: 'Arc Beam', desc: 'Beam mode: hits jump to 2 more of the same ore or creature', cost: 35 }, // S-55 (D-151)
+  { id: 'weave', name: 'Weave Beam', desc: 'Beam mode: build short-lived rock to block a path', cost: 45 }, // S-79a (D-237)
+  { id: 'echo', name: 'Echo', desc: 'A small helper that follows you to mine or defend', cost: 30 }, // S-42 (D-108), S-69
 ];
 // S-42 Echo (D-108, echo.js): follows down a BFS field from the core's cell, blinks back when stranded, Gathers exposed ore.
 export const ECHO_R = 6;                 // px collision radius

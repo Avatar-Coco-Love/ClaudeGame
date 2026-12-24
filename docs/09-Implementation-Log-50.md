@@ -49,3 +49,15 @@ Continues `09-Implementation-Log-49.md` (part 49 at 8.0 KB after session 390). N
   the title beside Volume. Portrait 320 × 568 already scrolls (About row 189 px), unchanged.
 - Observed: "Version history" wraps to two lines in the landscape About cell (old). Not felt here: the patterns are guesses
   until a phone play-test (Q-083 scoring session).
+
+## Session 396 — Build: S-114a players' feedback, slice one (v1.35.337, D-473, D-474)
+- M map / N mute, Esc pause menu, map up to 1200 px with the gold "You" arrow, title music + button ticks, even grid lines,
+  plain upgrade text, feedback wording. The list and its order: `04-Roadmap-11.md`.
+- New `menus.cjs`. On v1.35.336: no pause menu; map 560 px on a 1080p screen, 14 px of gold; 14 grid brightnesses (now one).
+- The minimap arrow is 1.25× its first size: at 1× it had 22 px of solid gold against the old dot's 14.
+- `spire.cjs` and `geodemap.cjs` read a map mark from 3 cells away, now under the arrow (it covers ~4 cells): they draw from 12.
+- Tests that pressed Esc or N with nothing open changed their steps (`back`, `prismwall`, `bossbar`, `guide`, map tests).
+- Screenshots viewed: map, pause, Core Matrix at 1920 × 1000; Settings, Feedback, pause, map at 320 × 568 Large: nothing clipped.
+- Not heard here: the title bed is the Hearth's own, the tick is quieter than a pickup (`audio.cjs`); the owner judges by ear.
+- Owner rule recorded: plan first, wait for an OK, all work by subagents (D-474, `CLAUDE.md`).
+- 05: v1.31.312–v1.33.324 → `archive/changelog-v1.31.312-v1.33.324.md`.

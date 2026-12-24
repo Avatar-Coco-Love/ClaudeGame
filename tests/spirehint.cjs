@@ -92,7 +92,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.goto(url); await pg.waitForTimeout(200); await pg.click('#guide-btn'); await pg.waitForTimeout(200);
   texts.guide = await pg.evaluate(() => { const e = document.querySelector('#guide .g-spires'); return e ? e.textContent : ''; });
   check('S-111a: the Guide has a Spires paragraph (count, band, 80 ▲, light all five; S-112b: the map rings the band); the tutorial finish card names the five Spires',
-    texts.guide.startsWith('Spires The world\'s goal. Five dormant Spires stand 64–74 cells out.') && texts.guide.includes('(80 each)') && texts.guide.endsWith('Light all five to end the world. The map (N) rings the band until you\'ve found all five.')
+    texts.guide.startsWith('Spires The world\'s goal. Five dormant Spires stand 64–74 cells out.') && texts.guide.includes('(80 each)') && texts.guide.endsWith('Light all five to end the world. The map (M) rings the band until you\'ve found all five.')
     && texts.card.endsWith('Out in a world, find and relight the five Spires.'), J(texts));
   await pg.close();
 }

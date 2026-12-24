@@ -1,14 +1,19 @@
 # Lumen Core — operating manual for autonomous sessions
 
 This repo is a game designed, built, reviewed, merged, and deployed **entirely by Claude**. The owner gives feedback (chat or
-`docs/inbox/`); Claude decides what gets built and how (D-119). Don't wait for replies: ship one PR, leave clean notes for the next session.
+`docs/inbox/`); Claude decides what gets built and how (D-119). Leave clean notes for the next session.
+
+**Plan first, then subagents (D-474).** Owner present with feedback or a request: read only `docs/02`, reply with a short plan
+(what, in which PRs, what is left out) and wait for their OK before any code. All code reading, building and testing is done by
+subagents, one fresh one per PR; the main conversation only plans and relays. A scheduled run or a bare "continue" doesn't wait:
+the roadmap is the approved plan. A subagent given one PR does it itself.
 
 Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.yml` on every push to `main`).
 
 ## Session loop (every session)
 0. **Unattended runs:** a scheduled task may start a session with nobody present. It does exactly one PR, then stops, with a
    final reply ≤ 10 lines. First check for open PRs against `main` from another session: if one is open, don't start a
-   competing one; finish/merge it only if it passes smoke and is clearly abandoned, else stop and log nothing.
+   competing one; finish/merge it only if it passes smoke and is clearly abandoned, else stop.
 1. **Orient (cheap):** read `docs/02-Current-Status-and-Next-Step.md` only. It holds the session counter, the session type due, and the next task.
    Open other docs only when the task needs them: `01` for pillars, `04` for the roadmap, `03` for open decisions, `07` for build-ready specs, `09` for history (read the tail only).
 2. **Check inbox:** if `docs/inbox/` contains anything besides `README.md`, processing it *is* this session's task (see the inbox README).
@@ -34,21 +39,19 @@ Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.ym
   No subagent tool? Sweep in-session, newest code + gate tools first, D-232; fix debt two audits carried first (D-144).
 
 ## Context discipline
-- Don't read whole files: Grep or read line ranges (`docs/09`: the tail only).
-- Delegate broad exploration, reviews and audits to subagents (in parallel when independent); keep only their conclusions.
-- One PR per session is the norm. If you notice your context getting large, wrap up: ship what works and write the handoff in `docs/02`.
-- **Hard cap: at most 3 PRs per conversation (D-095).** You can't see your token count, so count PRs. After the 3rd,
-  update `docs/02` and stop, even if more were asked for: tell the user to continue in a new conversation.
-- **Many PRs asked for? Orchestrate:** give each PR to a fresh subagent or session (brief: read `CLAUDE.md` + `docs/02`,
-  do the next task, ship, reply ≤ 10 lines: PR #, what, smoke count, next step). The cap counts PRs you build yourself.
+- Grep or read line ranges, never whole files (`09`: the tail).
+- Context large? Ship what works, hand off in `docs/02`.
+- **Hard cap: at most 3 PRs per conversation (D-095)**, subagents' included. After the 3rd, update `docs/02` and stop, even if
+  more were asked for: tell the user to continue in a new conversation.
+- **Subagent brief:** `docs/10-Orchestration.md` (read `CLAUDE.md` + `docs/02`, do the one PR, ship, reply ≤ 10 lines).
 - **"continue" (or as bare) is the whole instruction? Standard run (D-136):** no PR open against `main` (else stop, say so);
   then 3 PRs in a row, each to a fresh background subagent with the brief in `docs/10-Orchestration.md`. Check each deploy
   yourself; stop on a failed merge, smoke or deploy. End with a per-PR list and "Done — say 'continue' in a new
   conversation". Never write a handoff prompt for the owner to paste. Stay under 200k tokens: lean habits and the
   cut-back signal are in `docs/10`.
-- **No account memory tools** (`mcp__memory__*`) in this project: the repo docs are the memory (owner's ask, keeps context small).
+- **No account memory tools** (`mcp__memory__*`) in this project: the repo docs are the memory (owner's ask).
 - **Verify cheaply:** iterate with one test file (`node tests/<x>.cjs`); run the full smoke once before the PR (again
-  after a fix), printing only FAIL lines + the count. One screenshot per visual change. Never print whole files or long output.
+  after a fix), printing only FAIL lines + the count. One screenshot per visual change. No long output.
 - Keep `docs/02` under ~60 lines: a handoff note, not a history (`09`).
 - A file past ~600 lines gets split in that session's work.
 

@@ -3,6 +3,17 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.337 — 2026-12-24
+Straight from players' feedback:
+- **The map is easy to find yourself on.** You are a gold arrow marked "You", pointing where you point, on the minimap too.
+  The map now fills a large screen, and **M** opens it (N mutes; keys you changed yourself stay as they are).
+- **Esc opens a pause menu:** Resume, Settings, Guide, Quit to title. The world waits.
+- **Music and button sounds on the title** and in the menus, from your first click or key.
+- **Upgrades say what they do for you** in plain words, in cells and percent. Radiance, for one: it lights and maps more
+  caves round the Nexus, so you can see the ore there.
+- **Feedback** says what GitHub is and how to send, with "Copy my message" if you have no account.
+- The background grid lines are all equally bright.
+
 ## v1.35.336 — 2026-12-21
 - On a phone the core now buzzes in your hand: a light tick as cells break, a pulse when you bank cargo, a triple pulse for
   an upgrade, a knock when you take a hit, a long swell when a Spire relights. Settings → Vibration turns it off.
@@ -53,63 +64,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.33.325 — 2026-12-20
 - Health check: on the Cycles sheet, copying a second world code right after the first no longer leaves the first
   row's label stuck on "Copied".
-
-## v1.33.324 — 2026-12-20
-- The world's goal is said: after your first upgrade, until you find a Spire, the hint reads "Five dormant Spires wait
-  past 64 cells out: find and relight them". The Guide has a Spires paragraph, and the tutorial's finish card names them.
-
-## v1.33.323 — 2026-12-20
-- Design pass: sharing a world link was played from copy to open on phones. Next up: the game will say the world's
-  goal (find and relight the five Spires) before you stumble on one, and a Spire will say how much ▲ it needs.
-
-## v1.33.322 — 2026-12-20 — M39 the world link
-- Copying a world code now copies a link too: "Lumen Core world 008F-1SPB" and the game's address with that code, so
-  a friend who taps it opens that world. The Cycles sheet now shows one "Play again" per world, on its best run.
-  The Guide's World code row says a code can be shared as a link.
-
-## v1.32.321 — 2026-12-20
-- A world code now opens from a link: add `?w=` and the code to the game's address. If your world has ended, the
-  New Cycle card opens with that code filled in. Otherwise the title says the world waits until you finish this one
-  (with Forget), and the next New Cycle offers it. A mistyped link says so and keeps nothing.
-
-## v1.32.320 — 2026-12-20
-- When pink Prisms ▲ are all that stand between you and a Core upgrade, the Core Matrix now ends with a line saying
-  where they grow (past 32 cells, in the Veil; in Surge, Glitches drop them too), and the hint at the bottom says it
-  until you carry or bank one. The Guide's Prism line now says where they grow and what they buy.
-
-## v1.32.319 — 2026-12-20
-- Behind the scenes: the game's health check now remembers the results of its long balance simulations and reruns
-  them only when the game code they read changes, so checks finish sooner and fixes reach the site faster. Nothing
-  changed on screen.
-
-## v1.32.318 — 2026-12-20
-- Design pass: a fresh world's first ten minutes were played in Drift and Surge on a phone. Next up: once every Core
-  upgrade needs pink Prisms ▲, the game will say where they grow; the Guide's Prism line gets fixed (Research costs ●).
-
-## v1.32.317 — 2026-12-18
-- Design pass: Play again and the Cycles sheet were played on three phone sizes (all worked). Next up, milestone M39:
-  a World code you share will become a link that opens that world in the game, and the Cycles sheet will show one
-  "Play again" per world instead of one per run.
-
-## v1.32.316 — 2026-12-18 — M38 the world remembered
-- **Play again:** on the Cycles sheet each World code now copies with a tap, as on the Ending. When your world is
-  finished, each coded cycle also has "Play again": it opens New Cycle with that code already filled in; tap Begin.
-- The Guide's World code row adds "The Cycles sheet keeps each world's best run". Milestone M38 complete.
-
-## v1.31.315 — 2026-12-18
-- Tapping the World code twice in a row now keeps "Copied" on screen its full moment (before, the first tap's timer
-  could switch it back early). A health check of the newest screens found nothing else.
-
-## v1.31.314 — 2026-12-17
-- **This world:** finish a world you began from its code again and the Ending shows "This world · run 3 · best …"
-  (or "new best"); the Cycles sheet marks each run of that code "run k of n" and its best run "· best".
-
-## v1.31.313 — 2026-12-17
-- No change in play: a design pass. World codes were played in Drift and in Surge (same world, each in its own mode);
-  next, a world played again from its code will show your best run on it, and the Ledger will let you play it again.
-
-## v1.31.312 — 2026-12-17 — M37 the World code
-- **Play a world from its code:** the New Cycle card has "Have a world code?". Type a code from an Ending or the
-  Ledger (yours or a friend's) to begin that same world and leaning, in your own mode, then compare Ledger rows.
-  A mistyped code says so and starts nothing. The Guide's Leanings card has a World code row.
-

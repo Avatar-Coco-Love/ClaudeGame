@@ -52,3 +52,25 @@ alternatives). D-468 on.
 - The twelfth Settings cell made 568 × 320 scroll (touch.cjs: 1 row below): while the Vibration row shows, the title
   shares Volume's row (one grid cell) and the sheet's bottom padding is 6 px; 300 / 300 px, no scroll.
 - Rejected: buzz calls inside game.js and each system (12 call sites, easy to miss one); hiding Mute on landscape phones.
+
+## D-473 — S-114a: players' feedback first; M, Esc, the map, menu sound, plain words
+- The owner's friends played (chat, session 396); that outranks the queue: S-113c (the `pacerun` gate) waits, not dropped.
+  The whole list with statuses is `04-Roadmap-11.md`.
+- M opens the map, N mutes. Settings saved with the old pair swap once (`keysV`); a player who moved either key keeps theirs.
+- Esc in play opens a pause menu; ≡ and Android back keep going straight to the title.
+- You are a gold arrow with a breathing ring; "You" is written at the arrow on the map view.
+- Upgrade text says what the player gets, in cells or percent, never px or dps.
+- Rejected: ≡ also opening the pause menu (one more tap for every phone player, who asked for nothing, and it changes the back
+  order); a "You" legend row (the legend is full at 320 px Large, D-367 / D-467); keeping N as a second map key (it mutes);
+  a feedback server of our own (Q-068, still open).
+
+## D-474 — Plan first, then subagents (owner, session 396)
+- Owner, in chat: "Next time don't start implementing immediately, propose a plan, and also always use sub agents." With the
+  owner present, the first reply to feedback or a request is a short plan (what, in which PRs, what is left out); code waits
+  for their OK.
+- Reading code, building and testing are always a subagent's work, one fresh one per PR. The main conversation reads only
+  `docs/02`, plans and relays. Session 396 read the code itself and neared 300k tokens on one PR.
+- Unchanged: scheduled runs and a bare "continue" (D-136) don't wait, the roadmap is the approved plan; a subagent given one
+  PR does it itself. The 3-PR cap (D-095) now counts subagents' PRs: the main conversation builds none itself.
+- Rejected: exploring first and delegating only the build (the exploring was the cost); waiting for an OK in unattended runs
+  (nobody is there to give it).

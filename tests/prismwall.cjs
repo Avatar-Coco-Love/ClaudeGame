@@ -42,7 +42,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     g.player.x = g.nexus.x + out; g.player.y = g.nexus.y;
   }, [mode, shard, prism, out]);
   const hint = () => pg.evaluate(() => { const h = document.getElementById('hint'); return h.classList.contains('hidden') ? '' : h.textContent; });
-  const tab = async () => { await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
+  const tab = async () => { // nothing is open here: Esc would open the pause menu (S-114a)
     await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 30; }); await pg.waitForTimeout(200);
     await pg.click('#matrix-btn'); await pg.waitForTimeout(200);
     const t = await pg.evaluate(() => { const e = document.querySelector('#upgrade-list .prism-wall'); return e ? e.textContent : ''; });

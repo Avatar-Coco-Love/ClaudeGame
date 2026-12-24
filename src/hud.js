@@ -1,6 +1,6 @@
 // Screen-space HUD drawing (S-18 split out of render.js; behaviour unchanged): the explored-only minimap, the Nexus pointer,
 // and the touch sticks. Each takes the Renderer `r` (its canvases, camera, time and game).
-import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS, RIFT_RGB, GEL_RGB } from './config.js';
+import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS, MAP_BASE_PX, RIFT_RGB, GEL_RGB } from './config.js';
 import { noteGel } from './gel.js';
 import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
@@ -64,8 +64,8 @@ export function miniWindow(w, px, py, size, cells = MINIMAP_WINDOW_CELLS) {
 export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, view = null) { // S-82: view = {x, y, cells}
   const g = r.game, w = g.world;
   if (r.miniDirty) { r.miniCtx.putImageData(r.miniData, 0, 0); r.miniDirty = false; }
-  const size = canvas.width;
-  m.setTransform(1, 0, 0, 1, 0, 0);
+  const q = view ? Math.max(1, canvas.width / MAP_BASE_PX) : 1, size = canvas.width / q; // S-114a: a big map draws its marks bigger too
+  m.setTransform(q, 0, 0, q, 0, 0);
   m.clearRect(0, 0, size, size);
   m.fillStyle = 'rgba(3,4,12,0.85)'; m.fillRect(0, 0, size, size);
   const mw = view ? miniWindow(w, view.x, view.y, size, view.cells) : miniWindow(w, g.player.x, g.player.y, size), { sc, ox, oy, win } = mw;
@@ -120,9 +120,25 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawBossMarks(m, g, sc, note); // S-60a: a seen lair, hollow; filled once down
   drawSpireMarks(m, g, sc, note); // S-27: a hollow hexagon at each found Spire, always shown after
   drawFeintMarks(m, g, sc, note); // S-78c: a Feint in the core's sight, a filled violet diamond
-  m.fillStyle = '#ffd23d';
-  m.beginPath(); m.arc(g.player.x * sc, g.player.y * sc, 2.5, 0, Math.PI * 2); m.fill();
+  drawYou(r, m, g.player.x * sc, g.player.y * sc, !!view);
   m.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/** S-114a (D-473): you, over every mark: a gold arrow pointing where the core points, dark-rimmed, in a ring that breathes
+ *  (still under reduced motion). The map view names it "You". */
+function drawYou(r, m, x, y, big) {
+  const k = big ? 1.5 : 1.25, g = r.game, b = g.motionOn() ? 0.5 + 0.5 * Math.sin(r.time * 4) : 0.5;
+  m.save(); m.translate(x, y);
+  m.strokeStyle = '#ffd23d'; m.lineWidth = 1.25; m.globalAlpha = 0.9 - 0.5 * b;
+  m.beginPath(); m.arc(0, 0, (7 + 2.5 * b) * k, 0, Math.PI * 2); m.stroke(); m.globalAlpha = 1;
+  if (big) {
+    m.font = '700 12px system-ui, sans-serif'; m.textAlign = 'center'; m.lineWidth = 3; m.lineJoin = 'round'; m.strokeStyle = '#03040c'; m.fillStyle = '#ffd23d';
+    m.strokeText('You', 0, -18); m.fillText('You', 0, -18);
+  }
+  m.rotate(g.player.angle); m.scale(k, k);
+  m.beginPath(); m.moveTo(6, 0); m.lineTo(-4.5, -4.5); m.lineTo(-2, 0); m.lineTo(-4.5, 4.5); m.closePath();
+  m.strokeStyle = '#03040c'; m.lineWidth = 2.5; m.lineJoin = 'round'; m.stroke(); m.fillStyle = '#ffd23d'; m.fill();
+  m.restore();
 }
 
 /** S-93b (D-305): a grown world's old 160 square, a dashed 1 px line over the cells and under the marks, explored or not.
