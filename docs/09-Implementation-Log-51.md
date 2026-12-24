@@ -11,3 +11,14 @@ Continues `09-Implementation-Log-50.md` (part 50 at 7.7 KB after session 400). N
 - `craft.cjs` changed with the behaviour, not weakened: 5 carried; on a phone ✦ no longer hides after the last one, it turns to ✦↑.
 - Screenshot viewed: 1280 × 720, three posts and a fourth off the line with rock between (no line). The road reads at once.
 - For S-117b: a Ward, Geode or Relay stands ≤ 4 cells from a post, so B there still means the nearest spot's own item.
+
+## Session 402 — Design: the Log and light roads play-tested, the next specs checked (v1.35.343, D-480…482)
+- Log: 12 rules cut to ≤ 90 characters; at 390 px every rule is 2 lines (was 3 for 11 of them), 3 at 320, ≤ 4 at 320 Large. Text only; `log.cjs` now
+  fails the old texts at all three sizes. `guide.cjs`'s copies changed with them. Screenshot viewed at 390 × 844.
+- Roads: numbers in `07-Build-Specs-62.md`. Seen at 1280 × 800: two posts joined, the third step to the Nexus blocked by a few ore cells, the toast says
+  "Lead the light to the Nexus", nothing shows where. Hence S-117d.
+- Prototypes (scratch, not kept): Radiance banking on `runBot`; hall siting on 24 seeds × 2 sizes; a road-laying miner, 10 seeds × 4 set-ups × 2
+  modes; a chase down a lane.
+- Spec faults found: `haulrun` can't be S-116a's gate; S-118a's 25-cell halls don't fit; `told.dim` and the map would leak sleeping works; `relayAt`
+  serves two radii in S-117b; `scanLog` doesn't say which kind was met. No bug in what shipped.
+- Probe trap: a flight bot stuck on a corner reads as a 60 s trip; it must keep its beam on, as a player does.

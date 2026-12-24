@@ -47,19 +47,19 @@ async function browserChecks(browser, url, check, errors, shot) {
   const a = await read(pg);
   check('S-81 Guide opens from the title: one card per button, Drift and Surge, ◆ ▲ only (nothing held yet)',
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
-  // S-115a (D-478): the site kinds' and bosses' rules moved to the Log, word for word (log.cjs reads the rows' own pays).
+  // S-115a (D-478): the site kinds' and bosses' rules moved to the Log; D-480 cut them to two lines (log.cjs reads the rows' own pays).
   check('S-115a Guide: a Log card heads it with an Open button; no site or boss paragraph is left',
     !!a.log && a.log.first && /^☰The LogEvery site, event and boss: .*Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
   const { LOG } = await import('../src/log.js'), { SEAM_PAY } = await import('../src/config-2.js'), rule = id => LOG.find(r => r.id === id).line, P = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]}`; // S-102c: a tune moves no text
-  const RULES = { chord: 'Break every cell within 4 s and it pays; too slow and it falls silent. Carve in first. Arc and Pulse help.',
-    seep: 'Open it and light floods the tunnels you carve, so carve where you want it. Ore beside the flood yields +2.',
-    bolide: 'Carve to it and touch it to tow it home; it needs a road 2 wide. At the Nexus it banks 6–9 ◆ and 1–2 ▲.',
-    temper: 'It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick. The last cell pays 1 ⬟ and 8 ◆.',
-    knot: 'Never cut it: carve a ring round it; the marked cells still tie it. Freed, it pays 2–3 ◆ and 1–2 ▲.',
-    seam: `Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it. Cut clean, it pays ${P('shard')} ◆ and ${P('prism')} ▲.`,
-    triad: 'Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.',
+  const RULES = { chord: 'Break all its cells within 4 s, or it falls silent. Carve in first; Arc and Pulse help.',
+    seep: 'Open it and light floods the tunnels you carve. Ore beside the flood yields +2.',
+    bolide: 'Carve a way 2 wide and touch it to tow it. At the Nexus it banks 6–9 ◆ and 1–2 ▲.',
+    temper: 'Keep your beam on it: it cuts once the heat arc passes the tick. Pays 1 ⬟ and 8 ◆.',
+    knot: 'Never cut it: carve round it; marked cells still tie it. Freed, it pays 2–3 ◆ and 1–2 ▲.',
+    seam: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${P('shard')} ◆ and ${P('prism')} ▲.`,
+    triad: 'Linked Nodes are shielded; rock between two cuts the link. Break all 3, then the Heart.',
     anti: 'It stands opposite you; it opens only when rock stops it reaching that spot.' };
-  for (const [id, t] of Object.entries(RULES)) check(`S-115a the ${id} rule the Guide held is the Log's, word for word`, rule(id) === t, rule(id));
+  for (const [id, t] of Object.entries(RULES)) check(`S-115a the ${id} rule the Guide held is the Log's, in its two-line form (D-480)`, rule(id) === t, rule(id));
   check('B-164 Guide: every Modes / Resources row in the one row size',
     a.rows.length === 6 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
   check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',

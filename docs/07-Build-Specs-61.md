@@ -23,7 +23,7 @@ Continues `07-Build-Specs-60.md` (play-test, build order). **M44 light roads:** 
   save with Beacons in a row wakes up joined; no tunnelling at top Thrusters (≤ 9 px a frame against a wall); perf: 20 Beacons
   add ≤ 0.2 ms a frame (`tools/perf.cjs`).
 
-## S-117b — a road carries power (no save change)
+## S-117b — a road carries power (no save change; + part 62)
 - Anything placed ≤ `POWER_R` 4 cells from a powered Beacon runs better, and shows a tie line to it: **Geode** grows × 1.5
   (`GEODE_HOLD` still caps it) · **Relay** banks from 4 cells
   instead of 2 · **Ward** fires every 0.5 s instead of
@@ -42,7 +42,7 @@ Continues `07-Build-Specs-60.md` (play-test, build order). **M44 light roads:** 
 - Checks (`setrock.cjs`): laid near / far; reload keeps near, drops far; refund once; refusals toast; hunters path round a set
   wall (`flow.js`) and none stands stuck > 6 s; `surgebot` Wake pass rate unchanged within its band.
 
-## S-118a — old works: a broken road that shows how (save step; needs S-117a)
+## S-118a — old works: a broken road that shows how (save step; **shape and nodes: part 62**)
 - **Four a world: 2 Veil, 2 Deep.** A hall: an open lane 25 cells long and 3 wide, across the way out from the Nexus, with old
   posts every 8 cells, one missing, and at its end a round court (9 cells across) with a dead machine: three nested hexagons, still
   and grey, drawn on open floor. Room for it: 28–36 of 48 headings are free of other sites at 30 / 40 / 52 cells (24 seeds).

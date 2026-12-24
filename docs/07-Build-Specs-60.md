@@ -2,8 +2,7 @@
 
 Continues `07-Build-Specs-59.md` (M42). The players' notes: `04-Roadmap-11.md`. One PR each (D-063), each slice usable end to
 end (D-139), the same rule in Drift and Surge. This part: **M43 the Log and the living Nexus**. Part 61: **M44 light roads**
-and **M45 old works**. **Build order (the first slice of each ask first):** S-115a, S-117a, S-116a, S-118a, then S-115b, S-117b,
-S-116b, S-118b, S-117c.
+and **M45 old works**. Part 62: what Design 402 changed, with **the build order as it stands**.
 
 **Design 397 play-test** (v1.35.337; desktop 1280 × 800 screenshots of the Nexus and Craft tabs and of a hand-dug road with
 three Beacons; a scratch probe: greedy miner that buys and refracts, every system on, 25 min, seeds 1–6 × both modes; seeds 2
@@ -35,7 +34,7 @@ and 6 stuck early and are left out):
   World keeps both; an old save with a downed Crucible opens with it done; the junk key loads empty; `textsweep` 320 × 568 Large;
   `privacy.cjs` finds the key. Fails on the old code (no sheet).
 
-## S-115b — the first meeting (no save change)
+## S-115b — the first meeting (no save change; **refined in part 62**)
 - The first time a kind is met (log state "?" → met), one toast with its glyph and what to do, ≤ 60 characters ("∴ Chord: break
   every cell within 4 s"), a soft two-note cue, and a ring pulse at the site. One at a time, 12 s apart, held back while a
   hostile is within 8 cells, during a Wake or a boss, and before the first upgrade (the opening stays the tutorial's).
@@ -45,7 +44,7 @@ and 6 stuck early and are left out):
 - Checks: planted Chord + Knot met in the same second → two toasts ≥ 12 s apart; a second Chord: none; a Glitch at 5 cells delays it;
   a New World: none. `audio.cjs`: the cue at or below a pickup's RMS.
 
-## S-116a — Radiance brings it home (supersedes D-009 for the banking reach only; no save change)
+## S-116a — Radiance brings it home (supersedes D-009 for the banking reach only; no save change; **refined in part 62**)
 - From Radiance 1, **ore you break inside the Nexus's light flies to the Nexus and banks itself**; cargo is not used. Row text:
   "Ore broken inside the Nexus's light banks itself"; value line "13 cells → 16 cells" as now. Level 0 is as today, so
   the first minutes and the tutorial don't move.

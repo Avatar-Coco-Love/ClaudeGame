@@ -11,9 +11,9 @@ async function nodeChecks(check) {
   const { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
   const { upgradeSave } = await import('../src/save.js');
   const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {} });
-  check('S-115a Log: 17 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 130 characters',
-    LOG.length === 17 && new Set(LOG.map(r => r.id)).size === 17 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= 130 && !/undefined|NaN/.test(r.line + r.hue)
-      && (r.count || r.on)), LOG.filter(r => r.line.length > 130).map(r => r.id + r.line.length).join());
+  check('S-115a Log: 17 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters',
+    LOG.length === 17 && new Set(LOG.map(r => r.id)).size === 17 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= 90 && !/undefined|NaN/.test(r.line + r.hue)
+      && (r.count || r.on)), LOG.filter(r => r.line.length > 90).map(r => r.id + r.line.length).join());
 
   // Met: near + explored only. A site explored far away (the Nexus's light, a Chart) is not met.
   const put = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; };
@@ -87,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   const p = await read(pg); if (shot) await pg.screenshot({ path: shot + '/log-desktop.png' });
   await pg.click('#log-close'); await pg.waitForTimeout(80); const p2 = await read(pg); await pg.click('#pause-resume');
   check('S-115a from the pause menu: the Chord row says its name, rule and "✓ 1"; ✕ goes back to the pause menu',
-    p.open && p.pause && /ChordVeil and Deep✓ 1Break every cell within 4 s/.test(p.row.chord) && !p2.open && p2.pause && p2.focus === 'pause-log', J({ p, p2 }));
+    p.open && p.pause && /ChordVeil and Deep✓ 1Break all its cells within 4 s/.test(p.row.chord) && !p2.open && p2.pause && p2.focus === 'pause-log', J({ p, p2 }));
   await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 30; }); await pg.waitForTimeout(150);
   await pg.keyboard.press('e'); await pg.waitForTimeout(80); await pg.click('#matrix .tabs [data-tab="nexus"]'); await pg.click('#feats [data-open="log"]'); await pg.waitForTimeout(80);
   const m = await read(pg); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80); const m2 = await read(pg);
@@ -108,9 +108,9 @@ async function browserChecks(browser, url, check, errors, shot) {
     /The CrucibleKiln✓ 1/.test(o.row.crucible) && o2.done.crucible === 1 && o3.done.crucible === 1, J({ o: o.head, o2, o3 }));
   await pg.close();
 
-  // Every rule shown, phones: no overflow; a rule takes ≤ 3 lines at 390 px, ≤ 4 at 320, ≤ 5 at 320 Large, 2 in landscape.
+  // Every rule shown, phones: no overflow; a rule takes ≤ 2 lines at 390 px, ≤ 3 at 320, ≤ 4 at 320 Large, 2 in landscape (D-480).
   const bad = [];
-  for (const [w, h, large, max] of [[390, 844, false, 3], [320, 568, false, 4], [320, 568, true, 5], [844, 390, false, 2]]) {
+  for (const [w, h, large, max] of [[390, 844, false, 2], [320, 568, false, 3], [320, 568, true, 4], [844, 390, false, 2]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), q = await ctx.newPage();
     q.on('pageerror', e => errors.push('log phone: ' + e.message)); await q.goto(url);
     await q.evaluate(async ([K, large]) => { const { LOG } = await import('/src/log.js'); localStorage.setItem(K, JSON.stringify({ met: Object.fromEntries(LOG.map(r => [r.id, 1])), done: { spire: 5, anomaly: 128, triad: 1 } }));

@@ -25,8 +25,8 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
 - Players need to know what they are hitting and what it is for: a name label on what the beam hits.
 
 ## Design 397 ✅ the big four, specced (D-475; `07-Build-Specs-60.md` / `-61.md`)
-What they asked → what gets built. Build order, one PR each: S-115a, S-117a, S-116a, S-118a (the first slice of every ask), then
-S-115b, S-117b, S-116b, S-118b, S-117c.
+What they asked → what gets built. Build order, one PR each (Design 402, D-481): S-115a ✅, S-117a ✅, **S-117d** (roads say what they
+need), S-116a, S-118a, S-117b, S-115b, S-116b, S-118b, S-117c. Changes to the specs: `07-Build-Specs-62.md`.
 1. **More events and encounters, more structures, a sense of learning:** S-118a old works (a broken light road to repair) ·
    S-118b the Wanderer (a visitor to keep company) · S-115b the first meeting says what a thing is.
 2. **A glossary of events that shows which you have done:** S-115a ✅ the Log ("?", met, done; survives a New World).
@@ -36,4 +36,4 @@ S-115b, S-117b, S-116b, S-118b, S-117c.
    stands beside it · S-117c set rock, walls that stay. The same rules in Surge.
 
 Milestones, versions given in the order they close (as M31 / M33): **M43 the Log and the living Nexus** (S-115a, b, S-116a, b) ·
-**M44 light roads** (S-117a, b, c) · **M45 old works** (S-118a, b). Then S-113c closes M42.
+**M44 light roads** (S-117a, d, b, c) · **M45 old works** (S-118a, b). Then S-113c closes M42.

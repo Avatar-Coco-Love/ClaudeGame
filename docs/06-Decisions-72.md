@@ -1,0 +1,27 @@
+# 06 — Decisions, part 72
+
+Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supersede, never silently edit.
+
+## D-480 — Design 402: a Log rule is two lines on a phone
+- **≤ 90 characters, ≤ 2 lines at 390 px, ≤ 3 at 320, ≤ 4 at 320 Large** (`log.cjs`). Twelve rules shortened now; what to do, what spoils it and the
+  pay are all still there. Supersedes D-478's "word for word" and its "two lines was the wish": they fitted once the row's own
+  name and ring stopped being repeated in the rule. The whole Log is 12 % shorter to scroll at 390 px.
+- A new row (S-118a, S-118b) meets the same limit.
+- Rejected: raising the limit to three (every later rule grows into it); a row that opens on tap (hides the rule, one more thing to
+  learn); the pay in its own column (no room beside ✓ n at 320).
+
+## D-481 — Design 402: roads stay at 1.4 ×; they get clearer, cheaper and then useful
+- **Measured** (`07-Build-Specs-62.md`): a road used on purpose cuts a round trip by a quarter in both modes, but only 39 % of links join when laid,
+  with nothing to say why, and at 5 ▲ a post it takes about 33 trips to pay.
+- **S-117d goes first:** a line from the core to what a Beacon here would join, and the cells in the way outlined. Supersedes D-479's rejected
+  "marking the rock that blocks a line (the missing line already says it)": it doesn't, a grazed corner is invisible.
+- **A Beacon costs 2 ▲** (was 5, a price from when it was only a lamp, D-043).
+- **S-117b moves up**, right after S-118a: power is the reason to build one, speed is the bonus.
+- Rejected: a faster road (at 1.6 × and 5 ▲ a post it still takes more than twenty trips, and Thrusters lose their point, D-475); letting a line graze corners
+  (it would light a gap the core can't fly through, D-479); links longer than 9 (the light circles would no longer meet).
+
+## D-482 — Design 402: S-116a, S-118a and S-115b against the code
+- **Home ore banks as the cell breaks; what flies is only a picture.** Rejected: a pickup in flight (a new saved state for half a second).
+- **The home gate is a new `homerun`** at the mid build: `haulrun` can't measure it. The prototype reads 1.21 Drift, 1.27 Surge at level 5, inside 1.3.
+- **Old works are smaller in the Veil** (18 cells) and may lie along any axis, or they don't fit beside the other sites.
+- **The first meeting is silent for kinds that already speak** (Anomaly, Rift, Weather, Spire, Triad, Antipode).
