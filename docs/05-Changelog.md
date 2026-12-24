@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.343 — 2026-12-24
+**A shorter Log.** Twelve of its rules are cut to two lines on a phone, so the page is quicker to read. Nothing a rule tells you is gone.
+
 ## v1.35.342 — 2026-12-24
 **Light roads.** Beacons now do more than glow.
 - Set Beacons up to 9 cells apart with nothing but open floor between them and a line of light joins them. Bring that line to
