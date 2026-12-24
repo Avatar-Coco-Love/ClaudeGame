@@ -24,8 +24,16 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
   colour-blind read (D-430).
 - Players need to know what they are hitting and what it is for: a name label on what the beam hits.
 
-## Design 397: spec the big four (then one Build slice each at a time)
-1. **More events and random encounters, more structures, a sense of learning.** Few and deep, not a long list (`01`).
-2. **A glossary of events** that shows which ones you have done.
-3. **The Nexus does more than be a hub**, Radiance included.
-4. **Drift needs love:** building and the like, if it is advertised as its own mode. Drift and Surge are equals (`01`).
+## Design 397 ✅ the big four, specced (D-475; `07-Build-Specs-60.md` / `-61.md`)
+What they asked → what gets built. Build order, one PR each: S-115a, S-117a, S-116a, S-118a (the first slice of every ask), then
+S-115b, S-117b, S-116b, S-118b, S-117c.
+1. **More events and encounters, more structures, a sense of learning:** S-118a old works (a broken light road to repair) ·
+   S-118b the Wanderer (a visitor to keep company) · S-115b the first meeting says what a thing is.
+2. **A glossary of events that shows which you have done:** S-115a the Log ("?", met, done; survives a New World).
+3. **The Nexus does more than be a hub, Radiance included:** S-116a ore broken in its light banks itself · S-116b the Nexus
+   asks for a site you have met and not done.
+4. **Drift needs love, building:** S-117a light roads (Beacons in line join; fly 1.4 × on them) · S-117b a road powers what
+   stands beside it · S-117c set rock, walls that stay. The same rules in Surge.
+
+Milestones, versions given in the order they close (as M31 / M33): **M43 the Log and the living Nexus** (S-115a, b, S-116a, b) ·
+**M44 light roads** (S-117a, b, c) · **M45 old works** (S-118a, b). Then S-113c closes M42.
