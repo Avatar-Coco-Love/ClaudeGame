@@ -23,6 +23,7 @@ export function pointed(dx, dy, n) {
 export function setupPlaceMenu({ $, back, input, game, live, settings, saveSettings, choose }) {
   const el = $('place-menu'), ring = $('place-ring'), mid = $('place-mid'), btn = $('beacon-btn');
   let open = false, timer = 0, by = null, kinds = [], items = [], sel = -1, from = null, swallow = false, hintLeft = PLACE_HINT_S;
+  const dirs = new Set(); // the move keys held while it is open
   const several = () => { const g = game(); return !!g && carried(g).length + (liftKind(g) ? 1 : 0) > 1 && carried(g).length > 0; };
   const disarm = () => { clearTimeout(timer); timer = 0; };
   function select(k) {
@@ -35,7 +36,7 @@ export function setupPlaceMenu({ $, back, input, game, live, settings, saveSetti
   function show(x, y) {
     disarm();
     if (!live() || !several()) { by = null; return; }
-    open = true; kinds = carried(game()); from = { x, y };
+    open = true; kinds = carried(game()); from = { x, y }; dirs.clear(); // B-180: a key held as the page lost focus sends no key up
     const cx = Math.max(EDGE, Math.min(innerWidth - EDGE, x)), cy = Math.max(EDGE, Math.min(innerHeight - EDGE, y));
     ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
     items = kinds.map((k, i) => {
@@ -63,7 +64,6 @@ export function setupPlaceMenu({ $, back, input, game, live, settings, saveSetti
     if (by !== 'key' || eventCode(e) !== input.bindings.place) return;
     if (!open) { const tap = !!timer; hide(); if (tap) input.pressed.add('place'); } else if (sel >= 0) pick(sel); else hide();
   });
-  const dirs = new Set();
   addEventListener('keydown', e => { // open: the move keys point, and no other key reaches the game (Esc is back.js's)
     if (!open || e.key === 'Escape') return;
     e.preventDefault(); e.stopImmediatePropagation();

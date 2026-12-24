@@ -52,4 +52,6 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 394** (sweep in-session, D-232: S-113a refract, first session at 320 × 568, `textsweep` / `touch`). B-179
   fixed (D-471). Debt carried twice (378): slice 3 ✅ touch's toast loop one world (13 → 2.6 s). Open: other touch loops
   one world each, parallel workers, fewer gate seeds (Design); `pacerun` Drift 1 / 5 / 6 > 3 min (S-113c).
-
+- **Audit 399** (sweep in-session: S-114a / b, #407's tests). B-180, B-181 fixed (D-477). 378's list: slice 4 ✅ touch's
+  ores loop one world (36 → 30 s). Open: touch's title / Matrix-tab / sheet loops one world each, parallel workers, fewer gate
+  seeds (Design); title sound on a real iPhone (B-181, owner's ear).

@@ -6,7 +6,7 @@ import { T, CELL, RESOURCE, PULSE_RANGE } from './config.js';
 import { LABEL_IN_S, LABEL_OUT_S, LABEL_FULL } from './config-2.js';
 
 const R = k => `${RESOURCE[k].glyph} `;
-/** Cell type → [name, what it is for]. Every type but EMPTY has one (tests/beamlabel.cjs). */
+/** Cell type → [name, what it is for]. Every type but EMPTY has one (tests/placemenu.cjs). */
 export const BEAM_LABEL = {
   [T.ROCK]: ['Rock', 'nothing inside: dig through'],
   [T.DENSE]: ['Dense rock', 'just harder: nothing inside'],

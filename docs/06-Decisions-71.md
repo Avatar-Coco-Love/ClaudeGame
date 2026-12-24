@@ -30,3 +30,9 @@ Continues `06-Decisions-70.md` (part 70 at 7.2 KB after D-474). Same rules: supe
   lines run on across cells, so a patch is one mass, not a row of signs. Shape still tells it from rock in all four colour
   visions (D-430's rule stands). Shoal and Kiln keep their hues, already far from ore. Rejected: hatching alone (still pink).
 - **The label** is for cells only; foes and sites are the first meeting's (S-115b). It says the use 3 times, then the name.
+
+## D-477 — Audit 399: a changed key or control is checked in `README.md` too
+- `README.md` told players M mutes for three versions. A PR that changes a key or what a button does greps `README.md`, the
+  Guide and the title's controls line. Rejected: a test that parses the README's prose (brittle, one line of text).
+- A chosen kind that is no longer carried does nothing (D-476's "never a pick-up" holds in every case).
+- Audio wakes on press, lift and click, from any state but "running" (B-181).

@@ -48,6 +48,11 @@ async function browserChecks(browser, url, check, errors, shots) {
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100); await pg.click('#pause-title'); await pg.waitForTimeout(150);
   const q = await vis(), saved = await pg.evaluate(() => ({ s: !!localStorage.getItem('lumencore.save.v1') || window.__lumen.game.demo, k: window.__lumen.settings.keysV }));
   check('S-114a pause: Quit to title saves and shows the title', q.title && !q.pause && saved.s && saved.k === 2, JSON.stringify({ q, saved }));
+  // B-181 (audit 399): iOS starts sound only on a finger's way up or the click, never its way down.
+  const wakes = await pg.evaluate(() => { const a = window.__lumen.audio, real = a.ctx, out = {}; let n = 0;
+    for (const s of ['suspended', 'interrupted']) for (const ev of ['pointerup', 'click']) { a.ctx = { state: s, resume() { n++; } }; n = 0; document.body.dispatchEvent(new Event(ev, { bubbles: true })); out[s + ' ' + ev] = n; }
+    a.ctx = real; return out; });
+  check('B-181 title sound: a finger lifting and the click each wake audio, suspended or interrupted', Object.values(wakes).every(n => n > 0), JSON.stringify(wakes));
   await pg.evaluate(() => localStorage.clear()); await pg.close();
 }
 
