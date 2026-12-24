@@ -26,16 +26,10 @@ const read = pg => pg.evaluate(() => {
     later: cards.filter(c => c.querySelector('small').textContent === 'Unlocks later').map(c => c.dataset.card),
     keys: Object.fromEntries([...g.querySelectorAll('kbd')].map(k => [k.dataset.guideKey, k.textContent])),
     ores: [...g.querySelectorAll('.g-ore')].map(o => o.dataset.ore), modes: g.querySelectorAll('.g-mode').length,
-    seep: (() => { const c = g.querySelector('.g-seep'), h = g.querySelector('.g-chord'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    bolide: (() => { const c = g.querySelector('.g-bolide'), h = g.querySelector('.g-seep'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    temper: (() => { const c = g.querySelector('.g-temper'), h = g.querySelector('.g-bolide'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    seam: (() => { const c = g.querySelector('.g-seam'), h = g.querySelector('.g-knot'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    knot: (() => { const c = g.querySelector('.g-knot'), h = g.querySelector('.g-temper'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
     rows: [...g.querySelectorAll('.guide-modes p, .guide-ores p')].map(p => p.className + ':' + getComputedStyle(p).fontSize), // B-164
     tut: (() => { const c = g.querySelector('.g-tut'), m = [...g.querySelectorAll('.g-mode')].pop(); return c ? { text: c.textContent, after: !!m && m.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    triad: (() => { const c = g.querySelector('.g-triad'), h = [...g.querySelectorAll('h3')].find(e => e.textContent === 'Bosses'); return c ? { text: c.textContent, after: !!h && h.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
-    anti: (() => { const c = g.querySelector('.g-anti'), t = g.querySelector('.g-triad'); return c ? { text: c.textContent, after: !!t && t.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(), // S-107c2
-    chord: (() => { const c = g.querySelector('.g-chord'), o = [...g.querySelectorAll('.g-ore')].pop(); return c ? { text: c.textContent, after: !!o && o.compareDocumentPosition(c) === Node.DOCUMENT_POSITION_FOLLOWING } : null; })(),
+    log: (() => { const c = g.querySelector('[data-card="log"]'), b = c && c.querySelector('button'); return c ? { text: c.textContent, first: c === g.querySelector('.guide-card'), h: b.getBoundingClientRect().height } : null; })(),
+    sites: g.querySelectorAll('.g-chord, .g-seep, .g-bolide, .g-temper, .g-knot, .g-seam, .g-triad, .g-anti').length + /Chord Lime|the marked cells still tie it/.test(g.textContent),
     focus: document.activeElement && document.activeElement.id,
     craft: craft.map(c => c.dataset.card + (c.classList.contains('locked') ? ':dim' : ':lit')) };
 });
@@ -53,25 +47,21 @@ async function browserChecks(browser, url, check, errors, shot) {
   const a = await read(pg);
   check('S-81 Guide opens from the title: one card per button, Drift and Surge, ◆ ▲ only (nothing held yet)',
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
-  check('S-89b Guide: a Chord row under Resources, after the ores (break every cell within 4 s, carve in, Arc and Pulse)',
-    !!a.chord && a.chord.after && /^∴Chord Lime rock in the Veil and Deep\. Break every cell within 4 s and it pays; too slow and it falls silent\. Carve in first\. Arc and Pulse help\.$/.test(a.chord.text), JSON.stringify(a.chord));
-  check('S-91b Guide: a Seep row after the Chord row (sealed spring, the flood follows your carving, ore beside it +SEEP_BONUS 2, D-301)',
-    !!a.seep && a.seep.after && /^∘Seep A sealed spring in the Veil and Deep\. Open it and light floods the tunnels you carve, so carve where you want it\. Ore beside the flood yields \+2\.$/.test(a.seep.text), JSON.stringify(a.seep));
-  check('S-92b Guide: a Bolide row after the Seep row (sealed, carve to it, tow it home on a 2-wide road, pays at the Nexus)',
-    !!a.bolide && a.bolide.after && /^⬡Bolide A heavy crystal sealed in the Veil and Deep\. Carve to it and touch it to tow it home; it needs a road 2 wide\. At the Nexus it banks 6–9 ◆ and 1–2 ▲\.$/.test(a.bolide.text), JSON.stringify(a.bolide));
-  check('S-94b2 Guide: a Temper row after the Bolide row (Kiln, cuts only hot, keep the beam on it to the tick, the last cell pays)',
-    !!a.temper && a.temper.after && /^⊠Temper Ember rock in the Kiln\. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick\. The last cell pays 1 ⬟ and 8 ◆\.$/.test(a.temper.text), JSON.stringify(a.temper));
-  const { SEAM_PAY } = await import('../src/config-2.js'), P = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]}`; // S-102c: a tune moves no text
-  check('S-102b Guide: a Seam row after the Knot row (sealed in Veil and Deep, cut along its grain from an end, else it snaps, the pay)',
-    !!a.seam && a.seam.after && new RegExp(`^⌐Seam A bent copper vein sealed in the Veil and Deep\\. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it\\. Cut clean, it pays ${P('shard')} ◆ and ${P('prism')} ▲\\.$`).test(a.seam.text), JSON.stringify(a.seam));
-  check('S-99b3 Guide: a Knot row after the Temper row (sealed in Veil and Deep, never cut it, carve a ring, the marked cells still tie it, the pay)',
-    !!a.knot && a.knot.after && /^✸Knot A pale loop sealed in the Veil and Deep\. Never cut it: carve a ring round it; the marked cells still tie it\. Freed, it pays 2–3 ◆ and 1–2 ▲\.$/.test(a.knot.text), JSON.stringify(a.knot));
-  check('S-103c2 Guide: a Bosses heading with the Triad row (rises under the Crucible once both bosses are down; Nodes shielded while linked; rock cuts a link; break all three to bare the Heart)',
-    !!a.triad && a.triad.after && a.triad.text === '△The Triad — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.', JSON.stringify(a.triad));
-  check('S-107c2 Guide: the Antipode row after the Triad\'s (rises where the Gyre fell; stands opposite you; opens only when rock stops it reaching that spot)',
-    !!a.anti && a.anti.after && a.anti.text === '◇The Antipode — rises where the Gyre fell. It stands opposite you; it opens only when rock stops it reaching that spot.', JSON.stringify(a.anti));
-  check('B-164 Guide: every Modes / Resources / Bosses row in the one row size (Seep … Triad were unstyled, 16 px)',
-    a.rows.length >= 11 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
+  // S-115a (D-478): the site kinds' and bosses' rules moved to the Log, word for word (log.cjs reads the rows' own pays).
+  check('S-115a Guide: a Log card heads it with an Open button; no site or boss paragraph is left',
+    !!a.log && a.log.first && /^☰The LogEvery site, event and boss: .*Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
+  const { LOG } = await import('../src/log.js'), { SEAM_PAY } = await import('../src/config-2.js'), rule = id => LOG.find(r => r.id === id).line, P = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]}`; // S-102c: a tune moves no text
+  const RULES = { chord: 'Break every cell within 4 s and it pays; too slow and it falls silent. Carve in first. Arc and Pulse help.',
+    seep: 'Open it and light floods the tunnels you carve, so carve where you want it. Ore beside the flood yields +2.',
+    bolide: 'Carve to it and touch it to tow it home; it needs a road 2 wide. At the Nexus it banks 6–9 ◆ and 1–2 ▲.',
+    temper: 'It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick. The last cell pays 1 ⬟ and 8 ◆.',
+    knot: 'Never cut it: carve a ring round it; the marked cells still tie it. Freed, it pays 2–3 ◆ and 1–2 ▲.',
+    seam: `Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it. Cut clean, it pays ${P('shard')} ◆ and ${P('prism')} ▲.`,
+    triad: 'Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.',
+    anti: 'It stands opposite you; it opens only when rock stops it reaching that spot.' };
+  for (const [id, t] of Object.entries(RULES)) check(`S-115a the ${id} rule the Guide held is the Log's, word for word`, rule(id) === t, rule(id));
+  check('B-164 Guide: every Modes / Resources row in the one row size',
+    a.rows.length === 6 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
   check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',
     !!a.tut && a.tut.after && a.tut.text === 'Tutorial From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.', JSON.stringify(a.tut));
   check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',

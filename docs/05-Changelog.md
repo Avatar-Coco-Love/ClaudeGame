@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.341 — 2026-12-24
+**The Log.** A new page that keeps track of what you have met and done.
+- 17 rows: every site, event and boss. A kind you haven't met is a "?" with the ring it lives in; once you meet it, the row
+  says its name and how it works; finish one and it gets a ✓ and a count.
+- Open it from the pause menu, the Guide, or the Feats heading in the Nexus tab.
+- It stays with you through a New World and a New Cycle. If you already have a world, it starts with what you did there.
+- The long site and boss texts moved from the Guide into the Log, so the Guide is much shorter.
+
 ## v1.35.340 — 2026-12-24
 Small fixes:
 - On iPhones, title music and menu sounds should now start from your first tap, and come back after a call.

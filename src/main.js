@@ -47,7 +47,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -57,7 +57,7 @@ const store = {
   write(data) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch { /* storage unavailable */ } },
   // True when anything is stored, even a save this build can't read (newer format or corrupt): D-005 says never drop it unasked.
   exists() { try { return localStorage.getItem(SAVE_KEY) != null; } catch { return false; } },
-  clear() { try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ } },
+  clear() { log.fill(); try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ } },
 };
 
 const canvas = $('game');
@@ -156,8 +156,9 @@ $('new-world').addEventListener('click', () => {
 });
 
 // ---------- HUD ----------
+const log = setupLog({ $, back, readSave: () => store.read(), blocked: () => wiped }); // S-115a: met and done, kept beside the settings
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
-function persist() { if (game && !game.demo && !game.tutorial && !wiped) store.write(game.toSave()); }
+function persist() { if (game && !game.demo && !game.tutorial && !wiped) { log.look(game); store.write(game.toSave()); } }
 
 function hint() {
   const g = game, touch = input.usingTouch;
@@ -375,7 +376,7 @@ function renderBank() {
 function featsBlock(g) {
   const fs = feats(g), box = document.createElement('div'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   box.className = 'feats'; box.id = 'feats';
-  box.innerHTML = `<h3>Feats ${fs.filter(f => f.done).length} / ${fs.length}</h3>` + fs.map(f =>
+  box.innerHTML = `<div class="feats-head"><h3>Feats ${fs.filter(f => f.done).length} / ${fs.length}</h3><button type="button" data-open="log" aria-label="Open the Log">Log</button></div>` + fs.map(f =>
     `<div class="feat${f.done ? ' done' : ''}" data-feat="${f.id}"><span class="mark">${f.done ? '✓' : '·'}</span><span><b>${esc(f.name)}</b> ${featProgress(f)}<small>${esc(f.rule)}</small></span></div>`).join('');
   return box;
 }
@@ -552,6 +553,7 @@ function frame(now) {
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
       else { renderer.revealed(game.update(dt, intent)); placeWant = null; placeMenu.tick(dt); }
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
+      log.tick(game, dt); // before updateHud clears the events
       updateHud();
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }

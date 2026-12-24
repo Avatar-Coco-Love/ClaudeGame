@@ -151,3 +151,6 @@ export const PLACE_HOLD_S = 0.25, PLACE_RING_PX = 84, PLACE_POINT_PX = 18, PLACE
 // S-114b the beam's label (beamlabel.js): on after LABEL_IN_S on one kind of cell, off LABEL_OUT_S after the beam leaves it;
 // a kind's use is said its first LABEL_FULL times a session.
 export const LABEL_IN_S = 0.12, LABEL_OUT_S = 0.7, LABEL_FULL = 3;
+
+// S-115a the Log (log.js): how often the live world is looked at for a kind newly met or done.
+export const LOG_SCAN_S = 0.5;

@@ -36,3 +36,18 @@ Continues `06-Decisions-70.md` (part 70 at 7.2 KB after D-474). Same rules: supe
   Guide and the title's controls line. Rejected: a test that parses the README's prose (brittle, one line of text).
 - A chosen kind that is no longer carried does nothing (D-476's "never a pick-up" holds in every case).
 - Audio wakes on press, lift and click, from any state but "running" (B-181).
+
+## D-478 — S-115a: the Log counts from the world, in its own key
+- **Done is read from each kind's own state** (a Chord's, a Knot's, a cache's cell …), as a rise since the last look, so no site
+  file knows the Log. Only an Anomaly (it recharges) and weather count by their event. A world is counted from what it holds
+  when first looked at: a reload or a New World adds nothing twice.
+- **Met = explored and in the core's own light now**, so what the Nexus's light uncovers alone is not met. A "?" row says
+  the ring and nothing else, not even the name: names are what you find (S-115b says them at the meeting).
+- **Weather is done when you last it out.** Aurora pays by chance, a Storm only threatens; lasting it is the same in both modes
+  (pillar 2). A **Rift** is done when the whole pocket is mined (the Rift runner feat's rule). A **locked vault** counts in its
+  own row, not under Vault.
+- **An existing save fills the Log once**, at the first of: the Log opened, Continue, or the save about to be replaced.
+- **The rules left the Guide word for word**, less their "where" (the row says it). The Spires' paragraph stays in the Guide too:
+  it is the world's goal, not a find. Two lines was the wish; at 390 px the longest rules take three (cutting them would cut rules).
+- Rejected: `SAVE_FORMAT` + the save (a New World would forget); a hook in every pay function (17 places to miss); names on "?"
+  rows (spoils the find); building a Game on every title load to fill it early (paid by everyone, for one moment).

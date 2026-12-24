@@ -1,9 +1,9 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
-// is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html.
-import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, REFRACT_RATE, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS,
+// is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html. The site kinds and
+// bosses are the Log's (S-115a, log.js): one text, one place; its card heads the Guide.
+import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, REFRACT_RATE, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB } from './config-2.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -71,34 +71,16 @@ export function renderGuide(body, state, keyFor, touch) {
     const g = el('span', 'g-glyph', RESOURCE[k].glyph); g.style.color = RESOURCE[k].color;
     row.append(g, el('b', null, RESOURCE[k].name), ' ' + ORE_LINE[k]); ores.append(row);
   }
-  const ch = el('p', 'g-chord'), cg = el('span', 'g-glyph', '∴'); cg.style.color = CHORD_EDGE; // S-89b: after the ores, always
-  ch.append(cg, el('b', null, 'Chord'), ` Lime rock in the Veil and Deep. Break every cell within ${CHORD_WINDOW_S} s and it pays; too slow and it falls silent. Carve in first. Arc and Pulse help.`);
-  const sp = el('p', 'g-seep'), sg = el('span', 'g-glyph', '∘'); sg.style.color = SEEP_HUE; // S-91b: after the Chord, always
-  sp.append(sg, el('b', null, 'Seep'), ` A sealed spring in the Veil and Deep. Open it and light floods the tunnels you carve, so carve where you want it. Ore beside the flood yields +${SEEP_BONUS}.`);
-  const bo = el('p', 'g-bolide'), bg = el('span', 'g-glyph', '⬡'); bg.style.color = BOLIDE_HUE; // S-92b: after the Seep, always
-  const pay = k => `${BOLIDE_PAY.veil[k]}–${BOLIDE_PAY.deep[k]} ${RESOURCE[k].glyph}`;
-  bo.append(bg, el('b', null, 'Bolide'), ` A heavy crystal sealed in the Veil and Deep. Carve to it and touch it to tow it home; it needs a road 2 wide. At the Nexus it banks ${pay('shard')} and ${pay('prism')}.`);
-  const te = el('p', 'g-temper'), tg = el('span', 'g-glyph', '⊠'); tg.style.color = TEMPER_EDGE; // S-94b2: after the Bolide, always
-  const tp = Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${RESOURCE[k].glyph}`).join(' and ');
-  te.append(tg, el('b', null, 'Temper'), ` Ember rock in the Kiln. It cuts only while your beam runs hot: keep the beam on it until the heat arc passes the tick. The last cell pays ${tp}.`);
-  const kn = el('p', 'g-knot'), kg = el('span', 'g-glyph', '✸'); kg.style.color = KNOT_EDGE; // S-99b3: after the Temper, always
-  const kp = k => `${KNOT_PAY.veil[k]}–${KNOT_PAY.deep[k]} ${RESOURCE[k].glyph}`;
-  kn.append(kg, el('b', null, 'Knot'), ` A pale loop sealed in the Veil and Deep. Never cut it: carve a ring round it; the marked cells still tie it. Freed, it pays ${kp('shard')} and ${kp('prism')}.`);
-  const se = el('p', 'g-seam'), sgl = el('span', 'g-glyph', '⌐'); sgl.style.color = SEAM_EDGE; // S-102b: after the Knot, always
-  const sq = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]} ${RESOURCE[k].glyph}`;
-  se.append(sgl, el('b', null, 'Seam'), ` A bent copper vein sealed in the Veil and Deep. Cut it along its grain, from a bright end, cell after cell; a cut anywhere else snaps it. Cut clean, it pays ${sq('shard')} and ${sq('prism')}.`);
-  ores.append(ch, sp, bo, te, kn, se);
-  const tr = el('p', 'g-triad'), tg2 = el('span', 'g-glyph', '△'); tg2.style.color = TRIAD_HUE; // S-103c2: the Bosses card
-  tr.append(tg2, el('b', null, 'The Triad'), ' — rises under the Crucible once both bosses are down. Its Nodes are shielded while linked; rock between two Nodes cuts their link. Break all three to bare the Heart.');
-  const an = el('p', 'g-anti'), ag = el('span', 'g-glyph', '◇'); ag.style.color = `rgb(${ANTI_RGB})`; // S-107c2: after the Triad
-  an.append(ag, el('b', null, 'The Antipode'), ' — rises where the Gyre fell. It stands opposite you; it opens only when rock stops it reaching that spot.');
-  const bosses = el('div', 'guide-ores guide-bosses'); bosses.append(tr, an);
   const ln = el('div', 'guide-list'); ln.append(card(LEAN_CARD, state, keyFor, touch), card(HALL_CARD, state, keyFor, touch), card(CODE_CARD, state, keyFor, touch)); // S-100b / S-105d1 / S-108b: dim until cycle 1
+  const lg = el('div', 'guide-card guide-fb'), lm = el('div', 'g-main'), lb = el('button', null, 'Open'); // S-115a
+  lg.dataset.card = 'log'; lb.dataset.open = 'log'; lb.type = 'button'; lb.setAttribute('aria-label', 'Open the Log');
+  lm.append(el('b', null, 'The Log'), el('small', null, 'Every site, event and boss: how it works, and which you have done.'));
+  lg.append(el('span', 'g-glyph', '☰'), lm, lb);
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';
   fm.append(el('b', null, 'Feedback'), el('small', null, 'A bug, an idea, too hard or too easy: tell the next design session.'));
   fb.append(el('span', 'g-glyph', '✉'), fm, fbtn);
-  body.append(cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores, el('h3', null, 'Bosses'), bosses, el('h3', null, 'Leanings'), ln, el('h3', null, 'Feedback'), fb);
+  body.append(lg, cards(GUIDE_CARDS), el('h3', null, 'Craft'), cards(CRAFT_CARDS), el('h3', null, 'Modes'), modes, el('h3', null, 'Resources'), ores, el('h3', null, 'Leanings'), ln, el('h3', null, 'Feedback'), fb);
 }
 
 function card(c, state, keyFor, touch) {
