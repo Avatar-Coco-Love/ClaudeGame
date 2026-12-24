@@ -22,3 +22,10 @@ Continues `09-Implementation-Log-50.md` (part 50 at 7.7 KB after session 400). N
 - Spec faults found: `haulrun` can't be S-116a's gate; S-118a's 25-cell halls don't fit; `told.dim` and the map would leak sleeping works; `relayAt`
   serves two radii in S-117b; `scanLog` doesn't say which kind was met. No bug in what shipped.
 - Probe trap: a flight bot stuck on a corner reads as a 60 s trip; it must keep its beam on, as a player does.
+
+## Session 403 — Build: no words where you mine (v1.35.344, D-483)
+- `beamlabel.js` → `beamnote.js`, `#beam-label` gone, `settings.told` (not the world save). `beamnote.cjs` fails on v1.35.343 at all three sizes.
+- Swept for other text at the beam: canvas words are only NEXUS at the edge arrow. Toasts at 390 px sit 44 px under the core (D-235), brief.
+- **B-182** a tap on ✦ right after a slide on its ring did nothing (about 1 in 2 with a fast finger; Chromium takes it as stopping a fling and
+  sends no click). The lift now counts. It also made `placemenu.cjs` fail at random on `main`: 0 of 4 runs after.
+- Screenshots viewed: 1280 × 800 and 390 × 844, dense and plain rock under the beam: the cell is clear, grey hatch against teal facets.

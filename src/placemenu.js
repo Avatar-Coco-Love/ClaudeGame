@@ -87,7 +87,12 @@ export function setupPlaceMenu({ $, back, input, game, live, settings, saveSetti
     timer = setTimeout(() => { const r = btn.getBoundingClientRect(); swallow = true; show(r.left - EDGE, r.top + r.height / 2); if (open) from = at; else swallow = false; }, PLACE_HOLD_S * 1000);
   });
   btn.addEventListener('pointermove', e => { if (open && by === 'touch') select(moved(e) ? under(e.clientX, e.clientY) : -1); });
-  btn.addEventListener('pointerup', () => { if (!open) { disarm(); by = null; } else if (by === 'touch' && sel >= 0) pick(sel); });
+  btn.addEventListener('pointerup', e => {
+    if (open) { if (by === 'touch' && sel >= 0) pick(sel); return; }
+    disarm(); by = null;
+    if (e.pointerType !== 'touch' || swallow || document.elementFromPoint(e.clientX, e.clientY)?.closest('button') !== btn) return;
+    input.pressed.add('place'); swallow = true; // B-182: a tap right after a slide sends no click (the browser takes it as stopping a fling), so the lift counts
+  });
   btn.addEventListener('pointercancel', hide);
   btn.addEventListener('contextmenu', e => e.preventDefault());
   btn.addEventListener('click', () => { if (swallow) { swallow = false; return; } input.pressed.add('place'); });

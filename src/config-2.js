@@ -148,9 +148,8 @@ export const HAPTIC_BREAK_GAP_MS = 90;
 // S-114b (D-476) the place ring (placemenu.js): B / ✦ held PLACE_HOLD_S opens it, its items PLACE_RING_PX from its middle; a
 // point counts past PLACE_POINT_PX. The hint that names it goes once it was opened, or after PLACE_HINT_S of showing.
 export const PLACE_HOLD_S = 0.25, PLACE_RING_PX = 84, PLACE_POINT_PX = 18, PLACE_HINT_S = 40;
-// S-114b the beam's label (beamlabel.js): on after LABEL_IN_S on one kind of cell, off LABEL_OUT_S after the beam leaves it;
-// a kind's use is said its first LABEL_FULL times a session.
-export const LABEL_IN_S = 0.12, LABEL_OUT_S = 0.7, LABEL_FULL = 3;
+// D-483 the beam's note (beamnote.js): after BEAM_NOTE_IN_S on a kind of cell never met, the hint slot says it for BEAM_NOTE_S, once ever.
+export const BEAM_NOTE_IN_S = 0.12, BEAM_NOTE_S = 5;
 
 // S-117a light roads (D-479, road.js): Beacons join up to ROAD_LINK cells apart (centre to centre; to the Nexus: from its ring); on
 // a road that reaches the Nexus, within ROAD_W cells of the line, the core flies ROAD_SPEED × faster, eased over ROAD_EASE_S.

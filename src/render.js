@@ -14,7 +14,7 @@ import { drawWoven } from './weave.js';
 import { drawSpireBreath, drawSpireFeed } from './spire.js';
 import { drawLight, drawLightGlow } from './light.js';
 import { endingView, drawOverview } from './ending.js';
-import { paintChunk, waves, pentagon } from './terrain.js';
+import { paintChunk, waves, pentagon, hatchPart } from './terrain.js';
 import { spitterSprite, drawSpitterTells } from './spitter.js';
 import { drawAurora } from './weather.js';
 import { drawRift } from './rift.js';
@@ -323,8 +323,9 @@ export class Renderer {
     ctx.lineWidth = 1.5;
     const px = x * CELL, py = y * CELL, m = CELL / 2;
     ctx.beginPath();
-    const n = 1 + Math.floor(frac * 4);
-    for (let i = 0; i < n; i++) {
+    const dense = this.game.world.get(x, y) === T.DENSE; // D-483: dense gives line by line along its hatch, rock splits from the middle
+    if (dense) { ctx.lineWidth = 2.5; hatchPart(ctx, px, py, frac); }
+    for (let i = 0; !dense && i < 1 + Math.floor(frac * 4); i++) {
       const a = i * 2.4 + x * 0.7;
       ctx.moveTo(px + m, py + m);
       ctx.lineTo(px + m + Math.cos(a) * m * frac, py + m + Math.sin(a) * m * frac);

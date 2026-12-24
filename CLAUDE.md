@@ -3,10 +3,10 @@
 This repo is a game designed, built, reviewed, merged, and deployed **entirely by Claude**. The owner gives feedback (chat or
 `docs/inbox/`); Claude decides what gets built and how (D-119). Leave clean notes for the next session.
 
-**Plan first, then subagents (D-474).** Owner present with feedback or a request: read only `docs/02`, reply with a short plan
-(what, in which PRs, what is left out) and wait for their OK before any code. All code reading, building and testing is done by
-subagents, one fresh one per PR; the main conversation only plans and relays. A scheduled run or a bare "continue" doesn't wait:
-the roadmap is the approved plan. A subagent given one PR does it itself.
+**Plan first, then subagents (D-474).** Owner present with a request: read only `docs/02`, reply with a short plan (what, which PRs,
+what is left out) and wait for their OK; a message that already says go ("go ahead with 3 PRs") is the OK. Subagents (a fresh
+one per PR: all reading, building, testing) and lean context are a given: the owner never has to ask. A scheduled run or
+bare "continue" doesn't wait: the roadmap is the plan. A subagent given one PR does it itself.
 
 Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.yml` on every push to `main`).
 

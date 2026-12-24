@@ -22,7 +22,7 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
   and keep picking it up.
 - The purple and pink blocks with symbols read as ore but are only harder rock: make dense rock look like rock. Keep the
   colour-blind read (D-430).
-- Players need to know what they are hitting and what it is for: a name label on what the beam hits.
+- Players need to know what they are hitting and what it is for: a name label on what the beam hits (built in 398, gone in 403: D-483).
 
 ## Design 397 ✅ the big four, specced (D-475; `07-Build-Specs-60.md` / `-61.md`)
 What they asked → what gets built. Build order, one PR each (Design 402, D-481): S-115a ✅, S-117a ✅, **S-117d** (roads say what they

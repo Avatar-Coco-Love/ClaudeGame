@@ -42,6 +42,17 @@ function paintGel(g, w, gx, gy, px, py) {
   g.stroke();
 }
 
+/** One hatch line of the cell at (px, py): x + y = s, cut to the cell. */
+function hatchLine(g, px, py, s) {
+  const a = Math.max(0, s - CELL), b = Math.min(CELL, s);
+  g.moveTo(px + a, py + s - a); g.lineTo(px + b, py + s - b);
+}
+/** D-483: the first `frac` of a dense cell's hatch lines, for the beam's crack on it (render.js). */
+export function hatchPart(g, px, py, frac) {
+  const n = Math.ceil(frac * CELL * 2 / DENSE_MARK.gap);
+  for (let k = 0; k < n; k++) hatchLine(g, px, py, (k + 0.5) * DENSE_MARK.gap);
+}
+
 /** S-106b1 (D-430), S-114b (D-476): a dense cell's diagonal hatch (/) in its ring's edge colour, one path per colour, so
  *  dense reads apart from rock by shape in every ring (tests/colours.cjs 'dense'). The lines join across cells, so a dense
  *  patch is one hatched mass and never a row of gems. Rock gets none. */
@@ -57,10 +68,7 @@ function paintDenseMarks(g, w, x0, y0) {
   g.shadowBlur = 0; g.lineWidth = width; g.lineCap = 'butt'; g.lineJoin = 'miter'; g.globalAlpha = alpha;
   for (const [e, list] of paths) {
     g.strokeStyle = e; g.beginPath();
-    for (let k = 0; k < list.length; k += 2) for (let s = gap / 2; s < CELL * 2; s += gap) { // the line x + y = s, cut to the cell
-      const px = list[k], py = list[k + 1], a = Math.max(0, s - CELL), b = Math.min(CELL, s);
-      g.moveTo(px + a, py + s - a); g.lineTo(px + b, py + s - b);
-    }
+    for (let k = 0; k < list.length; k += 2) for (let s = gap / 2; s < CELL * 2; s += gap) hatchLine(g, list[k], list[k + 1], s);
     g.stroke();
   }
   g.globalAlpha = 1;

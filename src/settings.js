@@ -10,7 +10,7 @@ const LEGACY_MUTED = 'lumencore.muted'; // pre-S-3 mute pref, folded in on first
 function defaults() {
   let reduced = false;
   try { reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* no matchMedia */ }
-  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, placeTaught: false, graphics: 'auto', keys: defaultKeys(), keysV: 2, seenVersion: '', tutorialAsked: false, linkCode: '', vibration: true };
+  return { volume: DEFAULT_VOLUME, music: DEFAULT_MUSIC, muted: false, shake: true, reducedMotion: reduced, largeText: false, hudAlways: false, facets: true, placeTaught: false, told: [], graphics: 'auto', keys: defaultKeys(), keysV: 2, seenVersion: '', tutorialAsked: false, linkCode: '', vibration: true };
 }
 
 // Keep only known keys with the right types, so a damaged or hand-edited entry can't break the game.
@@ -32,6 +32,7 @@ function clean(s) {
     seenVersion: typeof s.seenVersion === 'string' && /^\d+\.\d+\.\d+$/.test(s.seenVersion) ? s.seenVersion : d.seenVersion, // S-96a: Version History's "New"
     tutorialAsked: typeof s.tutorialAsked === 'boolean' ? s.tutorialAsked : d.tutorialAsked, // S-104c: the first-run offer, once
     placeTaught: typeof s.placeTaught === 'boolean' ? s.placeTaught : d.placeTaught, // S-114b: the place ring was opened (its hint is done)
+    told: Array.isArray(s.told) ? [...new Set(s.told.filter(t => Number.isInteger(t) && t > 0))].slice(0, 99) : d.told, // D-483: cell types whose one note was said
     linkCode: typeof s.linkCode === 'string' && /^[0-9A-Z]{4}-[0-9A-Z]{4}$/.test(s.linkCode) ? s.linkCode : d.linkCode, // S-110a: a linked world that waits (never the save)
     keysV: 2, // D-473: 2 = M is the map; settings without it get the old pair swapped once
     keys: cleanKeys(s.keysV >= 2 ? s.keys : mapOnM(s.keys)), // S-39: action -> KeyboardEvent.code; a bad entry falls back to its default
