@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 62: roads that explain themselves, and the big four checked (Design 402)
 
 Continues `07-Build-Specs-60.md` / `-61.md`; where they differ, this part wins (D-481, D-482). One PR each.
-**Build order now:** S-117d, S-116a, S-118a, S-117b, S-115b, S-116b, S-118b, S-117c, then S-113c.
+**Build order, S-118a and S-117b as they get built: part 63** (Design 407); where they differ, that part wins.
 
 **Design 402 play-test** (v1.35.342; scratch probes on real terrain, screenshots at 390 × 844 and 1280 × 800):
 - **Roads fail silently.** In a tunnel dug dead straight, 16 seeds, Beacons 8 apart: only **39 %** of links join when laid at the start
@@ -11,7 +11,7 @@ Continues `07-Build-Specs-60.md` / `-61.md`; where they differ, this part wins (
 - **It doesn't pay by itself.** 48 cells = 6 Beacons = 30 ▲ = 90 ◆-worth; it saves about 2.7 worth a round trip: 33 trips. A plain
   miner is on its road 3–9 % of the time: haul × 1.00–1.08 (medians), hits taken no fewer.
 
-## S-117d — a road says what it needs (next; no save change)
+## S-117d — a road says what it needs ✅ (D-485; no save change)
 - **Preview:** while the core carries a Beacon and Place would lay one (`placeKindOf`, no pick-up at hand), a dotted line runs from its
   cell to every Beacon and to the ring within `ROAD_LINK`: bright where it would join, dim where rock is in the way. No line at all =
   too far. At most the 3 nearest; hidden inside the Nexus ring.
