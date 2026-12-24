@@ -62,3 +62,18 @@ Continues `06-Decisions-71.md` (part 71 at 6.8 KB after D-479). Same rules: supe
 - **The gate asks for > 1 as well as ≤ 1.3:** a level that did nothing would pass a cap alone. Measured at level 5, mid build: Drift × 1.20, Surge × 1.19.
 - Rejected: a dashed ring (reads as a second deposit ring); the ring under the darkness (all but gone at the edge); a one-time note (the row that
   sells it says it).
+
+## D-487 — Design 407: old works, ready to build (S-118a in two slices)
+- **S-118a1** the halls, waking, pay, save, Log and map; **S-118a2** an awake work as a source of power, and the pay's gate. Each is usable alone (D-139).
+- **The machine is two triangles that meet, ⋈, not nested hexagons** (supersedes D-475's shape): the Nexus and four map marks are hexagons already.
+- **The road preview treats seen posts as ends,** so the gap explains itself with a Beacon in hand; an unseen post is never pointed at.
+- **Pay stays 20 ◆ + 6 ▲ / 30 ◆ + 12 ▲**, judged against four times the way out plus the Beacons: 0.85–1.26 in the prototype.
+- Rejected: judging it on one round trip (nobody carries a Beacon to a place not found yet); a toast that says what to do at the gap (S-115b's first meeting does).
+
+## D-488 — Design 407: Radiance and home Geodes stay; a powered Geode grows × 1.5 with its own bound
+- **No change to Radiance or Geodes:** level 1 pays in ~12 min, level 5 in ~42; a Geode in the light earns no more than one outside.
+- **S-117b's "a miss lowers the multiplier" is dropped for the Geode's share:** at × 1.5 three powered Geodes are 23.9 % of a Drift bank, at × 1.25 still
+  21.0 %, and below that nobody would notice. The 20 % cap keeps mining the main thing; what a road adds to the whole bank is × 1.05–1.08. So the powered
+  line gets its own bounds (bank ≤ × 1.15, share ≤ 25 %); the unpowered gate keeps its 20 %.
+- Rejected: × 1.15 (fits the cap, 40 → 35 s a cell: not worth a road); ore of a powered Geode banking itself (Radiance and the Relay do that already);
+  power for one Geode only (a rule nobody can see).
