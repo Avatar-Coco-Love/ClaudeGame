@@ -7,6 +7,7 @@ import { CELL, T, NEXUS_RADIUS, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_GA
   RELAY_COST, RELAY_STOCK, RELAY_MAX, RELAY_MIN_D, RELAY_GAP, RELAY_R, RELAY_LIGHT, RELAY_RGB, PLACE_BURST } from './config.js';
 import { BEACON_PICK_R } from './config-2.js';
 import { roadJoined } from './road.js';
+import { relayReach } from './power.js';
 import { workCell } from './work.js';
 import { SPIRE_HALF } from './spire.js';
 import { sinkRefusal, sinkAt, pickUpSink, makeSink, SINK_COLOR } from './heatsink.js';
@@ -191,7 +192,12 @@ function pickUpRelay(game, r) {
   return true;
 }
 
-/** S-22: the Relay whose bank zone holds the core, or null. */
+/** S-22: the Relay whose bank zone holds the core, or null; on a lit road the zone is wider (S-117b), `relayAt` (pick up) stays. */
+export function bankRelayAt(game) {
+  const p = game.player;
+  return game.relays.find(r => Math.hypot(p.x - r.x, p.y - r.y) < relayReach(game, r)) || null;
+}
+/** The Relay B / ✦ picks up: the core within RELAY_R px, or null. */
 export function relayAt(game) {
   const p = game.player;
   for (const r of game.relays) if (Math.hypot(p.x - r.x, p.y - r.y) < RELAY_R) return r;
@@ -227,9 +233,10 @@ export function drawRelays(r, ctx, left, top, vw, vh) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = RELAY_COLOR;
   for (const q of rs) {
-    if (q.x + RELAY_R < left || q.x - RELAY_R > left + vw || q.y + RELAY_R < top || q.y - RELAY_R > top + vh) continue;
+    const R = relayReach(r.game, q);
+    if (q.x + R < left || q.x - R > left + vw || q.y + R < top || q.y - R > top + vh) continue;
     ctx.globalAlpha = 0.22; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
-    ctx.beginPath(); ctx.arc(q.x, q.y, RELAY_R, rot * 0.25, rot * 0.25 + Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(q.x, q.y, R, rot * 0.25, rot * 0.25 + Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha = 0.95; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(q.x, q.y, 10, 0, Math.PI * 2); ctx.stroke();

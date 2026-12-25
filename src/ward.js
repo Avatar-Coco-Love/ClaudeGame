@@ -4,10 +4,11 @@
 // Glitches, Spitters and their bolts (Surge), a surfaced Burrower and motes (both modes). It only takes hp: glitch.js /
 // spitter.js / burrower.js / mote.js kill it on their next pass; a Ward's killing bolt (`warded`) pays no kill loot, only
 // what the creature carried (D-154: a Ward halves a creature's cost, never turns it into income). Same in Drift and Surge.
-// A placed Ward is { i, x, y, t, shot }: `t` (time to the next bolt) and `shot` are never saved. B / ✦ on one picks it up.
-import { CELL, T, NEXUS_RADIUS, WARD_COST, WARD_STOCK, WARD_MAX, WARD_GAP, WARD_R, WARD_S, WARD_DMG, WARD_PICK_R, WARD_SHOT_S,
+// A placed Ward is { i, x, y, t, shot }: `t` (time to the next bolt; WARD_S, on a lit road less: power.js) and `shot` are never saved. B / ✦ on one picks it up.
+import { CELL, T, NEXUS_RADIUS, WARD_COST, WARD_STOCK, WARD_MAX, WARD_GAP, WARD_R, WARD_DMG, WARD_PICK_R, WARD_SHOT_S,
   WARD_RGB, PLACE_BURST } from './config.js';
 import { beamFoes } from './spitter.js';
+import { wardEvery } from './power.js';
 
 export const WARD_COLOR = `rgb(${WARD_RGB})`;
 
@@ -76,13 +77,14 @@ export function wardTarget(game, s) {
 export function updateWards(game, dt) {
   for (const s of game.wards) {
     if (s.shot) { s.shot.t -= dt; if (s.shot.t <= 0) s.shot = null; }
-    s.t = Math.max(0, s.t - dt);
+    const every = wardEvery(game, s); // S-117b
+    s.t = Math.min(every, Math.max(0, s.t - dt));
     if (s.t > 0) continue;
     const f = wardTarget(game, s);
     if (!f) continue;
     f.hp -= WARD_DMG; f.flash = 0.08;
     if (f.hp <= 0) f.warded = true; // D-154: a Ward's kill drops what the creature carried, never the kill loot
-    s.t = WARD_S; s.shot = { x: f.x, y: f.y, t: WARD_SHOT_S };
+    s.t = every; s.shot = { x: f.x, y: f.y, t: WARD_SHOT_S };
     game.wardShots = (game.wardShots || 0) + 1; // tests only; never saved
   }
 }
@@ -126,7 +128,7 @@ export function drawWards(r, ctx, left, top, vw, vh) {
     }
     ctx.globalAlpha = 0.95; ctx.lineWidth = 2;
     sight(ctx, s.x, s.y, 10, rot);
-    ctx.globalAlpha = 0.35 + 0.55 * (1 - s.t / WARD_S);
+    ctx.globalAlpha = 0.35 + 0.55 * (1 - s.t / wardEvery(g, s));
     ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2); ctx.fill();
     if (s.shot) {
       const k = s.shot.t / WARD_SHOT_S;

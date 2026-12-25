@@ -19,7 +19,7 @@ const TOW_MAX = 0.95 * (BOLIDE_TAUT - BOLIDE_LINE) * CELL * Math.sqrt(BOLIDE_K) 
 
 export function makeRoad(game) {
   const R = { links: [], powered: new Set(), ids: null, watch: new Set(), dirty: false, builds: 0, k: 0, join: null, told: { on: false, dim: false }, say: '',
-    nodes: [], wake: [], chain: new Map(), pv: { lines: [], cell: -1, lay: false, dark: null, builds: -1, watch: new Set(), edge: [], dirty: false, n: 0 } };
+    nodes: [], lit: [], wake: [], chain: new Map(), pv: { lines: [], cell: -1, lay: false, dark: null, builds: -1, watch: new Set(), edge: [], dirty: false, n: 0 } };
   game.world.listeners.push((x, y) => { if (R.watch.has(game.world.idx(x, y))) R.dirty = true; if (R.pv.watch.has(game.world.idx(x, y))) R.pv.dirty = true; });
   return R;
 }
@@ -69,6 +69,7 @@ function build(game, R) {
   // One about to wake counts at once, so the join that wakes it reads as a lit road, not as one still short of the Nexus.
   bs.forEach((b, i) => { if (b.work && b === b.work.machine && (b.work.awake || R.wake.includes(b.work)) && !R.powered.has(b.i)) { R.powered.add(b.i); queue.push(i); } });
   for (let k = 0; k < queue.length; k++) for (const j of adj[queue[k]]) if (!R.powered.has(bs[j].i)) { R.powered.add(bs[j].i); queue.push(j); }
+  R.lit = queue.map(i => bs[i]); // S-117b: what power.js measures from
   const rank = new Map(queue.map((i, k) => [bs[i].i, k]));
   for (const l of links) { // both ends of a link are in one chain; lit, (x1, y1) is the end nearer its source
     l.on = R.powered.has(l.a);

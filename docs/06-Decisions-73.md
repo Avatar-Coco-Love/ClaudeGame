@@ -29,3 +29,12 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 - **Pay unchanged (20 ◆ + 6 ▲, 30 ◆ + 12 ▲).** `workrun` (mid build, 12 seeds × both modes): pay ÷ cost 1.25 Veil, 1.28 Deep, Surge ÷ Drift 0.97; 32 seeds:
   1.22 / 1.14 / 0.95. The road it powers afterwards is a bonus the gate leaves out.
 - Rejected: a toast or Log line about power (D-483: the running sparks and the speed say it); counting the seconds at the site as cost (Deep 0.05 min, under 6 %).
+
+## D-492 — S-117b: a road carries power; all four kinds in one slice
+- **The numbers of D-488 stand** (`POWER_R` 4; Geode × 1.5, Relay 4 cells, Ward 0.5 s, Heat Sink 7 cells). `geoderun --powered`: whole bank × 1.08 Drift, × 1.05 Surge
+  (≤ 1.15), share 23.9 / 19.1 % (≤ 25), Drift ÷ Surge 1.17 (0.8–1.25), pay back 9.4 / 9.5 min.
+- **An awake work's machine powers too,** not only its posts: it is a lit road node like the rest, and an exception would need explaining.
+- **One command, both gates:** `geoderun --powered` runs each seed off and on; its first four lines are the old gate, unchanged. Smoke runs only that.
+- **A Ward waiting for its next bolt when the light arrives waits 0.5 s at most.** Pick-up of a Relay stays at 2 cells (part 62).
+- **Said in two places:** the tie line in the world, one sentence on each Craft row (part 61). No toast, no word at the thing (D-483).
+- Rejected: a tie shown to an old work's post not seen yet (it would give the hall away); power for a Decoy (spent on use).

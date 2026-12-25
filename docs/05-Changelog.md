@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.352 — 2026-12-25
+**A lit road powers what stands beside it.** Put a Geode, Relay, Ward or Heat Sink within 4 cells of a lit Beacon and a thin line ties them together.
+- A **Geode** grows 50 % faster. A **Relay** banks from 4 cells instead of 2. A **Ward** bolts every 0.5 s instead of 0.8. A **Heat Sink** cools 7 cells instead of 5.
+- The posts of an old work you woke power things too, so an outpost can live far from home.
+- Cut the road and the power stops at once. What a Geode has already grown stays.
+
 ## v1.35.351 — 2026-12-25
 **An old work you wake now powers roads.** Its machine is a second source of light, wherever it stands.
 - The old lane itself is a fast road, and so is every Beacon road you join to it, with no line all the way back to the Nexus.

@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 63: old works and road power, ready to build (Design 407)
 
 Continues `07-Build-Specs-60.md` … `-62.md`; where they differ, this part wins (D-487, D-488). One PR each.
-**Build order now:** S-118a1 ✅, S-118a2 ✅, S-117b (next), S-115b, S-116b, S-118b, S-117c, then S-113c.
+**Build order now:** S-118a1 ✅, S-118a2 ✅, S-117b ✅, S-115b, S-116b, S-118b, S-117c, then S-113c.
 
 **Design 407 play-test** (v1.35.347; bots on real terrain, scratch prototypes; screenshots at 1280 × 800 and 390 × 844):
 - **Radiance is now worth its ▲:** level 1 (6 ▲) earns itself back in about 12 minutes of mining, level 3 (38 ▲ in all) in 28, level 5
@@ -47,7 +47,7 @@ Sizes, posts and tries as in part 62. Prototype on today's code, 24 seeds × bot
 
   So the spec's pay stands: 20 ◆ + 6 ▲ and 30 ◆ + 12 ▲.
 
-## S-117b — a road carries power: numbers settled
+## S-117b — a road carries power ✅ built (v1.35.352, D-492)
 Powered = within `POWER_R` 4 cells of any lit node (a Beacon, or a post of a lit work); distance only, a Geode is meant to sit in rock. The tie line is thin
 and still. No words at the thing.
 - **Geode:** its clock runs × 1.5 (`s.t += dt × 1.5`; `geodeWork`'s `left` ÷ 1.5), not a shorter `growS`, so losing power keeps what has grown.

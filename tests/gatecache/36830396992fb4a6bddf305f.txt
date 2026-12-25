@@ -1,0 +1,9 @@
+mid drift: Geode worth/min 8.27 (grown 8.39), banked worth/min 43.84, share 18.9 %, pay back median 13.9 min (never 0 of 96), Geodes placed 96 (Deep 32), detours 544, deaths 0 (on detours 0), slots lost 9, stuck 0
+mid surge: Geode worth/min 7.19 (grown 7.58), banked worth/min 47.98, share 15.0 %, pay back median 13.9 min (never 18 of 96), Geodes placed 96 (Deep 32), detours 472, deaths 0 (on detours 0), slots lost 81, stuck 0
+mid band: Drift / Surge Geode worth/min 1.149 [90 % interval 1.10–1.21, 99.5 % of 4000 draws in band, meets it] (0.8–1.25) ok; share ≤ 20 % (drift 18.9 %, surge 15.0 %) ok; pay back ≤ 15 min (drift 13.9, surge 13.9) ok
+gate: geode PASS (S-88c, 32 seeds × 20 min, GEODE_RATE 3)
+powered mid drift: Geode worth/min 11.32 (grown 12.26), banked worth/min 47.32, share 23.9 %, pay back median 9.4 min (never 2 of 96), Geodes placed 96 (Deep 32), detours 758, deaths 0 (on detours 0), slots lost 18, stuck 0
+powered mid surge: Geode worth/min 9.66 (grown 10.67), banked worth/min 50.53, share 19.1 %, pay back median 9.5 min (never 15 of 96), Geodes placed 96 (Deep 32), detours 641, deaths 0 (on detours 0), slots lost 89, stuck 0
+powered mid band: Drift / Surge Geode worth/min 1.172 [90 % interval 1.11–1.24, 97.5 % of 4000 draws in band, meets it] (0.8–1.25) ok; share ≤ 25 % (drift 23.9 %, surge 19.1 %) ok; pay back ≤ 15 min (drift 9.4, surge 9.5) ok
+powered bank: × 1.079 drift, × 1.053 surge of the unpowered one (≤ 1.15) ok
+gate: powered geode PASS (S-117b, 32 seeds × 20 min, GEODE_POWER 1.5)

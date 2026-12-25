@@ -40,3 +40,6 @@ line, or a later addition to an earlier line, goes here.
   (machine, posts, once awake the missing ones). `road.js`: `R.nodes` = Beacons + those; `l.bc` = a Beacon at an end, `l.ends` its nodes; `build` lists what is joined in
   `R.wake`, `roadJoined` (once a frame) wakes it. `workCell` refuses placing. `works.cjs`; a test about Beacons alone calls `clearWorks(g)`. S-118a2 (D-491): an awake machine
   is a source beside the ring in `build` (`powered`); a lit link's (x1, y1) is the end nearer its source. Pay gate `workrun`. Save: `works`, `workSkip` (47).
+- **Road power** (S-117b, D-488, D-492): `power.js` `powerOf(game, s)` = the lit road node (`road.js` `R.lit`) nearest `s` within `POWER_R` cells, or null; read afresh, never saved.
+  `geodeRate`, `relayReach`, `wardEvery`, `sinkReach` are what the four files ask. `craft.js`: `bankRelayAt` banks, `relayAt` (2 cells) picks up. `drawTies` draws the lines.
+  `power.cjs`; gate `geoderun --powered` (off and on, both gates).

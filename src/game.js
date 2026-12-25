@@ -24,7 +24,7 @@ import { shatter } from './shatter.js'; import { yieldOne } from './home.js';
 import { updateVents } from './vent.js';
 import { updateLocks } from './lock.js';
 import { stampBosses, updateBosses, healBosses } from './boss.js'; import { makeTriad, updateTriad } from './triad.js'; import { makeAnti, updateAnti } from './anti.js';
-import { tryPlace, loadBeacons, loadRelays, relayAt, PLACE_KINDS } from './craft.js';
+import { tryPlace, loadBeacons, loadRelays, bankRelayAt, PLACE_KINDS } from './craft.js';
 import { loadSinks, sinksOn } from './heatsink.js';
 import { loadWards, updateWards } from './ward.js';
 import { loadDecoys, updateDecoys, refillDecoys } from './decoy.js';
@@ -177,7 +177,7 @@ export class Game {
   cargoRoom() { return this.stat('cargo') - this.cargoTotal(); }
   inNexus() { return Math.hypot(this.player.x - this.nexus.x, this.player.y - this.nexus.y) < NEXUS_RADIUS; }
   /** Where cargo banks: the Nexus ring or a Relay's (S-22). Healing, the Matrix and Glitch repel stay the Nexus's alone. */
-  atDeposit() { return this.inNexus() || !!relayAt(this); }
+  atDeposit() { return this.inNexus() || !!bankRelayAt(this); }
 
   /** S-50: the highest level of a Core Matrix upgrade here: max, + its Overdrive levels in a 256 world. */
   topLevel(u) { return u.max + (this.world.profile.overdrive ? u.over : 0); }
