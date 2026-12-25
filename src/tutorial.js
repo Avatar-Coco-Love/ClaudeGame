@@ -31,6 +31,7 @@ export function makeTutorial(g) {
     w.damage[i] = 0; w.broken[i] = 0;
   }
   for (const s of g.anomaly.sites) if (d(s.x, s.y) < TUT_R + TUT_BAND) s.void = true; // never shown or taken
+  for (const s of g.works.sites) s.on = false; // B-186: an old work can lie just outside the ring, near enough to be seen over it
   // The vein: a 2-wide strip at a seeded bearing, its near end 1 cell past the chamber wall (own salt, D-025).
   const a = seededStream(w.seed, 'tut-vein')() * 2 * Math.PI, ux = Math.cos(a), uy = Math.sin(a), cand = [];
   for (let y = 0; y < w.h; y++) for (let x = 0; x < w.w; x++) {

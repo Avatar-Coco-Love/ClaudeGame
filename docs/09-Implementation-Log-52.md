@@ -18,3 +18,16 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
   unchanged (the pinned hashes of `lean.cjs` and `worldsize.cjs` hold once the halls are put back).
 - Seen on screen at 1280 × 800 and 390 × 844, asleep / in the gap / awake: the two dotted lines read at once; asleep, the machine is only faint from the gap, 12 cells off.
 - 20 Beacons + works: 0.06 ms a frame, a road rebuild 0.10 ms. No bug found.
+
+## Audit 409 — old works, home ore, road preview sweep; B-185, B-186; beamnote waits on state (v1.35.350, D-490)
+- No subagent tool: sweep in-session (D-232), newest first: `work`, `road`, `home`, `log`, `craft`, `save`, `grow`, `worldsetup`, `render`, their tests. `road.js`, `home.js`,
+  `log.js` (count bases, one fill, events) and format 47's step: no bug found. Weave, the Antipode's rock and Rifts all tell the road's listeners.
+- **B-185** (fixed): a waking machine's turn was the page's running time × its closing (0.8 s): after an hour open, about 300 turns in that moment, ~6 a frame.
+  Every test and screenshot ran on a page seconds old. It now turns from the moment its halves meet, 0.5 rad/s. Test starts the page at 3,600 s; fails on v1.35.349.
+- **B-186** (fixed): in the Tutorial an old work just outside the bedrock ring could be seen over it (post, glow, ⋈ on the map): 14 of 64 seeds from the ring's
+  edge. The arena now switches works off. Fails on v1.35.349.
+- Perf (`tools/perf.cjs`, phone, against v1.35.345): home 60 / 57 ms, loot 74 / 73, 20 Beacons 83 / 93: the same within noise.
+- Debt (378), slice 6: `beamnote.cjs` waits on state, 58 → 28 s, the same 15 checks, three runs clean.
+- D-484…D-489 match the code (`BEACON_COST` 2, Radiance 0 banks nothing, 4 halls, pay, save 47). Screenshot viewed: an awake machine 2.5 s after waking on an hour-old page.
+- Workflow review (D-138): the specs measure pay, sites and speed well; what moves was looked at in stills only. Too little: state that depends on how long the page has
+  been open, and content seen from the Tutorial. Too much: nothing new.

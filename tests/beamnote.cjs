@@ -4,7 +4,7 @@
 // HUD words and no canvas words within CLEAR px of the cell or the core (toasts: their own check, D-484); the note sits
 // in the bottom hint slot once, then never; dense rock's crack is its hatch, plain rock's isn't.
 // Fails on v1.35.343 (the label over the cell). Usage: node tests/beamnote.cjs (SHOTS=dir for screenshots)
-const { newWorld } = require('./pinworld.cjs');
+const { newWorld } = require('./pinworld.cjs'), { until } = require('./waits.cjs');
 const CLEAR = 60;
 
 async function nodeChecks(check) {
@@ -33,6 +33,8 @@ const setup = pg => pg.evaluate(() => { // a clear floor 30 cells west of the Ne
     if (this.canvas === L.renderer.canvas) { const m = this.getTransform(), k = this.canvas.width / innerWidth, a = m.transformPoint({ x, y }); window.__text.push({ s, x: a.x / k, y: a.y / k }); }
     return fill.call(this, s, x, y, ...r); };
 });
+/** The beam has been on a cell of `type` for 0.25 s of play: twice what brings a note up (Audit 409: was a fixed 420 ms). */
+const onIt = (pg, type) => pg.evaluate(() => { window.__on = null; }).then(() => until(pg, t => { const g = window.__lumen.game, c = g.beam.on && g.beam.target; if (!c || g.world.get(c.x, c.y) !== t) { window.__on = null; return false; } window.__on ??= g.stats.time; return g.stats.time - window.__on >= 0.25; }, type));
 /** With the beam on a wall of `type`: words near the cell or the core, the hint, whether the beam really is on it. */
 const look = (pg, clear) => pg.evaluate(clear => {
   const L = window.__lumen, g = L.game, t = g.beam.target, at = (x, y) => L.renderer.worldToScreen(x, y);
@@ -53,7 +55,7 @@ const toastGap = (pg, large, boss) => pg.evaluate(async ([large, boss]) => {
   document.documentElement.classList.toggle('text-large', large); g.bossPin = boss ? { name: 'The Crucible', frac: 0.5, rgb: '255,120,40', ring: 4 } : null;
   Object.assign(g.research, { scanner: true, wide: true, echo: true }); g.nexusLevels.lens = 1; g.craft.beacon = 1; Object.assign(g.bank, { shard: 8888, prism: 8888, lumen: 888, tide: 888, calx: 888 }); // every button and chip up
   if (boss) window.__wall(1); else { g.player.x = g.nexus.x; g.player.y = g.nexus.y; } T.clearToasts(); T.toast('Core destabilized — your cargo scattered where you fell', 9000, 'keep'); // home: ⊕ and its hint are up too; a boss is never near home
-  await new Promise(r => setTimeout(r, 700)); await frames(2);
+  await frames(2); await Promise.all([document.getElementById('toast'), document.querySelector('#boss-bar')].filter(Boolean).flatMap(e => e.getAnimations()).map(a => a.finished.catch(() => {}))); await frames(2);
   const box = s => { const e = document.querySelector(s); return e && e.checkVisibility() ? e.getBoundingClientRect() : null; };
   const t = box('#toast'), p = { x: innerWidth / 2, y: innerHeight / 2 }, hits = ['#matrix-btn', '#hint', '#boss-bar', '.top-left', '#minimap'].filter(s => { const b = box(s); return b && t.left < b.right && b.left < t.right && t.top < b.bottom && b.top < t.bottom; });
   if (t.left < 0 || t.right > innerWidth || t.bottom > innerHeight) hits.push('edge');
@@ -73,17 +75,17 @@ async function browserChecks(browser, url, check, errors, shots) {
     const lift = () => (touch ? finger('touchEnd') : pg.mouse.up());
     const seen = {}, bad = [], off = [];
     for (const [name, t] of kinds) {
-      await pg.evaluate(t => { const L = window.__lumen; window.__wall(t); window.__text.length = 0; }, t); await press(); await pg.waitForTimeout(420);
+      await pg.evaluate(t => { const L = window.__lumen; window.__wall(t); window.__text.length = 0; }, t); await press(); await onIt(pg, t);
       const r = seen[name] = await look(pg, CLEAR); if (!r.on) off.push(name); if (r.near.length) bad.push(name + ': ' + r.near.join(', '));
       if (shots && (name === 'DENSE' || name === 'ROCK')) await pg.screenshot({ path: `${shots}/${name}-${vw}.png` });
-      await lift(); await pg.waitForTimeout(60);
+      await lift(); await until(pg, () => !window.__lumen.game.beam.on);
     }
     check(`D-483 ${vw}×${vh}: the beam held on every kind of cell, no words within ${CLEAR} px of the cell or the core`, !bad.length && !off.length, JSON.stringify({ bad, off }));
     const h = seen.DENSE;
     check(`D-483 ${vw}×${vh}: dense rock's one note is in the hint slot at the bottom, clear of the core`, h.hint === BEAM_NOTE[T.DENSE] && h.hintGap > CLEAR && seen.ROCK.hint !== h.hint, JSON.stringify(h));
     if (vw === 1280) {
-      await pg.evaluate(() => { window.__wall(1); }); await pg.waitForTimeout(5600); pg.on('dialog', d => d.accept()); await pg.reload(); await pg.waitForFunction(() => window.__lumen); await newWorld(pg, touch); await pg.waitForTimeout(200); await setup(pg);
-      await pg.evaluate(() => window.__wall(2)); await press(); await pg.waitForTimeout(420); const again = await look(pg, CLEAR); await lift();
+      await pg.evaluate(() => { window.__wall(1); }); await until(pg, () => JSON.parse(localStorage.getItem('lumencore.settings.v1')).told.includes(2), null, 8000); pg.on('dialog', d => d.accept()); await pg.reload(); await pg.waitForFunction(() => window.__lumen); await newWorld(pg, touch); await pg.waitForTimeout(200); await setup(pg);
+      await pg.evaluate(() => window.__wall(2)); await press(); await onIt(pg, 2); const again = await look(pg, CLEAR); await lift();
       check('D-483 the note is said once ever: after a reload dense rock is mined with no note', again.on && !/dense/i.test(again.hint), JSON.stringify(again));
       const px = await pg.evaluate(() => { const L = window.__lumen, r = L.renderer, g = L.game; // the crack alone, on a blank canvas, half broken
         const draw = t => { window.__wall(t); const c = document.createElement('canvas'); c.width = c.height = 32; const k = c.getContext('2d'), x = Math.floor(g.player.x / 32) + 3, y = Math.floor(g.player.y / 32);
