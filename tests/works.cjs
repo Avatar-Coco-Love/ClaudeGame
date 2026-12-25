@@ -1,6 +1,7 @@
 // S-118a1 old works checks (work.js, road.js, D-487 / D-489). smoke.cjs calls both. Node: four halls a world, open, clear of every other
 // family; a sleeping work is silent and says nothing unseen; what wakes it, once, in both modes; its missing posts stay; the
 // preview's two lines; save, format 46, a grown world; death or a save on the waking frame.
+// S-118a2 (D-491): an awake one powers the road joined to it, near or far from the Nexus; the pay's gate (tools/workrun.mjs).
 // Browser: B in the gap wakes it, the toast, the map's mark. WORK_SHOT=prefix writes screenshots (asleep, in the gap, awake).
 const { newWorld } = require('./pinworld.cjs');
 const J = JSON.stringify, SEEDS = 24;
@@ -43,7 +44,7 @@ async function nodeChecks(check) {
     place(g, s.lay[0].i + 2 * (s.dir % 2 ? W(g) : 1)); return { r, pay, said, chime, n, up, whole, beacons: g.beacons.length, again: wokeN(g), saved: g.toSave().works }; };
   const dv = veil('drift'), sv = veil('surge');
   check('S-118a1 one Beacon in a Veil gap: "Joined" is said, it wakes, chimes and pays 20 ◆ + 6 ▲ kept, once; the Beacon lifts and the lane stays whole; the same in Surge',
-    dv.r === 'placed' && J(dv.pay) === J(WORK_PAY.veil) && dv.said[0] === 1 && dv.said[1] === 1 && /^Joined\./.test(dv.said[2]) && dv.chime === 1 && dv.n === 1 && dv.up === 'picked' && dv.whole && dv.again === 1 && J(dv.saved) === '[0]' && J(dv) === J(sv), J({ dv, sv }));
+    dv.r === 'placed' && J(dv.pay) === J(WORK_PAY.veil) && dv.said[0] === 1 && dv.said[1] === 1 && dv.said[2] === 'Joined: fly faster along the light' && dv.chime === 1 && dv.n === 1 && dv.up === 'picked' && dv.whole && dv.again === 1 && J(dv.saved) === '[0]' && J(dv) === J(sv), J({ dv, sv }));
   { const g = mk(), s = g.works.sites[2], n0 = [], step = () => { for (let k = 0; k < 3; k++) g.update(1 / 60, go()); n0.push(wokeN(g)); };
     place(g, s.lay[0].i); step(); place(g, s.lay[1].i); step(); for (const c of s.fall.slice(0, 6)) g.world.destroy(c % W(g), Math.floor(c / W(g))); step(); for (const c of s.fall.slice(6)) g.world.destroy(c % W(g), Math.floor(c / W(g))); step();
     check('S-118a1 a Deep hall takes two Beacons and its rockfall dug: not before the last rock on the line, then 30 ◆ + 12 ▲', J(n0) === '[0,0,0,1]' && J(loot(g)) === J(WORK_PAY.deep), J({ n0, pay: loot(g) })); }
@@ -53,6 +54,26 @@ async function nodeChecks(check) {
     const none = roadPreview(g).length; g.world.explored[s.posts[0].i] = 1; for (const c of s.cells) if (!s.posts.some(p => p.i === c)) g.world.explored[c] = 1; const one = roadPreview(g).length;
     g.world.explored[s.posts[1].i] = 1; const two = roadPreview(g).map(l => l.open); g.craft.beacon = 0; const idle = roadPreview(g).length;
     check('S-118a1 a Beacon in hand in the gap: a bright line to each seen post, none to an unseen one; none in hand, no line', none === 0 && one === 1 && J(two) === '[true,true]' && idle === 0, J({ none, one, two, idle })); }
+
+  // S-118a2: awake, it powers a road: its lane, and any Beacons joined to it, wherever the Nexus is. Asleep, nothing.
+  const far = mode => { const g = mk({ mode }), w = g.world, s = g.works.sites[2], N = W(g), [dx, dy] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.dir], post = s.posts[1].i, at = k => post + k * (dy * N + dx), on = i => roadGraph(g).powered.has(i);
+    for (let k = -30; k <= 20; k++) for (let j = -1; j <= 1; j++) { const c = at(k) + j * (dx * N + dy), x = c % N, y = Math.floor(c / N); if (w.cells[c] !== T.EMPTY) w.destroy(x, y); }
+    const spd = i => { put(g, i); g.road.k = 0; const a = { x: dx, y: dy }; for (let k = 0; k < 40; k++) g.update(1 / 60, go({ move: a })); let v = 0; for (let k = 0; k < 12; k++) { g.update(1 / 60, go({ move: a })); v += Math.hypot(g.player.realizedVx, g.player.realizedVy) / 12; } return v; };
+    g.events.length = 0; place(g, at(9)); place(g, at(18)); const dim = [on(at(9)), on(at(18)), g.road.say, wokeN(g)], slow = spd(at(0)), lone = roadGraph(g).links.filter(l => l.on).length;
+    place(g, s.lay[0].i); place(g, s.lay[1].i); const woke = wokeN(g); g.update(1 / 60, go()); g.update(1 / 60, go());
+    const R = roadGraph(g), lit = [on(s.machine.i), on(post), on(at(9)), on(at(18))], fast = spd(at(0)), lane = spd(at(-19));
+    const away = R.links.filter(l => l.on && l.ends[1]).every(l => Math.hypot(l.x1 - s.machine.x, l.y1 - s.machine.y) < Math.hypot(l.x0 - s.machine.x, l.y0 - s.machine.y));
+    const builds = R.builds; for (let k = 0; k < 60; k++) g.update(1 / 60, go()); const still = roadGraph(g).builds === builds;
+    const h = mk({ mode, save: upgradeSave(JSON.parse(J(g.toSave()))) }), kept = roadGraph(h).powered.has(at(18)) && !h.events.includes('road');
+    const c = at(4); w.retype(c % N, Math.floor(c / N), T.ROCK); const cut = [on(at(9)), on(post)]; const other = roadGraph(g).nodes.some(n => n.work && n.work !== s && on(n.i));
+    return { dim, lone, woke, lit, q: fast / slow, lane: lane / slow, away, still, kept, cut, other, say: g.road.say }; };
+  const fd = far('drift'), fs = far('surge');
+  check('S-118a2 an awake work powers a road: two Beacons past its post are dark while it sleeps, lit once it wakes, ≥ 1.35 × faster there and in its own lane; the light runs out from the machine; a rock on the line cuts what lies past it; sleeping works stay dark; a reload keeps it, silently; the same in Surge',
+    [fd, fs].every(f => !f.dim[0] && !f.dim[1] && /to the Nexus/.test(f.dim[2]) && f.dim[3] === 0 && f.lone === 0 && f.woke === 1 && f.lit.every(Boolean) && f.q >= 1.35 && f.q < 1.45 && f.lane >= 1.35 && f.away && f.still && f.kept && !f.cut[0] && f.cut[1] && !f.other && /^Joined: fly/.test(f.say)), J({ fd, fs }));
+
+  { const out = await require('./gates.cjs').run('workrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    check('S-118a2 Work gate, mid build: every work reached and woken, its pay ÷ the trip (4 ways at the rate mined before, + the Beacons) 0.8–1.4 a ring, Surge / Drift 0.9–1.1 (workrun.mjs, 12 seeds × 2 modes × 2 rings)',
+      /gate: works PASS \(S-118a2, 12 seeds/.test(out) && ['mid veil', 'mid deep'].every(k => /\(0\.8–1\.4\) ok, .* woke 24\/24/.test(line(k))) && / ok$/.test(line('mid band')), ['mid veil', 'mid deep', 'mid band'].map(line).join(' | ')); }
 
   // The machine as drawn: after an hour on the page, waking it closes and then turns slowly, never a jump (B-185).
   { const { drawWorks } = await import('../src/work.js'), angle = (g, s, time) => { let a = null; const c = new Proxy({}, { get: (_, k) => (k === 'lineTo' ? (x, y) => { if (Math.hypot(x - s.machine.x, y - s.machine.y) < CELL * 4) (a = a || []).push([x, y]); } : () => {}), set: () => true });
