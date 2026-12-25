@@ -162,3 +162,11 @@ export const LOG_SCAN_S = 0.5;
 
 // S-116a (D-486, home.js): the ring at the edge of the Nexus's light (alpha), and how long banked home ore's streak flies.
 export const HOME_RING_A = 0.3, HOME_STREAK_S = 0.45;
+
+// S-118a1 old works (D-487, work.js), cells from the machine along the lane: `n` a ring, `len` the lane's length, `mid` how far out its
+// middle lies, `posts` standing, `lay` missing (they stand by themselves once awake), `fall` the rockfall's rows. WORK_COURT: the
+// court's radius; WORK_CLEAR: kept from every other site; WORK_WAKE_S: the machine's halves meet.
+export const WORK = { veil: { n: 2, len: 18, mid: [28, 44], posts: [6, 18], lay: [12], fall: [] },
+  deep: { n: 2, len: 26, mid: [52, 74], posts: [6, 25], lay: [12, 19], fall: [14, 15, 16] } };
+export const WORK_PAY = { veil: { shard: 20, prism: 6 }, deep: { shard: 30, prism: 12 } };
+export const WORK_COURT = 4.4, WORK_CLEAR = 4, WORK_TRIES = 1200, WORK_WAKE_S = 0.8;

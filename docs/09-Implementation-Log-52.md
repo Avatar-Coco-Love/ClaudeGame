@@ -11,3 +11,10 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
 - Old works prototype: 48 of 48 worlds hold all four (24 seeds, 160 and 256); 96 of 96 bot trips reached the gap.
 - Found on paper: the preview (S-117d) didn't know posts; a Beacon on a post's cell would share its road key; the machine's hexagons looked like the Nexus. All in the spec.
 - Screenshots viewed: a home garden with a Beacon in hand at 1280 × 800 and 390 × 844, the Log at 390 × 844. No bug found.
+
+## Session 408 — Build: S-118a1 old works (v1.35.349, D-489)
+- `src/work.js`; road nodes, preview ends, map mark, Log row (18th kind), save format 47 with its step.
+- Sites: 480 of 480 worlds hold all four, ≤ 7 ms a world, nearest hall cell 14.9 cells from the Nexus centre, 103–127 cells a hall. Every other family's sites and cells
+  unchanged (the pinned hashes of `lean.cjs` and `worldsize.cjs` hold once the halls are put back).
+- Seen on screen at 1280 × 800 and 390 × 844, asleep / in the gap / awake: the two dotted lines read at once; asleep, the machine is only faint from the gap, 12 cells off.
+- 20 Beacons + works: 0.06 ms a frame, a road rebuild 0.10 ms. No bug found.

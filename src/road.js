@@ -3,10 +3,13 @@
 // that reaches the Nexus the core flies ROAD_SPEED × faster (eased); a chain that doesn't shows dim and gives nothing.
 // All of it is derived from `game.beacons` and the cells, so nothing is saved. `roadGraph` rebuilds only when the set of
 // Beacons differs from the last one built, or a cell on or beside a possible link changed (the world's listeners).
+// S-118a1 (D-487): an old work's posts and machine are nodes too (work.js); `l.bc`: a Beacon stands at an end. A work's own links say and
+// join nothing, and show only once both ends are seen. When a chain joins its machine and outermost post the work wakes.
 // S-117d (D-485): `roadPreview` is the line a Beacon laid here would make, and the cells in the way of one that is still dark.
 import { CELL, T, NEXUS_RADIUS, BEACON_GAP, BEACON_RGB } from './config.js';
 import { placeKind, placeRefusal } from './craft.js';
 import { liftKind } from './placeui.js';
+import { workNodes, joined, wake } from './work.js';
 import { ROAD_LINK, ROAD_SPEED, ROAD_EASE_S, ROAD_W, BOLIDE_LINE, BOLIDE_TAUT, BOLIDE_K } from './config-2.js';
 
 const EPS = 1e-6;
@@ -15,7 +18,7 @@ const TOW_MAX = 0.95 * (BOLIDE_TAUT - BOLIDE_LINE) * CELL * Math.sqrt(BOLIDE_K) 
 
 export function makeRoad(game) {
   const R = { links: [], powered: new Set(), ids: null, watch: new Set(), dirty: false, builds: 0, k: 0, join: null, told: { on: false, dim: false }, say: '',
-    chain: new Map(), pv: { lines: [], cell: -1, lay: false, dark: null, builds: -1, watch: new Set(), edge: [], dirty: false, n: 0 } };
+    nodes: [], wake: [], chain: new Map(), pv: { lines: [], cell: -1, lay: false, dark: null, builds: -1, watch: new Set(), edge: [], dirty: false, n: 0 } };
   game.world.listeners.push((x, y) => { if (R.watch.has(game.world.idx(x, y))) R.dirty = true; if (R.pv.watch.has(game.world.idx(x, y))) R.pv.dirty = true; });
   return R;
 }
@@ -40,13 +43,13 @@ export function lineCells(w, x0, y0, x1, y1) {
 const ringPoint = (n, x, y, d) => ({ x: n.x + (x - n.x) * NEXUS_RADIUS / d, y: n.y + (y - n.y) * NEXUS_RADIUS / d });
 
 function build(game, R) {
-  const w = game.world, n = game.nexus, bs = game.beacons, links = [], adj = bs.map(() => []), old = new Set(R.links.map(l => l.key)), first = !R.ids, lit = R.powered.size;
-  R.watch = new Set(); R.ids = bs.map(b => b.i); R.dirty = false; R.builds++;
+  const w = game.world, n = game.nexus, bc = game.beacons, bs = [...bc, ...workNodes(game).filter(q => !bc.some(b => b.i === q.i))], links = [], adj = bs.map(() => []), old = new Set(R.links.map(l => l.key)), first = !R.ids, lit = R.powered.size;
+  R.watch = new Set(); R.ids = bc.map(b => b.i); R.nodes = bs; R.dirty = false; R.builds++;
   const line = (a, b, x1, y1) => {
     const cells = lineCells(w, a.x, a.y, x1, y1);
     for (const c of cells) R.watch.add(c);
     if (!cells.every(c => w.cells[c] === T.EMPTY)) return false;
-    links.push({ key: b ? `${Math.min(a.i, b.i)}-${Math.max(a.i, b.i)}` : `${a.i}`, a: a.i, x0: a.x, y0: a.y, x1, y1, on: false });
+    links.push({ key: b ? `${Math.min(a.i, b.i)}-${Math.max(a.i, b.i)}` : `${a.i}`, a: a.i, x0: a.x, y0: a.y, x1, y1, on: false, bc: !a.work || (!!b && !b.work), ends: b ? [a, b] : [a] });
     return true;
   };
   R.powered = new Set(); const queue = [];
@@ -63,8 +66,9 @@ function build(game, R) {
   bs.forEach((b, i) => { if (R.chain.has(b.i)) return; for (const todo = [i]; todo.length;) { const k = todo.pop(); if (!R.chain.has(bs[k].i)) { R.chain.set(bs[k].i, i); todo.push(...adj[k]); } } });
   for (const l of links) l.on = R.powered.has(l.a); // both ends of a link are in one chain
   R.links = links;
-  if (first) { R.told.on = links.some(l => l.on); R.told.dim = links.length > 0; } // a loaded world with a road needs no telling
-  else if (links.some(l => !old.has(l.key))) R.join = links.some(l => l.on && !old.has(l.key)) || (links.some(l => l.on) && !lit) ? 'on' : 'dim';
+  R.wake = game.works.sites.filter(s => joined(s, R.chain));
+  if (first) { R.told.on = links.some(l => l.on); R.told.dim = links.some(l => l.bc); } // a loaded world with a road needs no telling
+  else if (links.some(l => l.bc && !old.has(l.key))) R.join = links.some(l => l.on && !old.has(l.key)) || (links.some(l => l.on) && !lit) ? 'on' : 'dim';
 }
 
 /** { links: [{ x0, y0, x1, y1, on }], powered: Set of Beacon cells } as of now. */
@@ -84,7 +88,7 @@ function enters(x0, y0, x1, y1, cx, cy) {
 /** S-117d: the lines to show now, [{ x0, y0, x1, y1, open, blocks }]. Where a Beacon would be laid: its ≤ 3 nearest links
  *  (`open`: it would join). By a laid Beacon that is dark (≤ BEACON_GAP cells): its line to the ring or a lit Beacon, else to
  *  the nearest one outside its chain. `blocks`: the solid cells on it; at an unexplored cell the line stops, so it tells
- *  nothing the player hasn't seen. Worked out anew only when the core's cell, what is carried, the roads or a cell on it change. */
+ *  nothing the player hasn't seen; nor does it point at an old work's post still unseen (S-118a1). Worked out anew only when the core's cell, what is carried, the roads or a cell on it change. */
 export function roadPreview(game) {
   const R = roadGraph(game), V = R.pv, w = game.world, n = game.nexus, p = game.player, bs = game.beacons, cx = Math.floor(p.x / CELL), cy = Math.floor(p.y / CELL);
   const home = game.inNexus(), lay = !home && placeKind(game) === 'beacon' && !liftKind(game) && !placeRefusal(game, 'beacon');
@@ -95,7 +99,8 @@ export function roadPreview(game) {
   Object.assign(V, { lines: [], cell, lay, dark, builds: R.builds, watch: new Set(), edge: [], dirty: false }); V.n++;
   const reach = ROAD_LINK * CELL + EPS;
   const from = (x, y) => { // every end in reach, the ring's too, nearest first
-    const d = Math.hypot(x - n.x, y - n.y), ends = bs.map(b => ({ b, x: b.x, y: b.y, d: Math.hypot(b.x - x, b.y - y) }));
+    const known = R.nodes.filter(b => { if (!b.work || w.explored[b.i]) return true; if (Math.hypot(b.x - x, b.y - y) <= reach) V.edge.push(b.i); return false; });
+    const d = Math.hypot(x - n.x, y - n.y), ends = known.map(b => ({ b, x: b.x, y: b.y, d: Math.hypot(b.x - x, b.y - y) }));
     if (d > NEXUS_RADIUS) ends.push({ b: null, ...ringPoint(n, x, y, d), d: d - NEXUS_RADIUS });
     return ends.filter(e => e.d <= reach && e.d > 0).sort((a, b) => a.d - b.d);
   };
@@ -114,11 +119,13 @@ export function roadPreview(game) {
   return V.lines;
 }
 
-/** A link was made since the last look: say so the first time in a world (a lit road; a chain still short of the Nexus). */
+/** A link was made since the last look: say so the first time in a world (a lit road; a chain still short of the Nexus). An old
+ *  work the chains now join wakes here, once a frame at most, so its pay and its state are always saved together. */
 export function roadJoined(game) {
   const R = roadGraph(game), j = R.join;
   R.join = null;
   if (j && !R.told[j]) { R.told[j] = true; R.say = j === 'on' ? 'Joined: fly faster along the light' : 'Joined. Lead the light to the Nexus to use it'; game.notify('road'); }
+  for (const s of R.wake.splice(0)) { wake(game, s); R.dirty = true; }
   return !!j;
 }
 
@@ -141,6 +148,9 @@ export function roadSpeed(game, speed, dt) {
   return game.bolides && game.bolides.latched >= 0 ? Math.max(speed, Math.min(v, TOW_MAX)) : v;
 }
 
+/** S-118a1: a line shows once the old work's nodes at its ends are seen. */
+const shown = (g, l) => l.ends.every(q => !q.work || g.world.explored[q.i]);
+
 /** World pass, on the floor under the Beacons: a thin line in a soft glow; lit, sparks run out along it (still under reduced motion). */
 export function drawRoads(r, ctx, left, top, vw, vh) {
   const { links } = roadGraph(r.game);
@@ -149,9 +159,10 @@ export function drawRoads(r, ctx, left, top, vw, vh) {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.strokeStyle = `rgb(${BEACON_RGB})`;
   for (const l of links) {
+    if (!shown(r.game, l)) continue;
     if (Math.max(l.x0, l.x1) + 8 < left || Math.min(l.x0, l.x1) - 8 > left + vw || Math.max(l.y0, l.y1) + 8 < top || Math.min(l.y0, l.y1) - 8 > top + vh) continue;
     ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x0, l.y0); // from the Nexus end out
-    if (!l.on) { ctx.globalAlpha = 0.22; ctx.lineWidth = 1.5; ctx.stroke(); continue; }
+    if (!l.on) { const lit = l.ends.some(q => q.work && q.work.awake); ctx.globalAlpha = lit ? 0.6 : 0.22; ctx.lineWidth = lit ? 2 : 1.5; ctx.stroke(); continue; } // an awake work's own lane is lit, without the running sparks
     ctx.globalAlpha = 0.14; ctx.lineWidth = 9; ctx.stroke();
     ctx.globalAlpha = 0.6; ctx.lineWidth = 2; ctx.stroke();
     ctx.globalAlpha = 0.9; ctx.lineWidth = 3; ctx.setLineDash([6, 58]); ctx.lineDashOffset = run; ctx.stroke(); ctx.setLineDash([]);
@@ -183,6 +194,6 @@ export function drawRoadMarks(m, g, sc) {
   const { links } = roadGraph(g);
   if (!links.length) return;
   m.save(); m.strokeStyle = `rgb(${BEACON_RGB})`; m.lineWidth = 1;
-  for (const l of links) { m.globalAlpha = l.on ? 0.8 : 0.35; m.beginPath(); m.moveTo(l.x0 * sc, l.y0 * sc); m.lineTo(l.x1 * sc, l.y1 * sc); m.stroke(); }
+  for (const l of links) { if (!shown(g, l)) continue; m.globalAlpha = l.on ? 0.8 : 0.35; m.beginPath(); m.moveTo(l.x0 * sc, l.y0 * sc); m.lineTo(l.x1 * sc, l.y1 * sc); m.stroke(); }
   m.restore();
 }

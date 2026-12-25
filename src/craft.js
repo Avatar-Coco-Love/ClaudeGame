@@ -7,6 +7,7 @@ import { CELL, T, NEXUS_RADIUS, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_GA
   RELAY_COST, RELAY_STOCK, RELAY_MAX, RELAY_MIN_D, RELAY_GAP, RELAY_R, RELAY_LIGHT, RELAY_RGB, PLACE_BURST } from './config.js';
 import { BEACON_PICK_R } from './config-2.js';
 import { roadJoined } from './road.js';
+import { workCell } from './work.js';
 import { SPIRE_HALF } from './spire.js';
 import { sinkRefusal, sinkAt, pickUpSink, makeSink, SINK_COLOR } from './heatsink.js';
 import { wardRefusal, wardAt, pickUpWard, makeWard, WARD_COLOR } from './ward.js';
@@ -77,7 +78,7 @@ export function placeRefusal(game, kind = placeKind(game)) {
   const relay = kind === 'relay', list = relay ? game.relays : game.beacons;
   if (game.craft[kind] < 1) return 'none';
   if (kind !== 'sink' && kind !== 'ward' && kind !== 'decoy' && kind !== 'geode' && list.length >= (relay ? RELAY_MAX : BEACON_MAX)) return 'max';
-  if (!w.inBounds(cx, cy) || w.cells[i] !== T.EMPTY || [game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes].some(l => l.some(b => b.i === i))) return 'blocked';
+  if (!w.inBounds(cx, cy) || w.cells[i] !== T.EMPTY || [game.beacons, game.relays, game.sinks, game.wards, game.decoys, game.geodes].some(l => l.some(b => b.i === i)) || workCell(game, i)) return 'blocked'; // S-118a1: an old work's post or machine
   if (kind === 'sink') return sinkRefusal(game, cx, cy); // S-51: Kiln floor only, HEATSINK_GAP apart
   if (kind === 'ward') return wardRefusal(game, cx, cy); // S-56: outside the Nexus disc, WARD_GAP apart
   if (kind === 'decoy') return decoyRefusal(game, cx, cy); // S-77a: outside the Nexus disc

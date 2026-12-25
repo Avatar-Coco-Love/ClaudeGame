@@ -8,9 +8,9 @@
 //   had(g)        for `on` / unsaved kinds: what an existing save still shows, for the one fill below
 // A world is counted from what it holds when first looked at, so a reload never counts twice. An existing save with no Log
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
-import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, RIFT_S, WEATHER_S, AURORA_BONUS, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS, GEL_BEAD_RGB,
+import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, WEATHER_S, AURORA_BONUS, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS, GEL_BEAD_RGB,
   RIPPLE_PRISMS, SPIRE_MARK_COLOR, SPIRE_PRISMS, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S } from './config-2.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, WORK_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S } from './config-2.js';
 
 export const LOG_KEY = 'lumencore.log.v1';
 const rgb = c => `rgb(${c})`, G = k => RESOURCE[k].glyph;
@@ -53,6 +53,9 @@ export const LOG = [
   { id: 'seam', glyph: '⌐', hue: SEAM_EDGE, name: 'Seam', ring: VD,
     line: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${range(SEAM_PAY)}.`,
     met: (g, near) => live(g.seams).some(cellsNear(g, near)), count: g => spent(g.seams, 1) },
+  { id: 'work', glyph: '⋈', hue: rgb(BEACON_RGB), name: 'Old work', ring: VD,
+    line: `A broken light road: set a Beacon in its gap to wake it. Pays ${range(WORK_PAY)}.`,
+    met: (g, near) => live(g.works).some(cellsNear(g, near)), count: g => live(g.works).filter(s => s.awake).length },
   { id: 'gel', glyph: '◍', hue: rgb(GEL_BEAD_RGB), name: 'Gel and Ripple', ring: 'Deep',
     line: `Slows you; its beads give ${G('prism')}. Catch the Ripple (Drift: touch it, Surge: beam it) for ${RIPPLE_PRISMS} ${G('prism')}.`,
     met: (g, near) => live(g.gel).some(cellsNear(g, near)), count: g => g.gel.ripples.reduce((n, r) => n + (r ? r.kills + r.tags : 0), 0),

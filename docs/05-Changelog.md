@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.349 — 2026-12-24
+**Old works: broken light roads, waiting for one lamp.** Four halls now lie out in the dark, two in the Veil, two in the Deep: a lane of old posts with
+a gap in it, and at its end a grey machine, two triangles that don't quite meet.
+- Set a Beacon in the gap and the light runs through: the machine closes, turns and pays 20 ◆ + 6 ▲ (Veil) or 30 ◆ + 12 ▲ (Deep), once.
+- A Deep hall misses two posts, and rock has fallen across it. With a Beacon in hand, dotted lines show what it would join.
+- An awake work stays awake: take your Beacon back if you like. ⋈ marks a hall you have seen on the map; the Log has a row for it.
+- Your world gets them too, only where you haven't looked yet.
+
 ## v1.35.348 — 2026-12-24
 **Planning, no change in play.** The next pieces are measured and drawn up: old, broken light roads out in the Veil and Deep that wait for one
 Beacon of yours, and roads that make what stands beside them work better.
@@ -93,16 +101,3 @@ Straight from players' feedback:
 - Refract: once a Core Matrix row needs Prisms ▲ you don't have, it shows a second price, "or ◆n", that pays the missing
   ▲ in Shards ◆ (12 ◆ each; your own ▲ go first). Your Shards always have a use, and going out for ▲ still pays far better.
 - The hint now says where ▲ grow, and that you can refract, even when an anomaly is near.
-
-## v1.35.333 — 2026-12-20
-- Planning: the next stretch is about steady rewards. Soon, once the first upgrades are bought, Shards ◆ will be able to
-  stand in for missing Prisms ▲ at a price, and phones will buzz gently as you mine. Nothing changes on screen yet.
-
-## v1.35.332 — 2026-12-20
-- Behind the scenes: the phone-layout and world-code checks wait for the game to be ready instead of sleeping a fixed
-  time, so every update reaches you a little sooner. Nothing changes on screen.
-
-## v1.35.331 — 2026-12-20
-- The map (N) now rings the Spire band: two faint dashed circles about the Nexus, 64 and 74 cells out, show where the
-  five Spires stand until you've found them all. The legend's Spire row reads "Spires" beside a dashed ring, and the
-  Guide says so too. The minimap is unchanged.

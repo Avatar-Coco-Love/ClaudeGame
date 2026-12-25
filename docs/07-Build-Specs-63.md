@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 63: old works and road power, ready to build (Design 407)
 
 Continues `07-Build-Specs-60.md` … `-62.md`; where they differ, this part wins (D-487, D-488). One PR each.
-**Build order now:** S-118a1, S-118a2, S-117b, S-115b, S-116b, S-118b, S-117c, then S-113c.
+**Build order now:** S-118a1 ✅, S-118a2 (next), S-117b, S-115b, S-116b, S-118b, S-117c, then S-113c.
 
 **Design 407 play-test** (v1.35.347; bots on real terrain, scratch prototypes; screenshots at 1280 × 800 and 390 × 844):
 - **Radiance is now worth its ▲:** level 1 (6 ▲) earns itself back in about 12 minutes of mining, level 3 (38 ▲ in all) in 28, level 5
@@ -11,7 +11,7 @@ Continues `07-Build-Specs-60.md` … `-62.md`; where they differ, this part wins
 - **The road preview reads at a glance** on both screens, three lines and five outlined cells at once included. The Log at 390 px: 11 rows
   a screen, no rule over two lines. The home ring stays clear of the deposit ring.
 
-## S-118a1 — old works: four halls, one gap each (next; save 46 → 47)
+## S-118a1 — old works: four halls, one gap each ✅ built (v1.35.349, D-489 for what changed; save 47)
 Sizes, posts and tries as in part 62. Prototype on today's code, 24 seeds × both sizes: **all four stand in 48 of 48 worlds** (part 62 had 23 of 24),
 ≤ 24 ms, 35–38 cells opened a hall, the nearest hall cell 17–26 cells from the Nexus.
 - **`src/work.js`, sites as the last step of `siteChain`** (`knot.js`), after `seamSites`, so `framedEach` covers a grown world and `save.js` finds them

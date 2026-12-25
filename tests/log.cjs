@@ -1,4 +1,4 @@
-// S-115a the Log checks (D-478, src/log.js, src/logui.js). smoke.cjs calls nodeChecks + browserChecks. Node: 17 rows; a fresh
+// S-115a the Log checks (D-478, src/log.js, src/logui.js). smoke.cjs calls nodeChecks + browserChecks. Node: 18 rows; a fresh
 // player all "?"; each kind counted from its own pay (a Chord resolved, one fallen silent not; a Knot freed, not shattered …);
 // events once a frame; a reload and a New World count nothing twice; the one fill from an old save; junk loads empty; the
 // tutorial and the demo world write nothing. Browser: the three doors, focus and Esc back to each, a downed Crucible in an
@@ -11,8 +11,8 @@ async function nodeChecks(check) {
   const { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
   const { upgradeSave } = await import('../src/save.js');
   const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {} });
-  check('S-115a Log: 17 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters',
-    LOG.length === 17 && new Set(LOG.map(r => r.id)).size === 17 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= 90 && !/undefined|NaN/.test(r.line + r.hue)
+  check('S-115a Log: 18 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters',
+    LOG.length === 18 && new Set(LOG.map(r => r.id)).size === 18 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= 90 && !/undefined|NaN/.test(r.line + r.hue)
       && (r.count || r.on)), LOG.filter(r => r.line.length > 90).map(r => r.id + r.line.length).join());
 
   // Met: near + explored only. A site explored far away (the Nexus's light, a Chart) is not met.
@@ -33,12 +33,12 @@ async function nodeChecks(check) {
     check('S-115a done: resolved, freed, cut clean count ×1; silent, shattered, snapped don\'t', bad === J(empty()) && ok === J({ chord: 1, knot: 1, seam: 1 }), bad + ok); }
   { const g = mk(), log = empty(); scanLog(log, g);
     g.seeps.sites.find(s => s.on).woke = true; Object.assign(g.bolides.sites.find(s => s.on), { state: 1, on: false }); g.tempers.sites.find(s => s.on).paid = true;
-    g.spires[0].seen = g.spires[0].lit = true; g.stats.rifts = 2; g.gel.ripples.find(Boolean).tags = 1; g.triad.down = true; g.anti.down = true; g.bosses.list.forEach(B => { B.down = true; });
+    g.spires[0].seen = g.spires[0].lit = true; g.stats.rifts = 2; g.works.sites[0].awake = true; g.gel.ripples.find(Boolean).tags = 1; g.triad.down = true; g.anti.down = true; g.bosses.list.forEach(B => { B.down = true; });
     const L = g.locks.sites[0], v = g.world.vaults.find(q => ![...g.locks.sites, ...g.locks.tides].some(l => l.x === q.x && l.y === q.y));
     for (const s of [L, v]) g.world.cells[s.y * g.world.w + s.x] = T.EMPTY;
     scanLog(log, g, { events: ['anomaly', 'weather-end'] }); scanLog(log, g); const n = logCounts(log);
     check('S-115a done: every other kind from its own pay (Rift ×2), a Flare Lock apart from a plain vault',
-      n.done === 14 && log.done.rift === 2 && log.done.lock === 1 && log.done.vault === 1 && log.done.anomaly === 1 && !log.done.chord, J(log)); }
+      n.done === 15 && log.done.work === 1 && log.done.rift === 2 && log.done.lock === 1 && log.done.vault === 1 && log.done.anomaly === 1 && !log.done.chord, J(log)); }
 
   // The book: storage, reload, New World, fill, junk, tutorial, demo.
   const store = (init = {}) => { const m = new Map(Object.entries(init)); return { m, getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
@@ -72,8 +72,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   if (!(await pg.$('#log'))) { check('S-115a a Log sheet', false, 'no #log'); await pg.close(); return; }
   await pg.click('#guide-btn'); await pg.click('#guide [data-open="log"]'); await pg.waitForTimeout(80);
   const a = await read(pg); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80); const a2 = await read(pg);
-  check('S-115a a fresh player, from the title\'s Guide: 17 rows of "?" with their ring, no name or rule; Esc goes back to the Guide\'s button',
-    a.open && a.n === 17 && a.head === 'Met 0 · Done 0 of 17' && Object.values(a.row).every(t => /\?Not met yet · /.test(t)) && !/Chord/.test(J(a.row)) && a.focus === 'log-close'
+  check('S-115a a fresh player, from the title\'s Guide: 18 rows of "?" with their ring, no name or rule; Esc goes back to the Guide\'s button',
+    a.open && a.n === 18 && a.head === 'Met 0 · Done 0 of 18' && Object.values(a.row).every(t => /\?Not met yet · /.test(t)) && !/Chord/.test(J(a.row)) && a.focus === 'log-close'
       && !a2.open && a2.guide && a2.focus === 'log', J({ a, a2 }));
   await pg.keyboard.press('Escape'); await newWorld(pg); await pg.waitForTimeout(300);
   // A real Chord in play: explored beside the core → met; every cell broken in time → done; its own events, no planted state.
