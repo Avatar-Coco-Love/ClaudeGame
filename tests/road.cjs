@@ -14,12 +14,12 @@ async function nodeChecks(check) {
   const { T, CELL, BEACON_STOCK, NEXUS_RADIUS, UPGRADES } = await import('../src/config.js');
   const { ROAD_LINK, ROAD_SPEED, WEAVE_LIFE_S } = { ...(await import('../src/config.js')), ...(await import('../src/config-2.js')) };
   const { roadGraph, lineCells, onRoad, roadPreview } = await import('../src/road.js');
-  const { layWoven } = await import('../src/weave.js');
+  const { layWoven } = await import('../src/weave.js'), { clearWorks } = await import('../src/work.js');
   const cues = [], audio = new Proxy({}, { get: (_, k) => (...a) => { if (k === 'beacon') cues.push(!!a[0]); } });
   /** A quiet world, all rock but an open hall round the Nexus's row (dy -3…3, out to dx 60). `lay` sets Beacons through B. */
   const world = (opts = {}) => {
     const g = new Game({ seed: 41, mode: 'drift', audio, ...opts }), w = g.world, cx = Math.floor(g.nexus.x / CELL), cy = Math.floor(g.nexus.y / CELL);
-    g.spawnTimer = 1e9;
+    g.spawnTimer = 1e9; clearWorks(g); // S-118a1: Beacons alone here; the old works' nodes are works.cjs's
     for (let x = cx; x <= cx + 60; x++) for (let y = cy - 3; y <= cy + 3; y++) if (w.cells[w.idx(x, y)] !== T.EMPTY) w.destroy(x, y);
     const at = (dx, dy = 0) => Object.assign(g.player, { x: (cx + dx + 0.5) * CELL, y: (cy + dy + 0.5) * CELL, vx: 0, vy: 0 });
     const step = (i = go(), n = 1) => { for (let k = 0; k < n; k++) g.update(1 / 60, i); };

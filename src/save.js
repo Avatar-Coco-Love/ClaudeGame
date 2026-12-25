@@ -13,11 +13,12 @@ import { bolideTaken, bolideSites, seenBolides } from './bolide.js';
 import { temperSites, seenTempers } from './temper.js';
 import { knotSitesOf, seenKnots, siteChain } from './knot.js';
 import { seenSeams } from './seam.js';
+import { seenWorks } from './work.js';
 import { framed } from './grow.js';
 import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 46;
+export const SAVE_FORMAT = 47;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -66,6 +67,7 @@ export const STEPS = [
   s => s, // 43 -> 44: S-105c the Ledger's `records.cycles[n].hall` (absent = not hallmarked): every finish so far keeps its record
   s => ({ ...s, anti: 0 }), // 44 -> 45: S-107a the Antipode: not yet undone in any save
   s => s, // 45 -> 46: S-108a the Ledger's `records.cycles[n].seed` (absent = no World code): every finish so far keeps its record
+  s => ({ ...s, workSkip: seenWorkSites(s), works: [] }), // 46 -> 47: S-118a1 old works never open where this save has looked (D-023); the rest asleep
 ];
 
 // S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and
@@ -161,6 +163,17 @@ function seenSeamSites(s) {
     const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
     const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W, s.frame || 0), lean = validLean(s.lean);
     return seenSeams(framed(world, spires, (w, sp) => siteChain(w, sp, undefined, lean).seams), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
+  } catch { return []; }
+}
+
+// S-118a1: old works' sites (as seams') whose hall or its 8-neighbours has an explored / broken cell.
+function seenWorkSites(s) {
+  try {
+    const W = s.size, n = W * W;
+    if (!Object.hasOwn(WORLD_PROFILES, W) || !Number.isInteger(s.seed)) return [];
+    const spires = loadSpires(s.spires, W) || chooseSpires(s.seed, s.explored, s.broken, W);
+    const world = new World(s.seed, Array.isArray(s.vaultSkip) ? s.vaultSkip : [], W, s.frame || 0), lean = validLean(s.lean);
+    return seenWorks(framed(world, spires, (w, sp) => siteChain(w, sp, undefined, lean).works), W, unpackBits(s.explored, n), unpackBits(s.broken, n));
   } catch { return []; }
 }
 

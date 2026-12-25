@@ -4,7 +4,7 @@ import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS
 import { noteGel } from './gel.js';
 import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
-import { BEACON_COLOR, RELAY_COLOR } from './craft.js'; import { drawRoadMarks } from './road.js';
+import { BEACON_COLOR, RELAY_COLOR } from './craft.js'; import { drawRoadMarks } from './road.js'; import { drawWorkMarks } from './work.js';
 import { drawSpireMarks } from './spire.js';
 import { drawSpireBand } from './spirehint.js';
 import { drawAnomalyMarks } from './anomaly.js';
@@ -112,6 +112,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawTemperMarks(m, g, sc, note); // S-94b2: a seen live temper vein, an ember cross-hatched square
   drawKnotMarks(m, g, sc, note); // S-99b3: a seen live knot, the ivory loop
   drawSeamMarks(m, g, sc, note); // S-102b: a seen live seam, its path in copper
+  drawWorkMarks(m, g, sc); // S-118a1: a seen old work, a bow tie: grey asleep, lit awake
   drawTriadMark(m, g, sc, note); // S-103c2: a seen live Triad, a violet hexagon with three dots at its Heart
   drawAntiMark(m, g, sc, note); // S-107c2: a risen Antipode, a gold rhombus in a ring at its body
   drawGeodeMarks(m, g, sc, note); // S-88b: placed Geodes, a filled hexagon in their ore's colour, full once grown

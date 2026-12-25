@@ -26,7 +26,7 @@ async function nodeChecks(check) {
   check('S-110c / S-113a prismHint: Drift says where (PRISM_D+ cells, the Veil) and refract; Surge the Glitch drop and refract',
     PRISM_D === 32 && prismHint('drift') === 'Prisms ▲ grow 32+ cells out, in the Veil · or refract ◆ at the Nexus'
     && prismHint('surge') === 'Prisms ▲ grow 32+ cells out · Glitches drop them · or refract ◆', J([prismHint('drift'), prismHint('surge')]));
-  const g = new Game({ seed: (0.42 * 2 ** 31) | 0, mode: 'drift', audio: quiet, size: 256 });
+  const g = new Game({ seed: (0.42 * 2 ** 31) | 0, mode: 'drift', audio: quiet, size: 256 }); (await import('../src/work.js')).clearWorks(g); // S-118a1: halls back to generated ground
   let h = 2166136261; for (const c of g.world.cells) h = Math.imul(h ^ c, 16777619) >>> 0;
   check('S-110c PRISM_D: the pinned world\'s cells unchanged', h === WORLD_HASH, String(h));
 }

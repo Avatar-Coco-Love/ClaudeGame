@@ -40,7 +40,7 @@ import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
-import { seamToast } from './seamview.js';
+import { seamToast } from './seamview.js'; import { workToast } from './work.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
@@ -258,6 +258,7 @@ function updateHud() {
     if (ev === 'beam-mode') { toast(BEAM_MODES[g.beamMode].name, 1200, NOW); flashModeName(); }
     if (ev === 'echo-order') { toast(`Echo: ${orderLabel(g)}`, 1400, NOW); persist(); } // S-43
     if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult, g), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
+    if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } // S-118a1
     if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
     if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
     if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63

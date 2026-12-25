@@ -1,5 +1,5 @@
 // Game's world and site setup (moved out of game.js word for word, build 306): the World, Spires, Anomaly sites,
-// Deep gel, chords, Seeps, Bolides, Kiln vents / locks / lairs / tempers, knots, seams, then the Spire stamp. Order matters:
+// Deep gel, chords, Seeps, Bolides, Kiln vents / locks / lairs / tempers, knots, seams, old works, then the Spire stamp. Order matters:
 // each site is stamped after the ones before it and before the Spire stamp, so keep it as is (D-369's site check).
 import { World } from './world.js';
 import { makeAnomalies } from './anomaly.js';
@@ -11,6 +11,7 @@ import { framedEach } from './grow.js';
 import { temperTaken, temperSites, makeTempers, validTemperSkip } from './temper.js';
 import { siteChain, makeKnots, validKnotSkip } from './knot.js';
 import { makeSeams, validSeamSkip } from './seam.js';
+import { makeWorks, validWorkSkip } from './work.js';
 import { makeBolides, validBolideSkip } from './bolide.js';
 import { makeVents } from './vent.js';
 import { makeLocks } from './lock.js';
@@ -46,6 +47,7 @@ export function setupWorld(g, seed, save, size, lean = null) {
   g.temperSkip = validTemperSkip(save && save.temperSkip); makeTempers(g, g.temperSkip, temperAt); // S-94a: Kiln veins, after the lairs (wraps hitMul)
   g.knotSkip = validKnotSkip(save && save.knotSkip, max('knot')); makeKnots(g, chain.knots, g.knotSkip); g.knots.max = max('knot'); // S-99a: Veil / Deep knots, sites chosen above
   g.seamSkip = validSeamSkip(save && save.seamSkip, max('seam')); makeSeams(g, chain.seams, g.seamSkip); g.seams.max = max('seam'); // S-102a: Veil / Deep seams, after the knots
+  g.workSkip = validWorkSkip(save && save.workSkip); makeWorks(g, chain.works, g.workSkip); // S-118a1: Veil / Deep halls opened, after the seams
   g.buffs = [];       // S-35: active Anomaly buff ids (saved); they end at the next deposit that banks ≥ 1 item
   stampSpires(g.world, g.spires);
   g.spireLights = g.spires.filter(s => s.lit).map(spireLight); // S-28: the Renderer's lightSets[2]
