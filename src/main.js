@@ -394,7 +394,7 @@ function renderPanel() {
   const list = $('upgrade-list');
   list.innerHTML = '';
   if (panelTab === 'craft') {
-    list.appendChild(craftRow('beacon', 'A lamp you leave for good. Beacons up to 9 cells apart in a clear line join; joined to the Nexus, the road is 40 % faster.', BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
+    list.appendChild(craftRow('beacon', 'A lamp you leave for good. Beacons up to 9 cells apart in a clear line join; joined to the Nexus or a woken old work, the road is 40 % faster.', BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
     list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
     list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56

@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 63: old works and road power, ready to build (Design 407)
 
 Continues `07-Build-Specs-60.md` … `-62.md`; where they differ, this part wins (D-487, D-488). One PR each.
-**Build order now:** S-118a1 ✅, S-118a2 (next), S-117b, S-115b, S-116b, S-118b, S-117c, then S-113c.
+**Build order now:** S-118a1 ✅, S-118a2 ✅, S-117b (next), S-115b, S-116b, S-118b, S-117c, then S-113c.
 
 **Design 407 play-test** (v1.35.347; bots on real terrain, scratch prototypes; screenshots at 1280 × 800 and 390 × 844):
 - **Radiance is now worth its ▲:** level 1 (6 ▲) earns itself back in about 12 minutes of mining, level 3 (38 ▲ in all) in 28, level 5
@@ -34,7 +34,7 @@ Sizes, posts and tries as in part 62. Prototype on today's code, 24 seeds × bot
   toasts; an unseen post gets no preview line; a hall in a grown world stands where its 160 world had it; page hidden or death on the waking frame pays once.
   `log.cjs`: 18 rows. New Game stays inside its time check. Fails on the old code. Screenshot asleep, in the gap, awake.
 
-## S-118a2 — an awake work powers a road; its pay gated
+## S-118a2 — an awake work powers a road; its pay gated ✅ built (v1.35.351, D-491)
 - Awake machines are sources in `roadGraph` beside the ring: their lane and any road joined to them are lit and fast. Waking marks the road dirty.
 - **`tools/workrun.mjs`** from the prototype (runBot route 'hook', 12 seeds, both modes, mid build judged, start build printed): mine 4 min, bank, go to the nearest work, lay the
   Beacons, dig the rockfall. **Cost = four times the way out** (find it, home for Beacons, back, home again) × the rate mined before, + the

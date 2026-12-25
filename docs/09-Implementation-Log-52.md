@@ -31,3 +31,11 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
 - D-484…D-489 match the code (`BEACON_COST` 2, Radiance 0 banks nothing, 4 halls, pay, save 47). Screenshot viewed: an awake machine 2.5 s after waking on an hour-old page.
 - Workflow review (D-138): the specs measure pay, sites and speed well; what moves was looked at in stills only. Too little: state that depends on how long the page has
   been open, and content seen from the Tutorial. Too much: nothing new.
+
+## Session 410 — Build: S-118a2 an awake old work powers a road (v1.35.351, D-491)
+- `road.js` `build`: awake (or about to wake) machines seed `powered` beside the ring; a lit link's (x1, y1) is the end nearer its source. No save change.
+- Two Beacons past the outer post of a Deep hall: dark asleep, lit awake, × 1.40 there and in the lane, the same in Surge; a rock on the line cuts only what lies past it.
+- `tools/workrun.mjs` (30 s, both builds): 96 of 96 runs woke their work, no deaths. Mid: way out 0.11 / 0.18 min, pay ÷ cost 1.25 / 1.28. Start (info): 1.00 / 0.98.
+  The Deep's way out is shorter than the prototype's (0.24): the run starts where it last banked, and takes the nearest of the two.
+- New checks fail on v1.35.350 (stash of `road.js`). Screenshots viewed at 1280 × 800: the lit lane past its post, sparks outward. No bug found.
+- `05` at its cap: v1.35.334–337 moved to `archive/`.

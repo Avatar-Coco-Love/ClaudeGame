@@ -19,3 +19,13 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 - **The Tutorial's arena switches off every old work** (as it voids Anomalies): a lesson shows only what it teaches.
 - Rejected: easing the turn in as the halves close (at 0.5 rad/s nobody would see it); putting the hall's rock back in the Tutorial (behind the ring it
   is a cave like any other, and it costs a second world build).
+
+## D-491 — S-118a2: an awake old work is a source of the light; its pay stands
+- **The machine is the source,** beside the Nexus's ring: every chain that holds an awake one is lit and fast, its own lane too (sparks now run there,
+  superseding D-489's still lane). Asleep it powers nothing.
+- **A work about to wake counts as lit in the same road build,** so the join that wakes it says "Joined: fly faster along the light". Supersedes D-489's
+  "Lead the light to the Nexus to use it" there: since this slice that would be false.
+- **Sparks run away from the source** on every link (before, only the ring's own link was sure to), since there are two kinds of source now.
+- **Pay unchanged (20 ◆ + 6 ▲, 30 ◆ + 12 ▲).** `workrun` (mid build, 12 seeds × both modes): pay ÷ cost 1.25 Veil, 1.28 Deep, Surge ÷ Drift 0.97; 32 seeds:
+  1.22 / 1.14 / 0.95. The road it powers afterwards is a bonus the gate leaves out.
+- Rejected: a toast or Log line about power (D-483: the running sparks and the speed say it); counting the seconds at the site as cost (Deep 0.05 min, under 6 %).

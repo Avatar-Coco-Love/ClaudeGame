@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.351 — 2026-12-25
+**An old work you wake now powers roads.** Its machine is a second source of light, wherever it stands.
+- The old lane itself is a fast road, and so is every Beacon road you join to it, with no line all the way back to the Nexus.
+- Sparks run out from whatever feeds a road, the Nexus or the machine, so you can see where its light comes from.
+
 ## v1.35.350 — 2026-12-25
 **Old works wake calmly.** The machine closes, then turns slowly. If you had been playing for a while it used to spin in a blur for a moment.
 - In the Tutorial, an old work outside the arena no longer shows through its edge.
@@ -81,27 +86,3 @@ More from players' feedback:
 ## v1.35.338 — 2026-12-24
 - Nothing new on screen: a planning update. Next from players' feedback: a Log of everything you have met and done, Beacons
   that join into fast roads of light, a Nexus whose light banks the ore you break in it, and old broken roads to repair.
-
-## v1.35.337 — 2026-12-24
-Straight from players' feedback:
-- **The map is easy to find yourself on.** You are a gold arrow marked "You", pointing where you point, on the minimap too.
-  The map now fills a large screen, and **M** opens it (N mutes; keys you changed yourself stay as they are).
-- **Esc opens a pause menu:** Resume, Settings, Guide, Quit to title. The world waits.
-- **Music and button sounds on the title** and in the menus, from your first click or key.
-- **Upgrades say what they do for you** in plain words, in cells and percent. Radiance, for one: it lights and maps more
-  caves round the Nexus, so you can see the ore there.
-- **Feedback** says what GitHub is and how to send, with "Copy my message" if you have no account.
-- The background grid lines are all equally bright.
-
-## v1.35.336 — 2026-12-21
-- On a phone the core now buzzes in your hand: a light tick as cells break, a pulse when you bank cargo, a triple pulse for
-  an upgrade, a knock when you take a hit, a long swell when a Spire relights. Settings → Vibration turns it off.
-
-## v1.35.335 — 2026-12-20
-- On phones the title screen's Settings, Guide and Tutorial buttons, and the tutorial card's Title button, are now full
-  finger-size (44 px), like every other button.
-
-## v1.35.334 — 2026-12-20
-- Refract: once a Core Matrix row needs Prisms ▲ you don't have, it shows a second price, "or ◆n", that pays the missing
-  ▲ in Shards ◆ (12 ◆ each; your own ▲ go first). Your Shards always have a use, and going out for ▲ still pays far better.
-- The hint now says where ▲ grow, and that you can refract, even when an anomaly is near.

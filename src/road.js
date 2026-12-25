@@ -5,6 +5,7 @@
 // Beacons differs from the last one built, or a cell on or beside a possible link changed (the world's listeners).
 // S-118a1 (D-487): an old work's posts and machine are nodes too (work.js); `l.bc`: a Beacon stands at an end. A work's own links say and
 // join nothing, and show only once both ends are seen. When a chain joins its machine and outermost post the work wakes.
+// S-118a2 (D-491): an awake work's machine is a source beside the Nexus's ring: every chain that holds one is lit and fast.
 // S-117d (D-485): `roadPreview` is the line a Beacon laid here would make, and the cells in the way of one that is still dark.
 import { CELL, T, NEXUS_RADIUS, BEACON_GAP, BEACON_RGB } from './config.js';
 import { placeKind, placeRefusal } from './craft.js';
@@ -52,7 +53,7 @@ function build(game, R) {
     links.push({ key: b ? `${Math.min(a.i, b.i)}-${Math.max(a.i, b.i)}` : `${a.i}`, a: a.i, x0: a.x, y0: a.y, x1, y1, on: false, bc: !a.work || (!!b && !b.work), ends: b ? [a, b] : [a] });
     return true;
   };
-  R.powered = new Set(); const queue = [];
+  R.powered = new Set(); const queue = []; // in the order the light reaches them
   bs.forEach((a, i) => {
     const d = Math.hypot(a.x - n.x, a.y - n.y), q = ringPoint(n, a.x, a.y, d);
     if (d <= NEXUS_RADIUS + ROAD_LINK * CELL + EPS && d > NEXUS_RADIUS && line(a, null, q.x, q.y)) { R.powered.add(a.i); queue.push(i); }
@@ -61,12 +62,18 @@ function build(game, R) {
       if (Math.hypot(a.x - b.x, a.y - b.y) <= ROAD_LINK * CELL + EPS && line(a, b, b.x, b.y)) { adj[i].push(j); adj[j].push(i); }
     }
   });
-  while (queue.length) for (const j of adj[queue.pop()]) if (!R.powered.has(bs[j].i)) { R.powered.add(bs[j].i); queue.push(j); }
   R.chain = new Map();
   bs.forEach((b, i) => { if (R.chain.has(b.i)) return; for (const todo = [i]; todo.length;) { const k = todo.pop(); if (!R.chain.has(bs[k].i)) { R.chain.set(bs[k].i, i); todo.push(...adj[k]); } } });
-  for (const l of links) l.on = R.powered.has(l.a); // both ends of a link are in one chain
   R.links = links;
   R.wake = game.works.sites.filter(s => joined(s, R.chain));
+  // One about to wake counts at once, so the join that wakes it reads as a lit road, not as one still short of the Nexus.
+  bs.forEach((b, i) => { if (b.work && b === b.work.machine && (b.work.awake || R.wake.includes(b.work)) && !R.powered.has(b.i)) { R.powered.add(b.i); queue.push(i); } });
+  for (let k = 0; k < queue.length; k++) for (const j of adj[queue[k]]) if (!R.powered.has(bs[j].i)) { R.powered.add(bs[j].i); queue.push(j); }
+  const rank = new Map(queue.map((i, k) => [bs[i].i, k]));
+  for (const l of links) { // both ends of a link are in one chain; lit, (x1, y1) is the end nearer its source
+    l.on = R.powered.has(l.a);
+    if (l.on && l.ends[1] && rank.get(l.ends[0].i) < rank.get(l.ends[1].i)) [l.x0, l.y0, l.x1, l.y1] = [l.x1, l.y1, l.x0, l.y0];
+  }
   if (first) { R.told.on = links.some(l => l.on); R.told.dim = links.some(l => l.bc); } // a loaded world with a road needs no telling
   else if (links.some(l => l.bc && !old.has(l.key))) R.join = links.some(l => l.on && !old.has(l.key)) || (links.some(l => l.on) && !lit) ? 'on' : 'dim';
 }
@@ -129,7 +136,7 @@ export function roadJoined(game) {
   return !!j;
 }
 
-/** On a powered link: the core's centre within ROAD_W cells of it. */
+/** On a powered link (S-118a2: an awake old work's lane too): the core's centre within ROAD_W cells of it. */
 export function onRoad(game, x = game.player.x, y = game.player.y) {
   const r = ROAD_W * CELL;
   return roadGraph(game).links.some(l => {
@@ -161,8 +168,8 @@ export function drawRoads(r, ctx, left, top, vw, vh) {
   for (const l of links) {
     if (!shown(r.game, l)) continue;
     if (Math.max(l.x0, l.x1) + 8 < left || Math.min(l.x0, l.x1) - 8 > left + vw || Math.max(l.y0, l.y1) + 8 < top || Math.min(l.y0, l.y1) - 8 > top + vh) continue;
-    ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x0, l.y0); // from the Nexus end out
-    if (!l.on) { const lit = l.ends.some(q => q.work && q.work.awake); ctx.globalAlpha = lit ? 0.6 : 0.22; ctx.lineWidth = lit ? 2 : 1.5; ctx.stroke(); continue; } // an awake work's own lane is lit, without the running sparks
+    ctx.beginPath(); ctx.moveTo(l.x1, l.y1); ctx.lineTo(l.x0, l.y0); // from the source's end out
+    if (!l.on) { ctx.globalAlpha = 0.22; ctx.lineWidth = 1.5; ctx.stroke(); continue; }
     ctx.globalAlpha = 0.14; ctx.lineWidth = 9; ctx.stroke();
     ctx.globalAlpha = 0.6; ctx.lineWidth = 2; ctx.stroke();
     ctx.globalAlpha = 0.9; ctx.lineWidth = 3; ctx.setLineDash([6, 58]); ctx.lineDashOffset = run; ctx.stroke(); ctx.setLineDash([]);
