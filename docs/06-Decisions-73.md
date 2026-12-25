@@ -12,3 +12,10 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 - **Older bot gates run without works** (`runBot` `work: 'off'`, `clearWorks`), as with seams; `workrun` (S-118a2) will ask for them.
 - No legend row (D-367): the Log's row carries ⋈.
 - Rejected: hiding "Joined. Lead the light to the Nexus to use it" when that join also wakes a work: it is true, and said once a world.
+
+## D-490 — Audit 409: a motion that starts with an event runs on that event's clock
+- **The page's running time (`r.time`) is only ever multiplied by a constant.** Times anything that grows or eases, it spins faster the longer the page has been open (B-185).
+  A test of drawn motion starts with the page an hour old.
+- **The Tutorial's arena switches off every old work** (as it voids Anomalies): a lesson shows only what it teaches.
+- Rejected: easing the turn in as the halves close (at 0.5 rad/s nobody would see it); putting the hall's rock back in the Tutorial (behind the ring it
+  is a cave like any other, and it costs a second world build).

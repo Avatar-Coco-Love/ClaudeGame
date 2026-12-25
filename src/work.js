@@ -123,8 +123,10 @@ export function drawWorks(r, ctx, left, top, vw, vh) {
       ctx.globalAlpha *= 0.4; ctx.beginPath(); ctx.arc(n.x, n.y, 12, 0, Math.PI * 2); ctx.stroke();
       continue;
     }
-    const k = s.awake ? Math.min(1, (g.stats.time - s.wokeAt) / WORK_WAKE_S) : 0, still = !g.motionOn();
-    bow(ctx, n.x, n.y, CELL * 1.5, (still && s.awake ? 0 : 1 - k * k * (3 - 2 * k)) * CELL * 0.9, s.dir * Math.PI / 2 + (s.awake && !still ? k * r.time * 0.5 : 0));
+    const since = s.awake ? g.stats.time - s.wokeAt : 0, k = Math.min(1, since / WORK_WAKE_S), still = !g.motionOn();
+    // It turns from the moment its halves meet (B-185: not from the page's start, which spun it hundreds of times); loaded awake, `since` is endless
+    const turn = still ? 0 : Math.min(r.time, Math.max(0, since - WORK_WAKE_S)) * 0.5;
+    bow(ctx, n.x, n.y, CELL * 1.5, (still && s.awake ? 0 : 1 - k * k * (3 - 2 * k)) * CELL * 0.9, s.dir * Math.PI / 2 + turn);
     ctx.strokeStyle = ctx.fillStyle = s.awake ? LIT : GREY;
     ctx.globalAlpha = s.awake ? 0.22 : 0.18; ctx.fill();
     ctx.globalAlpha = s.awake ? 0.95 : 0.75; ctx.lineWidth = 2.5; ctx.stroke();

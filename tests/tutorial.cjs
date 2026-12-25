@@ -17,6 +17,12 @@ async function nodeChecks(check) {
   const { updateWeather } = await import('../src/weather.js');
   const { updateRift } = await import('../src/rift.js');
   const make = seed => { const g = new Game({ seed, mode: 'drift', audio: quiet, size: TUT_SIZE }); makeTutorial(g); return g; };
+  { // B-186: from the ring's inner edge, all the way round, nothing of an old work outside it is seen (post, machine, map mark)
+    const { workNodes } = await import('../src/work.js'), { CORE_REVEAL } = await import('../src/config.js'); let seen = 0;
+    for (let seed = 1; seed <= 64; seed++) { const g = make(seed * 7919), w = g.world;
+      for (let a = 0; a < 6.3; a += 0.05) w.reveal(g.nexus.x + Math.cos(a) * (TUT_R - 0.6) * CELL, g.nexus.y + Math.sin(a) * (TUT_R - 0.6) * CELL, CORE_REVEAL);
+      if (workNodes(g).some(n => w.explored[n.i]) || g.works.sites.some(s => s.on && s.cells.some(c => w.explored[c]))) seen++; }
+    check('B-186 no old work shows over the tutorial\'s ring, on 64 seeds', seen === 0, `${seen} seeds`); }
   const bad = [];
   for (let seed = 1; seed <= 64; seed++) {
     const g = make(seed * 7919), w = g.world, d = (x, y) => Math.hypot(x + 0.5 - w.cx, y + 0.5 - w.cy);

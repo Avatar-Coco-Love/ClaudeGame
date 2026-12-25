@@ -54,6 +54,15 @@ async function nodeChecks(check) {
     g.world.explored[s.posts[1].i] = 1; const two = roadPreview(g).map(l => l.open); g.craft.beacon = 0; const idle = roadPreview(g).length;
     check('S-118a1 a Beacon in hand in the gap: a bright line to each seen post, none to an unseen one; none in hand, no line', none === 0 && one === 1 && J(two) === '[true,true]' && idle === 0, J({ none, one, two, idle })); }
 
+  // The machine as drawn: after an hour on the page, waking it closes and then turns slowly, never a jump (B-185).
+  { const { drawWorks } = await import('../src/work.js'), angle = (g, s, time) => { let a = null; const c = new Proxy({}, { get: (_, k) => (k === 'lineTo' ? (x, y) => { if (Math.hypot(x - s.machine.x, y - s.machine.y) < CELL * 4) (a = a || []).push([x, y]); } : () => {}), set: () => true });
+      drawWorks({ game: g, time }, c, 0, 0, 1e6, 1e6); const [p, q] = a.slice(0, 2); return Math.atan2((p[1] + q[1]) / 2 - s.machine.y, (p[0] + q[0]) / 2 - s.machine.x); };
+    const g = mk(), s = g.works.sites[0]; for (const o of g.works.sites) if (o !== s) o.on = false; roadGraph(g); g.world.explored[s.machine.i] = 1; const DT = 1 / 60; let time = 3600, most = 0, was, turned = 0;
+    place(g, s.lay[0].i); was = angle(g, s, time);
+    for (let k = 0; k < 180; k++) { g.update(DT, go()); time += DT; const a = angle(g, s, time), d = Math.abs(Math.atan2(Math.sin(a - was), Math.cos(a - was))); most = Math.max(most, d); turned += d; was = a; }
+    const l = mk({ save: upgradeSave(JSON.parse(J(g.toSave()))) }), still = angle(l, l.works.sites[0], 5);
+    check('B-185 a machine woken after an hour turns ≤ 0.02 rad a frame, about 1 rad in its first 3 s; loaded awake it is drawn too', s.awake && most <= 0.02 && turned > 0.7 && turned < 1.4 && Number.isFinite(still), J({ most, turned, still })); }
+
   // Paid once whatever the waking frame meets: a save taken before the pay; death on it; the page hidden after it.
   { const g = mk(), s = g.works.sites[1]; roadGraph(g); const makeB = i => ({ i, x: (i % W(g) + 0.5) * CELL, y: (Math.floor(i / W(g)) + 0.5) * CELL, r: 140 });
     g.beacons.push(makeB(s.lay[0].i)); roadGraph(g); const before = JSON.parse(J(g.toSave())); // joined, not yet woken
