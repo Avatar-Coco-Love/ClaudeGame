@@ -14,6 +14,7 @@ import { CELL, T, NEXUS_RADIUS, MATERIAL, ORE_WORTH, ORE_KIND, RESOURCE, GEODE_C
   GEODE_RATE, GEODE_HOLD, GEODE_TOAST_S, PLACE_BURST } from './config.js';
 const GEODE_DIAL_R = 15; // S-114b: the progress dial's radius, px
 import { seededStream } from './world.js';
+import { geodeRate } from './power.js';
 
 const NBR = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 const PULSE_S = 0.6;
@@ -110,7 +111,7 @@ function nextCell(w, s) {
 /** S-114b (D-476): what a placed Geode is doing: 'grow' (k 0…1 to the next cell, `left` s, the cell), 'full' or 'stuck'. */
 export function geodeWork(game, s) {
   const cell = nextCell(game.world, s), P = growS(s.kind);
-  return cell >= 0 ? { state: 'grow', k: Math.min(1, s.t / P), left: Math.max(0, P - s.t), cell } : { state: s.grown.length ? 'full' : 'stuck', k: s.grown.length ? 1 : 0, left: 0, cell };
+  return cell >= 0 ? { state: 'grow', k: Math.min(1, s.t / P), left: Math.max(0, P - s.t) / geodeRate(game, s), cell } : { state: s.grown.length ? 'full' : 'stuck', k: s.grown.length ? 1 : 0, left: 0, cell };
 }
 
 /** Once a frame, after every beam (core, Echo) and before the pickups move: grow, and lift yield out of re-crusted rock. */
@@ -130,7 +131,7 @@ export function updateGeodes(game, dt) {
     s.grown = s.grown.filter(c => w.cells[c] === s.kind); // a lair restamp or other retype took it back
     const c = nextCell(w, s);
     if (c < 0) { s.t = 0; continue; }
-    s.t += dt;
+    s.t += dt * geodeRate(game, s); // S-117b: the clock runs faster, so losing power keeps what has grown
     const P = growS(s.kind);
     if (s.t < P) continue;
     s.t -= P;

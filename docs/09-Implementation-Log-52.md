@@ -39,3 +39,12 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
   The Deep's way out is shorter than the prototype's (0.24): the run starts where it last banked, and takes the nearest of the two.
 - New checks fail on v1.35.350 (stash of `road.js`). Screenshots viewed at 1280 × 800: the lit lane past its post, sparks outward. No bug found.
 - `05` at its cap: v1.35.334–337 moved to `archive/`.
+
+## Session 411 — Build: S-117b a road carries power (v1.35.352, D-492)
+- New `src/power.js`; Geode, Relay, Ward and Heat Sink ask it, `road.js` keeps its lit nodes in `R.lit`. No save change.
+- `geoderun --powered` (32 seeds × 20 min × 2 modes, off and on, 200 s alone): as Design 407 measured (bank × 1.08 / × 1.05, share 23.9 / 19.1 %); the unpowered lines passed as before.
+- Observed: a powered 40 s Geode grew its first cell in 24.0 s on the rest of its clock; a rock on the road and it ran at 1 × the same frame, nothing lost. In 10 s a Ward
+  fired 20 bolts lit, 13 dark. Ties and the wider Relay cost under 0.01 ms a frame.
+- Every check in `power.cjs` compares lit with dark, so none can pass on v1.35.351 (it has no power). Screenshot viewed at 1280 × 720: four ties, thinner than the road and with a bead
+  at the thing's end, read apart from it. No bug found.
+- For Design 412 to look at: the Relay's wider dashed ring crosses other rings when things stand close; ties on a phone screen.

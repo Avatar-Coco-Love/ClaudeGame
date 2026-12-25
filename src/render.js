@@ -5,7 +5,7 @@ import { drawPulseMarks } from './beam.js';
 import { CELL, CHUNK, T, RESOURCE, ORE_KIND, NEXUS_RADIUS, LIGHT_RADIUS, GLITCH_FADE_S, GLITCH_R, GLITCH_COLORS, SCAN_RADIUS, SCAN_SPEED, SCAN_RING_GLOW, PULSE_RANGE, BEACON_GLOW, WAKE_FRAME_PX, ANOMALY_KINDS, PICKUP_FRAMES } from './config.js';
 import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
-import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js';
+import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js';
 import { drawSinks } from './heatsink.js';
 import { drawWards } from './ward.js';
 import { drawDecoys } from './decoy.js';
@@ -210,7 +210,7 @@ export class Renderer {
     drawBosses(this, ctx, left, top, vw, vh); // S-60a: the boss core, its lit plate and flare
     drawSpireBreath(this, ctx, left, top, vw, vh); // S-27: the core hexagon breathes (was painted into the chunk)
     this.drawNexus(ctx, left, top, vw, vh);
-    drawWorks(this, ctx, left, top, vw, vh); drawRoads(this, ctx, left, top, vw, vh); drawBeacons(this, ctx, left, top, vw, vh); // S-118a1, S-117a, S-16
+    drawWorks(this, ctx, left, top, vw, vh); drawRoads(this, ctx, left, top, vw, vh); drawTies(this, ctx, left, top, vw, vh); drawBeacons(this, ctx, left, top, vw, vh); // S-118a1, S-117a / b, S-16
     drawRelays(this, ctx, left, top, vw, vh); // S-22
     drawSinks(this, ctx, left, top, vw, vh); // S-51
     drawWards(this, ctx, left, top, vw, vh); // S-56

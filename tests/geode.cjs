@@ -155,7 +155,7 @@ async function nodeChecks(check) {
 
   // S-88c (D-285): the Geode gate, on a spare core (gates.cjs). 32 seeds × 20 min a mode, the mid build, hunters on.
   {
-    const out = await require('./gates.cjs').run('geoderun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
+    const out = await require('./gates.cjs').run('geoderun.mjs', ['--powered']), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
     const band = line('mid band:'), rows = ['mid drift:', 'mid surge:'].map(line);
     check('S-88c Geode gate: Drift / Surge Geode worth/min in 0.8–1.25 (90 % interval meets it), share ≤ 20 % of banked worth, median pay back ≤ 15 min each mode (geoderun.mjs, 32 seeds × 20 min)',
       /gate: geode PASS \(S-88c, 32 seeds × 20 min/.test(out) && /\(0\.8–1\.25\) ok; .* ok; .* ok$/.test(band) && rows.every(r => /Geode worth\/min [\d.]+ .*share [\d.]+ %, pay back median [\d.]+ min .*Geodes placed 96 \(Deep 32\)/.test(r)),

@@ -10,10 +10,14 @@
 // set it; a Geode that never gets there counts as never), deaths on Geode detours, slots lost (ROCK neighbours broken).
 // Gate (smoke, 32 seeds × 20 min): Drift / Surge Geode worth / min in 0.8–1.25 with its 90 % interval meeting the band
 // (huntstat.bandInterval over seeds), Geode share ≤ 20 % of banked worth and median pay back ≤ 15 min in both modes.
-// Usage: node tools/geoderun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--v]
+// S-117b (D-488, D-492) `--powered`: the same seeds twice, off as above (its lines and gate unchanged), then with a lit road node beside each
+// Geode from minute 0. Second gate: the whole bank ≤ 1.15 × the unpowered one, Geode share ≤ 25 %, band and pay back as above.
+// Usage: node tools/geoderun.mjs [--powered] [--seeds=32] [--minutes=20] [--build=mid] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, ORE_WORTH, GEODE_COST, GEODE_RATE } from '../src/config.js';
 import { makeGeode, geodeRefusal, rockNbrs, growS } from '../src/geode.js';
+import { GEODE_POWER } from '../src/config-2.js';
+import { roadGraph } from '../src/road.js';
 import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
@@ -23,6 +27,12 @@ const ORE = new Set([T.CRYSTAL, T.PRISM, T.LUMEN]);
 const COST = Object.entries(GEODE_COST).reduce((a, [k, v]) => a + v * ORE_WORTH[k], 0); // 40 worth
 const worth = kind => growS(kind) * GEODE_RATE / 60; // a grown cell's mean worth (Crystal 2, Prism 4.5)
 const bankWorth = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0);
+
+/** A lit road node beside each Geode for the whole run. The bot lays no Beacon and this road watches no cell, so it is never rebuilt. */
+function powerGeodes(g) {
+  const R = roadGraph(g);
+  R.lit = g.geodes.map(s => ({ i: s.i, x: s.x + CELL, y: s.y })); R.watch = new Set();
+}
 
 /** The first PLACED alcoves (nearest the Nexus first), dug one cell into ROCK off open floor as a player carves one: a ROCK
  *  cell in the Veil / Deep, ≥ AWAY cells out, with one open side, opened as if mined and kept if the Geode there has
@@ -51,11 +61,11 @@ const standCell = (w, i, c) => { const dx = c % w.w - i % w.w, dy = Math.floor(c
   return !dx || !dy ? i : w.cells[i + dx] === T.EMPTY ? i + dx : i + dy * w.w; };
 
 /** One run: Geode worth mined, banked worth, pay back per Geode (min, Infinity = never), detour deaths, slots lost. */
-export function geodeRun(seed, mode, build = BUILD, minutes = MINUTES) {
+export function geodeRun(seed, mode, build = BUILD, minutes = MINUTES, powered = false) {
   let game = null, cur = null, b0 = 0, inDetour = false, payT = [], seen = [];
   const st = { detourDeaths: 0, detours: 0, lost: 0 }, bad = new Set(), skipUntil = new Map(), near = new Set();
   const setup = g => {
-    game = g; placeGeodes(g); b0 = bankWorth(g.bank);
+    game = g; placeGeodes(g); if (powered) powerGeodes(g); b0 = bankWorth(g.bank);
     for (const s of g.geodes) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) near.add(s.i + dy * g.world.w + dx);
     g.keepCells = new Set([...near].filter(c => !g.geodes.some(s => s.i === c))); // paths go round a Geode's slots, never through
     payT = g.geodes.map(() => Infinity); seen = g.geodes.map(() => 0);
@@ -108,24 +118,33 @@ const med = v => { const s = [...v].sort((a, b) => a - b); return s.length ? s[M
 const mins = v => (Number.isFinite(v) ? v.toFixed(1) : 'never');
 if (process.argv[1].endsWith("geoderun.mjs")) main();
 function main() {
-const rows = { drift: [], surge: [] };
-for (let k = 1; k <= SEEDS; k++) for (const m of ['drift', 'surge']) { const r = geodeRun(k * 7919, m); rows[m].push(r); if (V) console.log(JSON.stringify(r)); }
+const off = report(false);
+if (!process.argv.includes('--powered')) return;
+const on = report(true), gain = m => sum(on[m], r => r.banked) / Math.max(1e-9, sum(off[m], r => r.banked)), ok = ['drift', 'surge'].every(m => gain(m) <= 1.15);
+console.log(`powered bank: × ${gain('drift').toFixed(3)} drift, × ${gain('surge').toFixed(3)} surge of the unpowered one (≤ 1.15) ${ok ? 'ok' : 'FAIL'}`);
+console.log(`gate: powered geode ${SEEDS < 8 ? `no verdict (${SEEDS} seeds < 8)` : ok && on.pass ? 'PASS' : 'FAIL'} (S-117b, ${SEEDS} seeds × ${MINUTES} min, GEODE_POWER ${GEODE_POWER})`);
+}
+/** Every seed in both modes, powered or not: its lines printed; the rows, and whether the band, the share and the pay back hold. */
+function report(powered) {
+const rows = { drift: [], surge: [] }, tag = powered ? `powered ${BUILD}` : BUILD, cap = powered ? 0.25 : 0.2;
+for (let k = 1; k <= SEEDS; k++) for (const m of ['drift', 'surge']) { const r = geodeRun(k * 7919, m, BUILD, MINUTES, powered); rows[m].push(r); if (V) console.log(JSON.stringify(r)); }
 const rate = m => sum(rows[m], r => r.geode) / sum(rows[m], r => r.minutes), share = m => sum(rows[m], r => r.geode) / Math.max(1e-9, sum(rows[m], r => r.banked));
 const pay = m => rows[m].flatMap(r => r.pay);
 for (const m of ['drift', 'surge']) {
   const R = rows[m], P = pay(m), never = P.filter(v => !Number.isFinite(v)).length;
-  console.log(`${BUILD} ${m}: Geode worth/min ${rate(m).toFixed(2)} (grown ${(sum(R, r => r.grownW) / sum(R, r => r.minutes)).toFixed(2)}), banked worth/min ${(sum(R, r => r.banked) / sum(R, r => r.minutes)).toFixed(2)}, ` +
+  console.log(`${tag} ${m}: Geode worth/min ${rate(m).toFixed(2)} (grown ${(sum(R, r => r.grownW) / sum(R, r => r.minutes)).toFixed(2)}), banked worth/min ${(sum(R, r => r.banked) / sum(R, r => r.minutes)).toFixed(2)}, ` +
     `share ${(100 * share(m)).toFixed(1)} %, pay back median ${mins(med(P))} min (never ${never} of ${P.length}), Geodes placed ${sum(R, r => r.placed)} (Deep ${sum(R, r => (r.rings.match(/2/g) || []).length)}), ` +
     `detours ${sum(R, r => r.detours)}, deaths ${sum(R, r => r.deaths)} (on detours ${sum(R, r => r.detourDeaths)}), slots lost ${sum(R, r => r.lost)}, stuck ${sum(R, r => r.stuck)}`);
 }
 const q = rate('drift') / Math.max(1e-9, rate('surge')), band = q >= 0.8 && q <= 1.25;
 // bandInterval pools (off / on − 1) a mode over resampled seeds; with on = 1 a seed, that is Σ worth / n, so its ratio is Drift / Surge.
 const bi = bandInterval(rows.drift.map((r, i) => ({ drift: { on: 1, off: 1 + r.geode }, surge: { on: 1, off: 1 + rows.surge[i].geode } })));
-const shareOk = ['drift', 'surge'].every(m => share(m) <= 0.2), payOk = ['drift', 'surge'].every(m => med(pay(m)) <= 15);
+const shareOk = ['drift', 'surge'].every(m => share(m) <= cap), payOk = ['drift', 'surge'].every(m => med(pay(m)) <= 15);
 const iv = Number.isFinite(bi.lo) ? `${bi.lo.toFixed(2)}–${Number.isFinite(bi.hi) ? bi.hi.toFixed(2) : '∞'}, ${(100 * bi.inBand).toFixed(1)} % of ${BAND_DRAWS} draws in band, ${bi.overlaps ? 'meets' : 'misses'} it` : 'n/a';
-console.log(`${BUILD} band: Drift / Surge Geode worth/min ${q.toFixed(3)} [90 % interval ${iv}] (0.8–1.25) ${band && bi.overlaps ? 'ok' : 'FAIL'}; ` +
-  `share ≤ 20 % (drift ${(100 * share('drift')).toFixed(1)} %, surge ${(100 * share('surge')).toFixed(1)} %) ${shareOk ? 'ok' : 'FAIL'}; ` +
+console.log(`${tag} band: Drift / Surge Geode worth/min ${q.toFixed(3)} [90 % interval ${iv}] (0.8–1.25) ${band && bi.overlaps ? 'ok' : 'FAIL'}; ` +
+  `share ≤ ${100 * cap} % (drift ${(100 * share('drift')).toFixed(1)} %, surge ${(100 * share('surge')).toFixed(1)} %) ${shareOk ? 'ok' : 'FAIL'}; ` +
   `pay back ≤ 15 min (drift ${mins(med(pay('drift')))}, surge ${mins(med(pay('surge')))}) ${payOk ? 'ok' : 'FAIL'}`);
 const pass = band && bi.overlaps && shareOk && payOk;
-console.log(`gate: geode ${SEEDS < 8 ? `no verdict (${SEEDS} seeds < 8)` : pass ? 'PASS' : 'FAIL'} (S-88c, ${SEEDS} seeds × ${MINUTES} min, GEODE_RATE ${GEODE_RATE})`);
+if (!powered) console.log(`gate: geode ${SEEDS < 8 ? `no verdict (${SEEDS} seeds < 8)` : pass ? 'PASS' : 'FAIL'} (S-88c, ${SEEDS} seeds × ${MINUTES} min, GEODE_RATE ${GEODE_RATE})`);
+return { ...rows, pass };
 }

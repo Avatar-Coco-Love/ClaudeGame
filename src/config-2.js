@@ -155,6 +155,9 @@ export const BEAM_NOTE_IN_S = 0.12, BEAM_NOTE_S = 5, BEAM_NOTE_READ_S = 1.5;
 // S-117a light roads (D-479, road.js): Beacons join up to ROAD_LINK cells apart (centre to centre; to the Nexus: from its ring); on
 // a road that reaches the Nexus, within ROAD_W cells of the line, the core flies ROAD_SPEED × faster, eased over ROAD_EASE_S.
 export const ROAD_LINK = 9, ROAD_SPEED = 1.4, ROAD_W = 1, ROAD_EASE_S = 0.3;
+// S-117b road power (D-492, power.js): within POWER_R cells of a lit road node a Geode's clock runs GEODE_POWER × as fast, a Relay banks from
+// RELAY_POWER_R cells, a Ward bolts every WARD_POWER_S, a Heat Sink cools SINK_POWER_R cells.
+export const POWER_R = 4, GEODE_POWER = 1.5, RELAY_POWER_R = 4, WARD_POWER_S = 0.5, SINK_POWER_R = 7;
 export const BEACON_PICK_R = 1; // B / ✦ within this many cells of a Beacon picks it up (under BEACON_GAP / 2, so never two)
 
 // S-115a the Log (log.js): how often the live world is looked at for a kind newly met or done.

@@ -5,6 +5,9 @@
 import { CELL, T, KILN_RING, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, HEATSINK_GAP, HEATSINK_R, HEATSINK_MUL, HEATSINK_PICK_R,
   HEATSINK_RGB, PLACE_BURST } from './config.js';
 
+
+import { sinkReach } from './power.js';
+
 export const SINK_COLOR = `rgb(${HEATSINK_RGB})`;
 
 /** Only a world with a Kiln ring has Heat Sinks (a 160 world never shows the row). */
@@ -44,10 +47,10 @@ export function sinkAt(game) {
   return null;
 }
 
-/** The core's heat-gain factor this frame: HEATSINK_MUL within HEATSINK_R cells of any placed Sink, else 1. */
+/** The core's heat-gain factor this frame: HEATSINK_MUL within reach (HEATSINK_R cells, on a lit road more: power.js) of any placed Sink, else 1. */
 export function sinkMul(game) {
-  const p = game.player, r = HEATSINK_R * CELL;
-  for (const s of game.sinks) if (Math.hypot(p.x - s.x, p.y - s.y) <= r) return HEATSINK_MUL;
+  const p = game.player;
+  for (const s of game.sinks) if (Math.hypot(p.x - s.x, p.y - s.y) <= sinkReach(game, s)) return HEATSINK_MUL;
   return 1;
 }
 
@@ -82,15 +85,16 @@ function pentagon(ctx, x, y, r) {
   ctx.closePath();
 }
 
-/** World pass: an upright pentagon outline with a slow inner pulse; a faint HEATSINK_R floor ring while the core is inside. */
+/** World pass: an upright pentagon outline with a slow inner pulse; a faint floor ring at its reach while the core is inside. */
 export function drawSinks(r, ctx, left, top, vw, vh) {
   const ss = r.game.sinks;
   if (!ss.length) return;
-  const g = r.game, p = g.player, R = HEATSINK_R * CELL, pulse = g.motionOn() ? 0.5 + 0.5 * Math.sin(r.time * 1.6) : 0.5;
+  const g = r.game, p = g.player, pulse = g.motionOn() ? 0.5 + 0.5 * Math.sin(r.time * 1.6) : 0.5;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = SINK_COLOR; ctx.fillStyle = SINK_COLOR;
   for (const s of ss) {
+    const R = sinkReach(g, s);
     if (s.x + R < left || s.x - R > left + vw || s.y + R < top || s.y - R > top + vh) continue;
     if (Math.hypot(p.x - s.x, p.y - s.y) <= R) {
       ctx.globalAlpha = 0.16; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);

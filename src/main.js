@@ -395,10 +395,10 @@ function renderPanel() {
   list.innerHTML = '';
   if (panelTab === 'craft') {
     list.appendChild(craftRow('beacon', 'A lamp you leave for good. Beacons up to 9 cells apart in a clear line join; joined to the Nexus or a woken old work, the road is 40 % faster.', BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
-    list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
-    if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
-    list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
-    list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
+    list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus. Beside a lit road it banks from twice as far.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
+    if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower. Beside a lit road: 7 cells.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
+    list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see. Beside a lit road it bolts faster.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
+    list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it. Beside a lit road it grows 50 % faster.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
   } else if (panelTab === 'research') {
     for (const r of RESEARCH) {
       list.appendChild(researchRow(r));
