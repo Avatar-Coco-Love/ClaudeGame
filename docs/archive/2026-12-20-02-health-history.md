@@ -13,3 +13,5 @@ Design 397: the players' big four specced (D-475, `07-…-60/61`); Build 398: S-
 ## Moved from `02` in Build 416 (word for word)
 Design 402: Log rules two lines, roads measured, specs checked (D-480…482, `07-…-62`); Build 403: owner's feedback, no words where you mine (D-483, B-182); Audit 404: toasts to the bottom edge (D-484), B-183, B-184; Build 405: S-117d a road shows what it needs (D-485); Build 406: S-116a home ore (D-486);
 Design 407: Radiance and home Geodes measured, S-118a / S-117b ready (D-487, D-488, `07-…-63`); Build 408: S-118a1 old works (D-489).
+
+_Moved in session 421:_ Audit 409: B-185, B-186 (D-490); Build 410: S-118a2 an awake old work powers roads, gate `workrun` (D-491); Build 411: S-117b a lit road powers Geode, Relay, Ward, Heat Sink, gate `geoderun --powered` (D-492);

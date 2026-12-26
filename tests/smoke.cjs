@@ -113,7 +113,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
     ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
     ['tutorial', 'S-104a'], ['grow', 'S-93a'], ['burrower', 'S-53'], ['mote', 'S-54'], ['tracer', 'S-72'], ['decoy', 'S-77a'], ['pincer', 'S-73a'],
-    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['ask', 'S-116b'], ['setrock', 'S-117c'], ['wander', 'S-118b'],
+    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['ask', 'S-116b'], ['setrock', 'S-117c'], ['haul', 'S-119a'], ['wander', 'S-118b'],
   ]) await require(`./${f}.cjs`).nodeChecks(check).catch(e => check(`${id} ${f} checks ran`, false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
@@ -453,6 +453,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('beamnote', browser => require('./beamnote.cjs').browserChecks(browser, url, check, errors).catch(e => check('D-483 beamnote browser checks ran', false, e.message)));
     job('spirehint', browser => require('./spirehint.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-111a spirehint browser checks ran', false, e.message)));
     job('spireband', browser => require('./spireband.cjs').browserChecks(browser, url, check, errors, process.env.SPIREBAND_SHOT).catch(e => check('S-112b spireband browser checks ran', false, e.message)));
+    job('haul', browser => require('./haul.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-119a haul browser checks ran', false, e.message)));
     job('hintwrap', browser => require('./hintwrap.cjs').browserChecks(browser, url, check, errors).catch(e => check('B-176 hintwrap browser checks ran', false, e.message)));
     job('worldlink', browser => require('./worldlink.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110a worldlink browser checks ran', false, e.message)));
     job('densemark', browser => require('./densemark.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-106b1 densemark browser checks ran', false, e.message)));
