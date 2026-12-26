@@ -43,7 +43,7 @@ banks when full and buys every affordable Core Matrix row at the Nexus; 15 game-
   ≤ 3 short buzzes and never two within 90 ms; a deposit, an upgrade, a hit each log their pattern; Vibration off logs
   nothing; a desktop mouse context logs nothing; the setting survives a reload.
 
-## S-113c — the reward gate (closes M42 → v1.36; no save change)
+## S-113c — the reward gate (closes M42 → the next minor, D-499; no save change)
 - `tools/pacerun.mjs` becomes a smoke gate (cached like the others, D-455): seeds 1–8 × Drift / Surge, the greedy miner
   plus the hint-following leg; PASS when every seed's longest upgrade gap in the first 15 game-minutes ≤ `PACE_GAP_MAX_S`
   (180 s, `config-2.js`) and the first ◆-only rows still take ≥ 45 s (the opening must not become instant).

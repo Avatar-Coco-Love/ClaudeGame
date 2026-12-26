@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.36.356 — 2026-12-26
+**The Nexus asks.** Open the Nexus tab and it asks for something you have found and not finished: a Knot to free, a Chord, a Seep, a Vault, an old work …
+- It says how far and which way, and a white ring marks the spot on your maps. Kinds you have never done come first. Tap "Another" for a different one.
+- Do it and the Nexus pays 2 ▲ more, or 4 ▲ beyond the Veil, straight into your bank. There is no timer, and nothing is lost if it goes wrong.
+
 ## v1.35.355 — 2026-12-26
 **Small fixes.**
 - The first word about a Bolide points at the Bolide. If you had already towed it away, it used to point at the empty pocket.

@@ -20,7 +20,7 @@ import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
-import { shatter } from './shatter.js'; import { yieldOne } from './home.js';
+import { shatter } from './shatter.js'; import { yieldOne } from './home.js'; import { updateAsk, loadAsk, saveAsk } from './ask.js';
 import { updateVents } from './vent.js';
 import { updateLocks } from './lock.js';
 import { stampBosses, updateBosses, healBosses } from './boss.js'; import { makeTriad, updateTriad } from './triad.js'; import { makeAnti, updateAnti } from './anti.js';
@@ -104,6 +104,7 @@ export class Game {
     this.bolts = []; // S-32: Spitter bolts in flight (spitter.js); never saved
     this.particles = [];
     this.floaters = [];
+    this.ask = null;         // S-116b (ask.js)
     this.events = [];        // UI-facing notifications
     this.shake = 0;
     this.settings = settings; // live Settings object (S-3); null = all effects on (tools, demo)
@@ -125,7 +126,7 @@ export class Game {
     this.weather = makeWeather(seed); // S-33: schedule from seed + stats.time (weather.js); only `cancel` is saved (B-081)
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
-    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); loadKnots(this, save.knots); loadSeams(this, save.seams); loadWorks(this, save.works); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
+    if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); loadKnots(this, save.knots); loadSeams(this, save.seams); loadWorks(this, save.works); loadAsk(this, save.ask); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
     stampBosses(this, save && save.bosses, !!save); this.triad = makeTriad(this); this.anti = makeAnti(this); // S-107a: the Antipode rests too; S-60a: every plate restored; a lair new to an old save refunds what is in it; S-103a: the Triad rests (fight state never saved)
     this.player.integrity = this.stat('hull');
     if (save && save.integrity != null) this.player.integrity = Math.min(save.integrity, this.stat('hull'));
@@ -304,6 +305,7 @@ export class Game {
     const newly = this.world.reveal(p.x, p.y, CORE_REVEAL);
     if (this.revealQueue.length) { newly.push(...this.revealQueue); this.revealQueue = []; }
     if (newly.length && markSpiresSeen(this, newly)) this.spireFound(); // S-27: first sight of a Spire (either mode)
+    updateAsk(this); // S-116b: last, once every site has moved on
     if (this.featDue) { this.featDue = false; checkFeats(this); } // S-66b: once per notify (bots never clear `events`)
     return newly;
   }
@@ -518,7 +520,7 @@ export class Game {
       v: SAVE_FORMAT, seed: this.world.seed, size: this.world.w, frame: this.world.frame, mode: this.mode, // S-93a frame: 0, or 160 when grown
       bank: { ...this.bank }, cargo: { ...this.cargo }, upgrades: { ...this.upgrades }, nexus: { ...this.nexusLevels }, research: { ...this.research }, beamMode: this.beamMode, craft: { ...this.craft }, beacons: this.beacons.map(b => b.i), relays: this.relays.map(b => b.i), sinks: this.sinks.map(b => b.i), wards: this.wards.map(b => b.i), decoys: this.decoys.map(b => b.i), geodes: saveGeodes(this), geodeLoose: [...this.geodeLoose], stats: { ...this.stats },
       player: { x: Math.round(this.player.x), y: Math.round(this.player.y) }, integrity: Math.round(this.player.integrity),
-      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), seamSkip: [...this.seamSkip], seams: saveSeams(this), workSkip: [...this.workSkip], works: saveWorks(this), lean: this.lean, // S-100a lean; S-87b: [count, timer] a pocket; S-89a: a byte a chord site
+      broken: packBits(this.world.broken), explored: packBits(this.world.explored), vaultSkip: [...this.vaultSkip], gelSkip: [...this.gelSkip], gel: saveBeads(this), chordSkip: [...this.chordSkip], chords: saveChords(this), seepSkip: [...this.seepSkip], seeps: saveSeeps(this), bolideSkip: [...this.bolideSkip], bolides: saveBolides(this), temperSkip: [...this.temperSkip], tempers: saveTempers(this), knotSkip: [...this.knotSkip], knots: saveKnots(this), seamSkip: [...this.seamSkip], seams: saveSeams(this), workSkip: [...this.workSkip], works: saveWorks(this), ask: saveAsk(this), lean: this.lean, // S-100a lean; S-87b: [count, timer] a pocket; S-89a: a byte a chord site
       spires: this.spires.map(q => ({ ...q, ...(q.keep ? { keep: [...q.keep] } : {}) })), // S-19: the whole M5 record (D-063)
       ended: this.ended, endedAt: this.endedAt, feintSeen: this.feintSeen, triad: this.triadDown ? 1 : 0, anti: this.antiDown ? 1 : 0, // S-107a; S-24, S-78c, S-103a
       cycle: this.cycle, records: this.records, // S-29

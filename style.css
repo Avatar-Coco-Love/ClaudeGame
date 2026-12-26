@@ -134,6 +134,8 @@ body:not(.touch) #place-more:empty { display: none; }
 .feat small { display: block; font-size: calc(11px * var(--ts)); opacity: .8; }
 .feat.done { color: var(--ink); }
 .feat.done .mark { color: var(--gold); }
+.ask { display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; border-bottom: 1px solid rgba(90,120,255,.15); font-size: calc(13px * var(--ts)); line-height: 1.35; } /* S-116b */
+.ask-line { flex: 1; min-width: 0; } .ask button { min-height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; font-size: calc(13px * var(--ts)); }
 .research-hint { padding: 12px 0 4px; border-top: 1px solid rgba(90,120,255,.15); font-size: calc(13px * var(--ts)); color: var(--gold); text-align: center; }
 .touch kbd { display: none; }
 kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; margin-left: 6px; opacity: .7; }
@@ -324,7 +326,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
   .buttons button, #matrix-close, #settings-close, #guide-close, #history-close, #feedback-close, #log-close { width: 44px; height: 44px; }
   .fb-details label { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; } /* S-106a: the whole row is the tap target */
   .mode-toggle button, .tabs button, .buy, .set-row [role=switch], .set-row .set-cycle, .set-row input[type=range], #history-open, #history-more,
-  #feedback-open, .feats-head button, .about-link, #data-delete, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button, .big.secondary { min-height: 44px; } /* audit 394 (B-179): .big.secondary was 39 px */
+  #feedback-open, .feats-head button, .ask button, .about-link, #data-delete, .fb-chips button, #fb-show, #fb-send, #fb-copy, #fb-email, .guide-fb button, .big.secondary { min-height: 44px; } /* audit 394 (B-179): .big.secondary was 39 px */
 }
 /* Audit 79 (B-070, B-071): Large text up to 420 px wide: the four tabs go 2 × 2 instead of spilling (the hint: the 480 px block). */
 @media (max-width: 420px) {

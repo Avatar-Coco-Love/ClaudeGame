@@ -18,7 +18,7 @@ import { framed } from './grow.js';
 import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
 
-export const SAVE_FORMAT = 47;
+export const SAVE_FORMAT = 48;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -68,6 +68,7 @@ export const STEPS = [
   s => ({ ...s, anti: 0 }), // 44 -> 45: S-107a the Antipode: not yet undone in any save
   s => s, // 45 -> 46: S-108a the Ledger's `records.cycles[n].seed` (absent = no World code): every finish so far keeps its record
   s => ({ ...s, workSkip: seenWorkSites(s), works: [] }), // 46 -> 47: S-118a1 old works never open where this save has looked (D-023); the rest asleep
+  s => ({ ...s, ask: null }), // 47 -> 48: S-116b the Nexus's ask: none yet
 ];
 
 // S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and
