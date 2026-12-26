@@ -95,7 +95,7 @@ async function nodeChecks(check) {
     L.g.hunters.push(tr); return tr;
   };
   { // Drift: a touch takes TRACER_TAKE worth (most valuable first; S-74b, D-201), no damage; it flees faster; killed, it drops what it took
-    const L = lab('drift'), g = L.g; g.cargo.shard = 40; g.cargo.tide = 1;
+    const L = lab('drift'), g = L.g; g.upgrades.cargo = 4; g.cargo.shard = 40; g.cargo.tide = 1; // a hold of 80: the full bite
     const want = ['tide', ...Array(Math.max(0, TRACER_TAKE - ORE_WORTH.tide)).fill('shard')].join();
     const tr = near(L), hp = g.player.integrity;
     let ev = false;
@@ -109,6 +109,14 @@ async function nodeChecks(check) {
       ev && took.tide === 0 && took.carry.join() === want && took.shard === 40 - took.carry.length + 1 && took.hp && took.flee && fast && away > 20 &&
       kept >= 1 && drop.join() === w.slice(kept).join() && !drop.includes('tide') && !g.hunters.length,
       JSON.stringify({ ev, took: { ...took, carry: took.carry.length }, fast, away, drop: drop.length }));
+  }
+  { // S-113c (B-189, D-502): one touch takes ≤ TRACER_TAKE_HOLD of the hold's size: a new hold full of ◆ keeps 11 of 20; a big one loses TRACER_TAKE, half full or not; Surge takes no cargo
+    const bite = (mode, level, load) => { const L = lab(mode), g = L.g; g.upgrades.cargo = level; g.cargo.shard = load; g.player.invuln = 0; const tr = near(L), hp = g.player.integrity;
+      for (let i = 0; i < 3; i++) { pin(L); g.update(1 / 60, still); } return [g.stat('cargo'), load - g.cargo.shard, tr.carry.length, g.player.integrity < hp].join(); };
+    const got = { new: bite('drift', 0, 20), half: bite('drift', 0, 10), mid: bite('drift', 4, 80), big: bite('drift', 8, 140), light: bite('drift', 8, 40), surge: bite('surge', 0, 20) };
+    check(`S-113c tracer (B-189): in Drift a new hold full of ◆ loses 9 of 20, a hold of 80 or 140 loses ${TRACER_TAKE} however full; in Surge none`,
+      got.new === '20,9,9,false' && got.half === '20,9,9,false' && got.mid === `80,${TRACER_TAKE},${TRACER_TAKE},false` && got.big === `140,${TRACER_TAKE},${TRACER_TAKE},false` && got.light === `140,${TRACER_TAKE},${TRACER_TAKE},false` && got.surge === '20,0,0,true',
+      JSON.stringify(got));
   }
   { // B-109: touched from the room's west side (no way out there), it flees round the core and down the tunnel, not
     // into the room's corner (a local high of the field, where uphill stops: 1–2 cells from the core on the old code)

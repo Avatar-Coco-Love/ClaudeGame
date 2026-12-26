@@ -28,7 +28,7 @@ Veil and out, 1 at a time (2 from the Deep), every `TRACER_S` 40–60 s, on a fi
 `flow.js`: one 4-way BFS from the core's cell, 32 cells out, rebuilt on any break, a core cell change or every 0.5 s;
 `downhill` (8-way, no corner cuts). 0.8 × the tier's Glitch speed, a Glitch's hp; straight at the core with a clear line
 ≤ 3 cells; fades if its field distance stalls 6 s or it leaves the field. Surge: 8 + tier step dmg, no loot (S-74b, D-201). Drift:
-a touch takes 24 ◆-worth (`biteWorth`, most valuable first) and it flees up the field at × 1.5 (≤ 6 s); a kill gives it back. `dev.tracer()`;
+a touch takes 34 ◆-worth, ≤ 45 % of the hold's size (D-502, `biteWorth`, most valuable first) and it flees up the field at × 1.5 (≤ 6 s); a kill gives it back. `dev.tracer()`;
 `perf` runs `deep` / `hunt`; `tests/tracer.cjs`.
 
 

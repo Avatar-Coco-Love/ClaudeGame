@@ -37,7 +37,7 @@ need, D-485), S-116a ✅ (D-486), S-118a1 ✅ (D-489), S-118a2 ✅ (D-491), S-11
    stands beside it · S-117c set rock, walls that stay. The same rules in Surge.
 
 Milestones, versions given in the order they close (as M31 / M33): **M43 the Log and the living Nexus** (S-115a, b, S-116a, b) ✅ v1.36 (D-499) ·
-**M44 light roads** (S-117a, d, b, c) · **M45 old works** (S-118a, b) ✅ v1.37 (D-500). **Order now (D-506):** S-113c closes M42 (v1.38), S-117c closes M44 (v1.39), then M46.
+**M44 light roads** (S-117a, d, b, c) · **M45 old works** (S-118a, b) ✅ v1.37 (D-500). **Order now (D-506):** S-113c ✅ closed M42 (v1.38), S-117c closes M44 (v1.39), then M46.
 
 ## M43 — the Log and the living Nexus (D-475, `07-Build-Specs-60.md`, `-64.md`) ✅ v1.36
 S-115a ✅ the Log (D-478) · S-116a ✅ ore broken in the Nexus's light banks itself (D-486) · S-115b ✅ the first meeting (D-497) · S-116b ✅ the Nexus asks (D-499).

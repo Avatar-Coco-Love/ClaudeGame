@@ -456,7 +456,7 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
   game.setMode(b.dataset.mode);
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   renderPanel(); persist();
-  toast(`${MODES[game.mode].name} mode — ${MODES[game.mode].blurb}`, 3200, NOW);
+  toast(`${MODES[game.mode].name} mode — ${MODES[game.mode].blurb.replace(/(\.) [^.]+\.$/, '$1')}`, 3200, NOW); // S-113c: without its last sentence (three lines ran under ◈ on 568 × 320)
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
 const tutCard = setupTutCard({ $, back, toTitle, isTut: () => !!game.tutorial }); // S-104b: the tutorial's finish card

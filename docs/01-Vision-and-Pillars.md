@@ -9,7 +9,7 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
 ## Pillars — confirmed
 1. **Neon geometry, top-down.** Glowing outlines on black. No isometric/side view, no humanoids, no literal objects, no pixel-art detail.
    Words stay off the point of action: no persistent text at the core or where it mines (D-483).
-2. **Cozy and intense are equals.** *Drift* (no hostiles) and *Surge* (Glitches hunt you) share one world, one economy, and one
+2. **Cozy and intense are equals.** *Drift* (nothing can hurt you) and *Surge* (Glitches hunt you) share one world, one economy, and one
    progression. You can switch modes at the Nexus at any time. Surge must never be the "real" game, and Drift must never be a lesser one.
 3. **The world is the toy.** Every solid cell can be carved, except the bedrock border and a Spire's core and facets
    (D-049, D-068: the five landmarks stay; their shell can be cut). Mining is how you move, explore, and earn.

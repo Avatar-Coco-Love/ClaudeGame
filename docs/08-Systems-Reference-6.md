@@ -5,7 +5,7 @@ line, or a later addition to an earlier line, goes here.
 - **Refract** (S-113a, D-470): `prismwall.js` `refractCost` / `canRefract` → `game.buy(id, { refract })`: a normal Core
   Matrix level short only of ▲ pays `REFRACT_RATE` (12) ◆ per missing ▲, the bank's ▲ first; `main.js` `upgradeRow` adds
   the "or ◆n" button. `prismHint` names it; the wall line outranks knot / temper / heat / anomaly (B-178). `refract.cjs`;
-  `tools/pacerun.mjs` prints the longest upgrade gap (S-113c makes it a gate).
+  the reward gate `tools/pacerun.mjs` (S-113c, D-501 / D-507): the wait for the next upgrade over 48 seeds a mode, and Drift = Surge at 15 and 45 min. Prices: `upgradeCost`, ◆ 8 × 1.6^level, ▲ 2 a level.
 - **Haptics** (S-113b, D-472): `haptics.js` `setupHaptics` wraps the Audio cues `break` / `depositDone` / `upgrade` / `hurt`
   / `spireRelit` with `navigator.vibrate` (`HAPTICS`, `config-2.js`; a break at most once per 90 ms); touch input + the
   Settings `vibration` key (default on, not the save). The row hides without touch or vibrate. `haptics.cjs`.

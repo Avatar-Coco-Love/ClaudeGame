@@ -305,8 +305,10 @@ async function browserChecks(browser, url, check, errors, shots) {
     });
     const death = await measure();
     if (shots) await pg.screenshot({ path: `${shots}/toast-${vp.width}x${vp.height}.png` });
-    await pg.evaluate(() => { document.getElementById('toast').textContent = 'Drift mode — Calm. No hostiles. Mine, explore, build at your own pace.'; });
-    const mode = await measure();
+    // S-113c: the real words of both mode switches (they were pasted here, and could drift from the game's), under the tall Surge panel.
+    const said = await pg.evaluate(() => ['drift', 'surge'].map(m => { document.querySelector(`#matrix .mode-toggle [data-mode="${m}"]`).click(); return document.getElementById('toast').textContent; }));
+    const surge = await measure(); await pg.evaluate(t => { document.getElementById('toast').textContent = t; }, said[0]);
+    const mode = await measure(); mode.hits.push(...surge.hits, ...(said[0] === 'Drift mode — Calm. Nothing can hurt you.' && said[1] === 'Surge mode — Glitches hunt in the dark.' ? [] : said));
     // Audit 84 (B-079): Large text makes the Surge panel ~8 px taller; the toast moves down with it.
     await pg.evaluate(() => { document.documentElement.classList.add('text-large'); document.getElementById('toast').textContent = 'Core destabilized — your cargo scattered where you fell'; });
     await settle(pg);

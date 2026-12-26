@@ -53,3 +53,9 @@ Continues `06-Decisions-73.md` (part 73 full after D-498). Same rules: supersede
 - **Fewer gate seeds: no** (asked since session 378). The cache (D-455) made a rerun rare, and this session shows what few seeds hide (3 of 6 was 14 of 24).
 - **Parallel browser workers: for Audit 419,** as its debt slice (carried by five audits): 2 workers, timing files (`quality`, `drawcost`, `perf`-like) alone after them.
 - Order: S-113c before S-117c, because it helps every new player and closes M42.
+
+## D-507 — S-113c as built: the reward gate; M42 closes as v1.38
+- `pacerun` (3 min alone): Drift 42 of 48 seeds with no wait over 180 s, median 146 s; Surge 47, 131 s. Drift ÷ Surge 0.985 at 15 min, 0.944 at 45. On the old prices, bite in: Drift 18, Surge 40: FAIL.
+- **Drift clears the bar by one seed** (41 needed). The sims are seeded, so it can't flicker; a change that costs Drift two seeds will fail, and is a pay to fix.
+- The promise runs are their own 45-min runs: a miner that moves out has other first 15 minutes than one that takes the nearest ore.
+- The bite's cap is by the hold as it stands, so an Anomaly that widens the hold widens it too. A pair may each take 9.

@@ -192,3 +192,10 @@ export const WANDER_PAY = [{ shard: 12 }, { shard: 16, prism: 3 }, { shard: 14, 
 // Its look (wanderview.js): radius WANDER_R cells, a light of its own WANDER_LIGHT cells; its bed (music.js `held`) fades in from WANDER_HEAR cells.
 export const WANDER_R = 2, WANDER_LIGHT = 2.5, WANDER_HUE = '#ffc4de', WANDER_HEAR = 14;
 export const MUSIC_WANDER = { gain: 0.08, hz: 73.4, triMix: 0.35, lowpassHz: 260, wobbleHz: 0.35, wobble: 0.35, rampS: 0.5 };
+
+// S-113c (M42, D-501 / D-502). In Drift one touch of a Tracer or a Pincer takes at most TRACER_TAKE_HOLD × the hold's size in worth
+// (hunter.js): 9 of a new hold's 20 slots; from a hold of 80 up TRACER_TAKE (config.js) is the smaller, so strong builds see no change.
+export const TRACER_TAKE_HOLD = 0.45;
+// The reward gate (tools/pacerun.mjs): the greedy miner's longest wait between two upgrades in its first 15 min is ≤ PACE_GAP_MAX_S on
+// ≥ PACE_SHARE of the seeds, ≤ PACE_GAP_MED_S on the median one; its last ◆-only row comes at ≥ PACE_OPEN_MIN_S; Drift ÷ Surge in PACE_BAND.
+export const PACE_GAP_MAX_S = 180, PACE_SHARE = 0.85, PACE_GAP_MED_S = 165, PACE_OPEN_MIN_S = 45, PACE_BAND = [0.88, 1.12];

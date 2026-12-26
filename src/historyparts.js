@@ -89,6 +89,7 @@ export const MINOR_NAMES = {
   '1.31': 'M37 the World code', // D-446: ships with S-108b
   '1.33': 'M39 the world link', // D-458: ships with S-110b
   '1.34': 'M40 the goal said', // D-462: ships with S-111b
+  '1.38': 'M42 the steady glow', // D-507: closes with S-113c, before M44
   '1.37': 'M45 old works and the Wanderer', // D-500: closes with S-118b, before M44
   '1.36': 'M43 the Log and the living Nexus', // D-499: closes with S-116b
   '1.35': 'M41 the way out', // D-467: ships with S-112b
