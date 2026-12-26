@@ -26,7 +26,7 @@ Parts 60 and 62 stand (12 texts, first met only, 12 s apart, holds, "said later"
 - Checks (`hail.cjs`): part 60's, plus: met while a Glitch is near and then left: not said, said at the next meeting; nothing said in the tutorial, at the one
   fill or for a world already met; done twice: one toast. `power.cjs`: the Relay's ring at 4 cells with cargo, none without. `beamnote.cjs`: no null row speaks.
 
-## S-116b — the Nexus asks (save format 48: `ask`)
+## S-116b ✅ (D-499) — the Nexus asks (save format 48: `ask`)
 - Line and button as in part 60: "**The Nexus asks:** ✸ free a Knot, 41 cells NE. Pays 2 ▲ more." It takes two lines at 390 px and pushes no row off the sheet.
 - **Families:** Chord, Seep, Bolide, Knot, Seam, Vault (plain), Temper and **Old work** (built since). "Seen" is the map mark's own test, so an asked site always
   has a mark. Order: kinds the Log has not done, then nearest to the Nexus. "Another" steps through that order.

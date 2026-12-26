@@ -52,7 +52,7 @@ export function drawSeepMarks(m, g, sc, note) {
   m.save(); m.fillStyle = SEEP_HUE; const dim = hallDim(g, 'seep'); // S-105b: a Welling world's unseen unwoken springs too, dim
   for (const s of g.seeps.sites) {
     if (!s.on) continue;
-    if (!(s.seen || (s.seen = seen3(w, s)))) {
+    if (!(s.seen || (s.seen = seepSeen(w, s)))) {
       if (dim && !s.woke) { m.globalAlpha = dim; seepDot(m, (s.x + 0.5) * cs, (s.y + 0.5) * cs); m.globalAlpha = 1; if (note) note('seep', (s.x + 0.5) * CELL, (s.y + 0.5) * CELL); }
       continue;
     }
@@ -63,7 +63,7 @@ export function drawSeepMarks(m, g, sc, note) {
   }
   m.restore();
 }
-const seen3 = (w, s) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (w.explored[(s.y + j) * w.w + s.x + i]) return true; return false; };
+export const seepSeen = (w, s) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (w.explored[(s.y + j) * w.w + s.x + i]) return true; return false; };
 
 /** The map mark and its legend glyph: a pale dot. */
 export function seepDot(m, x, y) { m.beginPath(); m.arc(x, y, 2, 0, Math.PI * 2); m.fill(); }

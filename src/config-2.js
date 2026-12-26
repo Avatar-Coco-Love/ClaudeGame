@@ -175,4 +175,6 @@ export const HOME_RING_A = 0.3, HOME_STREAK_S = 0.45;
 export const WORK = { veil: { n: 2, len: 18, mid: [28, 44], posts: [6, 18], lay: [12], fall: [] },
   deep: { n: 2, len: 26, mid: [52, 74], posts: [6, 25], lay: [12, 19], fall: [14, 15, 16] } };
 export const WORK_PAY = { veil: { shard: 20, prism: 6 }, deep: { shard: 30, prism: 12 } };
+// S-116b the Nexus asks (D-494, ask.js): ▲ on top of the asked site's own pay, and how long the hint slot says a new ask.
+export const ASK_PAY = { veil: 2, beyond: 4 }, ASK_SAY_S = 8;
 export const WORK_COURT = 4.4, WORK_CLEAR = 4, WORK_TRIES = 1200, WORK_WAKE_S = 0.8;

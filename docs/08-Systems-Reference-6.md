@@ -46,3 +46,6 @@ line, or a later addition to an earlier line, goes here.
 - **Road power** (S-117b, D-488, D-492): `power.js` `powerOf(game, s)` = the lit road node (`road.js` `R.lit`) nearest `s` within `POWER_R` cells, or null; read afresh, never saved.
   `geodeRate`, `relayReach`, `wardEvery`, `sinkReach` are what the four files ask. `craft.js`: `bankRelayAt` banks, `relayAt` (2 cells) picks up. `drawTies` draws the lines.
   `power.cjs`; gate `geoderun --powered` (off and on, both gates).
+- **The Nexus asks** (S-116b, D-494, D-499): `ask.js` `ASKS` (family → list, done, lost), `askable`, `updateAsk` (last in `game.update`: pays `ASK_PAY` into the bank,
+  event `ask`), `game.ask` = `{ fam, i, say }`. `askui.js`: `askNext(g, log, another)` picks when the Nexus tab is drawn, `askRow`, `askHint` / `askTick`, `drawAskMark` on both
+  maps. A new kind of site joins by one row in `ASKS`, `DO` and `SEEN`. Save: `ask` (48). `ask.cjs`.
