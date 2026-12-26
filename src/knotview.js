@@ -23,7 +23,7 @@ export function knotMark(ctx, px, py, h) {
   ctx.beginPath(); ctx.moveTo(px, py - d); ctx.lineTo(px + d, py); ctx.lineTo(px, py + d); ctx.lineTo(px - d, py); ctx.closePath(); ctx.stroke();
 }
 
-const open = t => t === T.EMPTY || t === T.WOVEN; // the island rule's sense (knot.js)
+const open = t => t === T.EMPTY || t === T.WOVEN || t === T.SET; // the island rule's sense (knot.js)
 
 /** The tie cells (indices) of a live knot: the still-solid cells of the more-cut ring (d1 wins a draw) once ≥ KNOT_TIE_SHARE
  *  of it is open, else none. Cached on the site until a nearby break. */

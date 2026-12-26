@@ -21,6 +21,7 @@ export const BEAM_NOTE = {
   [T.SPIRE]: 'Spire core: never breaks, stand by it',
   [T.BOSS_CORE]: 'Boss core: breaks once its plates are gone',
   [T.WOVEN]: 'Woven rock: yours, one touch breaks it',
+  [T.SET]: `Set rock: yours, stays. One touch gives its ${RESOURCE.shard.glyph} back`,
 };
 
 /** The cell the beam is on: { x, y, type } or null. */

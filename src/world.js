@@ -241,7 +241,7 @@ export class World {
 
   destroy(x, y) {
     const i = this.idx(x, y);
-    if (this.cells[i] !== T.WOVEN) this.broken[i] = 1; // S-79a: a woven cell opens to what was there (unsaved either way)
+    if (this.cells[i] !== T.WOVEN && this.cells[i] !== T.SET) this.broken[i] = 1; // S-79a: a woven cell opens to what was there (set rock, S-117c, too)
     this.cells[i] = T.EMPTY;
     this.damage[i] = 0;
     this.breaks++; // S-42: the Echo's field rebuilds when this changes

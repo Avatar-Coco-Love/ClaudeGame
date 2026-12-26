@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.39.361 — 2026-12-26
+**Walls that stay.** With the Weave beam, rock you build beside a lit light road no longer fades: set rock, yours for good, in Drift and Surge alike.
+- Weave within 4 cells of a Beacon that is joined to the Nexus (or a post of an old work you woke) and the cell stays, also after a reload: rooms, courts, chokes in a tunnel. Up to 160 a world.
+- You see which it is: set rock is a bright lattice on a filled plate; a woven cell is hollow and still opens after 45 seconds. On the road's own line you always get a woven one: a gate.
+- One touch of any beam opens set rock and gives its ◆ back. Hunters go round it; a room closed all the way keeps them out.
+- Weave no longer builds over the posts of an old work.
+- Fixed: a game saved while you leaned on a wall to your right or below you could put you back at the Nexus. You now wake up where you were.
+
 ## v1.38.360 — 2026-12-26
 **A health check, no change in play.** The newest parts of the game were read through again (the Nexus's asks, the Wanderer, the new prices) and hold up.
 
@@ -80,16 +88,3 @@ Beacon of yours, and roads that make what stands beside them work better.
   and the road joins. No line: too far.
 - Near a Beacon that is still dark, its line and the cells in its way stay on show, even when you carry none.
 - **A Beacon costs 2 ▲** (was 5), so a road is worth building. Its text now says a road must reach the Nexus.
-
-## v1.35.345 — 2026-12-24
-**Messages keep out of the way.** "Deposited", "A rift opened nearby" and the like now show at the bottom of the screen, above the hint line, not next to
-your core.
-- On the smallest phones held sideways, a message no longer covers a boss's health bar.
-- The one-time note about a new kind of rock comes back if you opened a menu before you could read it.
-
-## v1.35.344 — 2026-12-24
-**Nothing written where you mine.** The label that sat over the cell under your beam ("Rock", "Dense rock" and the rest) is gone.
-- **Dense rock shows itself:** it is the grey hatched stone, and as your beam works on it the hatch lights up line by line until it
-  breaks. Plain rock cracks from its middle, as before.
-- What a new kind of rock or crystal is for is said **once**, for 5 seconds, in the hint line at the bottom of the screen, then never again.
-- On a phone, a quick tap on ✦ right after sliding on its ring now always places the item.
