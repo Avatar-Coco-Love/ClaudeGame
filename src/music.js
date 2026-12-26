@@ -7,7 +7,7 @@ import {
   RING_PITCH_STEP, MUSIC_RING_MAX, MUSIC_GAIN, MUSIC_ROOT_HZ, MUSIC_SCALES, MUSIC_PROGRESSIONS, MUSIC_CHORD_S, MUSIC_ATTACK_S,
   MUSIC_RELEASE_S, MUSIC_PAD, MUSIC_BELL, MUSIC_PULSE, MUSIC_RUMBLE, MUSIC_XFADE_S, MUSIC_END_FADE_S, MUSIC_LOOKAHEAD_S,
 } from './config.js';
-import { MUSIC_BOSS, MUSIC_HEART } from './config-2.js';
+import { MUSIC_BOSS, MUSIC_HEART, MUSIC_WANDER } from './config-2.js';
 
 const LOG_MAX = 64;
 
@@ -54,6 +54,8 @@ export class Music {
   // S-103c2: the Triad's Heart-bare tone, the rumble's kind of drone (MUSIC_HEART: low only, the rumble's ceiling) while
   // all three Nodes are down; gone within rampS × 2 of the Heart re-shielding.
   heart(on) { this.held('heartDrone', MUSIC_HEART, on ? MUSIC_HEART.gain : 0); }
+  /** S-118b: the Wanderer's bed, the same kind of drone; `lv` 0…1 by how near it is. */
+  wander(lv) { this.held('wanderDrone', MUSIC_WANDER, lv > 0 ? MUSIC_WANDER.gain * lv : 0); }
   /** A held drone at this[key] (sine + a triangle at 1.5×, lowpassed, a level wobble), built on first use and kept. */
   held(key, R, to) {
     const ctx = this.audio.ctx;
@@ -100,7 +102,7 @@ export class Music {
     if (to !== D.to) { D.to = to; this.ramp(D.g.gain, to, on ? P.inS : P.outS); }
   }
 
-  // state = { ring, mode, wake, ending, rumble, boss, heart } or null (title screen): null / ending / Music 0 / muted fade to silence.
+  // state = { ring, mode, wake, ending, rumble, boss, heart, wander } or null (title screen): null / ending / Music 0 / muted fade to silence.
   update(dt, state) {
     const a = this.audio, ctx = a.ctx;
     if (!ctx || !a.master) return;
@@ -120,7 +122,7 @@ export class Music {
     }
     this.rumble(state.rumble || 0);
     this.boss(state.boss);
-    this.heart(!!state.heart);
+    this.heart(!!state.heart); this.wander(state.wander || 0);
     const want = state.wake || state.mode === 'surge' ? 'pulse' : 'bell';
     if (state.wake !== this.wake && this.layer) this.setLayer(want, now); // a Wake starts/ends now, not at the next chord
     this.wake = !!state.wake; this.ring = Math.max(0, Math.min(MUSIC_RING_MAX, state.ring | 0)); this.want = want;

@@ -1,0 +1,9 @@
+mid hearth drift visit / mined 1.388, 22 s, got 15.9, mining 31.0 worth/min, gifts 24/24, deaths 0
+mid hearth surge visit / mined 1.740, 22 s, got 20.6, mining 32.2 worth/min, gifts 23/24, deaths 0
+mid veil drift visit / mined 1.042, 22 s, got 24.4, mining 65.4 worth/min, gifts 22/24, deaths 0
+mid veil surge visit / mined 0.864, 19 s, got 21.8, mining 79.3 worth/min, gifts 22/24, deaths 0
+mid deep drift visit / mined 1.151, 23 s, got 31.5, mining 72.0 worth/min, gifts 24/24, deaths 0
+mid deep surge visit / mined 1.049, 24 s, got 37.3, mining 87.2 worth/min, gifts 23/24, deaths 0
+mid all: visit / mined 1.125, 22 s, got 25.3, mining 61.2 worth/min, gifts 138/144, deaths 0 ok
+mid band: Surge / Drift 0.953 (0.9–1.1) ok
+gate: wanderer PASS (S-118b, 24 seeds × 2 modes × 3 rings)

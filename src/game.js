@@ -14,7 +14,7 @@ import { updateGlitches } from './glitch.js';
 import { updateWake, failWake } from './wake.js';
 import { checkEnding, recordCycle } from './ending.js';
 import { makeWeather, updateWeather, auroraBonus } from './weather.js';
-import { makeRift, updateRift, riftBonus, callRift } from './rift.js';
+import { makeRift, updateRift, riftBonus, callRift } from './rift.js'; import { makeWander, updateWander } from './wander.js';
 import { makeUndertow, updateUndertow, pickupDrift } from './undertow.js';
 import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
@@ -125,6 +125,7 @@ export class Game {
     this.heat = 0; this.heatState = makeHeat(); // S-48a: Kiln beam heat (heat.js); never saved
     this.weather = makeWeather(seed); // S-33: schedule from seed + stats.time (weather.js); only `cancel` is saved (B-081)
     this.rift = makeRift(seed); // S-57a: schedule from seed + stats.time (rift.js); never saved, a reload mid-rift skips it
+    this.wander = makeWander(seed); // S-118b: likewise (wander.js)
     this.vaultSkip = skip; // S-9: fixed for this world's life (D-023)
     if (save) { this.load(save); settleChords(this); loadSeeps(this, save.seeps); loadBolides(this, save.bolides); loadTempers(this, save.tempers); loadKnots(this, save.knots); loadSeams(this, save.seams); loadWorks(this, save.works); loadAsk(this, save.ask); markSpiresSeen(this); const h = spireHere(this); this.wakeBlock = h && !h.lit && h.mask !== null ? h : null; } // S-23: a reload mid-Wake is a failed one (B-049: only a primed Spire) // S-27: a footprint explored before v0.2.52 is seen, silently
     stampBosses(this, save && save.bosses, !!save); this.triad = makeTriad(this); this.anti = makeAnti(this); // S-107a: the Antipode rests too; S-60a: every plate restored; a lair new to an old save refunds what is in it; S-103a: the Triad rests (fight state never saved)
@@ -291,6 +292,7 @@ export class Game {
     updateWake(this, dt); // S-23: Surge's Spire Wake (starts, clock, waves, end)
     updateWeather(this, dt); // S-33: after the Wake, so a Wake starting this frame cancels the event at once
     updateRift(this); // S-57a: likewise after the Wake
+    updateWander(this, dt, !!intent.cancel); // S-118b: after every event it waits for; `cancel` = a sheet is open (main.js)
     if (this.mode === 'surge') this.updateEnemies(dt); else if (this.enemies.length || this.bolts.length) { this.enemies = []; this.bolts = []; }
     this.updateParticles(dt);
 

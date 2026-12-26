@@ -52,7 +52,7 @@ async function nodeChecks(check) {
     check('S-116b Grow keeps the ask on its own site, every family of a 160 world', L.length > 10 && !off.length, off.join(', ')); }
 
   { const g = mk(), k = g.knots.sites.find(s => s.on), w = []; for (const [dx, dy] of [[0, -9], [9, 0], [0, 9], [-9, 0], [9, -9]]) { k.x = Math.floor(g.nexus.x / CELL) + dx; k.y = Math.floor(g.nexus.y / CELL) + dy; g.world.cells[k.y * g.world.w + k.x] = T.KNOT; loadAsk(g, { fam: 'knot', i: g.knots.sites.indexOf(k) }); g.ask.say = 1; w.push(askHint(g).split(' ').at(-1)); }
-    check('S-116b the bearing is read from the Nexus, north up', w.join() === 'N,E,S,W,NE' && LOG.length === 18, w.join()); }
+    check('S-116b the bearing is read from the Nexus, north up', w.join() === 'N,E,S,W,NE' && LOG.length === 19, w.join()); }
 }
 
 async function browserChecks(browser, url, check, errors, shot) {

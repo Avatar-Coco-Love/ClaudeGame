@@ -11,8 +11,8 @@ async function nodeChecks(check) {
   const { CELL } = await import('../src/config.js'), { HAIL_GAP_S } = await import('../src/config-2.js'), { makeTutorial } = await import('../src/tutorial.js');
   const audio = new Proxy({}, { get: () => () => {} });
   const SILENT = ['anomaly', 'rift', 'weather', 'spire', 'triad', 'anti'], hails = LOG.filter(r => r.hail);
-  check('S-115b 12 kinds say what to do in ≤ 46 characters with their glyph; the six another toast speaks for don\'t',
-    hails.length === 12 && hails.every(r => `${r.glyph} ${r.hail}`.length <= 46 && !/undefined/.test(r.hail)) && LOG.filter(r => !r.hail).map(r => r.id).join() === SILENT.join(), hails.map(r => r.hail.length).join());
+  check('S-115b 13 kinds say what to do in ≤ 46 characters with their glyph; the six another toast speaks for don\'t',
+    hails.length === 13 && hails.every(r => `${r.glyph} ${r.hail}`.length <= 46 && !/undefined/.test(r.hail)) && LOG.filter(r => !r.hail).map(r => r.id).join() === SILENT.join(), hails.map(r => r.hail.length).join());
 
   /** A world with its Log, its Hail and a clock; `tick(s)` plays s seconds of Log + Hail (the world itself stands still). */
   const play = ({ mode = 'drift', log = '{"met":{},"done":{}}', busy } = {}) => {
@@ -43,7 +43,7 @@ async function nodeChecks(check) {
     check('S-115b nothing before the first upgrade, in a Wake, at another kind\'s boss or over a toast that is up; then it is said', open + wake + boss + over === 0 && !lair && W.said.length === 1 && B.said.length === 1, J({ open, wake, boss, lair, over })); }
 
   { const W = play({ mode: 'surge' }), { g } = W, B = g.bosses.list.find(b => b.ring === 3); W.see(B); W.go({ x: B.x + 5, y: B.y }); W.tick(1); const said = W.of(/^✺ The Gyre/); B.down = true; g.bossDown = B.name; W.tick(1);
-    check('S-115b the Gyre\'s own words are said in its reach, awake; down: "Log: The Gyre done (1 / 18)"', said === 1 && W.said.at(-1).s === 'Log: The Gyre done (1 / 18)', J(W.said)); }
+    check('S-115b the Gyre\'s own words are said in its reach, awake; down: "Log: The Gyre done (1 / 19)"', said === 1 && W.said.at(-1).s === 'Log: The Gyre done (1 / 19)', J(W.said)); }
 
   { const lost = {}; for (const [fam, id] of [['chords', 'chord'], ['knots', 'knot'], ['seams', 'seam']]) { const W = play(), s = site(W.g, fam); W.see(s); W.go(s); W.g.stats.upgrades = 0; W.tick(1); s.state = 2; W.g.stats.upgrades = 1; W.tick(2); lost[id] = [W.book.log.met[id], W.of(/^[∴✸⌐]/)]; }
     check('S-115b a Chord fallen silent, a Knot shattered, a Seam snapped while the words waited: nothing is said of it', Object.values(lost).every(v => v[0] === 1 && v[1] === 0), J(lost)); }
@@ -54,7 +54,7 @@ async function nodeChecks(check) {
     check('B-188 a Bolide whose words waited while it was towed off: silent in tow and at the empty pocket; said, with the ring, where it lies', W.book.log.met.bolide === 1 && tow === 0 && pocket === 0 && W.said.length === 1 && !!p && p.x === (far.x + 0.5) * CELL && p.y === (far.y + 0.5) * CELL, J({ tow, pocket, said: W.said, p: p && [p.x / CELL, p.y / CELL] })); }
 
   { const W = play(), { g } = W, [k1, k2] = [0, 1].map(n => site(g, 'knots', n)), c = site(g, 'chords'), s = site(g, 'seams'); k1.state = 1; W.tick(1); k2.state = 1; W.tick(1); const once = W.said.map(q => q.s); c.state = 1; s.state = 1; W.tick(1);
-    check('S-115b first done says "Log: Knot done (1 / 18)", the second Knot nothing; two kinds done at once count up', J(once) === J(['Log: Knot done (1 / 18)']) && W.said.slice(1).map(q => q.s).join('|') === 'Log: Chord done (2 / 18)|Log: Seam done (3 / 18)', J(W.said)); }
+    check('S-115b first done says "Log: Knot done (1 / 19)", the second Knot nothing; two kinds done at once count up', J(once) === J(['Log: Knot done (1 / 19)']) && W.said.slice(1).map(q => q.s).join('|') === 'Log: Chord done (2 / 19)|Log: Seam done (3 / 19)', J(W.said)); }
 
   { const T = play(); const t = new Game({ seed: 4242, mode: 'drift', audio, size: 160 }); makeTutorial(t); t.stats.upgrades = 1; T.hail.hear(['chord'], ['knot']); T.tick(3, t); const tut = T.said.length;
     const F = play({ log: null }), c = site(F.g, 'chords'); // a player with no Log yet: the first look is the fill
@@ -83,8 +83,8 @@ async function browserChecks(browser, url, check, errors, shot) {
         const ob = new MutationObserver(() => { if (t.textContent && out.at(-1) !== t.textContent) out.push(t.textContent); }); ob.observe(t, { childList: true, characterData: true, subtree: true });
         for (const i of window.__c.cells) w.hit(i % w.w, Math.floor(i / w.w), 1e6, 0, 0);
         const end = performance.now() + 9000; while (performance.now() < end && !out.some(s => /^Log/.test(s))) await new Promise(q => setTimeout(q, 50)); ob.disconnect(); return out; });
-      const a = seq.findIndex(s => /Chord/.test(s) && !/^Log/.test(s)), b = seq.indexOf('Log: Chord done (1 / 18)');
-      check('S-115b struck: the Chord\'s pay toast, then "Log: Chord done (1 / 18)"', a >= 0 && b > a, J(seq)); }
+      const a = seq.findIndex(s => /Chord/.test(s) && !/^Log/.test(s)), b = seq.indexOf('Log: Chord done (1 / 19)');
+      check('S-115b struck: the Chord\'s pay toast, then "Log: Chord done (1 / 19)"', a >= 0 && b > a, J(seq)); }
     // The pulse's own pixels, and reduced motion: a still ring.
     const px = await pg.evaluate(async () => { const { drawHail } = await import('/src/hail.js'), L = window.__lumen, c = document.createElement('canvas'); c.width = c.height = 200; const k = c.getContext('2d', { willReadFrequently: true }), g = { motionOn: () => window.__m };
       const wide = t => { k.clearRect(0, 0, 200, 200); drawHail({ game: g, hail: { pulse: { x: 100, y: 100, hue: '#fff', t, g } } }, k); const d = k.getImageData(100, 100, 100, 1).data; let m = 0; for (let i = 0; i < 100; i++) if (d[i * 4 + 3] > 40) m = i; return m; };
@@ -94,7 +94,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   }
   // Every text in the real toast box: one line at 390 px, ≤ 2 at Large.
   const pg = await browser.newPage(); await pg.goto(url); await pg.waitForFunction(() => window.__lumen); await newWorld(pg);
-  const lines = await pg.evaluate(async () => (await import('/src/log.js')).LOG.flatMap(r => [...(r.hail ? [`${r.glyph} ${r.hail}`] : []), `Log: ${r.name} done (18 / 18)`]));
+  const lines = await pg.evaluate(async () => (await import('/src/log.js')).LOG.flatMap(r => [...(r.hail ? [`${r.glyph} ${r.hail}`] : []), `Log: ${r.name} done (19 / 19)`]));
   const bad = [];
   for (const [w, h, large, max] of [[390, 844, false, 1], [390, 844, true, 2], [320, 568, true, 2], [568, 320, true, 2], [1280, 800, false, 1]]) {
     await pg.setViewportSize({ width: w, height: h });

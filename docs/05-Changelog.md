@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.37.357 — 2026-12-26
+**The Wanderer.** Every seven to ten minutes something passes through: a great slow star, turning, with a light and a low hum of its own.
+- The rock opens before it, so it leaves you a tunnel, ready for a light road. It touches nothing, and leaves your ore where it stands.
+- Stay close to it for 20 seconds in all and it leaves a gift behind it. The arc around it shows how far along you are.
+- Beam it and it dives, gift and all. Your map shows where it is while it is here, and the Log has a new row for it.
+
 ## v1.36.356 — 2026-12-26
 **The Nexus asks.** Open the Nexus tab and it asks for something you have found and not finished: a Knot to free, a Chord, a Seep, a Vault, an old work …
 - It says how far and which way, and a white ring marks the spot on your maps. Kinds you have never done come first. Tap "Another" for a different one.
@@ -74,28 +80,3 @@ your core.
   breaks. Plain rock cracks from its middle, as before.
 - What a new kind of rock or crystal is for is said **once**, for 5 seconds, in the hint line at the bottom of the screen, then never again.
 - On a phone, a quick tap on ✦ right after sliding on its ring now always places the item.
-
-## v1.35.343 — 2026-12-24
-**A shorter Log.** Twelve of its rules are cut to two lines on a phone, so the page is quicker to read. Nothing a rule tells you is gone.
-
-## v1.35.342 — 2026-12-24
-**Light roads.** Beacons now do more than glow.
-- Set Beacons up to 9 cells apart with nothing but open floor between them and a line of light joins them. Bring that line to
-  the Nexus ring and it lights up: **you fly 40 % faster along it**, in Drift and in Surge.
-- A rock left in the way breaks the line; mine it and the road joins at once. A chain that doesn't reach the Nexus yet is dim.
-- Roads show on the map. Beacons you have already placed in a row join by themselves.
-- You can carry 5 Beacons (was 3), and Place on a Beacon picks it up again.
-
-## v1.35.341 — 2026-12-24
-**The Log.** A new page that keeps track of what you have met and done.
-- 17 rows: every site, event and boss. A kind you haven't met is a "?" with the ring it lives in; once you meet it, the row
-  says its name and how it works; finish one and it gets a ✓ and a count.
-- Open it from the pause menu, the Guide, or the Feats heading in the Nexus tab.
-- It stays with you through a New World and a New Cycle. If you already have a world, it starts with what you did there.
-- The long site and boss texts moved from the Guide into the Log, so the Guide is much shorter.
-
-## v1.35.340 — 2026-12-24
-Small fixes:
-- On iPhones, title music and menu sounds should now start from your first tap, and come back after a call.
-- The place ring always follows your arrow keys, even after you switched to another window with one held.
-- The Guide says you can hold Place to choose what to set down.

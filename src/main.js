@@ -40,7 +40,7 @@ import { guideState, renderGuide } from './guide.js';
 import { bankToast } from './bolideview.js';
 import { temperHint } from './temperview.js';
 import { knotHint, knotToast } from './knotview.js';
-import { seamToast } from './seamview.js'; import { workToast } from './work.js';
+import { seamToast } from './seamview.js'; import { workToast } from './work.js'; import { wanderToast, WANDER_DIVE, wanderHum } from './wanderview.js';
 import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
@@ -260,7 +260,7 @@ function updateHud() {
     if (ev === 'beam-mode') { toast(BEAM_MODES[g.beamMode].name, 1200, NOW); flashModeName(); }
     if (ev === 'echo-order') { toast(`Echo: ${orderLabel(g)}`, 1400, NOW); persist(); } // S-43
     if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult, g), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
-    if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } // S-118a1
+    if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } else if (ev === 'wander') { toast(wanderToast(g.wander.last), 3200, KEEP); persist(); } else if (ev === 'wander-dive') toast(WANDER_DIVE, 2600, KEEP); // S-118a1, S-118b
     if (ev === 'ask') { toast(askToast(g.askPaid), 3200, KEEP); persist(); } // S-116b
     if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
     if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
@@ -576,7 +576,7 @@ function frame(now) {
   }
   // S-44: the music bed follows the world (silent under the Ending sequence / card); on the title the calm Hearth bed plays (S-114a).
   const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open || pause.open); // S-103c1: banner + boss music, one rule
-  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game) } : TITLE_MUSIC);
+  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game), wander: wanderHum(game) } : TITLE_MUSIC);
   tickToast(dt);
   requestAnimationFrame(frame);
 }

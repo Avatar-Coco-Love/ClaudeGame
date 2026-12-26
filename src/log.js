@@ -11,7 +11,7 @@
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
 import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, WEATHER_S, AURORA_BONUS, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS, GEL_BEAD_RGB,
   RIPPLE_PRISMS, SPIRE_MARK_COLOR, SPIRE_PRISMS, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, WORK_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S } from './config-2.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, WORK_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE, WANDER_NEAR, WANDER_KEEP_S } from './config-2.js';
 
 export const LOG_KEY = 'lumencore.log.v1';
 const rgb = c => `rgb(${c})`, G = k => RESOURCE[k].glyph;
@@ -40,6 +40,10 @@ export const LOG = [
     line: `Rock near you turns to ore for ${RIFT_S} s. Mine the whole pocket before it closes.`, met: g => !!g.rift.open, count: g => g.stats.rifts || 0 },
   { id: 'weather', glyph: '≋', hue: '#7dffb8', name: 'Weather', ring: 'Everywhere', on: 'weather-end',
     line: `Aurora (Drift): ore in your light can yield +${AURORA_BONUS}. Storm (Surge): more Glitches. ${WEATHER_S} s each.`, met: g => !!g.weather.kind },
+  { id: 'wander', glyph: '✵', hue: WANDER_HUE, name: 'Wanderer', ring: 'Any ring, near you', on: 'wander',
+    hail: 'Wanderer: stay close to it, never beam it',
+    line: `Stay within ${WANDER_NEAR} cells for ${WANDER_KEEP_S} s: it leaves a gift. A beam scares it. Its tunnel stays.`,
+    met: (g, near) => { const v = g.wander.visit; return !!v && v.gone === null && near(Math.floor(v.x / CELL), Math.floor(v.y / CELL)); } },
   { id: 'chord', glyph: '∴', hue: CHORD_EDGE, name: 'Chord', ring: VD,
     hail: `Chord: break all its cells within ${CHORD_WINDOW_S} s`,
     line: `Break all its cells within ${CHORD_WINDOW_S} s, or it falls silent. Carve in first; Arc and Pulse help.`,

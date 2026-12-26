@@ -84,7 +84,7 @@ async function renderSfx([script, secs]) {
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'beacon(true)', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'ui()', 'geode()', 'hail()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'ui()', 'geode()', 'hail()', 'wanderGift()', 'wanderDive()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -170,6 +170,9 @@ async function browserChecks(browser, url, check, errors) {
   const ant = ['antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'].map(k => shots[k]); // S-107c2: rise, the shell opening, a bore, the undoing
   check('S-107c2 Antipode sounds: rise, open, bore, undone all under the boss sting\'s peak, audible, < 1 % energy > 2 kHz; rise loud ≤ 1.8 s, open ≤ 0.4 s, bore ≤ 0.1 s, undone ≤ 0.9 s',
     bs && ant.every(v => v && v.peakDb > -60 && v.peakDb <= bs.peakDb && v.above2k < 1) && ant[0].loudS <= 1.8 && ant[1].loudS <= 0.4 && ant[2].loudS <= 0.1 && ant[3].loudS <= 0.9, JSON.stringify({ ant, bs }));
+  const wd = ['wanderGift()', 'wanderDive()'].map(k => shots[k]); // S-118b
+  check('S-118b the Wanderer\'s gift and dive cues: under the boss sting\'s peak, audible, < 1 % energy > 2 kHz, loud ≤ 1.2 s',
+    wd.every(v => v && v.peakDb > -60 && v.peakDb <= shots['bossSting()'].peakDb && v.above2k < 1 && v.loudS <= 1.2), JSON.stringify(wd));
   check('Anomaly take + end tones: peak ≤ -24 dBFS, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-37)',
     an.every(v => v.peakDb <= -24 && v.above2k < 1 && v.loudS <= 0.5), JSON.stringify(an));
   // S-53b: the Burrower rumble (held while one is within 4 cells), alone on the music bus at the default Music 50: on at
@@ -187,6 +190,11 @@ async function browserChecks(browser, url, check, errors) {
   const heOn = he.win.slice(70, 120), hrt = { onDb: Math.max(...heOn), quietOnDb: Math.min(...heOn), peakDb: he.peakDb, above2k: he.above2k, tailDb: Math.max(...he.win.slice(140)) };
   check('S-103c2 Heart-bare tone: held ≤ -45 dBFS per 50 ms and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent within 1 s of the Heart re-shielding',
     hrt.onDb <= -45 && hrt.quietOnDb >= -60 && hrt.peakDb <= -38 && hrt.above2k < 1 && hrt.tailDb < -80, JSON.stringify(hrt));
+  // S-118b: the Wanderer's bed, held for most of a minute: the same ceiling, low only, gone within 2 s of its leaving.
+  const wa = await pg.evaluate(renderMusic, [[[0, { ...heartSt(false), wander: 1 }], [6, heartSt(false)]], 9, { only: 'wander' }]);
+  const waOn = wa.win.slice(70, 120), wan = { onDb: Math.max(...waOn), quietOnDb: Math.min(...waOn), peakDb: wa.peakDb, above2k: wa.above2k, tailDb: Math.max(...wa.win.slice(160)) };
+  check('S-118b Wanderer bed: held ≤ -45 dBFS per 50 ms and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent within 2 s of its leaving',
+    wan.onDb <= -45 && wan.quietOnDb >= -60 && wan.peakDb <= -38 && wan.above2k < 1 && wan.tailDb < -80, JSON.stringify(wan));
   // S-103c1 (D-400): the boss layer, a held low pulse while a boss is engaged, alone on the music bus at Music 50: off 0–4 s,
   // on 4–9 s (Kiln key; Drift, then Surge at 6.5: the same layer), off at 9. Held: under the boss sting's peak, beating
   // (a pulse, not a flat drone), low only; in by 1 s, silent 2 s after. Music 0 and Mute keep it silent.

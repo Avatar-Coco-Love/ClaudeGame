@@ -11,3 +11,14 @@ Continues `09-Implementation-Log-52.md` (part 52 at 7.9 KB after audit 414). New
 - All gates reran once: the save and `game.js` changed (no bot has an ask).
 - One smoke run timed `new Game` in a Grained world at 1.24× plain (limit 1.15). Three quiet runs each: 1.08–1.09× here, 1.08× on v1.35.355: noise of a loaded machine, not this
   change. Watch it at the next audit.
+
+## Session 416 — Build: S-118b the Wanderer; M45 done (v1.37.357, D-500)
+- New `src/wander.js` (path, tunnel, company, gift; what the bots load) and `src/wanderview.js` (body, light, map mark, toasts, hum). No save change. Log row 19; `music.wander`, two cues.
+- Path on the real worlds: 134 of 144 spots (24 seeds × 6 distances) have one, all pass within 6 cells, ~60 cells opened, 1.5 ms to plan (4–5 at most); the other ten are
+  nearly all inside a site. No cell within 2 of any site ever opened.
+- `wanderrun`: the first try paid 1.38 × the mining; the gift cut (D-500), now 1.13, Surge ÷ Drift 0.95, 138 of 144 visits ended in a gift (the rest: the bot's own beam).
+- Bot lesson: a brain that asks "room < 2?" each frame leaves the Nexus half unloaded, since the first item banked makes room. `wanderrun` holds the trip until empty;
+  `workrun` has the same slip (its rate is a little low), left as it is: for the next audit.
+- Screenshots viewed (1280, 390): seen coming in the dark, bright when near, the arc fills, the gift's toast then the Log's. Every gate reran (`game.js`, `surgebot.mjs`).
+- First full smoke 1,439 / 1,442: `facet.cjs` × 2 and `relay.cjs` spell out how many lights each of the Renderer's light sets holds; there is a fifth set now (the
+  Wanderer's, empty there), so their expected lists got one more 0. The Grained world build read 1.09× plain (limit 1.15).

@@ -111,7 +111,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
     ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
     ['tutorial', 'S-104a'], ['grow', 'S-93a'], ['burrower', 'S-53'], ['mote', 'S-54'], ['tracer', 'S-72'], ['decoy', 'S-77a'], ['pincer', 'S-73a'],
-    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['ask', 'S-116b'],
+    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['ask', 'S-116b'], ['wander', 'S-118b'],
   ]) await require(`./${f}.cjs`).nodeChecks(check).catch(e => check(`${id} ${f} checks ran`, false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
@@ -485,6 +485,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     await T('power', () => require('./power.cjs').browserChecks(browser, url, check, errors, process.env.POWER_SHOT).catch(e => check('S-117b power browser checks ran', false, e.message)));
     await T('hail', () => require('./hail.cjs').browserChecks(browser, url, check, errors, process.env.HAIL_SHOT).catch(e => check('S-115b hail browser checks ran', false, e.message)));
     await T('ask', () => require('./ask.cjs').browserChecks(browser, url, check, errors, process.env.ASK_SHOT).catch(e => check('S-116b ask browser checks ran', false, e.message)));
+    await T('wander', () => require('./wander.cjs').browserChecks(browser, url, check, errors, process.env.WANDER_SHOT).catch(e => check('S-118b wander browser checks ran', false, e.message)));
     await T('log', () => require('./log.cjs').browserChecks(browser, url, check, errors, process.env.LOG_SHOT).catch(e => check('S-115a Log browser checks ran', false, e.message)));
     await T('guide', () => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
     await T('feedback', () => require('./feedback.cjs').browserChecks(browser, url, check, errors, process.env.FEEDBACK_SHOT).catch(e => check('S-96b Feedback browser checks ran', false, e.message)));
