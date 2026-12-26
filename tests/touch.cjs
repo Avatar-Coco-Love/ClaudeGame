@@ -93,11 +93,13 @@ async function browserChecks(browser, url, check, errors, shots) {
 
   // ---- B-035 (audit 44): no HUD text wider than its box at the narrowest portrait and landscape phones, Surge, all buttons shown.
   // "INTEGRITY" was 64 px of ink in a 46 / 54 px label and ran into its bar. Checks every visible leaf text node in #hud.
+  // Audit 414 (378's debt, slice 7): one world for both sizes; the Matrix-tab and sheet loops below too.
+  { const ctx = await phone({ width: 320, height: 568 }), pg = await ctx.newPage();
+  pg.on('pageerror', e => errors.push('touch text: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
   for (const vp of [{ width: 320, height: 568 }, { width: 568, height: 320 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push(`touch text ${vp.width}: ` + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    await pg.setViewportSize(vp);
     await pg.evaluate(() => { const { game: g, dev } = window.__lumen; dev.setMode('surge'); g.demo = true; g.enemies = []; g.craft.beacon = 3; });
     await until(pg, () => !document.getElementById('beacon-btn').classList.contains('hidden')); await settle(pg);
     const res = await pg.evaluate(() => {
@@ -112,8 +114,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     const hits = res.into.filter(([, ink, bar]) => ink > bar - 4);
     check(`${vp.width}×${vp.height}: no HUD text overflows its box; the Cargo / Hull gauge labels end ≥ 4 px inside the card (B-035, S-83)`,
       res.over.length === 0 && hits.length === 0 && res.into.length === 2, JSON.stringify(res));
-    await ctx.close();
   }
+  await ctx.close(); }
 
   // ---- Portrait 320×568: the first touch hint wraps (≤ 2 lines, nothing cut); the column stays on the right.
   {
@@ -146,16 +148,18 @@ async function browserChecks(browser, url, check, errors, shots) {
   }
 
   // ---- Audit 39 (B-031): every Matrix/Settings control ≥ 44×44 at 320×568, Pixel 7 portrait and landscape, on all three tabs.
+  { const ctx = await phone({ width: 320, height: 568 }), pg = await ctx.newPage();
+  pg.on('pageerror', e => errors.push('touch targets: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
   for (const vp of [{ width: 320, height: 568 }, { width: 412, height: 839 }, { width: 844, height: 390 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push('touch targets: ' + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    await pg.setViewportSize(vp);
     await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.bank, { shard: 99999, prism: 9999, lumen: 999 }); window.__lumen.input.pressed.add('matrix'); });
     await until(pg, () => !document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
-    const small = [];
+    const small = []; let seen = 0; // seen: buttons measured, so a sheet that never opened can't pass
     for (const tab of ['core', 'nexus', 'research']) {
       await pg.evaluate(t => document.querySelector(`.tabs [data-tab="${t}"]`).click(), tab); await settle(pg);
+      seen += await pg.evaluate(() => [...document.querySelectorAll('#matrix button')].filter(e => e.offsetParent).length);
       small.push(...await pg.evaluate(t => { const sr = document.querySelector('#matrix .sheet').getBoundingClientRect().right;
         return [...document.querySelectorAll('#matrix button, #matrix-bank')].filter(e => e.offsetParent)
           .map(e => { const b = e.getBoundingClientRect(); return [t + ':' + (e.id || e.dataset.tab || e.dataset.mode || e.className || e.textContent.trim().slice(0, 8)), Math.round(b.width), Math.round(b.height), Math.round(sr - b.right)]; })
@@ -166,9 +170,10 @@ async function browserChecks(browser, url, check, errors, shots) {
     small.push(...await pg.evaluate(() => [...document.querySelectorAll('#settings button')].filter(e => e.offsetParent)
       .map(e => { const b = e.getBoundingClientRect(); return ['settings:' + (e.id || e.textContent.trim().slice(0, 8)), Math.round(b.width), Math.round(b.height)]; })
       .filter(([, w, h]) => w < 44 || h < 44)));
-    check(`${vp.width}×${vp.height}: every Matrix tab, ✕, buy and Settings button ≥ 44×44, none past the sheet edge (B-031)`, small.length === 0, JSON.stringify(small));
-    await ctx.close();
+    check(`${vp.width}×${vp.height}: every Matrix tab, ✕, buy and Settings button ≥ 44×44, none past the sheet edge (B-031)`, small.length === 0 && seen >= 25, JSON.stringify({ small, seen }));
+    await pg.evaluate(() => document.getElementById('settings-close').click()); await until(pg, () => document.getElementById('settings').classList.contains('hidden'));
   }
+  await ctx.close(); }
 
   // ---- Second finger: two touches on the right half; lift the first, the second steers the aim from where it is.
   {
@@ -210,11 +215,13 @@ async function browserChecks(browser, url, check, errors, shots) {
   // ---- Audit 84 leftover (D-118): short landscape sheets. Old CSS at 568×320: the Matrix showed 2 whole rows under its
   // header + tabs, Settings 4 of 7 rows above the fold. Now ≥ 4 Matrix rows (≥ 3 at Large with a whole world's bank, which
   // wraps under the tabs) and every Settings row, with ✕ and the tabs still ≥ 44 px and on screen.
+  { const ctx = await phone({ width: 568, height: 320 }), pg = await ctx.newPage();
+  pg.on('pageerror', e => errors.push('touch sheets: ' + e.message));
+  await pg.goto(url); await titleUp(pg);
+  await intoGame(pg);
+  const got = []; // the Matrix at both sizes, then ≡ to the title once and Settings at both
   for (const vp of [{ width: 568, height: 320 }, { width: 667, height: 375 }]) {
-    const ctx = await phone(vp), pg = await ctx.newPage();
-    pg.on('pageerror', e => errors.push('touch sheets: ' + e.message));
-    await pg.goto(url); await titleUp(pg);
-    await intoGame(pg);
+    await pg.setViewportSize(vp); await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.bank, { shard: 0, prism: 0, lumen: 0 }); g.stats.lumen = 0; }); await settle(pg); // each size starts from a new world's bank
     const sheet = () => pg.evaluate(() => {
       const r = e => e.getBoundingClientRect(), sh = r(document.querySelector('#matrix .sheet')), x = r(document.getElementById('matrix-close'));
       const tabs = [...document.querySelectorAll('#matrix .tabs button')].map(r);
@@ -231,15 +238,19 @@ async function browserChecks(browser, url, check, errors, shots) {
     const large = await sheet();
     await pg.evaluate(() => { document.documentElement.classList.remove('text-large'); window.__lumen.input.pressed.add('matrix'); });
     await until(pg, () => document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
-    await pg.tap('#menu-btn'); await settle(pg); await pg.tap('#settings-btn'); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
+    got.push({ vp, plain, large });
+  }
+  await pg.tap('#menu-btn'); await settle(pg); await pg.tap('#settings-btn'); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
+  for (const { vp, plain, large } of got) {
+    await pg.setViewportSize(vp); await settle(pg);
     const set = await pg.evaluate(() => { const sh = document.querySelector('#settings .sheet').getBoundingClientRect();
       const rows = [...document.querySelectorAll('#settings .sheet > .set-row')].filter(e => e.getBoundingClientRect().height > 0);
       return { total: rows.length, below: rows.filter(e => e.getBoundingClientRect().bottom > sh.bottom + 0.5).length }; });
     check(`${vp.width}×${vp.height} touch: Matrix shows ≥ 4 whole rows (≥ 3 Large, full bank), ✕ + tabs ≥ 44 px in the sheet; Settings shows all its rows (D-118)`,
       plain.rows >= 4 && large.rows >= 3 && plain.ok && large.ok && plain.title.length > 0 && set.total >= 7 && set.below === 0,
       JSON.stringify({ plain, large, set }));
-    await ctx.close();
   }
+  await ctx.close(); }
   // ---- B-039 (S-27 rider): 320×568 portrait, Surge, a world's whole supply (2750◆ 1470▲ 141●): the bank panel
   // ends ≥ 6 px left of the minimap. Old CSS (gap 16 px): panel right 219 vs minimap left 212 (7 px under it); 10 px gap 207 (5 px clear); 8 px 203.
   {

@@ -81,6 +81,7 @@ export function updateBossBar(game, hide) {
   document.body.classList.toggle('boss-low', !!at && at.top > innerHeight / 2);
   document.body.classList.toggle('boss-left', !!at && at.left + at.width <= innerWidth / 2);
   if (at) document.body.style.setProperty('--boss-b', at.top + el.offsetHeight + 'px');
+  if (at) document.body.style.setProperty('--boss-up', innerHeight - at.top + 'px'); // audit 414: from the bar's top to the screen's bottom
   if (at) { el.style.left = at.left + 'px'; el.style.top = at.top + 'px'; el.style.width = at.width + 'px'; }
   return read;
 }

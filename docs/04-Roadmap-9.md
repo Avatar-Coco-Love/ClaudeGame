@@ -60,3 +60,5 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   takes 60 s (fixed waits, one world a size); one new number in `config-2.js` reran every gate (smoke 2,877 s, 1,596 when last noted); a toast beside a boss's bar on 320 × 568 is still 44 px from the core.
 - **Audit 409** (sweep in-session: S-117d, S-116a, S-118a1). B-185, B-186 fixed (D-490). 378's list: slice 6 ✅ `beamnote.cjs` waits on state (58 → 28 s). Open: touch's
   text / Matrix-tab / sheet loops one world each, parallel workers, fewer gate seeds (Design); audit 404's `config-2.js` rerun and 320 × 568 boss toast stand.
+- **Audit 414** (sweep in-session: S-115b, S-117b, S-118a2). B-188 fixed (D-498). Debt two audits carried: the 320 × 568 boss toast ✅ (44 → 123 px), the `config-2.js` rerun ✅
+  (keys read values), 378's list: slice 7 ✅ touch's last three loops (31 → 21 s). Open: parallel workers, fewer gate seeds (Design); B-187 with S-117c.

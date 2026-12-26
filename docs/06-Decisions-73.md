@@ -64,3 +64,10 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 - **A site lost while the words waited is not spoken of** (a silent Chord, a shattered Knot, a snapped Seam): the next live one is.
 - **Vault cache, wall, Boss plate, Chord, Seam have no beam note now:** a player whose Log already has the kind met has seen or can read it there.
 - Rejected: saving what is unsaid (a New World or a reload would need it cleaned; the Log has the rule); queueing the words behind other toasts (the ring would come first).
+
+## D-498 — Audit 414: a gate's key reads values from `config-2.js`, and a boss's toast stands on its bar
+- **`config-2.js` enters a gate's key as the values its files import** (amends D-455): adding a number for the HUD no longer reruns 40 minutes of bots. A file that takes it
+  whole, or a function exported from it, makes the whole text count again. `config.js` still counts whole: its functions read other constants. New numbers go in `config-2.js`.
+- **On the smallest phone a toast in a boss fight stands on the boss's bar** (supersedes D-484's 44 px there), so one rule holds at every size: ≥ 60 px from the core in portrait.
+- **Words held back are judged by where the thing is now** (B-188), not where it was first met.
+- Rejected: fewer gate seeds (weaker gates); dropping the toast during a boss.
