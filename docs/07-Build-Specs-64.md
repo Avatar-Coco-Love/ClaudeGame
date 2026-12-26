@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 64: the last four of the players' list, ready to build (Design 412)
 
 Continues `07-Build-Specs-60.md` … `-63.md`; where they differ, this part wins (D-493…496). One PR each.
-**Build order:** S-115b ✅, S-116b ✅, S-118b ✅, S-117c, then S-113c (`07-Build-Specs-59.md`).
+**Build order:** S-115b ✅, S-116b ✅, S-118b ✅; S-113c, S-117c: `-65.md`.
 
 **Design 412 play-test** (v1.35.352; an outpost of five things on an awake old work, 1280 × 800 and 390 × 844; scratch probes):
 - **The tie lines read at once** on both screens: thinner than the road, the bead shows which end is fed. The map too.

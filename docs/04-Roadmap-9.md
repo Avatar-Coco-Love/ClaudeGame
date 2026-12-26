@@ -62,3 +62,4 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
   text / Matrix-tab / sheet loops one world each, parallel workers, fewer gate seeds (Design); audit 404's `config-2.js` rerun and 320 × 568 boss toast stand.
 - **Audit 414** (sweep in-session: S-115b, S-117b, S-118a2). B-188 fixed (D-498). Debt two audits carried: the 320 × 568 boss toast ✅ (44 → 123 px), the `config-2.js` rerun ✅
   (keys read values), 378's list: slice 7 ✅ touch's last three loops (31 → 21 s). Open: parallel workers, fewer gate seeds (Design); B-187 with S-117c.
+- **Design 417** (D-506): "fewer gate seeds" closed, no. Parallel browser workers are Audit 419's debt slice. `workrun`'s bank trip leaves the ring half unloaded (session 416): same audit.

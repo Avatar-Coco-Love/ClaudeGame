@@ -23,3 +23,33 @@ Continues `06-Decisions-73.md` (part 73 full after D-498). Same rules: supersede
 - **A mark on both maps while it is here** (no legend row, D-367) and an arc round it for the 20 s: nothing is said about either.
 - **M45 closes before M44, so it is v1.37** (D-119's order of closing).
 - Rejected: an edge pointer or a toast at every coming (the hum, its light and the map are enough; the first meeting is named); saving the visit (45 s).
+
+## D-501 — Design 417: the pace gate judges a share of seeds, and the price curve is eased to meet it (`07-…-65`; supersedes D-469's "every seed" and S-113c's part 59 bound)
+- Measured on 24–72 seeds a mode: 14 of 24 Drift seeds pass 3 min today. No price meets "every seed": the worst of many runs is luck. The gate: ≥ 85 % of 48 seeds a mode ≤ 180 s, and the median.
+- The game changes to meet it, not only the bar: ◆ × 1.6 a level, ▲ 2 a level, and the bite below. That lifts Drift from 34 to 65 of 72.
+- Rejected: only the new bar (today's game fails it, rightly); prices cut until the worst seed passes (gaps of 2 min on the rest: buying without choosing); a cheaper refract rate (D-470: no effect).
+
+## D-502 — Design 417: a Tracer never takes more than 45 % of the hold's size (B-189); Drift's words say what is true
+- The bite was tuned (D-201, D-205) on strong builds. For a new player it was the whole hold, 12 times in 10 min in the Deep, in the mode called calm.
+- By the hold's size, not by what is in it: a share of the load failed the Hunters gate (Drift / Surge 0.73); by size, strong builds see no change at all.
+- Rejected: no hunters in Drift before some upgrade (an invisible rule); a smaller flat bite (moves the gate); leaving "No hostiles" (untrue since M17).
+
+## D-503 — Design 417: Drift and Surge pay equally where it counts; no change, and a gate to keep it
+- `parity.mjs` now shows Surge 1.3–2.4 × Drift by raw income, which looked like a broken pillar. A whole journey shows why it isn't: Surge must also buy Integrity, and both modes
+  reach the same upgrades at the same time (within 8 %). The gate in S-113c holds that, not raw income.
+- Rejected: more ore a cell in Drift (tried at + 0.3 / 0.5 / 0.7: puts Drift ahead); fewer Glitch drops (a poorer Surge serves no one).
+
+## D-504 — Design 417: a closed set-rock den keeps hunters out, and that is allowed
+- They start only on floor joined to the core, so no wall choice changes it; part 64's check asked for the impossible. The den gives up the kills' pay, and needs a lit road.
+- Rejected: hunters that start outside and wait or dig (they would do so at natural rock too: a new Surge); a time limit on set rock (then it is a Weave).
+
+## D-505 — Design 417: M46, the second hour said; then ask the players
+- Pillar 4: the loops that carry the second hour (Relays, Research) are built and nobody is told. Two lines at the moment they matter do more than a new system. It replaces the parked
+  "cycle depth" items as next in the queue, which stay parked.
+- After M46 the queue is empty by choice: ask the owner for a second play-test round, rather than guess.
+- Rejected: a new late-game sink or site (more to learn while 80 % more income goes unmentioned); a tutorial lesson 7 (Q-077 stands: said when it is felt).
+
+## D-506 — Design 417: two smoke debts settled
+- **Fewer gate seeds: no** (asked since session 378). The cache (D-455) made a rerun rare, and this session shows what few seeds hide (3 of 6 was 14 of 24).
+- **Parallel browser workers: for Audit 419,** as its debt slice (carried by five audits): 2 workers, timing files (`quality`, `drawcost`, `perf`-like) alone after them.
+- Order: S-113c before S-117c, because it helps every new player and closes M42.

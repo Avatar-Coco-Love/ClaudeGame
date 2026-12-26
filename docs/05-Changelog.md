@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.37.358 — 2026-12-26
+**Planning, no change in play.** Measured and drawn up next: steadier upgrade prices, thieves in Drift that can no longer empty a small hold, walls that
+stay, and a word about Relays and Lumen at the moment they would help you most.
+
 ## v1.37.357 — 2026-12-26
 **The Wanderer.** Every seven to ten minutes something passes through: a great slow star, turning, with a light and a low hum of its own.
 - The rock opens before it, so it leaves you a tunnel, ready for a light road. It touches nothing, and leaves your ore where it stands.
