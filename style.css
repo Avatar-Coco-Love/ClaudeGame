@@ -356,7 +356,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 @media (max-width: 480px) { /* D-484: ⊕ stands higher here (a 2-line hint) */
   #toast { bottom: calc(max(84px, env(safe-area-inset-bottom) + 72px) + 56px); } .text-large #toast { bottom: calc(max(92px, env(safe-area-inset-bottom) + 80px) + 62px); }
 }
-@media (orientation: portrait) { .boss-low #toast { bottom: auto; top: calc(50% + 44px); } } /* D-484: the smallest phones (320 × 568) hold a boss's bar right over ⊕ (bossbar.js) */
+@media (orientation: portrait) { body.boss-low #hud #toast { bottom: calc(var(--boss-up) + 6px); } } /* D-484: the smallest phones (320 × 568) hold a boss's bar right over ⊕ (bossbar.js): the toast stands on it (audit 414) */
 @media (max-height: 480px) and (pointer: coarse) {
   #toast { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 110px); left: max(16px, env(safe-area-inset-left)); max-width: calc(50% - 64px);
     transform: translate(0, -10px); text-align: left; padding-left: 10px; }

@@ -48,6 +48,11 @@ async function nodeChecks(check) {
   { const lost = {}; for (const [fam, id] of [['chords', 'chord'], ['knots', 'knot'], ['seams', 'seam']]) { const W = play(), s = site(W.g, fam); W.see(s); W.go(s); W.g.stats.upgrades = 0; W.tick(1); s.state = 2; W.g.stats.upgrades = 1; W.tick(2); lost[id] = [W.book.log.met[id], W.of(/^[∴✸⌐]/)]; }
     check('S-115b a Chord fallen silent, a Knot shattered, a Seam snapped while the words waited: nothing is said of it', Object.values(lost).every(v => v[0] === 1 && v[1] === 0), J(lost)); }
 
+  { const W = play({ mode: 'surge' }), { g } = W, s = site(g, 'bolides'), i = g.bolides.sites.indexOf(s), foe = { x: 0, y: 0, r: 8, hp: 9, maxHp: 9 }, far = { x: s.x + 20, y: s.y };
+    W.see(s); W.see(far); W.go(s); Object.assign(foe, { x: g.player.x + CELL, y: g.player.y }); g.enemies.push(foe); W.tick(1); g.enemies.length = 0; g.bolides.latched = i; W.tick(2); const tow = W.said.length;
+    s.b.x += 20 * CELL; g.bolides.latched = -1; W.tick(2); const pocket = W.said.length; W.go(far); W.tick(1); const p = W.hail.pulse;
+    check('B-188 a Bolide whose words waited while it was towed off: silent in tow and at the empty pocket; said, with the ring, where it lies', W.book.log.met.bolide === 1 && tow === 0 && pocket === 0 && W.said.length === 1 && !!p && p.x === (far.x + 0.5) * CELL && p.y === (far.y + 0.5) * CELL, J({ tow, pocket, said: W.said, p: p && [p.x / CELL, p.y / CELL] })); }
+
   { const W = play(), { g } = W, [k1, k2] = [0, 1].map(n => site(g, 'knots', n)), c = site(g, 'chords'), s = site(g, 'seams'); k1.state = 1; W.tick(1); k2.state = 1; W.tick(1); const once = W.said.map(q => q.s); c.state = 1; s.state = 1; W.tick(1);
     check('S-115b first done says "Log: Knot done (1 / 18)", the second Knot nothing; two kinds done at once count up', J(once) === J(['Log: Knot done (1 / 18)']) && W.said.slice(1).map(q => q.s).join('|') === 'Log: Chord done (2 / 18)|Log: Seam done (3 / 18)', J(W.said)); }
 

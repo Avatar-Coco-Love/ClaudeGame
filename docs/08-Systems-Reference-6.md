@@ -29,7 +29,7 @@ line, or a later addition to an earlier line, goes here.
   old save). Sheet `logui.js`, any `[data-open="log"]` button. The Guide rows named in part 5 (Knot … Antipode) are Log rows
   now. A new site kind needs a `LOG` row, with `hail` unless a toast already says what to do. `log.cjs`.
 - **The first meeting** (S-115b, D-497): `scanLog` returns `{ met, done, changed }` (ids new now); `LogBook.look` hands them to `hail.js` `Hail.hear` (never a fill's). `Hail.step`
-  (after the frame's own toasts): first-done toasts at once; a met kind waits in `todo` until not `held` and a live one is in the light (`inLight`). `drawHail`: the ring. `hail.cjs`.
+  (after the frame's own toasts): first-done toasts at once; a met kind waits in `todo` until not `held` and a live one is in the light (`inLight`; a Bolide where it lies now, B-188). `drawHail`: the ring. `hail.cjs`.
 - **Reach rings** (D-493): `relayRingA`, `sinkRingA`, `wardRingA` give the alpha or 0. `power.cjs`.
 - **Light roads** (S-117a, D-479): `road.js` `roadGraph(game)` → `{ links, powered }`, derived from `game.beacons` + cells, rebuilt only when
   the Beacons differ or a watched cell changes (`game.road.watch`, world listeners: a cell change without a listener call is

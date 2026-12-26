@@ -2,22 +2,7 @@
 
 Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). Newest at the end.
 
-## Session 407 — Design: Radiance and home Geodes measured, old works and road power ready (v1.35.348, D-487, D-488)
-- No gameplay code. Probes ran on scratch copies of `src` + `tools`; numbers in `07-Build-Specs-63.md`.
-- `homerun` 1 / 3 / 5: × 1.04 / 1.11 / 1.20 Drift, 1.04 / 1.09 / 1.19 Surge, as session 406. Pay back = the levels' ▲ at 3 worth ÷ the gain a minute.
-- `geoderun` (32 seeds) inside the light at Radiance 0 and 5, mid and start build: Geode income unchanged, share down. On a start build at Radiance 0 the
-  share is already 22.8 % in Drift: the gate judges the mid build only.
-- Powered (rate × 1.5, × 1.25): share 23.9 % / 21.0 % in Drift; the spec's own cap would have failed the build. Settled before it (D-488).
-- Old works prototype: 48 of 48 worlds hold all four (24 seeds, 160 and 256); 96 of 96 bot trips reached the gap.
-- Found on paper: the preview (S-117d) didn't know posts; a Beacon on a post's cell would share its road key; the machine's hexagons looked like the Nexus. All in the spec.
-- Screenshots viewed: a home garden with a Beacon in hand at 1280 × 800 and 390 × 844, the Log at 390 × 844. No bug found.
-
-## Session 408 — Build: S-118a1 old works (v1.35.349, D-489)
-- `src/work.js`; road nodes, preview ends, map mark, Log row (18th kind), save format 47 with its step.
-- Sites: 480 of 480 worlds hold all four, ≤ 7 ms a world, nearest hall cell 14.9 cells from the Nexus centre, 103–127 cells a hall. Every other family's sites and cells
-  unchanged (the pinned hashes of `lean.cjs` and `worldsize.cjs` hold once the halls are put back).
-- Seen on screen at 1280 × 800 and 390 × 844, asleep / in the gap / awake: the two dotted lines read at once; asleep, the machine is only faint from the gap, 12 cells off.
-- 20 Beacons + works: 0.06 ms a frame, a road rebuild 0.10 ms. No bug found.
+Sessions 407–408 → `archive/2026-12-26-09-sessions-404-408.md` (audit 414).
 
 ## Audit 409 — old works, home ore, road preview sweep; B-185, B-186; beamnote waits on state (v1.35.350, D-490)
 - No subagent tool: sweep in-session (D-232), newest first: `work`, `road`, `home`, `log`, `craft`, `save`, `grow`, `worldsetup`, `render`, their tests. `road.js`, `home.js`,
@@ -66,3 +51,18 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
 - Screenshots viewed: the Chord's toast and ring at 390 × 844; an outpost with cargo there: one ring, the Relay's, easy to follow (three before).
 - Observed on paper: held "at a boss", the Gyre's words could never be said; its own kind is excepted. No bug found.
 - Two older checks met the new rules: the Heat Sink ring check now heats the beam (and wants none cold), the Feat toast check waits its turn behind the Log's line.
+
+## Audit 414 — first meeting, road power, awake works sweep; B-188; a boss toast further off; gate keys (v1.35.355, D-498)
+- No subagent tool: sweep in-session (D-232), newest first: `hail`, `log`, `power`, `road`, `work`, their callers (`geode`, `ward`, `heatsink`, `craft`, `bolide`), `toast`, `bossbar`,
+  tests, `workrun`, `geoderun --powered`, `gates.cjs`. `power.js`, `road.js`, `work.js`: no bug found (wake, taking Beacons back, reload before the wake's frame, a Ward's clock).
+- **B-188** (fixed): a Bolide's first words, held back by a foe near it, were judged by its pocket: said while it was already in tow, or with the ring at the empty pocket
+  once it had been towed off. Now it counts where it lies, never in tow. The check fails on v1.35.354.
+- **The boss toast on 320 × 568** (debt of audits 404 / 409): 44 px from the core at the middle of the screen; it now stands on the boss's bar, 123 px (Large 90). The check had an
+  exemption for that phone; it is gone.
+- **Gate cache** (same debt): `config-2.js` counts in a gate's key by the values its files read. Tried on the real file: a new number changes 0 of 32 keys, a changed `POWER_R` all 32.
+  The cached outputs were renamed to their new keys (no file a gate reads changed); `featrun` rerun fresh matches.
+- Debt (378), slice 7: touch's text, Matrix-tab and sheet loops in one world each: 31 → 21 s, the same 39 checks, three runs clean. That was the last of touch's loops.
+- Perf (`tools/perf.cjs`, phone, against v1.35.350): home 68 / 68 ms, loot 99 / 102, 20 Beacons 124 / 125: the same within noise.
+- D-490…D-497 match the code (B-187 stays open for S-117c). Screenshot viewed: the Gyre's words over its bar at 320 × 568 with every button and chip up.
+- Workflow review (D-138): new rules were tried on things that stand still; the one site that moves was the bug. Too little: "what if it has moved since?" for state kept
+  over time. Too much: nothing new.

@@ -21,9 +21,11 @@ export function held(g, id) {
     || beamFoes(g).some(f => f.fade === undefined && !(lair && f.ember) && Math.hypot(f.x - p.x, f.y - p.y) <= HAIL_FOE_R * CELL);
 }
 
-/** Where a live one of this kind lies in the core's light ({ x, y } px), or null: never a Chord fallen silent, a Knot shattered, a Seam snapped. */
+/** Where a live one of this kind lies in the core's light ({ x, y } px), or null: never a Chord fallen silent, a Knot shattered, a Seam snapped.
+ *  A Bolide counts where it lies now, not at the pocket it was towed out of, and not while in tow (B-188). */
 export function inLight(g, id) {
   const spot = { x: 0, y: 0 }, near = nearCore(g, spot), set = SPENT[id] && g[SPENT[id]];
+  if (id === 'bolide') return g.bolides.sites.some((s, i) => s.on && i !== g.bolides.latched && near(Math.floor(s.b.x / CELL), Math.floor(s.b.y / CELL))) ? { x: spot.x, y: spot.y } : null;
   const view = set ? { world: g.world, player: g.player, [SPENT[id]]: { sites: set.sites.filter(s => s.state === 0) } } : g;
   return ROW.get(id).met(view, near) ? spot : null;
 }

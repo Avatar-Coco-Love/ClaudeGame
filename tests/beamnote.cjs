@@ -99,8 +99,8 @@ async function browserChecks(browser, url, check, errors, shots) {
     }
     const far = [], gaps = [];
     for (const [W, H, min] of vw === 390 ? [[390, 844, 160], [320, 568, 60]] : vw === 1280 ? [[1280, 800, 160], [1920, 1000, 160]] : [[568, 320, 40]]) for (const large of [false, true]) for (const boss of [false, true]) {
-      await pg.setViewportSize({ width: W, height: H }); const r = await toastGap(pg, large, boss), low = W === 320 && boss; // that phone's boss bar takes the bottom: the toast stays 44 px under the core
-      gaps.push(`${W}${large ? 'L' : ''}${boss ? 'B' : ''} ${r.gap}`); if (r.gap < (low ? 40 : min) || r.hits.length || r.bar !== boss) far.push(gaps.at(-1) + ' ' + r.hits.join());
+      await pg.setViewportSize({ width: W, height: H }); const r = await toastGap(pg, large, boss); // audit 414: on 320 × 568 the toast stands on the boss's bar (it was 44 px from the core)
+      gaps.push(`${W}${large ? 'L' : ''}${boss ? 'B' : ''} ${r.gap}`); if (r.gap < min || r.hits.length || r.bar !== boss) far.push(gaps.at(-1) + ' ' + r.hits.join());
     }
     check(`D-484 ${vw}×${vh}: a toast stands at the edge, clear of the core and the beam, on nothing else`, !far.length, far.join(' | ') || gaps.join(', '));
     if (shots) await pg.screenshot({ path: `${shots}/end-${vw}.png` });

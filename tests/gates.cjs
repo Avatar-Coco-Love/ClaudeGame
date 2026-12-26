@@ -3,11 +3,11 @@
 // so the gates run on spare cores beside the rest of the smoke (they were ~130 s of its node phase, back to back);
 // a test file run alone just starts its own. The bots are seeded sims: running beside other work changes no result.
 // D-455 (owner ask): a gate that passed is cached in tests/gatecache/<key>.txt (committed, so the next session reuses it).
-// The key hashes the tool, its args, the Node version and every source file the tool imports (static + dynamic, followed
+// The key hashes the tool, its args, the Node version and every source file the tool imports (config-2.js: the values read from it; static + dynamic, followed
 // through tools/ and src/; a tool that spawns children keys on every tool's closure). Same key = same seeded sim = same
 // output, so the ~50 CPU-minutes of gates rerun only when a file they read changes. A failing gate is never cached.
 // GATES=fresh ignores the cache (still writes it). prune() keeps exactly the current SMOKE keys.
-const { execFile } = require('child_process');
+const { execFile, execFileSync } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -26,12 +26,33 @@ function closure(file, seen = new Set()) {
     for (const f of fs.readdirSync(path.join(ROOT, 'tools')).filter(f => /\.m?js$/.test(f))) closure(path.join(ROOT, 'tools', f), seen);
   return seen;
 }
+/** Audit 414: the names a list of sources imports from config-2.js, or null when one takes it whole (`* as`, dynamic). */
+function namesRead(srcs) {
+  const names = new Set();
+  for (const src of srcs) {
+    const any = [...src.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)['"][^'"]*\/config-2\.js['"]/gm)].length, named = [...src.matchAll(/\b(?:import|export)\s*\{([^}]*)\}\s*from\s*['"][^'"]*\/config-2\.js['"]/g)];
+    if (any !== named.length) return null;
+    for (const m of named) for (const n of m[1].split(',')) if (n.trim()) names.add(n.trim().split(/\s+as\s+/)[0]);
+  }
+  return [...names].sort();
+}
+/** Every config-2.js export as text: { name: value }, or null for the lot if one is a function (its text wouldn't show what it reads). */
+const values = new Map();
+function configValues(src) {
+  if (!values.has(src)) values.set(src, JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `const m = await import('data:text/javascript;base64,${Buffer.from(src).toString('base64')}'), { inspect } = await import('util');
+    const all = Object.entries(m), bad = v => typeof v === 'function' || (v && typeof v === 'object' && Object.values(v).some(bad));
+    console.log(JSON.stringify(all.some(([, v]) => bad(v)) ? null : Object.fromEntries(all.map(([k, v]) => [k, inspect(v, { depth: Infinity, maxArrayLength: Infinity, maxStringLength: Infinity, breakLength: Infinity })]))));`], { encoding: 'utf8' })));
+  return values.get(src);
+}
+/** config-2.js as one gate's key sees it (debt of audits 404 / 409): only the values its files read, so a new number elsewhere reruns nothing. */
+function configPart(src, srcs) { const names = namesRead(srcs), v = names && configValues(src); return v ? names.map(n => n + '=' + v[n]).join('\n') : src; }
 /** File bytes as the key sees them: config.js's VERSION line (bumped every PR, read only by UI files, checked below) left out. */
 const bytes = (rel, buf) => (rel === 'src/config.js' ? buf.toString('utf8').replace(/^export const VERSION = .*$/m, '') : buf);
 /** The cache key of one gate: tool + args + Node version + the path and bytes of every file in its closure. */
-function key(tool, args = []) {
-  const files = [...closure(path.join(ROOT, 'tools', tool))].sort();
-  return sha([tool, ...args, process.version, ...files.map(f => path.relative(ROOT, f) + '\0' + sha(bytes(path.relative(ROOT, f), fs.readFileSync(f))))].join('\n')).slice(0, 24);
+function key(tool, args = [], cfg2 = null) { // cfg2: another config-2.js text (checks only)
+  const files = [...closure(path.join(ROOT, 'tools', tool))].sort(), srcs = files.map(f => fs.readFileSync(f)), text = srcs.map(String);
+  const part = (rel, buf) => (rel === 'src/config-2.js' ? configPart(cfg2 || String(buf), text) : bytes(rel, buf));
+  return sha([tool, ...args, process.version, ...files.map((f, k) => path.relative(ROOT, f) + '\0' + sha(part(path.relative(ROOT, f), srcs[k])))].join('\n')).slice(0, 24);
 }
 
 function run(tool, args = []) {
@@ -93,6 +114,11 @@ async function cacheChecks(check) {
   check('D-455 a VERSION bump keeps the gate cache: no gate reads VERSION outside config.js, and the key ignores that line',
     !reads.length && bumped.toString() !== cfg && bytes('src/config.js', bumped) === bytes('src/config.js', Buffer.from(cfg)), reads.join(', '));
   check('D-455 gate cache key: stable, and differs by args', key('bossrun.mjs') === key('bossrun.mjs') && key('bossrun.mjs') !== key('bossrun.mjs', ['--boss=gyre']));
+  { const c2 = fs.readFileSync(path.join(ROOT, 'src/config-2.js'), 'utf8'), was = SMOKE.map(([t, ...a]) => key(t, a)), diff = src => SMOKE.filter(([t, ...a], k) => key(t, a, src) !== was[k]).length;
+    const add = diff(c2 + '\n// a note\nexport const NEW_NUMBER = 7;\n'), read = diff(c2.replace(/\bPOWER_R = 4\b/, 'POWER_R = 5')), fn = configPart(c2 + '\nexport const f = () => POWER_R;\n', []).includes('() =>');
+    const whole = [namesRead(["import * as C from '../src/config-2.js';"]), namesRead(["const { A } = await import('../src/config-2.js');"])], names = namesRead(["import { A, B as C } from './config-2.js';\nexport { D } from './config-2.js';"]);
+    check('audit 414 gate cache key: a number or note added to config-2.js that no gate reads keeps every key; a changed one that all read changes them all; a file read whole or a function counts whole',
+      add === 0 && read === SMOKE.length && fn && whole.every(n => n === null) && names.join() === 'A,B,D', JSON.stringify({ add, read, of: SMOKE.length, fn, whole, names })); }
   const t = ['featrun.mjs'], cached = await run(...[t[0], []]).catch(e => 'ERR ' + e.message);
   const fresh = await new Promise(r => execFile(process.execPath, [path.join(ROOT, 'tools', t[0])], { encoding: 'utf8' }, (e, out) => r(e ? 'ERR ' + e.message : out)));
   check('D-455 a gate rerun fresh prints exactly its cached output (the sims are deterministic)', cached === fresh && !/^ERR/.test(fresh), `${cached.length} vs ${fresh.length} chars`);
