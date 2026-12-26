@@ -47,7 +47,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, KEEP, NOW } from './toast.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, toastUp, KEEP, NOW } from './toast.js'; import { Hail } from './hail.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
@@ -156,7 +156,8 @@ $('new-world').addEventListener('click', () => {
 });
 
 // ---------- HUD ----------
-const log = setupLog({ $, back, readSave: () => store.read(), blocked: () => wiped }); // S-115a: met and done, kept beside the settings
+const hail = renderer.hail = new Hail({ say: (m, ms) => toast(m, ms, KEEP), busy: toastUp, cue: () => audio.hail() }); // S-115b: a kind's first meeting and first "done"
+const log = setupLog({ $, back, readSave: () => store.read(), blocked: () => wiped, news: (met, done) => hail.hear(met, done) }); // S-115a: met and done, kept beside the settings
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
 function persist() { if (game && !game.demo && !game.tutorial && !wiped) { log.look(game); store.write(game.toSave()); } }
 
@@ -558,6 +559,7 @@ function frame(now) {
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
       log.tick(game, dt); // before updateHud clears the events
       updateHud();
+      hail.step(game, dt, log.log); // after the frame's own toasts
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }
     } else {

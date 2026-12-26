@@ -9,6 +9,7 @@ const R = k => `${RESOURCE[k].glyph} `;
  *  Every type but EMPTY has an entry (tests/beamnote.cjs). */
 export const BEAM_NOTE = {
   [T.ROCK]: null, [T.KNOT]: null, [T.TEMPER]: null, [T.FACET]: null,
+  [T.VAULT]: null, [T.CACHE]: null, [T.BOSS_PLATE]: null, [T.CHORD]: null, [T.SEAM]: null, // S-115b: the first meeting says these (hail.js)
   [T.DENSE]: 'Hatched rock is dense: slower to dig, nothing inside',
   [T.CRYSTAL]: `Shard crystal: ${R('shard')}for most upgrades`,
   [T.PRISM]: `Prism crystal: ${R('prism')}for higher upgrades, crafting`,
@@ -16,15 +17,10 @@ export const BEAM_NOTE = {
   [T.TIDE]: `Tide: ${R('tide')}for the outer upgrades`,
   [T.CALX]: `Calx: ${R('calx')}for the outer upgrades`,
   [T.BEDROCK]: "Bedrock: the world's edge, never breaks",
-  [T.VAULT]: 'Vault wall: tough, a cache sits inside',
-  [T.CACHE]: `Vault cache: break it for ${R('shard')}and ${R('prism').trim()}`,
   [T.SPIRE_SHELL]: `Spire shell: dig in, then bring it ${RESOURCE.prism.glyph}`,
   [T.SPIRE]: 'Spire core: never breaks, stand by it',
   [T.BOSS_CORE]: 'Boss core: breaks once its plates are gone',
-  [T.BOSS_PLATE]: 'Boss plate: break it to open the core',
   [T.WOVEN]: 'Woven rock: yours, one touch breaks it',
-  [T.CHORD]: 'Chord: break every cell of it quickly',
-  [T.SEAM]: 'Seam: cut it from a bright end, in order',
 };
 
 /** The cell the beam is on: { x, y, type } or null. */

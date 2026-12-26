@@ -56,6 +56,15 @@ async function nodeChecks(check) {
   { const W = world(), { g } = W, s = makeSink(W.w, W.i(35)); g.sinks.push(s); const mul = dx => { W.at(dx); return sinkMul(g); }, on = [mul(42), mul(43)]; W.rock(27); const off = [mul(40), mul(42)];
     check('S-117b Heat Sink: cools 7 cells round on a lit road, 5 off it', on[0] === HEATSINK_MUL && on[1] === 1 && off[0] === HEATSINK_MUL && off[1] === 1 && HEATSINK_R === 5, J({ on, off })); }
 
+  // D-493: a reach ring shows only while it answers a question.
+  { const { relayRingA } = await import('../src/craft.js'), { sinkRingA } = await import('../src/heatsink.js'), { wardRingA } = await import('../src/ward.js');
+    const W = world(), { g } = W, r = makeRelay(W.w, W.i(35)), s = makeSink(W.w, W.i(35)); g.relays.push(r); g.sinks.push(s);
+    const relay = (dx, n) => { W.at(dx); g.cargo.shard = n; return relayRingA(g, r); }, rl = [relay(39, 3), relay(39, 0), relay(35, 3), relay(42, 3), relay(43, 3)]; W.rock(27); rl.push(relay(40, 3), relay(41, 3)); W.mine(27);
+    const sink = (dx, h) => { W.at(dx); g.heat = h; return sinkRingA(g, s); }, sk = [sink(42, 0.2), sink(42, 0), sink(43, 0.2)];
+    W.at(45); const ward = (n, last) => { g.craft.ward = n; g.craft.relay = 1; g.craft.last = last; return wardRingA(g); }, wd = [ward(1, 'ward'), ward(1, 'relay'), ward(0, 'ward')]; W.at(35); wd.push(ward(1, 'ward'));
+    check('S-115b rings: a Relay\'s at 4 cells (its reach lit) and up to 3 outside with cargo, none without or further; a Heat Sink\'s inside it with a hot beam; the Wards\' while B would place one',
+      J(rl) === J([0.5, 0, 0.5, 0.5, 0, 0.5, 0]) && J(sk) === J([0.35, 0, 0]) && J(wd) === J([0.35, 0, 0, 0]), J({ rl, sk, wd })); }
+
   // An old work's posts: asleep nothing, awake power and a tie; a post not seen yet gets no tie.
   { const g = new Game({ seed: 4242, mode: 'drift', audio: quiet, size: 256 }), w = g.world, s = g.works.sites[0], p = s.posts[1], c = w.idx(Math.floor(p.x / CELL) + 2, Math.floor(p.y / CELL));
     g.spawnTimer = 1e9; g.hunters.length = 0; g.hunt.off = true; const q = makeGeode(w, c); g.geodes.push(q); const asleep = P.powerOf(g, q);

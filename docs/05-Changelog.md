@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.35.354 — 2026-12-26
+**A word the first time you meet something.** Find your first Chord, Knot, Seep, Vault, old work or other new sight, and one line tells you what to
+do with it while a ring runs out from the spot. It is said once, never with a Glitch at your heels.
+- The first time you finish one, the Log says so: "Log: Knot done (4 / 18)".
+- Reach rings show only when you need them: a Relay's as you bring cargo near, a Heat Sink's while your beam is hot, the Wards' while you hold one to place.
+
 ## v1.35.353 — 2026-12-26
 **Planning, no change in play.** Next up, measured and drawn up: a word the first time you meet something new, a Nexus that asks for a site you have found,
 a Wanderer that passes through and leaves a tunnel, and walls that stay.

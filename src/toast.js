@@ -28,5 +28,7 @@ export function tickToast(dt) {
   const next = toastQ.shift();
   if (next) toast(next.msg, next.ms, next.tier); else el().classList.remove('show');
 }
+/** A toast is on the screen now. */
+export const toastUp = () => toastTimer > 0;
 /** A world's toasts never carry into the next. */
 export function clearToasts() { toastQ.length = 0; toastTimer = 0; el().classList.remove('show'); }

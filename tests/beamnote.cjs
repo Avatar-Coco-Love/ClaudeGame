@@ -12,6 +12,9 @@ async function nodeChecks(check) {
   const { BEAM_NOTE_IN_S, BEAM_NOTE_S, BEAM_NOTE_READ_S } = await import('../src/config-2.js');
   const bad = Object.values(T).filter(t => t !== T.EMPTY && (BEAM_NOTE[t] === undefined || (BEAM_NOTE[t] && BEAM_NOTE[t].length > 60)));
   check('D-483 every cell type has a note of ≤ 60 characters, or null by choice', !bad.length && !BEAM_NOTE[T.ROCK] && !!BEAM_NOTE[T.DENSE], JSON.stringify(bad));
+  const quiet = [T.VAULT, T.CACHE, T.BOSS_PLATE, T.CHORD, T.SEAM], spoke = [], q = noteState([], t => spoke.push(t)); // S-115b: the first meeting's words, never two voices
+  for (const type of quiet) for (let k = 0; k < 300; k++) { q.step(1 / 60, { x: 1, y: 1, type }, true); if (q.line()) spoke.push(q.line()); }
+  check('S-115b Vault wall, Vault cache, Boss plate, Chord and Seam have no beam note: the first meeting speaks', quiet.every(t => BEAM_NOTE[t] === null) && !spoke.length, JSON.stringify(spoke));
   const cut = [], m = noteState(cut, t => cut.push(t)), go = s => { for (let k = 0; k < Math.round(s * 60); k++) m.step(1 / 60, { x: 1, y: 1, type: T.DENSE }, !!m.line()); return m.line(); };
   go(0.5); m.clear(); const cutTold = cut.length, back = go(0.5); go(BEAM_NOTE_READ_S);
   check('B-183 a note a sheet covers before it could be read comes back at the next meeting; read, it is told', cutTold === 0 && back === BEAM_NOTE[T.DENSE] && cut.join() === String(T.DENSE), JSON.stringify({ cutTold, back, cut }));

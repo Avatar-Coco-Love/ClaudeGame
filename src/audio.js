@@ -201,6 +201,7 @@ export class Audio {
   }
   antiBore() { this.noise(0.06, 500, 0.18, 919, { throttle: 0.2, key: 'abore' }); }
   antiUndone() { [523, 392, 262].forEach((f, i) => this.tone(f, 0.3, { type: 'sine', vol: 0.03, delay: i * 0.12 })); this.tone(73, 0.5, { type: 'sine', vol: 0.04, slide: -24 }); }
+  hail() { [523, 698].forEach((f, i) => this.tone(f, 0.24, { type: 'sine', vol: 0.03, delay: i * 0.12 })); } // S-115b: a kind met for the first time, two soft notes
   workWake() { [294, 440, 587].forEach((f, i) => this.tone(f, 0.45, { type: 'sine', vol: 0.04, delay: i * 0.12 })); } // S-118a1: an old work wakes
   enemyDie() { this.tone(420, 0.2, { type: 'triangle', vol: 0.11, slide: -300 }); }
   full() { this.tone(300, 0.18, { type: 'triangle', vol: 0.12, throttle: 1.2, key: 'full' }); }

@@ -161,12 +161,13 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.waitForTimeout(150);
   const offBefore = await pg.evaluate(() => document.getElementById('beacon-btn').classList.contains('off'));
   await pg.keyboard.press('KeyB'); await pg.waitForTimeout(400);
+  const cold = await pg.evaluate(async () => { const n = window.__sinkRings(); window.__lumen.game.heat = 0.9; for (let k = 0; k < 4; k++) await new Promise(q => requestAnimationFrame(q)); return n; }); // D-493: the ring shows only while the beam is hot
   const r = await pg.evaluate(offBefore => ({ offBefore, sinks: window.__lumen.game.sinks.length, rings: window.__sinkRings(), count: document.getElementById('beacon-count').textContent, off: document.getElementById('beacon-btn').classList.contains('off') }), offBefore);
   if (shot) await pg.screenshot({ path: shot });
   check('S-51 heat sink: off Kiln floor the place button is greyed out and names the reason; on Kiln floor it is not',
     !atNexus.hidden && atNexus.off && /Kiln/.test(atNexus.title) && !r.offBefore, JSON.stringify({ atNexus, r }));
-  check('S-51 heat sink: B on Kiln floor places a Sink, its floor ring draws round the core, the button offers ↑ (pick up)',
-    placed.ring === 4 && r.sinks === 1 && r.rings > 0 && r.count === '↑', JSON.stringify({ placed, r }));
+  check('S-51 heat sink: B on Kiln floor places a Sink, its floor ring draws round a core with a hot beam (none cold), the button offers ↑ (pick up)',
+    placed.ring === 4 && r.sinks === 1 && cold === 0 && r.rings > 0 && r.count === '↑', JSON.stringify({ placed, cold, r }));
   await pg.close();
 }
 

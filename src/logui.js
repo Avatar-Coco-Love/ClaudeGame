@@ -20,9 +20,9 @@ export function renderLog(head, list, log) {
 }
 
 /** Returns the LogBook (main.js ticks it). `readSave`: the stored world; `blocked`: true once all data is being deleted. */
-export function setupLog({ $, back, readSave, blocked }) {
+export function setupLog({ $, back, readSave, blocked, news }) {
   const silent = new Proxy({}, { get: () => () => {} });
-  const book = new LogBook({ readSave, blocked, load: save => new Game({ seed: save.seed, mode: save.mode, save, audio: silent }) });
+  const book = new LogBook({ readSave, blocked, news, load: save => new Game({ seed: save.seed, mode: save.mode, save, audio: silent }) });
   const panel = $('log'); let open = false, opener = null;
   const hide = () => { if (!open) return; back.closed('log'); open = false; panel.classList.add('hidden'); if (opener && opener.isConnected) opener.focus(); };
   document.addEventListener('click', e => {

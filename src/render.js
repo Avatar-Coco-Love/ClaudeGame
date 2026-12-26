@@ -7,7 +7,7 @@ import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
 import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js';
 import { drawSinks } from './heatsink.js';
-import { drawWards } from './ward.js';
+import { drawWards } from './ward.js'; import { drawHail } from './hail.js';
 import { drawDecoys } from './decoy.js';
 import { drawGeodes } from './geode.js';
 import { drawWoven } from './weave.js';
@@ -243,6 +243,7 @@ export class Renderer {
     drawHunters(this, ctx); // S-72: Tracers + their trail, likewise
     drawHomeRing(this, ctx, left, top, vw, vh); // S-116a: how far ore banks itself
     drawRoadPreview(this, ctx); // S-117d: only cells already explored
+    drawHail(this, ctx); // S-115b: the ring pulse at a kind just met
     this.drawScan(ctx);
     ctx.restore();
 

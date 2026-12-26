@@ -55,3 +55,12 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 ## D-496 — S-117c: set rock is its own cell type, and falls back to Weave
 - Hunters wait at woven walls because those open again; a lasting one of that type would switch the hunt off. Outside its rules a cell is laid as ordinary Weave: no new
   refusals to learn. Rejected: a stall clock behind woven walls (undoes B-120); refusing to weave on a road's line (a 45 s gate there is a good Surge tool).
+
+## D-497 — S-115b as built: one set of kinds still to say, and what the spec left open
+- **No queue of toasts:** what is unsaid is a set, looked at twice a second; a kind is said while a live one is in the core's light and nothing holds it back. That one rule
+  gives the 12 s, the holds and "said at the next meeting". It also waits while another toast is up, so the words, the cue and the ring come together.
+- **The Gyre's and the Crucible's words are not held back by their own boss** (nor its embers): its reach (10 cells) is wider than the core's light (8), so in play they
+  would never have been said. Another kind's words do wait there.
+- **A site lost while the words waited is not spoken of** (a silent Chord, a shattered Knot, a snapped Seam): the next live one is.
+- **Vault cache, wall, Boss plate, Chord, Seam have no beam note now:** a player whose Log already has the kind met has seen or can read it there.
+- Rejected: saving what is unsaid (a New World or a reload would need it cleaned; the Log has the rule); queueing the words behind other toasts (the ring would come first).
