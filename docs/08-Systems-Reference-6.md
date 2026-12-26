@@ -52,3 +52,5 @@ line, or a later addition to an earlier line, goes here.
 - **The Wanderer** (S-118b, D-495, D-500): `wander.js`: `updateWander` (after `updateRift`; its third argument = a sheet is open), `game.wander` = `{ start, visit, last, lights }`,
   `planPath` over `shutCells` (**a new family of sites must be added there**), `callWanderer` enters now. Events `wander` (gift), `wander-dive`. Never saved. `force` 'off' in every
   bot (`runBot` `wander: 'on'` to have it). `wanderview.js`: body, light, map mark, toasts, `wanderHum` → `music.wander`. `wander.cjs`; pay gate `wanderrun`.
+- **Smoke lanes** (D-508): `tests/lanes.cjs` `runLanes`: `job(name, browser => …)` in `smoke.cjs`, two at a time; `ALONE` = files that time real frames, last. A new test file
+  needs a `job` line (checked); wait on the game's own clock, not a fixed sleep.

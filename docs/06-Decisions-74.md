@@ -59,3 +59,8 @@ Continues `06-Decisions-73.md` (part 73 full after D-498). Same rules: supersede
 - **Drift clears the bar by one seed** (41 needed). The sims are seeded, so it can't flicker; a change that costs Drift two seeds will fail, and is a pay to fix.
 - The promise runs are their own 45-min runs: a miner that moves out has other first 15 minutes than one that takes the nearest ore.
 - The bite's cap is by the hold as it stands, so an Anomaly that widens the hold widens it too. A pair may each take 9.
+
+## D-508 — Audit 419: the smoke's browser files run in two lanes; the pay gates' mining rate waits for Design 422
+- **Two lanes, one process, a Chromium each** (`tests/lanes.cjs`, settles D-506; supersedes what D-166 rejected). Ten files that measure real time run alone after them.
+  Rejected: a second try for a file that fails (hides a real fault); three lanes on four cores (the machine is then the thing measured).
+- **`workrun` alone gets the full bank trip now.** Held in every site gate it moves four verdicts (B-190): that is pay, and pay is a design choice, not an audit's.

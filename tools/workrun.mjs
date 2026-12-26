@@ -20,14 +20,14 @@ const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
 
 /** One run: { rate (worth a minute before), way, site (minutes), beacons, pay, woke, deaths }. */
 export function workRun(seed, mode, build, key) {
-  let g = null, phase = 'mine', rate = 0, t0 = 0, way = 0, site = 0, s = null, b0 = 0, pay = 0; const bad = new Set();
+  let g = null, home = false, phase = 'mine', rate = 0, t0 = 0, way = 0, site = 0, s = null, b0 = 0, pay = 0; const bad = new Set();
   const setup = q => { g = q; b0 = worthOf(q.bank); const spawn = g.spawnPickup.bind(g);
     g.spawnPickup = (x, y, kind, kept, ...r) => { if (s && kept && x === s.machine.x && y === s.machine.y) pay += ORE_WORTH[kind]; return spawn(x, y, kind, kept, ...r); }; };
   const brain = api => {
     const p = g.player, W = g.world.w, t = api.now();
     if (phase === 'mine') {
       if (t >= MINE_S) { rate = (worthOf(g.bank) + worthOf(g.cargo) - b0) / (t / 60); phase = 'bank'; api.setGoal('', null); }
-      else if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      else if (home || g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); home = g.cargoTotal() > 0; return; } // audit 419: all of it (the ring's edge already makes room)
       else {
         api.setGoal('ore', i => ORE_KIND[g.world.cells[i]] && !bad.has(i));
         const r = api.drive();

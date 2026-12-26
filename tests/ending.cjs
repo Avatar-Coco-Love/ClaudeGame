@@ -62,8 +62,9 @@ async function browserChecks(browser, url, check, errors, shots) {
     await newWorld(page, touch);
     await page.waitForTimeout(300);
     await page.evaluate(() => { const g = window.__lumen.game; g.stats.mined = 50; g.stats.glitches = 3; window.__lumen.dev.relightAll(); });
-    await page.waitForTimeout(3000);
-    const mid = await page.evaluate(async () => { const L = window.__lumen, g = L.game, en = await import('/src/ending.js'), ov = en.endingView(L.renderer);
+    const mid = await page.evaluate(async () => { const L = window.__lumen, g = L.game, en = await import('/src/ending.js');
+      for (const end = performance.now() + 9000; performance.now() < end && !(g.endSeq && g.endSeq.t > 2.5);) await new Promise(requestAnimationFrame); // audit 419: by the sequence's own clock (a fixed 3 s missed its end beside another file)
+      const ov = en.endingView(L.renderer);
       return { seq: !!g.endSeq, t: g.endSeq && +g.endSeq.t.toFixed(1), zoom: ov && ov.zoom, base: L.renderer.zoom, hud: getComputedStyle(document.getElementById('hud')).pointerEvents, dark: en.darkAlpha(g) * 255,
         card: !document.getElementById('ending').classList.contains('hidden') }; });
     if (shots) await page.screenshot({ path: `${shots}/ending-seq-${vw}x${vh}.png` });
