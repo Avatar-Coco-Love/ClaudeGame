@@ -48,3 +48,12 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
 - Every check in `power.cjs` compares lit with dark, so none can pass on v1.35.351 (it has no power). Screenshot viewed at 1280 × 720: four ties, thinner than the road and with a bead
   at the thing's end, read apart from it. No bug found.
 - For Design 412 to look at: the Relay's wider dashed ring crosses other rings when things stand close; ties on a phone screen.
+
+## Session 412 — Design: road power seen, the last four specs checked (v1.35.353, D-493…496)
+- Outpost on an awake Veil work (Relay, Ward, Heat Sink, two Geodes) at 1280 × 800 and 390 × 844, court, lane and map viewed: ties read, reach rings don't (D-493).
+- Probe `meet` (scratch): `runBot` mine, start build that buys, every family on, `scanLog` read twice a second, seeds 1–12 × both modes, 25 min or until stuck (10 of 24 runs
+  end early): meetings, holds and asks as in `07-…-64`. Mined 46–54 worth/min.
+- Probe `wander` (scratch): 24 seeds × 6 distances: 144 of 144 paths clean; join rate with ore standing 0.63–0.75, with ore cut 0.88–1.
+- Hail and Log toasts in the real toast box at five sizes: 1 line at 390, ≤ 2 at Large. The ask line mocked in the Nexus tab at 390 × 844: two lines, all rows still there.
+- **B-187** (open, fixed with S-117c): a cell can be woven over an old work's post or machine; found by reading `weaveRefusal`. Harmless: it opens after 45 s, the lane dark meanwhile.
+- Found on paper: part 61's set rock would have ended the hunt (a woven wall holds hunters without a clock); part 60's ask would have hidden the goal line.
