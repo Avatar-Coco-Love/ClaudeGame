@@ -30,3 +30,12 @@ Continues `09-Implementation-Log-52.md` (part 52 at 7.9 KB after audit 414). New
 - **S-117c** checked against the code: names whole; one check asked for hunters that can't come (D-504).
 - Nearly a mistake: `parity.mjs` alone says Surge pays double; the journey (upgrades by minute, less Integrity) says equal. Measure what the player gets, not one rate.
 - The largest number found: three Relays add 80 % income, the whole second half of the Matrix 31 %. Specced as S-119a.
+
+## Session 418 — Build: S-113c the reward gate; M42 done (v1.38.359, D-507)
+- `upgradeCost` eased, `TRACER_TAKE_HOLD` in `hunter.js` `touch`, Drift's words in four places, `pacerun.mjs` rewritten as a gate (first in `SMOKE`), its bounds in `config-2.js`.
+- **B-189 fixed.** New check in `tracer.cjs` fails on v1.37.358 (a new hold loses 20 of 20). `tracer.cjs` / `pincer.cjs` checks of the full bite now run on a hold of 80.
+- `huntrun --no-echo --seeds=32` printed the cached output byte for byte: strong builds see no change, as D-502 promised.
+- Old saves: a price is only read at the next buy, so nothing to upgrade. Every gate reran once (`config.js`).
+- First full smoke 1,442 / 1,445: the new minor had no name in `historyparts.js` (two checks), and the longer Drift words made the mode switch's toast three lines, under ◈ on 568 × 320.
+  The toast now leaves out the last sentence, in both modes; `touch.cjs` measures the words the switch really says.
+- Screenshot viewed (title, 320 × 568): the Drift card holds its new words in four lines, level with Surge's.

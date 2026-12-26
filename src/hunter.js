@@ -2,7 +2,7 @@
 // at the first wall, D-017). They live in `game.hunters` (not `game.enemies`, which Drift empties), so they hunt in both
 // modes; `beamFoes` (spitter.js) adds them, so the beam, Arc, Wards and the Echo see them with no other change. The
 // Tracer walks the core's flow field (flow.js) downhill; with a clear line ≤ TRACER_LINE cells it steers straight.
-// Faces (D-152): Surge contact damage, a kill pays HUNTER_* loot (S-74b, D-201); Drift a touch takes cargo worth TRACER_TAKE and it flees up the
+// Faces (D-152): Surge contact damage, a kill pays HUNTER_* loot (S-74b, D-201); Drift a touch takes cargo worth TRACER_TAKE (≤ TRACER_TAKE_HOLD of the hold's size) and it flees up the
 // field, killed it drops what it took. The Nexus repels and burns it like a Glitch. A mode switch keeps them; core death,
 // the ending and New Cycle (a new Game) clear them. Seeded (`rng.tracer`, `rng['glitch-loot']`); never saved.
 // S-73a (D-194): the Pincer pair (`hunter: 'lead' | 'flank'`, Deep and out, `rng.pincer`) spawns and moves here too;
@@ -13,6 +13,7 @@ import {
   TRACER_S, TRACER_RETRY_S, TRACER_SPAWN, TRACER_CAP, TRACER_CAP_DEEP, TRACER_SPEED, TRACER_STEER, TRACER_LINE, TRACER_DMG,
   TRACER_TAKE, TRACER_RETURN, TRACER_FLEE_MUL, HUNTER_TIER_MAX, HUNTER_DEEP_RING, HUNTER_FAR_TAKE, HUNTER_FAR_DMG, HUNTER_LOOT_SHARDS, HUNTER_PRISM_CHANCE, ORE_WORTH, TRACER_FLEE_S, TRACER_FLEE_NODES, TRACER_TRAIL, TRACER_RGB, PINCER_S, PINCER_AVOID_R, PINCER_AVOID_COST, PINCER_SPLIT, PINCER_DMG, PINCER_PART_S, PINCER_RGB, FEINT_DASH, FEINT_RGB,
 } from './config.js';
+import { TRACER_TAKE_HOLD } from './config-2.js';
 import { flankStep, drawPincers } from './pincer.js';
 import { lureGoal } from './decoy.js';
 import { feintStep, feintCalm, feintSight, drawFeints } from './feint.js';
@@ -217,7 +218,7 @@ function touch(game, e, ux, uy) {
     if (p.invuln <= 0) game.hurtPlayer(e.dmg, ux, uy);
     return;
   }
-  const took = biteWorth(game, TRACER_TAKE + (e.far || 0) * HUNTER_FAR_TAKE); // Drift: no damage; it snatches and runs (S-74b: by worth, D-201)
+  const took = biteWorth(game, Math.min(TRACER_TAKE + (e.far || 0) * HUNTER_FAR_TAKE, TRACER_TAKE_HOLD * game.stat('cargo'))); // Drift: no damage; it snatches and runs (S-74b: by worth, D-201; S-113c: a small hold loses less, B-189)
   e.carry.push(...took); h.taken += took.length;
   if (took.length) game.notify('tracer-take');
   e.flee = TRACER_FLEE_S; feintCalm(e); e.vx = -ux * e.speed; e.vy = -uy * e.speed;

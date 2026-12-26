@@ -14,7 +14,7 @@ Carve glowing neon caves, haul crystal home, grow your Nexus. Calm or fierce.
 Lumen Core is a mining game drawn in neon geometry. You are a small glowing core in a dark world of crystal rock. Carve tunnels with your beam, collect what breaks loose, and carry it home to the Nexus at the centre of the map, where it becomes upgrades.
 
 Two ways to play, equal in every way that counts:
-• Drift — calm. No hostiles. Mine, explore and build at your own pace.
+• Drift — calm. Nothing can hurt you. Mine, explore and build at your own pace.
 • Surge — Glitches hunt in the dark. Same rewards, more heartbeat.
 You can switch between them at the Nexus whenever you like.
 

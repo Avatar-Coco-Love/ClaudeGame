@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.37.358';
+export const VERSION = '1.38.359';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -216,8 +216,8 @@ export const UPGRADES = [
 
 export function upgradeCost(level) {
   return {
-    shard: Math.round(8 * Math.pow(1.68, level)),
-    prism: level >= 2 ? (level - 1) * 3 : 0,
+    shard: Math.round(8 * Math.pow(1.6, level)),
+    prism: level >= 2 ? (level - 1) * 2 : 0,
   };
 }
 // S-50 (D-140): Overdrive, `over` levels past each `max` (value() keeps its formula), 256 worlds only (profile.overdrive).
@@ -337,7 +337,7 @@ export const RELAY_STREAK_PX = 200; // at a Relay, deposit streaks fly this far 
 export const RELAY_RGB = '120, 232, 255'; // cyan-white #78e8ff: the Relay's body, map ring, floor glow (bluer than a Beacon)
 
 export const MODES = {
-  drift: { name: 'Drift', blurb: 'Calm. No hostiles. Mine, explore, build at your own pace.' },
+  drift: { name: 'Drift', blurb: 'Calm. Nothing can hurt you. Mine, explore, build at your own pace.' },
   surge: { name: 'Surge', blurb: 'Glitches hunt in the dark. Same rewards, more heartbeat.' },
 };
 // S-33 Weather (D-087, D-097, weather.js): one event at a time, every WEATHER_EVERY_S[0] + rand × [1] s of play (start to

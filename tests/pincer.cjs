@@ -135,7 +135,7 @@ async function nodeChecks(check) {
     check(`S-73a pincer: Surge contact ${want} each (6 + tier step)`, Math.abs(dmg - want) < 1e-6 && Math.abs(dmg2 - want) < 1e-6, JSON.stringify({ dmg, dmg2, want }));
   }
   { // Drift: a touch takes TRACER_TAKE worth each (S-74b); one killed, the other flees, then fades and is gone
-    const L = cross('drift'), g = L.g; g.cargo.shard = 5 + 2 * C.TRACER_TAKE; const each = Array(C.TRACER_TAKE).fill('shard').join();
+    const L = cross('drift'), g = L.g; g.upgrades.cargo = 4; g.cargo.shard = 5 + 2 * C.TRACER_TAKE; const each = Array(C.TRACER_TAKE).fill('shard').join();
     const a = near(L, 'lead', 14), b = near(L, 'flank', -14); a.mate = b; b.mate = a; b.searchT = 0; b.pi = 0;
     const hp = g.player.integrity; frame(L, 3);
     const took = { a: a.carry.join(), b: b.carry.join(), left: g.cargo.shard, hp: g.player.integrity === hp };
