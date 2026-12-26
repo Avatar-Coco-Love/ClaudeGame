@@ -4,7 +4,7 @@ import { CELL, T, RINGS, RESOURCE, ORE_KIND, ANOMALY_KINDS, MINIMAP_WINDOW_CELLS
 import { noteGel } from './gel.js';
 import { orePing } from './oreping.js';
 import { markAlpha } from './research.js';
-import { BEACON_COLOR, RELAY_COLOR } from './craft.js'; import { drawRoadMarks } from './road.js'; import { drawWorkMarks } from './work.js'; import { drawAskMark } from './askui.js';
+import { BEACON_COLOR, RELAY_COLOR } from './craft.js'; import { drawRoadMarks } from './road.js'; import { drawWorkMarks } from './work.js'; import { drawAskMark } from './askui.js'; import { drawWanderMark } from './wanderview.js';
 import { drawSpireMarks } from './spire.js';
 import { drawSpireBand } from './spirehint.js';
 import { drawAnomalyMarks } from './anomaly.js';
@@ -122,6 +122,7 @@ export function drawMinimap(r, canvas = r.minimap, m = r.mctx, kinds = null, vie
   drawBossMarks(m, g, sc, note); // S-60a: a seen lair, hollow; filled once down
   drawSpireMarks(m, g, sc, note); // S-27: a hollow hexagon at each found Spire, always shown after
   drawFeintMarks(m, g, sc, note); // S-78c: a Feint in the core's sight, a filled violet diamond
+  drawWanderMark(m, g, sc); // S-118b: the Wanderer while it is here
   drawAskMark(m, g, sc); // S-116b: a white ring about the site the Nexus asks for
   drawYou(r, m, g.player.x * sc, g.player.y * sc, !!view);
   m.setTransform(1, 0, 0, 1, 0, 0);

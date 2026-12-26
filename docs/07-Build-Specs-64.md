@@ -1,7 +1,7 @@
 # 07 — Build Specs, part 64: the last four of the players' list, ready to build (Design 412)
 
 Continues `07-Build-Specs-60.md` … `-63.md`; where they differ, this part wins (D-493…496). One PR each.
-**Build order:** S-115b, S-116b, S-118b, S-117c, then S-113c (`07-Build-Specs-59.md`).
+**Build order:** S-115b ✅, S-116b ✅, S-118b ✅, S-117c, then S-113c (`07-Build-Specs-59.md`).
 
 **Design 412 play-test** (v1.35.352; an outpost of five things on an awake old work, 1280 × 800 and 390 × 844; scratch probes):
 - **The tie lines read at once** on both screens: thinner than the road, the bead shows which end is fed. The map too.
@@ -40,7 +40,7 @@ Parts 60 and 62 stand (12 texts, first met only, 12 s apart, holds, "said later"
   Loaded with its site already done: cleared, unpaid. `growSave`: `ask` is `FREE` (an index); a World code or New Cycle starts with none.
 - Checks (`ask.cjs`): part 60's, plus: an asked site has a mark; the goal line is back after 8 s; save 47 loads with none; reload on the paying frame pays once.
 
-## S-118b — the Wanderer (closes M45; no save change)
+## S-118b — the Wanderer ✅ built (v1.37.357, D-500 for what changed)
 Part 61's rule, with a path prototype (24 seeds × 6 distances, 12–110 cells out, all families on):
 - **The whole path is worked out as it enters** (45 s at 1.5 cells/s = 67 cells; ≤ 24 headings, 1–3 needed, a few ms), so it can't go wrong halfway: it aims to pass 4 cells
   from the core, then curves; a fan of headings looks 9 cells ahead. Kept clear by 2 cells: every site's cells, vaults, Spires, lairs, the Nexus ring + 3,

@@ -73,11 +73,12 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
 // LEANINGS key, default plain) lets leanrun replay a family's gate in a world leaning its way.
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', wander = 'off', knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
   const g = new Game({ seed, mode, audio, size, lean }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
   if (rift !== 'on') g.rift.force = 'off'; // S-57a (D-156): rifts only when asked (eventrun), so older gates keep their numbers
+  if (wander !== 'on') g.wander.force = 'off'; // S-118b (D-500): the Wanderer only when asked (wanderrun), the same rule
   if (knot !== 'on') clearKnots(g); // S-99a (D-356): knots only when asked, the same rule
   if (work !== 'on') clearWorks(g); // S-118a1: old works only when asked (S-118a2 workrun), so the older gates keep their numbers
   if (seam !== 'on') clearSeams(g); // S-102a (D-387): seams only when asked (S-102c seamrun), the same rule

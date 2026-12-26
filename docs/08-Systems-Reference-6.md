@@ -49,3 +49,6 @@ line, or a later addition to an earlier line, goes here.
 - **The Nexus asks** (S-116b, D-494, D-499): `ask.js` `ASKS` (family → list, done, lost), `askable`, `updateAsk` (last in `game.update`: pays `ASK_PAY` into the bank,
   event `ask`), `game.ask` = `{ fam, i, say }`. `askui.js`: `askNext(g, log, another)` picks when the Nexus tab is drawn, `askRow`, `askHint` / `askTick`, `drawAskMark` on both
   maps. A new kind of site joins by one row in `ASKS`, `DO` and `SEEN`. Save: `ask` (48). `ask.cjs`.
+- **The Wanderer** (S-118b, D-495, D-500): `wander.js`: `updateWander` (after `updateRift`; its third argument = a sheet is open), `game.wander` = `{ start, visit, last, lights }`,
+  `planPath` over `shutCells` (**a new family of sites must be added there**), `callWanderer` enters now. Events `wander` (gift), `wander-dive`. Never saved. `force` 'off' in every
+  bot (`runBot` `wander: 'on'` to have it). `wanderview.js`: body, light, map mark, toasts, `wanderHum` → `music.wander`. `wander.cjs`; pay gate `wanderrun`.

@@ -5,7 +5,7 @@ import { drawPulseMarks } from './beam.js';
 import { CELL, CHUNK, T, RESOURCE, ORE_KIND, NEXUS_RADIUS, LIGHT_RADIUS, GLITCH_FADE_S, GLITCH_R, GLITCH_COLORS, SCAN_RADIUS, SCAN_SPEED, SCAN_RING_GLOW, PULSE_RANGE, BEACON_GLOW, WAKE_FRAME_PX, ANOMALY_KINDS, PICKUP_FRAMES } from './config.js';
 import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
-import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js';
+import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js'; import { drawWander } from './wanderview.js';
 import { drawSinks } from './heatsink.js';
 import { drawWards } from './ward.js'; import { drawHail } from './hail.js';
 import { drawDecoys } from './decoy.js';
@@ -101,7 +101,7 @@ export class Renderer {
 
   attach(game) {
     this.game = game;
-    this.lightSets = [game.beacons, game.relays, game.spireLights, game.works.lights]; // S-16, S-22, S-28: the same arrays, so a new light shows at once
+    this.lightSets = [game.beacons, game.relays, game.spireLights, game.works.lights, game.wander.lights]; // S-16, S-22, S-28: the same arrays, so a new light shows at once
     this.chunks.clear();
     const w = game.world;
     this.mini.width = w.w; this.mini.height = w.h;
@@ -243,7 +243,7 @@ export class Renderer {
     drawHunters(this, ctx); // S-72: Tracers + their trail, likewise
     drawHomeRing(this, ctx, left, top, vw, vh); // S-116a: how far ore banks itself
     drawRoadPreview(this, ctx); // S-117d: only cells already explored
-    drawHail(this, ctx); // S-115b: the ring pulse at a kind just met
+    drawWander(this, ctx, left, top, vw, vh); drawHail(this, ctx); // S-118b: seen coming; S-115b: the ring pulse at a kind just met
     this.drawScan(ctx);
     ctx.restore();
 

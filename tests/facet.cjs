@@ -234,7 +234,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     if (shots) await page.screenshot({ path: `${shots}/facet-relit-${vw}x${vh}.png` });
     check(`${vw}×${vh} ${mode}: the last facet relights it: toast "Spire relit (1/5)" on screen, mode "${mode}", the hint goes, its light opens the dark (S-28)`,
       after.lit && after.mode === mode && /Spire relit \(1\/5\)/.test(after.toast) && after.tl >= 0 && after.tr <= vw && !/facet/.test(after.hint)
-      && after.sets === '0,0,1,0' && after.dark < before.dark - 30, JSON.stringify({ before: before.dark, after }));
+      && after.sets === '0,0,1,0,0' && after.dark < before.dark - 30, JSON.stringify({ before: before.dark, after }));
     await ctx.close();
   }
 }

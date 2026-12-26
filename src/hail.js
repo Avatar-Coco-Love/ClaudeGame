@@ -1,5 +1,5 @@
 // S-115b the first meeting (M43, D-493 / D-497): the first time a kind is met (log.js `scanLog`), one toast says what to do, a soft cue
-// sounds and a ring pulses at it; the first time one is done, "Log: Knot done (4 / 18)". Texts: each LOG row's `hail`; a kind without one
+// sounds and a ring pulses at it; the first time one is done, "Log: Knot done (4 / 19)". Texts: each LOG row's `hail`; a kind without one
 // is met in silence, since another toast speaks there. One at a time, HAIL_GAP_S apart, never over another toast, and held back while a
 // foe is within HAIL_FOE_R cells, in a Wake, at a boss (its own kind's words excepted) and before the first upgrade.
 // What is still to say is a set in memory (`todo`), looked at every LOG_SCAN_S: a kind is said while a live one is in the core's light,

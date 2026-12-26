@@ -178,3 +178,17 @@ export const WORK_PAY = { veil: { shard: 20, prism: 6 }, deep: { shard: 30, pris
 // S-116b the Nexus asks (D-494, ask.js): ▲ on top of the asked site's own pay, and how long the hint slot says a new ask.
 export const ASK_PAY = { veil: 2, beyond: 4 }, ASK_SAY_S = 8;
 export const WORK_COURT = 4.4, WORK_CLEAR = 4, WORK_TRIES = 1200, WORK_WAKE_S = 0.8;
+
+// S-118b the Wanderer (M45, D-495 / D-500, wander.js): a visit every WANDER_EVERY_S[0] + rand × [1] s of play (rng['wander']); it enters
+// WANDER_IN cells from the core and flies WANDER_SPEED cells/s for WANDER_S s. Its path is planned whole: ≤ WANDER_TRIES headings (none clean: again in WANDER_RETRY_S), aimed to
+// pass WANDER_PASS cells beside the core, then curving WANDER_CURVE rad a cell; it steers by looking WANDER_LOOK cells ahead, turns
+// ≤ WANDER_TURN rad a cell, keeps WANDER_CLEAR cells from every site's cells and the Nexus ring + 3. Rock within WANDER_BORE cells of the
+// line opens WANDER_LEAD cells before it. Within WANDER_NEAR cells for WANDER_KEEP_S in all, it leaves its ring's WANDER_PAY. A beam
+// within WANDER_HIT cells of its middle for WANDER_HURT_S (a Pulse burst: at once) sends it away.
+export const WANDER_EVERY_S = [420, 180], WANDER_IN = 14, WANDER_SPEED = 1.5, WANDER_S = 45, WANDER_NEAR = 6, WANDER_KEEP_S = 20;
+export const WANDER_TRIES = 24, WANDER_PASS = 4, WANDER_LOOK = 9, WANDER_CURVE = 0.03, WANDER_TURN = 0.3, WANDER_CLEAR = 3, WANDER_NEXUS = 3;
+export const WANDER_BORE = 1.1, WANDER_LEAD = 1.5, WANDER_HIT = 1.2, WANDER_HURT_S = 0.25, WANDER_FADE_S = 1.2, WANDER_RETRY_S = 5;
+export const WANDER_PAY = [{ shard: 12 }, { shard: 16, prism: 3 }, { shard: 14, prism: 5 }, { shard: 14, prism: 5, tide: 1 }, { shard: 14, prism: 5, calx: 1 }]; // wanderrun: 24 ◆ / 30 / 33 worth paid 1.38 × the mining it takes the place of
+// Its look (wanderview.js): radius WANDER_R cells, a light of its own WANDER_LIGHT cells; its bed (music.js `held`) fades in from WANDER_HEAR cells.
+export const WANDER_R = 2, WANDER_LIGHT = 2.5, WANDER_HUE = '#ffc4de', WANDER_HEAR = 14;
+export const MUSIC_WANDER = { gain: 0.08, hz: 73.4, triMix: 0.35, lowpassHz: 260, wobbleHz: 0.35, wobble: 0.35, rampS: 0.5 };

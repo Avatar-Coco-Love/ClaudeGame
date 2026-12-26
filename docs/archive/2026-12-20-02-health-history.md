@@ -9,3 +9,6 @@ Build 386: play-test to the first Spire, B-176 the hint wraps on portrait phones
 
 ## Moved from `02` in Design 412 (word for word)
 Design 397: the players' big four specced (D-475, `07-…-60/61`); Build 398: S-114b the place ring, dense as stone, the beam's label (D-476); Audit 399: B-180, B-181 (D-477); Build 400: S-115a the Log (D-478); Build 401: S-117a light roads (D-479);
+
+## Moved from `02` in Build 416 (word for word)
+Design 402: Log rules two lines, roads measured, specs checked (D-480…482, `07-…-62`); Build 403: owner's feedback, no words where you mine (D-483, B-182); Audit 404: toasts to the bottom edge (D-484), B-183, B-184; Build 405: S-117d a road shows what it needs (D-485); Build 406: S-116a home ore (D-486);

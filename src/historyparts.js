@@ -1,6 +1,7 @@
 // S-96a (D-326): Version History's data. The archived changelog parts, newest first (history.cjs checks this list
 // against docs/archive), and each minor's milestone name, one line per minor (D-046 / D-108: minor = milestones shipped).
 export const HISTORY_PARTS = [
+  'changelog-v1.35.340-v1.35.343.md',
   'changelog-v1.35.338-v1.35.339.md',
   'changelog-v1.35.334-v1.35.337.md',
   'changelog-v1.35.331-v1.35.333.md',
@@ -88,6 +89,7 @@ export const MINOR_NAMES = {
   '1.31': 'M37 the World code', // D-446: ships with S-108b
   '1.33': 'M39 the world link', // D-458: ships with S-110b
   '1.34': 'M40 the goal said', // D-462: ships with S-111b
+  '1.37': 'M45 old works and the Wanderer', // D-500: closes with S-118b, before M44
   '1.36': 'M43 the Log and the living Nexus', // D-499: closes with S-116b
   '1.35': 'M41 the way out', // D-467: ships with S-112b
   '1.32': 'M38 the world remembered', // D-452: ships with S-109b
