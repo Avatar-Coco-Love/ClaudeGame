@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.39.362 — 2026-12-26
+**A shorter way home.** When your hold keeps filling far from the Nexus, the game now tells you about the Relay ⊕, which banks your cargo out there.
+- After two trips that filled up 36 cells out or more, "Cargo full" names it instead of the arrow. Close to home it points to the arrow again.
+- Back at the Nexus, once you can pay for one, the hint line says where to craft it. Craft or place a Relay and both lines are gone for good.
+- The Relay's row in Craft says what it is worth: a miner far out earns a third more with one.
+
 ## v1.39.361 — 2026-12-26
 **Walls that stay.** With the Weave beam, rock you build beside a lit light road no longer fades: set rock, yours for good, in Drift and Surge alike.
 - Weave within 4 cells of a Beacon that is joined to the Nexus (or a post of an old work you woke) and the cell stays, also after a reload: rooms, courts, chokes in a tunnel. Up to 160 a world.
@@ -76,15 +82,3 @@ a gap in it, and at its end a grey machine, two triangles that don't quite meet.
 ## v1.35.348 — 2026-12-24
 **Planning, no change in play.** The next pieces are measured and drawn up: old, broken light roads out in the Veil and Deep that wait for one
 Beacon of yours, and roads that make what stands beside them work better.
-
-## v1.35.347 — 2026-12-24
-**The Nexus brings home what its light reaches.** Once you have Radiance, ore you break inside the Nexus's light flies to the Nexus and banks itself.
-- It takes no room in your cargo, and works with a full one. It isn't a deposit, so an Anomaly's buff lives on.
-- A thin ring shows how far the light reaches: 13 cells at level 1, 25 at level 5. A Geode planted inside it needs no trips.
-
-## v1.35.346 — 2026-12-24
-**A road shows what it needs.** While you carry a Beacon, dotted lines show what it would join from where you are.
-- **Bright** dots: set it down here and it joins. **Dim** dots: something is in the way, and each cell in the way gets a thin outline. Mine those
-  and the road joins. No line: too far.
-- Near a Beacon that is still dark, its line and the cells in its way stay on show, even when you carry none.
-- **A Beacon costs 2 ▲** (was 5), so a road is worth building. Its text now says a road must reach the Nexus.

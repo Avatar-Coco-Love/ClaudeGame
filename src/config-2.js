@@ -203,3 +203,6 @@ export const PACE_GAP_MAX_S = 180, PACE_SHARE = 0.85, PACE_GAP_MED_S = 165, PACE
 // S-117c set rock (M44, D-496 / D-504, weave.js): a cell woven within SET_R cells of a lit road node, more than SET_CLEAR from a Spire's or a
 // lair's middle and on no road's line stays for good (T.SET, saved), at most SET_MAX a world; anywhere else it is an ordinary Weave.
 export const SET_R = 4, SET_CLEAR = 12, SET_MAX = 160;
+
+// S-119a the long way home (M46, D-505, haul.js): a hold that fills ≥ HAUL_FAR cells from the Nexus on HAUL_TRIPS trips names the Relay.
+export const HAUL_FAR = 36, HAUL_TRIPS = 2;

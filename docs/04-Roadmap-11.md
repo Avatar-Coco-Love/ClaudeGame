@@ -49,5 +49,5 @@ S-118a1 ✅ old works (D-489) · S-118a2 ✅ an awake one powers roads (D-491) �
 S-117a ✅ Beacons join (D-479) · S-117d ✅ a road says what it needs (D-485) · S-117b ✅ a road powers what stands beside it (D-492) · S-117c ✅ set rock (D-509).
 
 ## M46 — the second hour, said (D-505, `07-Build-Specs-65.md`) → v1.40
-S-119a a Relay named when the way home is long (one adds a third to a far miner's income, three 80 %) · S-119b where Lumen ● is, and "Research ready".
+S-119a ✅ (D-510) a Relay named when the way home is long (one adds a third to a far miner's income, three 80 %) · S-119b where Lumen ● is, and "Research ready".
 Then **ask the owner for a second play-test round** with his friends before speccing more content.

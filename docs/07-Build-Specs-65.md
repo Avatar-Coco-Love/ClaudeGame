@@ -36,7 +36,7 @@ Three small changes, one rerun of every gate:
 - Names checked against the code: the list in part 64 is whole. `wander.js` needs nothing (it opens `ROCK` / `DENSE` only). `BORE` in `anti.js` and `DIG` in `burrower.js` stay without it.
 - B-187 in the same PR: `weaveRefusal` asks `workCell`.
 
-## S-119a — the long way home, said (M46; no save change)
+## S-119a ✅ — the long way home, said (built v1.39.362, D-510: the Nexus line's words, one fill a trip)
 - **When:** the hold has filled ≥ `HAUL_FAR` 36 cells from the Nexus twice in this world's session, and no Relay is carried or placed. Then "Cargo full — follow the arrow back to the Nexus" reads
   "**Cargo full. A Relay ⊕ (Craft) would bank it out here**": the place where the walk is felt, no new line in the slot.
 - **At the Nexus**, while that is so and the bank covers a Relay (40 ◆ + 12 ▲): "Tap Craft: a Relay ⊕ banks far ore" in place of "Tap Core Matrix to upgrade" (key text on desktop). Short of it: as today.

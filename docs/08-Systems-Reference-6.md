@@ -56,3 +56,4 @@ line, or a later addition to an earlier line, goes here.
   needs a `job` line (checked); wait on the game's own clock, not a fixed sleep.
 - **Set rock** (S-117c, D-496, D-504, D-509): `weave.js` `setHere` decides, `layWoven` lays `T.SET` or `T.WOVEN`; `game.weave.set` (cell indices, saved as `set`, format 49, `loadSet` last of the
   loaders), `gates` (a woven cell on a lit line: the road read as it was). `setBroken`: the ◆ back. Drawn by `terrain.js` `paintSet`. To `flow.js` it is rock. `setrock.cjs`.
+- **The long way home** (S-119a, D-510): `haul.js`: `haulTick` (each frame, from `main.js`), `game.haul` (never saved), `fullLine`, `haulCraftLine`; `HAUL_FAR` 36, `HAUL_TRIPS` 2. `haul.cjs`.
