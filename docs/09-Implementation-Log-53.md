@@ -22,3 +22,11 @@ Continues `09-Implementation-Log-52.md` (part 52 at 7.9 KB after audit 414). New
 - Screenshots viewed (1280, 390): seen coming in the dark, bright when near, the arc fills, the gift's toast then the Log's. Every gate reran (`game.js`, `surgebot.mjs`).
 - First full smoke 1,439 / 1,442: `facet.cjs` × 2 and `relay.cjs` spell out how many lights each of the Renderer's light sets holds; there is a fifth set now (the
   Wanderer's, empty there), so their expected lists got one more 0. The Grained world build read 1.09× plain (limit 1.15).
+
+## Session 417 — Design: pace, the thief in Drift, the second hour (v1.37.358, D-501…506)
+- No gameplay code. Played: a road down a Wanderer's tunnel, the ask (screenshots at 1280 and 390 viewed; both read well). Everything else by bots on scratch copies.
+- S-113c could not have passed as specced; now prices, bite and gate are prototyped together: Drift 65 of 72 seeds, Surge 71 of 72, `huntrun` unchanged.
+- **B-189** (open, S-113c): in Drift a Tracer's bite (34 worth) empties a new player's whole hold. Found by asking why one pace seed bought nothing.
+- **S-117c** checked against the code: names whole; one check asked for hunters that can't come (D-504).
+- Nearly a mistake: `parity.mjs` alone says Surge pays double; the journey (upgrades by minute, less Integrity) says equal. Measure what the player gets, not one rate.
+- The largest number found: three Relays add 80 % income, the whole second half of the Matrix 31 %. Specced as S-119a.

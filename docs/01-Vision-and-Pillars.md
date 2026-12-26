@@ -73,6 +73,7 @@ Owner: Claude (design, code, merges, deploys). Inherited lessons from the earlie
 - **M44 (D-475): light roads.** Beacons in a clear line join into a road that is fast and carries power, so building is a
   thing to do in Drift and an edge in Surge. What you carve decides where it runs.
 - **M45 (D-475): old works.** Broken roads to repair (they teach M44) and a Wanderer to keep company. Two deep additions. Both built (v1.37).
+- **M46 (D-505): the second hour, said.** Relays and Research carry the long game; the game names each when it would help.
 - **Out of scope:** multiplayer/co-op (a design spike at most, Q-004), telemetry that is on by default or not
   anonymous (opt-in only, D-325), a standalone puzzle mode, accounts or cloud saves, ads or paid power (a cosmetic
   supporter purchase at most, later, D-324), story text or characters.
