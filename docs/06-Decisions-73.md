@@ -38,3 +38,20 @@ Continues `06-Decisions-72.md` (part 72 full after D-488). Same rules: supersede
 - **A Ward waiting for its next bolt when the light arrives waits 0.5 s at most.** Pick-up of a Relay stays at 2 cells (part 62).
 - **Said in two places:** the tie line in the world, one sentence on each Craft row (part 61). No toast, no word at the thing (D-483).
 - Rejected: a tie shown to an old work's post not seen yet (it would give the hall away); power for a Decoy (spent on use).
+
+## D-493 — Design 412: a reach ring shows only while it answers a question
+- **Relay's ring while you carry cargo near it, Heat Sink's while your beam is hot inside it, Ward's while you are about to place one** (built with S-115b). Three faint
+  rings at once say nothing on a phone; one clear ring says where the Relay banks. Rejected: a colour each (they still cross); no rings (power's wider reach would be unseen).
+
+## D-494 — S-116b: the Nexus's ask pays 2 ▲ / 4 ▲, at once, and leaves the hint slot to the goal
+- Supersedes part 60's 4 / 8 ▲ "at the next bank" and its place in the hint slot. The trip costs 6–11 worth and the site pays for itself, so 6 / 12 worth
+  on top is already a clear yes. From minute 5 there is always something to ask, so a standing hint would hide the world's goal for good.
+- Rejected: an ask without pay (then it is only a map mark); a saved debt paid at the next deposit (state for nothing).
+
+## D-495 — S-118b: the Wanderer's path is planned whole, passes the core, and leaves ore standing
+- Planned at entry: 144 of 144 prototype paths clear of every site. Pay ~30 worth (35 s of attention), not a minute of mining; its own gate, `wanderrun`.
+- Rejected: steering as it goes (can box itself in); eating the ore in its way (the player's ore, gone); leaving it as pickups (pay without the company).
+
+## D-496 — S-117c: set rock is its own cell type, and falls back to Weave
+- Hunters wait at woven walls because those open again; a lasting one of that type would switch the hunt off. Outside its rules a cell is laid as ordinary Weave: no new
+  refusals to learn. Rejected: a stall clock behind woven walls (undoes B-120); refusing to weave on a road's line (a 45 s gate there is a good Surge tool).
