@@ -199,3 +199,7 @@ export const TRACER_TAKE_HOLD = 0.45;
 // The reward gate (tools/pacerun.mjs): the greedy miner's longest wait between two upgrades in its first 15 min is ≤ PACE_GAP_MAX_S on
 // ≥ PACE_SHARE of the seeds, ≤ PACE_GAP_MED_S on the median one; its last ◆-only row comes at ≥ PACE_OPEN_MIN_S; Drift ÷ Surge in PACE_BAND.
 export const PACE_GAP_MAX_S = 180, PACE_SHARE = 0.85, PACE_GAP_MED_S = 165, PACE_OPEN_MIN_S = 45, PACE_BAND = [0.88, 1.12];
+
+// S-117c set rock (M44, D-496 / D-504, weave.js): a cell woven within SET_R cells of a lit road node, more than SET_CLEAR from a Spire's or a
+// lair's middle and on no road's line stays for good (T.SET, saved), at most SET_MAX a world; anywhere else it is an ordinary Weave.
+export const SET_R = 4, SET_CLEAR = 12, SET_MAX = 160;

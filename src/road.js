@@ -50,7 +50,7 @@ function build(game, R) {
     const cells = lineCells(w, a.x, a.y, x1, y1);
     for (const c of cells) R.watch.add(c);
     if (!cells.every(c => w.cells[c] === T.EMPTY)) return false;
-    links.push({ key: b ? `${Math.min(a.i, b.i)}-${Math.max(a.i, b.i)}` : `${a.i}`, a: a.i, x0: a.x, y0: a.y, x1, y1, on: false, bc: !a.work || (!!b && !b.work), ends: b ? [a, b] : [a] });
+    links.push({ key: b ? `${Math.min(a.i, b.i)}-${Math.max(a.i, b.i)}` : `${a.i}`, a: a.i, x0: a.x, y0: a.y, x1, y1, on: false, cells, bc: !a.work || (!!b && !b.work), ends: b ? [a, b] : [a] });
     return true;
   };
   R.powered = new Set(); const queue = []; // in the order the light reaches them

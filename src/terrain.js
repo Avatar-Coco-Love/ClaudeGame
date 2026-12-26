@@ -2,6 +2,7 @@
 // The Renderer's chunk cache (render.js `getChunk`) calls this when a chunk is first seen or was mined (dirty).
 import { CELL, CHUNK, T, MATERIAL, ORE_KIND, GEL_RGB, GEL_ALPHA } from './config.js';
 import { DENSE_MARK } from './config-2.js';
+import { lattice } from './weave.js';
 import { paintFacets } from './facets.js';
 
 let blur = 1; // shadowBlur ignores the transform: × the chunk's scale
@@ -74,6 +75,18 @@ function paintDenseMarks(g, w, x0, y0) {
   g.globalAlpha = 1;
 }
 
+/** S-117c: set rock is woven rock's lattice, steady, on a filled plate that a woven cell lacks: that it stays shows at a glance. */
+function paintSet(g, w, x0, y0) {
+  const m = MATERIAL[T.SET]; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = m.edge;
+  for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
+    if (w.get(x0 + x, y0 + y) !== T.SET) continue;
+    g.fillStyle = m.fill; g.fillRect(x * CELL + 3, y * CELL + 3, CELL - 6, CELL - 6);
+    lattice(g, x * CELL, y * CELL);
+    g.globalAlpha = 0.25; g.lineWidth = 5; g.stroke(); g.globalAlpha = 0.95; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+  }
+  g.lineCap = 'butt'; g.lineJoin = 'miter';
+}
+
 /** `k` (audit 84): the canvas is pre-scaled by zoom·dpr, so draw through k and scale the (transform-free) shadow blurs.
  *  `facets` (S-80): faceted rock over the fills; off on graphics Low (quality 2), where a mined chunk's repaint costs most. */
 export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
@@ -87,7 +100,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   // Pass 1: fills + subtle bevel.
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
-    if (t === T.EMPTY || t === T.WOVEN) continue; // S-79a: a woven cell is drawn per frame (weave.js drawWoven)
+    if (t === T.EMPTY || t === T.WOVEN || t === T.SET) continue; // S-79a: a woven cell is drawn per frame (weave.js drawWoven)
     const m = w.look(x0 + x, y0 + y, t);
     g.fillStyle = m.fill;
     g.fillRect(x * CELL, y * CELL, CELL, CELL);
@@ -103,6 +116,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
     const gx = x0 + x, gy = y0 + y;
     if (w.inBounds(gx, gy) && w.gel[gy * w.w + gx] && w.get(gx, gy) === T.EMPTY) paintGel(g, w, gx, gy, x * CELL, y * CELL);
   }
+  paintSet(g, w, x0, y0);
   paintSpires(g, w, x0, y0);
   // Pass 2: ore gems (glowing).
   g.shadowBlur = 10 * blur;
@@ -152,7 +166,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   g.lineWidth = 2; g.lineCap = 'round'; g.shadowBlur = 8 * blur;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const gx = x0 + x, gy = y0 + y, t = w.get(gx, gy);
-    if (t === T.EMPTY || t === T.WOVEN) continue;
+    if (t === T.EMPTY || t === T.WOVEN || t === T.SET) continue;
     const m = w.look(gx, gy, t);
     g.strokeStyle = m.edge; g.shadowColor = m.edge;
     const px = x * CELL, py = y * CELL;

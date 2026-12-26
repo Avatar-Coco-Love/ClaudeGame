@@ -1,6 +1,6 @@
 // S-99a Knots (M28, D-356): a lone T.KNOT cell sealed in Veil / Deep rock. The beam may cut round it, never into it:
 // broken, the knot shatters (no pay, the site spent). Intent vs realized: the player carves a moat; the knot is freed only
-// when its 8-connected solid region (not EMPTY, not WOVEN) is ≤ KNOT_ISLE cells, checked after any break within KNOT_NEAR
+// when its 8-connected solid region (not EMPTY, not laid by hand) is ≤ KNOT_ISLE cells, checked after any break within KNOT_NEAR
 // cells (Chebyshev) of a live knot, by anyone (beam, Pulse, Arc, the Echo, a Burrower). Freed, it pays KNOT_PAY at its
 // cell as forced pickups and the cell opens (no yield). One rule in Drift and Surge. KNOT_COUNT sites a ring, chosen on the
 // world as generated (a grown world's from its 160 frame, `framed`), each site its own stream 'knot:' + k (D-025). Saved:
@@ -113,7 +113,7 @@ export function loadKnots(game, raw) {
 export const saveKnots = game => game.knots.sites.map(s => (s.on ? s.state : LIVE));
 export const liveKnots = game => game.knots.sites.filter(s => s.on && s.state === LIVE);
 
-const solid = t => t !== T.EMPTY && t !== T.WOVEN;
+const solid = t => t !== T.EMPTY && t !== T.WOVEN && t !== T.SET;
 
 /** The knot's 8-connected solid region as a Set of cell indices; the flood stops at `cap` + 1 cells (never the whole cave). */
 export function islandCells(world, s, cap = KNOT_ISLE) {

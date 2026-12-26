@@ -54,3 +54,5 @@ line, or a later addition to an earlier line, goes here.
   bot (`runBot` `wander: 'on'` to have it). `wanderview.js`: body, light, map mark, toasts, `wanderHum` → `music.wander`. `wander.cjs`; pay gate `wanderrun`.
 - **Smoke lanes** (D-508): `tests/lanes.cjs` `runLanes`: `job(name, browser => …)` in `smoke.cjs`, two at a time; `ALONE` = files that time real frames, last. A new test file
   needs a `job` line (checked); wait on the game's own clock, not a fixed sleep.
+- **Set rock** (S-117c, D-496, D-504, D-509): `weave.js` `setHere` decides, `layWoven` lays `T.SET` or `T.WOVEN`; `game.weave.set` (cell indices, saved as `set`, format 49, `loadSet` last of the
+  loaders), `gates` (a woven cell on a lit line: the road read as it was). `setBroken`: the ◆ back. Drawn by `terrain.js` `paintSet`. To `flow.js` it is rock. `setrock.cjs`.

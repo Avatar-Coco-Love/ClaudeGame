@@ -68,7 +68,7 @@ const toastGap = (pg, large, boss) => pg.evaluate(async ([large, boss]) => {
 
 async function browserChecks(browser, url, check, errors, shots) {
   const { devices } = require('playwright'), { BEAM_NOTE } = await import('../src/beamnote.js'), { T } = await import('../src/config.js');
-  const kinds = Object.entries(T).filter(([, t]) => t !== T.EMPTY && t !== T.KNOT && t !== T.WOVEN); // a Knot cell stands only in its own site; Woven rock breaks at a touch
+  const kinds = Object.entries(T).filter(([, t]) => t !== T.EMPTY && t !== T.KNOT && t !== T.WOVEN && t !== T.SET); // a Knot cell stands only in its own site; Woven and set rock break at a touch
   for (const [vw, vh, touch] of [[1280, 800, false], [390, 844, true], [568, 320, true]]) {
     const ctx = await browser.newContext(touch ? { isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: devices['Pixel 7'].userAgent, viewport: { width: vw, height: vh } } : { viewport: { width: vw, height: vh } });
     const pg = await ctx.newPage(); pg.on('pageerror', e => errors.push('beamnote: ' + e.message));

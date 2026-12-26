@@ -25,7 +25,7 @@ export function framedEach(world, spires, fn) {
 export const freeSpires = world => framed(world, null, w => chooseSpires(w.seed, null, null, w.w, w.h));
 
 /** toSave() keys growSave moves (`SHIFTED`) or carries as they are (`FREE`): a check fails on a key in neither. */
-export const SHIFTED = ['size', 'frame', 'player', 'pickups', 'explored', 'broken', 'beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodes', 'geodeLoose', 'spires', 'seeps', 'bolides', 'bosses'];
+export const SHIFTED = ['size', 'frame', 'player', 'pickups', 'explored', 'broken', 'beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodes', 'geodeLoose', 'set', 'spires', 'seeps', 'bolides', 'bosses'];
 export const FREE = ['v', 'seed', 'mode', 'bank', 'cargo', 'upgrades', 'nexus', 'research', 'beamMode', 'craft', 'stats', 'integrity', 'vaultSkip', 'gelSkip', 'gel',
   'chordSkip', 'chords', 'seepSkip', 'bolideSkip', 'temperSkip', 'tempers', 'knotSkip', 'knots', 'seamSkip', 'seams', 'workSkip', 'works', 'ask', 'lean', 'ended', 'endedAt', 'feintSeen', 'triad', 'anti', 'cycle', 'records', 'anomalies', 'buffs', 'echoOrder', 'echoLevels', 'weatherCancel'];
 
@@ -43,7 +43,7 @@ export function growSave(s) {
   const out = { ...s, size: N, frame: F, explored: bits(s.explored), broken: bits(s.broken), bosses: [] }; // a new lair stamps as for an old save
   if (s.player) out.player = { x: s.player.x + px, y: s.player.y + px };
   out.pickups = (Array.isArray(s.pickups) ? s.pickups : []).filter(Array.isArray).map(([k, x, y, kp]) => [k, x + px, y + px, kp]);
-  for (const k of ['beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodeLoose']) out[k] = cells(s[k]);
+  for (const k of ['beacons', 'relays', 'sinks', 'wards', 'decoys', 'geodeLoose', 'set']) out[k] = cells(s[k]);
   out.geodes = (Array.isArray(s.geodes) ? s.geodes : []).map(e => e && typeof e === 'object' ? { ...e, i: cell(e.i), grown: cells(e.grown) } : e);
   out.spires = Array.isArray(s.spires) ? s.spires.map(q => q && typeof q === 'object' ? shiftSite(q, O, F, N) : q) : s.spires;
   out.seeps = Array.isArray(s.seeps) ? s.seeps.map(cells) : [];

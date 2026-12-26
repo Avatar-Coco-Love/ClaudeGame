@@ -29,7 +29,7 @@ Three small changes, one rerun of every gate:
   at 15 and 45 min (measured 0.97, 0.94). A miss is a pay to fix, never the bound.
 - Checks: `refract.cjs`' prices; `tracer.cjs`: a new hold full of ◆ loses 9, a hold of 140 loses 34, Surge none; the gate FAILs on the old prices (once, in a scratch copy).
 
-## S-117c — set rock (part 64 stands, with these; closes M44 → v1.39; save 49)
+## S-117c ✅ — set rock (built v1.39.361, D-509; part 64 stands, with these; closes M44; save 49)
 - **The check "hunters give up and new ones come" was wrong.** Prototype, 6 seeds, 90 s: hunters start 16–24 cells out *on floor joined to the core*, so behind any closed wall, natural rock
   included, none ever comes; with one cell open they come as before. Check that instead: closed set box, 0 spawned, 0 waiting; one gap, ≥ 1 reaches the core.
 - **A closed den is allowed** (D-504): it is what natural rock already gives, it stands only ≤ 4 cells from a lit road, and a miner shut in earns Drift's pay without the kills.

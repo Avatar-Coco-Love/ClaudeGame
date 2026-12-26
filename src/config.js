@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.38.360';
+export const VERSION = '1.39.361';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -88,7 +88,7 @@ export const DEPOSIT_TICK_S = 0.035; // one cargo item banked per tick inside th
 export const HURT_INVULN_S = 0.5, HURT_KNOCKBACK = 320; // after a hit: grace seconds, push speed (px/s)
 export const RESPAWN_INVULN_S = 2, RESPAWN_CLEAR_PX = 900; // after a death: grace seconds; Glitches within this of the Nexus vanish
 
-export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16, CHORD: 17, TEMPER: 18, KNOT: 19, SEAM: 20 };
+export const T = { EMPTY: 0, ROCK: 1, DENSE: 2, CRYSTAL: 3, PRISM: 4, BEDROCK: 5, VAULT: 6, CACHE: 7, LUMEN: 8, SPIRE_SHELL: 9, SPIRE: 10, FACET: 11, TIDE: 12, CALX: 13, BOSS_CORE: 14, BOSS_PLATE: 15, WOVEN: 16, CHORD: 17, TEMPER: 18, KNOT: 19, SEAM: 20, SET: 21 };
 export const CHORD_HP = 0.55, CHORD_EDGE = '#c6ff5a'; // S-89a (D-286): × the ring's hpMul, as rock (S-89c, D-291: 0.7 → 0.55, the 4-cell Veil strike at L0); lime (colours.cjs: vs ring edges by colour, vs ores by its bars)
 
 export const MATERIAL = {
@@ -108,6 +108,7 @@ export const MATERIAL = {
   [T.BOSS_CORE]: { hp: 40, fill: '#3a1a08', edge: '#ffa040', yield: null }, // S-60a boss core (BOSS_CORE_HP): × 0 while a plate stands (boss.js)
   [T.BOSS_PLATE]: { hp: 16, fill: '#3a1024', edge: '#ff8aa8', yield: null }, // S-60a boss plate (BOSS_PLATE_HP): no ring multiplier, no yield
   [T.WOVEN]: { hp: 0.001, fill: '#0a1a24', edge: '#ebffff', yield: null }, // S-79a Weave: any beam hit breaks it; drawn per frame (weave.js)
+  [T.SET]: { hp: 0.001, fill: '#12303c', edge: '#ebffff', yield: null }, // S-117c set rock: a Weave that stays; any beam hit opens it; in the chunk (terrain.js)
   [T.CHORD]: { hp: CHORD_HP, fill: '#223a10', edge: CHORD_EDGE, yield: null }, // S-89a Chord: pays only when its site resolves (chord.js)
   [T.TEMPER]: { hp: TEMPER_HP, fill: TEMPER_FILL, edge: TEMPER_EDGE, yield: null }, // S-94a Temper: cut only hot; the vein's last cell pays (temper.js)
   [T.KNOT]: { hp: KNOT_HP, fill: KNOT_FILL, edge: KNOT_EDGE, yield: null }, // S-99a Knot: broken it shatters; freed by a moat it pays (knot.js)
@@ -261,7 +262,7 @@ export const RESEARCH = [
   { id: 'wide', name: 'Wide Beam', desc: 'Beam mode: cuts 3 cells wide, a little slower', cost: 25 },
   { id: 'pulse', name: 'Pulse Beam', desc: 'Beam mode: hold, then release a long shot through 3 cells', cost: 40 },
   { id: 'arc', name: 'Arc Beam', desc: 'Beam mode: hits jump to 2 more of the same ore or creature', cost: 35 }, // S-55 (D-151)
-  { id: 'weave', name: 'Weave Beam', desc: 'Beam mode: build short-lived rock to block a path', cost: 45 }, // S-79a (D-237)
+  { id: 'weave', name: 'Weave Beam', desc: 'Beam mode: build rock. It fades, but stays by a lit road', cost: 45 }, // S-79a (D-237)
   { id: 'echo', name: 'Echo', desc: 'A small helper that follows you to mine or defend', cost: 30 }, // S-42 (D-108), S-69
 ];
 // S-42 Echo (D-108, echo.js): follows down a BFS field from the core's cell, blinks back when stranded, Gathers exposed ore.

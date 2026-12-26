@@ -70,7 +70,7 @@ export function paintFacets(g, w, x0, y0) {
   let top = null;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
-    if (t === T.EMPTY || t === T.WOVEN) { open.push(x, y); continue; }
+    if (t === T.EMPTY || t === T.WOVEN || t === T.SET) { open.push(x, y); continue; }
     if (!faceted(t)) { rest.push(x, y, t, null); continue; } // bedrock, structures: refilled flat last
     const e = w.look(x0 + x, y0 + y, t).edge;
     let list = cells.get(e); if (!list) cells.set(e, list = []);

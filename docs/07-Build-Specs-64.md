@@ -55,7 +55,7 @@ Part 61's rule, with a path prototype (24 seeds × 6 distances, 12–110 cells o
   worth 0.9–1.2, Surge ÷ Drift 0.9–1.1.
 - Checks: part 61's, plus: a path planned through a Beacon leaves it standing; no visit in the tutorial; it waits while a Nexus sheet is open.
 
-## S-117c — set rock (closes M44; save format 49: `set`)
+## S-117c ✅ — set rock (D-509; save format 49: `set`)
 - **A cell type of its own, `T.SET`,** not a woven cell without a clock (D-496): hunters wait, with no stall clock, behind *woven* cells because those will open
   (`flow.js` `f.w`, `hunter.js` `sealed`). Behind a wall that never opens they would wait for ever: no more hunters in Surge. Against
   `T.SET` they path round or give up.
