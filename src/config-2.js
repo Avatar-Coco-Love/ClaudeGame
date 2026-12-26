@@ -162,6 +162,9 @@ export const BEACON_PICK_R = 1; // B / ✦ within this many cells of a Beacon pi
 
 // S-115a the Log (log.js): how often the live world is looked at for a kind newly met or done.
 export const LOG_SCAN_S = 0.5;
+// S-115b the first meeting (hail.js): seconds between two, a foe this near (cells) holds one back, how long its toast and ring pulse last,
+// and the reach rings (D-493): their alpha, and how far outside its reach (cells) a Relay shows it to a core with cargo.
+export const HAIL_GAP_S = 12, HAIL_FOE_R = 8, HAIL_S = 3.2, REACH_A = 0.35, RELAY_REACH_A = 0.5, RELAY_REACH_NEAR = 3;
 
 // S-116a (D-486, home.js): the ring at the edge of the Nexus's light (alpha), and how long banked home ore's streak flies.
 export const HOME_RING_A = 0.3, HOME_STREAK_S = 0.45;

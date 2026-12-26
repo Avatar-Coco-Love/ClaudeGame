@@ -26,10 +26,10 @@ the rest of the queue; after it, S-113c (`pacerun` gate, closes M42) and part 10
 
 ## Design 397 ✅ the big four, specced (D-475; `07-Build-Specs-60.md` / `-61.md`)
 What they asked → what gets built. Build order, one PR each (Design 402, D-481): S-115a ✅, S-117a ✅, S-117d ✅ (roads show what they
-need, D-485), S-116a ✅ (D-486), S-118a1 ✅ (D-489), S-118a2 ✅ (D-491), S-117b ✅ (D-492), S-115b, S-116b, S-118b, S-117c. Changes to the specs: `07-Build-Specs-62.md`, then `-63.md`,
-`-64.md` (Design 412 ✅, D-493…496: the four still open).
+need, D-485), S-116a ✅ (D-486), S-118a1 ✅ (D-489), S-118a2 ✅ (D-491), S-117b ✅ (D-492), S-115b ✅ (D-497), S-116b, S-118b, S-117c. Changes to the specs: `07-Build-Specs-62.md`, then `-63.md`,
+`-64.md` (Design 412 ✅, D-493…496: four specs checked).
 1. **More events and encounters, more structures, a sense of learning:** S-118a ✅ old works (a broken light road to repair) ·
-   S-118b the Wanderer (a visitor to keep company) · S-115b the first meeting says what a thing is.
+   S-118b the Wanderer (a visitor to keep company) · S-115b ✅ the first meeting says what a thing is.
 2. **A glossary of events that shows which you have done:** S-115a ✅ the Log ("?", met, done; survives a New World).
 3. **The Nexus does more than be a hub, Radiance included:** S-116a ✅ ore broken in its light banks itself · S-116b the Nexus
    asks for a site you have met and not done.

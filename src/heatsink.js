@@ -5,8 +5,8 @@
 import { CELL, T, KILN_RING, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, HEATSINK_GAP, HEATSINK_R, HEATSINK_MUL, HEATSINK_PICK_R,
   HEATSINK_RGB, PLACE_BURST } from './config.js';
 
-
 import { sinkReach } from './power.js';
+import { REACH_A } from './config-2.js';
 
 export const SINK_COLOR = `rgb(${HEATSINK_RGB})`;
 
@@ -85,19 +85,22 @@ function pentagon(ctx, x, y, r) {
   ctx.closePath();
 }
 
-/** World pass: an upright pentagon outline with a slow inner pulse; a faint floor ring at its reach while the core is inside. */
+/** D-493: how bright a Heat Sink's reach ring is: only for a core inside it whose beam is hot. */
+export const sinkRingA = (game, s) => game.heat > 0 && Math.hypot(game.player.x - s.x, game.player.y - s.y) <= sinkReach(game, s) ? REACH_A : 0;
+
+/** World pass: an upright pentagon outline with a slow inner pulse; a floor ring at its reach (sinkRingA). */
 export function drawSinks(r, ctx, left, top, vw, vh) {
   const ss = r.game.sinks;
   if (!ss.length) return;
-  const g = r.game, p = g.player, pulse = g.motionOn() ? 0.5 + 0.5 * Math.sin(r.time * 1.6) : 0.5;
+  const g = r.game, pulse = g.motionOn() ? 0.5 + 0.5 * Math.sin(r.time * 1.6) : 0.5;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = SINK_COLOR; ctx.fillStyle = SINK_COLOR;
   for (const s of ss) {
-    const R = sinkReach(g, s);
+    const R = sinkReach(g, s), a = sinkRingA(g, s);
     if (s.x + R < left || s.x - R > left + vw || s.y + R < top || s.y - R > top + vh) continue;
-    if (Math.hypot(p.x - s.x, p.y - s.y) <= R) {
-      ctx.globalAlpha = 0.16; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);
+    if (a) {
+      ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.setLineDash([3, 7]);
       ctx.beginPath(); ctx.arc(s.x, s.y, R, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
     }

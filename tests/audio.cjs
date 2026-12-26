@@ -78,12 +78,13 @@ async function renderSfx([script, secs]) {
       const p = re[k] * re[k] + im[k] * im[k]; tot += p; if (k * sr / N > 4000) hi += p; if (k * sr / N > 2000) hi2 += p;
     }
   }
-  const r1 = x => Math.round(x * 10) / 10;
-  return { peakDb: r1(20 * Math.log10(peak || 1e-50)), loudS: loud / 20, above4k: r1(100 * hi / (tot || 1)), above2k: r1(100 * hi2 / (tot || 1)) };
+  const r1 = x => Math.round(x * 10) / 10; let top = 0; // rmsDb: the loudest 50 ms
+  for (let s = 0; s + W <= n; s += W) { let e = 0; for (let i = s; i < s + W; i++) e += buf[i] * buf[i]; top = Math.max(top, Math.sqrt(e / W)); }
+  return { rmsDb: r1(20 * Math.log10(top || 1e-50)), peakDb: r1(20 * Math.log10(peak || 1e-50)), loudS: loud / 20, above4k: r1(100 * hi / (tot || 1)), above2k: r1(100 * hi2 / (tot || 1)) };
 }
 const ONE_SHOTS = ["break('rock')", "break('lumen')", "pickup('prism')", 'deposit(0)', 'depositDone(3)', 'beamStart()', 'upgrade()',
   'cache()', 'scan()', 'scanCache()', 'beacon()', 'beacon(true)', 'modeSwitch()', 'pulse(1)', 'pulseFizzle()', 'hurt()', 'enemyDie()', 'spit()', 'full()', 'spire()',
-  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'ui()', 'geode()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
+  'facet(true)', 'facet(false)', 'spireRelit()', 'anomaly()', 'anomalyEnd()', 'echoBlink()', 'overheat()', 'ventTell()', 'crunch()', 'riftOpen()', 'riftClose()', 'bossThump()', 'ember()', 'bossSting()', 'feat()', 'ui()', 'geode()', 'hail()', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()', 'temperDull()', 'temperKey()', 'seepDrip(0)', 'seepDrip(4)', 'seepFull()', 'bolideHum()', 'bolideKnock()', 'knotTick()', 'knotCrack()', 'seamClick()', 'seamTick()', 'seamChime()', 'seamCrack()', 'triadSnap()', 'triadKnit()', 'triadRise()', 'triadBreak()', 'antiRise()', 'antiOpen()', 'antiBore()', 'antiUndone()'];
 
 async function measure(page, secs = 4, vol = 0.7) { return page.evaluate(renderBeam, [secs, vol]); }
 
@@ -128,6 +129,9 @@ async function browserChecks(browser, url, check, errors) {
   const ge = shots['geode()'], pk = shots["pickup('prism')"]; // S-88b: a Geode grew (every 40–90 s per Geode), under the pickup ceiling
   check('Geode growth chime: two soft notes, peak under the pickup tick, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-88b)',
     ge && ge.peakDb > -60 && ge.peakDb < pk.peakDb && ge.above2k < 1 && ge.loudS <= 0.5, JSON.stringify({ ge, pk }));
+  const ha = shots['hail()']; // S-115b: a first meeting (≤ 12 a player, ≥ 12 s apart)
+  check('First-meeting cue: two soft notes, peak and RMS at or under the pickup tick, < 1 % energy > 2 kHz, loud ≤ 0.5 s (S-115b)',
+    ha && ha.peakDb > -60 && ha.peakDb <= pk.peakDb && ha.rmsDb <= pk.rmsDb && ha.above2k < 1 && ha.loudS <= 0.5, JSON.stringify({ ha, pk }));
   const chn = ['chordNote(0)', 'chordNote(3)', 'chordResolve(4)', 'chordSilence()'], chs = {}; // S-89b: struck note (lowest, highest), resolve (4 notes), silence
   for (const k of chn) chs[k] = shots[k] || await pg.evaluate(renderSfx, ['a.' + k, 1.5]);
   check('S-89b chord sounds: struck note, resolve, silence each under the pickup tick, audible, < 1 % energy > 2 kHz, loud ≤ 0.5 s',

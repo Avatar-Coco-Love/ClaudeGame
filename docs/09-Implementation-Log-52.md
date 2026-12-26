@@ -57,3 +57,12 @@ Continues `09-Implementation-Log-51.md` (part 51 at 6.8 KB after session 406). N
 - Hail and Log toasts in the real toast box at five sizes: 1 line at 390, ≤ 2 at Large. The ask line mocked in the Nexus tab at 390 × 844: two lines, all rows still there.
 - **B-187** (open, fixed with S-117c): a cell can be woven over an old work's post or machine; found by reading `weaveRefusal`. Harmless: it opens after 45 s, the lane dark meanwhile.
 - Found on paper: part 61's set rock would have ended the hunt (a woven wall holds hunters without a clock); part 60's ask would have hidden the goal line.
+
+## Session 413 — Build: S-115b the first meeting (v1.35.354, D-497)
+- New `src/hail.js` (`Hail`, `held`, `inLight`, `drawHail`), `hail` texts in `log.js`, ring rules in `craft.js` / `heatsink.js` / `ward.js`. No save change.
+- `hail.cjs` drives the real LogBook and Hail; in play a planted-beside Chord speaks, struck it pays first and the Log line follows. New file, so it can't pass on v1.35.353; the
+  ring and beam-note checks read functions and nulls that weren't there.
+- Cue: loudest 50 ms -47.0 dBFS against a pickup's -40.6, peak -39.4 against -27.6. Every text 1 line at 390 px, ≤ 2 at Large.
+- Screenshots viewed: the Chord's toast and ring at 390 × 844; an outpost with cargo there: one ring, the Relay's, easy to follow (three before).
+- Observed on paper: held "at a boss", the Gyre's words could never be said; its own kind is excepted. No bug found.
+- Two older checks met the new rules: the Heat Sink ring check now heats the beam (and wants none cold), the Feat toast check waits its turn behind the Log's line.

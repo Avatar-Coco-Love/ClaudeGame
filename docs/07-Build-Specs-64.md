@@ -11,7 +11,7 @@ Continues `07-Build-Specs-60.md` … `-63.md`; where they differ, this part wins
   one per 1.8 min. A third are out of the light again by the time a hold ends, and all but 4 of 132 were met again: part 62's rule is needed and works.
 - **Asks:** by minute 5 it has seen 3–4 undone sites, by 10 six, by 20 eleven to thirteen, of 5–6 kinds; the nearest stays ~28 cells out.
 
-## S-115b — the first meeting (no save change)
+## S-115b ✅ — the first meeting (D-497)
 Parts 60 and 62 stand (12 texts, first met only, 12 s apart, holds, "said later"), with these changes:
 - **`scanLog` returns the ids newly met** (`[]` when only `done` rose, and a second value for "changed"); `LogBook.tick` hands them to a new `src/hail.js` with a
   queue, a clock and the in-memory "still to say" set. `near` records the last cell it said yes to: that is where the ring pulse goes.

@@ -8,6 +8,7 @@ import { CELL, T, NEXUS_RADIUS, BEACON_COST, BEACON_STOCK, BEACON_MAX, BEACON_GA
 import { BEACON_PICK_R } from './config-2.js';
 import { roadJoined } from './road.js';
 import { relayReach } from './power.js';
+import { RELAY_REACH_A, RELAY_REACH_NEAR } from './config-2.js';
 import { workCell } from './work.js';
 import { SPIRE_HALF } from './spire.js';
 import { sinkRefusal, sinkAt, pickUpSink, makeSink, SINK_COLOR } from './heatsink.js';
@@ -224,7 +225,10 @@ export function loadRelays(game, list) {
   }
 }
 
-/** S-22 world pass: ⊕ (a ring with a slow-turning cross) and a faint dashed ring at the bank radius. */
+/** D-493: how bright a Relay's bank ring is: only for a core with cargo, inside it or near. */
+export const relayRingA = (game, q) => game.cargoTotal() > 0 && Math.hypot(game.player.x - q.x, game.player.y - q.y) <= relayReach(game, q) + RELAY_REACH_NEAR * CELL ? RELAY_REACH_A : 0;
+
+/** S-22 world pass: ⊕ (a ring with a slow-turning cross) and a dashed ring at the bank radius (relayRingA). */
 export function drawRelays(r, ctx, left, top, vw, vh) {
   const rs = r.game.relays;
   if (!rs.length) return;
@@ -233,11 +237,13 @@ export function drawRelays(r, ctx, left, top, vw, vh) {
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = RELAY_COLOR;
   for (const q of rs) {
-    const R = relayReach(r.game, q);
+    const R = relayReach(r.game, q), a = relayRingA(r.game, q);
     if (q.x + R < left || q.x - R > left + vw || q.y + R < top || q.y - R > top + vh) continue;
-    ctx.globalAlpha = 0.22; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
-    ctx.beginPath(); ctx.arc(q.x, q.y, R, rot * 0.25, rot * 0.25 + Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
+    if (a) {
+      ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
+      ctx.beginPath(); ctx.arc(q.x, q.y, R, rot * 0.25, rot * 0.25 + Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.globalAlpha = 0.95; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(q.x, q.y, 10, 0, Math.PI * 2); ctx.stroke();
     ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(rot);

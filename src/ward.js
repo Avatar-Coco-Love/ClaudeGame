@@ -9,6 +9,9 @@ import { CELL, T, NEXUS_RADIUS, WARD_COST, WARD_STOCK, WARD_MAX, WARD_GAP, WARD_
   WARD_RGB, PLACE_BURST } from './config.js';
 import { beamFoes } from './spitter.js';
 import { wardEvery } from './power.js';
+import { placeKind } from './craft.js';
+import { liftKind } from './placeui.js';
+import { REACH_A } from './config-2.js';
 
 export const WARD_COLOR = `rgb(${WARD_RGB})`;
 
@@ -111,18 +114,21 @@ function sight(ctx, x, y, r, rot) {
   ctx.stroke();
 }
 
-/** World pass: the sight, a dot that brightens as the next bolt nears, the shot line, and a faint WARD_R ring near the core. */
+/** D-493: how bright the Wards' reach rings are: only while a Ward is what B / ✦ would place. */
+export const wardRingA = game => game.craft.ward > 0 && placeKind(game) === 'ward' && !liftKind(game) ? REACH_A : 0;
+
+/** World pass: the sight, a dot that brightens as the next bolt nears, the shot line, and its WARD_R ring (wardRingA). */
 export function drawWards(r, ctx, left, top, vw, vh) {
   const ws = r.game.wards;
   if (!ws.length) return;
-  const g = r.game, p = g.player, R = WARD_R * CELL, rot = g.motionOn() ? r.time * 0.5 : 0;
+  const g = r.game, a = wardRingA(g), R = WARD_R * CELL, rot = g.motionOn() ? r.time * 0.5 : 0;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = WARD_COLOR; ctx.fillStyle = WARD_COLOR; ctx.lineCap = 'round';
   for (const s of ws) {
     if (s.x + R < left || s.x - R > left + vw || s.y + R < top || s.y - R > top + vh) continue;
-    if (Math.hypot(p.x - s.x, p.y - s.y) <= R + 2 * CELL) {
-      ctx.globalAlpha = 0.14; ctx.lineWidth = 1; ctx.setLineDash([2, 8]);
+    if (a) {
+      ctx.globalAlpha = a; ctx.lineWidth = 1; ctx.setLineDash([2, 8]);
       ctx.beginPath(); ctx.arc(s.x, s.y, R, 0, Math.PI * 2); ctx.stroke();
       ctx.setLineDash([]);
     }

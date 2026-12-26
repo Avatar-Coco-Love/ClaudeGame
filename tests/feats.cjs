@@ -140,7 +140,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
   const t = await pg.evaluate(async () => { const g = window.__lumen.game, { checkFeats } = await import('/src/feats.js');
     const quiet = checkFeats(g) === 2; g.events.length = 0; g.featsSeen = new Set(['kinds']); g.notify('rift-close'); return quiet; });
-  await pg.waitForTimeout(400);
+  await pg.waitForFunction(() => /^Feat: /.test(document.getElementById('toast').textContent), null, { timeout: 8000 }).catch(() => {}); // S-115b: the Log's "Rift done" may be up first
   const tt = await pg.evaluate(() => document.getElementById('toast').textContent);
   check('S-66b Feats: the page toasts "Feat: Rift runner (2 / 6)"', /Feat: Rift runner \(2 \/ 6\)/.test(tt), JSON.stringify({ tt, t }));
   if (shot) await pg.screenshot({ path: shot.replace(/\.png$/, '-toast.png') });
