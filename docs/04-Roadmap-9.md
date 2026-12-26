@@ -63,3 +63,5 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Audit 414** (sweep in-session: S-115b, S-117b, S-118a2). B-188 fixed (D-498). Debt two audits carried: the 320 × 568 boss toast ✅ (44 → 123 px), the `config-2.js` rerun ✅
   (keys read values), 378's list: slice 7 ✅ touch's last three loops (31 → 21 s). Open: parallel workers, fewer gate seeds (Design); B-187 with S-117c.
 - **Design 417** (D-506): "fewer gate seeds" closed, no. Parallel browser workers are Audit 419's debt slice. `workrun`'s bank trip leaves the ring half unloaded (session 416): same audit.
+- **Audit 419** (sweep in-session: S-116b, S-118b, S-113c): no bug in play. 378's list closed: browser files in two lanes ✅ (D-508), `workrun` ✅. Open: **B-190**, the pay
+  gates' bots turn back half unloaded, so mining looks a third poorer than it is (`09-…-53`, Design 422); B-187 with S-117c.

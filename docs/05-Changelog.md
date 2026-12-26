@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.38.360 — 2026-12-26
+**A health check, no change in play.** The newest parts of the game were read through again (the Nexus's asks, the Wanderer, the new prices) and hold up.
+
 ## v1.38.359 — 2026-12-26
 **A steadier climb.** The next upgrade is closer, above all in your first quarter of an hour, in Drift and Surge alike.
 - Core Matrix levels cost less the higher you go: level 3 takes 20 ◆ + 2 ▲ (was 23 + 3), level 6 takes 84 ◆ + 8 ▲ (was 107 + 12). What you own stays yours.

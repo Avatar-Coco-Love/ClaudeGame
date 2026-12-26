@@ -1,7 +1,0 @@
-info: start veil: pay / cost 1.000 (0.8–1.4), way out 0.17 min, at the site 0.00 min, mined before 46.4 worth/min, cost 38.0, pay 38.0, woke 24/24, deaths 0
-info: start deep: pay / cost 0.984 (0.8–1.4), way out 0.30 min, at the site 0.19 min, mined before 46.4 worth/min, cost 67.1, pay 66.0, woke 24/24, deaths 0
-info: start band: Surge / Drift pay / cost 0.948 (0.9–1.1)
-mid veil: pay / cost 1.249 (0.8–1.4) ok, way out 0.11 min, at the site 0.00 min, mined before 56.1 worth/min, cost 30.4, pay 38.0, woke 24/24, deaths 0
-mid deep: pay / cost 1.277 (0.8–1.4) ok, way out 0.18 min, at the site 0.05 min, mined before 56.1 worth/min, cost 51.7, pay 66.0, woke 24/24, deaths 0
-mid band: Surge / Drift pay / cost 0.970 (0.9–1.1) ok
-gate: works PASS (S-118a2, 12 seeds × 2 modes × 2 rings)
