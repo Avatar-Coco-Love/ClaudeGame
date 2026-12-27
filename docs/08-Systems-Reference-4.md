@@ -26,7 +26,7 @@ and add new systems here (or a new part) rather than in `02`.
 - Crafting (S-16, `craft.js`): Beacons (light), Relays (remote deposit, S-22/S-34), Heat Sinks (S-51, D-141, `heatsink.js`: Kiln heat gain × 0.4 within 5 cells),
   Wards (S-56, D-153/154, `ward.js`: ▲8 ◆30, 1.2 hp / 0.8 s at the nearest creature ≤ 4 cells; no loot), Decoys (S-77a, D-212,
   `decoy.js`: a hunter seeing one ≤ 6 cells circles it 3 s (D-239), never touching, then it is spent; S-77b2, D-218 / D-220: Nexus Lure ▲30, refilled as items bank). Pick (S-95, D-319): Craft-tab "Place this next". `08`.
-- Bolides (S-92a/b, `bolide.js`): towed home by 2-wide roads, 2×2 turns (D-311); gate `bolidrun` (D-313). `08-…-3`.
+- Bolides (S-92a/b, `bolide.js`): towed home by 2-wide roads, 2×2 turns (D-311); gate `bolidrun` (D-313, D-511). `08-…-3`.
 - Temper (S-94a…d, `temper.js`): 6 Kiln veins, cut at heat ≥ 0.5, map legend row (D-329); gate `temperrun` (D-328; ≥ 10 veins a mode, D-333). `08-…-3`.
 - Knot (S-99a, `knot.js`, D-356 / D-360): 4 Veil + 4 Deep `T.KNOT` cells sealed in rock; its 8-connected solid island ≤ 9 frees it (pay), a hit shatters it; read `knotview.js` (D-361/363). `07-…-41`; map: part 5.
 - Seeps (S-91a…c, `seep.js`): 6 sealed springs; a carve wakes a 40-cell flood (ore beside +2). `08-…-3`.

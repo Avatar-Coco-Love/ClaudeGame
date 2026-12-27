@@ -12,8 +12,9 @@ export const BOLIDE_COUNT = { veil: 2, deep: 2 }, BOLIDE_GAP = 10, BOLIDE_TRIES 
 export const BOLIDE_R = 0.7, BOLIDE_TOUCH = 2, BOLIDE_LINE = 1.5, BOLIDE_TAUT = 3, BOLIDE_DRAG = 0.8;
 export const BOLIDE_K = 220, BOLIDE_DAMP = 30, BOLIDE_DT_MAX = 0.05;
 // Banked once when its centre is inside NEXUS_RADIUS. S-92c (D-313, bolidrun): 30 ◆ + 6 ▲ / 40 + 12 paid ~6× the mine
-// route's worth / min (a Veil trip, road and all, is ~12 s at the mid build), so ÷ 5: worth 9 / 15 (Deep ≈ 1.7× the way).
-export const BOLIDE_PAY = { veil: { shard: 6, prism: 1 }, deep: { shard: 9, prism: 2 } };
+// route's worth / min (a Veil trip, road and all, is ~12 s at the mid build), so ÷ 5. D-511: 6 + 1 / 9 + 2 was 0.76 / 0.65 of what a miner who
+// banks its whole hold earns; worth 14 / 24 is 1.2 / 1.0 (Drift / Surge).
+export const BOLIDE_PAY = { veil: { shard: 8, prism: 2 }, deep: { shard: 12, prism: 4 } };
 // S-92b (D-310, bolideview.js): the bolide's hexagon, double outline and facet lines in BOLIDE_HUE (ember gold:
 // ΔE ≥ 25 vs every ring fill / edge, the seep and the chord, colours.cjs; vs the ores by shape). BOLIDE_TURN rad/s while
 // towed (none under reduced motion); the line at BOLIDE_LINE_A, BOLIDE_TAUT_A when taut.
@@ -65,7 +66,7 @@ export const LEAN_BLURB = { knot: 'twice the knots', chord: 'twice the chords', 
 // A break in grain (an end, or a path neighbour already open) opens the cell, no yield; the last one pays SEAM_PAY there.
 // A break out of grain snaps the seam: its cells left turn dense, no pay. SEAM_FILL / SEAM_EDGE: pale copper (colours.cjs).
 export const SEAM_COUNT = { veil: 3, deep: 3 }, SEAM_LEN = [7, 9], SEAM_GAP = 6, SEAM_TRIES = 4000, SEAM_INSET = 1; // D-387: gap 8 / inset 3 left Veil seams short
-export const SEAM_PAY = { veil: { shard: 5, prism: 4 }, deep: { shard: 7, prism: 6 } }; // S-102c (D-390): was 3◆+1▲ / 4◆+2▲ (seamrun: pay 0.38–0.43× the ring's mine)
+export const SEAM_PAY = { veil: { shard: 5, prism: 5 }, deep: { shard: 8, prism: 7 } }; // S-102c (D-390): was 3◆+1▲ / 4◆+2▲ (seamrun: pay 0.38–0.43× the ring's mine); D-511: 5◆+4▲ / 7◆+6▲ (0.98 / 0.78)
 export const SEAM_FILL = '#3a2616', SEAM_EDGE = '#f0b080';
 // S-102b (seamview.js): the open front's caps pulse at SEAM_PULSE_HZ; a beam held ≥ SEAM_WARN_S straight on an out-of-grain
 // seam cell ticks ≤ 1 / SEAM_TICK_S (the knot's warn rule, D-361; a graze stays quiet, D-362). In grain: never.

@@ -89,7 +89,7 @@ export function temperRun(seed, mode, build = BUILD, minutes = MINUTES) {
       return;
     }
     if (!cur) {
-      if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity, pick = null;
       for (const s of g.tempers.sites) {
         if (!s.on || s.paid || done.has(s) || t < (skipUntil.get(s) || 0) || !s.cells.some(c => w.explored[c])) continue;

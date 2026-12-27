@@ -44,13 +44,13 @@ Three small changes, one rerun of every gate:
 - Fits: ≤ 2 lines at 320 × 568 Large (`hintwrap`). Same in both modes; not in the tutorial.
 - Checks (`haul.cjs`): two far fills say it, one or a near one doesn't; crafted: gone; short of ▲ at the Nexus: today's line; reload: counts start again; the title's demo world never.
 
-## S-119b — where new tools come from (closes M46 → v1.40; no save change)
-- **When:** every shown Core Matrix row is ≥ level 3 and no ● was ever held (`seen(g, 'lumen')`). The hint slot then reads "**Gold Lumen ● buys new tools, 55+ cells out (you: n)**", before the
+## S-119b — where new tools come from (closes M46 → v1.40; no save change; words checked in Design 422, D-512)
+- **When:** every shown Core Matrix row is ≥ level 3 and no ● was ever held (`seen(g, 'lumen')`). The hint slot then reads "**Gold Lumen ● buys new tools, 55+ cells out (you: n)**" (`LUMEN_D`; 2 lines on a phone), before the
   goal line, after the ▲ wall; the goal line comes back with the first ●. (About minute 9 for the greedy miner; the Spires stand past 64, so it is on the way.)
-- **When the bank first covers a Research row and none is owned:** "Research ready — press E at the Nexus" (touch: "Research ready — back to the Nexus"), as the first upgrade does; at the
-  Nexus the panel opens on Research that once.
-- **The Echo's row says what it does for you:** "A small helper: mines beside you, or defends" (≤ 1 line at 390).
-- Checks (`lumenline.cjs`): the line shows, counts cells live, and goes with the first ● held; the goal line returns; Research ready once; a save that owns any Research never sees either.
+- **When the bank first covers a Research row and none is owned:** "Research ready — press E at the Nexus" (touch: "Research ready — back to the Nexus"), in "Upgrade ready"'s place in `hint()`. At
+  the Nexus: "**Research ready: tap Core Matrix**" ("press E"), before the Relay's line; the sheet opens on Research that once (`panelTab`).
+- **The Echo's row says what it does for you:** "**Mines beside you, a quarter more ore, or defends you**" (2 lines at 390, as every Research row).
+- Checks (`lumenline.cjs`; add the lines to `hintwrap`): the line shows, counts cells live, and goes with the first ● held; the goal line returns; Research ready once; a save that owns any Research never sees either.
 
 ## Not specced, on purpose
 More sites, bosses or rings. Since the players' list (D-473) came in, some twenty PRs have added or changed play; the next content should come from what players say to it. **After M46: ask the

@@ -34,6 +34,18 @@ async function nodeChecks(check) {
       [d, s].every(x => x >= 0.95 && x <= 1.3) && d / s >= 0.8 && d / s <= 1.25 && takes.every(n => n >= 1),
       `drift ×${d.toFixed(3)}, surge ×${s.toFixed(3)}, D÷S ${(d / s).toFixed(3)}, takes ${takes}, ${Date.now() - t1} ms`);
   }
+  // B-190 (D-511): the pay gates measure a site against mining, so the bot must mine as a player does: a trip home empties the hold.
+  {
+    const left = { full: [], edge: [] }, brain = (kind, home) => api => { const g = api.g, go = kind === 'full' ? api.full() : g.cargoRoom() < 2; // edge: as the bots asked until D-511
+      if (home.on && !go) { home.on = false; left[kind].push(g.cargoTotal()); }
+      if (go) { home.on = true; if (api.bankRun() === 'skip') api.tick(g.player); return; }
+      api.setGoal('ore', i => g.world.cells[i] === 3 || g.world.cells[i] === 4); if (api.drive() !== 'moving') { for (let k = 0; k < 30; k++) api.tick(g.player); api.setGoal('', null); } };
+    for (const kind of ['full', 'edge']) for (const mode of ['drift', 'surge']) runBot({ seed: 7919, route: 'hook', mode, build: 'mid', minutes: 6, anomaly: 'off', brain: brain(kind, { on: false }) });
+    const fs = require('fs'), dir = require('path').join(__dirname, '../tools'), run = fs.readdirSync(dir).filter(f => f.endsWith('run.mjs')).map(f => [f, fs.readFileSync(require('path').join(dir, f), 'utf8')]);
+    const early = run.filter(([, s]) => /if \(g\.cargoRoom\(\) < 2\) \{ if \(api\.bankRun/.test(s)).map(([f]) => f), asks = run.filter(([, s]) => /api\.full\(\)/.test(s)).length;
+    check('B-190 bot: a trip home ends with an empty hold (both modes; asking "room < 2?" each step turns round with cargo left), and every site gate goes home by api.full()',
+      left.full.length >= 4 && left.full.every(n => n === 0) && left.edge.some(n => n > 20) && !early.length && asks >= 8, JSON.stringify({ left, early, asks }));
+  }
 }
 module.exports = { nodeChecks };
 if (require.main === module) {

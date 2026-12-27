@@ -15,7 +15,7 @@ const worth = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 
 /** Banked worth a minute, one seed. */
 function rate(seed, build, mode, level) {
   let g = null;
-  const r = runBot({ seed, route: 'mine', build, mode, minutes: MINUTES, anomaly: 'off', setup: q => { g = q; q.nexusLevels.radiance = level; } });
+  const r = runBot({ seed, route: 'mine', whole: true, build, mode, minutes: MINUTES, anomaly: 'off', setup: q => { g = q; q.nexusLevels.radiance = level; } });
   return worth(g.bank) / Math.max(r.minutes, 1e-9);
 }
 const mean = (build, mode, level) => { let s = 0; for (let k = 1; k <= SEEDS; k++) { const v = rate(k * 7919, build, mode, level); if (V) console.log(build, mode, level, k * 7919, v.toFixed(2)); s += v; } return s / SEEDS; };

@@ -50,10 +50,10 @@ async function browserChecks(browser, url, check, errors, shot) {
   // S-115a (D-478): the site kinds' and bosses' rules moved to the Log; D-480 cut them to two lines (log.cjs reads the rows' own pays).
   check('S-115a Guide: a Log card heads it with an Open button; no site or boss paragraph is left',
     !!a.log && a.log.first && /^☰The LogEvery site, event and boss: .*Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
-  const { LOG } = await import('../src/log.js'), { SEAM_PAY } = await import('../src/config-2.js'), rule = id => LOG.find(r => r.id === id).line, P = k => `${SEAM_PAY.veil[k]}–${SEAM_PAY.deep[k]}`; // S-102c: a tune moves no text
+  const { LOG } = await import('../src/log.js'), { SEAM_PAY, BOLIDE_PAY } = await import('../src/config-2.js'), rule = id => LOG.find(r => r.id === id).line, P = (k, pay = SEAM_PAY) => `${pay.veil[k]}–${pay.deep[k]}`; // S-102c: a tune moves no text
   const RULES = { chord: 'Break all its cells within 4 s, or it falls silent. Carve in first; Arc and Pulse help.',
     seep: 'Open it and light floods the tunnels you carve. Ore beside the flood yields +2.',
-    bolide: 'Carve a way 2 wide and touch it to tow it. At the Nexus it banks 6–9 ◆ and 1–2 ▲.',
+    bolide: `Carve a way 2 wide and touch it to tow it. At the Nexus it banks ${P('shard', BOLIDE_PAY)} ◆ and ${P('prism', BOLIDE_PAY)} ▲.`,
     temper: 'Keep your beam on it: it cuts once the heat arc passes the tick. Pays 1 ⬟ and 8 ◆.',
     knot: 'Never cut it: carve round it; marked cells still tie it. Freed, it pays 2–3 ◆ and 1–2 ▲.',
     seam: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${P('shard')} ◆ and ${P('prism')} ▲.`,

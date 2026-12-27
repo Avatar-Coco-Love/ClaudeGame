@@ -108,7 +108,7 @@ export function knotRun(seed, mode, { plan = D, build = BUILD, minutes = MINUTES
     }
     if (!cur) {
       if (banking && g.cargoTotal() === 0) banking = false;
-      if (g.cargoRoom() < 2 || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full() || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity, pick = null;
       for (const s of g.knots.sites) {
         if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || (!tour && !square(s, KNOT_SEAL).some(c => w.explored[c]))) continue;

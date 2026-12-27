@@ -65,3 +65,5 @@ Continues the Debt list of `04-Roadmap-4.md` (7.8 KB at audit 324). Audits add h
 - **Design 417** (D-506): "fewer gate seeds" closed, no. Parallel browser workers are Audit 419's debt slice. `workrun`'s bank trip leaves the ring half unloaded (session 416): same audit.
 - **Audit 419** (sweep in-session: S-116b, S-118b, S-113c): no bug in play. 378's list closed: browser files in two lanes ✅ (D-508), `workrun` ✅. Open: **B-190**, the pay
   gates' bots turn back half unloaded, so mining looks a third poorer than it is (`09-…-53`, Design 422); B-187 with S-117c.
+- **Design 422** (D-511): B-190 ✅. Open for Audit 424: on the whole trip `biomefoe` Kiln Drift reads 0.834 (8 seeds: try 16) and `echobot`'s Drift share at level 2 39 % (≤ 35 %);
+  `pacerun` on it: S-113a's one-seed check (seed 2) becomes a pooled one.

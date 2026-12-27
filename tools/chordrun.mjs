@@ -64,7 +64,7 @@ export function chordRun(seed, mode, beam, build = BUILD, minutes = MINUTES, { l
     if (cur && cur.state !== 0 && phase !== 'collect') { phase = 'collect'; hold = COLLECT; } // resolved (pay to pull in) or silenced
     if (cur && phase === 'collect') { api.tick(p); if (--hold <= 0) { cur = null; phase = ''; api.setGoal('', null); } return; }
     if (!cur) {
-      if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of g.chords.sites) {
         if (!s.on || s.state !== 0 || t < (skipUntil.get(s) || 0) || (!tour && !s.cells.some(c => w.explored[c]))) continue;
