@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.364 — 2026-12-27
+**Where new tools come from.** Once your first upgrades are done, the game tells you what to look for next, and says when you can afford it.
+- With every Core Matrix row at level 3 and no Lumen ● yet, the hint line says what gold Lumen buys, how far out it lies, and how far out you are.
+- When your bank first covers a Research, you're told, and the Core Matrix opens on Research that one time.
+- The Echo's row says what it does for you: it mines beside you, a quarter more ore, or defends you.
+
 ## v1.39.363 — 2026-12-27
 **Bolides and Seams pay what the trip is worth.** Measured again against a miner who empties the whole hold, two finds paid less than the digging they took you from. The same in Drift and Surge.
 - A Bolide towed home banks 8–12 ◆ and 2–4 ▲ (was 6–9 and 1–2).
@@ -76,15 +82,3 @@ a Wanderer that passes through and leaves a tunnel, and walls that stay.
 ## v1.35.350 — 2026-12-25
 **Old works wake calmly.** The machine closes, then turns slowly. If you had been playing for a while it used to spin in a blur for a moment.
 - In the Tutorial, an old work outside the arena no longer shows through its edge.
-
-## v1.35.349 — 2026-12-24
-**Old works: broken light roads, waiting for one lamp.** Four halls now lie out in the dark, two in the Veil, two in the Deep: a lane of old posts with
-a gap in it, and at its end a grey machine, two triangles that don't quite meet.
-- Set a Beacon in the gap and the light runs through: the machine closes, turns and pays 20 ◆ + 6 ▲ (Veil) or 30 ◆ + 12 ▲ (Deep), once.
-- A Deep hall misses two posts, and rock has fallen across it. With a Beacon in hand, dotted lines show what it would join.
-- An awake work stays awake: take your Beacon back if you like. ⋈ marks a hall you have seen on the map; the Log has a row for it.
-- Your world gets them too, only where you haven't looked yet.
-
-## v1.35.348 — 2026-12-24
-**Planning, no change in play.** The next pieces are measured and drawn up: old, broken light roads out in the Veil and Deep that wait for one
-Beacon of yours, and roads that make what stands beside them work better.

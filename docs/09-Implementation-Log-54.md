@@ -22,3 +22,11 @@ Continues `09-Implementation-Log-53.md` (part 53 at 7.7 KB after session 420). N
 - S-119b tried on the screen at 320 × 568 (Large too), 360 and 390: lines fit; two changes to the spec (D-512). Screenshot viewed (Research at 390 × 844).
 - **B-192 (fixed):** `drawcost.cjs`' "20 light holes ≤ 2 × an empty frame" failed the first full smoke (2.10 ×) and fails on `main` here too (2.01–2.03 ×, three runs of three). The pools'
   sprites were drawn between pixels, so the canvas resampled each one. On whole pixels: 1.55–1.63 ×, 14.6 → 10 ms.
+
+## Session 423 — Build: S-119b where new tools come from (v1.40.364, D-513; closes M46)
+- New `lumenline.js` + `lumenline.cjs` (node: Drift, Surge and a 160 world; browser 1280 × 800 and 390 × 844). `hintwrap` sweeps the five new lines.
+- The Core tab, the ▲ wall and the ● line now read one list of rows (`shownRows`); the Hull rule was written twice before.
+- **The spec left "once" open:** the line ends when the Research tab was seen with a row covered, not at the first buy (D-513).
+- Seen on the screenshot at 390: the ● line broke inside "(you: 16)", leaving "16)" alone on line two. It now breaks before it.
+- Screenshots viewed (● line and Research at 390 × 844): all six Research rows show without scrolling, the Echo's in two lines.
+- No bugs found.

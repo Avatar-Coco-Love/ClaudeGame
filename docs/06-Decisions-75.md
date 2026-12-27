@@ -42,3 +42,10 @@ Continues `06-Decisions-74.md` (part 74 full after D-508). Same rules: supersede
 - **The Echo's row takes two lines,** like all its neighbours: the text beside the price is ~220 px wide on a 390 px phone, so "≤ 1 line" could not be met by any useful sentence. The
   room goes to what it is worth: "Mines beside you, a quarter more ore, or defends you".
 - "55+ cells" is true: in 48 worlds (160 and 256) the nearest ● lies 55–61 cells out and none nearer. The code reads `LUMEN_D`. The goal line for ● is two lines on every phone, as the Spire's is.
+
+## D-513 — S-119b as built: what "once" means
+- **"Research ready" lasts until the Research tab was seen with a row covered,** then it is gone, bought or not: a player saving 25 ● for Wide Beam must not lose the hint slot to a line he
+  has read. It is not saved, so a load says it once more. Rejected: until the first buy (it would hide the goal, the ▲ wall and every other line for many minutes); a save key for one line.
+- **It stands before "Upgrade ready"** and before the Relay's line at the Nexus, after the full hold and the Spire you stand in. After that one opening the sheet remembers your own tab again.
+- **Neither line shows in a world that owns any Research,** nor in the tutorial. A New Cycle starts without either, so both lines come again there, as the Spire's does. "Every shown row at 3" counts Hull where the Core tab lists it: one list,
+  `shownRows`, for the tab, the ▲ wall and this.

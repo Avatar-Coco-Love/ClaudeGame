@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.39.363';
+export const VERSION = '1.40.364';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -263,7 +263,7 @@ export const RESEARCH = [
   { id: 'pulse', name: 'Pulse Beam', desc: 'Beam mode: hold, then release a long shot through 3 cells', cost: 40 },
   { id: 'arc', name: 'Arc Beam', desc: 'Beam mode: hits jump to 2 more of the same ore or creature', cost: 35 }, // S-55 (D-151)
   { id: 'weave', name: 'Weave Beam', desc: 'Beam mode: build rock. It fades, but stays by a lit road', cost: 45 }, // S-79a (D-237)
-  { id: 'echo', name: 'Echo', desc: 'A small helper that follows you to mine or defend', cost: 30 }, // S-42 (D-108), S-69
+  { id: 'echo', name: 'Echo', desc: 'Mines beside you, a quarter more ore, or defends you', cost: 30 }, // S-42 (D-108), S-69
 ];
 // S-42 Echo (D-108, echo.js): follows down a BFS field from the core's cell, blinks back when stranded, Gathers exposed ore.
 export const ECHO_R = 6;                 // px collision radius

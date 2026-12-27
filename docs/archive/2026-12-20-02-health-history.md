@@ -17,3 +17,5 @@ Design 407: Radiance and home Geodes measured, S-118a / S-117b ready (D-487, D-4
 _Moved in session 421:_ Audit 409: B-185, B-186 (D-490); Build 410: S-118a2 an awake old work powers roads, gate `workrun` (D-491); Build 411: S-117b a lit road powers Geode, Relay, Ward, Heat Sink, gate `geoderun --powered` (D-492);
 
 _Moved in session 422:_ Design 412: road power seen, the last four specs checked (D-493…496, B-187); Build 413: S-115b the first meeting, reach rings (D-497);
+
+_Moved in session 423:_ Audit 414: B-188, a boss toast on its bar, gate keys read `config-2.js` by value (D-498); Build 415: S-116b the Nexus asks (D-499);
