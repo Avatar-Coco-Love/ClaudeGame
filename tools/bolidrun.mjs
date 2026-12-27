@@ -78,7 +78,7 @@ export function bolideRun(seed, mode, build = BUILD, minutes = MINUTES, { lean =
       cur = B.sites[B.latched]; road = null;
     }
     if (!cur) {
-      if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of B.sites) {
         if (!s.on || done.has(s) || (!tour && !bolideFootprint(s, W).some(c => w.explored[c]))) continue;

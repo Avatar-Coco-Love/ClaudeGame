@@ -50,7 +50,7 @@ export function gelRun(seed, mode, build = BUILD, minutes = MINUTES) {
     if (collect) { // after a take: sit by its ▲ pickups 2 s (the Attractor pulls them)
       if (t >= collect.until) collect = null; else { api.tick(collect); return; }
     }
-    if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+    if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
     const has = i => gel.sites[i].on && t >= skipUntil[i] && (beadCount(g, i) > 0 || (gel.ripples[i] && gel.ripples[i].state !== 'gone'));
     if (target < 0 || !has(target)) {
       if (target >= 0) chase[target] = null;

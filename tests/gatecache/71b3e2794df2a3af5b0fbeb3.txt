@@ -1,0 +1,5 @@
+solvable: 1536 sites, worst strike 76.5 % of the 4 s window (≤ 80 %; 160/7919 veil 4 cells 3.06 s), reach 90.5 px (≤ 96) ok
+mid drift: struck 187, resolved 161 (86.1 %), silenced 26, tries 189 (gave up 0), chord share 8.2 % of banked worth (69.44 / min), by beam focus 44/45, wide 28/42, pulse 44/54, arc 45/46, deaths 0, stuck 0
+mid surge: struck 200, resolved 167 (83.5 %), silenced 33, tries 201 (gave up 0), chord share 7.5 % of banked worth (79.15 / min), by beam focus 49/50, wide 24/43, pulse 43/53, arc 51/54, deaths 1, stuck 0
+mid band: Surge / Drift resolved per struck 0.970 [90 % interval 0.92–1.02, 100.0 % of 4000 draws in band, meets it] (0.8–1.25) ok; chord share 8.2 % (expect ≤ 10 %) ok
+gate: chord PASS (S-89c, 32 seeds × 20 min, CHORD_HP 0.55, CHORD_WINDOW_S 4)

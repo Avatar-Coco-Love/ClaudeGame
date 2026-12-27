@@ -38,7 +38,8 @@ export function drawLight(r, ctx) {
     const x = ((wx - r.cam.x) * r.zoom + r.w / 2) / 2, y = ((wy - r.cam.y) * r.zoom + r.h / 2) / 2, rr = rad * s;
     if (x + rr < 0 || y + rr < 0 || x - rr > cw || y - rr > ch) return; // S-15: off the canvas
     const sp = holeSprite(r, rr), h = sp.width / 2;
-    l.globalAlpha = strength; l.drawImage(sp, x - h, y - h); l.globalAlpha = 1;
+    // B-192: on whole pixels. Between them the canvas resamples every sprite (20 pools: 14.6 → 10 ms a frame); half a pixel of a soft edge isn't seen.
+    l.globalAlpha = strength; l.drawImage(sp, Math.round(x - h), Math.round(y - h)); l.globalAlpha = 1;
   };
   hole(g.player.x, g.player.y, g.coreLight()); // S-87a: × 0.6 in gel
   for (const set of r.lightSets) for (const e of set) hole(e.x, e.y, e.r); // S-15: tools/perf.cjs prices the beacon holes

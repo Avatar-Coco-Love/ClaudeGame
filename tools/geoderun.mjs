@@ -68,6 +68,9 @@ export function geodeRun(seed, mode, build = BUILD, minutes = MINUTES, powered =
     game = g; placeGeodes(g); if (powered) powerGeodes(g); b0 = bankWorth(g.bank);
     for (const s of g.geodes) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) near.add(s.i + dy * g.world.w + dx);
     g.keepCells = new Set([...near].filter(c => !g.geodes.some(s => s.i === c))); // paths go round a Geode's slots, never through
+    // D-511: no shot at a foe behind a Geode's own rock: it would only break the slot, never reach the foe
+    const w = g.world;
+    g.spare = e => { const p = g.player, dx = e.x - p.x, dy = e.y - p.y, d = Math.hypot(dx, dy) || 1, h = w.raycast(p.x, p.y, dx / d, dy / d, d); return !!h && g.keepCells.has(h.y * w.w + h.x); };
     payT = g.geodes.map(() => Infinity); seen = g.geodes.map(() => 0);
     // a Geode's neighbour broken for good (a grown one re-crusts first: geode.js's listener runs before this one)
     g.world.listeners.push((x, y) => { const c = y * g.world.w + x; if (near.has(c) && !g.geodes.some(s => s.i === c) && g.world.cells[c] === T.EMPTY) st.lost++; });
@@ -80,7 +83,7 @@ export function geodeRun(seed, mode, build = BUILD, minutes = MINUTES, powered =
   };
   const brain = api => {
     const g = api.g, p = g.player, w = g.world, t = api.now(), here = api.cellOf(p.x, p.y);
-    if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+    if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
     if (!cur) {
       let bd = Infinity;
       for (const s of g.geodes) { const d = Math.hypot(s.x - p.x, s.y - p.y);

@@ -48,7 +48,7 @@ export function seepRun(seed, mode, build = BUILD, minutes = MINUTES, { lean = L
     const g = api.g, p = g.player, w = g.world, W = w.w, t = api.now(), here = api.cellOf(p.x, p.y);
     if (tour && tour.over(g)) return 'stop';
     if (!cur) {
-      if (g.cargoRoom() < 2) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full()) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity;
       for (const s of g.seeps.sites) {
         if (!s.on || done.has(s) || t < (skipUntil.get(s) || 0) || (tour ? s.woke : !seepFootprint(s, W).some(c => w.explored[c]))) continue;

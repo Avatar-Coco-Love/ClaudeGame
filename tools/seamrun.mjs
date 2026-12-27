@@ -111,7 +111,7 @@ export function seamRun(seed, mode, { build = BUILD, minutes = MINUTES, ring = 1
     }
     if (!cur) {
       if (banking && g.cargoTotal() === 0) banking = false;
-      if (g.cargoRoom() < 2 || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
+      if (api.full() || banking) { if (api.bankRun() === 'skip') api.tick(p); return; }
       let bd = Infinity, pick = null;
       for (const s of g.seams.sites) {
         if (!s.on || s.state !== LIVE || done.has(s) || t < (skipUntil.get(s) || 0) || (!tour && !seamFootprint(s, W).some(c => w.explored[c]))) continue;

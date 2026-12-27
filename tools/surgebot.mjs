@@ -73,7 +73,7 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
 // LEANINGS key, default plain) lets leanrun replay a family's gate in a world leaning its way.
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', wander = 'off', knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', wander = 'off', whole = false, knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
   const g = new Game({ seed, mode, audio, size, lean }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
@@ -102,9 +102,10 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   const setGoal = (key, fn) => { if (key !== goalKey) { goalKey = key; goalFn = fn; plan = null; replanned = false; watch = { x: g.player.x, y: g.player.y, t, mined: g.stats.mined }; } };
   // S-32: a bolt in flight inside FIGHT_PX is a foe too (a player beams it). Spitters count only inside FIGHT_PX, like any
   // Glitch: aiming at one out of beam reach stalled the dig (stuck on a spire run).
+  // `g.spare(e)` (geoderun, D-511): true for a foe the bot doesn't shoot at.
   const foe = () => { let best = null, bd = FIGHT_PX;
     for (const e of beamFoes(g)) { if (e.fade !== undefined || (e.triad === 'node' && !e.open) || (e.anti && !e.open)) continue; // S-103d: a linked Node takes 0 // S-54: what the beam can hit (Glitches, bolts, a surfaced Burrower, motes)
-    const d = Math.hypot(e.x - g.player.x, e.y - g.player.y); if (d < bd) { bd = d; best = e; } } return best; };
+    const d = Math.hypot(e.x - g.player.x, e.y - g.player.y); if (d < bd && !(g.spare && g.spare(e))) { bd = d; best = e; } } return best; };
   /** One frame toward the current goal. Returns 'arrived' | 'moving' | 'skip' (stuck twice, or no path). */
   const drive = (aim = null) => { // S-103d: `aim` = what to beam while not digging (the triad route's pick)
     const p = g.player, here = cellOf(p.x, p.y);
@@ -152,7 +153,12 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     healS += t - t0;
     return true;
   };
-  const bankRun = () => { setGoal('bank', depositCell); const r = drive(); if (r === 'arrived') { for (let k = 0; k < 600 && g.cargoTotal() > 0 && t < capT; k++) tick(g.player); setGoal('', null); } return r; };
+  // B-190 (D-511): `full()` = time to go home, and it stays so until the hold is empty. The ring's edge already makes room, so a bot
+  // that asked "room < 2?" each step turned round there with most of its hold unbanked, and mined less than a player (a mid build 25–35 %).
+  // Every brain asks it; the mine route does with `whole` (homerun, eventrun). Gates of fights and of waits (pacerun) go without.
+  let homing = false;
+  const full = () => { if (homing && !g.cargoTotal()) homing = false; return homing || g.cargoRoom() < 2; };
+  const bankRun = () => { setGoal('bank', depositCell); const r = drive(); if (r === 'arrived') { for (let k = 0; k < 600 && g.cargoTotal() > 0 && t < capT; k++) tick(g.player); setGoal('', null); } homing = g.cargoTotal() > 0; return r; };
   const bad = new Set();
   const out = { seed, route, build, mode, anomaly, deaths: 0, stuck: 0, skipped: 0, minutes: 0, buffs: 0 };
   const take = g.notify.bind(g); g.notify = ev => { if (ev === 'anomaly') out.buffs++; take(ev); };
@@ -174,7 +180,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
         if (d < CELL * 0.5 && !WALL.has(w.cells[i])) { const s = Math.hypot(cx(i) - g.nexus.x, cy(i) - g.player.y - CELL * 8); if (s < bd) { bd = s; best = i; } } } return best; })();
     while (t < capT) {
       if (retreat()) continue;
-      if (g.cargoRoom() < 2) { if (bankRun() === 'skip') break; continue; }
+      if (whole ? full() : g.cargoRoom() < 2) { if (bankRun() === 'skip') break; continue; }
       if (route === 'mine' || route === 'deep') { // deep (S-32): only ore at Spitter depth (tier >= SPITTER_TIER)
         if (!goalKey && anomaly !== 'off') { const j = siteGoal(); if (j >= 0) setGoal(`site${j}`, i => i === j); }
         if (goalKey.startsWith('site')) { // S-36: the detour; on arrival, settle onto the site's centre to take it
@@ -228,7 +234,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     const a = g.anti;
     Object.assign(out, { down: !!(a && a.down), toDown: a && a.down ? t / 60 : null, ...log, retHits: a ? a.retHits : 0, bores: a ? a.bores : 0, rim: a ? a.rim : 0 });
   } else if (route === 'hook') { // S-87d (gelrun): the caller's `brain(api)` picks each step with the driver's own parts
-    const api = { g, drive, tick, setGoal, bankRun, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell, end: () => (plan ? plan.end : -1) }; // S-88c: end = the skipped goal's cell
+    const api = { g, drive, tick, setGoal, bankRun, full, cellOf, cx, cy, now: () => t, goal: () => goalKey, inNexusCell, end: () => (plan ? plan.end : -1) }; // S-88c: end = the skipped goal's cell
     while (t < capT) { if (retreat()) continue; const t0 = t; if (brain(api) === 'stop') break; if (t === t0) tick(g.player); }
   } else if (route === 'spire') {
     const H = SPIRE_HALF - 1, inSpire = (s, i) => Math.abs((i % W) - s.x) <= H && Math.abs(((i / W) | 0) - s.y) <= H && w.cells[i] === T.EMPTY;

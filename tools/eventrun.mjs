@@ -48,7 +48,7 @@ function run(seed, mode, rings, on, lens = null) { // lens: null (S-57a) | 'mine
   const detour = () => { const o = game.rift.open, p = game.player; if (!o) return false;
     return o.cells.some(c => game.world.get(c.x, c.y) !== T.EMPTY && Math.hypot((c.x + 0.5) * CELL - p.x, (c.y + 0.5) * CELL - p.y) <= DETOUR * CELL); };
   const ore = i => detour() ? riftCell(i) : game.world.rings[i] === rings.ring && rings.ore.has(ORE_KIND[game.world.cells[i]]);
-  const r = runBot({ seed, route: 'mine', build: 'max', mode, minutes, weather: 'off', anomaly: 'off', rift: on || lens ? 'on' : 'off', setup, ore, onTick });
+  const r = runBot({ seed, route: 'mine', whole: true, build: 'max', mode, minutes, weather: 'off', anomaly: 'off', rift: on || lens ? 'on' : 'off', setup, ore, onTick });
   const banked = {}; for (const k in game.bank) banked[k] = game.bank[k] - (game.bank0[k] || 0);
   const got = {}; for (const k in banked) got[k] = banked[k] + (game.cargo[k] || 0);
   got.prism = (got.prism || 0) + spent; // gross: what was mined, before the Lens spent any

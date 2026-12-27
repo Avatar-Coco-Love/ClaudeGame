@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.39.363 — 2026-12-27
+**Bolides and Seams pay what the trip is worth.** Measured again against a miner who empties the whole hold, two finds paid less than the digging they took you from. The same in Drift and Surge.
+- A Bolide towed home banks 8–12 ◆ and 2–4 ▲ (was 6–9 and 1–2).
+- A Seam cut end to end pays 5–8 ◆ and 5–7 ▲ (was 5–7 and 4–6).
+- Many light pools on screen at once draw about a third faster.
+
 ## v1.39.362 — 2026-12-26
 **A shorter way home.** When your hold keeps filling far from the Nexus, the game now tells you about the Relay ⊕, which banks your cargo out there.
 - After two trips that filled up 36 cells out or more, "Cargo full" names it instead of the arrow. Close to home it points to the arrow again.

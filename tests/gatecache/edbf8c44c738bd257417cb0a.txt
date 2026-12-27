@@ -1,0 +1,4 @@
+mid drift: steeped worth/min 2.36, banked worth/min 58.49, share 4.0 %, springs seen 88 woken 88, lines 87, steeped breaks 546, deaths 0, stuck 0
+mid surge: steeped worth/min 2.12, banked worth/min 67.77, share 3.1 %, springs seen 90 woken 90, lines 89, steeped breaks 524, deaths 0, stuck 0
+mid band: Surge / Drift steeped worth/min 0.899 [90 % interval 0.77–1.06, 88.8 % of 4000 draws in band, meets it] (0.8–1.25) ok; springs found and steeped in both modes ok; share 3.1–4.0 % (expect 3–10 %) ok
+gate: seep PASS (S-91c, 32 seeds × 20 min, SEEP_BONUS 2, SEEP_REACH 40)
