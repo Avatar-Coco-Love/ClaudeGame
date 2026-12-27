@@ -35,7 +35,7 @@ export function paceRun(seed, mode, { minutes = MINUTES, refract = true, out = f
     }
   };
   let open = false;
-  runBot({ seed, mode, build: 'start', route: 'mine', minutes, setup: g => { world = g.world; },
+  runBot({ seed, mode, build: 'start', route: 'mine', whole: false, minutes, setup: g => { world = g.world; },
     ore: out ? i => ORE_KIND[world.cells[i]] !== undefined && world.rings[i] >= ring : null,
     onTick: (g, dt) => { t += dt; if (g.inNexus()) shop(g); open = open || low(g) >= 2; } });
   const end = minutes * 60;

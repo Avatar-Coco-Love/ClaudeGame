@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.366 — 2026-12-27
+**Fairer hunters far out.** Measured against a miner who empties the whole hold, hunters past the Deep cost you more in Surge than in Drift. Now it's even.
+- In Surge, a hunter that touches you hits for 2 less in the Shoal and 4 less in the Kiln. Drift is as it was.
+
 ## v1.40.365 — 2026-12-27
 **A smaller bite.** In Drift, the Kiln's Burrower cost you more ore than it costs a Surge player. Now it's even.
 - In Drift a Burrower that catches you takes 3 items from your hold (was 4). Surge is as it was.

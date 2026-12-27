@@ -18,7 +18,7 @@ const p90 = v => { const s = [...v].sort((a, b) => a - b); return s.length ? s[M
 /** One seed with the Echo: the bot's own numbers plus the Echo's lag samples, strands and blinks. */
 export function echoRun(seed, mode, mins = minutes) {
   const lags = []; let far = 0, strands = 0, blinks = 0, n = 0;
-  const out = runBot({ seed, route: 'mine', build, mode, minutes: mins, echo: true, onTick: (g, dt) => {
+  const out = runBot({ seed, route: 'mine', whole: false, build, mode, minutes: mins, echo: true, onTick: (g, dt) => {
     const e = g.echo; if (!e) return;
     if (e.blink && e.blink.phase === 'out' && e.blink.t <= dt + 1e-9) blinks++;
     const d = Math.hypot(e.x - g.player.x, e.y - g.player.y) / CELL;
@@ -34,7 +34,7 @@ const ORDER_ID = { mine: 'gather', defend: 'guard', auto: 'auto' };
 /** S-71: one deep-route run; order null = no Echo. Damage = every integrity drop the core takes (heals don't count). */
 export function orderRun(seed, mode, order, level, mins = 5) {
   let dmg = 0, last = null, sw = 0, e = null;
-  const out = runBot({ seed, route: 'deep', build: 'mid', mode, minutes: mins, echo: !!order,
+  const out = runBot({ seed, route: 'deep', whole: false, build: 'mid', mode, minutes: mins, echo: !!order,
     setup: g => { if (order) { g.echoOrder = ORDER_ID[order]; g.echoLevels = { focus: level, volley: level, tether: level }; } },
     onTick: g => {
       const h = g.player.integrity; if (last !== null && h < last) dmg += last - h; last = h;
@@ -82,7 +82,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     const withE = [], without = [];
     for (let s = 1; s <= seeds; s++) {
       withE.push(echoRun(1000 + s, mode));
-      without.push(runBot({ seed: 1000 + s, route: 'mine', build, mode, minutes }));
+      without.push(runBot({ seed: 1000 + s, route: 'mine', whole: false, build, mode, minutes }));
     }
     const a = med(withE.map(r => r.shardMin)), b = med(without.map(r => r.shardMin));
     console.log(`${mode} ${build} (${seeds} seeds × ${minutes} min): strands ${withE.reduce((k, r) => k + r.strands, 0)}, ` +

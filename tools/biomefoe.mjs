@@ -63,7 +63,7 @@ function run(seed, mode, creature) {
   };
   const ore = i => game.world.rings[i] === biome.ring && biome.ore.has(ORE_KIND[game.world.cells[i]]);
   let wt = 0; const onTick = WARDS ? (g, dt) => { if ((wt -= dt) <= 0) { wt = 5; keepWards(g); } } : null;
-  const r = runBot({ seed, route: 'mine', build: 'max', mode, minutes, weather: 'off', anomaly: 'off', boss: BOSS, setup, ore, onTick });
+  const r = runBot({ seed, route: 'mine', whole: false, build: 'max', mode, minutes, weather: 'off', anomaly: 'off', boss: BOSS, setup, ore, onTick });
   const banked = {}; for (const k in game.bank) banked[k] = game.bank[k] - (game.bank0[k] || 0);
   return { ...r, haul: worth(banked) + worth(game.cargo), relay: game.relays.length, foe: biome.stats(game), shots: game.wardShots || 0 };
 }
