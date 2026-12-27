@@ -54,7 +54,7 @@ Each dot has a white pip (S-73b, D-197: lead filled r 3, flank a 1.5 px ring; `P
 - Tracer (S-72, D-193, `hunter.js`, `flow.js`, `game.hunters`): Veil+, walks the core's BFS field; Surge hits, Drift steals 24 worth.
   Pincer pair (S-73a, D-194, `pincer.js`, `aStar`): Deep+, lead on the field, flank by A* round the lead; white pips (S-73b, D-197).
   The Echo reads the same `coreField` (S-73b, D-198: one build, its path cap 24 kept). `08-…-2`.
-- Burrower (S-53a/b/c, D-145…148, `burrower.js`): Kiln creature, every 20–30 s, hunts the core; Surge lunge 22 / Drift bites 4 cargo; unsaved. Gate `biomefoe.mjs` PASS (`GATE_SEEDS` 8, D-155).
+- Burrower (S-53a/b/c, D-145…148, `burrower.js`): Kiln creature, every 20–30 s, hunts the core; Surge lunge 22 / Drift bites 3 cargo (D-514); unsaved. Gate `biomefoe.mjs` PASS (`GATE_SEEDS` 8, D-155).
 - Motes (S-54, D-150, `mote.js`): Shoal swarm of 6, 40–60 s, ride the current; Surge 4 dmg, a touch takes 1 item, Drift carries loose ore; gate PASS.
 - Decoy (S-77a, D-208, D-212, `decoy.js`): from Nexus Lure ▲30, refilled as items bank (S-77b2), carry 2, 3 placed, outside the Nexus disc; a non-fleeing hunter
   that sees one ≤ 6 cells locks on, circles it; 4 s after the first arrival it is spent. Not Glitches / Echo / bosses. Saved.

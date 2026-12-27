@@ -30,3 +30,14 @@ Continues `09-Implementation-Log-53.md` (part 53 at 7.7 KB after session 420). N
 - Seen on the screenshot at 390: the ● line broke inside "(you: 16)", leaving "16)" alone on line two. It now breaks before it.
 - Screenshots viewed (● line and Research at 390 × 844): all six Research rows show without scrolling, the Echo's in two lines.
 - No bugs found.
+
+## Audit 424 — set rock, the two hint lines, the bots' trip; the Burrower's bite (v1.40.365, D-514, D-515)
+- No subagent tool: sweep in-session (D-232), newest first: `weave`, `road`, `power`, `haul`, `lumenline`, `prismwall`, `main.js`' hint slot, every place that writes a cell against `T.SET` (Burrower, Wanderer, Geode, lairs,
+  Wake lanes, old works), their tests. **No bug in play.** A road blocked by set rock reads the same after a reload (tried: 2 lit nodes, 6 links, both times).
+- **The Kiln, 32 seeds, haul with ÷ without the Burrower, Drift / Surge:** as shipped 0.862 / 0.911; bite 3: 0.907 / 0.911. Whole trip: 0.841 / 0.980; bite 3: 0.896 / 0.980; and `BURROW_DMG` 30: – / 0.952.
+  Gate at 8 seeds with bite 3: 0.897 / 0.905; with two Wards 0.911 / 0.874.
+- **The Echo in Drift:** gain a minute 38 → 63 at level 2 on the whole trip; hunters off 40 → 65: it is the digging, not the guarding.
+- **`pacerun` on the whole trip** passed at bite 4 (41 of 48 in Drift) and missed at bite 3 (40): one seed, at the bound. Left on the old trip, where it reads 42 of 48.
+- Workflow review: `02` 7.0 → 4 KB (D-515). Sessions 414–418 → `archive/2026-12-27-09-sessions-414-418.md`; part 52 is empty and gone. A gate that sits at its bound on 8 seeds should be looked at over 32 before
+  it is trusted: that is how the bite was found.
+- No visual change, so no screenshot.

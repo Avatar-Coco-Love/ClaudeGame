@@ -49,3 +49,13 @@ Continues `06-Decisions-74.md` (part 74 full after D-508). Same rules: supersede
 - **It stands before "Upgrade ready"** and before the Relay's line at the Nexus, after the full hold and the Spire you stand in. After that one opening the sheet remembers your own tab again.
 - **Neither line shows in a world that owns any Research,** nor in the tutorial. A New Cycle starts without either, so both lines come again there, as the Spire's does. "Every shown row at 3" counts Hull where the Core tab lists it: one list,
   `shownRows`, for the tab, the ▲ wall and this.
+
+## D-514 — Audit 424: the Burrower bites 3 in Drift; the fights' gates still wait for the whole trip
+- **`BURROW_BITE` 4 → 3** (supersedes D-147's number). Over 32 seeds the Kiln's creature cost a Drift miner 14 % and a Surge one 9 %: at the gate's edge (gap 0.049, ≤ 0.05), hidden by its 8 seeds. Now 9 %
+  and 9 % (gap 0.004), and 10 % on the whole trip (was 16 %). Drift and Surge are equals.
+- **The whole trip isn't taken half:** with it Surge pays only 2 % in the Kiln, the Echo's level 2 share is 39 % in Drift, and `pacerun` reads 40 of 48. Three numbers to tune, each with its own rerun of every
+  gate: Build 425. Rejected: moving a bound; more seeds until one draw passes.
+
+## D-515 — Audit 424, workflow review: `02` is a handoff again
+- Its scope paragraph had grown to 4 KB of ticked milestones that every session read and none used. It is in the archive word for word; `02` says where the lists are. A closed milestone is
+  ticked in `04`, not in `02`.

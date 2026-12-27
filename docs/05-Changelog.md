@@ -3,6 +3,10 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.365 — 2026-12-27
+**A smaller bite.** In Drift, the Kiln's Burrower cost you more ore than it costs a Surge player. Now it's even.
+- In Drift a Burrower that catches you takes 3 items from your hold (was 4). Surge is as it was.
+
 ## v1.40.364 — 2026-12-27
 **Where new tools come from.** Once your first upgrades are done, the game tells you what to look for next, and says when you can afford it.
 - With every Core Matrix row at level 3 and no Lumen ● yet, the hint line says what gold Lumen buys, how far out it lies, and how far out you are.
