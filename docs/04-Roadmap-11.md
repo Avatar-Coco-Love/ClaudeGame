@@ -37,7 +37,7 @@ need, D-485), S-116a ✅ (D-486), S-118a1 ✅ (D-489), S-118a2 ✅ (D-491), S-11
    stands beside it · S-117c ✅ set rock, walls that stay (D-509). The same rules in Surge.
 
 Milestones, versions given in the order they close (as M31 / M33): **M43 the Log and the living Nexus** (S-115a, b, S-116a, b) ✅ v1.36 (D-499) ·
-**M44 light roads** (S-117a, d, b, c) ✅ v1.39 (D-509) · **M45 old works** (S-118a, b) ✅ v1.37 (D-500). **Order now (D-506):** S-113c ✅ closed M42 (v1.38), S-117c ✅ closed M44 (v1.39), then M46.
+**M44 light roads** (S-117a, d, b, c) ✅ v1.39 (D-509) · **M45 old works** (S-118a, b) ✅ v1.37 (D-500). **Order now (D-506):** S-113c ✅ closed M42 (v1.38), S-117c ✅ closed M44 (v1.39), S-119b ✅ closed M46 (v1.40).
 
 ## M43 — the Log and the living Nexus (D-475, `07-Build-Specs-60.md`, `-64.md`) ✅ v1.36
 S-115a ✅ the Log (D-478) · S-116a ✅ ore broken in the Nexus's light banks itself (D-486) · S-115b ✅ the first meeting (D-497) · S-116b ✅ the Nexus asks (D-499).
@@ -48,6 +48,6 @@ S-118a1 ✅ old works (D-489) · S-118a2 ✅ an awake one powers roads (D-491) �
 ## M44 — light roads (D-475, `07-Build-Specs-61.md` … `-65.md`) ✅ v1.39
 S-117a ✅ Beacons join (D-479) · S-117d ✅ a road says what it needs (D-485) · S-117b ✅ a road powers what stands beside it (D-492) · S-117c ✅ set rock (D-509).
 
-## M46 — the second hour, said (D-505, `07-Build-Specs-65.md`) → v1.40
-S-119a ✅ (D-510) a Relay named when the way home is long (one adds a third to a far miner's income, three 80 %) · Design 422 ✅ words checked (D-512) · S-119b where Lumen ● is, and "Research ready".
-Then **ask the owner for a second play-test round** with his friends before speccing more content.
+## M46 — the second hour, said (D-505, `07-Build-Specs-65.md`) ✅ v1.40
+S-119a ✅ (D-510) a Relay named when the way home is long (one adds a third to a far miner's income, three 80 %) · Design 422 ✅ words checked (D-512) · S-119b ✅ (D-513) where Lumen ● is, and "Research ready".
+Now **ask the owner for a second play-test round** with his friends before speccing more content.

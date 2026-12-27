@@ -3,8 +3,10 @@
 // the Core tab with prismHint and puts it in the hint slot (outside the Nexus) until a ▲ is carried or banked.
 import { UPGRADES, KINDS, matrixCost, REFRACT_RATE } from './config.js';
 
+/** The Core tab's rows: Hull only in Surge or once bought. */
+export const shownRows = g => UPGRADES.filter(u => !(u.id === 'hull' && g.mode !== 'surge' && g.upgrades.hull === 0));
 export function prismWall(g) {
-  const rows = UPGRADES.filter(u => !(u.id === 'hull' && g.mode !== 'surge' && g.upgrades.hull === 0) && g.upgrades[u.id] < g.topLevel(u));
+  const rows = shownRows(g).filter(u => g.upgrades[u.id] < g.topLevel(u));
   if (!rows.length || rows.some(u => g.canAfford(u.id))) return false;
   const costs = rows.map(u => matrixCost(u, g.upgrades[u.id]));
   if (costs.some(c => (c.prism || 0) <= g.bank.prism)) return false; // a row short of something else, not ▲

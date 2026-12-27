@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { UPGRADES, NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js';
+import { NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost, shownRows } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js'; import { lumenHint, lumenText, researchReady, researchSaid, researchLine, researchHomeLine } from './lumenline.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -172,7 +172,8 @@ function hint() {
   if (spireNeed(g)) return spireNeed(g); // S-111b (D-459): what this Spire needs, fed live
   const lift = liftHint(g, touch, keys); if (lift) return lift; // S-34, S-51, S-56, S-77a, S-88a, S-114b
   if (placeMenu.hintOn()) return touch ? `Hold ${PLACE_GLYPH[placeKind(g)]} to choose what to place` : `Hold ${keys.K('place')} to choose what to place`; // S-114b
-  if (g.inNexus()) return haulCraft(g) ? haulCraftLine(touch, keys.K('matrix')) : touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
+  if (g.inNexus()) return researchReady(g) ? researchHomeLine(touch, keys.K('matrix')) : haulCraft(g) ? haulCraftLine(touch, keys.K('matrix')) : touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
+  if (researchReady(g)) return researchLine(touch, keys.K('matrix')); // S-119b
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
   if (beamNote.line()) return beamNote.line(); // D-483: a kind of cell met for the first time
@@ -182,7 +183,7 @@ function hint() {
   if (g.heat > 0.3 && !g.heatState.taught) return 'Kiln rock heats your beam: let it cool'; // S-48a: until the first overheat ends
   if (g.anomaly.near) return 'Anomaly — fly into it; it lasts until you deposit'; // S-37: until the first take this session
   if (askHint(g)) return askHint(g); // S-116b (D-494): a new ask, ASK_SAY_S
-  if (goalHint(g)) return goalText(g); // S-111a (D-459): after the ▲ wall, until a Spire is seen; S-112a: with "(you: n)"
+  if (lumenHint(g) || goalHint(g)) return lumenHint(g) ? lumenText(g) : goalText(g); // S-119b: every row at 3, no ● yet; S-111a (D-459): after the ▲ wall, until a Spire is seen; S-112a: with "(you: n)"
   if (g.stats.mined < 12) return 'Cyan crystal veins drop Shards ◆';
   return spireTip(g) ? spireTipLine() : ''; // S-111b: after a Spire is seen, where ▲ comes from
 }
@@ -196,7 +197,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), beamNote.line(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), goalHint(g) && coreCells(g), spireNeed(g), spireTip(g), askHint(g), haulFar(g) && fullLine(g), haulCraft(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), beamNote.line(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, endingOpen, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), (lumenHint(g) || goalHint(g)) && coreCells(g), lumenHint(g), researchReady(g), spireNeed(g), spireTip(g), askHint(g), haulFar(g) && fullLine(g), haulCraft(g)].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -302,7 +303,7 @@ function buffFlash(ids) {
 // ---------- Core Matrix panel ----------
 function openPanel() {
   if (!game || paused || pause.open || !game.inNexus()) return; // never over the title screen (B-003)
-  panelOpen = true; back.opened('panel', closePanel);
+  panelOpen = true; back.opened('panel', closePanel); if (researchReady(game)) panelTab = 'research'; // S-119b
   renderPanel();
   $('matrix').classList.remove('hidden');
 }
@@ -402,7 +403,7 @@ function renderPanel() {
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower. Beside a lit road: 7 cells.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
     list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see. Beside a lit road it bolts faster.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
     list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it. Beside a lit road it grows 50 % faster.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
-  } else if (panelTab === 'research') {
+  } else if (panelTab === 'research') { researchSaid(g);
     for (const r of RESEARCH) {
       list.appendChild(researchRow(r));
       if (r.id === 'echo' && g.research.echo) for (const k of ECHO_ROWS) // S-70: Focus / Volley / Tether under the Echo row
@@ -426,8 +427,7 @@ function renderPanel() {
     }
     list.appendChild(featsBlock(g)); // S-66a: Feats n / N below the rows
   } else {
-    for (const u of UPGRADES) {
-      if (u.id === 'hull' && g.mode !== 'surge' && g.upgrades.hull === 0) continue;
+    for (const u of shownRows(g)) {
       const lvl = g.upgrades[u.id];
       const top = g.topLevel(u);
       list.appendChild(upgradeRow(u, lvl, lvl < top ? matrixCost(u, lvl) : null, g.canAfford(u.id), refract => g.buy(u.id, { refract }), top, refractCost(g, u.id)));

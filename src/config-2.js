@@ -207,3 +207,6 @@ export const SET_R = 4, SET_CLEAR = 12, SET_MAX = 160;
 
 // S-119a the long way home (M46, D-505, haul.js): a hold that fills ≥ HAUL_FAR cells from the Nexus on HAUL_TRIPS trips names the Relay.
 export const HAUL_FAR = 36, HAUL_TRIPS = 2;
+
+// S-119b where new tools come from (M46, D-505, lumenline.js): the ● line comes once every shown Core Matrix row is at this level.
+export const LUMEN_ROWS = 3;

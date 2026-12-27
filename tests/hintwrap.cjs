@@ -21,9 +21,10 @@ async function lines() {
   const { prismHint } = await import('../src/config.js');
   const { spireTipLine, goalText } = await import('../src/spirehint.js');
   const { FULL_LINE, HAUL_LINE, haulCraftLine } = await import('../src/haul.js'); // S-119a
+  const { lumenText, researchLine, researchHomeLine } = await import('../src/lumenline.js'), far = { player: { x: 199 * 32, y: 0 }, nexus: { x: 0, y: 0 } }; // S-119b
   const main = literals('main.js', 'function hint()', '\n}\n');
   const tut = literals('tutorial.js', 'const LESSONS', 'export').map(t => '5 / 6 · ' + t);
-  return [...new Set([...main, ...tut, goalText({ player: { x: 199 * 32, y: 0 }, nexus: { x: 0, y: 0 } }), FULL_LINE, HAUL_LINE, haulCraftLine(true), haulCraftLine(false, 'E'), prismHint('drift'), prismHint('surge'), spireTipLine(),
+  return [...new Set([...main, ...tut, goalText(far), lumenText(far), ...[true, false].flatMap(t => [researchLine(t, 'E'), researchHomeLine(t, 'E')]), FULL_LINE, HAUL_LINE, haulCraftLine(true), haulCraftLine(false, 'E'), prismHint('drift'), prismHint('surge'), spireTipLine(),
     'This Spire needs 80 ▲ (79 fed): bring Prisms', 'Feeding the Spire: 79 / 80 ▲'])];
 }
 

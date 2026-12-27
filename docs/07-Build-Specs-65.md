@@ -44,7 +44,7 @@ Three small changes, one rerun of every gate:
 - Fits: ≤ 2 lines at 320 × 568 Large (`hintwrap`). Same in both modes; not in the tutorial.
 - Checks (`haul.cjs`): two far fills say it, one or a near one doesn't; crafted: gone; short of ▲ at the Nexus: today's line; reload: counts start again; the title's demo world never.
 
-## S-119b — where new tools come from (closes M46 → v1.40; no save change; words checked in Design 422, D-512)
+## S-119b ✅ — where new tools come from (built v1.40.364, D-513; closes M46; words checked in Design 422, D-512)
 - **When:** every shown Core Matrix row is ≥ level 3 and no ● was ever held (`seen(g, 'lumen')`). The hint slot then reads "**Gold Lumen ● buys new tools, 55+ cells out (you: n)**" (`LUMEN_D`; 2 lines on a phone), before the
   goal line, after the ▲ wall; the goal line comes back with the first ●. (About minute 9 for the greedy miner; the Spires stand past 64, so it is on the way.)
 - **When the bank first covers a Research row and none is owned:** "Research ready — press E at the Nexus" (touch: "Research ready — back to the Nexus"), in "Upgrade ready"'s place in `hint()`. At
