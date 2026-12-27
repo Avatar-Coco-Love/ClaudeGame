@@ -50,3 +50,12 @@ Continues `09-Implementation-Log-53.md` (part 53 at 7.7 KB after session 420). N
 - About 40 runs over the Echo and the pace, none good enough to ship: all numbers in `04-Roadmap-12.md`, so nobody repeats them.
 - New check (`surgebot.cjs`): the mine route never turns from the Nexus with cargo left (old trip: 35 turns in 6 min), and only the three tools named may ask for the old trip.
 - No bugs in play. No visual change, so no screenshot.
+
+## Session 426 — Build: the far Anomaly trip (v1.40.367, D-517)
+- **The Anomaly check was measuring the wrong thing.** 13 sweeps of its own numbers moved the haul by nothing (× 0.79–0.87 in Drift), and three buffs that do nothing read the same 0.80. Counted by ore: a trip to a site brings 16 ◆ a
+  minute less and 6 ▲ more. A ▲ is worth 3 ◆ everywhere else in the tools; that check alone counted items. Lesson: when no value of a number moves a check, try the number at "off" before the next value.
+- The pace miss was real, and Ballast's: the bigger the hold, the longer the wait (× 1 to × 2 falls from 42 to 28 seeds of 48).
+- **A thief's take of 0.3 passed `pacerun` best and broke `huntrun` and the Decoy gate** (0.571): found by running the gates that share the number before the smoke. A mid build's hold of 80 must stay above it.
+- `pacerun` prints a new `refract:` line (16 seeds without refract, S-113a's check pooled); `surgebot` rows carry `worthMin`.
+- The Ballast rounding check now uses × 1.25 for the one reading, as every hold is a multiple of 5 and × 1.2 never rounds.
+- No bugs in play. No visual change (one chip's "+20 %"), so no screenshot.

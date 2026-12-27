@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.366';
+export const VERSION = '1.40.367';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -378,7 +378,7 @@ export const ANOMALY_D = [[9, 23], [25, 47], [49, 76], [82, 102], [106, 124]], A
 export const ANOMALY_TRIES = 600, ANOMALY_TAKE = 0.6, ANOMALY_RECHARGE_S = 300;
 export const ANOMALY_BEAM_MUL = 1.5;
 // S-36 (D-101): Lodestone scales Attractor reach and pull, Ballast the cargo limit (rounded down). Bot-tuned (`surgebot --anomaly`).
-export const ANOMALY_MAGNET_MUL = 2, ANOMALY_PULL_MUL = 1.5, ANOMALY_CARGO_MUL = 1.5;
+export const ANOMALY_MAGNET_MUL = 2, ANOMALY_PULL_MUL = 1.5, ANOMALY_CARGO_MUL = 1.2; // cargo 1.5 → 1.2 (D-517): a bigger hold is a longer wait for the next upgrade
 // One entry per buff kind (drawn 1/3 each per site from rng['anomaly-kind'], seed-only): the Matrix stats it scales (`fx`;
 // 'pull' is the Attractor's pull, not a Matrix stat), the toast text, and how it shows (chip glyph, hexagram colour 'r, g, b').
 export const ANOMALY_KINDS = {
