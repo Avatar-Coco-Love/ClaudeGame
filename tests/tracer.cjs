@@ -146,12 +146,12 @@ async function nodeChecks(check) {
     check(`S-74b2b hunters: a tier-3 Tracer hits for ${want} (tier step capped at ${C.HUNTER_TIER_MAX}), hp ${hp.toFixed(1)} (full tier)`,
       e.tier === 3 && Math.abs(e.dmg - want) < 1e-6 && Math.abs(e.hp - hp) < 1e-6, JSON.stringify({ tier: e.tier, dmg: e.dmg, hp: e.hp }));
   }
-  { // S-86 (D-265): past the Deep each ring step of the core's cell takes HUNTER_FAR_DMG off a hunter's Surge contact (Shoal −4, Kiln −8)
+  { // S-86 (D-265): past the Deep each ring step of the core's cell takes HUNTER_FAR_DMG off a hunter's Surge contact (Shoal −6, Kiln −12; D-516, was 4 / 8)
     const L = lab('surge'), g = L.g, w = g.world, k = w.idx(Math.floor(g.player.x / CELL), Math.floor(g.player.y / CELL)), r0 = w.rings[k];
     const at = ring => { w.rings[k] = ring; const t = makeTracer(g, L.ox, L.oy), p = makeTracer(g, L.ox, L.oy, 'lead'); return [t.dmg, p.dmg, t.far]; };
     const deep = at(2), shoal = at(3), kiln = at(4); w.rings[k] = r0;
     check(`S-86 hunters: a hunter made with the core in the Shoal / Kiln hits ${C.HUNTER_FAR_DMG} / ${2 * C.HUNTER_FAR_DMG} less than in the Deep (Tracer and Pincer); Deep unchanged`,
-      C.HUNTER_FAR_DMG === 4 && deep[2] === 0 && kiln[2] === 2 && [0, 1].every(i => deep[i] - shoal[i] === 4 && deep[i] - kiln[i] === 8), JSON.stringify({ deep, shoal, kiln }));
+      C.HUNTER_FAR_DMG === 6 && deep[2] === 0 && kiln[2] === 2 && [0, 1].every(i => deep[i] - shoal[i] === 6 && deep[i] - kiln[i] === 12 && kiln[i] > 0), JSON.stringify({ deep, shoal, kiln }));
   }
   { // the field: rebuilt on a break; a mode switch keeps the Tracer; core death clears it; never saved
     const L = lab('surge'), g = L.g, f = coreField(g), b0 = f.builds, wall = [L.ox + 2, L.oy + 4];

@@ -25,7 +25,7 @@ async function nodeChecks(check) {
   {
     const t1 = Date.now(), gain = {}, takes = [];
     for (const mode of ['drift', 'surge']) for (const anomaly of ['off', 'on']) {
-      let sum = 0; for (let k = 1; k <= 6; k++) { const r = runBot({ seed: k * 7919, route: 'mine', mode, build: 'mid', minutes: 10, anomaly });
+      let sum = 0; for (let k = 1; k <= 6; k++) { const r = runBot({ seed: k * 7919, route: 'mine', mode, build: 'mid', minutes: 10, anomaly, whole: false }); // the old trip until its own fix (D-516, 04-Roadmap-12)
         sum += r.gainMin; if (anomaly === 'on') takes.push(r.buffs); }
       gain[mode + anomaly] = sum / 6;
     }
@@ -45,6 +45,11 @@ async function nodeChecks(check) {
     const early = run.filter(([, s]) => /if \(g\.cargoRoom\(\) < 2\) \{ if \(api\.bankRun/.test(s)).map(([f]) => f), asks = run.filter(([, s]) => /api\.full\(\)/.test(s)).length;
     check('B-190 bot: a trip home ends with an empty hold (both modes; asking "room < 2?" each step turns round with cargo left), and every site gate goes home by api.full()',
       left.full.length >= 4 && left.full.every(n => n === 0) && left.edge.some(n => n > 20) && !early.length && asks >= 8, JSON.stringify({ left, early, asks }));
+    const old = fs.readdirSync(dir).filter(f => /whole: false/.test(fs.readFileSync(require('path').join(dir, f), 'utf8')) && f !== 'surgebot.mjs'), lost = m => { let cargo = 0, turned = 0; // D-516: the mine route takes the whole trip unasked
+      runBot({ seed: 7919, route: 'mine', mode: m, build: 'mid', minutes: 6, anomaly: 'off', onTick: (g, dt, i) => { if (cargo > 2 && i.goal === 'ore' && g.inNexus()) turned++; cargo = i.goal === 'bank' && g.inNexus() ? g.cargoTotal() : 0; } }); return turned; };
+    const turned = ['drift', 'surge'].map(lost);
+    check('D-516 bot: the mine route banks its whole hold by default (never turns from the Nexus with cargo left, both modes); only biomefoe, echobot, pacerun and the S-36 check above still ask for the old trip',
+      turned.every(n => n === 0) && old.every(f => ['biomefoe.mjs', 'echobot.mjs', 'pacerun.mjs'].includes(f)), JSON.stringify({ turned, old }));
   }
 }
 module.exports = { nodeChecks };

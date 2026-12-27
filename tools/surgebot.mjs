@@ -73,7 +73,7 @@ export function search(g, start, goal, h = () => 0, maxCost = Infinity) {
 // LEANINGS key, default plain) lets leanrun replay a family's gate in a world leaning its way.
 // S-53b: `setup(g)` runs once before the clock (biomefoe: start in a biome, place a Relay); `ore(i)` replaces the mine
 // route's ore test (cell index -> bool). A surfaced Burrower counts as a foe in both modes (a player beams it).
-export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', wander = 'off', whole = false, knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
+export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', minutes = 20, bank = 20, hold = 40, weather = null, anomaly = 'on', rift = 'off', boss = 'off', gel = 'off', chord = 'off', seep = 'off', bolide = 'off', temper = 'off', work = 'off', wander = 'off', whole = true, knot = 'off', seam = 'off', lair = 4, echo = false, onTick = null, setup = null, ore = null, brain = null, size = undefined, lean = null, antiHold = 0 }) {
   const g = new Game({ seed, mode, audio, size, lean }), w = g.world, W = w.w;
   for (const s of g.anomaly.sites) if (anomaly !== 'on' && s.kind !== anomaly) s.void = true; // S-36: off / one kind only
   if (weather === 'on' || weather === 'off') g.weather.force = weather; // S-33: storm / aurora all run, or never (default: the schedule)
@@ -155,7 +155,8 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   };
   // B-190 (D-511): `full()` = time to go home, and it stays so until the hold is empty. The ring's edge already makes room, so a bot
   // that asked "room < 2?" each step turned round there with most of its hold unbanked, and mined less than a player (a mid build 25–35 %).
-  // Every brain asks it; the mine route does with `whole` (homerun, eventrun). Gates of fights and of waits (pacerun) go without.
+  // Every brain and the mine route ask it (D-516); only `biomefoe`, `echobot` and `pacerun` still pass `whole: false`
+  // (the old trip) until their own numbers are tuned (04-Roadmap-12).
   let homing = false;
   const full = () => { if (homing && !g.cargoTotal()) homing = false; return homing || g.cargoRoom() < 2; };
   const bankRun = () => { setGoal('bank', depositCell); const r = drive(); if (r === 'arrived') { for (let k = 0; k < 600 && g.cargoTotal() > 0 && t < capT; k++) tick(g.player); setGoal('', null); } homing = g.cargoTotal() > 0; return r; };

@@ -41,3 +41,12 @@ Continues `09-Implementation-Log-53.md` (part 53 at 7.7 KB after session 420). N
 - Workflow review: `02` 7.0 → 4 KB (D-515). Sessions 414–418 → `archive/2026-12-27-09-sessions-414-418.md`; part 52 is empty and gone. A gate that sits at its bound on 8 seeds should be looked at over 32 before
   it is trusted: that is how the bite was found.
 - No visual change, so no screenshot.
+
+## Session 425 — Build: the whole trip for the hunters' gate (v1.40.366, D-516)
+- The mine route empties the hold by default; `huntrun` runs on it (`HUNTER_FAR_DMG` 4 → 6). `biomefoe`, the Echo and the pace are left for their own PRs.
+- **D-511's "huntrun still passes" was wrong** (0.748 pooled at 32 seeds, whatever the bite: the ring's creature is off there). Found by rerunning every variant smoke uses, not one.
+- **A lunge of 50 passed the Kiln's gate and failed the full smoke** (1,468 of 1,471): the Echo's and Temper's gates play in the same ring. Taken back. A number the Kiln reads needs `echobot` and `temperrun` too, before the smoke.
+- **The Anomaly check failed too, unlooked for:** `surgebot.cjs` S-36 on the whole trip reads × 0.81 / 0.92. The same trips make `pacerun` miss. Kept on the old trip for now; Build 426.
+- About 40 runs over the Echo and the pace, none good enough to ship: all numbers in `04-Roadmap-12.md`, so nobody repeats them.
+- New check (`surgebot.cjs`): the mine route never turns from the Nexus with cargo left (old trip: 35 turns in 6 min), and only the three tools named may ask for the old trip.
+- No bugs in play. No visual change, so no screenshot.
