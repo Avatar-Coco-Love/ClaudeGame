@@ -1,3 +1,0 @@
-drift: haul with/without 0.833 (◆-eq/min with 103.8, without 124.6), spawned 127, lunges 0, kills 110, eaten 25, bitten 516, lost 245, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 113, med haul 1055/1165
-surge: haul with/without 0.874 (◆-eq/min with 125.3, without 143.2), spawned 102, lunges 96, kills 79, eaten 19, bitten 0, lost 206, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 560, med haul 1373/1411
-gate (2 Wards: ≤ 1.00 each): PASS (gap 0.042)

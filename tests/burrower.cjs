@@ -1,7 +1,7 @@
 // S-53 Burrower checks (D-142, D-145, burrower.js). smoke.cjs calls nodeChecks + browserChecks. Node: spawns only in the
 // Kiln of a 256 world (none in the Deep, none in a 160 world), first after 20 s; its tunnels are cleared cells of rock /
 // ore only (no pickups); Surge: the 0.8 s tell, then a 22 lunge; moving 2 cells in the tell = no hit; S-53c: gap 20–30 s,
-// tunnel ore pays nothing, Drift tells then bites 4 cargo items (most valuable first), dodged / empty hold = 0, never
+// tunnel ore pays nothing, Drift tells then bites 3 (D-514) cargo items (most valuable first), dodged / empty hold = 0, never
 // damage; kill (Surge) and drive-off (Drift) pay the same; the beam reaches it only surfaced; a mode
 // switch clears it; nothing saved. Browser: the tell is drawn over the dark. Usage: node tests/burrower.cjs [--browser]
 // (BURROW_SHOT=path.png)
@@ -72,7 +72,7 @@ async function nodeChecks(check) {
     check('S-53c burrower: the gap after one ends is 20–30 s', Math.min(...gaps) >= 20 && Math.max(...gaps) <= 30 && Math.max(...gaps) - Math.min(...gaps) > 8,
       JSON.stringify({ min: Math.min(...gaps), max: Math.max(...gaps) }));
   }
-  { // S-53c Drift: same tell, then bites 4 cargo items, most valuable first, gone; never damage; no re-bite while up
+  { // S-53c Drift: same tell, then bites 3 cargo items, most valuable first, gone; never damage; no re-bite while up
     let hurts = 0;
     const g = toTell('drift', x => { const hp = x.hurtPlayer.bind(x); x.hurtPlayer = (...a) => { hurts++; hp(...a); }; });
     const log = [];
@@ -81,9 +81,9 @@ async function nodeChecks(check) {
       for (let i = 0; i < 60 * 3; i++) { pin(g); g.enemies.length = 0; g.spawnTimer = 1e9; g.update(1 / 60, still); log.push(g.events.includes('burrow-bite')); g.events.length = 0; }
     }
     const at = log.indexOf(true), c = g && g.cargo;
-    check('S-53c burrower: Drift shows the 0.8 s tell, then bites 4 cargo items most valuable first (≈ ▲ ▲ ●), gone, once, never damage',
-      !!g && at >= Math.floor(BURROW_TELL_S * 60) - 2 && at <= Math.ceil(BURROW_TELL_S * 60) + 1 && c.tide === 0 && c.prism === 0 && c.lumen === 0 && c.shard === 5 &&
-      g.burrow.bitten === 4 && g.burrow.bites === 1 && log.filter(Boolean).length === 1 && hurts === 0 && g.burrow.lunges === 0 && g.pickups.length === 0,
+    check('S-53c burrower: Drift shows the 0.8 s tell, then bites 3 cargo items (D-514) most valuable first (≈ ▲ ▲, not the ●), gone, once, never damage',
+      !!g && at >= Math.floor(BURROW_TELL_S * 60) - 2 && at <= Math.ceil(BURROW_TELL_S * 60) + 1 && c.tide === 0 && c.prism === 0 && c.lumen === 1 && c.shard === 5 &&
+      g.burrow.bitten === 3 && g.burrow.bites === 1 && log.filter(Boolean).length === 1 && hurts === 0 && g.burrow.lunges === 0 && g.pickups.length === 0,
       JSON.stringify({ at, cargo: c, bitten: g && g.burrow.bitten, bites: g && g.burrow.bites, hurts }));
   }
   { // S-53c Drift: dodged (moved 2 cells in the tell) = nothing taken; an empty hold = nothing taken, no bite event
