@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.367 — 2026-12-27
+**A lighter Ballast, a steadier start.** A bigger hold keeps you out longer between two upgrades, and in Drift the first 15 minutes sometimes waited too long.
+- The Anomaly Ballast raises your cargo limit by 20 % (was 50 %). Overclock and Lodestone are as they were.
+- In Drift, a hunter takes 1 or 2 fewer items from a hold of 50 to 65 slots.
+
 ## v1.40.366 — 2026-12-27
 **Fairer hunters far out.** Measured against a miner who empties the whole hold, hunters past the Deep cost you more in Surge than in Drift. Now it's even.
 - In Surge, a hunter that touches you hits for 2 less in the Shoal and 4 less in the Kiln. Drift is as it was.
@@ -81,12 +86,3 @@ a Wanderer that passes through and leaves a tunnel, and walls that stay.
 - A **Geode** grows 50 % faster. A **Relay** banks from 4 cells instead of 2. A **Ward** bolts every 0.5 s instead of 0.8. A **Heat Sink** cools 7 cells instead of 5.
 - The posts of an old work you woke power things too, so an outpost can live far from home.
 - Cut the road and the power stops at once. What a Geode has already grown stays.
-
-## v1.35.351 — 2026-12-25
-**An old work you wake now powers roads.** Its machine is a second source of light, wherever it stands.
-- The old lane itself is a fast road, and so is every Beacon road you join to it, with no line all the way back to the Nexus.
-- Sparks run out from whatever feeds a road, the Nexus or the machine, so you can see where its light comes from.
-
-## v1.35.350 — 2026-12-25
-**Old works wake calmly.** The machine closes, then turns slowly. If you had been playing for a while it used to spin in a blur for a moment.
-- In the Tutorial, an old work outside the arena no longer shows through its edge.

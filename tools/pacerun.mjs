@@ -6,6 +6,7 @@
 // PACE_GAP_MED_S, no opening before PACE_OPEN_MIN_S (it must not become instant).
 // Promise (D-503): the same miner on PROMISE_SEEDS seeds for 45 min, moving out as its build grows (every row at 2: the Veil's ore and
 // past; at 4: the Deep's). PASS: upgrades besides Integrity, Drift ÷ Surge, inside PACE_BAND at 15 and at 45 min.
+// Refract (S-113a, pooled in D-517): on seeds 1–OLD_SEEDS, fewer than half as many wait over PACE_GAP_MAX_S as in the game without it.
 // A miss is a price or a pay to fix, never the bound.
 // Usage: node tools/pacerun.mjs [--seeds=48] [--promise=16] [--modes=drift,surge] [--refract=on|off] [--v]   ·   import { paceRun }
 import { runBot } from './surgebot.mjs';
@@ -13,7 +14,7 @@ import { UPGRADES, ORE_KIND } from '../src/config.js';
 import { canRefract } from '../src/prismwall.js';
 import { PACE_GAP_MAX_S, PACE_SHARE, PACE_GAP_MED_S, PACE_OPEN_MIN_S, PACE_BAND } from '../src/config-2.js';
 
-const MINUTES = 15, FAR_MINUTES = 45, SEEDS = 48, PROMISE_SEEDS = 16;
+const MINUTES = 15, FAR_MINUTES = 45, SEEDS = 48, PROMISE_SEEDS = 16, OLD_SEEDS = 16;
 
 /** One run: { seed, mode, gap (s), at (s, where the gap starts), opening (s, the last ◆-only row; null: not all bought), upgrades,
  *  early / late (upgrades besides Integrity at MINUTES and at the end) }. `out`: move out a ring as the build grows. */
@@ -35,7 +36,7 @@ export function paceRun(seed, mode, { minutes = MINUTES, refract = true, out = f
     }
   };
   let open = false;
-  runBot({ seed, mode, build: 'start', route: 'mine', whole: false, minutes, setup: g => { world = g.world; },
+  runBot({ seed, mode, build: 'start', route: 'mine', minutes, setup: g => { world = g.world; },
     ore: out ? i => ORE_KIND[world.cells[i]] !== undefined && world.rings[i] >= ring : null,
     onTick: (g, dt) => { t += dt; if (g.inNexus()) shop(g); open = open || low(g) >= 2; } });
   const end = minutes * 60;
@@ -47,7 +48,7 @@ function main() {
   const arg = (k, d) => { const a = process.argv.find(a => a.startsWith(`--${k}=`)); return a ? a.split('=')[1] : d; };
   const seeds = +arg('seeds', SEEDS), far = +arg('promise', PROMISE_SEEDS), modes = arg('modes', 'drift,surge').split(','), refract = arg('refract', 'on') !== 'off';
   const V = process.argv.includes('--v'), m = s => (s === null ? '—' : (s / 60).toFixed(1)), full = seeds >= SEEDS && far >= PROMISE_SEEDS && modes.length === 2;
-  let ok = true;
+  let ok = true; const old = []; // old: per mode, seeds 1–OLD_SEEDS with a gap over the bound [with refract, without]
   for (const mode of modes) {
     const rows = [];
     for (let s = 1; s <= seeds; s++) {
@@ -58,8 +59,14 @@ function main() {
     const gaps = rows.map(r => r.gap).sort((a, b) => a - b), med = (gaps[(seeds - 1) >> 1] + gaps[seeds >> 1]) / 2, near = gaps.filter(x => x <= PACE_GAP_MAX_S).length;
     const opens = rows.map(r => r.opening).filter(x => x !== null), first = opens.length ? Math.min(...opens) : Infinity;
     const fine = near >= PACE_SHARE * seeds && med <= PACE_GAP_MED_S && first >= PACE_OPEN_MIN_S; ok = ok && fine;
+    if (full && refract) old.push([rows.slice(0, OLD_SEEDS).filter(r => r.gap > PACE_GAP_MAX_S).length,
+      Array.from({ length: OLD_SEEDS }, (_, k) => paceRun(k + 1, mode, { refract: false }).gap).filter(x => x > PACE_GAP_MAX_S).length]);
     console.log(`${mode} pace: ${near}/${seeds} seeds with no gap over ${PACE_GAP_MAX_S} s (≥ ${Math.round(PACE_SHARE * 100)} %), median ${med.toFixed(0)} s (≤ ${PACE_GAP_MED_S}), worst ${gaps[seeds - 1].toFixed(0)} s, ` +
       `◆-only rows done at ${first.toFixed(0)} s the soonest (≥ ${PACE_OPEN_MIN_S}), ${opens.length}/${seeds} in ${MINUTES} min${fine ? ' ok' : ' FAIL'}`);
+  }
+  if (old.length) {
+    const fine = old.every(([on, off]) => on * 2 < off); ok = ok && fine;
+    console.log(`refract: seeds of ${OLD_SEEDS} with a gap over ${PACE_GAP_MAX_S} s, with refract / without: ${modes.map((m, k) => `${m} ${old[k].join(' / ')}`).join(', ')} (under half)${fine ? ' ok' : ' FAIL'}`);
   }
   if (far && modes.length === 2) {
     const sum = { drift: [0, 0], surge: [0, 0] };

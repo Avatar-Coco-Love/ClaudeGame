@@ -124,22 +124,23 @@ async function nodeChecks(check) {
     check('S-36 kinds: the same seed gives the same kinds; over 20 seeds (320 sites) each kind is 1/3 ± 6 %',
       same && Object.keys(n).length === 3 && Object.values(n).every(c => Math.abs(c / 320 - 1 / 3) < 0.06), JSON.stringify(n));
   }
-  // Effects: Lodestone → magnet reach ×2 and a faster pull; Ballast → cargo ×1.5 rounded down. Different kinds stack.
+  // Effects: Lodestone → magnet reach ×2 and a faster pull; Ballast → cargo ×1.2 rounded down. Different kinds stack.
   {
     const g = make(); g.upgrades.cargo = 1; const m0 = g.stat('magnet'), c0 = g.stat('cargo'), b0 = g.stat('beam');
     g.buffs = ['lodestone']; const m1 = g.stat('magnet');
     g.buffs = ['ballast']; const c1 = g.stat('cargo');
     g.buffs = ['overclock', 'lodestone', 'ballast'];
     const all = Math.abs(g.stat('beam') / b0 - ANOMALY_BEAM_MUL) < 1e-9 && g.stat('magnet') === m1 && g.stat('cargo') === c1;
+    const fx = ANOMALY_KINDS.ballast.fx, mul = fx.cargo; g.buffs = ['ballast']; fx.cargo = 1.25; const odd = g.stat('cargo'); fx.cargo = mul; // every hold is a multiple of 5, so × 1.2 never needs the rounding: × 1.25 does
     // Pull: a pickup at 1.5× the base reach is pulled only with Lodestone, and with it moves faster than the base pull.
     const pulled = (buffs, dist) => { const h = make(); h.buffs = buffs; const p = h.player;
       h.pickups = [{ x: p.x + dist, y: p.y, vx: 0, vy: 0, kind: 'shard', age: 5, r: 4 }];
       for (let k = 0; k < 6; k++) h.updatePickups(1 / 60); return h.pickups[0] ? p.x + dist - h.pickups[0].x : dist; };
     const far0 = pulled([], m0 * 1.5), far1 = pulled(['lodestone'], m0 * 1.5);
-    check('S-36 effects: Lodestone reach ×2 + pull (far pickup moves only with it), Ballast cargo ×1.5 rounded down; all three stack',
-      m1 === m0 * ANOMALY_MAGNET_MUL && c1 === Math.floor(c0 * ANOMALY_CARGO_MUL) && c1 !== c0 * ANOMALY_CARGO_MUL && all &&
+    check('S-36 effects: Lodestone reach ×2 + pull (far pickup moves only with it), Ballast cargo ×1.2 rounded down; all three stack',
+      m1 === m0 * ANOMALY_MAGNET_MUL && c1 === Math.floor(c0 * ANOMALY_CARGO_MUL) && c1 > c0 && c0 === 35 && odd === 43 && all &&
       far0 === 0 && far1 > 0,
-      `magnet ${m0} → ${m1}, cargo ${c0} → ${c1}, stack ${all}, pickup moved ${far0.toFixed(2)} / ${far1.toFixed(2)} px`);
+      `magnet ${m0} → ${m1}, cargo ${c0} → ${c1} (× 1.25: ${odd}), stack ${all}, pickup moved ${far0.toFixed(2)} / ${far1.toFixed(2)} px`);
   }
   // Pull ×1.5: at the same fraction of reach, one frame of pull adds 1.5× the speed.
   {

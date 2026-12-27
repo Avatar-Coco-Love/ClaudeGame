@@ -9,7 +9,7 @@
 // S-36: --anomaly=on (default) detours to a charged site whose kind isn't active, open or one dig away, within
 // ANOMALY_DETOUR_S path-seconds; off voids every site (none can be taken, even in passing); a kind id voids the other kinds.
 import { Game } from '../src/game.js';
-import { CELL, T, UPGRADES, SPIRE_PRISMS, NEXUS_RADIUS, SPITTER_TIER, GLITCH_TIER_PX } from '../src/config.js';
+import { CELL, T, UPGRADES, SPIRE_PRISMS, NEXUS_RADIUS, SPITTER_TIER, GLITCH_TIER_PX, ORE_WORTH } from '../src/config.js';
 import { spireHere, SPIRE_HALF } from '../src/spire.js';
 import { siteCharged } from '../src/anomaly.js';
 import { beamFoes } from '../src/spitter.js';
@@ -155,7 +155,7 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   };
   // B-190 (D-511): `full()` = time to go home, and it stays so until the hold is empty. The ring's edge already makes room, so a bot
   // that asked "room < 2?" each step turned round there with most of its hold unbanked, and mined less than a player (a mid build 25–35 %).
-  // Every brain and the mine route ask it (D-516); only `biomefoe`, `echobot` and `pacerun` still pass `whole: false`
+  // Every brain and the mine route ask it (D-516); only `biomefoe` and `echobot` still pass `whole: false`
   // (the old trip) until their own numbers are tuned (04-Roadmap-12).
   let homing = false;
   const full = () => { if (homing && !g.cargoTotal()) homing = false; return homing || g.cargoRoom() < 2; };
@@ -204,6 +204,8 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
     out.haulMin = out.shardMin + out.prismMin;
     out.carried = g.cargoTotal(); // S-36: still in cargo at the cap (a Ballast run carries more): `gainMin` counts it
     out.gainMin = out.haulMin + out.carried / minutes;
+    // D-517: the same in ◆-worth (ORE_WORTH, every ore), as the pay gates count: a deep ▲ is 3 ◆, not one item.
+    out.worthMin = Object.keys(ORE_WORTH).reduce((s, k) => s + (g.bank[k] - banked0[k] + g.cargo[k]) * ORE_WORTH[k], 0) / minutes;
   } else if (route === 'boss') {
     // S-60b2 (D-165): take the boss apart. Target: the lit plate (asleep) or the standing plate nearest the core (awake), then
     // the boss core; stand on an open 4-neighbour of it and beam it (a foe in reach first: embers, Glitches, a Burrower).

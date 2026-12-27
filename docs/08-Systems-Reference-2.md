@@ -7,7 +7,7 @@ when the system changes). Moved in Design 132 for `02` headroom.
 - Weather (S-33, D-097, `weather.js`): every 300–420 s (seeded, unsaved), 40 s: Surge storm (spawns ×0.75, cap +2, violet dark),
   Drift aurora (Shard / Prism breaks in the core's light +1 at 40 %, teal dark, shimmer). Never in a Wake / the ending (the cut event is saved, D-117).
 - Anomalies (S-35/36, D-099, D-101, `anomaly.js`): seed-only sites (3/5/8 by ring; a 256 world 28) in rock, kind 1/3 each: Overclock
-  (beam ×1.5), Lodestone (reach ×2, pull ×1.5), Ballast (cargo ×1.5) via `stat()`; kinds stack; end when a deposit banks
+  (beam ×1.5), Lodestone (reach ×2, pull ×1.5), Ballast (cargo ×1.2) via `stat()`; kinds stack; end when a deposit banks
   all cargo; recharge 300 s. Saved `anomalies` + `buffs` (format 15). Chip `#buffs`. Bot: `surgebot --anomaly`.
   S-37 (D-102): minimap sites, Scanner marks, end tone, hint line.
 - Echo (S-42, D-112, `echo.js`, 30 ●): follows down the core's shared `coreField` (S-73b, D-198; path cap 24), blinks back when stranded, Gathers ore at 0.5× beam dps. Bot `tools/echobot.mjs`.

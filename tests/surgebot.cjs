@@ -21,18 +21,18 @@ async function nodeChecks(check) {
   check('S-30 surge bot: stuck on 0 seeds, and the spire route feeds ▲ in its first minute', stuck === 0 && spireFed.every(f => f > 20),
     `stuck ${stuck}, fed ${spireFed}, ${Date.now() - t0} ms`);
   // S-36: the Anomaly tune holds (12 seeds × 10 min table in docs/09, D-101): mine, mid, 6 seeds × 10 min, both modes.
-  // Gain (banked + carried at the cap) with ÷ without anomalies ≤ 1.30 and ≥ 0.95, Drift ÷ Surge boost 0.8–1.25, ≥ 1 take per run.
+  // Gain (banked + carried at the cap, in ◆-worth: D-517) with ÷ without anomalies ≤ 1.30 and ≥ 0.95, Drift ÷ Surge boost 0.8–1.25, ≥ 1 take per run.
   {
-    const t1 = Date.now(), gain = {}, takes = [];
+    const t1 = Date.now(), gain = {}, items = {}, takes = [];
     for (const mode of ['drift', 'surge']) for (const anomaly of ['off', 'on']) {
-      let sum = 0; for (let k = 1; k <= 6; k++) { const r = runBot({ seed: k * 7919, route: 'mine', mode, build: 'mid', minutes: 10, anomaly, whole: false }); // the old trip until its own fix (D-516, 04-Roadmap-12)
-        sum += r.gainMin; if (anomaly === 'on') takes.push(r.buffs); }
+      let sum = 0; for (let k = 1; k <= 6; k++) { const r = runBot({ seed: k * 7919, route: 'mine', mode, build: 'mid', minutes: 10, anomaly });
+        sum += r.worthMin; items[mode + anomaly] = (items[mode + anomaly] || 0) + r.gainMin / 6; if (anomaly === 'on') takes.push(r.buffs); }
       gain[mode + anomaly] = sum / 6;
     }
     const d = gain.drifton / gain.driftoff, s = gain.surgeon / gain.surgeoff;
     check('S-36 surge bot: anomalies lift the mine haul ≤ 30 % (and don\'t cost it), equal in Drift and Surge (0.8–1.25)',
       [d, s].every(x => x >= 0.95 && x <= 1.3) && d / s >= 0.8 && d / s <= 1.25 && takes.every(n => n >= 1),
-      `drift ×${d.toFixed(3)}, surge ×${s.toFixed(3)}, D÷S ${(d / s).toFixed(3)}, takes ${takes}, ${Date.now() - t1} ms`);
+      `drift ×${d.toFixed(3)}, surge ×${s.toFixed(3)}, D÷S ${(d / s).toFixed(3)}, takes ${takes}, by items ×${(items.drifton / items.driftoff).toFixed(3)} / ×${(items.surgeon / items.surgeoff).toFixed(3)}, ${Date.now() - t1} ms`);
   }
   // B-190 (D-511): the pay gates measure a site against mining, so the bot must mine as a player does: a trip home empties the hold.
   {
@@ -48,8 +48,8 @@ async function nodeChecks(check) {
     const old = fs.readdirSync(dir).filter(f => /whole: false/.test(fs.readFileSync(require('path').join(dir, f), 'utf8')) && f !== 'surgebot.mjs'), lost = m => { let cargo = 0, turned = 0; // D-516: the mine route takes the whole trip unasked
       runBot({ seed: 7919, route: 'mine', mode: m, build: 'mid', minutes: 6, anomaly: 'off', onTick: (g, dt, i) => { if (cargo > 2 && i.goal === 'ore' && g.inNexus()) turned++; cargo = i.goal === 'bank' && g.inNexus() ? g.cargoTotal() : 0; } }); return turned; };
     const turned = ['drift', 'surge'].map(lost);
-    check('D-516 bot: the mine route banks its whole hold by default (never turns from the Nexus with cargo left, both modes); only biomefoe, echobot, pacerun and the S-36 check above still ask for the old trip',
-      turned.every(n => n === 0) && old.every(f => ['biomefoe.mjs', 'echobot.mjs', 'pacerun.mjs'].includes(f)), JSON.stringify({ turned, old }));
+    check('D-516 bot: the mine route banks its whole hold by default (never turns from the Nexus with cargo left, both modes); only biomefoe and echobot still ask for the old trip',
+      turned.every(n => n === 0) && old.every(f => ['biomefoe.mjs', 'echobot.mjs'].includes(f)), JSON.stringify({ turned, old }));
   }
 }
 module.exports = { nodeChecks };
