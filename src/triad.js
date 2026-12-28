@@ -166,7 +166,7 @@ function stepHeart(game, t) {
   } else {
     const f = coreField(game, 0);
     if (fieldAt(f, t.hx, t.hy) < 0) return;
-    next = surge(game) ? downhill(f, t.hx, t.hy) : uphill(f, t.hx, t.hy);
+    next = (surge(game) ? downhill : uphill)(f, t.hx, t.hy, (x, y) => canStand(game, t, x, y)); // B-197: along the leash or the ring's edge, never frozen at it
     if (next && fieldAt(f, next[0], next[1]) === 0) return; // one cell short of the core
   }
   if (!next || !canStand(game, t, next[0], next[1])) { if (t.homing) t.homing = homeField(game, t); return; } // B-159: a way home walled since the reset (a woven / re-formed cell): a fresh field, or rest

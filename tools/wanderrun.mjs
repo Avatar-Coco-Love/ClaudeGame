@@ -5,13 +5,14 @@
 // Visit's worth = what the follower holds and banks over those minutes (ORE_WORTH; the gift, and what it met on the way).
 // Gate (smoke, mid build, 24 seeds × both modes × Hearth, Veil, Deep): visit ÷ mined 0.9–1.2 pooled, Surge ÷ Drift 0.9–1.1, ≥ 90 % of the
 // visits end in a gift. Each ring is printed, not judged. The start build is info. Tune WANDER_PAY on a miss.
-// Usage: node tools/wanderrun.mjs [--seeds=24] [--builds=mid] [--v]
+// Usage: node tools/wanderrun.mjs [--seeds=24] [--from=1] [--builds=mid] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, ORE_KIND, ORE_WORTH } from '../src/config.js';
 import { callWanderer } from '../src/wander.js';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const SEEDS = Number(arg('seeds', 24)), BUILDS = arg('builds', 'mid').split(','), V = process.argv.includes('--v');
+// --from=N (D-521): seeds N … N + seeds − 1, a second and a third set to read a miss or a pass on (D-518); the smoke's set starts at 1.
+const FROM = Number(arg('from', 1)), SEEDS = Number(arg('seeds', 24)), BUILDS = arg('builds', 'mid').split(','), V = process.argv.includes('--v');
 const MINE_S = 240, RATE_S = 240, CAP_MIN = 15, PAR = [0.9, 1.2], BAND = [0.9, 1.1], RINGS = ['hearth', 'veil', 'deep'];
 const worthOf = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0), sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
 
@@ -59,7 +60,7 @@ function main() {
   let ok = SEEDS >= 8 && BUILDS.includes('mid');
   for (const build of BUILDS) {
     const rows = [], judged = build === 'mid', tag = judged ? '' : 'info: ';
-    for (let ring = 0; ring < RINGS.length; ring++) for (const mode of ['drift', 'surge']) for (let k = 1; k <= SEEDS; k++) {
+    for (let ring = 0; ring < RINGS.length; ring++) for (const mode of ['drift', 'surge']) for (let k = FROM; k < FROM + SEEDS; k++) {
       const a = wanderRun(k * 7919, mode, build, ring, true), b = wanderRun(k * 7919, mode, build, ring, false);
       const r = { ...a, rate: b.got / Math.max(1e-9, b.took), both: a.came && b.came }; if (V) console.log(JSON.stringify(r)); rows.push(r); }
     // Pooled by minutes: what the visits' minutes gave ÷ what the mean rate would have dug in them

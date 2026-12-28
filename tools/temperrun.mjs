@@ -18,7 +18,7 @@
 // Audit 269 (D-333): no verdict under 8 seeds or under MIN_VEINS veins cleared in a mode (8 seeds clear ~2 in Surge: too
 // few to read a rate); the Surge ÷ Drift ratio must stay in its band with any one seed left out (printed), so a pass never
 // rests on one seed and a near edge shows before it flips.
-// Usage: node tools/temperrun.mjs [--seeds=32] [--minutes=20] [--build=mid] [--v]
+// Usage: node tools/temperrun.mjs [--seeds=32] [--from=1] [--minutes=20] [--build=mid] [--v]
 import { runBot } from './surgebot.mjs';
 import { CELL, T, KILN_RING, ORE_KIND, ORE_WORTH } from '../src/config.js';
 import { TEMPER_HEAT, TEMPER_HP, TEMPER_PAY } from '../src/config-2.js';
@@ -26,7 +26,8 @@ import { tryPlace } from '../src/craft.js';
 import { bandInterval, BAND_DRAWS } from './huntstat.mjs';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
+// --from=N (D-521): seeds N … N + seeds − 1, a second and a third set to read a miss or a pass on (D-518); the smoke's set starts at 1.
+const FROM = Number(arg('from', 1)), SEEDS = Number(arg('seeds', 32)), MINUTES = Number(arg('minutes', 20)), BUILD = arg('build', 'mid'), V = process.argv.includes('--v');
 const GIVE_S = 60, VEIN_HULL = 0.75, DETOUR = 30, SKIP_S = 90, COLLECT = 300, NEAR = 1.6;
 const KILN_ORE = new Set(['shard', 'prism', 'calx']);
 const worthOf = b => Object.entries(ORE_WORTH).reduce((a, [k, v]) => a + (b[k] || 0) * v, 0);
@@ -144,7 +145,7 @@ const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
 if (process.argv[1].endsWith('temperrun.mjs')) main();
 function main() {
   const rows = { drift: [], surge: [] };
-  for (let k = 1; k <= SEEDS; k++) for (const m of ['drift', 'surge']) {
+  for (let k = FROM; k < FROM + SEEDS; k++) for (const m of ['drift', 'surge']) {
     const r = temperRun(k * 7919, m); rows[m].push(r);
     if (V) console.log(JSON.stringify({ ...r, attempts: r.attempts.join(','), clearS: r.clearS.map(x => x.toFixed(1)).join(',') }));
   }

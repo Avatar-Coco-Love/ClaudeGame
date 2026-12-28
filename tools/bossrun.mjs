@@ -14,7 +14,7 @@
 // route (antibot.mjs). Same band, seeds and deaths rule, plus ≥ 1 return hit over the Surge runs and time to down median
 // 1.0–1.5× the Crucible's (smoke checks that against bossrun.mjs). Logged: pins per down, the walk (unpin → next pin, s).
 // --hold=<s>: the bot's beam stays on it that long past each unpin (0 by default).
-// Usage: node tools/bossrun.mjs [--boss=crucible|gyre|triad|anti] [--build=max|mid] [--seeds=8] [--minutes=15] [--mode=drift,surge] [--v]
+// Usage: node tools/bossrun.mjs [--boss=crucible|gyre|triad|anti] [--build=max|mid] [--seeds=8] [--from=1] [--minutes=15] [--mode=drift,surge] [--v]
 import { runBot } from './surgebot.mjs';
 const GATE_SEEDS = 8; // B-092 / D-155: the seed count every gate verdict is defined on (biomefoe.mjs runs on import)
 import { CELL } from '../src/config.js';
@@ -24,7 +24,8 @@ import { makeTriad } from '../src/triad.js';
 import { makeAnti } from '../src/anti.js';
 
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith(`--${k}=`)); return a ? a.slice(k.length + 3) : d; };
-const seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 15)), modes = arg('mode', 'drift,surge').split(',');
+// --from=N (D-521): seeds N … N + seeds − 1, a second and a third set to read a miss or a pass on (D-518); the smoke's set starts at 1.
+const FROM = Number(arg('from', 1)), seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 15)), modes = arg('mode', 'drift,surge').split(',');
 const V = process.argv.includes('--v'), START = 12, BOSS = arg('boss', 'crucible'), ANTI = BOSS === 'anti', RING = BOSS === 'gyre' || ANTI ? 3 : 4, TRIAD = BOSS === 'triad', HOLD = Number(arg('hold', 0)), BUILD = arg('build', 'max');
 
 /** Places one of `kind` on cell (x, y) by standing the core there (the player's own B / ✦). */
@@ -70,7 +71,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
   const res = {};
   for (const mode of modes) {
     const rows = [];
-    for (let k = 1; k <= seeds; k++) { const r = bossRun(k * 7919, mode); if (V) console.log(JSON.stringify(r)); rows.push(r); }
+    for (let k = FROM; k < FROM + seeds; k++) { const r = bossRun(k * 7919, mode); if (V) console.log(JSON.stringify(r)); rows.push(r); }
     res[mode] = rows;
     const sum = f => rows.reduce((a, r) => a + f(r), 0), why = Object.keys(rows[0].why).map(k => `${k} ${sum(r => r.why[k])}`).join(', ');
     console.log(`${BOSS} ${mode}: down ${rows.filter(r => r.down).length}/${seeds}, min to down med ${med(rows.map(r => r.minutes)).toFixed(2)} (sum ${sum(r => r.minutes).toFixed(2)}), ` +

@@ -7,7 +7,7 @@
 // them, they hop to open cells 2–4 cells round it, ≥ WARD_GAP apart, like a player re-placing them). Ward gate: ≤ 1.00 each.
 // B-092 (D-155): the gates are defined on GATE_SEEDS (8) seeds; 4 seeds swing ±0.06 (Kiln 0.800 / 0.916, Shoal FAIL too), so a
 // run with fewer seeds prints its ratios but no verdict. 8 / 12 / 16 seeds all PASS and converge (Kiln 16: 0.883 / 0.885).
-// Usage: node tools/biomefoe.mjs [--biome=kiln|shoal] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--wards=0] [--boss=off|on] [--v]
+// Usage: node tools/biomefoe.mjs [--biome=kiln|shoal] [--seeds=8] [--from=1] [--minutes=10] [--mode=drift,surge] [--wards=0] [--boss=off|on] [--v]
 // S-62 (D-164): --boss=on keeps the lairs in the world (advice: do they skew the creature gate? logged in 09)
 import { runBot } from './surgebot.mjs';
 import { CELL, T, KILN_RING, UNDERTOW_RING, ORE_KIND, WARD_GAP } from '../src/config.js';
@@ -22,7 +22,8 @@ const BIOMES = { // S-54: shoal = the mote swarm
   shoal: { ring: UNDERTOW_RING, ore: new Set(['shard', 'prism', 'tide']), off: g => { g.swarm.off = true; },
     stats: g => { const s = g.swarm; return { spawned: s.spawned, touches: s.touches, hits: s.hits, kills: s.kills, taken: s.taken, carried: s.carried, cleared: s.cleared }; } },
 };
-const biome = BIOMES[arg('biome', 'kiln')], seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 10));
+// --from=N (D-521): seeds N … N + seeds − 1, a second and a third set to read a miss or a pass on (D-518); the smoke's set starts at 1.
+const FROM = Number(arg('from', 1)), biome = BIOMES[arg('biome', 'kiln')], seeds = Number(arg('seeds', GATE_SEEDS)), minutes = Number(arg('minutes', 10));
 const modes = arg('mode', 'drift,surge').split(','), V = process.argv.includes('--v'), WARDS = Number(arg('wards', 0)), BOSS = arg('boss', 'off');
 /** S-56: keep WARDS Wards within 3 cells of the core: re-placed round it when it has moved on. */
 function keepWards(g) {
@@ -72,7 +73,7 @@ const med = v => { const s = [...v].sort((a, b) => a - b); return s.length % 2 ?
 const ratios = {};
 for (const mode of modes) {
   const on = [], off = [];
-  for (let k = 1; k <= seeds; k++) {
+  for (let k = FROM; k < FROM + seeds; k++) {
     const a = run(k * 7919, mode, true), b = run(k * 7919, mode, false);
     if (V) console.log(JSON.stringify({ seed: k * 7919, mode, with: a, without: b }));
     on.push(a); off.push(b);

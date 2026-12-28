@@ -14,7 +14,7 @@ const WIDTHS = [[360, 780], [390, 844], [412, 915], [430, 932], [480, 854]];
 /** Plain-string literals of at least 25 characters in `src` between two markers (hint() / the lesson table). */
 function literals(file, from, to) {
   const s = fs.readFileSync(path.join(SRC, file), 'utf8'), a = s.indexOf(from), b = s.indexOf(to, a);
-  return [...s.slice(a, b).matchAll(/'([^'\n]{25,})'/g)].map(m => m[1]).filter(t => !/^[#.]/.test(t));
+  return [...s.slice(a, b).matchAll(/'([^'\n]{25,})'|"([^"\n]{25,})"/g)].map(m => m[1] || m[2]).filter(t => !/^[#.]/.test(t));
 }
 
 async function lines() {
@@ -22,15 +22,18 @@ async function lines() {
   const { spireTipLine, goalText } = await import('../src/spirehint.js');
   const { FULL_LINE, HAUL_LINE, haulCraftLine } = await import('../src/haul.js'); // S-119a
   const { lumenText, researchLine, researchHomeLine } = await import('../src/lumenline.js'), far = { player: { x: 199 * 32, y: 0 }, nexus: { x: 0, y: 0 } }; // S-119b
+  const { BEAM_NOTE } = await import('../src/beamnote.js'), { LOG } = await import('../src/log.js'), { nexusLine } = await import('../src/lumenline.js'); // Audit 430: the lines that live outside hint() too
+  const far2 = [...Object.values(BEAM_NOTE).filter(Boolean), ...LOG.map(r => `The Nexus asks: ${r.glyph} ${r.name}, 107 cells NW`), nexusLine({ stats: { upgrades: 0, mined: 50 }, bank: { shard: 99 } }),
+    'Geode: next ◆ in 40 s, by itself (⬢↑: pick up)', 'Geode: full. Mine the ◆ round it and it grows more (⬢↑: pick up)', 'Geode: no plain rock beside it to grow in (⬢↑: pick up)'];
   const main = literals('main.js', 'function hint()', '\n}\n');
   const tut = literals('tutorial.js', 'const LESSONS', 'export').map(t => '5 / 6 · ' + t);
-  return [...new Set([...main, ...tut, goalText(far), lumenText(far), ...[true, false].flatMap(t => [researchLine(t, 'E'), researchHomeLine(t, 'E')]), FULL_LINE, HAUL_LINE, haulCraftLine(true), haulCraftLine(false, 'E'), prismHint('drift'), prismHint('surge'), spireTipLine(),
+  return [...new Set([...main, ...tut, ...far2, goalText(far), lumenText(far), ...[true, false].flatMap(t => [researchLine(t, 'E'), researchHomeLine(t, 'E')]), FULL_LINE, HAUL_LINE, haulCraftLine(true), haulCraftLine(false, 'E'), prismHint('drift'), prismHint('surge'), spireTipLine(),
     'This Spire needs 80 ▲ (79 fed): bring Prisms', 'Feeding the Spire: 79 / 80 ▲'])];
 }
 
 async function browserChecks(browser, url, check, errors, shot) {
   const all = await lines(), bad = [];
-  check('hintwrap: the sweep has the long lines (goal line, Surge ▲ line, tutorial)', all.length >= 20 && all.some(t => t.endsWith('(you: 199)')), all.length);
+  check('hintwrap: the sweep has the long lines (goal line, Surge ▲ line, tutorial)', all.length >= 40 && all.some(t => t.startsWith('Knot: carve')) && all.some(t => t.endsWith('(you: 199)')), all.length);
   for (const large of [false, true]) for (const [w, h] of large ? [[320, 568], ...WIDTHS] : WIDTHS) { // S-112a: 320 × 568 Large too; Audit 389 (B-177): every line there
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
     const pg = await ctx.newPage();
