@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.368 — 2026-12-28
+**Planning, no change in play.** Measured and drawn up next: an Echo that gets back to mining sooner after a fight, a top Echo Focus closer to the others, and a Burrower that steals less in Drift.
+
 ## v1.40.367 — 2026-12-27
 **A lighter Ballast, a steadier start.** A bigger hold keeps you out longer between two upgrades, and in Drift the first 15 minutes sometimes waited too long.
 - The Anomaly Ballast raises your cargo limit by 20 % (was 50 %). Overclock and Lodestone are as they were.

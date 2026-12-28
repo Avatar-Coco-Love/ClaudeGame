@@ -10,9 +10,8 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
     - the take 0.3 with 1.2: 44 / 43 / 44, but `huntrun` fails (a mid build's hold of 80 is under it; ≥ 0.425 keeps it whole); half of what a hold has past 10 slots, with 1.2: 43 / 43 / 42 (a second number; not needed);
     - no help: `REFRACT_RATE` 10, the beam at 1.25 or 2, the reach at 1.5 or 3, a recharge of 900 s, `ANOMALY_D` (three layouts: 43 / 39, 43 / 39, 34 / 39).
     - **The gate still sits at its bound** on seeds 1–48 (41 of 41 needed; 89 % over 144). A miss there after another change: read 1001–1048 and 2001–2048 before touching a number.
-  - **`biomefoe` Kiln, after the Echo.** Drift / Surge with a lunge (`BURROW_DMG`) of 22: 0.896 / 0.980; 36: – / 0.934 (64 seeds: 0.887 / 0.941, a gap of 0.054, ≤ 0.05); 40: – / 0.939 (64: 0.943); 50: – / 0.927 (64: 0.929). Bite 2 and lunge 36:
-    0.945 / 0.934. But a harder lunge takes from the Echo in Surge (its added gain, Drift ÷ Surge, ≤ 1.5): 36 → 1.57, 50 → 1.72, with either bite; and at 50 Temper reads 0.80. So the Echo's number first, then the lunge.
-  - **`echobot --orders`,** 48 seeds, on the whole trip: the level 2 Drift share is 39 % (15–35 %); it is the digging (hunters off: the same; reach 5 at every level: the same). Tried on Echo Focus (now 0.5 / 0.7 / 0.9):
-    - 0.5 / 0.65 / 0.8: 38 %; 0.5 / 0.6 / 0.7: 36 %, and the added gain 1.52 (≤ 1.5);
-    - level 2 at 0.6: 33 / 34 % on two sets of seeds, but then Auto takes 1.15 × Defend's damage (≤ 1.1) on the first set, and at level 0 with 0.4 1.105 ×, with 0.45 1.187 × on the second. A second number is needed: the guard's own (`ECHO_AUTO_S`, `ECHO_AUTO_HOLD`).
+  - **`echobot --orders`: specced, S-120a** (`07-Build-Specs-66.md`, D-518; Build 428): Focus 0.5 / 0.55 / 0.6 with Auto's check 0.1 s and hold 1.2 s passes on 144 seeds. The old 48-seed trials that stood here (Focus 0.6 "breaks" the
+    guard; 0.4 and 0.45 at level 0) were luck: the damage line swings 0.88–1.26 on 48.
+  - **`biomefoe` Kiln: specced, S-120b** (Build 430): lunge 28, bite 1, a kill pays its belly only; not a harder lunge (it breaks Temper and doubles a mid build's deaths). All trials: the table in the spec.
+  - **`temperrun` fails on seeds 33–64 as shipped** (0.826; one seed out 0.77); 0.920 over 96. To 96 seeds, in S-120b.
 - `docs/06` D-n against the code: D-509 … D-513 checked, all match.
