@@ -12,7 +12,7 @@ when the system changes). Moved in Design 132 for `02` headroom.
   S-37 (D-102): minimap sites, Scanner marks, end tone, hint line.
 - Echo (S-42, D-112, `echo.js`, 30 ●): follows down the core's shared `coreField` (S-73b, D-198; path cap 24), blinks back when stranded, Gathers ore at 0.5× beam dps. Bot `tools/echobot.mjs`.
   Orders (S-43, D-113; S-69, D-184): R / ◇ cycles Mine → Defend → Auto (ids gather / guard / auto; 0.8 hp / 0.8 s,
-  closing bolt first, then soonest to the core ≤ 140 px); Auto: threat → Defend, 2 s calm → Mine; chip in the
+  closing bolt first, then soonest to the core ≤ 140 px); Auto: threat → Defend (looks every 0.1 s), 1.2 s calm → Mine (D-519); chip in the
   `#buffs` row; saved `echoOrder` (format 16). `tests/echoorder.cjs`; `ECHO=guard tools/wakeprobe.mjs` (no Wake cut).
 - Lens (S-63, D-176, `rift.js` `callRift` / `callBlock`): Nexus row ▲ 40 (`nexusLevels.lens`, format 24). C / ❖ (D-177) spends
   `RIFT_CALL_COST` ▲ 30 and opens a rift now (own stream `rng['rift-call']`, `open.called`, closes at t0 + 45 s; a natural
@@ -74,5 +74,5 @@ S-65 (D-179, `nexusview.js`): one unblurred hexagon per structure built, the Len
 S-79a (D-237 / D-240, `weave.js`): held fire in Weave lays `T.WOVEN` on the open cell before the ray's first hit (or its end)
 every `WEAVE_LAY_S`; refusals (no cell, a body, the Nexus ring + 1, a vault / Spire / lair, no ◆ carried) tick and hint once
 per hold. Woven: solid, any beam hit opens it (no yield, not mined, `broken` bit kept), opens at 45 s, ≤ 24; drawn per frame.
-- Echo minds (from 02): S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js`; S-71 gate
-  `echobot --orders` in smoke, D-187 / D-189.
+- Echo minds (from 02): S-69, D-184: Mine / Defend / Auto, new = Auto; S-70, D-185: upgrades, `echolevels.js` (Focus 0.5 / 0.55 / 0.6: S-120a, D-519); S-71 gate
+  `echobot --orders` in smoke, D-187 / D-189; 144 seeds, the whole trip: D-519.

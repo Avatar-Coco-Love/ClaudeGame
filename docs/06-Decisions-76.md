@@ -31,3 +31,9 @@ Continues `06-Decisions-75.md` (part 75 full after D-515). Same rules: supersede
   only, as under a Ward (D-154; supersedes, once built, D-145's Glitch loot and D-514's bite).
 - Rejected: a hold of 1 s (best on paper; the Echo flickers at the range's edge, 9 switches in 10 s); a hold of 4 s (the added gain 1.53–1.56); Focus from 0.4 at level 0 (takes a fifth of the Echo's beam from every owner, and
   level 0 isn't what fails); a wider share band ("a miss is a number to fix, never the bound").
+
+## D-519 — S-120a built: the Echo's Focus 0.5 / 0.55 / 0.6, Auto looks every 0.1 s and holds 1.2 s
+- As specced in D-518; supersedes D-184's 0.25 s / 2 s and D-185's Focus row (0.5 / 0.7 / 0.9). The built game reads the spec's table to the last digit, on 144 seeds and on each 48.
+- **`echobot --orders` needs 144 seeds for a verdict** (three bases of 48, a worker thread each) and banks the whole hold; same bounds. Supersedes D-187's 48. It also prints each base alone, as a reading, never a verdict.
+- `whole: false` is left in `biomefoe` only (S-120b drops it). `echolevels.cjs`' Focus check compared level 2 with level 0 by a floor (> 1.7 ×); now 1.15–1.25 ×, both ends, for the new 1.2.
+- Rejected: smaller prices for the smaller Focus steps (the spec keeps ● 20 + 35: level 2 still adds a sixth to what level 0 brings in Drift, and the row's worth is for the play-testers to judge).

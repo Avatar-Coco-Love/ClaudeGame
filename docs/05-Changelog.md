@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.369 — 2026-12-28
+**An Echo that gets back to work.** On Auto it stood guard for two seconds after every fight, and at the top Focus it dug so well that it did more than its share.
+- On Auto, your Echo goes back to mining 1.2 seconds after the last threat (was 2), and turns to defend you a little sooner.
+- Echo Focus levels 1 and 2 mine at × 0.55 and × 0.6 of your Beam Power (were × 0.7 and × 0.9). With all three Echo upgrades at the top you bring home about 9 % less in Drift and 6 % less in Surge than before. Prices are the same.
+
 ## v1.40.368 — 2026-12-28
 **Planning, no change in play.** Measured and drawn up next: an Echo that gets back to mining sooner after a fight, a top Echo Focus closer to the others, and a Burrower that steals less in Drift.
 
@@ -79,13 +84,3 @@ stay, and a word about Relays and Lumen at the moment they would help you most.
 do with it while a ring runs out from the spot. It is said once, never with a Glitch at your heels.
 - The first time you finish one, the Log says so: "Log: Knot done (4 / 18)".
 - Reach rings show only when you need them: a Relay's as you bring cargo near, a Heat Sink's while your beam is hot, the Wards' while you hold one to place.
-
-## v1.35.353 — 2026-12-26
-**Planning, no change in play.** Next up, measured and drawn up: a word the first time you meet something new, a Nexus that asks for a site you have found,
-a Wanderer that passes through and leaves a tunnel, and walls that stay.
-
-## v1.35.352 — 2026-12-25
-**A lit road powers what stands beside it.** Put a Geode, Relay, Ward or Heat Sink within 4 cells of a lit Beacon and a thin line ties them together.
-- A **Geode** grows 50 % faster. A **Relay** banks from 4 cells instead of 2. A **Ward** bolts every 0.5 s instead of 0.8. A **Heat Sink** cools 7 cells instead of 5.
-- The posts of an old work you woke power things too, so an outpost can live far from home.
-- Cut the road and the power stops at once. What a Geode has already grown stays.

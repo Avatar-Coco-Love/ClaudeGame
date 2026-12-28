@@ -1,0 +1,24 @@
+surge none       gain/min 48.1, damage/min 34.8
+surge mine L0    gain/min 60.7, damage/min 34.7
+surge mine L2    gain/min 62.8, damage/min 32.4
+surge defend L0  gain/min 49.2, damage/min 23.6
+surge defend L2  gain/min 49.4, damage/min 18.1
+surge auto L0    gain/min 60.9, damage/min 22.7, switches/min 8.76
+surge auto L2    gain/min 62.3, damage/min 17.5, switches/min 8.74
+drift none       gain/min 36.9, damage/min 0.0
+drift auto L0    gain/min 53.3, damage/min 0.0, switches/min 2.75
+drift auto L2    gain/min 55.9, damage/min 0.0, switches/min 2.72
+ok   L0 Auto gain / Mine 1.002 ≥ 0.9
+ok   L0 Auto damage / Defend 0.963 ≤ 1.1
+ok   L0 Auto gain Drift / Surge 0.875 in 0.8–1.25
+ok   L0 added gain Drift / Surge 1.281 ≤ 1.5 (D-189)
+ok   L2 Auto gain / Mine 0.992 ≥ 0.9
+ok   L2 Auto damage / Defend 0.971 ≤ 1.1
+ok   L2 Auto gain Drift / Surge 0.898 in 0.8–1.25
+ok   L2 added gain Drift / Surge 1.339 ≤ 1.5 (D-189)
+ok   L2 surge share 22.7 % in 15–35 %
+ok   L2 drift share 33.9 % in 15–35 %
+set 1 L2: share drift 34.2 / surge 20.9 %, Auto ÷ Mine 0.985, Auto ÷ Defend 0.915, Drift ÷ Surge 0.907, added 1.486
+set 2 L2: share drift 33.2 / surge 23.1 %, Auto ÷ Mine 0.992, Auto ÷ Defend 1.024, Drift ÷ Surge 0.891, added 1.283
+set 3 L2: share drift 34.3 / surge 24.2 %, Auto ÷ Mine 0.998, Auto ÷ Defend 0.978, Drift ÷ Surge 0.895, added 1.267
+gate: PASS (144 seeds × 5 min)

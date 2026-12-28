@@ -87,7 +87,7 @@ async function nodeChecks(check) {
       orderLabel(d) === 'Defend' && orderLabel(s) === 'Defend' && orderLabel(ga) === 'Mine', [orderLabel(d), orderLabel(s), orderLabel(ga)].join(' / '));
   }
 
-  // S-69 Auto: a seen Glitch at 100 px -> Auto · Defend within 0.25 s; back to Mine 2 s after it dies.
+  // S-69 Auto: a seen Glitch at 100 px -> Auto · Defend within 0.1 s; back to Mine 1.2 s after it dies (S-120a).
   {
     const { g } = lab('auto');
     const lbl0 = orderLabel(g), e = makeGlitch(g.player.x + 100, g.player.y, 1, 0); e.aggro = true; g.enemies.push(e);
@@ -97,8 +97,8 @@ async function nodeChecks(check) {
     g.enemies.length = 0;
     let tM = null;
     for (t = 0; t < 3 && tM === null; t += 1 / 60) { g.update(1 / 60, idle()); if (g.echo.auto === 'mine') tM = t; }
-    check('Echo Auto: a Glitch at 100 px turns it to Auto · Defend within 0.25 s; back to Auto · Mine ~2 s after it is gone (S-69)',
-      lbl0 === 'Auto · Mine' && tD !== null && tD <= 0.25 + 1e-6 && lblD === 'Auto · Defend' && tM !== null && tM >= 1.7 && tM <= 2.3 && orderLabel(g) === 'Auto · Mine',
+    check('Echo Auto: a Glitch at 100 px turns it to Auto · Defend within 0.1 s + a frame; back to Auto · Mine ~1.2 s after it is gone (S-69, S-120a)',
+      lbl0 === 'Auto · Mine' && tD !== null && tD <= 0.1 + 1 / 60 + 1e-6 && lblD === 'Auto · Defend' && tM !== null && tM >= 0.9 && tM <= 1.5 && orderLabel(g) === 'Auto · Mine',
       JSON.stringify({ lbl0, tD, lblD, tM }));
   }
   // Hysteresis: a Glitch swinging across the range edge (110…170 px, period 2 s) for 10 s gives ≤ 2 switches.
@@ -161,17 +161,17 @@ async function nodeChecks(check) {
       JSON.stringify({ saved: s.echoOrder, back, upV: up && up.v, fromOld, bad }));
   }
   { // S-71a (D-187): the --orders measure runs every row and gives no verdict on too few seeds (the gate waits on Q-040)
-    const { ordersGate } = await import('../tools/echobot.mjs');
-    const r = ordersGate(1, 0.25), keys = Object.keys(r.rows);
+    const { ordersGate, orderSet } = await import('../tools/echobot.mjs');
+    const r = ordersGate([orderSet(1, 0.25, 1000)], 0.25), keys = Object.keys(r.rows);
     check('S-71a echobot --orders: 10 rows (Surge none / Mine / Defend / Auto, Drift none / Auto × L0, L2), Auto switches counted, no verdict on 1 seed',
       keys.length === 10 && keys.every(k => Number.isFinite(r.rows[k].gain) && Number.isFinite(r.rows[k].dmg)) &&
       r.rows['surge auto L0'].sw > 0 && /no verdict/.test(r.lines.at(-1)), r.lines.slice(-3).join(' | '));
   }
-  { // S-71b gate (D-187, D-189): tools/echobot.mjs --orders, 48 seeds × 5 min, every row
+  { // S-71b gate (D-187, D-189): tools/echobot.mjs --orders, 144 seeds × 5 min (D-518: on 48 the damage line is a coin toss), every row, on the whole trip
     const out = await require('./gates.cjs').run('echobot.mjs', ['--orders']);
     const line = out.split('\n').find(l => l.startsWith('gate')) || '';
-    check('S-71b: the echobot.mjs --orders gate passes on 48 seeds (Auto ≥ 0.9 × Mine gain, ≤ 1.1 × Defend damage, Drift / Surge Auto gain 0.8–1.25, added ≤ 1.5, L2 share 15–35 %)',
-      /PASS/.test(line), out.trim().split('\n').filter(l => /FAIL|gate/.test(l)).join(' | '));
+    check('S-71b: the echobot.mjs --orders gate passes on 144 seeds (Auto ≥ 0.9 × Mine gain, ≤ 1.1 × Defend damage, Drift / Surge Auto gain 0.8–1.25, added ≤ 1.5, L2 share 15–35 %)',
+      /PASS \(144 seeds/.test(line), out.trim().split('\n').filter(l => /FAIL|gate/.test(l)).join(' | '));
   }
 }
 

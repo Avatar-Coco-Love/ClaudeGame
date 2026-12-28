@@ -155,8 +155,8 @@ export function runBot({ seed, route = 'mine', build = 'mid', mode = 'surge', mi
   };
   // B-190 (D-511): `full()` = time to go home, and it stays so until the hold is empty. The ring's edge already makes room, so a bot
   // that asked "room < 2?" each step turned round there with most of its hold unbanked, and mined less than a player (a mid build 25–35 %).
-  // Every brain and the mine route ask it (D-516); only `biomefoe` and `echobot` still pass `whole: false`
-  // (the old trip) until their own numbers are tuned (04-Roadmap-12).
+  // Every brain and the mine route ask it (D-516); only `biomefoe` still passes `whole: false`
+  // (the old trip) until its own numbers are tuned (S-120b).
   let homing = false;
   const full = () => { if (homing && !g.cargoTotal()) homing = false; return homing || g.cargoRoom() < 2; };
   const bankRun = () => { setGoal('bank', depositCell); const r = drive(); if (r === 'arrived') { for (let k = 0; k < 600 && g.cargoTotal() > 0 && t < capT; k++) tick(g.player); setGoal('', null); } homing = g.cargoTotal() > 0; return r; };
