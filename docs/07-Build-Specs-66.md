@@ -1,6 +1,6 @@
 # 07 — Build Specs, part 66: the last two bot gates (Design 427)
 
-Continues `07-Build-Specs-65.md`. Fixes and debt only (owner). One PR each, in this order: **S-120a** (Build 428), **S-120b** (Build 430, after Audit 429). No save change in either.
+Continues `07-Build-Specs-65.md`. Fixes and debt only (owner). One PR each, in this order: **S-120a** (Build 428), **S-120b** (Build 433, after S-121). No save change in either.
 Every number marked *measured* was run in Design 427 on a scratch copy with the bots emptying the hold (`whole`, D-516); the rest is proposed.
 
 ## What Design 427 measured first: how far a verdict can be trusted

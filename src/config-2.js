@@ -210,3 +210,6 @@ export const HAUL_FAR = 36, HAUL_TRIPS = 2;
 
 // S-119b where new tools come from (M46, D-505, lumenline.js): the ● line comes once every shown Core Matrix row is at this level.
 export const LUMEN_ROWS = 3;
+
+// B-194 (D-520): the core's corner assist (body.js) never slides against a held move that points across by more than this share of the way in.
+export const HELD_CROSS = 0.35;

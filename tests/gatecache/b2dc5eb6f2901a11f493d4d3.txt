@@ -1,4 +1,0 @@
-mid drift: vein worth/min 71.46, mine worth/min 69.44, vein / mine 1.029 (0.8–1.5) ok, held gain/min on veins 48.75, seen 14 cleared 14 gave up 0 left 0, attempts med 2, clear med 11.8 s, vein min 3.9, deaths 0, stuck 0
-mid surge: vein worth/min 79.87, mine worth/min 74.14, vein / mine 1.077 (0.8–1.5) ok, held gain/min on veins 119.24, seen 15 cleared 14 gave up 0 left 0, attempts med 1, clear med 9.5 s, vein min 3.5, deaths 42, stuck 0
-mid band: Surge / Drift vein worth/min 1.118 [90 % interval 0.94–1.31, 88.2 % of 4000 draws in band, meets it; leave-one-seed-out 1.05–1.17 in band] (0.8–1.25) ok; worth the trip in both modes ok; attempts a vein med 2 (≤ 3) ok; clear med 10.8 s (≤ 20) ok; veins cleared in both modes ok
-gate: temper PASS (S-94c, 32 seeds × 20 min, TEMPER_HP 2.4, TEMPER_HEAT 0.5, TEMPER_PAY 1⬟+8◆)

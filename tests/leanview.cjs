@@ -25,7 +25,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   await pg.click('#matrix .tabs button[data-tab="nexus"]'); await pg.waitForTimeout(150);
   const plainNexus = await pg.evaluate(() => document.querySelectorAll('#upgrade-list .lean-line').length);
   check('S-100b leanview: a plain cycle-0 world shows no legend head and no Nexus line; the Guide\'s Leanings card is dim ("Unlocks later"), and so is the Hallmark row right under it (S-105d1)',
-    plain.head === 0 && plainNexus === 0 && /locked/.test(plain.card) && plain.line === 'Unlocks later' && /locked/.test(plain.hall) && plain.hallLine === 'Unlocks later' && plain.after, J({ plain, plainNexus }));
+    plain.head === 0 && plainNexus === 0 && /locked/.test(plain.card) && plain.line === 'Unlocks later: a New Cycle' && /locked/.test(plain.hall) && plain.hallLine === 'Unlocks later: a New Cycle' && plain.after, J({ plain, plainNexus }));
 
   // An ended cycle-0 save on the title (a fresh page: the plain world's pagehide would save over it): the chooser at 320 Large.
   await pg.close(); pg = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });

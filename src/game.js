@@ -234,7 +234,7 @@ export class Game {
     p.vx += (p.targetVx - p.vx) * k;
     p.vy += (p.targetVy - p.vy) * k;
     const u = updateUndertow(this, dt); // S-47: the Shoal current joins the realized move only (intent untouched)
-    const moved = moveBody(this.world, p, (p.vx + u.vx) * dt * gm, (p.vy + u.vy) * dt * gm, true);
+    const moved = moveBody(this.world, p, (p.vx + u.vx) * dt * gm, (p.vy + u.vy) * dt * gm, true, intent.move); // D-520
     p.realizedVx = moved.x / dt; p.realizedVy = moved.y / dt;
     // Kill velocity into walls so we don't "charge up" against them (the core's own part; never flipped by a current).
     const rx = p.realizedVx / gm, ry = p.realizedVy / gm, ownX = rx - u.vx, ownY = ry - u.vy; // S-87a: the gel's step share is no wall

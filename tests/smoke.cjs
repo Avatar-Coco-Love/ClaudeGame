@@ -120,6 +120,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./placepick.cjs').nodeChecks(check).catch(e => check('S-95 place picker checks ran', false, e.message));
   await require('./history.cjs').nodeChecks(check).catch(e => check('S-96a history checks ran', false, e.message));
   await require('./road.cjs').nodeChecks(check).catch(e => check('S-117a road checks ran', false, e.stack));
+  await require('./turns.cjs').nodeChecks(check).catch(e => check('D-520 turn checks ran', false, e.stack));
   await require('./log.cjs').nodeChecks(check).catch(e => check('S-115a Log checks ran', false, e.stack));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   await require('./feedback.cjs').nodeChecks(check).catch(e => check('S-96b feedback checks ran', false, e.message));
@@ -485,6 +486,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('hudcard', browser => require('./hudcard.cjs').browserChecks(browser, url, check, errors, process.env.HUDCARD_SHOT).catch(e => check('S-83 HUD card browser checks ran', false, e.message)));
     job('history', browser => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
     job('road', browser => require('./road.cjs').browserChecks(browser, url, check, errors, process.env.ROAD_SHOT).catch(e => check('S-117a road browser checks ran', false, e.message)));
+    job('turns', browser => require('./turns.cjs').browserChecks(browser, url, check, errors, process.env.TURNS_SHOT).catch(e => check('D-520 turns browser checks ran', false, e.message)));
     job('homelight', browser => require('./homelight.cjs').browserChecks(browser, url, check, errors, process.env.HOME_SHOT).catch(e => check('S-116a home light browser checks ran', false, e.message)));
     job('works', browser => require('./works.cjs').browserChecks(browser, url, check, errors, process.env.WORK_SHOT).catch(e => check('S-118a1 works browser checks ran', false, e.message)));
     job('power', browser => require('./power.cjs').browserChecks(browser, url, check, errors, process.env.POWER_SHOT).catch(e => check('S-117b power browser checks ran', false, e.message)));

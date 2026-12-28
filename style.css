@@ -10,6 +10,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); 
   touch-action: none; overscroll-behavior: none; font-size: calc(16px * var(--ts)); }
 canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; /* audit 74: not 100vw/vh, which iOS Safari sizes past innerHeight */ display: block; cursor: crosshair; }
 .hidden { display: none !important; }
+:root { color-scheme: dark; scrollbar-color: rgba(90, 120, 255, .45) transparent; } /* D-520: every sheet's scroller dark, as the panels */
 button { font: inherit; color: inherit; cursor: pointer; }
 .shard { color: var(--cyan); } .prism { color: var(--magenta); } .lumen { color: var(--gold); } .tide { color: #d8fff0; } .calx { color: #c8a0ff; }
 
@@ -31,7 +32,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bank.rising { padding-top: calc(7px * var(--ts)); row-gap: calc(8px * var(--ts)); }
 .gauges { display: flex; gap: 8px; padding-left: 10px; border-left: 1px solid rgba(90,120,255,.35); }
 .gauge { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.gauge label { font-size: calc(12px * var(--ts)); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.gauge small { font-size: calc(12px * var(--ts)); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
 .ring { --p: 0; --rc: 46,242,255; width: calc(40px * var(--ts)); height: calc(40px * var(--ts)); border-radius: 50%; display: grid; place-items: center;
   background: conic-gradient(rgb(var(--rc)) calc(var(--p) * 1%), rgba(255,255,255,.1) 0); box-shadow: 0 0 8px rgba(var(--rc), .4); }
 .ring span { width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; background: #080c20; display: grid; place-items: center;
@@ -57,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top-left .bank { grid-template-columns: repeat(3, max-content); }
   .top-left .gauges { border-left: 0; padding-left: 0; gap: 10px; }
   .top-left .gauge { flex-direction: row; gap: 5px; }
-  .ring { width: 34px; height: 34px; } .ring span, .top-left .gauge label { font-size: 12px; } /* not scaled by Large, like the 15 px phone bank */
+  .ring { width: 34px; height: 34px; } .ring span, .top-left .gauge small { font-size: 12px; } /* not scaled by Large, like the 15 px phone bank */
   .top-left .chips:has(> .chip:not(.hidden)), .top-left .chips:has(#buffs > *) { margin-top: 0; }
   .top-left .chips:not(:has(> .chip:not(.hidden))):not(:has(#buffs > *)) { display: none; }
   .delta { font-size: 12px; } .bank.rising { padding-top: 5px; row-gap: 6px; }
@@ -252,7 +253,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 #log { position: fixed; inset: 0; background: rgba(2,3,10,.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 6; }
 #log .sheet { width: min(480px, 100%); background: rgb(8, 12, 32); } #log-close { flex: none; width: 40px; height: 40px; background: none; border: 1px solid var(--line); border-radius: 8px; }
 #log .sheet > header { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 10px; padding: 12px 16px 8px; background: rgb(8, 12, 32); border-bottom: 1px solid rgba(90,120,255,.15); }
-#log-head { margin: 0 0 6px; color: var(--ink); } #log-body { list-style: none; margin: 0; padding: 0; }
+#log-head { margin: 0 0 6px; color: var(--ink); } #log-rings { margin: 0 0 8px; color: var(--dim); font-size: calc(13px * var(--ts)); } #log-body { list-style: none; margin: 0; padding: 0; }
 .log-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid rgba(90,120,255,.15); } .log-row .g-main { flex: 1; min-width: 0; }
 .log-row small { display: block; text-wrap: pretty; font-size: calc(13px * var(--ts)); color: var(--dim); } .log-top { display: flex; align-items: baseline; gap: 0 8px; }
 .log-ring { font-size: calc(12px * var(--ts)); color: var(--dim); } .log-mark { flex: none; margin-left: auto; color: var(--cyan); font-variant-numeric: tabular-nums; }

@@ -7,7 +7,7 @@ and add new systems here (or a new part) rather than in `02`.
 ## What's real right now (index; detail in `08`, `08-…-2`, `08-…-3`)
 - Static web game (vanilla JS), Pages from `main`; `og.png` (D-044).
 - 256×256-cell procedurally generated world (seeded). Size is saved data (S-45, D-120): `World(seed, skip, size)`, `WORLD_PROFILES[size]` = rings / vaults / Anomaly counts; `WORLD_SIZE_NEW` 256 (S-46b2), old saves `_OLD` 160; size is required everywhere (D-125). Rings (S-46a, D-122): Hearth / Veil / Deep; a 256 world adds Shoal (d 80, ×2.2) / Kiln (d 104, ×2.6), 4 outer vaults, Anomalies [3,5,8,6,6]. Perf: `bigworld.cjs`. Cell types: `08-…-2`.
-- Core movement: analog intent → target velocity → acceleration → axis-separated collision → realized velocity, plus corner assist so the core slides into 1-cell tunnels.
+- Core movement: analog intent → target velocity → acceleration → axis-separated collision → realized velocity, plus corner assist into 1-cell tunnels (D-520: part 7).
 - Mining beam: grid raycast from the core's centre, damage over time, crack overlay, particles, and pickups that the Attractor pulls in.
 - Cargo limit, auto-deposit inside the Nexus ring, and a Core Matrix with 6 upgrades (beam, range, thrust, cargo, attractor, integrity).
   Overdrive (S-50, D-140): a 256 world, 2 levels past each max (`OVERDRIVE_COST` ◆ ≈ ⬟, `Game.topLevel`).

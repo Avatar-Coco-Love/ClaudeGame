@@ -1,6 +1,0 @@
-knotted (knot × 2): knotrun.mjs PASS, Surge / Drift 1.023 [90 % 0.94–1.10] (meets 0.9–1.1) ok; new Game 256 —× plain (≤ 1.15) ok
-resonant (chord × 2): chordrun.mjs PASS, Surge / Drift 0.943 [90 % 0.90–0.98] (meets 0.9–1.1) ok; new Game 256 —× plain (≤ 1.15) ok
-welling (seep × 2): seeprun.mjs PASS, Surge / Drift 1.130 [90 % 1.02–1.26] (meets 0.9–1.1) ok; new Game 256 —× plain (≤ 1.15) ok
-heavy (bolide × 2): bolidrun.mjs PASS, Surge / Drift 0.978 [90 % 0.95–1.01] (meets 0.9–1.1) ok; new Game 256 —× plain (≤ 1.15) ok
-grained (seam × 2): seamrun.mjs PASS, Surge / Drift 0.934 [90 % 0.91–0.97] (meets 0.9–1.1) ok; new Game 256 —× plain (≤ 1.15) ok
-gate: lean PASS (S-100c, 32 seeds × 20 min a leaning, 160 / 256)
