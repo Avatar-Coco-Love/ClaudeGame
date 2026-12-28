@@ -10,7 +10,7 @@ Every number marked *measured* was run in Design 427 on a scratch copy with the 
   Echo:** with S-120a's Focus and a 1 s hold its added gain at level 2 is 1.35 at a lunge of 22, 1.34 at 36, 1.35 at 50. The Echo and the Burrower can be tuned apart.
 - **Temper's gate has the same fault.** `temperrun` as shipped, Surge ÷ Drift (0.8–1.25): seeds 1–32 1.118, 33–64 **0.826, a FAIL** (one seed left out: 0.77), 65–96 0.879; all 96: 0.920.
 
-## S-120a — the Echo's level 2 and its guard
+## S-120a — the Echo's level 2 and its guard ✅ built (Build 428, D-519: every line as measured here)
 **The numbers** (`config.js`), all four in one go; *measured* together on 144 seeds:
 
 | | now | new |

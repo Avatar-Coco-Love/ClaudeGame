@@ -48,8 +48,8 @@ async function nodeChecks(check) {
     const old = fs.readdirSync(dir).filter(f => /whole: false/.test(fs.readFileSync(require('path').join(dir, f), 'utf8')) && f !== 'surgebot.mjs'), lost = m => { let cargo = 0, turned = 0; // D-516: the mine route takes the whole trip unasked
       runBot({ seed: 7919, route: 'mine', mode: m, build: 'mid', minutes: 6, anomaly: 'off', onTick: (g, dt, i) => { if (cargo > 2 && i.goal === 'ore' && g.inNexus()) turned++; cargo = i.goal === 'bank' && g.inNexus() ? g.cargoTotal() : 0; } }); return turned; };
     const turned = ['drift', 'surge'].map(lost);
-    check('D-516 bot: the mine route banks its whole hold by default (never turns from the Nexus with cargo left, both modes); only biomefoe and echobot still ask for the old trip',
-      turned.every(n => n === 0) && old.every(f => ['biomefoe.mjs', 'echobot.mjs'].includes(f)), JSON.stringify({ turned, old }));
+    check('D-516 bot: the mine route banks its whole hold by default (never turns from the Nexus with cargo left, both modes); only biomefoe still asks for the old trip',
+      turned.every(n => n === 0) && old.every(f => f === 'biomefoe.mjs'), JSON.stringify({ turned, old }));
   }
 }
 module.exports = { nodeChecks };

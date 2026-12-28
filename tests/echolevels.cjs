@@ -33,8 +33,8 @@ async function nodeChecks(check) {
   {
     const g = new Game({ seed: 4242, mode: 'surge', audio }), got = [];
     for (let l = 0; l <= 2; l++) { Object.assign(g.echoLevels, { focus: l, volley: l, tether: l }); got.push(['dmg', 'guardS', 'reach', 'guardPx'].map(k => echoStat(g, k))); }
-    check('S-70 echoStat: Focus 0.5/0.7/0.9, Volley 0.8/0.6/0.45 s, Tether 5/6/7 cells + 140/170/200 px',
-      JSON.stringify(got) === JSON.stringify([[0.5, 0.8, 5, 140], [0.7, 0.6, 6, 170], [0.9, 0.45, 7, 200]]) && ECHO_LEVELS.focus.stats.dmg.length === 3, JSON.stringify(got));
+    check('S-70 echoStat: Focus 0.5/0.55/0.6, Volley 0.8/0.6/0.45 s, Tether 5/6/7 cells + 140/170/200 px',
+      JSON.stringify(got) === JSON.stringify([[0.5, 0.8, 5, 140], [0.55, 0.6, 6, 170], [0.6, 0.45, 7, 200]]) && ECHO_LEVELS.focus.stats.dmg.length === 3, JSON.stringify(got));
   }
 
   // A 9×5 hall in rock 30 cells east of the Nexus; the core at its west end, the Echo owned.
@@ -47,7 +47,7 @@ async function nodeChecks(check) {
     for (let i = 0; i < 60; i++) g.update(1 / 60, idle());
     return { g, w, ox, oy };
   };
-  // Focus: the Echo's damage rate on a ▲ 4 cells east scales 0.5 -> 0.9 × Beam Power.
+  // Focus: the Echo's damage rate on a ▲ 4 cells east scales 0.5 -> 0.6 × (S-120a) Beam Power.
   const rate = focus => {
     const { g, w, ox, oy } = lab('gather', { focus });
     const i0 = w.idx(ox + 5, oy + 2); w.cells[i0] = T.PRISM; w.explored[i0] = 1;
@@ -57,7 +57,7 @@ async function nodeChecks(check) {
     return { r: (w.damage[i0] - d0) * 4, want: g.stat('beam') * echoStat(g, 'dmg') };
   };
   { const a = rate(0), b = rate(2);
-    check('S-70 Focus: the Echo mines at 0.5 × Beam Power at level 0 and 0.9 × at level 2', a.r > 0 && Math.abs(a.r - a.want) < 0.03 * a.want && Math.abs(b.r - b.want) < 0.03 * b.want && b.r > 1.7 * a.r,
+    check('S-70 Focus: the Echo mines at 0.5 × Beam Power at level 0 and 0.6 × at level 2 (S-120a)', a.r > 0 && Math.abs(a.r - a.want) < 0.03 * a.want && Math.abs(b.r - b.want) < 0.03 * b.want && b.r > 1.15 * a.r && b.r < 1.25 * a.r,
       JSON.stringify({ a, b })); }
   // Volley: shots at a held, unkillable Glitch 100 px east in 10 s.
   const shots = (lv, px = 100, secs = 10) => {
