@@ -21,3 +21,13 @@ Continues `06-Decisions-75.md` (part 75 full after D-515). Same rules: supersede
 - **S-113a's one-seed check is pooled** inside `pacerun`: of 16 seeds, under half as many wait over 3 min with refract as without (Drift 2 against 12, Surge 0 against 7). The factor (half) is the old one.
 - Rejected: moving the sites (`ANOMALY_D`): a save keeps its taken sites by index, and lairs, vents and veins are placed round them, so old worlds would change; and it didn't help (43 / 39 at best). `TRACER_TAKE_HOLD` 0.3:
   the pace reads 44 / 43 / 44, but a mid build's thefts shrink too and `huntrun` fails (Drift ÷ Surge 0.571). `ANOMALY_CARGO_MUL` 1 (42 / 44): a buff that does nothing.
+
+## D-518 — Design 427: the Echo and the Burrower are tuned apart; the lunge stays small, a kill pays its belly only
+- **Specs S-120a, S-120b** (`07-Build-Specs-66.md`), every number run on three sets of seeds before it was written down.
+- **S-120a:** Echo Focus 0.5 / 0.55 / 0.6, Auto looks every 0.1 s and goes back to Mine 1.2 s after the last threat (2 s). All 10 lines pass on 144 seeds, and on each 48 of them. Supersedes, once built, D-184's hold and D-185's Focus row.
+- **A verdict on a ratio of noisy means needs its seeds measured first:** `echobot --orders` goes to 144 seeds, the Kiln and Temper gates to 96. More seeds, the same bounds. On 48, Auto ÷ Defend's damage (≤ 1.1) lands anywhere in
+  0.88–1.26; Temper as shipped fails on seeds 33–64. D-516's "a harder lunge breaks the Echo" was such a draw (1.35 at 22, 1.35 at 50, over 144).
+- **S-120b supersedes D-516's plan of a harder lunge:** 50 passes the Kiln, but more than doubles a mid build's deaths (1.3 → 3.0 in 20 min) and puts Temper at 0.769. Instead lunge 28, bite 1, and a beaten Burrower drops its belly
+  only, as under a Ward (D-154; supersedes, once built, D-145's Glitch loot and D-514's bite).
+- Rejected: a hold of 1 s (best on paper; the Echo flickers at the range's edge, 9 switches in 10 s); a hold of 4 s (the added gain 1.53–1.56); Focus from 0.4 at level 0 (takes a fifth of the Echo's beam from every owner, and
+  level 0 isn't what fails); a wider share band ("a miss is a number to fix, never the bound").
