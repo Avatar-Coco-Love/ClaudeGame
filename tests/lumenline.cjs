@@ -62,7 +62,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     await pg.click('#matrix-btn'); out.opens = await tab() === 'research';
     out.echo = await pg.evaluate(() => [...document.querySelectorAll('#upgrade-list .upgrade')].some(r => /Mines beside you, a quarter more ore, or defends you/.test(r.textContent)));
     if (shot) await pg.screenshot({ path: `${shot}/lumen-sheet-${w}.png` });
-    await pg.click('#matrix [data-tab="core"]'); await pg.click('#matrix-close'); out.after = await says(touch ? '^Tap Core Matrix to upgrade$' : 'for the Core Matrix$');
+    await pg.click('#matrix [data-tab="core"]'); await pg.click('#matrix-close'); out.after = await says('^$');
     await pg.click('#matrix-btn'); out.once = await tab() === 'core';
     check(`S-119b at ${w} × ${h}: the ● line replaces the goal line and counts live, the first ● brings the goal back; Research ready out there and at the Nexus, the sheet opens on Research that once, then on the tab you left; the Echo's row says what it earns`,
       Object.values(out).every(Boolean), J(out));

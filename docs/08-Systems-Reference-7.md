@@ -4,3 +4,4 @@ Continues `08-Systems-Reference-6.md` (part 6 at 7.9 KB after Build 423). Same r
 line, or a later addition to an earlier line, goes here.
 - **Where new tools come from** (S-119b, D-512, D-513): `lumenline.js`: `lumenHint` / `lumenText` (every shown Core row ≥ `LUMEN_ROWS` 3, no ● ever held; before the goal line), `researchReady` /
   `researchSaid` (`game.researchSaid`, never saved; `openPanel` picks the Research tab while ready). `prismwall.js` `shownRows` is the Core tab's one row list. `lumenline.cjs`.
+- **The corner assist** (D-520): `body.js` `cornerAssist`: half a cell across for every body; the core's (`moveBody(…, true, intent.move)`) never against a held move that points across (`HELD_CROSS`). `turns.cjs`. Reach and speed: S-121.

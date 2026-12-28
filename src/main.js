@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost, shownRows } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js'; import { lumenHint, lumenText, researchReady, researchSaid, researchLine, researchHomeLine } from './lumenline.js';
+import { NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost, shownRows } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js'; import { lumenHint, lumenText, researchReady, researchSaid, researchLine, researchHomeLine, nexusLine } from './lumenline.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -172,7 +172,7 @@ function hint() {
   if (spireNeed(g)) return spireNeed(g); // S-111b (D-459): what this Spire needs, fed live
   const lift = liftHint(g, touch, keys); if (lift) return lift; // S-34, S-51, S-56, S-77a, S-88a, S-114b
   if (placeMenu.hintOn()) return touch ? `Hold ${PLACE_GLYPH[placeKind(g)]} to choose what to place` : `Hold ${keys.K('place')} to choose what to place`; // S-114b
-  if (g.inNexus()) return researchReady(g) ? researchHomeLine(touch, keys.K('matrix')) : haulCraft(g) ? haulCraftLine(touch, keys.K('matrix')) : touch ? 'Tap Core Matrix to upgrade' : `Press ${keys.K('matrix')} for the Core Matrix`;
+  if (g.inNexus()) return researchReady(g) ? researchHomeLine(touch, keys.K('matrix')) : haulCraft(g) ? haulCraftLine(touch, keys.K('matrix')) : nexusLine(g); // D-520
   if (researchReady(g)) return researchLine(touch, keys.K('matrix')); // S-119b
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
@@ -181,7 +181,7 @@ function hint() {
   if (knotHint(g)) return "Knot: carve a ring round it; don't hit it"; // S-99b1: the first hit on a seen knot, KNOT_HINT_S
   if (temperHint(g)) return 'Temper: keep beaming until heat passes the tick'; // S-94b2 (D-318): before the cool-down hint
   if (g.heat > 0.3 && !g.heatState.taught) return 'Kiln rock heats your beam: let it cool'; // S-48a: until the first overheat ends
-  if (g.anomaly.near) return 'Anomaly — fly into it; it lasts until you deposit'; // S-37: until the first take this session
+  if (g.anomaly.near) return 'Anomaly: open its rock, fly through. Lasts until you deposit'; // S-37: until the first take this session
   if (askHint(g)) return askHint(g); // S-116b (D-494): a new ask, ASK_SAY_S
   if (lumenHint(g) || goalHint(g)) return lumenHint(g) ? lumenText(g) : goalText(g); // S-119b: every row at 3, no ● yet; S-111a (D-459): after the ▲ wall, until a Spire is seen; S-112a: with "(you: n)"
   if (g.stats.mined < 12) return 'Cyan crystal veins drop Shards ◆';
@@ -494,7 +494,7 @@ function applySettings() {
   quality.setMode(settings.graphics); renderer.setQuality(quality.level); // S-41
   renderer.setFacets(settings.facets); // S-84 (D-256)
   $('set-graphics').textContent = { auto: 'Auto', high: 'High', low: 'Low' }[settings.graphics];
-  $('mute-btn').textContent = settings.muted ? '♪̸' : '♪';
+  $('mute-btn').textContent = settings.muted ? '♪̸' : '♪'; $('mute-btn').setAttribute('aria-pressed', String(!!settings.muted));
   $('set-volume').value = settings.volume;
   $('set-volume-val').textContent = settings.volume;
   $('set-music').value = settings.music; $('set-music-val').textContent = settings.music;

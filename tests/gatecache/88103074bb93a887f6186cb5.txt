@@ -1,10 +1,10 @@
 knotted (knot) drift: spent 254 / 254 (well 254, badly 0), every site spent 16 / 16 worlds, last spend med 4.2 min (of those; all: 4.2), deaths 0, stuck 0
-knotted (knot) surge: spent 254 / 254 (well 250, badly 4), every site spent 16 / 16 worlds, last spend med 4.5 min (of those; all: 4.5), deaths 0, stuck 0
+knotted (knot) surge: spent 254 / 254 (well 249, badly 5), every site spent 16 / 16 worlds, last spend med 4.5 min (of those; all: 4.5), deaths 0, stuck 0
 knotted Surge ÷ Drift (median minutes to the last spend): 1.071 [90 % interval 1.04–1.13] (meets 0.9–1.1)
 gate: hall knotted PASS
 resonant (chord) drift: spent 384 / 384 (well 377, badly 7), every site spent 16 / 16 worlds, last spend med 7.3 min (of those; all: 7.3), deaths 0, stuck 0
-resonant (chord) surge: spent 384 / 384 (well 363, badly 21), every site spent 16 / 16 worlds, last spend med 7.8 min (of those; all: 7.8), deaths 1, stuck 0
-resonant Surge ÷ Drift (median minutes to the last spend): 1.078 [90 % interval 1.04–1.09] (meets 0.9–1.1)
+resonant (chord) surge: spent 384 / 384 (well 362, badly 22), every site spent 16 / 16 worlds, last spend med 7.8 min (of those; all: 7.8), deaths 2, stuck 0
+resonant Surge ÷ Drift (median minutes to the last spend): 1.074 [90 % interval 1.04–1.09] (meets 0.9–1.1)
 gate: hall resonant PASS
 welling (seep) drift: spent 192 / 192 (well 192, badly 0), every site spent 16 / 16 worlds, last spend med 2.0 min (of those; all: 2.0), deaths 0, stuck 0
 welling (seep) surge: spent 192 / 192 (well 192, badly 0), every site spent 16 / 16 worlds, last spend med 2.0 min (of those; all: 2.0), deaths 0, stuck 0

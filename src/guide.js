@@ -1,13 +1,13 @@
 // S-81 (D-254): the Guide, a title-screen dialog built like Settings (`#guide`). One card per HUD button (glyph, name,
 // one line, the bound key so a rebind shows), then Drift / Surge and the resources. A button the player has not unlocked
-// is dim and says "Unlocks later" (never where). Touch hides keys (D-050). Text lives here, not in index.html. The site kinds and
+// is dim and says where it comes from ("Unlocks later: Research", D-520). Touch hides keys (D-050). Text lives here, not in index.html. The site kinds and
 // bosses are the Log's (S-115a, log.js): one text, one place; its card heads the Guide.
 import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, REFRACT_RATE, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST,
   BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
-  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Back to this title: Continue, Settings, Guide; an older world can Grow there.', key: null },
+  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Saves, then the title screen: Continue, Settings, Guide. An older world can Grow there.', key: null },
   { id: 'map', glyph: '▣', name: 'Map', line: 'Tap the minimap for the full map; tap again to close.', key: 'map' },
   { id: 'scan', glyph: '◎', name: 'Scanner', line: 'Ping: nearby ore and caches show for a few seconds.', key: 'scan', unlock: 'scanner' },
   { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },
@@ -37,6 +37,9 @@ const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: `Rarer, past 
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
 const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];
+
+/** D-520: where each unlock comes from: a Core Matrix tab, or the New Cycle after the ending. */
+export const WHERE = { scanner: 'Research', echo: 'Research', modes: 'Research', lens: 'Nexus tab', place: 'Craft', beacon: 'Craft', relay: 'Craft', lumen: 'Craft', cycle: 'a New Cycle' };
 
 /** What the player has unlocked, from a live Game or a stored save (null: a fresh player, nothing yet). Pure. */
 export function guideState(src) {
@@ -88,7 +91,7 @@ function card(c, state, keyFor, touch) {
   const card = el('div', 'guide-card' + (locked ? ' locked' : '')); card.dataset.card = c.id;
   const main = el('div', 'g-main');
   const line = typeof c.line === 'function' ? c.line(touch ? '✦' : keyFor(c.key)) : c.line;
-  main.append(el('b', null, c.name), el('small', null, locked ? 'Unlocks later' : line));
+  main.append(el('b', null, c.name), el('small', null, locked ? `Unlocks later: ${WHERE[c.unlock]}` : line));
   card.append(el('span', 'g-glyph', c.glyph), main);
   if (c.key && !touch) { const k = el('kbd', null, keyFor(c.key)); k.dataset.guideKey = c.key; card.append(k); }
   return card;

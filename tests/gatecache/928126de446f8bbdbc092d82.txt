@@ -1,0 +1,10 @@
+deep drift: call/mine value 1.140, ▲ call−mine -49.4/run, ▲ spent 79/run (2.6 calls, 2.2 pockets emptied: S-67's Rift runner); /min mine [shard 28.4 prism 15.8 lumen 2.1 tide 0.0 calx 0.0] call [shard 26.4 prism 18.7 lumen 3.3 tide 0.0 calx 0.0]
+deep surge: call/mine value 1.155, ▲ call−mine -56.9/run, ▲ spent 103/run (3.4 calls, 2.5 pockets emptied: S-67's Rift runner); /min mine [shard 41.2 prism 17.8 lumen 2.4 tide 0.0 calx 0.0] call [shard 38.6 prism 22.5 lumen 3.6 tide 0.0 calx 0.0]
+deep drift/surge 0.987: pass
+shoal drift: call/mine value 1.160, ▲ call−mine -43.7/run, ▲ spent 79/run (2.6 calls, 1.9 pockets emptied: S-67's Rift runner); /min mine [shard 26.6 prism 14.8 lumen 0.0 tide 3.5 calx 0.0] call [shard 23.3 prism 18.3 lumen 0.0 tide 4.5 calx 0.0]
+shoal surge: call/mine value 1.184, ▲ call−mine -70.8/run, ▲ spent 94/run (3.1 calls, 2.1 pockets emptied: S-67's Rift runner); /min mine [shard 38.6 prism 16.2 lumen 0.0 tide 3.1 calx 0.0] call [shard 39.0 prism 18.5 lumen 0.0 tide 4.5 calx 0.0]
+shoal drift/surge 0.980: pass
+kiln drift: call/mine value 1.215, ▲ call−mine -55.8/run, ▲ spent 86/run (2.9 calls, 2.2 pockets emptied: S-67's Rift runner); /min mine [shard 25.6 prism 19.9 lumen 0.0 tide 0.0 calx 1.7] call [shard 23.1 prism 22.9 lumen 0.0 tide 0.0 calx 3.0]
+kiln surge: call/mine value 1.223, ▲ call−mine -78.8/run, ▲ spent 103/run (3.4 calls, 2.4 pockets emptied: S-67's Rift runner); /min mine [shard 39.7 prism 21.7 lumen 0.1 tide 0.0 calx 1.4] call [shard 38.7 prism 24.1 lumen 0.2 tide 0.0 calx 3.1]
+kiln drift/surge 0.994: pass
+lens gate (call/mine ≤ 1.25, ▲ call−mine < 0, drift/surge 0.8–1.25; Deep + Shoal + Kiln): PASS

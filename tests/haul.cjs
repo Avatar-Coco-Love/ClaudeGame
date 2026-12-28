@@ -48,7 +48,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     const says = re => pg.waitForFunction(r => new RegExp(r).test(document.getElementById('hint').textContent), re, { timeout: 5000 }).then(() => true, () => false);
     const out = {};
     await go(40, true); out.first = await says('^Cargo full — follow the arrow'); await go(0, false);
-    await pg.evaluate(() => Object.assign(window.__lumen.game.bank, { shard: 40, prism: 12 })); out.before = await says(touch ? '^Tap Core Matrix to upgrade$' : 'for the Core Matrix$');
+    await pg.evaluate(() => Object.assign(window.__lumen.game.bank, { shard: 40, prism: 12 })); out.before = await says('^$');
     await go(40, true); out.second = await says('^Cargo full\\. A Relay ⊕ \\(Craft\\) would bank it out here$');
     if (shot) await pg.screenshot({ path: `${shot}/haul-out-${w}.png` });
     await go(0, false); out.nexus = await says(`^${touch ? 'Tap Core Matrix' : 'Press E'}, then Craft: a Relay ⊕ banks far ore$`);

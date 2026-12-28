@@ -23,7 +23,7 @@ const read = pg => pg.evaluate(() => {
   const craft = lists[1] ? [...lists[1].querySelectorAll('.guide-card')] : []; // S-88b: the Craft group
   return { open: !g.classList.contains('hidden'), ids: cards.map(c => c.dataset.card),
     locked: cards.filter(c => c.classList.contains('locked')).map(c => c.dataset.card),
-    later: cards.filter(c => c.querySelector('small').textContent === 'Unlocks later').map(c => c.dataset.card),
+    later: cards.filter(c => /^Unlocks later: (Research|Nexus tab|Craft|a New Cycle)$/.test(c.querySelector('small').textContent)).map(c => c.dataset.card),
     keys: Object.fromEntries([...g.querySelectorAll('kbd')].map(k => [k.dataset.guideKey, k.textContent])),
     ores: [...g.querySelectorAll('.g-ore')].map(o => o.dataset.ore), modes: g.querySelectorAll('.g-mode').length,
     rows: [...g.querySelectorAll('.guide-modes p, .guide-ores p')].map(p => p.className + ':' + getComputedStyle(p).fontSize), // B-164
@@ -64,7 +64,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     a.rows.length === 6 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
   check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',
     !!a.tut && a.tut.after && a.tut.text === 'Tutorial From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.', JSON.stringify(a.tut));
-  check('S-81 Guide: a fresh player sees the unlockable buttons dim, "Unlocks later"',
+  check('S-81 Guide: a fresh player sees the unlockable buttons dim, and say where from (D-520)',
     a.locked.join() === LOCKABLE.join() && a.later.join() === LOCKABLE.join(), a.locked.join());
   check('S-88b / S-95 Guide: Beacon, Relay, Geode cards in the Craft group, all dim for a fresh player', a.craft.join() === 'beacon:dim,relay:dim,geode:dim', JSON.stringify(a.craft));
   check('S-81 Guide: keys shown on desktop (map M, scan F, Core Matrix E)', a.keys.map === 'M' && a.keys.mute === 'N' && a.keys.scan === 'F' && a.keys.matrix === 'E', JSON.stringify(a.keys));

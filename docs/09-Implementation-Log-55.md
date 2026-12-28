@@ -18,3 +18,15 @@ Continues `09-Implementation-Log-54.md` (part 54 at 7.2 KB after session 426). N
 - Proved: on the old numbers four checks fail: both of Focus, Auto's return to Mine (1.98 s), and the gate (Drift share at level 2 40.1 % on 144 seeds, the only line over; as the spec had it).
   At a hold of 1 s the range-edge check gives 9 switches (needs 1). An `echobot` that asks for `whole: false` again fails `surgebot.cjs`.
 - Viewed: the Research tab, 1000 × 700 (Focus "× 0.6", MAX); the 320 × 568 Large row "× 0.5 → × 0.55" passes its fit check. No bugs in play.
+
+## Session 429 — Inbox: a play-tester's report (v1.40.370, D-520; the audit due moves to 430)
+- One AI tester, one desktop session, 11 points (`archive/2026-12-28-playtest-ai-desktop.md`). Each checked in the game first.
+- **1 Snagging: true, three faults, one fixed.** Right then Up in one-cell tunnels: Up pressed 12 px or more past the side tunnel's middle is a dead stop (B-193, open), 0–8 px late crawls in over 0.8–1.0 s at ~28 of 190 px/s. A stick held slantwise
+  was pinned at the corner for ever, 39 of 72 starts (B-194, fixed: 0; `turns.cjs` fails on the old code). In real worlds (144 trips, 3,284 corners, turns up to 20 px early or late) 62 stops ≥ 0.15 s with keys, 141 with a stick.
+  The whole fix was built and works (late to 24 px in ≤ 0.5 s) but puts two gates out, a smaller one still one: S-121 (`07-Build-Specs-67.md`) has the numbers and the order to do it in. It goes before S-120b.
+- **2 Early Surge:** measured, no retune (`04-Roadmap-12.md`). **11 Map framing:** same place, for a Design session.
+- **3** Anomaly hint, **6** the Guide's Menu line, **7** the doubled E line (touch had it too), **9** aria-labels on ♪ and ≡ (the tooltips were there), **10** dark scrollers: fixed. **Form labels** (B-195): "Cargo" and "Hull" were `<label>`s with no field; plain text now.
+- **5** fixed: a locked Guide card names its tab ("Unlocks later: Research"); the Log says the rings' order and what Arc and Pulse are.
+- **4 Resource names: declined,** already there: the first crystal under the beam says "Shard crystal: ◆ …", the first prism "Prism crystal: ▲ …" (D-483), the first minutes' hint "drop Shards ◆". A hover label can't work: the card lets the mouse through, for aiming.
+- **8 Small dim text: declined for now.** Dim on panel is 5.8 : 1 (AA asks 4.5), body text 13 px, and Settings has Large text (× 1.2). The friends' round can overrule.
+- Viewed: the Nexus, Guide and Log at 1280 × 720 and 390 × 844; Settings and Guide with real scrollbars at 900 × 480.

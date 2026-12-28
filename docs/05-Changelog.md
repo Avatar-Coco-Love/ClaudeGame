@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.370 — 2026-12-28
+**A play-tester's report, first part.** Small things that confused or got in the way. The late turn into a narrow tunnel is measured and drawn up next.
+- On touch, a thumb held at a slant no longer pins your ship under the corner of a side tunnel.
+- The Anomaly hint says what to do: open its rock, fly through.
+- The Core Matrix button at the Nexus stands alone; the line under it only speaks up for your first upgrade.
+- The Guide says where each locked thing comes from, the Log explains the ring names, and every scroll bar is dark like its panel.
+
 ## v1.40.369 — 2026-12-28
 **An Echo that gets back to work.** On Auto it stood guard for two seconds after every fight, and at the top Focus it dug so well that it did more than its share.
 - On Auto, your Echo goes back to mining 1.2 seconds after the last threat (was 2), and turns to defend you a little sooner.
@@ -73,14 +80,3 @@ stay, and a word about Relays and Lumen at the moment they would help you most.
 **The Nexus asks.** Open the Nexus tab and it asks for something you have found and not finished: a Knot to free, a Chord, a Seep, a Vault, an old work …
 - It says how far and which way, and a white ring marks the spot on your maps. Kinds you have never done come first. Tap "Another" for a different one.
 - Do it and the Nexus pays 2 ▲ more, or 4 ▲ beyond the Veil, straight into your bank. There is no timer, and nothing is lost if it goes wrong.
-
-## v1.35.355 — 2026-12-26
-**Small fixes.**
-- The first word about a Bolide points at the Bolide. If you had already towed it away, it used to point at the empty pocket.
-- On the smallest phones, messages during a boss fight stay low, on the boss's bar, instead of close under your core.
-
-## v1.35.354 — 2026-12-26
-**A word the first time you meet something.** Find your first Chord, Knot, Seep, Vault, old work or other new sight, and one line tells you what to
-do with it while a ring runs out from the spot. It is said once, never with a Glitch at your heels.
-- The first time you finish one, the Log says so: "Log: Knot done (4 / 18)".
-- Reach rings show only when you need them: a Relay's as you bring cargo near, a Heat Sink's while your beam is hot, the Wards' while you hold one to place.

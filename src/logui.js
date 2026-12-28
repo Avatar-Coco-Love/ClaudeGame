@@ -2,8 +2,12 @@
 // Guide's Log card and the Nexus tab's Feats heading. It closes back to where it was opened. Text via textContent only.
 import { LOG, LogBook, logState, logCounts } from './log.js';
 import { Game } from './game.js';
+import { RINGS } from './config.js';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/** D-520: the words the rows use, said once above them. */
+export const LOG_WORDS = `Rings, from the Nexus out: ${RINGS.map(r => r.name).join(', ')}. Arc and Pulse are beam modes from Research.`;
 
 export function renderLog(head, list, log) {
   const n = logCounts(log);
@@ -28,7 +32,7 @@ export function setupLog({ $, back, readSave, blocked, news }) {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-open="log"]'); if (!b || open) return;
     book.fill(); open = true; opener = b; back.opened('log', hide);
-    renderLog($('log-head'), $('log-body'), book.log);
+    $('log-rings').textContent = LOG_WORDS; renderLog($('log-head'), $('log-body'), book.log);
     panel.classList.remove('hidden'); panel.querySelector('.sheet').scrollTop = 0; $('log-close').focus();
   });
   $('log-close').addEventListener('click', hide);

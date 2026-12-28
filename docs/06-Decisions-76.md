@@ -37,3 +37,12 @@ Continues `06-Decisions-75.md` (part 75 full after D-515). Same rules: supersede
 - **`echobot --orders` needs 144 seeds for a verdict** (three bases of 48, a worker thread each) and banks the whole hold; same bounds. Supersedes D-187's 48. It also prints each base alone, as a reading, never a verdict.
 - `whole: false` is left in `biomefoe` only (S-120b drops it). `echolevels.cjs`' Focus check compared level 2 with level 0 by a floor (> 1.7 ×); now 1.15–1.25 ×, both ends, for the new 1.2.
 - Rejected: smaller prices for the smaller Focus steps (the spec keeps ● 20 + 35: level 2 still adds a sixth to what level 0 brings in Drift, and the row's worth is for the play-testers to judge).
+
+## D-520 — Playtest feedback (session 429): a slanted stick is never pinned; the late turn is its own PR; a hint never repeats a button
+- **The snag is three faults in one helper** (`cornerAssist`). It looks only 0.55 cell across, but the core coasts ~21 px on after a key is let go, so Up pressed 12 px past a side tunnel was a dead stop (B-193). It judges by velocity, so a
+  stick held slantwise was pushed back out of the tunnel it was entering, for ever (B-194). And it crawls: ~28 px/s of the core's 190.
+- **Built: B-194 only.** The core's assist never slides against a held move that points across by more than `HELD_CROSS` 0.35 of the way in. Echo and hunters keep the old assist. Every gate passes.
+- **Left out: B-193 and the crawl.** The full fix (reach 1 cell, flying speed) puts `bossrun --boss=anti` and `wanderrun` out of bounds; a smaller one (reach alone) puts `wanderrun` out. Movement feeds every bot, so no bound or pay moves here:
+  the fix, its numbers and the two gates are **S-121** (`07-Build-Specs-67.md`), built before S-120b: every player feels it on every trip.
+- **At the Nexus the hint is silent** but for the first upgrade, Research ready and the Relay line: the Core Matrix button beside it carries its own key. Supersedes S-81's "never where" (D-254): a locked Guide card names its tab.
+- Rejected: wider starting tunnels (the player digs them, a beam wide), a smaller hitbox (every gap and hit changes), a longer reach while mining (it would drag the ship off its cut), the same assist for hunters (faster foes, new balance), the long reach for exact key presses only (it would pass only because the bots never press so: a change hidden from the gates).

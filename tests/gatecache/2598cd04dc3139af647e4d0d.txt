@@ -1,0 +1,4 @@
+drift: seam worth/min 82.14 (held gain 94.35), mine worth/min 71.51, seam / mine 1.149 (0.8–1.5) ok, seen 85 paid 84 snapped 0 (own cut 0) gave up 0 left 0, cut med 10.2 s, seam time 16.7 s a paid seam, deaths 0, stuck 0
+surge: seam worth/min 76.46 (held gain 94.52), mine worth/min 84.23, seam / mine 0.908 (0.8–1.5) ok, seen 105 paid 101 snapped 1 (own cut 1) gave up 0 left 0, cut med 11.4 s, seam time 17.9 s a paid seam, deaths 3, stuck 0
+band: Surge / Drift seam worth/min 0.931 [90 % interval 0.90–0.97, 100.0 % of 4000 draws in band, meets it; leave-one-seed-out 0.92–0.94 in band] (0.8–1.25) ok; worth the trip in both modes ok; snap 0.5 % (Wide 0, Pulse 0, Arc 0, other 1) (≤ 10 %) ok; cut med 11.4 s (≤ 20) ok
+gate: seam PASS (S-102c, 32 seeds × 20 min, SEAM_LEN 7–9, SEAM_PAY Veil 5◆+5▲ Deep 8◆+7▲)

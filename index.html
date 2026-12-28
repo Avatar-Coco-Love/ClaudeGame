@@ -27,14 +27,14 @@
     <div class="panel top-left" id="hud-card"> <!-- S-83 (D-255): a card with ring gauges; quiet when nothing changes -->
       <div class="bank"><span class="shard">◆ <b id="bank-shard">0</b><i class="delta" id="delta-shard"></i></span><span class="prism">▲ <b id="bank-prism">0</b><i class="delta" id="delta-prism"></i></span><span class="lumen hidden">● <b id="bank-lumen">0</b><i class="delta" id="delta-lumen"></i></span><span class="tide hidden">≈ <b id="bank-tide">0</b><i class="delta" id="delta-tide"></i></span><span class="calx hidden">⬟ <b id="bank-calx">0</b><i class="delta" id="delta-calx"></i></span></div>
       <div class="gauges">
-        <div class="gauge" id="cargo-row" role="img" aria-label="Cargo"><div class="ring" id="cargo-fill"><span id="cargo-text">0</span></div><label>Cargo</label></div>
-        <div class="gauge hidden" id="integrity-row" role="img" aria-label="Hull"><div class="ring" id="integrity-fill"><span id="integrity-text">100</span></div><label>Hull</label></div>
+        <div class="gauge" id="cargo-row" role="img" aria-label="Cargo"><div class="ring" id="cargo-fill"><span id="cargo-text">0</span></div><small>Cargo</small></div>
+        <div class="gauge hidden" id="integrity-row" role="img" aria-label="Hull"><div class="ring" id="integrity-fill"><span id="integrity-text">100</span></div><small>Hull</small></div>
       </div>
       <div class="chips"><span id="echo-chip" class="chip echo hidden" style="--c:216,251,255"><span class="chip-glyph">◇</span><span class="chip-name" id="echo-name"> Mine</span></span><div id="buffs"></div></div>
     </div>
     <div class="top-right">
       <canvas id="minimap" width="140" height="140" title="Map (M)" aria-label="Open the map"></canvas>
-      <div class="buttons"><button id="mute-btn" title="Mute (N)">♪</button><button id="menu-btn" title="Menu">≡</button></div>
+      <div class="buttons"><button id="mute-btn" title="Mute (N)" aria-label="Mute">♪</button><button id="menu-btn" title="Menu (saves, then the title screen)" aria-label="Menu">≡</button></div>
       <div class="pair"><button id="scan-btn" class="hidden" title="Scanner ping (F)" aria-label="Scanner ping">◎ <kbd data-key="scan">F</kbd></button><button id="echo-btn" class="hidden" title="Echo order (R)" aria-label="Switch Echo order">◇ <kbd data-key="echoOrder">R</kbd></button><button id="call-btn" class="hidden" title="Call a rift (C)" aria-label="Call a rift">❖ <kbd data-key="call">C</kbd></button></div> <!-- S-43: ◇ sits left of ◎ (portrait column) -->
       <button id="mode-btn" class="hidden" title="Beam mode (Q)" aria-label="Switch beam mode"><span id="mode-glyph">⟂</span><span class="mode-name" id="mode-name">Focus</span> <kbd data-key="beamMode">Q</kbd></button>
       <button id="beacon-btn" class="hidden" title="Place a Beacon (B)" aria-label="Place a Beacon"><span id="place-glyph">✦</span><span id="beacon-count">0</span><span id="place-more" aria-hidden="true"></span> <kbd data-key="place">B</kbd></button>
@@ -149,6 +149,7 @@
     <div class="sheet">
       <header><h2 id="log-title">Log</h2><button id="log-close" aria-label="Close">✕</button></header>
       <p id="log-head"></p>
+      <p id="log-rings"></p>
       <ul id="log-body"></ul>
     </div>
   </div>

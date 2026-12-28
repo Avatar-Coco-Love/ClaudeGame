@@ -107,8 +107,8 @@ async function browserChecks(browser, url, check, errors, shots) {
         .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `${e.id || e.tagName}:${e.textContent.trim().slice(0, 12)} ${e.scrollWidth}>${e.clientWidth}`);
       const card = document.getElementById('hud-card').getBoundingClientRect(); // S-83: the gauges' labels stay inside the card
       const into = [...document.querySelectorAll('.gauge')].filter(r => r.offsetParent).map(r => {
-        const rg = document.createRange(); rg.selectNodeContents(r.querySelector('label'));
-        return [r.querySelector('label').textContent, Math.round(rg.getBoundingClientRect().right), Math.round(card.right)]; });
+        const rg = document.createRange(); rg.selectNodeContents(r.querySelector('small'));
+        return [r.querySelector('small').textContent, Math.round(rg.getBoundingClientRect().right), Math.round(card.right)]; });
       return { over, into };
     });
     const hits = res.into.filter(([, ink, bar]) => ink > bar - 4);
