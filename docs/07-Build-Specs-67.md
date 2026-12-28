@@ -43,8 +43,8 @@ function turnSlide(world, b, axis, { held, step, reach }, steps) {
 
 **Build, in this order:**
 1. Log how each lost visit ended (scared by the beam, out of `WANDER_NEAR`, a fight), old and new. If the bot's follow is at fault, fix the bot; if the ship really flies worse behind a Wanderer, fix the slide.
-2. `wanderrun` on 72 seeds a cell, `bossrun --boss=anti` on 64 (pooled, as `echobot --orders` went to 144 in D-519), **same bounds**, proved first on the shipped movement. There both have a miss to look at: one Drift run in 64 never got the
-   Anti-core down, and one visit of 432 never came (`wanderrun` asks for all).
+2. `wanderrun` on 72 seeds a cell, `bossrun --boss=anti` on 64 (pooled, as `echobot --orders` went to 144 in D-519), **same bounds**, proved first on the shipped movement (`--from=N` reads one set, D-521; numbers in
+   `04-Roadmap-12.md`). There both have a miss: Antipode seed 15 in Drift (all near rock bored: the bot is out of spots), and one visit of 432 never came (`wanderrun` asks for all). Say how each is counted before the swap.
 3. Swap the slide in, run every gate. A miss is read on two more sets of seeds (D-518); no pay or bound moves for this.
 
 **Rejected:** a faster `cornerAssist` for everyone (faster hunters round corners: new balance); wider starting tunnels, a smaller hitbox, the long reach for exact key presses only (D-520).

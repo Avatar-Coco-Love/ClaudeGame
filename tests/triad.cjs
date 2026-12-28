@@ -92,6 +92,20 @@ async function nodeChecks(check) {
     check('S-103a Triad Drift tether: a linked tether over the core shoves it and adds 0.15 heat, once per cooldown, no damage; a mode switch keeps the fight',
       v1 > 100 && Math.abs(h1 - TRIAD_HEAT) < 1e-9 && again === 1 && p.integrity === hull && kept, JSON.stringify({ v1, h1, again, hull, now: p.integrity, kept }));
   }
+  { // B-197 (audit 430): at the leash's end the best step lay outside, so it stood frozen there with its tethers whole (3 of 32 Drift fights never ended)
+    const out = [];
+    for (const mode of ['drift', 'surge']) for (const side of [1, -1]) {
+      const { g, t } = live(4242, mode), w = g.world, y = t.cy, ex = t.cx + side * TRIAD_LEASH; g.god = true;
+      for (let k = -8; k <= 4; k++) for (let j = -2; j <= 2; j++) { const x = ex + side * k; if (w.inBounds(x, y + j) && w.get(x, y + j) !== T.BEDROCK) w.cells[w.idx(x, y + j)] = T.EMPTY; }
+      w.breaks++; t.hx = ex; t.hy = y; if (w.ring(ex, y) !== t.ring || w.ring(ex, y + 1) !== t.ring) continue;
+      if (mode === 'surge') { w.cells[w.idx(ex - side, y)] = w.cells[w.idx(ex - side, y - 1)] = w.cells[w.idx(ex, y - 1)] = T.ROCK; w.breaks++; } // the way to the core goes round a corner on the edge (it held on the old code too)
+      at(g, mode === 'surge' ? ex - side * 2 : ex - side, mode === 'surge' ? y - 1 : y); const was = t.steps; let inside = true;
+      for (let s = 0; s < 6; s++) { t.stepT = 0; run(g, 1 / 60); inside = inside && Math.abs(t.hx - t.cx) <= TRIAD_LEASH && w.get(t.hx, t.hy) === T.EMPTY; }
+      out.push({ mode, side, n: t.steps - was, inside });
+    }
+    check('B-197 Triad: at the end of its leash the Heart steps on along it (Drift away, Surge round to the core), never frozen, never past it',
+      ['drift', 'surge'].every(m => out.some(o => o.mode === m)) && out.every(o => o.n > 0 && o.inside), JSON.stringify(out));
+  }
   { // S-103b Surge: chase, one cell short; Drift flees (unchanged)
     const { g, t } = live(4242, 'surge'); g.god = true; at(g, t.cx - 4, t.cy); const w = g.world, core = [t.cx - 4, t.cy];
     let onCore = 0; for (let s = 0; s < 12; s++) { t.stepT = 0; run(g, 1 / 60); if (t.hx === core[0] && t.hy === core[1]) onCore++; }
@@ -156,12 +170,12 @@ async function nodeChecks(check) {
     check('S-103a Triad down: loot bursts once (shard 120, prism 40, calx 24), toast "broken"; saved triad 1 stays down after a reload; a format-42 save upgrades to triad 0 (SAVE_FORMAT)',
       n1 - n0 === want && n2 === n1 && toast && g.triadDown && s.triad === 1 && back.triadDown && back.triad.down && !!up && up.v === SAVE_FORMAT && up.triad === 0 && fresh.triadDown === false && fresh.triad.state === 'rest',
       JSON.stringify({ loot: n1 - n0, want, again: n2 - n1, toast, saved: s.triad, back: back.triadDown, up: up && [up.v, up.triad] }));
-  }  { // S-103d gate (D-405): tools/bossrun.mjs --boss=triad (surgebot's `triad` route), the world as played, GATE_SEEDS (8) seeds,
+  }  { // S-103d gate (D-405): tools/bossrun.mjs --boss=triad (surgebot's `triad` route), the world as played, 32 seeds (D-521: 8 hid B-197 and the bot's open caves),
     // plus time to down median 1.5–2× the Crucible's (the plain bossrun.mjs gate of the same commit), per mode
-    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=triad']), require('./gates.cjs').run('bossrun.mjs')]);
+    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=triad', '--seeds=32']), require('./gates.cjs').run('bossrun.mjs')]);
     const med = (o, boss, mode) => { const m = o.match(new RegExp(`^${boss} ${mode}: .*?min to down med ([0-9.]+)`, 'm')); return m ? Number(m[1]) : NaN; };
     const x = ['drift', 'surge'].map(m => med(out, 'triad', m) / med(ref, 'crucible', m)), line = out.split('\n').find(l => l.startsWith('gate')) || '';
-    check('S-103d: the bossrun.mjs --boss=triad gate passes on 8 seeds (Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, every run down), time to down 1.5–2× the Crucible\'s in each mode',
+    check('S-103d: the bossrun.mjs --boss=triad gate passes on 32 seeds (Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, every run down), time to down 1.5–2× the Crucible\'s in each mode',
       /PASS/.test(line) && x.every(v => v >= 1.5 && v <= 2), `× Crucible ${x.map(v => v.toFixed(2)).join(' / ')} | ` + out.trim().split('\n').map(l => l.slice(0, 70)).join(' | '));
   }
 }

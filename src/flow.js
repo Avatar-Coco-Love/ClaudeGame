@@ -62,20 +62,21 @@ export function fieldAt(f, x, y) {
 }
 
 /** The neighbour of (x, y) of 8 with the lowest (dir 1) or highest (dir -1) field value; a diagonal only when both of
- *  its sides are open (no corner cutting). null = none better than (x, y) itself. */
-function step(f, x, y, dir) {
+ *  its sides are open (no corner cutting). null = none better than (x, y) itself. `ok(x, y)`: the cells the walker may stand on
+ *  (audit 430, B-197: the best one it may not enter must not hide a second it may). */
+function step(f, x, y, dir, ok) {
   const here = fieldAt(f, x, y);
   let best = null, bv = here < 0 ? (dir > 0 ? Infinity : -Infinity) : here;
   for (const [dx, dy] of N8) {
     const v = fieldAt(f, x + dx, y + dy);
     if (v < 0) continue;
     if (dx && dy && (fieldAt(f, x + dx, y) < 0 || fieldAt(f, x, y + dy) < 0)) continue;
-    if (dir > 0 ? v < bv : v > bv) { bv = v; best = [x + dx, y + dy]; }
+    if ((dir > 0 ? v < bv : v > bv) && (!ok || ok(x + dx, y + dy))) { bv = v; best = [x + dx, y + dy]; }
   }
   return best;
 }
-export const downhill = (f, x, y) => step(f, x, y, 1);
-export const uphill = (f, x, y) => step(f, x, y, -1);
+export const downhill = (f, x, y, ok) => step(f, x, y, 1, ok);
+export const uphill = (f, x, y, ok) => step(f, x, y, -1, ok);
 
 /** Every reachable field cell `lo`–`hi` steps out, in index order (row by row): [x, y, steps] triples. */
 export function ringCells(f, lo, hi) {

@@ -6,9 +6,9 @@
 // PACE_GAP_MED_S, no opening before PACE_OPEN_MIN_S (it must not become instant).
 // Promise (D-503): the same miner on PROMISE_SEEDS seeds for 45 min, moving out as its build grows (every row at 2: the Veil's ore and
 // past; at 4: the Deep's). PASS: upgrades besides Integrity, Drift ÷ Surge, inside PACE_BAND at 15 and at 45 min.
-// Refract (S-113a, pooled in D-517): on seeds 1–OLD_SEEDS, fewer than half as many wait over PACE_GAP_MAX_S as in the game without it.
+// Refract (S-113a, pooled in D-517): on the first OLD_SEEDS seeds, fewer than half as many wait over PACE_GAP_MAX_S as in the game without it.
 // A miss is a price or a pay to fix, never the bound.
-// Usage: node tools/pacerun.mjs [--seeds=48] [--promise=16] [--modes=drift,surge] [--refract=on|off] [--v]   ·   import { paceRun }
+// Usage: node tools/pacerun.mjs [--seeds=48] [--from=1] [--promise=16] [--modes=drift,surge] [--refract=on|off] [--v]   ·   import { paceRun }
 import { runBot } from './surgebot.mjs';
 import { UPGRADES, ORE_KIND } from '../src/config.js';
 import { canRefract } from '../src/prismwall.js';
@@ -46,12 +46,13 @@ export function paceRun(seed, mode, { minutes = MINUTES, refract = true, out = f
 
 function main() {
   const arg = (k, d) => { const a = process.argv.find(a => a.startsWith(`--${k}=`)); return a ? a.split('=')[1] : d; };
-  const seeds = +arg('seeds', SEEDS), far = +arg('promise', PROMISE_SEEDS), modes = arg('modes', 'drift,surge').split(','), refract = arg('refract', 'on') !== 'off';
+  // --from=N (D-521): seeds N … N + seeds − 1, a second and a third set to read a miss or a pass on (D-518); the smoke's set starts at 1.
+  const from = +arg('from', 1), seeds = +arg('seeds', SEEDS), far = +arg('promise', PROMISE_SEEDS), modes = arg('modes', 'drift,surge').split(','), refract = arg('refract', 'on') !== 'off';
   const V = process.argv.includes('--v'), m = s => (s === null ? '—' : (s / 60).toFixed(1)), full = seeds >= SEEDS && far >= PROMISE_SEEDS && modes.length === 2;
-  let ok = true; const old = []; // old: per mode, seeds 1–OLD_SEEDS with a gap over the bound [with refract, without]
+  let ok = true; const old = []; // old: per mode, the first OLD_SEEDS seeds with a gap over the bound [with refract, without]
   for (const mode of modes) {
     const rows = [];
-    for (let s = 1; s <= seeds; s++) {
+    for (let s = from; s < from + seeds; s++) {
       const r = paceRun(s, mode, { refract }); rows.push(r);
       if (V) console.log(`${mode} seed ${s}: longest gap ${m(r.gap)} min (from ${m(r.at)}) · ◆-only rows done ${m(r.opening)} min · ${r.upgrades} upgrades`);
     }
@@ -60,7 +61,7 @@ function main() {
     const opens = rows.map(r => r.opening).filter(x => x !== null), first = opens.length ? Math.min(...opens) : Infinity;
     const fine = near >= PACE_SHARE * seeds && med <= PACE_GAP_MED_S && first >= PACE_OPEN_MIN_S; ok = ok && fine;
     if (full && refract) old.push([rows.slice(0, OLD_SEEDS).filter(r => r.gap > PACE_GAP_MAX_S).length,
-      Array.from({ length: OLD_SEEDS }, (_, k) => paceRun(k + 1, mode, { refract: false }).gap).filter(x => x > PACE_GAP_MAX_S).length]);
+      Array.from({ length: OLD_SEEDS }, (_, k) => paceRun(from + k, mode, { refract: false }).gap).filter(x => x > PACE_GAP_MAX_S).length]);
     console.log(`${mode} pace: ${near}/${seeds} seeds with no gap over ${PACE_GAP_MAX_S} s (≥ ${Math.round(PACE_SHARE * 100)} %), median ${med.toFixed(0)} s (≤ ${PACE_GAP_MED_S}), worst ${gaps[seeds - 1].toFixed(0)} s, ` +
       `◆-only rows done at ${first.toFixed(0)} s the soonest (≥ ${PACE_OPEN_MIN_S}), ${opens.length}/${seeds} in ${MINUTES} min${fine ? ' ok' : ' FAIL'}`);
   }
@@ -70,7 +71,7 @@ function main() {
   }
   if (far && modes.length === 2) {
     const sum = { drift: [0, 0], surge: [0, 0] };
-    for (const mode of modes) for (let s = 1; s <= far; s++) { const r = paceRun(s, mode, { minutes: FAR_MINUTES, refract, out: true }); sum[mode][0] += r.early; sum[mode][1] += r.late;
+    for (const mode of modes) for (let s = from; s < from + far; s++) { const r = paceRun(s, mode, { minutes: FAR_MINUTES, refract, out: true }); sum[mode][0] += r.early; sum[mode][1] += r.late;
       if (V) console.log(`${mode} seed ${s}: ${r.early} upgrades besides Integrity at ${MINUTES} min, ${r.late} at ${FAR_MINUTES}`); }
     const q = [0, 1].map(k => sum.drift[k] / sum.surge[k]), fine = q.every(x => x >= PACE_BAND[0] && x <= PACE_BAND[1]); ok = ok && fine;
     const say = k => `Drift ${(sum.drift[k] / far).toFixed(1)} / Surge ${(sum.surge[k] / far).toFixed(1)} = ${q[k].toFixed(3)}`;

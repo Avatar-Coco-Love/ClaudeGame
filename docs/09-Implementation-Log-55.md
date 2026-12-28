@@ -30,3 +30,15 @@ Continues `09-Implementation-Log-54.md` (part 54 at 7.2 KB after session 426). N
 - **4 Resource names: declined,** already there: the first crystal under the beam says "Shard crystal: ◆ …", the first prism "Prism crystal: ▲ …" (D-483), the first minutes' hint "drop Shards ◆". A hover label can't work: the card lets the mouse through, for aiming.
 - **8 Small dim text: declined for now.** Dim on panel is 5.8 : 1 (AA asks 4.5), body text 13 px, and Settings has Large text (× 1.2). The friends' round can overrule.
 - Viewed: the Nexus, Guide and Log at 1280 × 720 and 390 × 844; Settings and Guide with real scrollbars at 900 × 480.
+
+## Audit 430 — the newest code, the gates on other seeds; B-196, B-197 (v1.40.371, D-521)
+- No subagent tool: sweep in-session (D-232), newest first: `body`, `lumenline`, `guide`, `logui`, `main.js`' hint slot and HUD key, the Echo's Auto, `echobot`'s threads, the gate cache, `pacerun`, `surgebot`'s trip. D-514 … D-520 match the code.
+- **B-196 fixed:** the "Cyan crystal veins" line should go at the 12th cell dug, but the HUD redraws only when its key changes, and the key held "dug anything", not "dug 12": the line hung on until the next pickup. `turns.cjs`, fails on the old code.
+- **B-197 fixed: the Triad's Heart froze at the edge of its leash or ring.** It took the best cell on the core's field, found it out of bounds, and stood; with bare floor round it no rock cuts a tether, so nothing could hurt it from there. Drift, seeds 1–32: 29 → 32 down.
+  Found only because the gate was read on seeds 9–24 for the first time. `triad.cjs` fails on the old code (0 steps in 6).
+- **The Triad's bot was the other half.** Surge: 15 of 96 fights never ended. In an open cave it ran to and fro over bare floor; or it chose a crossing with no path and stood still until it died. Now 95 of 96 down in each mode;
+  32 seeds: Drift 42.2 min, Surge 41.9 (ratio 0.99; 0.82 on the old 8).
+- `--from` in five gate tools; the readings are in `04-Roadmap-12.md`. The orders gate's three threads: a base alone and pooled agree, a worker that dies rejects. No fault found.
+- `hintwrap.cjs` read only the plain strings inside `hint()`: the cell notes, the asks, the Geode's lines, the Nexus line and the Knot's (double quotes) were never measured. Swept now (68 lines); all fit at 320 × 568 Large.
+- Workflow review (D-138): **too little:** gates were always tuned on their own first seeds, and a rule to look further (D-518) had no tool. **Too much:** nothing new. A bot that can't finish a fight hides a game that can't: look at each run that never ended.
+- Sessions 419–423 → `archive/2026-12-28-09-sessions-419-423.md`; part 53 is empty and gone. Viewed: Guide and Log at 320 × 568 Large, the Triad at the edge of its leash.
