@@ -12,7 +12,7 @@
 // (the bossrun.mjs median of the same commit: smoke passes it with --ref=<min>). Reported: Node linked share, Heart steps.
 // S-107d (D-443): --boss=anti runs the Antipode: the Gyre down (its lair open), the Gyre's start and Wards, surgebot's `anti`
 // route (antibot.mjs). Same band, seeds and deaths rule, plus ≥ 1 return hit over the Surge runs and time to down median
-// 1.0–1.5× the Crucible's (smoke checks that against bossrun.mjs). Logged: pins per down, the walk (unpin → next pin, s).
+// 1.0–1.5× the Crucible's (smoke checks that against bossrun.mjs), on 64 seeds (S-121). Logged: pins per down, the walk (unpin → next pin, s).
 // --hold=<s>: the bot's beam stays on it that long past each unpin (0 by default).
 // Usage: node tools/bossrun.mjs [--boss=crucible|gyre|triad|anti] [--build=max|mid] [--seeds=8] [--from=1] [--minutes=15] [--mode=drift,surge] [--v]
 import { runBot } from './surgebot.mjs';
@@ -77,7 +77,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     console.log(`${BOSS} ${mode}: down ${rows.filter(r => r.down).length}/${seeds}, min to down med ${med(rows.map(r => r.minutes)).toFixed(2)} (sum ${sum(r => r.minutes).toFixed(2)}), ` +
       `deaths med ${med(rows.map(r => r.deaths))} (sum ${sum(r => r.deaths)}: ${why}), embers ${sum(r => r.embers)}, burns ${sum(r => r.burns)}, swarms ${sum(r => r.swarms)}, rims ${sum(r => r.rims)}, overheats ${sum(r => r.overheats)}, ` +
       `kills ${sum(r => r.kills)}, placed ${rows.filter(r => r.placed).length}/${seeds}, stuck ${rows.filter(r => r.stuck > 0).length}, skipped ${sum(r => r.skipped)}` +
-      (ANTI ? `; pins med ${med(rows.map(r => r.pins))}, walk med ${med(rows.flatMap(r => r.walks)).toFixed(2)} s (gaps > 0.1 s: ${med(rows.flatMap(r => r.walks.filter(v => v > 0.1))).toFixed(2)} s), out of reach ${sum(r => r.outs)}, bores ${sum(r => r.bores)}, return hits ${sum(r => r.retHits)}, hold ${HOLD} s` : '') +
+      (ANTI ? `; pins med ${med(rows.map(r => r.pins))}, walk med ${med(rows.flatMap(r => r.walks)).toFixed(2)} s (gaps > 0.1 s: ${med(rows.flatMap(r => r.walks.filter(v => v > 0.1))).toFixed(2)} s), out of reach ${sum(r => r.outs)}, bores ${sum(r => r.bores)}, return hits ${sum(r => r.retHits)}, walked off ${sum(r => r.offs)}, hold ${HOLD} s` : '') +
       (TRIAD ? `; Node linked share med ${med(rows.map(r => r.linkShare.reduce((a, b) => a + b, 0) / 3)).toFixed(2)}, Heart steps med ${med(rows.map(r => r.steps))}, tether hits ${sum(r => r.hurts)}, shoves ${sum(r => r.shoves)}, Node embers ${sum(r => r.triEmbers)}` : ''));
   }
   if (res.drift && res.surge) {

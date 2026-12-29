@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.372 — 2026-12-28
+**Late turns work.** From the play-tester's report: his biggest snag was the ship stopping dead when he turned into a side tunnel a moment too late.
+- Press the turn a little early or a little late: your ship slides over and flies in, at its own speed. Before, it crept round the corner, or stopped.
+- Fly straight at a single rock and you slip round it. While you dig, your ship stays where you put it, as before.
+
 ## v1.40.371 — 2026-12-28
 **A Triad that keeps moving.** A health check of the game and of the bots that test it.
 - The Triad's Heart no longer freezes at the edge of its ground. In about one Drift fight in ten it could stop there with all its tethers up, out of reach of any rock; now it slips away along the edge.

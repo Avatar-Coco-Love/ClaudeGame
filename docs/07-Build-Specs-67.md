@@ -2,7 +2,7 @@
 
 Continues `07-Build-Specs-66.md`. Fixes and debt only (owner).
 
-## S-121 — the turn: no dead stop, no crawl at a tunnel's corner (Build 431; from the playtest of session 429, D-520)
+## ✅ S-121 — the turn: no dead stop, no crawl at a tunnel's corner (Build 431, built: D-522; from the playtest of session 429, D-520)
 **The snag (B-193).** `cornerAssist` (`body.js`) looks 0.55 cell across, but the core coasts ~21 px (44 at full Thrusters) after a key is let go: press Up a little past a side tunnel and nothing is in reach, a dead stop. And it slides by the step of the
 blocked axis, whose velocity the wall resets to 0 every frame: ~28 px/s at 60 fps (twice that at 30) of the core's 190. Right, then only Up from e px past the side tunnel's middle, seconds until in it, start Thrusters:
 

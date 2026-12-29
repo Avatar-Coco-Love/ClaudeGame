@@ -1,0 +1,5 @@
+drift pace: 44/48 seeds with no gap over 180 s (≥ 85 %), median 142 s (≤ 165), worst 241 s, ◆-only rows done at 99 s the soonest (≥ 45), 48/48 in 15 min ok
+surge pace: 48/48 seeds with no gap over 180 s (≥ 85 %), median 104 s (≤ 165), worst 164 s, ◆-only rows done at 160 s the soonest (≥ 45), 48/48 in 15 min ok
+refract: seeds of 16 with a gap over 180 s, with refract / without: drift 1 / 11, surge 0 / 7 (under half) ok
+promise: upgrades besides Integrity, 16 seeds: 15 min Drift 20.8 / Surge 22.4 = 0.928, 45 min Drift 31.1 / Surge 32.8 = 0.949 (0.88–1.12) ok
+gate: pace PASS (S-113c, 48 seeds × 15 min, 16 × 45 min, refract on)

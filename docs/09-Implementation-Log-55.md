@@ -42,3 +42,11 @@ Continues `09-Implementation-Log-54.md` (part 54 at 7.2 KB after session 426). N
 - `hintwrap.cjs` read only the plain strings inside `hint()`: the cell notes, the asks, the Geode's lines, the Nexus line and the Knot's (double quotes) were never measured. Swept now (68 lines); all fit at 320 × 568 Large.
 - Workflow review (D-138): **too little:** gates were always tuned on their own first seeds, and a rule to look further (D-518) had no tool. **Too much:** nothing new. A bot that can't finish a fight hides a game that can't: look at each run that never ended.
 - Sessions 419–423 → `archive/2026-12-28-09-sessions-419-423.md`; part 53 is empty and gone. Viewed: Guide and Log at 320 × 568 Large, the Triad at the edge of its leash.
+
+## Session 431 — Build: the late turn (v1.40.372, S-121, D-522)
+- **B-193 fixed.** Right, then Up from e px past a side tunnel's middle: in within 0.6 s for −24 … 24 px at 30, 60 and 144 fps (old: over 0.6 s from 0 px, a dead stop from 12). At Thrusters 4 up to 16 px late. The four new checks in `turns.cjs` fail on the old code.
+- **Read each miss, not the total.** The spec feared the ship flies worse behind a Wanderer (gifts 385 against 402). One log line a visit settled it in 7 minutes: every lost visit ended "beam", none by distance. The bot shot the star. With its fire held: 431 (old) and 429 (new) of 432.
+- The Antipode's stuck fights: the same few pins over and over, none doing damage, for 14 minutes. The bot now walks off after 60 s and comes back; each such fight ends.
+- **A pay tuned on a clumsy bot reads high on a good one:** visit ÷ mined 1.15 → 1.19 (bound 1.2). Debt in `04-Roadmap-12.md`, not touched here.
+- `wanderrun` takes ~7 min beside three others (was 2.3): all gates cold ran 25–30 min on 4 cores.
+- The Decoy gate missed at 16 seeds; the owner said yes to 96 (D-523). Threads: 17 CPU-min in 5.

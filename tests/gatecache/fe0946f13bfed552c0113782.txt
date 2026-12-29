@@ -1,3 +1,0 @@
-drift: haul with/without 0.906 (◆-eq/min with 111.8, without 123.3), spawned 522, touches 255, hits 0, kills 511, taken 245, carried 1, cleared 85, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 0, med haul 1089/1215
-surge: haul with/without 0.903 (◆-eq/min with 124.2, without 137.5), spawned 474, touches 224, hits 71, kills 462, taken 224, carried 0, cleared 77, deaths with 0 / without 0, relay 8/8, stuck 0, ward shots 0, med haul 1249/1395
-gate (0.85–0.95 each, modes within 0.05): PASS (gap 0.003)

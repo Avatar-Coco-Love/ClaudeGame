@@ -251,12 +251,12 @@ async function nodeChecks(check) {
     at(t, L.x, L.y); for (let k = 0; k < 200; k++) { updateTriad(t, 1 / 60); updateAnti(t, 1 / 60); }
     check('S-107a: the Triad still rises on Gyre + Crucible down with the Antipode alive', t.triad.state === 'live' && !u.down && !t.antiDown, JSON.stringify({ triad: t.triad.state, anti: u.state }));
   }
-  { // S-107d gate (D-443): tools/bossrun.mjs --boss=anti (antibot.mjs), the world as played, GATE_SEEDS (8) seeds: all down,
+  { // S-107d gate (D-443): tools/bossrun.mjs --boss=anti (antibot.mjs), the world as played, 64 seeds (S-121: 8 read 0.84–1.27): all down,
     // Surge / Drift 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit in the Surge runs; time to down 1.0–1.5× the Crucible's per mode
-    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=anti']), require('./gates.cjs').run('bossrun.mjs')]);
+    const [out, ref] = await Promise.all([require('./gates.cjs').run('bossrun.mjs', ['--boss=anti', '--seeds=64']), require('./gates.cjs').run('bossrun.mjs')]);
     const med = (o, boss, mode) => { const m = o.match(new RegExp(`^${boss} ${mode}: .*?min to down med ([0-9.]+)`, 'm')); return m ? Number(m[1]) : NaN; };
     const x = ['drift', 'surge'].map(m => med(out, 'anti', m) / med(ref, 'crucible', m)), line = out.split('\n').find(l => l.startsWith('gate')) || '';
-    check('S-107d: the bossrun.mjs --boss=anti gate passes on 8 seeds (all down, Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit), time to down 1.0–1.5× the Crucible\'s in each mode',
+    check('S-107d: the bossrun.mjs --boss=anti gate passes on 64 seeds (all down, Surge / Drift time 0.8–1.25, Surge deaths median ≤ 1, ≥ 1 return hit), time to down 1.0–1.5× the Crucible\'s in each mode',
       /PASS/.test(line) && x.every(v => v >= 1 && v <= 1.5), `× Crucible ${x.map(v => v.toFixed(2)).join(' / ')} | ` + out.trim().split('\n').map(l => l.slice(0, 70)).join(' | '));
   }
 }
