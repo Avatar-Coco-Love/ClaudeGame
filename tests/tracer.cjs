@@ -217,7 +217,7 @@ async function nodeChecks(check) {
     // S-74b2b2 (D-206): the full cost gate, pooled over Deep + Shoal + Kiln: band, floor and Drift ceiling pass (M17 done)
     const full = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--feint', '--seeds=16']); // S-77b / S-78d: the same run adds the Decoy and Feint rows; S-78b2b (D-236): 16 seeds
     const fg = full.split('\n').find(l => l.startsWith('gate:')) || '';
-    // S-86 (D-265): the pooled band / floor / ceiling / power read a 32-seed all-ring run (16 seeds were a draw); Decoy / Feint stay on 16
+    // S-86 (D-265): the pooled band / floor / ceiling / power read a 32-seed all-ring run (16 seeds were a draw); Feint stays on 16
     const all32 = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--seeds=32']);
     const fl = all32.split('\n').find(l => l.startsWith('pooled (deep + shoal + kiln)')) || '', cg = all32.split('\n').find(l => l.startsWith('gate:')) || '';
     check('S-74b2b2 hunters: the pooled cost gate passes over Deep + Shoal + Kiln (Drift / Surge 0.8–1.25, Drift ≤ 18 % per ring; S-79d1b3: every face > −2 SE, power each mode ≥ 2 SE; S-86: huntrun.mjs, 32 seeds)',
@@ -227,9 +227,13 @@ async function nodeChecks(check) {
     const dr = full.split('\n').filter(l => / \+ Decoys: time cost -?[\d.]+ % \(without Decoys -?[\d.]+ %\), Decoys used \d+ .* lured [\d.]+ hunter-s per Decoy/.test(l));
     const row = (o, k) => o.split('\n').find(l => l.startsWith(k)) || '', base = await require('./gates.cjs').run('huntrun.mjs', ['--rings=deep', '--no-echo', '--seeds=16']); // S-78b2b (D-239): the Deep rows at the gate's 16 seeds, without --decoy / --feint
     const same = ['deep drift:', 'deep surge:'].every(k => row(base, k) && row(base, k) === row(full, k));
-    const dl = full.split('\n').find(l => l.startsWith('decoy (deep + shoal + kiln): saving Drift')) || '';
-    check('S-77b2 decoy: the Decoy gate passes (huntrun.mjs --decoy, 16 seeds: saving ≥ 25 % each mode, Drift / Surge 0.8–1.25, pooled cost with Decoys > 0)',
-      dr.length === 6 && same && / each\) ok; .*\(0\.8–1\.25\) ok; floor \(pooled cost with Decoys > 0: .*\) ok/.test(dl) && /decoy PASS/.test(fg), `${dr.length} rows, Deep rows same as without --decoy ${same} | ${dl.slice(0, 220)}`);
+    // D-523 (Q-084, the owner's yes): the verdict reads 96 seeds of its own, same bounds (on 16 it passed 3 of 6 sets, whatever had changed); the rows above and the Feint stay on 16
+    const d96 = await require('./gates.cjs').run('huntrun.mjs', ['--no-echo', '--decoy', '--seeds=96', '--threads=4']), dg = d96.split('\n').find(l => l.startsWith('gate:')) || '';
+    const dl = d96.split('\n').find(l => l.startsWith('decoy (deep + shoal + kiln): saving Drift')) || '';
+    check('S-77b2 decoy: the Decoy gate passes (huntrun.mjs --decoy, 96 seeds: saving ≥ 25 % each mode, Drift / Surge 0.8–1.25, pooled cost with Decoys > 0)',
+      dr.length === 6 && same && / each\) ok; .*\(0\.8–1\.25\) ok; floor \(pooled cost with Decoys > 0: .*\) ok/.test(dl) && /decoy PASS/.test(dg), `${dr.length} rows, Deep rows same as without --decoy ${same} | ${dl.slice(0, 220)}`);
+    { const short = ['--no-echo', '--decoy', '--feint', '--weave', '--why', '--v', '--seeds=2', '--minutes=1'], go = n => require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, '..', 'tools', 'huntrun.mjs'), ...short, `--threads=${n}`], { encoding: 'utf8' }).stdout, a = go(1), b = go(3);
+      check('D-523 huntrun: three worker threads print what one prints, to the last digit', a.length > 2000 && a === b, `${a.length} / ${b.length} characters`); }
     // S-78d (D-234): the Feint's pooled kill bound (S-78b2, D-230) is a smoke gate on this run: per mode ok, or no verdict
     // while no Feint spawned, which only the 'live' slot rule may give (B-117); a FAIL in either mode fails the gate.
     // S-78b2b (D-236): the default slot is 'alt', so the verdict must be PASS (no 'n/a' way out).

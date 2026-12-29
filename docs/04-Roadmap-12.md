@@ -22,10 +22,10 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
     Farther spots didn't help (pinned past the beam). A player walks off, it heals and the rim grows back: about 1 fight in 96. ✅ The bot walks off and comes back in now (D-522). Open for a player: ask it in the play-test round before touching a rule.
   - The Triad's bot still loses 2 of 192: Drift seed 84 (a corner at the ring's edge), Surge seed 88 (a lair by the world's edge, no deep rock).
   - Open: `tools/perf.cjs` reads the pack at 1.49 × the Deep's median frame here (≤ 1.1 ×); its frames are steps of 16.7 ms on this software renderer, and its draw is 6.2 ms. Read it again in audit 435.
-- **Build 431** (S-121, D-522). Smoke 1485 of 1486. **Holds the merge: the Decoy gate** (`huntrun --no-echo --decoy --feint --seeds=16`, D-236): Drift ÷ Surge saving 0.723 (0.8–1.25; 1.051 before). Six sets of 16 seeds (from 1, 17, 33, 49, 65, 81):
-  - old movement 1.051 / 0.757 / 1.586 / 0.857 / 0.430 / 0.950 (3 of 6 pass); new 0.723 / −0.079 / 0.568 / 1.263 / 1.218 / 1.417 (1 of 6). On 48: old 1.058 / 0.709, new 0.464 / 1.259. **On all 96: old 0.855, new 0.868**, savings 43 and 51 % against 42 and 49 %: every bound met by both.
-  - So 16 seeds, and 48 too, can't read it. 96 seeds with the same bounds would pass, at ~6 × the run; no doc calls for it on this gate, and it was found after a miss, so it isn't changed here: a decision first (Q-084).
-  - Open too: **a Wanderer's visit now reads 1.19 / 1.17 / 1.13 × mining** (72 seeds from 1 / 73 / 145; bound 1.2; 1.19 on the old movement too): the pay (`WANDER_PAY`) was set
+- **Build 431** (S-121, D-522, D-523).
+  - ✅ The Decoy gate (`huntrun --decoy`) read 16 seeds and couldn't: on six sets of 16 (from 1, 17, 33, 49, 65, 81) Drift ÷ Surge saving (0.8–1.25) was 1.051 / 0.757 / 1.586 / 0.857 / 0.430 / 0.950 on the old movement, 0.723 / −0.079 / 0.568 / 1.263 /
+    1.218 / 1.417 on the new. On all 96 both pass. It reads 96 now, same bounds (Q-084).
+  - Open: **a Wanderer's visit now reads 1.19 / 1.17 / 1.13 × mining** (72 seeds from 1 / 73 / 145; bound 1.2; 1.19 on the old movement too): the pay (`WANDER_PAY`) was set
   with a bot that lost 7 % of its visits to its own beam. The Hearth's visits give 1.3–2.1 ×, the Veil and the Deep 1.0–1.2 ×. A miss there: read the other sets first, then the Hearth's pay.
 - **From the playtest of session 429** (an AI tester on a desktop; `archive/2026-12-28-playtest-ai-desktop.md`, D-520). Open:
   - ✅ (Build 431, D-522) **S-121, the corner slide at flying speed** (`07-Build-Specs-67.md`): B-193, the playtest's biggest friction: Up pressed 12 px past a side tunnel is a dead stop, fixed in a prototype, two gates to read first. Build 431, before S-120b.

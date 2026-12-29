@@ -28,8 +28,10 @@
 // S-79d2 read them out of band at 32 seeds, D-262; a report since D-264, where S-85 gives a self-opened cell's ◆ back; '◆ refunded' adds the saving with the cells' ◆ given back): saving > 0 in each mode, Drift / Surge saving in 0.8–1.25 (D-158), pooled cost with the Weave > 0 in each mode,
 // sealed hunters that later reach the core > 0 (a delay, not a delete).
 // S-79d1 (D-248) --why: per-contact trace rows (whytrace.mjs) for the plain and the Weave runs, and a haul row; --seed=k one seed.
-// Usage: node tools/huntrun.mjs [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--why] [--seed=k] [--v]
+// --threads=n (D-523): the runs are dealt out to n worker threads (1); the output is the same to the last digit (tracer.cjs checks it).
+// Usage: node tools/huntrun.mjs [--threads=1] [--rings=deep,shoal,kiln] [--seeds=8] [--minutes=10] [--mode=drift,surge] [--build=mid|max|start] [--glitches=on] [--no-echo] [--decoy] [--feint] [--weave] [--why] [--seed=k] [--v]
 import { runBot, RETREAT } from './surgebot.mjs';
+import { Worker, isMainThread, parentPort } from 'worker_threads';
 import { CELL, KILN_RING, UNDERTOW_RING, ORE_KIND, GLITCH_R, GLITCH_PROGRESS_PX, GLITCH_GIVE_UP_S, TRACER_SPEED, DECOY_STOCK, LURE_COST, WEAVE_COST } from '../src/config.js';
 import { tryPlace, placeRefusal, relayAt } from '../src/craft.js';
 import { sinkAt } from '../src/heatsink.js';
@@ -164,6 +166,22 @@ function run(seed, mode, ringKey, hunters, echo = false, decoy = false, { slot =
     ghost: tr.filter(s => s.ghost).length, blind: tr.filter(s => !s.ghost).length, blindMet: tr.filter(s => !s.ghost && s.end === 'met').length, ends };
 }
 
+// A worker only runs what it is dealt; the await keeps it out of everything below, and the main thread ends it.
+if (!isMainThread) { parentPort.on('message', ({ i, job }) => parentPort.postMessage({ i, row: run(...job) })); parentPort.postMessage({}); await new Promise(() => {}); }
+/** Every job (run's arguments) → its row, in the jobs' order, on `threads` workers (1: here). */
+async function runAll(jobs, threads) {
+  if (!(threads > 1)) return jobs.map(job => run(...job));
+  const rows = new Array(jobs.length); let next = 0, left = jobs.length;
+  const pool = Array.from({ length: Math.min(threads, jobs.length) }, () => new Worker(new URL(import.meta.url), { argv: process.argv.slice(2) }));
+  try {
+    await new Promise((resolve, reject) => { for (const w of pool) {
+      w.on('error', reject); w.on('exit', code => { if (left) reject(new Error(`huntrun: a worker ended with ${left} runs to go (${code})`)); });
+      w.on('message', ({ i, row }) => { if (i !== undefined) { rows[i] = row; if (!--left) { resolve(); return; } } if (next < jobs.length) { w.postMessage({ i: next, job: jobs[next] }); next++; } });
+    } });
+  } finally { await Promise.all(pool.map(w => w.terminate())); }
+  return rows;
+}
+
 const sum = (rows, f) => rows.reduce((x, y) => x + f(y), 0);
 const ends = rows => { const o = {}; for (const r of rows) for (const k in r.ends) o[k] = (o[k] || 0) + r.ends[k]; return Object.keys(o).sort().map(k => `${k} ${o[k]}`).join(' / '); };
 const pct = c => `${(100 * c).toFixed(1)} %`;
@@ -172,19 +190,21 @@ const tot = { tracers: 0, met: 0, ghost: 0, blind: 0, blindMet: 0 }, cost = {}, 
 // / (1 − RETREAT) heal trips, each priced at the ring's mean trip (s, over its Surge runs with and without hunters; a ring
 // with no trip takes the mean over all rings run), and its haul is scaled by run time / (run time + owed).
 const debt = (rows, trip) => { for (const r of rows) { r.owed = (1 - Math.min(1, r.hull)) / (1 - RETREAT) * trip; r.haul = r.raw * minutes * 60 / (minutes * 60 + r.owed); } };
-const runs = {}, dpool = {}, fpool = {}, wpool = {}, FEINT_KILL_SLACK = 0.05;
+const runs = {}, dpool = {}, fpool = {}, wpool = {}, FEINT_KILL_SLACK = 0.05, jobs = [], into = [];
 for (const ringKey of rings) for (const mode of modes) {
   const on = [], off = [], dec = [], tr = [], wv = [], fb = { wide: [], arc: [] };
+  const job = (rows, k, ...how) => { jobs.push([k * 7919, mode, ringKey, ...how]); into.push(rows); };
   for (let k = 1; k <= seeds; k++) {
     if (ONLY && k !== ONLY) continue; // S-79d1: --seed=k runs only the k-th seed (k × 7919)
-    on.push(run(k * 7919, mode, ringKey, true)); off.push(run(k * 7919, mode, ringKey, false));
-    if (DECOY) dec.push(run(k * 7919, mode, ringKey, true, false, true));
-    if (WEAVE) wv.push(run(k * 7919, mode, ringKey, true, false, false, { weave: true })); // S-79c
-    if (FEINT) { tr.push(run(k * 7919, mode, ringKey, true, false, false, { slot: false })); for (const b of ['wide', 'arc']) fb[b].push(run(k * 7919, mode, ringKey, true, false, false, { beam: b })); }
+    job(on, k, true); job(off, k, false);
+    if (DECOY) job(dec, k, true, false, true);
+    if (WEAVE) job(wv, k, true, false, false, { weave: true }); // S-79c
+    if (FEINT) { job(tr, k, true, false, false, { slot: false }); for (const b of ['wide', 'arc']) job(fb[b], k, true, false, false, { beam: b }); }
   }
-  for (const r of [...on, ...off, ...dec, ...tr, ...wv]) r.raw = r.haul;
   runs[`${ringKey} ${mode}`] = { on, off, dec, tr, wv, fb };
 }
+(await runAll(jobs, +arg('threads', 1))).forEach((row, i) => into[i].push(row));
+for (const { on, off, dec, tr, wv } of Object.values(runs)) for (const r of [...on, ...off, ...dec, ...tr, ...wv]) r.raw = r.haul;
 const surge = rings.flatMap(k => runs[`${k} surge`] ? [...runs[`${k} surge`].on, ...runs[`${k} surge`].off] : []);
 const tripAll = sum(surge, r => r.healS) / Math.max(1, sum(surge, r => r.trips));
 for (const ringKey of rings) {

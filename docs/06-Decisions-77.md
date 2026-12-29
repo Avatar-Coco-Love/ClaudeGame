@@ -19,3 +19,10 @@ Continues `06-Decisions-76.md` (part 76 at 7.4 KB after session 429).
   the walk's minutes count. It happened in 1 of 128 fights on the old movement and 3 of 128 on the new.
 - **Seeds:** `wanderrun` 24 → 72, `bossrun --boss=anti` 8 → 64. Same bounds, proved on the old movement first: gifts 431 of 432, pay 1.191, band 1.080; Antipode 128 of 128 down, Surge ÷ Drift 1.012. New: 429, 1.185, 1.046; 128 of 128, 0.966.
 - Rejected: leaving visits lost to the bot's beam in (it measures the bot's aim); dropping the stuck fights from the count; moving `WANDER_PAY` here (it passes on three sets, `04-Roadmap-12.md`).
+
+## D-523 — Q-084 settled (the owner's yes): the Decoy gate reads 96 seeds, same bounds
+- `huntrun --no-echo --decoy --seeds=96 --threads=4`, supersedes D-236's 16 for this verdict only. S-121 missed it at 16 (0.723); on 16 the old movement passes 3 of 6 sets, on 48 one of two. On 96: old 0.855, new 0.859 (0.8–1.25), savings
+  42 and 49 % (≥ 25 %), what is left 4.6 and 4.0 % (> 0). Readings: `04-Roadmap-12.md`.
+- **A run of its own:** the 16-seed `--decoy --feint` run stays for the Feint's verdict and the check that Decoy runs change no other row, so no other gate moved.
+- **`huntrun --threads=n`:** the runs are dealt to worker threads; `tracer.cjs` checks that three threads print what one prints, to the last digit. 5 min on 4 cores instead of 18.
+- Rejected: the Feint's run at 96 too (another gate, not asked for, twice the time); retuning the Decoy (nothing is off once it is read on enough seeds); a wider band; merging S-121 with the miss.

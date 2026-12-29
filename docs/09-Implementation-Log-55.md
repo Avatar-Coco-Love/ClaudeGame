@@ -49,4 +49,4 @@ Continues `09-Implementation-Log-54.md` (part 54 at 7.2 KB after session 426). N
 - The Antipode's stuck fights: the same few pins over and over, none doing damage, for 14 minutes. The bot now walks off after 60 s and comes back; each such fight ends.
 - **A pay tuned on a clumsy bot reads high on a good one:** visit ÷ mined 1.15 → 1.19 (bound 1.2). Debt in `04-Roadmap-12.md`, not touched here.
 - `wanderrun` takes ~7 min beside three others (was 2.3): all gates cold ran 25–30 min on 4 cores.
-- Not merged: smoke 1485 of 1486, the Decoy gate at 16 seeds (Q-084).
+- The Decoy gate missed at 16 seeds; the owner said yes to 96 (D-523). Threads: 17 CPU-min in 5.

@@ -10,11 +10,11 @@ _Last updated: 2026-12-28_ · **Session counter: 431** · **Version: v1.40.372**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md` + parts 5–7 (new lines in 7)** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: format 49 (`set`; 48: `ask`; 47: `works`, `workSkip`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 69 from D-461; last D-522, part 77), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-55`). "continue": `10` (D-136).
+- History: `05`, `06` (part 69 from D-461; last D-523, part 77), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-55`). "continue": `10` (D-136).
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a…c built (D-346, `07-…-39`, HUD buttons; c: D-350); S-98a…c built (D-351, D-358, `07-…-40`); S-99a, b1, b2, b3, b3b, c built (D-360, D-361, D-363, D-365, D-366: `knotrun` gate, pay cut; D-367 legend row): M28 ✅; S-100a, b, c built (D-373, D-375, D-376: `leanrun` gate): M29 ✅; S-101a…d built (D-379, D-381, D-382, D-385): M30 ✅; S-102a…d built (D-387, D-388, D-390: `seamrun` gate, pay set; D-417: Grained leaning): M31 ✅; S-103a…d built (D-395…405, `07-…-47/48`): M32 ✅ (S-96d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345), B-150 fixed (D-349), B-151 fixed (D-353), B-157 fixed (D-386) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
-- `node tests/smoke.cjs`: all passing on `main` before Build 431 (its branch: 1485 of 1486, Q-084); 4 cores: 1,596–2,877 s cold, 703 s warm with the gate cache, browser files in two lanes (`tests/lanes.cjs`, D-508; `LANES=1`: one by one) (D-455: `tests/gatecache/`,
+- `node tests/smoke.cjs`: all passing; 4 cores: 1,596–2,877 s cold, 703 s warm with the gate cache, browser files in two lanes (`tests/lanes.cjs`, D-508; `LANES=1`: one by one) (D-455: `tests/gatecache/`,
   commit it; `GATES=fresh` reruns all; TIME + GATES lines; D-166). Perf: `tools/perf.cjs` (`VP=phone`, D-160).
   Test New World: `newWorld` (`pinworld.cjs`, D-188). Swallowed waits: `node -r ./tools/waitprobe.cjs`.
 - Newest sessions: 429 a play-tester's report: small HUD fixes, a pinned stick, the late turn specced (D-520); Audit 430 the Triad's frozen Heart (B-197), gates read on other seeds (D-521); Build 431 S-121, the late turn (B-193, D-522): `turnSlide` in `body.js`, all gates rerun. Older: `archive/2026-12-20-02-health-history.md`,
@@ -23,7 +23,6 @@ _Last updated: 2026-12-28_ · **Session counter: 431** · **Version: v1.40.372**
 ## Next step (one thing)
 **Design 432** (no gameplay code): pick how wide the map opens (the idea and its catch: `04-Roadmap-12.md`, the playtest list) and write its spec; read S-120b once more against the bots of D-522.
 
-**Before it, if its PR is still open:** S-121's merge is held by one smoke check, the Decoy gate at 16 seeds (Q-084; the readings: `04-Roadmap-12.md`).
 **After it:** Build 433 = S-120b, the Burrower (`07-Build-Specs-66.md`: lunge 28, bite 1, a kill pays its belly only; the Kiln and Temper gates on 96 seeds; `whole: false` goes for good; its numbers were read before S-121, so read them again first). That closes the balance debt.
 **Before trusting one gate's miss or pass:** read it on two more sets of seeds (D-518): `--from=N` (D-521). `pacerun` passes at its bound.
 **Beside it, for the owner (doesn't block):** a second play-test round with his friends (D-505), the version history as "what's new"; no new content is specced before it. Q-067 Play steps first if they land.
