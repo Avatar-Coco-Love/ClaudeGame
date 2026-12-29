@@ -1,6 +1,6 @@
 # 07 — Build Specs, part 66: the last two bot gates (Design 427)
 
-Continues `07-Build-Specs-65.md`. Fixes and debt only (owner). One PR each, in this order: **S-120a** (Build 428), **S-120b** (Build 433, after S-121). No save change in either.
+Continues `07-Build-Specs-65.md`. Fixes and debt only (owner). One PR each, in this order: **S-120a** (Build 428), **S-120b** (Build 435; **its numbers: `07-Build-Specs-68.md`**, read again after S-121). No save change in either.
 Every number marked *measured* was run in Design 427 on a scratch copy with the bots emptying the hold (`whole`, D-516); the rest is proposed.
 
 ## What Design 427 measured first: how far a verdict can be trusted
@@ -39,6 +39,7 @@ Every number marked *measured* was run in Design 427 on a scratch copy with the 
   `08-Systems-Reference-2`'s Echo line. Anything else that reads `ECHO_*`: `wakeprobe` with `ECHO=guard` (guard untouched: no rerun needed).
 
 ## S-120b — the Burrower: a smaller bite and a plain drop, not a harder lunge
+**Its numbers are superseded by `07-Build-Specs-68.md` (Design 432):** also visits every 16–24 s, and Temper on 288 seeds. The reasons and the checks here stand.
 **Superseded: "raise the lunge"** (`04-Roadmap-12`, D-516). *Measured*, Kiln haul with ÷ without (0.85–0.95 each, gap ≤ 0.05), 96 seeds; Temper and deaths (mid build, 20 min) on 96 seeds:
 
 | Lunge / bite / a kill pays | Kiln Drift / Surge | Temper Surge ÷ Drift | deaths a run |

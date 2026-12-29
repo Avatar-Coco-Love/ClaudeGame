@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.373 — 2026-12-29
+**Planning, no change in play.** Measured and drawn up next: a map that opens close on what you have explored and tells you how far out the Spires stand, and a Burrower that steals less in Drift.
+
 ## v1.40.372 — 2026-12-28
 **Late turns work.** From the play-tester's report: his biggest snag was the ship stopping dead when he turned into a side tunnel a moment too late.
 - Press the turn a little early or a little late: your ship slides over and flies in, at its own speed. Before, it crept round the corner, or stopped.
@@ -79,14 +82,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.37.358 — 2026-12-26
 **Planning, no change in play.** Measured and drawn up next: steadier upgrade prices, thieves in Drift that can no longer empty a small hold, walls that
 stay, and a word about Relays and Lumen at the moment they would help you most.
-
-## v1.37.357 — 2026-12-26
-**The Wanderer.** Every seven to ten minutes something passes through: a great slow star, turning, with a light and a low hum of its own.
-- The rock opens before it, so it leaves you a tunnel, ready for a light road. It touches nothing, and leaves your ore where it stands.
-- Stay close to it for 20 seconds in all and it leaves a gift behind it. The arc around it shows how far along you are.
-- Beam it and it dives, gift and all. Your map shows where it is while it is here, and the Log has a new row for it.
-
-## v1.36.356 — 2026-12-26
-**The Nexus asks.** Open the Nexus tab and it asks for something you have found and not finished: a Knot to free, a Chord, a Seep, a Vault, an old work …
-- It says how far and which way, and a white ring marks the spot on your maps. Kinds you have never done come first. Tap "Another" for a different one.
-- Do it and the Nexus pays 2 ▲ more, or 4 ▲ beyond the Veil, straight into your bank. There is no timer, and nothing is lost if it goes wrong.
