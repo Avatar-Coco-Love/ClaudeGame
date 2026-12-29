@@ -1,0 +1,13 @@
+# 09 — Implementation Log, part 56
+
+Continues `09-Implementation-Log-55.md` (part 55 at 7.9 KB after session 431). Newest at the end.
+
+## Session 432 — Design: the map's opening view; the Burrower read again (v1.40.373, D-524, D-525)
+- **The map, played with bot saves** at 0.3, 1.5 and 4 min in both modes, today's build beside a prototype, on four screens. Today a new world is a 58 px blob in a 358 px square. On the explored box the same moment fills 145 px and ores, veins and sites can be told apart; a trip out keeps
+  the Nexus, the way and you in one picture, where today's window on the core cut the far end off (Surge, minute 4). The Spire rings do leave it; "Spires: 64–74 cells out" low in the map says what they said, and more exactly.
+- **Run the prototype against every test that opens the map before writing the spec:** 22 files, three fail, all because they start from 160. The build knows its list.
+- How fast a bot explores (12 seeds a mode): 84–88 cells across after 1 min, 146–156 after 5, over 160 after 8–12. So the change lives in the first minutes, longer for a person.
+- **S-120b as specced misses by 0.001** on today's movement (Kiln, Drift 0.951). The shipped Burrower misses by far more, as it did in Design 427: Surge 0.979 and 0.986, gap 0.094 and 0.110; the smoke's gate passes on its 32 seeds on the old trip.
+- **Temper as shipped fails on seeds 1–96 (0.741) and passes on 97–192 and 193–288 (0.930, 0.941).** Pooled 0.859. The smoke's 32 pass. No fault in play: too few veins a set.
+- **A bot fault, open for Build 435:** `temperrun` flips between a vein and its mining at exactly 30 cells, 515 and 427 times in two Drift runs. Found by asking why one column ("left") read 942. An odd total in a passing run is worth one look.
+- Read for cuts: nothing new is specced before the friends' round (Q-081, Q-082 wait for it too). No bugs in play. No gameplay code.

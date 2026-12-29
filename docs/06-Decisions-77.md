@@ -26,3 +26,14 @@ Continues `06-Decisions-76.md` (part 76 at 7.4 KB after session 429).
 - **A run of its own:** the 16-seed `--decoy --feint` run stays for the Feint's verdict and the check that Decoy runs change no other row, so no other gate moved.
 - **`huntrun --threads=n`:** the runs are dealt to worker threads; `tracer.cjs` checks that three threads print what one prints, to the last digit. 5 min on 4 cores instead of 18.
 - Rejected: the Feint's run at 96 too (another gate, not asked for, twice the time); retuning the Decoy (nothing is off once it is read on enough seeds); a wider band; merging S-121 with the miss.
+
+## D-524 — Design 432: the map opens on what you have explored (S-122)
+- The explored box + 8 cells a side, 64 to 160 cells; from 160 on, today's view. ⌖ goes back to it, zooming out still reaches 160. Supersedes D-254's "opens at 160" (zoom range, taps and "reset on open" stand).
+- **When the Spire rings are out of the picture, the map says it:** "Spires: 64–74 cells out". Distance, never direction (D-459 stands).
+- A leaning world still opens at 160: its map shows unseen sites (D-422).
+- S-122 goes before S-120b: a new player meets the map in the first minute, the Burrower hours later. Spec and rejected ways: `07-Build-Specs-68.md`.
+
+## D-525 — Design 432: the Burrower comes every 16–24 s; Temper is read on 288 seeds
+- S-120b's numbers from Design 427 miss the Kiln gate by 0.001 on today's movement (Drift 0.951). Lunge 28, bite 1 and a plain drop stay; `BURROW_EVERY_S` goes from 20–30 s to 16–24 s: 0.937 / 0.933 and 0.942 / 0.936 on two sets of 96. Amends D-518.
+- **Temper on 96 seeds is still a coin toss** (shipped: 0.741, 0.930, 0.941), so D-518's 96 becomes 288, pooled, same bounds: 0.859 as shipped, 0.820 with the new Burrower.
+- Rejected: bite 2 (the modes part by 0.053 and 0.065); 7 hp (Drift 0.952, Surge pays alone); reading the Kiln on 192 seeds so 0.951 averages to 0.948 (more seeds to clear an edge, not to read it better).

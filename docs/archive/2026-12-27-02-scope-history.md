@@ -5,3 +5,4 @@
 - Audit 284 … Build 415: one-line-per-session history in `archive/2026-12-20-02-health-history.md`; Build 416: S-118b the Wanderer, gate `wanderrun` (D-500); Design 417: pace, a thief in Drift (B-189), the second hour, all prototyped (D-501…506); Build 418: S-113c prices, the bite, gate `pacerun` (D-507); Audit 419: smoke in two lanes, B-190 (D-508); Build 420: S-117c set rock, B-187, B-191 (D-509); Build 421: S-119a the Relay named after two far fills (D-510); Design 422: B-190, the pay gates' bots bank their whole hold, Bolide and Seam pay more (D-511), B-192 light pools faster; Build 423: S-119b where Lumen ● is, Research ready (D-513). Debt: `04-Roadmap-9.md` (part 4 full).
 - Build 425: the hunters' gate on the whole trip (D-516).
 - Build 426: the pace gate and the Anomaly check on it, Ballast 20 % (D-517).
+- Session 429: a play-tester's report: small HUD fixes, a pinned stick (B-194), the late turn specced (D-520).
