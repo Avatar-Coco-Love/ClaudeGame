@@ -21,8 +21,9 @@ _Last updated: 2026-12-28_ · **Session counter: 431** · **Version: v1.40.372**
   `archive/2026-12-27-02-scope-history.md`. Debt: `04-Roadmap-12.md` (part 9 full).
 
 ## Next step (one thing)
-**Merge Build 431 first if its PR is still open:** S-121 is built; one smoke check holds it, the Decoy gate at 16 seeds (Q-084; the readings: `04-Roadmap-12.md`). Then **Design 432** (no gameplay code): pick how wide the map opens (the idea and its catch: `04-Roadmap-12.md`, the playtest list) and write its spec; read S-120b once more against the bots of D-522.
+**Design 432** (no gameplay code): pick how wide the map opens (the idea and its catch: `04-Roadmap-12.md`, the playtest list) and write its spec; read S-120b once more against the bots of D-522.
 
+**Before it, if its PR is still open:** S-121's merge is held by one smoke check, the Decoy gate at 16 seeds (Q-084; the readings: `04-Roadmap-12.md`).
 **After it:** Build 433 = S-120b, the Burrower (`07-Build-Specs-66.md`: lunge 28, bite 1, a kill pays its belly only; the Kiln and Temper gates on 96 seeds; `whole: false` goes for good; its numbers were read before S-121, so read them again first). That closes the balance debt.
 **Before trusting one gate's miss or pass:** read it on two more sets of seeds (D-518): `--from=N` (D-521). `pacerun` passes at its bound.
 **Beside it, for the owner (doesn't block):** a second play-test round with his friends (D-505), the version history as "what's new"; no new content is specced before it. Q-067 Play steps first if they land.
