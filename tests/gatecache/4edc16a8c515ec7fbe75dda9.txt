@@ -1,0 +1,3 @@
+triad drift: down 32/32, min to down med 1.22 (sum 42.93), deaths med 0 (sum 0: boss 0, burrower 0, glitch 0, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 7, kills 0, placed 32/32, stuck 0, skipped 2; Node linked share med 0.07, Heart steps med 29, tether hits 0, shoves 272, Node embers 0
+triad surge: down 32/32, min to down med 1.22 (sum 44.31), deaths med 0 (sum 12: boss 0, burrower 0, glitch 12, other 0), embers 0, burns 0, swarms 0, rims 0, overheats 5, kills 147, placed 32/32, stuck 4, skipped 4; Node linked share med 0.11, Heart steps med 26.5, tether hits 42, shoves 0, Node embers 3
+gate triad (time surge/drift 0.8–1.25, Surge deaths median ≤ 1, all down): PASS (ratio 1.032, deaths med 0, all down true)

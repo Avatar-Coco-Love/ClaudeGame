@@ -5,11 +5,13 @@
 // settle on it (NEAR, else SETTLE_S) and beam **only while it is open** (`a.open`), standing still. On unpin, step to
 // another spot (tried spots are skipped until the next pin); a spot whose real mirror is open, or that has not pinned it in
 // WAIT_S, is dropped; pinned out of reach or sight for OUT_S (deep in a bored tunnel), step on. `hold` s: the beam stays on
-// that long past each unpin (a late release; 0 by default). `log`: pins, walks (unpin → next pin, s), outs.
-import { CELL, T } from '../src/config.js';
+// that long past each unpin (a late release; 0 by default). `log`: pins, walks (unpin → next pin, s), outs, offs.
+// S-121: STALE_S live with none of its hull gone (every rock its spots mirror into bored through, about 1 fight in 60): it walks off, as a player
+// does, until the Antipode is back at rest, whole, and comes back in: the rim re-forms as it rises.
+import { CELL, T, BOSS_WAKE_R } from '../src/config.js';
 import { ANTI_K } from '../src/config-2.js';
 import { BORE as ROCK } from '../src/anti.js'; // what it bores: the one set (audit 369; the bot's copy drifted once, D-443 → D-445)
-const RADII = [2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4], WAIT_S = 3, COOL = 60, NEAR = 0.12 * CELL, SETTLE_S = 0.5, OUT_S = 0.5;
+const RADII = [2, 2.2, 2.4, 2.6, 2.8, 3, 3.2, 3.4], WAIT_S = 3, COOL = 60, NEAR = 0.12 * CELL, SETTLE_S = 0.5, OUT_S = 0.5, STALE_S = 60;
 
 const mirrorRock = (w, a, x, y) => { const ccx = (a.cx + 0.5) * CELL, ccy = (a.cy + 0.5) * CELL;
   return ROCK.has(w.get(Math.floor((ccx - ANTI_K * (x - ccx)) / CELL), Math.floor((ccy - ANTI_K * (y - ccy)) / CELL))); };
@@ -31,15 +33,20 @@ export function antiSpot(g, a, px, py, tried = new Set(), far = false) {
 
 export function antiBrain({ g, drive, tick, setGoal, cellOf, now, skip, log, hold = 0 }) {
   const a = g.anti, p = g.player, W = g.world.w, dt = 1 / 60, tried = new Set();
-  Object.assign(log, { pins: 0, walks: [], outs: 0, hold });
-  let spot = null, outT = 0, away = false, wait = 0, wasOpen = false, unpinT = null, holdT = 0, f = 0;
+  Object.assign(log, { pins: 0, walks: [], outs: 0, offs: 0, hold });
+  let spot = null, outT = 0, away = false, wait = 0, wasOpen = false, unpinT = null, holdT = 0, f = 0, hp = Infinity, hpT = 0, off = false;
   const cool = new Map(), drop = () => { if (spot) tried.add(spot.key); spot = null; };
   const go = (key, fn) => {
     if (cool.get(key) > f) { drop(); tick(p); return; }
     setGoal(key, fn); if (drive() === 'skip') { skip(); cool.set(key, f + COOL); drop(); }
   };
+  const outside = i => g.world.cells[i] === T.EMPTY && Math.hypot(i % W - a.cx, ((i / W) | 0) - a.cy) > 2 * BOSS_WAKE_R + 1;
   return () => {
     f++;
+    if (a.state !== 'live' || a.hp < hp) { hp = a.state === 'live' ? a.hp : Infinity; hpT = now(); }
+    if (a.state === 'live' && !off && now() - hpT > STALE_S) { off = true; log.offs++; drop(); wasOpen = false; unpinT = null; holdT = 0; }
+    if (off && a.state !== 'rest') { if (outside(cellOf(p.x, p.y))) tick(p); else go('anti-off', outside); return; }
+    off = false;
     if (a.state !== 'live') { // rest / rise: close in on C (open cells within 3 of it)
       const near = i => g.world.cells[i] === T.EMPTY && Math.hypot(i % W - a.cx, ((i / W) | 0) - a.cy) <= 3;
       if (near(cellOf(p.x, p.y))) tick(p); else go(`anti-in${a.state}`, near);
@@ -60,9 +67,9 @@ export function antiBrain({ g, drive, tick, setGoal, cellOf, now, skip, log, hol
       if (!spot) spot = antiSpot(g, a, p.x, p.y, tried, true); if (!spot) { tick(p); return; } }
     if (cellOf(p.x, p.y) !== spot.i) { go(`anti-spot${spot.key}`, i => i === spot.i); return; }
     away = false; // on the new spot: a pin counts again
-    const off = Math.hypot(spot.x - p.x, spot.y - p.y) > NEAR && wait < SETTLE_S, still = !off && (Math.hypot(p.vx, p.vy) < 5 || wait > SETTLE_S);
+    const far = Math.hypot(spot.x - p.x, spot.y - p.y) > NEAR && wait < SETTLE_S, still = !far && (Math.hypot(p.vx, p.vy) < 5 || wait > SETTLE_S);
     if (still && !mirrorRock(g.world, a, p.x, p.y)) { drop(); tick(p); return; } // where it actually stands mirrors into open: next
     if ((wait += dt) > WAIT_S) { drop(); tick(p); return; } // no pin here in WAIT_S: next
-    tick(off ? spot : p); // settle, fire only at a foe in reach (never at it shut)
+    tick(far ? spot : p); // settle, fire only at a foe in reach (never at it shut)
   };
 }

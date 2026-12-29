@@ -1,5 +1,0 @@
-mid drift: ▲/min from gel 9.35 (beads 3338, Ripple ▲ 1152), Ripple taken 384 / visits 417 (92 %), hull lost in gel 0, deaths 0 (in gel 0), stuck 0
-mid surge: ▲/min from gel 9.15 (beads 3241, Ripple ▲ 1152), Ripple taken 384 / visits 438 (88 %), hull lost in gel 11215, deaths 2 (in gel 0), stuck 0
-mid band: Drift / Surge ▲/min 1.022 [90 % interval 1.01–1.03, 100.0 % of 4000 draws in band, meets it] (0.8–1.25) ok; Ripple taken ≥ 50 % of visits (drift 92 %, surge 88 %) ok; deaths in gel drift 0 / surge 0 (neither > 2 × the other) ok
-crossing (8 seeds, every pocket's longest route): with gel 152 s, open 58 s, × 2.62 (the drag's price; report)
-gate: gel PASS (S-87d, 32 seeds × 15 min)

@@ -211,5 +211,7 @@ export const HAUL_FAR = 36, HAUL_TRIPS = 2;
 // S-119b where new tools come from (M46, D-505, lumenline.js): the ● line comes once every shown Core Matrix row is at this level.
 export const LUMEN_ROWS = 3;
 
-// B-194 (D-520): the core's corner assist (body.js) never slides against a held move that points across by more than this share of the way in.
+// The core's turn (body.js `turnSlide`; S-121, D-520): held across by more than this share of the way in, it slides only the way it is held (B-194).
 export const HELD_CROSS = 0.35;
+// How far off a side tunnel a turn may be and still slide in, in cells: flying, and with the beam on (digging beside a gap stays put).
+export const TURN_REACH = 1, TURN_REACH_DIG = 0.55;

@@ -78,7 +78,7 @@ async function nodeChecks(check) {
     step(g, 20, beside(3)); scanLog(log, g, { events: ['wander'] }); check('S-118b the Log: met once it is in your light, done by its gift; its bed is full near, half at 10 cells, silent from 14', !far && met && log.done.wander === 1 && hum[0] < 0.01 && hum[1] === 1 && Math.abs(hum[2] - 0.5) < 0.01 && wanderToast({ shard: 16, prism: 3 }) === 'The Wanderer leaves 16 ◆ + 3 ▲', J({ far, met, hum })); }
 
   { const out = await require('./gates.cjs').run('wanderrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';
-    check('S-118b Wanderer gate, mid build: ≥ 90 % of the visits followed end in a gift; their worth ÷ the mining they take the place of 0.9–1.2, Surge / Drift 0.9–1.1 (wanderrun.mjs, 24 seeds × 2 modes × 3 rings)',
+    check('S-118b Wanderer gate, mid build: ≥ 90 % of the visits followed end in a gift; their worth ÷ the mining they take the place of 0.9–1.2, Surge / Drift 0.9–1.1 (wanderrun.mjs, 72 seeds × 2 modes × 3 rings)',
       /gate: wanderer PASS/.test(out), `${line('mid all')} | ${line('mid band')}`); }
 }
 

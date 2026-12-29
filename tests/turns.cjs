@@ -1,6 +1,6 @@
 // D-520 (playtest, session 429). smoke.cjs calls both. Node (the real Game.update): a stick held slantwise in a one-cell tunnel is never pinned at a
 // side tunnel's corner (B-194), a stick a little off straight flies on past it, a creature's own assist is as it was. Browser: what the same report
-// found on the HUD (names, labels, scrollers, the line at the Nexus). S-121 adds the late turn.
+// found on the HUD (names, labels, scrollers, the line at the Nexus). S-121: the late turn is in within 0.6 s.
 // Usage: node tests/turns.cjs [--browser] (TURNS_SHOT=prefix: the Nexus, the Guide and the Log, desktop + phone)
 const { newWorld } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
@@ -30,7 +30,25 @@ async function nodeChecks(check) {
   // slightly off straight: past the side tunnel and on
   put(1.5, 3.5); step(0.98, -0.2, 130); check('D-520 turn: a stick a little off straight flies on past a side tunnel', at().x > 9, JSON.stringify(at()));
 
+  // S-121 the late turn: flying right, then only Up from e px past the side tunnel's middle: s until in it (Infinity: a dead stop)
+  const late = (e, fps = 60) => {
+    put(1.5, 3.5); while (at().x < 5.5 + e / CELL) step(1, 0, 1, false, fps);
+    for (let k = 0; k < 3 * fps; k++) { step(0, -1, 1, false, fps); if (at().y < 2.6) return (k + 1) / fps; } return Infinity;
+  };
+  const run = [30, 60, 144].flatMap(fps => [-24, -12, 0, 8, 12, 16, 20, 24].map(e => [fps, e, late(e, fps)])), slow = run.filter(r => r[2] > 0.6);
+  check('S-121 turn: Up pressed from 24 px early to 24 px late is in the side tunnel in ≤ 0.6 s, at 30 / 60 / 144 fps (it crawled at 28 px/s, or stopped dead from 12 px late)', !slow.length, slow.map(r => `${r[0]} fps, ${r[1]} px: ${r[2]}`).join(' · '));
+  p.vx = p.vy = 0; g.upgrades.thrust = 4; const fast = [-24, 0, 16].map(e => late(e)); g.upgrades.thrust = 0;
+  check('S-121 turn: at Thrusters 4 too, up to 16 px late', fast.every(v => v <= 0.6), fast.join(', '));
+  // digging the wall 0.9 cell beside the gap stays put; flying there slides over
+  const beside = fire => { put(6.4, 3.32); step(0, 0, 5); for (let k = 0; k < 20; k++) g.update(1 / 60, { move: { x: 0, y: -1 }, aim: { x: 0, y: -1 }, fire }); return at(); };
+  const digs = beside(true); carve(SIDE); const flies = beside(false);
+  check('S-121 turn: digging the wall 0.9 cell beside a gap stays put, flying there slides over', Math.abs(digs.x - 6.4) < 0.02 && flies.x < 5.8, JSON.stringify({ digs, flies }));
+  // straight into the middle of a lone rock: round it, not a dead stop
+  carve(['###########', '#.........#', '#.........#', '#....#....#', '#.........#', '#.........#', '###########']);
+  put(5.5, 5.4); step(0, -1, 90); check('S-121 turn: Up into the middle of a lone rock flies round it', at().y < 2.6, JSON.stringify(at()));
+
   // a creature's assist: the half-cell reach, untouched
+  carve(SIDE);
   const crawl = off => { const b = { x: (cx + 5.5) * CELL + off, y: (cy + 3.5) * CELL, r: 10 }; for (let k = 0; k < 60; k++) moveBody(w, b, 0, -2, true); return b.y / CELL - cy < 2.5; };
   check('D-520 turn: a hunter still reaches 0.55 cell across, no farther (its pace is what the gates tuned)', crawl(20) && !crawl(28), `20 px ${crawl(20)}, 28 px ${crawl(28)}`);
 }
