@@ -13,6 +13,16 @@ Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, sh
 
 S-122 (the map's opening view) and S-120b (the Burrower) wait. S-120b may change shape: the thieves become a modifier.
 
+## Facts for the save slots (audit 435, read in the code)
+- **One door:** all reading and writing goes through `store` in `main.js` (`read`, `write`, `exists`, `clear`). Its callers: the title, Continue, New World, New Cycle, `growui`, the Ledger, the Guide, the Log's fill, the world link.
+- **Slot 1 can keep the key** `lumencore.save.v1`, so today's save needs no move, and the 86 test and tool files that name it keep working. Slots 2 and 3: new keys that start with `lumencore.` ("Delete all game data" finds them by that).
+- **A save holds no date.** It has `mode`, `bank`, `cycle`, `spires` and `stats.time` (seconds played). "Last played" is a new field, so a new `SAVE_FORMAT`; an old save has none and must say so.
+- **The title still saves:** `game` is the last world played while the title shows, and hiding the page writes it. Delete or change a slot there and that write brings it back, or lands in the wrong slot. Tie the slot to the running game, not to the title's choice.
+- `showTitle` reads and upgrades the save each time: 0.2 ms, but 156 ms for a format 28 one. Read each slot once.
+- An unreadable or newer save is kept, never overwritten without asking (`exists` but no `read`): each slot needs that state too.
+- About 24 KB a new world, so three fit in any browser's 5 MB. Settings, the Log, the link's waiting code and the feedback draft are shared by all slots; feats, records and cycles live in the save.
+- `main.js` is at 599 of 600 lines: the slots need a file of their own. Nine test files answer `confirm()` with a `dialog` handler.
+
 ## Plain-word samples (all approved by the owner, built in 434: D-528, `src/words.js`)
 Rule: say what it does for you first, use no game word the player hasn't met, one idea a sentence.
 

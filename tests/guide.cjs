@@ -85,6 +85,10 @@ async function browserChecks(browser, url, check, errors, shot) {
     pick.every(t => t.endsWith('pick which one B places in the Craft tab.')) && /≥ 24 cells from the Nexus/.test(pick[1]), JSON.stringify(pick));
   await pg.click('#guide-close'); await pg.waitForTimeout(100);
   check('S-81 Guide: ✕ closes', !(await read(pg)).open);
+  // B-206 (audit 435): the page just opened, Continue not yet pressed: the demo world behind the title is not the player's.
+  await require('./serve.cjs').plantSaveAndReload(pg, s => { s.research = { ...s.research, scanner: true }; s.stats.lumen = 1; return s; });
+  await pg.click('#guide-btn'); await pg.waitForTimeout(100); const d = await read(pg);
+  check('B-206 Guide: from the title, before Continue, it reads the saved world (Scanner lit, ● told)', d.open && !d.locked.includes('scan') && d.locked.includes('echo') && d.ores.includes('lumen'), JSON.stringify([d.locked, d.ores]));
   await pg.close();
 
   // Phones: no overflow, text sizes, no keys on touch.

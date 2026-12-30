@@ -111,7 +111,6 @@ export function loadKnots(game, raw) {
 }
 
 export const saveKnots = game => game.knots.sites.map(s => (s.on ? s.state : LIVE));
-export const liveKnots = game => game.knots.sites.filter(s => s.on && s.state === LIVE);
 
 const solid = t => t !== T.EMPTY && t !== T.WOVEN && t !== T.SET;
 

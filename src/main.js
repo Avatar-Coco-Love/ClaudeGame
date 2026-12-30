@@ -104,9 +104,9 @@ function showTitle() {
 
 function selectMode(mode) {
   selectedMode = mode;
-  document.querySelectorAll('.mode-card').forEach(el => el.classList.toggle('selected', el.dataset.mode === mode)); $('new-world').querySelector('small').textContent = `Starts in ${modeName(mode)}`; // B-198: the cards are New World's alone
+  document.querySelectorAll('.mode-card').forEach(el => { el.classList.toggle('selected', el.dataset.mode === mode); el.setAttribute('aria-checked', el.dataset.mode === mode); }); $('new-world').querySelector('small').textContent = `Starts in ${modeName(mode)}`; // B-198: the cards are New World's alone
 }
-document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click', () => selectMode(el.dataset.mode)));
+document.querySelectorAll('.mode-card').forEach(el => { el.addEventListener('click', () => selectMode(el.dataset.mode)); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') el.click(); }); }); // B-205
 
 function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutorial arena (a fresh 160 Drift world, never saved)
   audio.unlock();
@@ -303,7 +303,7 @@ function buffFlash(ids) {
 // ---------- Core Matrix panel ----------
 function openPanel() {
   if (!game || paused || pause.open || !game.inNexus()) return; // never over the title screen (B-003)
-  panelOpen = true; back.opened('panel', closePanel); if (researchReady(game)) panelTab = 'research'; // S-119b
+  panelOpen = true; switched = false; back.opened('panel', closePanel); if (researchReady(game)) panelTab = 'research'; // S-119b
   renderPanel();
   $('matrix').classList.remove('hidden');
 }
@@ -312,7 +312,7 @@ function closePanel() {
   $('matrix').classList.add('hidden');
   persist();
 }
-let panelTab = 'core'; // last Matrix tab, remembered for this page session (S-1)
+let panelTab = 'core', switched = false; // the last Matrix tab, remembered for this page session (S-1); the mode was switched since the sheet opened (B-204)
 function seen(g, k) { return g.stats[k] > 0 || g.bank[k] > 0; } // a later ore's chip shows once it was ever held (Lumen's rule, S-10)
 const costHtml = c => KINDS.filter(k => c[k]).map(k => `<span class="${k}">${RESOURCE[k].glyph}${c[k]}</span>`).join(' ');
 // S-16, S-22: the Craft tab's rows. Stock, not levels: the value line says what is carried and placed.
@@ -434,7 +434,7 @@ function renderPanel() {
     }
     if (prismWall(g)) { const tip = document.createElement('div'); tip.className = 'research-hint prism-wall'; tip.textContent = WORDS.prisms; list.appendChild(tip); } // S-110c
   }
-  document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.classList.toggle('selected', b.dataset.mode === g.mode)); $('mode-line').textContent = MODES[g.mode].blurb;
+  document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.classList.toggle('selected', b.dataset.mode === g.mode)); $('mode-line').innerHTML = (switched ? `<b>Now in ${modeName(g.mode)}.</b> ` : '') + MODES[g.mode].blurb; // B-204: the toast lies under the sheet
   tutorialMatrix(g); // S-104d1 (B-163): lesson 6's Surge switch in reach, pulsing
   const spires = spiresSeen(g) ? ` · Spires ${spiresLit(g)}/${g.spires.length} lit` : ''; // S-27: once one is found
   $('stats').textContent = `Cells mined ${g.stats.mined} · Glitches cleared ${g.stats.glitches} · Time ${Math.floor(g.stats.time / 60)}m${spires}`; // minutes only: the line redraws with the sheet, not per second
@@ -453,7 +453,7 @@ input.mapEl = $('minimap'); // D-252: the input layer tells a tap on the minimap
 document.querySelectorAll('#matrix .tabs button').forEach(b => b.addEventListener('click', () => { panelTab = b.dataset.tab; renderPanel(); }));
 $('matrix-close').addEventListener('click', closePanel);
 document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.mode !== game.mode) game.setMode(b.dataset.mode); // the one it is in: nothing to clear
+  if (b.dataset.mode !== game.mode) { game.setMode(b.dataset.mode); switched = true; } // the one it is in: nothing to clear
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   renderPanel(); persist();
   toast(switchLine(game.mode), 3200, NOW); // B-199: what changed; the panel's #mode-line holds the mode's whole text
@@ -518,7 +518,7 @@ const haptics = setupHaptics({ audio, settings, input, row: $('vibration-row') }
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;
-function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(game ? game : store.read()), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
+function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(game.demo ? store.read() : game), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
 function closeGuide() { back.closed('guide'); guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }
 $('guide-btn').addEventListener('click', openGuide);
 $('guide-close').addEventListener('click', closeGuide);

@@ -21,7 +21,7 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - `bossrun --boss=anti`, 32 seeds a set: 0.718 / 1.030 / 0.969. The miss is one Drift run (seed 15): each bore had opened the rock within the bot's 3.4 cells, so nothing near was left to pin it in; its last 15 of 150 hull stood 15 min.
     Farther spots didn't help (pinned past the beam). A player walks off, it heals and the rim grows back: about 1 fight in 96. ✅ The bot walks off and comes back in now (D-522). Open for a player: ask it in the play-test round before touching a rule.
   - The Triad's bot still loses 2 of 192: Drift seed 84 (a corner at the ring's edge), Surge seed 88 (a lair by the world's edge, no deep rock).
-  - Open: `tools/perf.cjs` reads the pack at 1.49 × the Deep's median frame here (≤ 1.1 ×); its frames are steps of 16.7 ms on this software renderer, and its draw is 6.2 ms. Read it again in audit 435.
+  - ✅ (435: 1.09 × on the mean, 34.7 against 31.8 ms; the median moves in whole steps) `tools/perf.cjs` reads the pack at 1.49 × the Deep's median frame here (≤ 1.1 ×); its frames are steps of 16.7 ms on this software renderer, and its draw is 6.2 ms. Read it again in audit 435.
 - **Build 431** (S-121, D-522, D-523).
   - ✅ The Decoy gate (`huntrun --decoy`) read 16 seeds and couldn't: on six sets of 16 (from 1, 17, 33, 49, 65, 81) Drift ÷ Surge saving (0.8–1.25) was 1.051 / 0.757 / 1.586 / 0.857 / 0.430 / 0.950 on the old movement, 0.723 / −0.079 / 0.568 / 1.263 /
     1.218 / 1.417 on the new. On all 96 both pass. It reads 96 now, same bounds (Q-084).
@@ -31,3 +31,7 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - ✅ (Build 431, D-522) **S-121, the corner slide at flying speed** (`07-Build-Specs-67.md`): B-193, the playtest's biggest friction: Up pressed 12 px past a side tunnel is a dead stop, fixed in a prototype, two gates to read first. Build 431, before S-120b.
   - **The map opens too wide early: specced, S-122** (`07-Build-Specs-68.md`, D-524; Build 433): it opens on the explored box, 64 to 160 cells, and names the Spires' distance in words when their rings are out of the picture.
   - **Early Surge:** measured, not retuned. A miner that never upgrades, 48 seeds × 8 min: 6 die (first hit at 37 s, lowest hull 32); one that never shoots back: 14. Ask it in the second play-test round (D-505).
+- **Audit 435** (sweep in-session: Build 434, the save and title code, S-121). B-202 … B-206 fixed (D-529). Open:
+  - **Every toast sent while a sheet is open is hidden under it** on a phone ("Deposited", "Lure built …"). Only the mode switch was fixed. Give the sheet a line of its own when F-8's card is built.
+  - `tests/saveformat.cjs` does nothing when run alone (no runner; `smoke.cjs` calls it). Worth one line in Build 436, which will change it.
+  - B-200, B-201 still open (F-6, F-7).

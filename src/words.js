@@ -23,7 +23,7 @@ export const CRAFT_RULES = {
   relay: { where: `, ≥ ${RELAY_MIN_D} cells from the Nexus`, more: ' Beside a lit road it banks from twice as far. A miner far out earns a third more with one.' },
 };
 /** As it starts (or, after a reload, with what is left of it). */
-export const auroraLine = (s = WEATHER_S) => `Green sky: lucky time! For ${s} seconds, ore you mine may give ${AURORA_BONUS} extra.`;
+export const auroraLine = (s = WEATHER_S) => `Green sky: lucky time! For ${s} second${s === 1 ? '' : 's'}, ore you mine may give ${AURORA_BONUS} extra.`;
 export const AURORA_TOAST_MS = 5200; // three short sentences take longer to read than a toast's usual 3.2 s
 
 /** F-2 (B-199): a mode switch says what changed; the mode's full text stands under the switch in the panel. */

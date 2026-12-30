@@ -16,7 +16,7 @@ import { seenSeams } from './seam.js';
 import { seenWorks } from './work.js';
 import { framed } from './grow.js';
 import { validLean } from './lean.js';
-import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS } from './config.js';
+import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS, MODES } from './config.js';
 
 export const SAVE_FORMAT = 49;
 
@@ -195,6 +195,7 @@ const count = x => (Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
 function saneSave(s) {
   if (!Number.isInteger(s.seed)) return null;
   if (!Number.isInteger(s.size) || !Object.hasOwn(WORLD_PROFILES, s.size)) return null;
+  if (!Object.hasOwn(MODES, s.mode)) s.mode = 'drift'; // B-203: an unknown mode threw as the Core Matrix opened
   s.frame ??= 0; // S-93a: 0, or 160 grown to 256; anything else is no save (its map can't be placed)
   if (s.frame !== 0 && !(s.frame === WORLD_SIZE_OLD && s.size === WORLD_SIZE_NEW)) return null;
   const bytes = Math.ceil(s.size * s.size / 8);
