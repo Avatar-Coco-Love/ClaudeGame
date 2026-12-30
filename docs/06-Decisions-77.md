@@ -37,3 +37,14 @@ Continues `06-Decisions-76.md` (part 76 at 7.4 KB after session 429).
 - S-120b's numbers from Design 427 miss the Kiln gate by 0.001 on today's movement (Drift 0.951). Lunge 28, bite 1 and a plain drop stay; `BURROW_EVERY_S` goes from 20–30 s to 16–24 s: 0.937 / 0.933 and 0.942 / 0.936 on two sets of 96. Amends D-518.
 - **Temper on 96 seeds is still a coin toss** (shipped: 0.741, 0.930, 0.941), so D-518's 96 becomes 288, pooled, same bounds: 0.859 as shipped, 0.820 with the new Burrower.
 - Rejected: bite 2 (the modes part by 0.053 and 0.065); 7 hp (Drift 0.952, Surge pays alone); reading the Kiln on 192 seeds so 0.951 averages to 0.948 (more seeds to clear an edge, not to read it better).
+
+## D-526 — Session 433: the owner's answers to round 2 of the players' feedback
+- **Drift is calm; the excitement is what you start:** a Defend the Nexus event, in both modes, and optional world modifiers that can be changed at any time (the thieves would be one), each giving more than a changed world. Shape: Q-085. Until then nothing new steals in Drift.
+- **Ore deeper in rock is drawn dim;** the Scanner shows it all. **Switching a world's mode stays** (pillar 2) and is made clear. **Three save slots,** any mode.
+- **Meta progression:** New Cycles, feats and records shown sooner, plus goals with rewards. **Arc:** no rock penalty and its own upgrades; whether its power follows the beam: Q-086.
+- **Explaining:** a first-find card, a Log button in play, texts in plain words (samples to be approved first).
+- The list (F-1…F-28): `04-Roadmap-13.md`; order and samples: `04-Roadmap-14.md`. It goes before S-122 and S-120b.
+- Rejected by the owner: no enemies and nothing in their place; ore hidden fully; a mode locked per world; carry-over unlocks; a daily challenge; more or stronger Arc jumps; a cheaper Arc; a help line at each puzzle.
+
+## D-527 — The owner is asked by multiple choice
+- Open questions go to the owner as a choice with a recommended option, room for their own words, and several picks where more than one can hold (owner's ask). In `CLAUDE.md`.

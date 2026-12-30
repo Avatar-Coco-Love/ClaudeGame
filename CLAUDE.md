@@ -1,12 +1,12 @@
 # Lumen Core — operating manual for autonomous sessions
 
 This repo is a game designed, built, reviewed, merged, and deployed **entirely by Claude**. The owner gives feedback (chat or
-`docs/inbox/`); Claude decides what gets built and how (D-119). Leave clean notes for the next session.
+`docs/inbox/`); Claude decides what gets built and how (D-119).
 
 **Plan first, then subagents (D-474).** Owner present with a request: read only `docs/02`, reply with a short plan (what, which PRs,
 what is left out) and wait for their OK; a message that already says go ("go ahead with 3 PRs") is the OK. Subagents (a fresh
 one per PR: all reading, building, testing) and lean context are a given: the owner never has to ask. A scheduled run or
-bare "continue" doesn't wait: the roadmap is the plan. A subagent given one PR does it itself.
+bare "continue" doesn't wait: the roadmap is the plan. **Ask the owner by multiple choice** (D-527): one recommended, own words, multi-select. A subagent given one PR does it itself.
 
 Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.yml` on every push to `main`).
 
@@ -63,7 +63,7 @@ Live site: https://avatar-coco-love.github.io/ClaudeGame/ (deployed by `pages.ym
 - `tests/docs.cjs` (run inside smoke) enforces: docs ≤ 8 KB, `02` ≤ 60 lines with one Next step, VERSION = top changelog entry, inbox empty.
 - A rule asked for or learned goes into the docs **in the same PR** (or the next content PR, never its own PR; D-139). A rule broken twice gets a check (test or tool), not words.
 
-## Verification habits (from Gloamdeep, `docs/archive/2026-11-23-Gloamdeep-insights.md`)
+## Verification habits (from Gloamdeep)
 - **Measure before deciding:** viewport sizes, text width at the narrowest phone, odds over many seeds, throttled-CPU frame time.
 - **A new test must fail on the old code:** prove it once (stash the fix, run it); for random bugs, run many seeds.
 - **Seeded randomness with a separate salt per draw** for anything gameplay-relevant, so draws don't secretly depend on each other.

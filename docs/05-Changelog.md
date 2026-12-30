@@ -3,6 +3,9 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.374 — 2026-12-30
+**Players' feedback, second round: written down, no change in play.** Two players' notes are now a numbered list, so none gets lost. First up: Continue and the Drift / Surge switch doing what they say, then three save slots, then a game that explains itself better.
+
 ## v1.40.373 — 2026-12-29
 **Planning, no change in play.** Measured and drawn up next: a map that opens close on what you have explored and tells you how far out the Spires stand, and a Burrower that steals less in Drift.
 
