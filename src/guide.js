@@ -78,7 +78,7 @@ export function renderGuide(body, state, keyFor, touch) {
   const ln = el('div', 'guide-list'); ln.append(card(LEAN_CARD, state, keyFor, touch), card(HALL_CARD, state, keyFor, touch), card(CODE_CARD, state, keyFor, touch)); // S-100b / S-105d1 / S-108b: dim until cycle 1
   const lg = el('div', 'guide-card guide-fb'), lm = el('div', 'g-main'), lb = el('button', null, 'Open'); // S-115a
   lg.dataset.card = 'log'; lb.dataset.open = 'log'; lb.type = 'button'; lb.setAttribute('aria-label', 'Open the Log');
-  lm.append(el('b', null, 'The Log'), el('small', null, 'Every site, event and boss: how it works, and which you have done. In play: ▤' + (touch ? '.' : ` or ${keyFor('log')}.`)));
+  lm.append(el('b', null, 'The Log'), el('small', null, 'Every site, event, boss and creature you have met: what it is and what to do. In play: ▤' + (touch ? '.' : ` or ${keyFor('log')}.`)));
   lg.append(el('span', 'g-glyph', '▤'), lm, lb);
   const fb = el('div', 'guide-card guide-fb'), fm = el('div', 'g-main'), fbtn = el('button', null, 'Feedback'); // S-96b: the second door
   fb.dataset.card = 'feedback'; fbtn.dataset.open = 'feedback'; fbtn.type = 'button';

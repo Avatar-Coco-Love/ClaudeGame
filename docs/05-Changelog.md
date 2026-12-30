@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.382 — 2026-12-30
+**The creatures are in your Log.** Under your finds there is a new part, Creatures: seven of them, from the Glitch to the Burrower.
+- See one alive in your light and its entry opens: its picture, what it does to you, and how to deal with it.
+- Drift and Surge each have their own words, because the same creature steals from you in one and hurts you in the other.
+- No card stops you while one is chasing you. The dot on ▤ tells you there is something new to read.
+- Creatures you have not met yet only show where they live. Your "Met" and "Done of 19" counts are about finds, as before.
+
 ## v1.40.381 — 2026-12-30
 **The Log, one tap away.** A new button ▤, under ♪ and ≡, opens your Log while you play. On a keyboard it is L.
 - The game waits while you read, in Drift and in Surge. Closing the Log takes you straight back to play.
@@ -76,11 +83,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - The Anomaly hint says what to do: open its rock, fly through.
 - The Core Matrix button at the Nexus stands alone; the line under it only speaks up for your first upgrade.
 - The Guide says where each locked thing comes from, the Log explains the ring names, and every scroll bar is dark like its panel.
-
-## v1.40.369 — 2026-12-28
-**An Echo that gets back to work.** On Auto it stood guard for two seconds after every fight, and at the top Focus it dug so well that it did more than its share.
-- On Auto, your Echo goes back to mining 1.2 seconds after the last threat (was 2), and turns to defend you a little sooner.
-- Echo Focus levels 1 and 2 mine at × 0.55 and × 0.6 of your Beam Power (were × 0.7 and × 0.9). With all three Echo upgrades at the top you bring home about 9 % less in Drift and 6 % less in Surge than before. Prices are the same.
-
-## v1.40.368 — 2026-12-28
-**Planning, no change in play.** Measured and drawn up next: an Echo that gets back to mining sooner after a fight, a top Echo Focus closer to the others, and a Burrower that steals less in Drift.

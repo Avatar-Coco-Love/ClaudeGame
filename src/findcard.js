@@ -3,7 +3,7 @@
 // It can't be closed by accident: nothing counts for the first CARD_ARM_S, a press begun before that doesn't, a held key never does,
 // and a tap outside does nothing. Then: Got it, Enter, Space, Esc or the phone's back.
 import { CARD_ARM_S } from './config-2.js';
-import { LOG } from './log.js';
+import { rowOf } from './log.js';
 import { findText, SHEET, SHEET_COLS, SHEET_ROWS, TILES } from './finds.js';
 
 let img = null, loaded = false; const waiting = [];
@@ -16,7 +16,7 @@ export function loadSheet(then) {
 
 /** Puts a kind's picture into `el`: its tile once the sheet is loaded, else (and for the weather) its glyph. */
 export function paintFind(el, id) {
-  const k = loaded ? TILES.indexOf(id) : -1, r = LOG.find(q => q.id === id);
+  const k = loaded ? TILES.indexOf(id) : -1, r = rowOf(id);
   el.textContent = k < 0 ? r.glyph : ''; el.style.color = r.hue;
   el.style.backgroundImage = k < 0 ? '' : `url("${SHEET}")`;
   el.style.backgroundSize = `${SHEET_COLS * 100}% ${SHEET_ROWS * 100}%`;
@@ -45,7 +45,7 @@ export function setupFindCard({ $, back }) {
     deaf: e => open && (e.repeat || !armed()),
     load() { loadSheet(() => { if (open) paintFind($('find-pic'), id); }); },
     show(kind, mode, left, done) {
-      const r = LOG.find(q => q.id === kind), t = findText(kind, mode, left);
+      const r = rowOf(kind), t = findText(kind, mode, left);
       id = kind; then = done; early = false; since = performance.now(); open = true;
       paintFind($('find-pic'), id); root.style.setProperty('--find', r.hue);
       $('find-name').textContent = r.name; $('find-is').textContent = t.is; $('find-act').textContent = t.act;

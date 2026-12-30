@@ -5,7 +5,7 @@ Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, sh
 ## Order proposed
 1. ✅ (434) **Modes tell the truth:** F-1, F-2, and the words of F-3.
 2. ✅ (436) **Three save slots** and the game's own question: F-4, F-5 (D-530).
-3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20. ✅ specced (437, D-531, D-532; `07-…-69`, `-70`): ✅ (438, D-533) **S-123** the card · ✅ (440, D-535) **S-124** ▤ and fuller entries · **S-125** the creatures (441).
+3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20. ✅ specced (437, D-531, D-532; `07-…-69`, `-70`): ✅ (438, D-533) **S-123** the card · ✅ (440, D-535) **S-124** ▤ and fuller entries · ✅ (441, D-536) **S-125** the creatures.
 4. ✅ (434) **Plain words:** F-10, F-11, F-13, F-17, F-25 (its recall is open).
 5. **Small faults:** F-6, F-7, F-16, F-23.
 6. **Design session:** Drift's modifiers and Defend the Nexus (F-3, F-19, F-24, Q-085), Arc (F-21, Q-086), dim ore and the Scanner (F-22), goals (F-26).

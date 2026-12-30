@@ -8,7 +8,7 @@ const { newWorld, closeFind } = require('./pinworld.cjs'), { until } = require('
 const J = JSON.stringify, KEY = 'lumencore.log.v1', quiet = new Proxy({}, { get: () => () => {} });
 
 async function nodeChecks(check) {
-  const { FINDS, findText, TILES, SHEET } = await import('../src/finds.js'), { WORDS, auroraLine } = await import('../src/words.js'), { LOG, LogBook, cleanLog } = await import('../src/log.js');
+  const { FINDS, findText, TILES, SHEET } = await import('../src/finds.js'), { WORDS, auroraLine } = await import('../src/words.js'), { LOG, FOES, LogBook, cleanLog } = await import('../src/log.js');
   const { Hail, inLight, held } = await import('../src/hail.js'), { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
 
   const all = LOG.flatMap(r => ['drift', 'surge'].flatMap(m => [0, 7].map(left => ({ id: r.id, ...findText(r.id, m, left) })))), whole = id => `${FINDS[id].is} ${FINDS[id].act}`;
@@ -47,7 +47,7 @@ async function nodeChecks(check) {
     check('S-123 the Triad and the Antipode, awake: their own pieces hold no card of theirs back (another kind\'s they do), the ring at the body; none from afar', J(out.triad) === '["[\\"triad\\"]",true,true,false]' && J(out.anti) === '["[\\"anti\\"]",true,true,false]', J(out)); }
 
   const yml = fs.readFileSync(path.join(__dirname, '../.github/workflows/pages.yml'), 'utf8'), kb = fs.statSync(path.join(__dirname, '..', SHEET)).size / 1024;
-  check('S-123 the picture sheet: a tile for each kind but the weather, ≤ 80 KB, in the deploy', J([...TILES, 'weather'].sort()) === J(LOG.map(r => r.id).sort()) && kb > 10 && kb <= 80 && /cp -r [^\n]*\bicons\b[^\n]*_site/.test(yml), `${TILES.length} tiles, ${kb.toFixed(0)} KB`);
+  check('S-123 the picture sheet: a tile for each kind but the weather and for each creature (S-125), ≤ 80 KB, in the deploy', J([...TILES, 'weather'].sort()) === J([...LOG, ...FOES].map(r => r.id).sort()) && kb > 10 && kb <= 80 && /cp -r [^\n]*\bicons\b[^\n]*_site/.test(yml), `${TILES.length} tiles, ${kb.toFixed(0)} KB`);
 }
 
 /** In play beside a Chord, nothing else about: the card opens within a second. */
@@ -115,7 +115,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-123 the picture sheet is asked for once, as a world starts', before === 0 && once === 1, J([before, once])); await ctx.close();
 
   const { bad: off, spans } = await require('../tools/finds.cjs').compare(browser, url), flat = Object.keys(spans).filter(id => spans[id] < 80);
-  check('S-123 the sheet shows the game\'s art as it is now (else: node tools/finds.cjs), no tile blank', !off.length && !flat.length && Object.keys(spans).length === 18, J({ off, flat, spans }));
+  check('S-123 the sheet shows the game\'s art as it is now (else: node tools/finds.cjs), no tile blank', !off.length && !flat.length && Object.keys(spans).length === 25, J({ off, flat, spans }));
 }
 
 module.exports = { nodeChecks, browserChecks };

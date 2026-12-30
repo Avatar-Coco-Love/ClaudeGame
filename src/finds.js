@@ -1,7 +1,7 @@
 // S-123 (F-8, D-531): what each kind of the Log is and what to do, for its first-find card (findcard.js; S-124: the Log's entries too),
 // and where its picture lies on icons/finds.webp (drawn by tools/finds.cjs). The owner's approved words (words.js, D-528) stand word for
 // word, split after their first sentence; the others follow his rule: what it is, then what to do, no word the player hasn't met.
-import { RESOURCE, VAULT_LOOT, RIFT_S, WEATHER_S, CHORD_WINDOW_S, RIPPLE_PRISMS, SPIRE_WORD, LOCK_SOFT_S } from './config.js';
+import { RESOURCE, VAULT_LOOT, RIFT_S, WEATHER_S, CHORD_WINDOW_S, RIPPLE_PRISMS, SPIRE_WORD, LOCK_SOFT_S, BURROW_BITE, BURROW_DODGE, SWARM_N, MOTE_TAKE, HUNTER_LOOT_SHARDS } from './config.js';
 import { BOLIDE_PAY, SEAM_PAY, TEMPER_PAY } from './config-2.js';
 import { WORDS, auroraLine } from './words.js';
 
@@ -34,8 +34,32 @@ export const FINDS = {
 function riftAct(s) { return `Mine all of it before it turns back. You have ${secs(s)}. An arrow points to it when it is off the screen.`; }
 function stormAct(s) { return `For ${secs(s)} more Glitches come. Stay near the Nexus if you are hurt.`; }
 
-/** { is, act } for a kind: the weather's by mode; `left`: the seconds a Rift or the weather still has (0 or none: its whole length). */
+
+// S-125: the creatures, by the same rule: what it does to you in this world's mode, then how to deal with it. No card shows these, only the Log.
+const HURTS = 'hurts when it touches you', DROPS = `it drops ${G('shard')} and sometimes ${G('prism')}`, PAYS = `it drops ${HUNTER_LOOT_SHARDS} ${G('shard')}`;
+const THIEF = 'most of what it took falls back out', piece = n => `${n} piece${n === 1 ? '' : 's'}`;
+const WAY = `When a spot near you glows, it comes up there: move at least ${Math.ceil(BURROW_DODGE)} cells away. You can shoot it only while it is out.`;
+const SWARM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][SWARM_N] || String(SWARM_N);
+export const CREATURES = {
+  glitch: { drift: { is: 'It lives only in Surge.', act: `In Drift there are none. In Surge it hunts you and ${HURTS}.` },
+    surge: { is: `It hunts you and ${HURTS}.`, act: `Shoot it before it reaches you: ${DROPS}. It can't pass through rock, and the Nexus pushes it away.` } },
+  spitter: { drift: { is: 'It lives only in Surge.', act: 'In Drift there are none. In Surge it keeps its distance and shoots at you.' },
+    surge: { is: 'It keeps its distance and shoots at you.', act: `It glows orange just before each shot. Go behind rock, or shoot its shot down. Shoot the Spitter itself and ${DROPS}.` } },
+  burrower: { drift: { is: `It digs up to you and eats up to ${piece(BURROW_BITE)} of your cargo.`, act: WAY },
+    surge: { is: 'It digs up to you through the rock and hits you hard.', act: WAY } },
+  motes: { drift: { is: `${SWARM} small thieves. Each touch takes ${piece(MOTE_TAKE)} of your cargo for good.`, act: `Shoot them: each one drops ${G('shard')}. They also carry off loose ore. Shoot the one that has it and it lets go.` },
+    surge: { is: `${SWARM} small thieves. Each touch hurts and takes ${piece(MOTE_TAKE)} of your cargo for good.`, act: `Shoot them before they reach you: each one drops ${G('shard')}. Rock stops them.` } },
+  tracer: { drift: { is: 'A thief. It takes some of your cargo and runs.', act: `It comes to you through your tunnels. Shoot it and ${THIEF}.` },
+    surge: { is: `It follows your tunnels to you and ${HURTS}.`, act: `It finds the way round a wall. Shoot it as it comes: ${PAYS}.` } },
+  feint: { drift: { is: 'A thief that dodges your beam. It takes some cargo and runs.', act: `In the open it jumps out of your beam. In a narrow tunnel it can't. Shoot it there and ${THIEF}.` },
+    surge: { is: `It dodges your beam and ${HURTS}.`, act: `In the open it jumps out of your beam. In a narrow tunnel it can't. Shoot it there: ${PAYS}.` } },
+  pincer: { drift: { is: 'Two thieves that come from two sides. Each takes some of your cargo and runs.', act: `Shoot one and ${THIEF}. The other one runs away.` },
+    surge: { is: 'Two hunters that come from two sides. Each hurts when it touches you.', act: `Shoot one: ${PAYS}, and the other one runs away.` } },
+};
+
+/** { is, act } for a kind or a creature (by mode): the weather's by mode; `left`: the seconds a Rift or the weather still has (0 or none: its whole length). */
 export function findText(id, mode = 'drift', left = 0) {
+  if (CREATURES[id]) return CREATURES[id][mode === 'surge' ? 'surge' : 'drift'];
   const f = FINDS[id];
   if (id === 'rift') return { is: f.is, act: riftAct(left || RIFT_S) };
   if (id !== 'weather') return f;
@@ -43,5 +67,5 @@ export function findText(id, mode = 'drift', left = 0) {
 }
 
 /** The picture sheet: TILES left to right, top to bottom, SHEET_COLS a row, TILE_PX square each. The weather has none: its glyph stands. */
-export const SHEET = 'icons/finds.webp', TILE_PX = 192, SHEET_COLS = 6, TILES = Object.keys(FINDS).filter(id => id !== 'weather');
+export const SHEET = 'icons/finds.webp', TILE_PX = 192, SHEET_COLS = 5, TILES = [...Object.keys(FINDS).filter(id => id !== 'weather'), ...Object.keys(CREATURES)];
 export const SHEET_ROWS = Math.ceil(TILES.length / SHEET_COLS);

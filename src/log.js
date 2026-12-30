@@ -8,9 +8,11 @@
 //   had(g)        for `on` / unsaved kinds: what an existing save still shows, for the one fill below
 // A world is counted from what it holds when first looked at, so a reload never counts twice. An existing save with no Log
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
+// S-125: the seven creatures (FOES) stand under their own heading: met only, no card, no count (nothing asks Drift to hunt). `foes` in the same key:
+// 1 = met, 2 = its words were read; not in met / done / told, so "of 19" is the finds'. An old Log has met none.
 // `told` (S-123): the kinds whose first-find card was shown (hail.js) or that were met when the Log was opened (S-124); a Log stored before it counts all it had met as told, as the fill does.
-import { CELL, T, LIGHT_RADIUS, BEACON_RGB, CHORD_EDGE, SEEP_HUE, GEL_BEAD_RGB, SPIRE_MARK_COLOR, LOCK_RGB, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
-import { BOLIDE_HUE, TEMPER_EDGE, KNOT_EDGE, SEAM_EDGE, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE } from './config-2.js';
+import { CELL, T, LIGHT_RADIUS, BEACON_RGB, CHORD_EDGE, SEEP_HUE, GEL_BEAD_RGB, SPIRE_MARK_COLOR, LOCK_RGB, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB, GLITCH_COLORS, SPITTER_COLORS, BURROW_RGB, MOTE_RGB, TRACER_RGB, PINCER_RGB } from './config.js';
+import { BOLIDE_HUE, TEMPER_EDGE, KNOT_EDGE, SEAM_EDGE, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE, FEINT_INK } from './config-2.js';
 
 export const LOG_KEY = 'lumencore.log.v1';
 const rgb = c => `rgb(${c})`;
@@ -63,12 +65,29 @@ export const LOG = [
   { id: 'triad', glyph: '△', hue: TRIAD_HUE, name: 'The Triad', ring: 'Kiln', ...risen('triad') },
   { id: 'anti', glyph: '◇', hue: rgb(ANTI_RGB), name: 'The Antipode', ring: 'Shoal', ...risen('anti') },
 ];
+
+const alive = (list, is, near) => !!list && list.some(e => e.fade === undefined && e.hp > 0 && is(e) && near(Math.floor(e.x / CELL), Math.floor(e.y / CELL)));
+const hunter = (...kinds) => (g, near) => alive(g.hunters, e => kinds.includes(e.hunter), near);
+/** S-125: `met(g, near)`: one alive in the core's light, as drawn (a Burrower under rock is not seen). `ring`: where it lives. */
+export const FOES = [
+  { id: 'glitch', glyph: '✹', hue: GLITCH_COLORS[0], name: 'Glitch', ring: 'Every ring, in Surge', met: (g, near) => alive(g.enemies, e => !e.spitter, near) },
+  { id: 'spitter', glyph: '◊', hue: SPITTER_COLORS[0], name: 'Spitter', ring: 'Deep and out, in Surge', met: (g, near) => alive(g.enemies, e => e.spitter, near) },
+  { id: 'tracer', glyph: '➤', hue: rgb(TRACER_RGB), name: 'Tracer', ring: 'Veil and out', met: hunter('tracer') },
+  { id: 'feint', glyph: '⇄', hue: FEINT_INK, name: 'Feint', ring: 'Deep and out', met: hunter('feint') },
+  { id: 'pincer', glyph: '⊶', hue: rgb(PINCER_RGB), name: 'Pincer', ring: 'Deep and out', met: hunter('lead', 'flank') },
+  { id: 'motes', glyph: '∷', hue: rgb(MOTE_RGB), name: 'Motes', ring: 'Shoal', met: (g, near) => alive(g.swarm && g.swarm.motes, () => true, near) },
+  { id: 'burrower', glyph: '»', hue: rgb(BURROW_RGB), name: 'Burrower', ring: 'Kiln',
+    met: (g, near) => { const b = g.burrow && g.burrow.b; return !!b && alive([b], () => b.state === 'up' || g.world.get(b.cx, b.cy) === T.EMPTY, near); } },
+];
+const ROWS = new Map([...LOG, ...FOES].map(r => [r.id, r]));
+/** The row of a kind or a creature. */
+export const rowOf = id => ROWS.get(id);
 const ANOMALY_IDS = Object.keys(ANOMALY_KINDS); // the bits of `stats.kinds` (feats.js)
 const IDS = new Set(LOG.map(r => r.id));
 
 /** A stored log, trusted for nothing: known ids only, met = 1, done = a whole count ≥ 1 (which is also met). */
 export function cleanLog(v) {
-  const out = { met: {}, done: {}, told: {} };
+  const out = { met: {}, done: {}, told: {}, foes: {} };
   if (!v || typeof v !== 'object') return out;
   const has = (o, id) => !!o && typeof o === 'object' && Object.hasOwn(o, id) && o[id] === 1;
   for (const id of IDS) {
@@ -77,6 +96,7 @@ export function cleanLog(v) {
     if (out.done[id] || has(v.met, id)) out.met[id] = 1;
     if (out.met[id] && (!v.told || has(v.told, id))) out.told[id] = 1;
   }
+  for (const { id } of FOES) if (v.foes && typeof v.foes === 'object' && Object.hasOwn(v.foes, id) && (v.foes[id] === 1 || v.foes[id] === 2)) out.foes[id] = v.foes[id];
   return out;
 }
 
@@ -107,6 +127,8 @@ export function scanLog(log, g, { fill = false, events = [] } = {}) {
     if (r.on && events.includes(r.on)) add(r.id, 1);
     if (!log.met[r.id] && r.met(g, near)) { log.met[r.id] = 1; met.push(r.id); changed = true; }
   }
+  const lit = fill ? nearCore(g) : near; // a creature is met now, never by the fill
+  for (const r of FOES) if (!log.foes[r.id] && r.met(g, lit)) { log.foes[r.id] = 1; changed = true; }
   if (fill && log.told) Object.assign(log.told, log.met); // what an existing save has seen needs no card
   base.set(g, was);
   return { met, done, changed };
@@ -127,17 +149,18 @@ export class LogBook {
   /** Kept with what another tab wrote since (B-211): a kind met, told or done there stays so; the higher count stands. */
   write() {
     if (this.blocked()) return;
-    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); } } catch { /* junk: replaced */ }
+    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); for (const id in o.foes) L.foes[id] = Math.max(L.foes[id] || 0, o.foes[id]); } } catch { /* junk: replaced */ }
     try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; }
   }
 
-  /** Is there a kind met whose words were never shown? (the dot on ▤) */
-  get untold() { for (const id in this.log.met) if (!this.log.told[id]) return true; return false; }
+  /** Is there a kind or a creature met whose words were never shown? (the dot on ▤) */
+  get untold() { for (const id in this.log.met) if (!this.log.told[id]) return true; for (const id in this.log.foes) if (this.log.foes[id] === 1) return true; return false; }
 
-  /** The Log was read: every met kind counts as told. Returns the ids that were new. */
+  /** The Log was read: every met kind and creature counts as told. Returns the ids that were new, in the rows' order. */
   tellAll() {
     const L = this.log, ids = LOG.map(r => r.id).filter(id => L.met[id] && !L.told[id]);
     for (const id of ids) L.told[id] = 1;
+    for (const { id } of FOES) if (L.foes[id] === 1) { L.foes[id] = 2; ids.push(id); }
     if (ids.length) this.write();
     return ids;
   }
