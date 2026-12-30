@@ -8,10 +8,10 @@ Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, sh
 3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20. ✅ specced (437, D-531, D-532; `07-…-69`, `-70`): ✅ (438, D-533) **S-123** the card · ✅ (440, D-535) **S-124** ▤ and fuller entries · ✅ (441, D-536) **S-125** the creatures.
 4. ✅ (434) **Plain words:** F-10, F-11, F-13, F-17, F-25 (its recall is open).
 5. **Small faults:** F-6, F-7, F-16, F-23.
-6. **Design session:** Drift's modifiers and Defend the Nexus (F-3, F-19, F-24, Q-085), Arc (F-21, Q-086), dim ore and the Scanner (F-22), goals (F-26).
-7. **Builds from that design,** then F-27 and F-28.
+6. ✅ (442, D-537) **Design session:** specs in `07-…-71`, `-72`.
+7. **Builds from that design,** one PR each, an open question skips its build: **S-126** Arc (445; Power row: Q-086) · **S-127** dim ore and the Scanner (446) · **S-128** Thieves, a switch (448) · **S-129** Defend the Nexus (450, Q-089) · **S-130** goals (Q-090) · more modifiers (Q-085). Then F-27 and F-28.
 
-S-122 (the map's opening view) and S-120b (the Burrower) wait. S-120b may change shape: the thieves become a modifier.
+S-122 (the map's opening view) and S-120b (the Burrower) wait. S-120b's bite of 1 moves into S-128 (the thieves become a switch); the rest of it stays.
 
 ## Plain-word samples (all approved by the owner, built in 434: D-528, `src/words.js`)
 Rule: say what it does for you first, use no game word the player hasn't met, one idea a sentence.
