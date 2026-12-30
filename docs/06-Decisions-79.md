@@ -25,3 +25,12 @@
 - **Corrected against the code:** "It digs under you" (the spec's draft) is now "digs up to you": it surfaces up to 2 cells off, and moving 2 cells dodges it. A Pincer's partner runs when one is shot.
 - **The Feint's name is lighter than its body:** its violet is 3.5 : 1 on the sheet, too dark for text.
 - Rejected: a card or a pulse (S-125's own reason: a foe near is what holds a card back); naming the unmet ones; a line "Met 3 of 7" (one more number to fill up).
+
+## D-537 — Design 442: what the measuring settled for Arc, dim ore, Thieves and Defend (S-126 … S-130)
+Ours to settle, and settled; the owner's own questions stay open as Q-085, Q-086, Q-089, Q-090.
+- **Arc:** the rock penalty goes, as the owner chose, but it is worth nearly nothing in play (86.0 against 85.8 on a mid build); a jumped cell must show its crack, and Arc's upgrades carry the gain. Jumps stay a share of the beam.
+- **Dim ore** goes by the rock between it and open floor (0, 1, 2 or more cells), not by distance from the core; the five ores only; the map dims with it. The Scanner's marks last 15 s, not 6.
+- **Thieves is off in every Drift world, old ones too,** until switched on: that is what D-526 asked for. The thieves cost 30 % of a trip past the Deep and paid nothing; switched on, beating one pays.
+- **Surge is paid the same past the Deep.** Calm Drift would else earn a third more than Surge there (pillar 2). So the measure is new: calm = 1.00, Thieves and Surge both about that.
+- **Defend's raiders come by the player's own tunnels** and have one face in both modes (D-152); Wards are what makes a higher rank possible, so a Ward has a use in Drift (F-24).
+- Rejected: calm Drift earning less (a price on calm); the thieves simply off with nothing in their place (Surge falls behind); raiders that dig their own lanes as in a Wake (it would carve up the Hearth each time); raiders that hurt Wards or the bank.

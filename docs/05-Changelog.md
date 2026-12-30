@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.383 — 2026-12-30
+**Planned: a calm Drift, and a Nexus to defend.** Nothing in the game changes yet. The next steps are measured and written down.
+- Arc Beam will lose its slowness on rock, show the cracks where it jumps, and get upgrades of its own.
+- Ore deep inside the rock will be drawn dim. The Scanner will light it all up, and for longer.
+- Drift will be calm: no thieves, unless you switch them on at the Nexus. Then beating one pays.
+- Drawn up for later: defend the Nexus against raiders, and short goals you can reach in one evening.
+
 ## v1.40.382 — 2026-12-30
 **The creatures are in your Log.** Under your finds there is a new part, Creatures: seven of them, from the Glitch to the Burrower.
 - See one alive in your light and its entry opens: its picture, what it does to you, and how to deal with it.
@@ -71,15 +78,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 **Late turns work.** From the play-tester's report: his biggest snag was the ship stopping dead when he turned into a side tunnel a moment too late.
 - Press the turn a little early or a little late: your ship slides over and flies in, at its own speed. Before, it crept round the corner, or stopped.
 - Fly straight at a single rock and you slip round it. While you dig, your ship stays where you put it, as before.
-
-## v1.40.371 — 2026-12-28
-**A Triad that keeps moving.** A health check of the game and of the bots that test it.
-- The Triad's Heart no longer freezes at the edge of its ground. In about one Drift fight in ten it could stop there with all its tethers up, out of reach of any rock; now it slips away along the edge.
-- The "Cyan crystal veins" hint goes as soon as you have dug enough.
-
-## v1.40.370 — 2026-12-28
-**A play-tester's report, first part.** Small things that confused or got in the way. The late turn into a narrow tunnel is measured and drawn up next.
-- On touch, a thumb held at a slant no longer pins your ship under the corner of a side tunnel.
-- The Anomaly hint says what to do: open its rock, fly through.
-- The Core Matrix button at the Nexus stands alone; the line under it only speaks up for your first upgrade.
-- The Guide says where each locked thing comes from, the Log explains the ring names, and every scroll bar is dark like its panel.
