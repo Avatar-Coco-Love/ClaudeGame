@@ -54,6 +54,7 @@
       <div class="mode-row">
         <span>Mode</span>
         <div class="mode-toggle"><button data-mode="drift">Drift · calm</button><button data-mode="surge">Surge · hostile</button></div>
+        <p id="mode-line"></p>
       </div>
       <div id="stats"></div>
       <button id="ending-open" class="secondary hidden">Ending summary</button>
@@ -95,14 +96,17 @@
       <p id="world-note" class="hidden"></p>
       <button id="grow-world" class="big secondary hidden">Grow this world<small>The edge opens · progress kept</small></button> <!-- S-93a -->
       <button id="new-cycle" class="big secondary hidden">New Cycle<small>A fresh world · records carry over</small></button>
+      <div class="new-box"> <!-- B-198: the cards and New World are one group; Continue names its own world's mode -->
+      <p class="new-head">New World: choose a mode</p>
       <div class="modes">
-        <div class="mode-card" data-mode="drift"><h3>Drift</h3><p>Calm. Nothing can hurt you. Mine, explore, and build at your own pace.</p></div>
+        <div class="mode-card" data-mode="drift"><h3>Drift</h3><p>Calm. Nothing can hurt you, but creatures far out may take some of your cargo. Mine, explore, and build at your own pace.</p></div>
         <div class="mode-card" data-mode="surge"><h3>Surge</h3><p>Glitches hunt in the dark. Same rewards, more heartbeat.</p></div>
       </div>
-      <button id="new-world" class="big">New World</button>
+      <button id="new-world" class="big">New World<small></small></button>
+      </div>
       <div class="title-row"><button id="settings-btn" class="big secondary">Settings</button><button id="guide-btn" class="big secondary">Guide</button><button id="tutorial-btn" class="big secondary">Tutorial</button></div> <!-- S-81: the Guide beside Settings -->
       <p class="controls">Desktop: <span data-key="move">WASD</span> move · mouse aim · click/<span data-key="mine">Space</span> mine · <span data-key="matrix">E</span> Core Matrix · <span data-key="map">M</span> map · Esc menu<br>Touch: left thumb move · right thumb aim + mine</p>
-      <p class="foot">Designed &amp; built by Claude. You can switch modes any time at the Nexus. <span id="version"></span></p>
+      <p class="foot">Designed &amp; built by Claude. You can switch a world's mode any time at its Nexus. <span id="version"></span></p>
     </div>
   </div>
 

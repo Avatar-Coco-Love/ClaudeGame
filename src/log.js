@@ -1,7 +1,7 @@
 // S-115a the Log (M43, D-475 / D-478): what this player has met and done, one row per kind, in the order the world offers
 // them. States: "?" (not met: only the ring is said), met, done ×n. Kept in its own key beside the settings (LOG_KEY), so a
 // New World and a New Cycle keep it; the save's shape is untouched. Rules text for the site kinds and bosses lives here
-// alone (it left the Guide), ≤ 90 characters each: two lines at 390 px (D-480). The sheet: logui.js. The tutorial and the title's demo world write nothing.
+// alone (it left the Guide): ≤ 90 characters each, two lines at 390 px (D-480); the owner's approved words (words.js, D-528) may take more. The sheet: logui.js. The tutorial and the title's demo world write nothing.
 //   met(g, near)  the kind is in front of you: `near(x, y)` = that cell is explored and within the core's light
 //   count(g)      how many this world shows spent well (chords resolved, knots freed …); a rise adds to `done`
 //   on            instead of count: the event that adds one (a kind whose world state forgets, or is never kept)
@@ -9,9 +9,10 @@
 //   had(g)        for `on` / unsaved kinds: what an existing save still shows, for the one fill below
 // A world is counted from what it holds when first looked at, so a reload never counts twice. An existing save with no Log
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
-import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, WEATHER_S, AURORA_BONUS, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, SEEP_BONUS, GEL_BEAD_RGB,
-  RIPPLE_PRISMS, SPIRE_MARK_COLOR, SPIRE_PRISMS, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, KNOT_PAY, SEAM_EDGE, SEAM_PAY, WORK_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE, WANDER_NEAR, WANDER_KEEP_S } from './config-2.js';
+import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, GEL_BEAD_RGB,
+  RIPPLE_PRISMS, SPIRE_MARK_COLOR, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
+import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE } from './config-2.js';
+import { WORDS, auroraLine } from './words.js';
 
 export const LOG_KEY = 'lumencore.log.v1';
 const rgb = c => `rgb(${c})`, G = k => RESOURCE[k].glyph;
@@ -39,10 +40,10 @@ export const LOG = [
   { id: 'rift', glyph: '❖', hue: rgb(RIFT_RGB), name: 'Rift', ring: 'Any ring, near you',
     line: `Rock near you turns to ore for ${RIFT_S} s. Mine the whole pocket before it closes.`, met: g => !!g.rift.open, count: g => g.stats.rifts || 0 },
   { id: 'weather', glyph: '≋', hue: '#7dffb8', name: 'Weather', ring: 'Everywhere', on: 'weather-end',
-    line: `Aurora (Drift): ore in your light can yield +${AURORA_BONUS}. Storm (Surge): more Glitches. ${WEATHER_S} s each.`, met: g => !!g.weather.kind },
+    line: `Drift: ${auroraLine()} Surge: a storm brings more Glitches.`, met: g => !!g.weather.kind },
   { id: 'wander', glyph: '✵', hue: WANDER_HUE, name: 'Wanderer', ring: 'Any ring, near you', on: 'wander',
     hail: 'Wanderer: stay close to it, never beam it',
-    line: `Stay within ${WANDER_NEAR} cells for ${WANDER_KEEP_S} s: it leaves a gift. A beam scares it. Its tunnel stays.`,
+    line: WORDS.wander,
     met: (g, near) => { const v = g.wander.visit; return !!v && v.gone === null && near(Math.floor(v.x / CELL), Math.floor(v.y / CELL)); } },
   { id: 'chord', glyph: '∴', hue: CHORD_EDGE, name: 'Chord', ring: VD,
     hail: `Chord: break all its cells within ${CHORD_WINDOW_S} s`,
@@ -50,7 +51,7 @@ export const LOG = [
     met: (g, near) => live(g.chords).some(at(near)), count: g => spent(g.chords, 1) },
   { id: 'seep', glyph: '∘', hue: SEEP_HUE, name: 'Seep', ring: VD,
     hail: 'Seep: open it, light floods your tunnels',
-    line: `Open it and light floods the tunnels you carve. Ore beside the flood yields +${SEEP_BONUS}.`,
+    line: WORDS.seep,
     met: (g, near) => live(g.seeps).some(at(near)), count: g => live(g.seeps).filter(s => s.woke).length },
   { id: 'bolide', glyph: '⬡', hue: BOLIDE_HUE, name: 'Bolide', ring: VD,
     hail: 'Bolide: carve a wide way, touch it, tow it',
@@ -58,7 +59,7 @@ export const LOG = [
     met: (g, near) => live(g.bolides).some(at(near)), count: g => spent(g.bolides, 1) },
   { id: 'knot', glyph: '✸', hue: KNOT_EDGE, name: 'Knot', ring: VD,
     hail: "Knot: don't cut it, carve round it",
-    line: `Never cut it: carve round it; marked cells still tie it. Freed, it pays ${range(KNOT_PAY)}.`,
+    line: WORDS.knot,
     met: (g, near) => live(g.knots).some(at(near)), count: g => spent(g.knots, 1) },
   { id: 'seam', glyph: '⌐', hue: SEAM_EDGE, name: 'Seam', ring: VD,
     hail: 'Seam: cut it from a bright end, cell by cell',
@@ -66,7 +67,7 @@ export const LOG = [
     met: (g, near) => live(g.seams).some(cellsNear(g, near)), count: g => spent(g.seams, 1) },
   { id: 'work', glyph: '⋈', hue: rgb(BEACON_RGB), name: 'Old work', ring: VD,
     hail: 'Old work: set a Beacon in the gap',
-    line: `A broken light road: set a Beacon in its gap to wake it. Pays ${range(WORK_PAY)}.`,
+    line: WORDS.work,
     met: (g, near) => live(g.works).some(cellsNear(g, near)), count: g => live(g.works).filter(s => s.awake).length },
   { id: 'gel', glyph: '◍', hue: rgb(GEL_BEAD_RGB), name: 'Gel and Ripple', ring: 'Deep',
     hail: `Gel slows you; touch its beads for ${G('prism')}`,
@@ -74,7 +75,7 @@ export const LOG = [
     met: (g, near) => live(g.gel).some(cellsNear(g, near)), count: g => g.gel.ripples.reduce((n, r) => n + (r ? r.kills + r.tags : 0), 0),
     had: g => g.gel.ripples.filter(r => r && r.state === 'gone').length },
   { id: 'spire', glyph: '⬢', hue: SPIRE_MARK_COLOR, name: 'Spire', ring: 'Deep',
-    line: `Feed it ${SPIRE_PRISMS} ${G('prism')} from inside, then beam its 8 facets lit (in Surge, guard its Wake).`,
+    line: WORDS.spire,
     met: g => g.spires.some(s => s.seen), count: g => g.spires.filter(s => s.lit).length },
   { id: 'temper', glyph: '⊠', hue: TEMPER_EDGE, name: 'Temper', ring: 'Kiln',
     hail: 'Temper: it cuts once your beam runs hot',

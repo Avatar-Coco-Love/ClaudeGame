@@ -3,7 +3,8 @@
 // is dim and says where it comes from ("Unlocks later: Research", D-520). Touch hides keys (D-050). Text lives here, not in index.html. The site kinds and
 // bosses are the Log's (S-115a, log.js): one text, one place; its card heads the Guide.
 import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, REFRACT_RATE, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST,
-  BEACON_COST, RELAY_COST, RELAY_MIN_D } from './config.js';
+  BEACON_COST, RELAY_COST, RELAY_MIN_D, SPIRE_WAKE_S } from './config.js';
+import { ROAD_LINK } from './config-2.js'; import { WORDS } from './words.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
@@ -20,8 +21,8 @@ export const GUIDE_CARDS = [
 // S-95 (D-317): Beacon / Relay cards say where B's choice is made; `line(k)` gets the bound key (touch: ✦).
 const PICK = k => `pick which one ${k} places in the Craft tab.`;
 export const CRAFT_CARDS = [
-  { id: 'beacon', glyph: '✦', name: 'Beacon', line: k => `A lamp you set down; in a clear line they join into a fast road; ${PICK(k)}`, key: 'place', unlock: 'beacon' },
-  { id: 'relay', glyph: '⊕', name: 'Relay', line: k => `Banks cargo where it stands, ≥ ${RELAY_MIN_D} cells from the Nexus; ${PICK(k)}`, key: 'place', unlock: 'relay' },
+  { id: 'beacon', glyph: '✦', name: 'Beacon', line: k => `A lamp that stays where you put it. Up to ${ROAD_LINK} cells apart with no rock between, they connect; a line back to the Nexus is a fast road; ${PICK(k)}`, key: 'place', unlock: 'beacon' },
+  { id: 'relay', glyph: '⊕', name: 'Relay', line: k => `Fly onto it to bank your cargo. It can't be lost; pick it up to move it. Stands ≥ ${RELAY_MIN_D} cells from the Nexus; ${PICK(k)}`, key: 'place', unlock: 'relay' },
   { id: 'geode', glyph: '⬢', name: 'Geode', line: 'Craft at the Nexus; set it in a rock alcove and ore grows beside it.', key: 'place', unlock: 'lumen' },
 ];
 // S-100b (D-372): what a New Cycle's pick does; dim ("Unlocks later") until a world has reached cycle 1.
@@ -33,7 +34,7 @@ export const HALL_CARD = { id: 'hall', glyph: '✓', name: 'Hallmark', unlock: '
 // S-108b (D-446): the World code's row, third under Leanings, dim until cycle 1 as the others.
 export const CODE_CARD = { id: 'wcode', glyph: '#', name: 'World code', unlock: 'cycle', key: null,
   line: 'A world code on the Ending or the Ledger starts that world again, for you or a friend: New Cycle, "Have a world code?". The Cycles sheet keeps each world\'s best run. Share it as a link: the game opens it.' };
-const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: `Rarer, past ${PRISM_D} cells: Core levels 3+ (or refract ◆ at ${REFRACT_RATE} : 1), Nexus, crafting.`, lumen: 'Buys Research.',
+const ORE_LINE = { shard: 'Common crystal: most upgrades.', prism: `Rarer, past ${PRISM_D} cells: Core levels 3+ (or refract ◆ at ${REFRACT_RATE} : 1), Nexus, crafting. In Surge, Glitches drop some.`, lumen: 'Buys Research.',
   tide: 'Shoal ore: the outer upgrades.', calx: 'Kiln ore: the outer upgrades.' };
 const LATER = ['lumen', 'tide', 'calx']; // shown once ever held or banked (the HUD's own rule, S-10 / S-49)
 const PLACED = ['beacons', 'relays', 'sinks', 'wards', 'decoys'];
@@ -65,7 +66,7 @@ export function renderGuide(body, state, keyFor, touch) {
   const modes = el('div', 'guide-modes');
   for (const m of ['drift', 'surge']) { const p = el('p', 'g-mode'); p.append(el('b', null, MODES[m].name), ' ' + MODES[m].blurb); modes.append(p); }
   const tu = el('p', 'g-tut'); tu.append(el('b', null, 'Tutorial'), ' From the title, any time: six short lessons in a fenced arena. Nothing in it is saved.'); // S-104d2
-  const gl = el('p', 'g-tut g-spires'); gl.append(el('b', null, 'Spires'), ` The world's goal. ${SPIRE_WORD} dormant Spires stand ${SPIRE_D[0]}–${SPIRE_D[1]} cells out. Inside one, ▲ feeds it (${SPIRE_PRISMS} each); then beam its 8 facets lit (in Surge, guard its Wake). Light all ${SPIRE_WORD.toLowerCase()} to end the world. The map${touch ? '' : ` (${keyFor('map')})`} rings the band until you've found all ${SPIRE_WORD.toLowerCase()}.`); // S-111a; S-112b
+  const gl = el('p', 'g-tut g-spires'); gl.append(el('b', null, 'Spires'), ` The world's goal. ${SPIRE_WORD} dormant Spires stand ${SPIRE_D[0]}–${SPIRE_D[1]} cells out. Inside one, ▲ feeds it (${SPIRE_PRISMS} each); then: ${WORDS.panels} In Surge, guard it for ${SPIRE_WAKE_S} s instead. Light all ${SPIRE_WORD.toLowerCase()} to end the world. The map${touch ? '' : ` (${keyFor('map')})`} rings the band until you've found all ${SPIRE_WORD.toLowerCase()}.`); // S-111a; S-112b
   modes.append(tu, gl);
   const ores = el('div', 'guide-ores');
   for (const k of Object.keys(RESOURCE)) {

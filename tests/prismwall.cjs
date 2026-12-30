@@ -1,5 +1,5 @@
 // S-110c (D-454, B-173): the ▲ wall says where Prisms grow. With every Core row at level 2, 40 ◆ and 0 ▲ (▲ the only thing in the
-// way), the Core tab ends with prismHint and the hint slot shows it outside the Nexus (Surge adds the Glitch drop); 3 ▲ or 10 ◆
+// way), the Core tab ends with WORDS.prisms and the hint slot shows it outside the Nexus (both modes); 3 ▲ or 10 ◆
 // (◆ the limit) shows neither; PRISM_D left a pinned world's cells as they were. Fails on v1.32.319 (no prismwall.js).
 // smoke.cjs calls both. Usage: node tests/prismwall.cjs   (PRISMWALL_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
@@ -9,7 +9,7 @@ const WORLD_HASH = 3264194084; // FNV-1a of the pinned seed's 256 cells, taken o
 
 async function nodeChecks(check) {
   const { Game } = await import('../src/game.js');
-  const { UPGRADES, PRISM_D, prismHint } = await import('../src/config.js');
+  const { UPGRADES, PRISM_D } = await import('../src/config.js'), { WORDS } = await import('../src/words.js');
   const { prismWall, prismWallHint } = await import('../src/prismwall.js');
   const make = (mode, shard, prism, carried = 0) => {
     const g = new Game({ seed: 4242, mode, audio: quiet, size: 160 });
@@ -23,9 +23,7 @@ async function nodeChecks(check) {
   check('S-110c prismwall: rows at 2, 40 ◆, 0 ▲ is the wall (tab + hint); 3 ▲, 10 ◆ or all maxed is not; a carried ▲ ends the hint only; hidden Drift Integrity ignored',
     J(out.wall) === '[true,true]' && J(out.prisms) === '[false,false]' && J(out.poor) === '[false,false]' && J(out.carried) === '[true,false]'
     && J(out.surge) === '[true,true]' && J(out.maxed) === '[false,false]' && J(out.driftHull) === '[true,true]', J(out));
-  check('S-110c / S-113a prismHint: Drift says where (PRISM_D+ cells, the Veil) and refract; Surge the Glitch drop and refract',
-    PRISM_D === 32 && prismHint('drift') === 'Prisms ▲ grow 32+ cells out, in the Veil · or refract ◆ at the Nexus'
-    && prismHint('surge') === 'Prisms ▲ grow 32+ cells out · Glitches drop them · or refract ◆', J([prismHint('drift'), prismHint('surge')]));
+  check('S-110c / D-528 the wall\'s line: ▲ is what is missing, farther out or for ◆ at the Nexus (both modes)', PRISM_D === 32 && WORDS.prisms === 'You need Prisms ▲. Find them farther out, or trade Shards ◆ for them at the Nexus.', WORDS.prisms);
   const g = new Game({ seed: (0.42 * 2 ** 31) | 0, mode: 'drift', audio: quiet, size: 256 }); (await import('../src/work.js')).clearWorks(g); // S-118a1: halls back to generated ground
   let h = 2166136261; for (const c of g.world.cells) h = Math.imul(h ^ c, 16777619) >>> 0;
   check('S-110c PRISM_D: the pinned world\'s cells unchanged', h === WORLD_HASH, String(h));
@@ -53,8 +51,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   if (shot) { await pg.click('#matrix-btn'); await pg.waitForTimeout(200); await pg.evaluate(() => document.querySelector('#upgrade-list .prism-wall').scrollIntoView()); await pg.waitForTimeout(100); await pg.screenshot({ path: shot }); await pg.click('#matrix-close'); }
   await set('drift', 40, 3, 300); await pg.waitForTimeout(250); out.prismHint = await hint(); out.prismTab = await tab();
   await set('drift', 10, 0, 300); await pg.waitForTimeout(250); out.poorHint = await hint(); out.poorTab = await tab();
-  const D = 'Prisms ▲ grow 32+ cells out, in the Veil · or refract ◆ at the Nexus', S = 'Prisms ▲ grow 32+ cells out · Glitches drop them · or refract ◆'; // S-113a: + refract (2 lines at 320 Large)
-  check('S-110c prismwall (browser): the wall puts the line in the hint slot and at the end of the Core tab (Surge wording in Surge); 3 ▲ or 10 ◆ shows neither',
+  const D = 'You need Prisms ▲. Find them farther out, or trade Shards ◆ for them at the Nexus.', S = D; // D-528
+  check('S-110c prismwall (browser): the wall puts the line in the hint slot and at the end of the Core tab (both modes); 3 ▲ or 10 ◆ shows neither',
     out.hint === D && out.tab === D && out.surgeHint === S && out.surgeTab === S && !out.prismHint.includes('Prisms') && !out.prismTab && !out.poorHint.includes('Prisms') && !out.poorTab, J(out));
   await pg.close();
 }

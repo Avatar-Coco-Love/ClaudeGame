@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.374';
+export const VERSION = '1.40.375';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -292,7 +292,7 @@ export const ECHO_GUARD_DMG = 0.8, ECHO_SHOT_S = 0.12; // shot: drawn this long
 export const RESEARCH_HINT = `Gold Lumen ● hides past ${LUMEN_D} cells, in the Deep`;
 // S-110c (D-454): Prisms ▲ grow only past PRISM_D cells (world.js); the Core tab + hint line when ▲ is all that stops an upgrade.
 // S-113a (D-470, B-178): the wall line also names refract (◆ for a Matrix row's missing ▲, REFRACT_RATE each, prismwall.js).
-export const PRISM_D = 32, REFRACT_RATE = 12, prismHint = mode => mode === 'surge' ? `Prisms ▲ grow ${PRISM_D}+ cells out · Glitches drop them · or refract ◆` : `Prisms ▲ grow ${PRISM_D}+ cells out, in the Veil · or refract ◆ at the Nexus`;
+export const PRISM_D = 32, REFRACT_RATE = 12;
 
 // Beam modes (S-13, D-036), in Q / ⟂ cycle order. Rays are parallel, `offsets` px sideways; range and damage are multipliers
 // on the Core Matrix stats (per ray, per cell: a cell or Glitch under two rays takes damage once). Wide: ~1.35× cells/s, 2.2× slower each.
@@ -338,7 +338,7 @@ export const RELAY_STREAK_PX = 200; // at a Relay, deposit streaks fly this far 
 export const RELAY_RGB = '120, 232, 255'; // cyan-white #78e8ff: the Relay's body, map ring, floor glow (bluer than a Beacon)
 
 export const MODES = {
-  drift: { name: 'Drift', blurb: 'Calm. Nothing can hurt you. Mine, explore, build at your own pace.' },
+  drift: { name: 'Drift', blurb: 'Calm. Nothing can hurt you, but creatures far out may take some of your cargo. Mine, explore, and build at your own pace.' },
   surge: { name: 'Surge', blurb: 'Glitches hunt in the dark. Same rewards, more heartbeat.' },
 };
 // S-33 Weather (D-087, D-097, weather.js): one event at a time, every WEATHER_EVERY_S[0] + rand × [1] s of play (start to

@@ -52,14 +52,14 @@ async function browserChecks(browser, url, check, errors, shot) {
     !!a.log && a.log.first && /^☰The LogEvery site, event and boss: .*Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
   const { LOG } = await import('../src/log.js'), { SEAM_PAY, BOLIDE_PAY } = await import('../src/config-2.js'), rule = id => LOG.find(r => r.id === id).line, P = (k, pay = SEAM_PAY) => `${pay.veil[k]}–${pay.deep[k]}`; // S-102c: a tune moves no text
   const RULES = { chord: 'Break all its cells within 4 s, or it falls silent. Carve in first; Arc and Pulse help.',
-    seep: 'Open it and light floods the tunnels you carve. Ore beside the flood yields +2.',
+    seep: 'Glowing liquid. Break it open and it flows down your tunnels. Ore next to it gives 2 extra.',
     bolide: `Carve a way 2 wide and touch it to tow it. At the Nexus it banks ${P('shard', BOLIDE_PAY)} ◆ and ${P('prism', BOLIDE_PAY)} ▲.`,
     temper: 'Keep your beam on it: it cuts once the heat arc passes the tick. Pays 1 ⬟ and 8 ◆.',
-    knot: 'Never cut it: carve round it; marked cells still tie it. Freed, it pays 2–3 ◆ and 1–2 ▲.',
+    knot: "Don't shoot the Knot itself. Dig away all the rock touching it, and it comes free and pays you.",
     seam: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${P('shard')} ◆ and ${P('prism')} ▲.`,
     triad: 'Linked Nodes are shielded; rock between two cuts the link. Break all 3, then the Heart.',
     anti: 'It stands opposite you; it opens only when rock stops it reaching that spot.' };
-  for (const [id, t] of Object.entries(RULES)) check(`S-115a the ${id} rule the Guide held is the Log's, in its two-line form (D-480)`, rule(id) === t, rule(id));
+  for (const [id, t] of Object.entries(RULES)) check(`S-115a the ${id} rule the Guide held is the Log's, in its short form (D-480, D-528)`, rule(id) === t, rule(id));
   check('B-164 Guide: every Modes / Resources row in the one row size',
     a.rows.length === 6 && new Set(a.rows.map(r => r.split(':')[1])).size === 1, JSON.stringify(a.rows));
   check('S-104d2 Guide: a Tutorial row after Drift / Surge (from the title, any time; nothing saved)',

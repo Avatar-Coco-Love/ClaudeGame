@@ -5,15 +5,16 @@
 // old save, a real Chord met in play, New World keeps both, sizes. LOG_SHOT=dir writes screenshots.
 const { newWorld } = require('./pinworld.cjs');
 const J = JSON.stringify, KEY = 'lumencore.log.v1', SAVE = 'lumencore.save.v1';
+const OWN = new Set(['weather', 'wander', 'seep', 'knot', 'work', 'spire']); // D-528: rows in the owner's approved words, longer than D-480's two lines
 
 async function nodeChecks(check) {
   const { LOG, LogBook, scanLog, cleanLog, logCounts, logState } = await import('../src/log.js');
   const { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
   const { upgradeSave } = await import('../src/save.js');
   const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {} });
-  check('S-115a Log: 19 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters',
-    LOG.length === 19 && new Set(LOG.map(r => r.id)).size === 19 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= 90 && !/undefined|NaN/.test(r.line + r.hue)
-      && (r.count || r.on)), LOG.filter(r => r.line.length > 90).map(r => r.id + r.line.length).join());
+  check('S-115a Log: 19 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters (the owner\'s approved words, D-528: ≤ 180)',
+    LOG.length === 19 && new Set(LOG.map(r => r.id)).size === 19 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= (OWN.has(r.id) ? 180 : 90) && !/undefined|NaN/.test(r.line + r.hue)
+      && (r.count || r.on)), LOG.filter(r => r.line.length > (OWN.has(r.id) ? 180 : 90)).map(r => r.id + r.line.length).join());
 
   // Met: near + explored only. A site explored far away (the Nexus's light, a Chart) is not met.
   const put = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; };
@@ -108,18 +109,18 @@ async function browserChecks(browser, url, check, errors, shot) {
     /The CrucibleKiln✓ 1/.test(o.row.crucible) && o2.done.crucible === 1 && o3.done.crucible === 1, J({ o: o.head, o2, o3 }));
   await pg.close();
 
-  // Every rule shown, phones: no overflow; a rule takes ≤ 2 lines at 390 px, ≤ 3 at 320, ≤ 4 at 320 Large, 2 in landscape (D-480).
+  // Every rule shown, phones: no overflow; a rule takes ≤ 2 lines at 390 px, ≤ 3 at 320, ≤ 4 at 320 Large, 2 in landscape (D-480); the owner's approved words (D-528) up to `own`.
   const bad = [];
-  for (const [w, h, large, max] of [[390, 844, false, 2], [320, 568, false, 3], [320, 568, true, 4], [844, 390, false, 2]]) {
+  for (const [w, h, large, max, own] of [[390, 844, false, 2, 4], [320, 568, false, 3, 5], [320, 568, true, 4, 7], [844, 390, false, 2, 3]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), q = await ctx.newPage();
     q.on('pageerror', e => errors.push('log phone: ' + e.message)); await q.goto(url);
     await q.evaluate(async ([K, large]) => { const { LOG } = await import('/src/log.js'); localStorage.setItem(K, JSON.stringify({ met: Object.fromEntries(LOG.map(r => [r.id, 1])), done: { spire: 5, anomaly: 128, triad: 1 } }));
       localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: large })); }, [KEY, large]);
     await q.reload(); await q.waitForTimeout(200); await q.tap('#guide-btn'); await q.tap('#guide [data-open="log"]'); await q.waitForTimeout(150);
-    const r = await q.evaluate(() => { const S = document.querySelector('#log .sheet'), sm = [...S.querySelectorAll('small')], c = document.getElementById('log-close').getBoundingClientRect();
-      return { x: S.scrollWidth - S.clientWidth, lines: Math.max(...sm.map(e => { const R = document.createRange(); R.selectNodeContents(e); return new Set([...R.getClientRects()].map(b => Math.round(b.top / 4))).size; })), px: Math.min(...sm.map(e => parseFloat(getComputedStyle(e).fontSize))), close: Math.min(c.width, c.height) }; });
+    const r = await q.evaluate(own => { const S = document.querySelector('#log .sheet'), sm = [...S.querySelectorAll('small')], n = e => { const R = document.createRange(); R.selectNodeContents(e); return new Set([...R.getClientRects()].map(b => Math.round(b.top / 4))).size; }, mine = e => own.includes(e.closest('li')?.dataset.log), c = document.getElementById('log-close').getBoundingClientRect();
+      return { x: S.scrollWidth - S.clientWidth, lines: Math.max(...sm.filter(e => !mine(e)).map(n)), own: Math.max(...sm.filter(mine).map(n)), px: Math.min(...sm.map(e => parseFloat(getComputedStyle(e).fontSize))), close: Math.min(c.width, c.height) }; }, [...OWN]);
     if (shot) await q.screenshot({ path: `${shot}/log-${w}${large ? 'L' : ''}.png` });
-    if (r.x > 1 || !(r.lines >= 1 && r.lines <= max) || r.px < 12 || r.close < 44) bad.push(`${w}×${h}${large ? 'L' : ''} ${J(r)}`);
+    if (r.x > 1 || !(r.lines >= 1 && r.lines <= max && r.own >= 1 && r.own <= own) || r.px < 12 || r.close < 44) bad.push(`${w}×${h}${large ? 'L' : ''} ${J(r)}`);
     await q.tap('#log-close'); await q.tap('#guide-close'); await newWorld(q, true); await q.waitForTimeout(250); await q.keyboard.press('Escape'); await q.waitForTimeout(100);
     const row = await q.evaluate(() => [...document.querySelectorAll('#pause .title-row button')].map(b => { const R = document.createRange(); R.selectNodeContents(b); const t = R.getBoundingClientRect(), o = b.getBoundingClientRect(); return [b.id, Math.round(Math.min(t.left - o.left, o.right - t.right))]; }));
     if (row.length !== 3 || row.some(b => b[1] < 4)) bad.push(`${w}×${h}${large ? 'L' : ''} pause ${J(row)}`);

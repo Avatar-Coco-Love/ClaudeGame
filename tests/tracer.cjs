@@ -2,7 +2,7 @@
 // Node: in a stub maze (a 1-cell tunnel around a wall) a beelining Glitch gives up while a Tracer from the same spot
 // reaches the core within 1.3 × path / speed; spawn cells are reachable (16–24 steps), open and off screen on 50 seeds;
 // Veil and out only; Drift theft + the item back on a kill; Surge damage and Glitch loot; the field rebuilds on a break;
-// a mode switch keeps it; core death clears it (B-107: one from a touch does not throw); the Echo in Auto turns to
+// a mode switch (B-199) and core death clear it (B-107: one from a touch does not throw); the Echo in Auto turns to
 // Defend at a Drift Tracer; nothing saved; S-74a: the huntrun.mjs reach gate.
 // Browser: a Tracer rounding a corner, trail drawn. Usage: node tests/tracer.cjs [--browser] (TRACER_SHOT=path.png)
 const { newWorld } = require('./pinworld.cjs');
@@ -159,12 +159,11 @@ async function nodeChecks(check) {
     g.world.destroy(wall[0], wall[1]); coreField(g);
     const rebuilt = f.builds === b0 + 1 && before === -1 && fieldAt(f, wall[0], wall[1]) > 0;
     const tr = makeTracer(g, L.start[0], L.start[1]); g.hunters.push(tr);
-    g.setMode('drift'); frame(L, 3);
-    const kept = g.hunters.includes(tr);
     const saved = JSON.stringify(g.toSave());
-    g.destabilize();
-    check('S-72 tracer: the field rebuilds on a break (not otherwise); a mode switch keeps the Tracer; core death clears it; nothing saved',
-      same && rebuilt && kept && !g.hunters.length && !/hunter|tracer/i.test(saved), JSON.stringify({ same, rebuilt, kept, left: g.hunters.length }));
+    g.setMode('drift'); const sent = !g.hunters.length; // B-199 (D-528): a switch clears them too
+    g.hunters.push(tr); g.destabilize();
+    check('S-72 tracer: the field rebuilds on a break (not otherwise); a mode switch and a core death clear the Tracer; nothing saved',
+      same && rebuilt && sent && !g.hunters.length && !/hunter|tracer/i.test(saved), JSON.stringify({ same, rebuilt, sent, left: g.hunters.length }));
   }
   { // B-107 (S-74a): a Surge death from a hunter's touch cleared the list mid-loop; the next index read undefined and threw
     // (in the browser that skipped requestAnimationFrame: the game froze). Two Tracers on a 1-hp core, the later one touches first.

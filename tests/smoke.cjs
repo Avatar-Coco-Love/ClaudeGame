@@ -108,7 +108,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   // One line per test file: [file, spec id]; the label reads '<id> <file> checks ran' (the old per-line form, Build 393)
   for (const [f, id] of [
     ['chart', 'S-52'], ['ward', 'S-56'], ['geode', 'S-88a'], ['geodemap', 'S-88b'], ['chord', 'S-89a'], ['chordmap', 'S-89b'], ['seep', 'S-91a'],
-    ['bolide', 'S-92a'], ['seepmap', 'S-91b'], ['bolidemap', 'S-92b'], ['temper', 'S-94a'], ['temperview', 'S-94b1'], ['prismwall', 'S-110c'],
+    ['bolide', 'S-92a'], ['seepmap', 'S-91b'], ['bolidemap', 'S-92b'], ['temper', 'S-94a'], ['temperview', 'S-94b1'], ['prismwall', 'S-110c'], ['words', 'D-528'],
     ['refract', 'S-113a'], ['spirehint', 'S-111a'], ['spireband', 'S-112b'], ['worldlink', 'S-110a'], ['densemark', 'S-106b1'],
     ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
     ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
@@ -447,6 +447,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('bolidemap', browser => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
     job('temperview', browser => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     job('prismwall', browser => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
+    job('words', browser => require('./words.cjs').browserChecks(browser, url, check, errors).catch(e => check('D-528 words browser checks ran', false, e.message)));
     job('refract', browser => require('./refract.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113a refract browser checks ran', false, e.message)));
     job('haptics', browser => require('./haptics.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113b haptics browser checks ran', false, e.message)));
     job('menus', browser => require('./menus.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-114a menus browser checks ran', false, e.message)));
