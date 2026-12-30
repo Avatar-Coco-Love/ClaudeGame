@@ -19,7 +19,7 @@ function flush() {
 function schedule() { if (!queued) { queued = true; queueMicrotask(flush); } }
 
 export const back = {
-  /** Input that must see Esc first (Settings' "press a key" capture). */
+  /** Input that must see Esc first (Settings' "press a key" capture; a first-find card not yet to be closed). */
   setBusy(fn) { busy = fn; },
   opened(id, close) {
     if (stack.some(e => e.id === id)) return;
@@ -47,7 +47,7 @@ if (hasHistory) {
   });
   // Capture, before input.js: Esc closes the top layer, never 'play' (the game keeps Esc there).
   addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || busy()) return;
+    if (e.key !== 'Escape' || busy(e)) return;
     const top = stack[stack.length - 1];
     if (!top || top.id === 'play') return;
     e.preventDefault(); e.stopImmediatePropagation();

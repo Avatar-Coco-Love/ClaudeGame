@@ -46,7 +46,7 @@ import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
 import { setupPrivacy } from './privacy.js'; import { Slots, setupSlots, BAD_NOTE, SAVE_FAIL } from './slots.js'; import { setupAskBox } from './askbox.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
-import { toast, tickToast, clearToasts, toastUp, KEEP, NOW } from './toast.js'; import { Hail } from './hail.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
+import { toast, tickToast, clearToasts, toastUp, KEEP, NOW } from './toast.js'; import { Hail } from './hail.js'; import { setupFindCard } from './findcard.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
 const $ = id => document.getElementById(id);
 
@@ -71,7 +71,7 @@ const hudCard = createHudCard(settings); // S-83 (D-255): the top-left card
 $('version').textContent = 'v' + VERSION;
 applySettings();
 const keys = setupKeys({ settings, saveSettings, input, changed() { lastHud = ''; } }); // S-39: rebinding redraws the hint
-back.setBusy(() => !!input.capture); // a "press a key" capture takes Esc first
+back.setBusy(e => !!input.capture || findCard.deaf(e)); // a "press a key" capture takes Esc first; a first-find card isn't closed by a held one
 
 // ---------- title screen ----------
 const onTitle = () => !$('title').classList.contains('hidden');
@@ -120,7 +120,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   clearToasts(); // a world's toasts never carry into the next
   paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
   if (tutCard.open) tutCard.hide();
-  persist();
+  persist(); findCard.load();
 }
 
 const askBox = setupAskBox({ $, back }); // F-5
@@ -149,7 +149,8 @@ $('new-world').addEventListener('click', () => {
 });
 
 // ---------- HUD ----------
-const hail = renderer.hail = new Hail({ say: (m, ms) => toast(m, ms, KEEP), busy: toastUp, cue: () => audio.hail() }); // S-115b: a kind's first meeting and first "done"
+const findCard = setupFindCard({ $, back }), hail = renderer.hail = new Hail({ say: (m, ms) => toast(m, ms, KEEP), show: findCard.show, told: () => log.write(), busy: toastUp, cue: () => audio.hail() }); // S-115b, S-123: a kind's first meeting (its card) and first "done"
+const carded = id => !panelOpen && hail.due(game, log.log, id); // the event's card says it now, so no toast does
 const log = setupLog({ $, back, readSave: () => slots.read() || slots.read(slots.latest()), blocked: () => wiped, news: (met, done) => hail.hear(met, done) }); // S-115a: met and done, kept beside the settings
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
 let saveFailed = false; // said once, until a save works again
@@ -263,8 +264,8 @@ function updateHud() {
     if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } else if (ev === 'wander') { toast(wanderToast(g.wander.last), 3200, KEEP); persist(); } else if (ev === 'wander-dive') toast(WANDER_DIVE, 2600, KEEP); // S-118a1, S-118b
     if (ev === 'ask') { toast(askToast(g.askPaid), 3200, KEEP); persist(); } // S-116b
     if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
-    if (ev === 'weather-start') g.weather.kind === 'storm' ? toast(`Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s`, 3200, KEEP) : toast(auroraLine(weatherLeft(g) || WEATHER_S), AURORA_TOAST_MS, KEEP); // S-33, D-528
-    if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
+    if (ev === 'weather-start' && !carded('weather')) g.weather.kind === 'storm' ? toast(`Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s`, 3200, KEEP) : toast(auroraLine(weatherLeft(g) || WEATHER_S), AURORA_TOAST_MS, KEEP); // S-33, D-528
+    if (ev === 'rift-open' && !carded('rift')) toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
     if (ev === 'weave-refused') toast(WEAVE_REFUSAL[g.weave.refused], 1600, NOW); // S-79a: once per hold
     if (ev === 'rift-call') toast(CALL_REFUSAL[g.callResult] ? CALL_REFUSAL[g.callResult](g) : 'No rift can open here', 1800, NOW); // S-63: nothing was spent
     if (ev === 'weather-end') toast(g.weather.was === 'storm' ? 'The storm passes' : 'The green sky fades', 2600, KEEP);
@@ -301,7 +302,7 @@ function buffFlash(ids) {
 
 // ---------- Core Matrix panel ----------
 function openPanel() {
-  if (!game || paused || pause.open || !game.inNexus()) return; // never over the title screen (B-003)
+  if (!game || paused || pause.open || findCard.open || !game.inNexus()) return; // never over the title screen (B-003)
   panelOpen = true; switched = false; back.opened('panel', closePanel); if (researchReady(game)) panelTab = 'research'; // S-119b
   renderPanel();
   $('matrix').classList.remove('hidden');
@@ -544,7 +545,7 @@ function frame(now) {
       endSkip = false;
     }
     if (input.consume('mute')) $('mute-btn').click();
-    if (input.consume('map')) { if (mapView.open) mapView.close(); else if (!paused && !panelOpen && !endingOpen && !pause.open && !tutCard.open && !game.endSeq) mapView.show(); } // D-191
+    if (input.consume('map')) { if (mapView.open) mapView.close(); else if (!paused && !panelOpen && !endingOpen && !pause.open && !findCard.open && !tutCard.open && !game.endSeq) mapView.show(); } // D-191
     if (input.consume('matrix')) { mapView.close(); panelOpen ? closePanel() : openPanel(); }
     // S-96c2: Esc closes layers in back.js (one order with Android back); with none open in play it opens the pause menu (S-114a)
     if (input.consume('escape') && !paused && !panelOpen && !endingOpen && !game.endSeq && back.top() === 'play') pause.show();
@@ -554,13 +555,13 @@ function frame(now) {
     const take = k => (paused || panelOpen || game.hitstop <= 0) && input.consume(k);
     const scan = take('scan'), beamMode = take('beamMode'), place = take('place') || placeWant, echoOrder = take('echoOrder'), call = take('call'); // S-16: B / ✦ (and S-43 R / ◇) follow the same rule
     const intent = (paused || panelOpen) ? { move: { x: 0, y: 0 }, aim: null, fire: false, cancel: true } : { ...input.read(sp), scan, beamMode, place, echoOrder, call };
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open && !pause.open && !placeMenu.open) { // S-114b: + the place ring; S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !tutCard.open && !pause.open && !findCard.open && !placeMenu.open) { // S-123: + the first-find card; S-114b: + the place ring; S-104b: + the finish card; S-24: the world holds still under the sequence and the card (D-191: and the map)
       if (game.hitstop > 0) game.hitstop -= dt; // S-4: a yield-cell break (or a cache, D-048) freezes the sim for a few frames
       else { renderer.revealed(game.update(dt, intent)); placeWant = null; placeMenu.tick(dt); }
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
       log.tick(game, dt); // before updateHud clears the events
       haulTick(game); updateHud(); askTick(game, dt, $('hint'));
-      hail.step(game, dt, log.log); // after the frame's own toasts
+      if (!panelOpen) hail.step(game, dt, log.log); // after the frame's own toasts; never over the Matrix (S-123)
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }
     } else {
@@ -568,13 +569,13 @@ function frame(now) {
       audio.beam(false); game.beam.charge = 0; // S-14: pausing drops a Pulse charge unfired
     }
     renderer.draw(dt, input);
-    beamNote.update(game, dt, !game.tutorial && !paused && !panelOpen && !endingOpen && !game.endSeq && !mapView.open && !pause.open && !placeMenu.open && !tutCard.open); // D-483
+    beamNote.update(game, dt, !game.tutorial && !paused && !panelOpen && !endingOpen && !game.endSeq && !mapView.open && !pause.open && !findCard.open && !placeMenu.open && !tutCard.open); // D-483
     mapView.draw(); // D-191
     // S-41 (D-109): the real (unclamped) gap between played frames, which includes the browser's canvas raster
-    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && !placeMenu.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
+    if (!paused && !game.endSeq && !endingOpen && !mapView.open && !pause.open && !findCard.open && !placeMenu.open && (noteFrame(now, gap), quality.sample(gap))) renderer.setQuality(quality.level); // S-96b: + Feedback's frame median
   }
   // S-44: the music bed follows the world (silent under the Ending sequence / card); on the title the calm Hearth bed plays (S-114a).
-  const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open || pause.open); // S-103c1: banner + boss music, one rule
+  const boss = updateBossBar(game, paused || panelOpen || endingOpen || !!game.endSeq || mapView.open || pause.open || findCard.open); // S-103c1: banner + boss music, one rule
   music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: endingOpen || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game), wander: wanderHum(game) } : TITLE_MUSIC);
   tickToast(dt);
   requestAnimationFrame(frame);
@@ -595,4 +596,4 @@ const dev = createDev({ game: () => game, persist, modeChanged() {
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   if (panelOpen) renderPanel();
 } });
-window.__lumen = { get game() { return game; }, renderer, input, settings, audio, music, dev, quality, mapView, hudCard }; // S-83: hudCard // debug handle for tests + bots
+window.__lumen = { get game() { return game; }, renderer, input, settings, audio, music, dev, quality, mapView, hudCard, findCard }; // S-83: hudCard // debug handle for tests + bots

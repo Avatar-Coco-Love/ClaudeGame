@@ -5,7 +5,7 @@
 // S-111b (D-459): inside an unlit, unfed Spire the slot reads "This Spire needs 80 ▲ (n fed): bring Prisms" (no ▲ on hand) or
 // "Feeding the Spire: n / 80 ▲" (live); at 80 the primed line as before; outside, after a Spire is seen with none primed and
 // < 80 ▲ held, "Spires take 80 ▲ each: Prisms grow past 32 cells". Fails on v1.34.325 (no spireNeed). smoke.cjs calls both. Usage: node tests/spirehint.cjs   (SPIREHINT_SHOT=path.png)
-const { newWorld } = require('./pinworld.cjs');
+const { newWorld, closeFind, findCard } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 const J = JSON.stringify;
 const LINE = n => `Relight five dormant Spires, 64–74 cells out (you: ${n})`; // S-112a (D-464): was goalLine, no distance
@@ -56,7 +56,8 @@ async function browserChecks(browser, url, check, errors, shot) {
     for (const s of g.spires) s.seen = false; if (seenOne) g.spires[0].seen = true;
     g.player.x = g.nexus.x + 300; g.player.y = g.nexus.y; g.player.vx = 0; g.player.vy = 0;
   }, [mode, ups, wall, seenOne]);
-  const hint = () => pg.evaluate(() => { const h = document.getElementById('hint'); if (h.classList.contains('hidden')) return { t: '', lines: 0 };
+  const hint = async () => { if (await closeFind(pg)) await pg.waitForTimeout(250); return line(); }; // S-123: a card holds the world and hides nothing of the slot once closed
+  const line = () => pg.evaluate(() => { const h = document.getElementById('hint'); if (h.classList.contains('hidden')) return { t: '', lines: 0 };
     const lh = parseFloat(getComputedStyle(h).lineHeight) || parseFloat(getComputedStyle(h).fontSize) * 1.2;
     const r = document.createRange(); r.selectNodeContents(h); return { t: h.textContent, lines: Math.round(r.getBoundingClientRect().height / lh) }; });
   const out = {};
@@ -75,6 +76,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     const g = window.__lumen.game; g.god = true; g.mode = mode; g.wake = null; g.wakeBlock = null; g.stats.mined = 50; g.stats.upgrades = 1; g.cargo.prism = 0; g.bank.prism = bank; for (const k in g.upgrades) g.upgrades[k] = 0; g.bank.shard = 0; // off the ▲ wall
     const s = g.spires.find(t => !t.lit); s.fed = 0; s.mask = null; s.seen = true; g.player.x = (s.x + 0.5) * 32; g.player.y = (s.y + 0.5) * 32; g.player.vx = 0; g.player.vy = 0;
   }, [mode, bank]);
+  await atSpire('drift', 0); sb.card = await findCard(pg, 'spire'); // S-123: the first Spire's card stands first; it says what it needs too
   for (const mode of ['drift', 'surge']) {
     await atSpire(mode, 0); await pg.waitForTimeout(250); sb[mode + 'Empty'] = await hint();
     await atSpire(mode, 10); await pg.waitForTimeout(60); sb[mode + 'Feed'] = (await hint()).t;
@@ -85,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x + 300; g.player.y = g.nexus.y; g.bank.prism = 0; }); await pg.waitForTimeout(250); sb.primedOut = (await hint()).t;
   await pg.evaluate(() => { const g = window.__lumen.game; for (const s of g.spires) if (!s.lit) { s.mask = null; s.fed = 0; } }); await pg.waitForTimeout(250); sb.tip = await hint();
   check('S-111b (browser, 320 × 568 Large): in an unfed Spire "needs 80 ▲ (0 fed)" (≤ 2 lines); with 10 ▲ "Feeding", fed rising to 10 over 2 s; at 80 the primed line; outside with a primed Spire no tip; none primed → the 80 ▲ tip (≤ 2 lines); both modes',
-    ['drift', 'surge'].every(m => sb[m + 'Empty'].t === 'This Spire needs 80 ▲ (0 fed): bring Prisms' && sb[m + 'Empty'].lines <= 2 && /^Feeding the Spire: \d \/ 80 ▲$/.test(sb[m + 'Feed'])
+    sb.card === 'spire' && ['drift', 'surge'].every(m => sb[m + 'Empty'].t === 'This Spire needs 80 ▲ (0 fed): bring Prisms' && sb[m + 'Empty'].lines <= 2 && /^Feeding the Spire: \d \/ 80 ▲$/.test(sb[m + 'Feed'])
       && sb[m + 'After'] === 'This Spire needs 80 ▲ (10 fed): bring Prisms')
     && sb.primed.startsWith('Light all 8 panels') && !sb.primedOut.startsWith('Spires take') && sb.tip.t === 'Spires take 80 ▲ each: Prisms grow past 32 cells' && sb.tip.lines <= 2, J(sb));
   const texts = await pg.evaluate(() => ({ card: document.querySelector('#tut-done .end-lead').textContent, guide: '' }));

@@ -11,7 +11,7 @@ async function nodeChecks(check) {
   const { LOG, LogBook, scanLog, cleanLog, logCounts, logState } = await import('../src/log.js');
   const { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
   const { upgradeSave } = await import('../src/save.js');
-  const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {} });
+  const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {}, told: {} });
   check('S-115a Log: 19 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters (the owner\'s approved words, D-528: ≤ 180)',
     LOG.length === 19 && new Set(LOG.map(r => r.id)).size === 19 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= (OWN.has(r.id) ? 180 : 90) && !/undefined|NaN/.test(r.line + r.hue)
       && (r.count || r.on)), LOG.filter(r => r.line.length > (OWN.has(r.id) ? 180 : 90)).map(r => r.id + r.line.length).join());
@@ -55,7 +55,7 @@ async function nodeChecks(check) {
     check('S-115a an existing save fills the Log once: the Crucible done, 2 Anomaly kinds, a Chord met wherever it was explored',
       b.log.done.crucible === 1 && b.log.done.anomaly === 2 && logState(b.log, 'chord') === 'met' && logState(b.log, 'gyre') === '?' && J(again.log) === a, a); }
   { const junk = ['nope', '[]', '7', '{"met":3,"done":"x"}', '{"met":{"zz":1,"chord":"1"},"done":{"knot":-2,"seam":1.5,"__proto__":{"gel":4}}}'].map(v => J(book(store({ [KEY]: v })).log));
-    check('S-115a a junk key loads empty', junk.every(v => v === J(empty())) && J(cleanLog({ done: { knot: 2 } })) === J({ met: { knot: 1 }, done: { knot: 2 } }), junk.join()); }
+    check('S-115a a junk key loads empty', junk.every(v => v === J(empty())) && J(cleanLog({ done: { knot: 2 } })) === J({ met: { knot: 1 }, done: { knot: 2 }, told: { knot: 1 } }), junk.join()); }
   { const st = store(), b = book(st), t = mk({ size: 160 }); makeTutorial(t); t.events = ['anomaly']; b.tick(t, 1); const d = mk(); d.demo = true; d.events = ['anomaly']; b.tick(d, 1);
     const w = book(st, null, () => true); w.tick(mk(), 1);
     check('S-115a the tutorial and the demo world write nothing, nor does a wipe in progress', st.m.size === 0, J([...st.m])); }
