@@ -144,7 +144,12 @@ export class LogBook {
     this.fresh = !raw; this.log = cleanLog(raw);
   }
 
-  write() { if (!this.blocked()) try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; } }
+  /** Kept with what another tab wrote since (B-211): a kind met, told or done there stays so; the higher count stands. */
+  write() {
+    if (this.blocked()) return;
+    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); } } catch { /* junk: replaced */ }
+    try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; }
+  }
 
   /** The one fill, from the stored save: before the Log is shown, and before that save is replaced. */
   fill() {

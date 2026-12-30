@@ -65,7 +65,7 @@ async function browserChecks(browser, url, check, errors) {
 
   // Play: the map and the Core panel close on back; then back saves and goes to the title (≡).
   await newWorld(pg); await pg.waitForTimeout(500);
-  await pg.evaluate(() => { window.__lumen.game.demo = false; localStorage.removeItem('lumencore.save.v1'); });
+  await pg.evaluate(() => { window.__lumen.game.demo = false; });
   await pg.keyboard.press('m'); await pg.waitForTimeout(120);
   const m0 = await st(pg);
   await goBack(pg); const m1 = await st(pg);
@@ -73,9 +73,11 @@ async function browserChecks(browser, url, check, errors) {
   const p0 = await st(pg);
   await goBack(pg); const p1 = await st(pg);
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const pm = await st(pg); // S-114a: Esc in play opens the pause menu, a second Esc closes it
+  await pg.click('#pause-settings'); await pg.waitForTimeout(80); for (let k = 0; k < 4; k++) { await pg.keyboard.down('Escape'); await pg.waitForTimeout(60); } await pg.keyboard.up('Escape'); const one = await st(pg);
+  check('B-210 a held Esc closes one layer: Settings over the pause menu goes, the menu stays', !one.settings && one.ids === 'play,pause', JSON.stringify(one));
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const p2 = await st(pg);
-  await goBack(pg); const q = await st(pg);
-  const saved = await pg.evaluate(() => !!localStorage.getItem('lumencore.save.v1'));
+  await pg.evaluate(() => { window.__lumen.game.bank.shard = 41; }); await goBack(pg); const q = await st(pg);
+  const saved = await pg.evaluate(() => JSON.parse(localStorage.getItem('lumencore.save.v1')).bank.shard === 41);
   check('S-96c2 back in play: map → play, Core panel → play, Esc opens and closes the pause menu, then back = ≡ (saved, title)',
     m0.map && m0.ids === 'play,map' && !m1.map && !m1.title && p0.panel && p0.ids === 'play,panel' && !p1.panel && !p1.title && p1.ids === 'play'
       && pm.ids === 'play,pause' && !p2.title && p2.ids === 'play' && q.title && q.ids === '' && saved,

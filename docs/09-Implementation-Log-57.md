@@ -17,3 +17,15 @@ Continues `09-Implementation-Log-56.md` (part 56 at 7.3 KB after session 436). N
 - **Caught by the new test before it shipped:** `back.js` asked "busy?" without passing the key, so Esc threw while a card was open; an early phone back takes its history entry with it, so the card puts one back.
 - Tests: `hail.cjs`, `wander.cjs` ask for the card, `spirehint.cjs` for the Spire's and closes it, `log.cjs` knows `told`; new `findcard.cjs`; `textsweep.cjs` has the card.
 - Tallest card 342 px (320 × 568 Large); none scrolls at the six sizes. Viewed: 1280 × 800 in play, 390, 320 Large, 568 Large, 844.
+
+## Audit 439 — the newest code; one world, one tab; B-209 … B-211 (v1.40.380, D-534)
+- Sweep in-session, newest first: the first-find card, the slots, the question card, then what they stand on (`back`, `input`, `log`, `main`'s loop, `sw`), the card's 19 texts against the code (all true).
+- **B-209 fixed** (old, worse since the slots): the same world in two tabs. Start it in A, go on in B, close B and then A: A's page hide wrote its old world over B's. Closing a window with both does it by itself. Found by asking what "the last to save wins" (D-530) means when the last to save is the older one.
+- **B-210 fixed:** a held key counted as new presses once the card or sheet that took it was gone. Esc held closed Settings, the pause menu and then opened it again; on the find card it opened the pause menu, Enter there the Core Matrix. The card also took F-keys and Ctrl keys from the browser.
+- **B-211 fixed:** two tabs, one Log: each wrote its whole copy, so the other's finds went.
+- Small: a question asked again gives the focus back to its first opener; `saveformat.cjs` runs alone (carried since 435).
+- **Proof:** on v1.40.379 the four new checks fail (`slots`, `findcard`, `back`, `log`). `back.cjs` took the save away in mid-play to see it come back; that is now "deleted in another tab", so it reads a changed number instead.
+- **Performance:** the pack's frame 1.00 × the Deep's (≤ 1.1). Dead code: all exports of `src/` searched; what is unused there is used by tests. D-529 … D-533 match the code but for the line D-534 replaces.
+- Sessions 430–434 → `archive/`. The 30 emptied parts of this log (23–51, 55) only pointed at archives: gone, part 1 says how to find a session.
+- **Workflow review** (D-138). Too little: a decision that reads "as before" was never tried; two tabs is a test now, and "as before" in a decision should name what before does. Too much: pointer files; `docs/` had 30 that said nothing.
+- Viewed: the stopped tab's title at 320 × 568 Large.

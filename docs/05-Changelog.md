@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.380 — 2026-12-30
+**Your world is safe in two tabs.** With the same world open in two tabs or windows, closing the older one could put its old state back over your newer progress.
+- Now one tab has the world: the one you started it in last. The other goes back to its title and says why, and saves nothing over it.
+- Two tabs share one Log. What you find in one is no longer forgotten by the other.
+- Holding Esc closes one thing, not everything. Holding Enter or Esc on a find's card no longer opens a menu behind it.
+- While a find's card is open, your browser's own keys (reload, zoom) work.
+
 ## v1.40.379 — 2026-12-30
 **A card for every first find.** The first time you meet something, a card with its picture says what it is and what to do.
 - The game waits while the card is open, in Drift and in Surge. Close it with "Got it", Enter, Space, Esc or your phone's back. A tap or key you were already holding won't close it by accident.
@@ -78,13 +85,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 ## v1.40.366 — 2026-12-27
 **Fairer hunters far out.** Measured against a miner who empties the whole hold, hunters past the Deep cost you more in Surge than in Drift. Now it's even.
 - In Surge, a hunter that touches you hits for 2 less in the Shoal and 4 less in the Kiln. Drift is as it was.
-
-## v1.40.365 — 2026-12-27
-**A smaller bite.** In Drift, the Kiln's Burrower cost you more ore than it costs a Surge player. Now it's even.
-- In Drift a Burrower that catches you takes 3 items from your hold (was 4). Surge is as it was.
-
-## v1.40.364 — 2026-12-27
-**Where new tools come from.** Once your first upgrades are done, the game tells you what to look for next, and says when you can afford it.
-- With every Core Matrix row at level 3 and no Lumen ● yet, the hint line says what gold Lumen buys, how far out it lies, and how far out you are.
-- When your bank first covers a Research, you're told, and the Core Matrix opens on Research that one time.
-- The Echo's row says what it does for you: it mines beside you, a quarter more ore, or defends you.

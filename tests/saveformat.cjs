@@ -49,3 +49,4 @@ async function nodeChecks(check) {
 }
 
 module.exports = { nodeChecks, PIN, PREV };
+if (require.main === module) require('./serve.cjs').runStandalone({ nodeChecks, browser: false });

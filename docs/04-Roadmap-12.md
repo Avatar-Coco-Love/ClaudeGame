@@ -33,5 +33,10 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - **Early Surge:** measured, not retuned. A miner that never upgrades, 48 seeds × 8 min: 6 die (first hit at 37 s, lowest hull 32); one that never shoots back: 14. Ask it in the second play-test round (D-505).
 - **Audit 435** (sweep in-session: Build 434, the save and title code, S-121). B-202 … B-206 fixed (D-529). Open:
   - **Every toast sent while a sheet is open is hidden under it** on a phone ("Deposited", "Lure built …"). Only the mode switch was fixed. Give the sheet a line of its own with step 5's small faults (S-123's card never opens over a sheet).
-  - `tests/saveformat.cjs` does nothing when run alone (no runner; `smoke.cjs` calls it). Worth one line in Build 436, which will change it.
+  - ✅ (439) `tests/saveformat.cjs` does nothing when run alone (no runner; `smoke.cjs` calls it). Worth one line in Build 436, which will change it.
   - B-200, B-201 still open (F-6, F-7).
+- **Audit 439** (sweep in-session: S-123, F-4, F-5, `back.js`, `input.js`, the Log's store). B-209 … B-211 fixed (D-534). Open:
+  - **Settings in two tabs:** the last one changed wins whole, so a volume set in one can undo a key set in the other. Small; join them as the Log now is, if a player meets it.
+  - **A first find's card is spent as it opens:** a page closed under it never shows it again (the Log keeps its text). Leave, unless a player asks.
+  - `main.js` stands at 599 of 600 lines: S-124 adds a button there, so move something out first (the ending's block, about 25 lines, stands alone).
+  - The toast under a sheet (audit 435) is still open for step 5: carried once.

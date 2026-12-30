@@ -23,7 +23,7 @@ export function setupAskBox({ $, back }) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'big' + (danger ? ' danger' : ' secondary'); b.textContent = label; b.dataset.pick = id || 'cancel';
       b.addEventListener('click', () => { if (id === null) cancel(); else { hide(); onPick(id); } }); return b;
     }));
-    if (!open) from = document.activeElement;
+    if (!open && !root.contains(document.activeElement)) from = document.activeElement; // a question asked again keeps the first one's
     open = true; back.opened('askbox', cancel); root.classList.remove('hidden'); root.querySelector('.sheet').scrollTop = 0; btns.firstChild.focus();
   };
 }

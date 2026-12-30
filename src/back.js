@@ -47,7 +47,7 @@ if (hasHistory) {
   });
   // Capture, before input.js: Esc closes the top layer, never 'play' (the game keeps Esc there).
   addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || busy(e)) return;
+    if (e.key !== 'Escape' || e.repeat || busy(e)) return; // B-210: one press, one layer; a held Esc closed them all
     const top = stack[stack.length - 1];
     if (!top || top.id === 'play') return;
     e.preventDefault(); e.stopImmediatePropagation();
