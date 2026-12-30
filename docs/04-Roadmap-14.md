@@ -7,7 +7,7 @@ Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, sh
 2. ✅ (436) **Three save slots** and the game's own question: F-4, F-5 (D-530).
 3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20. ✅ specced (437, D-531, D-532; `07-…-69`, `-70`): ✅ (438, D-533) **S-123** the card · ✅ (440, D-535) **S-124** ▤ and fuller entries · ✅ (441, D-536) **S-125** the creatures.
 4. ✅ (434) **Plain words:** F-10, F-11, F-13, F-17, F-25 (its recall is open).
-5. **Small faults:** F-6, F-7, F-16, F-23.
+5. ✅ (443, D-540) **Small faults:** F-6, F-7, F-16, F-23.
 6. ✅ (442, D-537) **Design session:** specs in `07-…-71`, `-72`.
 7. **Builds from that design,** one PR each, an open question skips its build: **S-126** Arc (445, with its Power row) · **S-127** dim ore and the Scanner (446) · **S-128** Thieves, a switch (448) · **S-129** Defend the Nexus (450) · **S-130** goals (looks for the core) · ≡ opens the pause menu (small, own PR) · Long night (needs a spec). Answers: D-538. Then F-27 and F-28.
 

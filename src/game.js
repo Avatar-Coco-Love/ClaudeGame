@@ -20,7 +20,7 @@ import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
-import { shatter } from './shatter.js'; import { yieldOne } from './home.js'; import { updateAsk, loadAsk, saveAsk } from './ask.js';
+import { shatter } from './shatter.js'; import { yieldOne, bankLoose } from './home.js'; import { updateAsk, loadAsk, saveAsk } from './ask.js';
 import { updateVents } from './vent.js';
 import { updateLocks } from './lock.js';
 import { stampBosses, updateBosses, healBosses } from './boss.js'; import { makeTriad, updateTriad } from './triad.js'; import { makeAnti, updateAnti } from './anti.js';
@@ -289,7 +289,7 @@ export class Game {
     updateChords(this, dt); // S-89a: windows and heal, after every beam
     updateSeeps(this, dt); // S-91a: wake and flood
     updateGeodes(this, dt); // S-88a: after every beam, before the pickups move (a re-crusted cell's yield is lifted out)
-    this.updatePickups(dt);
+    bankLoose(this, dt); this.updatePickups(dt); // F-23
     this.updateDeposit(dt);
     updateAnomalies(this, dt); // S-35: after the deposit, so a buff taken this frame is never ended by it
     updateSpireFeed(this, dt); // S-20: ▲ into a dormant Spire's interior, cargo then bank (D-070)

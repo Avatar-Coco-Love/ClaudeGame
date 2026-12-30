@@ -36,8 +36,8 @@ function groups() {
   const src = read('config.js'), seepv = read('seepview.js'), bolv = read('bolideview.js'), render = read('render.js'), spit = read('spitter.js'), anom = read('anomaly.js'), terr = read('terrain.js'), knotv = read('knotview.js'), seamv = read('seamview.js'), ping = read('oreping.js'), hud = read('hud.js'), lgd = read('maplegend.js');
   const list = name => JSON.parse(src.match(new RegExp(`${name} = (\\[[^\\]]*\\])`))[1].replace(/'/g, '"'));
   const shapes = {
-    // world: every Anomaly site is the same hexagram (two triangles), so the kinds rest on colour alone
-    hexagram: /for \(const off of \[0, Math\.PI\]\)/.test(anom),
+    // world: every Anomaly site is the same hollow four-pointed star with a dot (D-540), so the kinds rest on colour alone
+    sparkle: /ctx\.quadraticCurveTo\(/.test(anom) && /sparkle\(ctx, x, y, R, rot\);/.test(anom),
     diamond: /kind === 'shard'\) \{ g\.moveTo\(0, -5\); g\.lineTo\(3, 0\); g\.lineTo\(0, 5\); g\.lineTo\(-3, 0\)/.test(render),
     triangle: /else \{ g\.moveTo\(0, -5\); g\.lineTo\(4\.5, 3\); g\.lineTo\(-4\.5, 3\); \}/.test(render),
     circle: /kind === 'lumen'\) g\.arc\(/.test(render),
@@ -66,7 +66,7 @@ function groups() {
     rhombus: /g\.moveTo\(r \* 1\.3, 0\); g\.lineTo\(0, r \* 0\.75\); g\.lineTo\(-r \* 1\.3, 0\)/.test(spit), // Spitter body
   };
   const anomaly = [];
-  for (const m of src.matchAll(/(\w+): \{ name: '[^']+', glyph: '[^']+', fx: .*?rgb: '([^']+)' \}/g)) anomaly.push({ id: m[1], c: m[2], shape: 'hexagram' });
+  for (const m of src.matchAll(/(\w+): \{ name: '[^']+', glyph: '[^']+', fx: .*?rgb: '([^']+)' \}/g)) anomaly.push({ id: m[1], c: m[2], shape: 'sparkle' });
   const SHAPE = { shard: 'diamond', prism: 'triangle', lumen: 'circle', tide: 'wave', calx: 'pentagon' }, res = [];
   for (const m of src.matchAll(/(shard|prism|lumen|tide|calx): \{ color: '(#[0-9a-f]{6})'/g)) res.push({ id: m[1], c: m[2], shape: SHAPE[m[1]] });
   const glitch = list('GLITCH_COLORS').map((c, t) => ({ id: `glitch tier ${t}`, c, shape: `star${3 + t}` }));
@@ -179,7 +179,7 @@ function run() {
   out.push({ name: 'colours: read each ring\'s rock vs dense, edge and fill (S-106b1): 5 rings × 2', ok: counts.dense === 10, detail: JSON.stringify(counts) });
   out.push({ name: 'colours: read the 5 ore pings pairwise on the map (S-106b2): 10 pairs', ok: counts.pings === 10, detail: JSON.stringify(counts) });
   const missing = Object.keys(shapes).filter(k => !shapes[k]);
-  out.push({ name: 'colours: each claimed shape is still in the draw code (hexagram, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense hatch, ore pings)',
+  out.push({ name: 'colours: each claimed shape is still in the draw code (Anomaly star, ◆ ▲ ● ≈ ⬟ pickups, Glitch star, Spitter rhombus, dense hatch, ore pings)',
     ok: !missing.length, detail: missing.join(', ') });
   const byShape = (a, b) => a.shape !== b.shape && shapes[a.shape.replace(/\d+$/, '')] && shapes[b.shape.replace(/\d+$/, '')];
   for (const vision of ['normal', 'deuteranopia', 'protanopia', 'tritanopia']) {

@@ -13,8 +13,8 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - **F-3 Enemies in Drift.** Read: hunters from the Veil out, the Burrower and Motes take cargo there, never hull; the title says "Nothing can hurt you". The "damage" was most likely cargo snatched. → No thieves unless asked for: modifiers (Q-085). *Words done (434); what steals is open.* **Specced: S-128** (442): Thieves, a switch, off; Long night next (D-538).
 - ✅ (436, D-530) **F-4 Save slots:** three, any mode, each with mode, progress, last played; today's save becomes slot 1.
 - ✅ (436, D-530) **F-5 New World looks like a browser pop-up.** Read: it is `confirm()` (also in `growui.js`, `privacy.js`). → In the game's own look, all three.
-- **F-6 A star (Anomaly) can't be taken** (B-200). Read: refused in silence while a buff of the same kind is active, or during a deposit; a taken one sleeps 300 s. → Say why, or let it renew. The shape was also taken for a religious star: try another.
-- **F-7 "Wave length currency" doesn't add to the total** (B-201, open). Guess: Tide ≈. Run: 5 ≈ banked right at the Nexus. Not tried: the HUD on a real screen, Relays, ● and ⬟. Test each.
+- ✅ (443) **F-6 A star (Anomaly) can't be taken** (B-200). Read: refused in silence while a buff of the same kind is active, or during a deposit; a taken one sleeps 300 s. → Say why, or let it renew. The shape was also taken for a religious star: try another.
+- ✅ (443, not reproduced) **F-7 "Wave length currency" doesn't add to the total** (B-201, open). Guess: Tide ≈. Run: 5 ≈ banked right at the Nexus. Not tried: the HUD on a real screen, Relays, ● and ⬟. Test each.
 
 ## B. Explaining
 - ✅ (438, S-123) **F-8 What things are, what to do, why.** → The first-find card: picture, what it is, what to do; stays until dismissed. The toast it replaces lasted 3.2 s.
@@ -24,7 +24,7 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - **F-12 The Log is three menus deep.** Read: in play it opens from Esc's pause menu or the Nexus tab's Feats heading; ≡ (all a phone has) goes to the title. → A Log button in play; fuller entries with pictures (the "Bestiary"). ✅ S-124 (440, D-535: ▤, L, pictures); ✅ S-125 (441, D-536: the creatures)
 - ✅ (434, D-528) **F-13 The Drift line about Prisms.** Guess: `prismHint`, "… or refract ◆ at the Nexus".
 - ✅ (438: its card) **F-14 The Wanderer's words go too fast.** **F-15 It fades when hit.** Read: by design, a beam scares it; its toast is too short to teach that.
-- **F-16 The Wanderer has no sound.** Read: it has a drone (`wanderHum`, within 14 cells). Measure whether a phone speaker lets it be heard.
+- ✅ (443) **F-16 The Wanderer has no sound.** Read: it has a drone (`wanderHum`, within 14 cells). Measure whether a phone speaker lets it be heard.
 - ✅ (434, D-528: the hint, Log and Guide say it) **F-17 Can the facet puzzle be unsolvable? "Always left with one."** Run: all 256 patterns can be solved; one dark facet takes at least 5 more hits, any pattern at most 8. The rule (a hit flips its two neighbours too) must be shown.
 - ✅ (438: both have cards) **F-18 The liquid.** Guess: a Seep (light floods tunnels) or Gel (slows you). *The Seep's words done (434).*
 - ✅ (438) **F-20 Green fog, "Aurora".** Read: a Drift event, 40 s, ore in your light can yield more. Nothing on screen says so as it starts. *Words done (434): the toast, 5.2 s.*
@@ -33,7 +33,7 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). **Specced: S-129** (442; D-538).
 - **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Specced: S-126** (442; D-538).
 - **F-22 The Scanner shows what you already see.** Read: it reaches 12 cells, the core's light about 8. → Ore deeper in rock is dim; the Scanner shows it all. **Specced: S-127** (442).
-- **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
+- ✅ (443) **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
 - **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event). **S-128, S-129** (442).
 - **F-25 Can Relays be lost, or recalled?** Read: never lost; picked up by standing on one. → Say so; weigh a recall from the Nexus. *Said (434); the recall is open.*
 - **F-26 Meta progression.** → Show New Cycles, feats and records sooner; goals with rewards (cosmetic). Not a carry-over of power (D-062 stands). **Specced: S-130** (442; D-538).

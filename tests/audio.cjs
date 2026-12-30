@@ -195,6 +195,9 @@ async function browserChecks(browser, url, check, errors) {
   const waOn = wa.win.slice(70, 120), wan = { onDb: Math.max(...waOn), quietOnDb: Math.min(...waOn), peakDb: wa.peakDb, above2k: wa.above2k, tailDb: Math.max(...wa.win.slice(160)) };
   check('S-118b Wanderer bed: held ≤ -45 dBFS per 50 ms and audible (≥ -60), peak ≤ -38, < 1 % energy > 2 kHz, silent within 2 s of its leaving',
     wan.onDb <= -45 && wan.quietOnDb >= -60 && wan.peakDb <= -38 && wan.above2k < 1 && wan.tailDb < -80, JSON.stringify(wan));
+  const veil = { ...heartSt(false), ring: 1, mode: 'drift' }; // the Kiln's music is itself all but silent there
+  const wp = await pg.evaluate(renderMusic, [[[0, { ...veil, wander: 1 }]], 9, { only: 'wander', phone: true }]), mp = await pg.evaluate(renderMusic, [[[0, veil]], 9, { phone: true }]);
+  check('F-16 the Wanderer is heard on a phone: through a small speaker (450 Hz up) its bed stands ≥ −65 dBFS and within 8 dB of the Veil\'s music there', wp.rmsDb >= -65 && wp.rmsDb >= mp.rmsDb - 8 && wp.rmsDb <= mp.rmsDb + 6, JSON.stringify({ bed: wp.rmsDb, music: mp.rmsDb }));
   // S-103c1 (D-400): the boss layer, a held low pulse while a boss is engaged, alone on the music bus at Music 50: off 0–4 s,
   // on 4–9 s (Kiln key; Drift, then Surge at 6.5: the same layer), off at 9. Held: under the boss sting's peak, beating
   // (a pulse, not a flat drone), low only; in by 1 s, silent 2 s after. Music 0 and Mute keep it silent.

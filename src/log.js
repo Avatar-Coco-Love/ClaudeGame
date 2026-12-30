@@ -11,6 +11,7 @@
 // S-125: the seven creatures (FOES) stand under their own heading: met only, no card, no count (nothing asks Drift to hunt). `foes` in the same key:
 // 1 = met, 2 = its words were read; not in met / done / told, so "of 19" is the finds'. An old Log has met none.
 // `told` (S-123): the kinds whose first-find card was shown (hail.js) or that were met when the Log was opened (S-124); a Log stored before it counts all it had met as told, as the fill does.
+// `locks` (D-539): which locked vaults were met ('tide' the Shoal's, 'flare' the Kiln's), so the Log says only their rules; a Log stored before it has met both.
 import { CELL, T, LIGHT_RADIUS, BEACON_RGB, CHORD_EDGE, SEEP_HUE, GEL_BEAD_RGB, SPIRE_MARK_COLOR, LOCK_RGB, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB, GLITCH_COLORS, SPITTER_COLORS, BURROW_RGB, MOTE_RGB, TRACER_RGB, PINCER_RGB } from './config.js';
 import { BOLIDE_HUE, TEMPER_EDGE, KNOT_EDGE, SEAM_EDGE, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE, FEINT_INK } from './config-2.js';
 
@@ -23,6 +24,7 @@ const spent = (set, state) => (set ? set.sites.filter(s => s.state === state).le
 const boss = (g, ring) => (g.bosses ? g.bosses.list.find(B => B.ring === ring) : null);
 const locks = g => (g.locks ? [...g.locks.sites, ...g.locks.tides] : []);
 const cracked = g => s => g.world.get(s.x, s.y) !== T.CACHE;
+const LOCKS = ['tide', 'flare'], lockSet = (g, k) => (g.locks ? (k === 'tide' ? g.locks.tides : g.locks.sites) : []);
 const plain = g => { const L = locks(g); return g.world.vaults.filter(v => !L.some(l => l.x === v.x && l.y === v.y)); }; // a locked vault is the Locks row's
 const lair = ring => ({ met: (g, near) => { const B = boss(g, ring); return !!B && near(B.x, B.y); }, count: g => (boss(g, ring)?.down ? 1 : 0) });
 const risen = key => ({ met: g => !!g[key] && (g[key].down || g[key].state !== 'rest'), count: g => (g[key]?.down ? 1 : 0) });
@@ -87,7 +89,7 @@ const IDS = new Set(LOG.map(r => r.id));
 
 /** A stored log, trusted for nothing: known ids only, met = 1, done = a whole count ≥ 1 (which is also met). */
 export function cleanLog(v) {
-  const out = { met: {}, done: {}, told: {}, foes: {} };
+  const out = { met: {}, done: {}, told: {}, foes: {}, locks: {} };
   if (!v || typeof v !== 'object') return out;
   const has = (o, id) => !!o && typeof o === 'object' && Object.hasOwn(o, id) && o[id] === 1;
   for (const id of IDS) {
@@ -96,6 +98,7 @@ export function cleanLog(v) {
     if (out.done[id] || has(v.met, id)) out.met[id] = 1;
     if (out.met[id] && (!v.told || has(v.told, id))) out.told[id] = 1;
   }
+  if (out.met.lock) for (const k of LOCKS) if (!v.locks || has(v.locks, k)) out.locks[k] = 1;
   for (const { id } of FOES) if (v.foes && typeof v.foes === 'object' && Object.hasOwn(v.foes, id) && (v.foes[id] === 1 || v.foes[id] === 2)) out.foes[id] = v.foes[id];
   return out;
 }
@@ -127,6 +130,7 @@ export function scanLog(log, g, { fill = false, events = [] } = {}) {
     if (r.on && events.includes(r.on)) add(r.id, 1);
     if (!log.met[r.id] && r.met(g, near)) { log.met[r.id] = 1; met.push(r.id); changed = true; }
   }
+  if (log.met.lock && log.locks) for (const k of LOCKS) if (!log.locks[k] && lockSet(g, k).some(at(near))) { log.locks[k] = 1; changed = true; }
   const lit = fill ? nearCore(g) : near; // a creature is met now, never by the fill
   for (const r of FOES) if (!log.foes[r.id] && r.met(g, lit)) { log.foes[r.id] = 1; changed = true; }
   if (fill && log.told) Object.assign(log.told, log.met); // what an existing save has seen needs no card
@@ -149,7 +153,7 @@ export class LogBook {
   /** Kept with what another tab wrote since (B-211): a kind met, told or done there stays so; the higher count stands. */
   write() {
     if (this.blocked()) return;
-    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); for (const id in o.foes) L.foes[id] = Math.max(L.foes[id] || 0, o.foes[id]); } } catch { /* junk: replaced */ }
+    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); Object.assign(L.locks, o.locks); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); for (const id in o.foes) L.foes[id] = Math.max(L.foes[id] || 0, o.foes[id]); } } catch { /* junk: replaced */ }
     try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; }
   }
 

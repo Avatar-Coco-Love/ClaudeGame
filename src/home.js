@@ -2,8 +2,9 @@
 // It banks as the cell breaks; what flies to the Nexus is only a picture, so there is nothing in the air to save, lose or
 // double. Whatever broke it counts (beam, Pulse, Arc, the Echo, a Wake's lane, a Geode's cell). Not a deposit: cargo, Anomaly
 // buffs, Geode pick-ups and the Lure's Decoys stay as they are, and no 'deposited' fires. Kills, caches, Knots, Seams and scattered
-// cargo call game.spawnPickup themselves and still drop.
-import { CELL, RESOURCE } from './config.js';
+// cargo call game.spawnPickup themselves: they drop first.
+// F-23 (D-540): loose ore lying in that light banks too, one item a DEPOSIT_TICK_S, whatever dropped it.
+import { CELL, RESOURCE, DEPOSIT_TICK_S, PICKUP_SETTLE_S } from './config.js';
 import { HOME_RING_A, HOME_STREAK_S } from './config-2.js';
 
 /** Does ore broken in cell (x, y) bank itself? Its centre inside the Nexus's light, Radiance bought. */
@@ -13,7 +14,19 @@ export const banksHome = (game, x, y) => game.nexusLevels.radiance > 0 &&
 /** One item of a broken ore cell's yield: straight into the bank inside the Nexus's light, else a pickup at the cell. */
 export function yieldOne(game, x, y, kind) {
   const px = (x + 0.5) * CELL, py = (y + 0.5) * CELL;
-  if (!banksHome(game, x, y)) { game.spawnPickup(px, py, kind); return; }
+  if (banksHome(game, x, y)) bankOne(game, px, py, kind); else game.spawnPickup(px, py, kind);
+}
+
+/** Once a frame, before the pickups move: the next settled one inside the light banks itself. */
+export function bankLoose(game, dt) {
+  if (!(game.nexusLevels.radiance > 0) || !game.pickups.length || (game.looseT = Math.max(0, (game.looseT || 0) - dt)) > 0) return;
+  const R = game.nexusLight(), k = game.pickups.findIndex(q => q.age > PICKUP_SETTLE_S && Math.hypot(q.x - game.nexus.x, q.y - game.nexus.y) <= R);
+  if (k < 0) return;
+  const [q] = game.pickups.splice(k, 1);
+  game.looseT = DEPOSIT_TICK_S; bankOne(game, q.x, q.y, q.kind);
+}
+
+function bankOne(game, px, py, kind) {
   game.bank[kind]++;
   if (kind in game.stats) game.stats[kind]++; // lumen / tide / calx: ever held, as updatePickups counts
   game.audio.pickup(kind);

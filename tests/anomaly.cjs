@@ -71,6 +71,13 @@ async function nodeChecks(check) {
     check('S-35: a second Overclock can\'t be taken while one is active; that site stays charged',
       g.buffs.length === 1 && siteCharged(g, 1), `buffs ${g.buffs}, site 1 charged ${siteCharged(g, 1)}`);
   }
+  { // F-6 (B-200): refused, it says why: once an approach, never right after a take, not for a buried one or while a deposit runs
+    const g = make(), S = g.anomaly.sites; S[0].kind = S[1].kind = 'overclock'; const says = f => { g.events.length = 0; f(); for (let i = 0; i < 30; i++) updateAnomalies(g, 0.01); return g.events.filter(e => e === 'anomaly-no').length; }, at = i => { g.player.x = (S[i].x + 0.5) * CELL; g.player.y = (S[i].y + 0.5) * CELL; };
+    const taken = says(() => open(g, 0)), solid = says(() => at(1)), again = says(() => open(g, 1)), why = g.anomaly.why, stay = says(() => {}), away = says(() => { g.player.x += 3 * CELL; }), back = says(() => at(1));
+    const asleep = says(() => at(0)), sleep = g.anomaly.why, awake = says(() => { g.player.x += 3 * CELL; for (let i = 0; i < 5; i++) updateAnomalies(g, 0.01); g.stats.time += ANOMALY_RECHARGE_S - 20; at(0); }), soon = g.anomaly.why;
+    check('F-6 a star that can\'t be taken says why, once an approach: its kind is on, or it sleeps and for how long; nothing after a take or in rock',
+      [taken, solid, again, stay, away, back, asleep, awake].join() === '0,0,1,0,0,1,1,1' && /^Overclock is already on\. Bank some cargo/.test(why) && /asleep\. It wakes in 5 min$/.test(sleep) && /wakes in 20 s$/.test(soon), JSON.stringify({ n: [taken, solid, again, stay, away, back, asleep, awake], why, sleep, soon }));
+  }
   // Ends: a Nexus deposit that banks ≥ 1 item, a Relay deposit; not a 0-item visit, a death or a mode switch.
   {
     const buffed = (mode = 'drift') => { const g = make(4242, mode); g.buffs = ['overclock']; return g; };

@@ -38,7 +38,7 @@ go in `08-Systems-Reference-7.md`.
 - **Road preview** (S-117d, D-485): `roadPreview(game)` → `[{ x0, y0, x1, y1, open, blocks }]`, kept in `game.road.pv` and worked out anew only on a
   new core cell, carried state, road build, or a change to a cell on it. `drawRoadPreview` draws it over the darkness, explored cells only.
 - **Home ore** (S-116a, D-486): `home.js` `yieldOne(game, x, y, kind)`: every item an ore cell yields goes through it; inside `nexusLight()` with
-  Radiance ≥ 1 it goes to the bank at once (the streak is only a picture), else `spawnPickup`. `drawHomeRing` draws the reach. `homelight.cjs`, gate `homerun`.
+  Radiance ≥ 1 it goes to the bank at once (the streak is only a picture), else `spawnPickup`. Loose ore in that light banks too, one a `DEPOSIT_TICK_S` (`bankLoose`, D-540). `drawHomeRing` draws the reach. `homelight.cjs`, gate `homerun`.
 - **Old works** (S-118a1, D-487, D-489): `work.js`: `workSites` (last step of `siteChain`), `makeWorks` opens the halls, `workNodes(game)` = the road nodes they add
   (machine, posts, once awake the missing ones). `road.js`: `R.nodes` = Beacons + those; `l.bc` = a Beacon at an end, `l.ends` its nodes; `build` lists what is joined in
   `R.wake`, `roadJoined` (once a frame) wakes it. `workCell` refuses placing. `works.cjs`; a test about Beacons alone calls `clearWorks(g)`. S-118a2 (D-491): an awake machine

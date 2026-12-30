@@ -6,6 +6,8 @@ export const KEEP = 'keep', NOW = 'now';
 const TOAST_MIN = 0.8, toastQ = [];
 let toastTimer = 0, toastShown = 0, toastKeep = false;
 const el = () => document.getElementById('toast');
+/** The words, in the HUD and in the Nexus sheet's own line (D-540: a sheet over play hides the HUD's); null: gone. */
+function put(msg) { for (const e of [el(), document.getElementById('sheet-toast')]) { if (msg !== null) e.textContent = msg; e.classList.toggle('show', msg !== null); } }
 export function toast(msg, ms = 2600, tier = '') {
   const keep = tier === KEEP;
   if (!msg) return;
@@ -18,7 +20,7 @@ export function toast(msg, ms = 2600, tier = '') {
     if (!toastQ.some(q => q.msg === msg) && toastQ.length < 3) toastQ.push({ msg, ms, tier });
     return;
   }
-  t.textContent = msg; t.classList.add('show');
+  put(msg);
   toastTimer = ms / 1000; toastShown = 0; toastKeep = keep;
 }
 export function tickToast(dt) {
@@ -26,9 +28,9 @@ export function tickToast(dt) {
   toastTimer -= dt; toastShown += dt;
   if (toastTimer > 0) return;
   const next = toastQ.shift();
-  if (next) toast(next.msg, next.ms, next.tier); else el().classList.remove('show');
+  if (next) toast(next.msg, next.ms, next.tier); else put(null);
 }
 /** A toast is on the screen now. */
 export const toastUp = () => toastTimer > 0;
 /** A world's toasts never carry into the next. */
-export function clearToasts() { toastQ.length = 0; toastTimer = 0; el().classList.remove('show'); }
+export function clearToasts() { toastQ.length = 0; toastTimer = 0; put(null); }

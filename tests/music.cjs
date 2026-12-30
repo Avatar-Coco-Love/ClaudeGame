@@ -5,11 +5,14 @@ const { newWorld } = require('./pinworld.cjs');
 
 // Runs in the page. `states` is a list of [fromSecond, state] (state null = title screen); the music is stepped at 60 Hz
 // with the audio clock faked to the step time (as audio.cjs renderSfx does), then rendered and measured.
-async function renderMusic([states, secs, { music = 50, volume = 70, seed = 4242, only = null } = {}]) {
+async function renderMusic([states, secs, { music = 50, volume = 70, seed = 4242, only = null, phone = false } = {}]) {
   const { Audio } = await import('/src/audio.js');
   const { Music } = await import('/src/music.js');
   const sr = 22050, n = Math.floor(sr * secs), ctx = new OfflineAudioContext(1, n, sr);
-  const a = new Audio(); a.ctx = ctx; a.master = ctx.createGain(); a.setVolume(volume / 100); a.master.connect(ctx.destination);
+  const a = new Audio(); a.ctx = ctx; a.master = ctx.createGain(); a.setVolume(volume / 100);
+  let out = a.master; // F-16 `phone`: what a phone's small speaker leaves, two highpasses at 450 Hz (24 dB an octave)
+  if (phone) for (const Q of [0.54, 1.31]) { const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 450; f.Q.value = 20 * Math.log10(Q); out.connect(f); out = f; }
+  out.connect(ctx.destination);
   let now = 0; Object.defineProperty(ctx, 'currentTime', { get: () => now });
   const m = new Music(a); m.setSeed(seed); m.setLevel(music / 100);
   const C = await import('/src/config.js'), padGain = C.MUSIC_PAD.gain, bellGain = C.MUSIC_BELL.gain, pulseGain = C.MUSIC_PULSE.gain;
