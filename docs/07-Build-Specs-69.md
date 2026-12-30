@@ -3,7 +3,7 @@
 Continues `07-Build-Specs-68.md`. Step 3 of `04-Roadmap-14.md`, one PR each: **S-123** the card (Build 438), **S-124** the Log button and fuller entries (Build 440), **S-125** the creatures (Build 441); both in part 70.
 No save change in any (the Log has its own key). *Measured* = run in Design 437 on a scratch copy of v1.40.377; the whole smoke ran on it.
 
-## S-123 — the first-find card (F-8, F-9, F-14, F-15, F-18, F-20, the rest of F-11)
+## S-123 — ✅ built (438, D-533) — the first-find card (F-8, F-9, F-14, F-15, F-18, F-20, the rest of F-11)
 **The rule.** The first time a kind is met, one card says what it is and what to do, with its picture. **The world holds still under it, in Drift and Surge alike,** until the player closes it. It comes once a kind, ever, for all 19 kinds of the Log.
 It takes the place of S-115b's "what to do" toast; "Log: Knot done (4 / 19)" stays a toast.
 

@@ -27,8 +27,8 @@ go in `08-Systems-Reference-7.md`.
 - **The Log** (S-115a, D-478): `log.js` `LOG` (17 rows: glyph, rule ≤ 90 characters (D-480), ring, `met`, `count` or `on` event), `scanLog`, `LogBook`
   (key `lumencore.log.v1`: `{ met, done }`; `tick` per played frame, scans each `LOG_SCAN_S`; `look` in `persist`; `fill` once from an
   old save). Sheet `logui.js`, any `[data-open="log"]` button. The Guide rows named in part 5 (Knot … Antipode) are Log rows
-  now. A new site kind needs a `LOG` row, with `hail` unless a toast already says what to do. `log.cjs`.
-- **The first meeting** (S-115b, D-497): `scanLog` returns `{ met, done, changed }` (ids new now); `LogBook.look` hands them to `hail.js` `Hail.hear` (never a fill's). `Hail.step`
+  now. A new site kind needs a `LOG` row and its texts in `finds.js` (S-123). `log.cjs`.
+- **The first meeting** (S-115b, D-497; since S-123 a card, part 7): `scanLog` returns `{ met, done, changed }` (ids new now); `LogBook.look` hands them to `hail.js` `Hail.hear` (never a fill's). `Hail.step`
   (after the frame's own toasts): first-done toasts at once; a met kind waits in `todo` until not `held` and a live one is in the light (`inLight`; a Bolide where it lies now, B-188). `drawHail`: the ring. `hail.cjs`.
 - **Reach rings** (D-493): `relayRingA`, `sinkRingA`, `wardRingA` give the alpha or 0. `power.cjs`.
 - **Light roads** (S-117a, D-479): `road.js` `roadGraph(game)` → `{ links, powered }`, derived from `game.beacons` + cells, rebuilt only when

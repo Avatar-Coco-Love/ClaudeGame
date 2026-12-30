@@ -5,10 +5,10 @@
 //   met(g, near)  the kind is in front of you: `near(x, y)` = that cell is explored and within the core's light
 //   count(g)      how many this world shows spent well (chords resolved, knots freed …); a rise adds to `done`
 //   on            instead of count: the event that adds one (a kind whose world state forgets, or is never kept)
-//   hail          what to do, said at the first meeting (S-115b, hail.js); none where another toast says it already
 //   had(g)        for `on` / unsaved kinds: what an existing save still shows, for the one fill below
 // A world is counted from what it holds when first looked at, so a reload never counts twice. An existing save with no Log
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
+// `told` (S-123): the kinds whose first-find card was shown (hail.js); a Log stored before it counts all it had met as told, as the fill does.
 import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, GEL_BEAD_RGB,
   RIPPLE_PRISMS, SPIRE_MARK_COLOR, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
 import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE } from './config-2.js';
@@ -34,7 +34,6 @@ export const LOG = [
     line: 'Open its rock and fly through: a boost until you next deposit. The site wakes again later.',
     met: (g, near) => g.anomaly.sites.some(s => !s.void && near(s.x, s.y)), had: g => ANOMALY_IDS.filter((_, i) => g.stats.kinds & (1 << i)).length },
   { id: 'vault', glyph: '▣', hue: '#ffffff', name: 'Vault', ring: 'Deep and out',
-    hail: 'Vault: cut in and break the white cache',
     line: `Cut through its shell and break the white cache: ${VAULT_LOOT.shard} ${G('shard')} and ${VAULT_LOOT.prism} ${G('prism')} burst out.`,
     met: (g, near) => plain(g).some(at(near)), count: g => plain(g).filter(cracked(g)).length },
   { id: 'rift', glyph: '❖', hue: rgb(RIFT_RGB), name: 'Rift', ring: 'Any ring, near you',
@@ -42,35 +41,27 @@ export const LOG = [
   { id: 'weather', glyph: '≋', hue: '#7dffb8', name: 'Weather', ring: 'Everywhere', on: 'weather-end',
     line: `Drift: ${auroraLine()} Surge: a storm brings more Glitches.`, met: g => !!g.weather.kind },
   { id: 'wander', glyph: '✵', hue: WANDER_HUE, name: 'Wanderer', ring: 'Any ring, near you', on: 'wander',
-    hail: 'Wanderer: stay close to it, never beam it',
     line: WORDS.wander,
     met: (g, near) => { const v = g.wander.visit; return !!v && v.gone === null && near(Math.floor(v.x / CELL), Math.floor(v.y / CELL)); } },
   { id: 'chord', glyph: '∴', hue: CHORD_EDGE, name: 'Chord', ring: VD,
-    hail: `Chord: break all its cells within ${CHORD_WINDOW_S} s`,
     line: `Break all its cells within ${CHORD_WINDOW_S} s, or it falls silent. Carve in first; Arc and Pulse help.`,
     met: (g, near) => live(g.chords).some(at(near)), count: g => spent(g.chords, 1) },
   { id: 'seep', glyph: '∘', hue: SEEP_HUE, name: 'Seep', ring: VD,
-    hail: 'Seep: open it, light floods your tunnels',
     line: WORDS.seep,
     met: (g, near) => live(g.seeps).some(at(near)), count: g => live(g.seeps).filter(s => s.woke).length },
   { id: 'bolide', glyph: '⬡', hue: BOLIDE_HUE, name: 'Bolide', ring: VD,
-    hail: 'Bolide: carve a wide way, touch it, tow it',
     line: `Carve a way 2 wide and touch it to tow it. At the Nexus it banks ${range(BOLIDE_PAY)}.`,
     met: (g, near) => live(g.bolides).some(at(near)), count: g => spent(g.bolides, 1) },
   { id: 'knot', glyph: '✸', hue: KNOT_EDGE, name: 'Knot', ring: VD,
-    hail: "Knot: don't cut it, carve round it",
     line: WORDS.knot,
     met: (g, near) => live(g.knots).some(at(near)), count: g => spent(g.knots, 1) },
   { id: 'seam', glyph: '⌐', hue: SEAM_EDGE, name: 'Seam', ring: VD,
-    hail: 'Seam: cut it from a bright end, cell by cell',
     line: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${range(SEAM_PAY)}.`,
     met: (g, near) => live(g.seams).some(cellsNear(g, near)), count: g => spent(g.seams, 1) },
   { id: 'work', glyph: '⋈', hue: rgb(BEACON_RGB), name: 'Old work', ring: VD,
-    hail: 'Old work: set a Beacon in the gap',
     line: WORDS.work,
     met: (g, near) => live(g.works).some(cellsNear(g, near)), count: g => live(g.works).filter(s => s.awake).length },
   { id: 'gel', glyph: '◍', hue: rgb(GEL_BEAD_RGB), name: 'Gel and Ripple', ring: 'Deep',
-    hail: `Gel slows you; touch its beads for ${G('prism')}`,
     line: `Slows you; its beads give ${G('prism')}. Catch the Ripple (Drift: touch it, Surge: beam it) for ${RIPPLE_PRISMS} ${G('prism')}.`,
     met: (g, near) => live(g.gel).some(cellsNear(g, near)), count: g => g.gel.ripples.reduce((n, r) => n + (r ? r.kills + r.tags : 0), 0),
     had: g => g.gel.ripples.filter(r => r && r.state === 'gone').length },
@@ -78,18 +69,14 @@ export const LOG = [
     line: WORDS.spire,
     met: g => g.spires.some(s => s.seen), count: g => g.spires.filter(s => s.lit).length },
   { id: 'temper', glyph: '⊠', hue: TEMPER_EDGE, name: 'Temper', ring: 'Kiln',
-    hail: 'Temper: it cuts once your beam runs hot',
     line: `Keep your beam on it: it cuts once the heat arc passes the tick. Pays ${Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${G(k)}`).join(' and ')}.`,
     met: (g, near) => live(g.tempers).some(cellsNear(g, near)), count: g => live(g.tempers).filter(s => s.paid).length },
   { id: 'lock', glyph: '⊡', hue: rgb(LOCK_RGB), name: 'Locked vault', ring: 'Shoal and Kiln',
-    hail: 'Locked vault: its rule is in the Log',
     line: `Shoal: cut the shell against the current. Kiln: it cuts only for ${LOCK_SOFT_S} s after each flare.`,
     met: (g, near) => locks(g).some(at(near)), count: g => locks(g).filter(cracked(g)).length },
   { id: 'gyre', glyph: '✺', hue: rgb(GYRE_RGB), name: 'The Gyre', ring: 'Shoal', ...lair(GYRE_RING),
-    hail: 'The Gyre: cut its bright plate',
     line: 'It pulls you round. Cut the bright plate as it steps on (Surge: any plate), then the core.' },
   { id: 'crucible', glyph: '⬣', hue: rgb(BOSS_KEY_RGB), name: 'The Crucible', ring: 'Kiln', ...lair(KILN_RING),
-    hail: 'The Crucible: cut its lit plate',
     line: 'Cut the lit plate, then each next one (Surge: any plate), then the core. Dodge its flares.' },
   { id: 'triad', glyph: '△', hue: TRIAD_HUE, name: 'The Triad', ring: 'Kiln', ...risen('triad'),
     line: 'Linked Nodes are shielded; rock between two cuts the link. Break all 3, then the Heart.' },
@@ -101,12 +88,14 @@ const IDS = new Set(LOG.map(r => r.id));
 
 /** A stored log, trusted for nothing: known ids only, met = 1, done = a whole count ≥ 1 (which is also met). */
 export function cleanLog(v) {
-  const out = { met: {}, done: {} };
+  const out = { met: {}, done: {}, told: {} };
   if (!v || typeof v !== 'object') return out;
+  const has = (o, id) => !!o && typeof o === 'object' && Object.hasOwn(o, id) && o[id] === 1;
   for (const id of IDS) {
     const n = v.done && typeof v.done === 'object' && Object.hasOwn(v.done, id) ? v.done[id] : 0;
     if (Number.isInteger(n) && n > 0) out.done[id] = n;
-    if (out.done[id] || (v.met && typeof v.met === 'object' && Object.hasOwn(v.met, id) && v.met[id] === 1)) out.met[id] = 1;
+    if (out.done[id] || has(v.met, id)) out.met[id] = 1;
+    if (out.met[id] && (!v.told || has(v.told, id))) out.told[id] = 1;
   }
   return out;
 }
@@ -138,6 +127,7 @@ export function scanLog(log, g, { fill = false, events = [] } = {}) {
     if (r.on && events.includes(r.on)) add(r.id, 1);
     if (!log.met[r.id] && r.met(g, near)) { log.met[r.id] = 1; met.push(r.id); changed = true; }
   }
+  if (fill && log.told) Object.assign(log.told, log.met); // what an existing save has seen needs no card
   base.set(g, was);
   return { met, done, changed };
 }

@@ -38,3 +38,10 @@
 - Rejected: ▤ in ♪'s place (muting would take a trip to the title); ≡ opening the pause menu with the Log in it (two taps, and ≡ goes to the title in every guide and habit; worth asking on its own, Q-088); ▤ beside ♪ (runs into the bank card at 360–412 px).
 - **An entry has a picture and the card's words,** one text for both. Ends D-480's 90 characters, which made the texts players could not follow.
 - **Creatures get rows, no cards, no kill counts.**
+
+## D-533 — Build 438: which finds still get a card (S-123 built)
+- **Only a live, unspent one opens a card:** never an opened vault, a lit Spire, a boss that is down, a sleeping Anomaly (`inLight`). So a kind done before its card came needs no rule of its own: it is told at the next live one, once, as D-531's "all 19 kinds" says.
+- **What passes goes first** (Rift, weather, Wanderer) when several wait: the others will still be there in a minute.
+- **An event's toast stays whenever its card can't open that instant** (also with another toast up), so its news is never lost.
+- **The card's seconds are the ones left** (weather, Rift), not the full length: a held-back card would say something untrue.
+- Rejected: "done" counts as told (a storm or an Aurora is done by waiting, so it would end untold); 15–17 cells across for the bosses' pictures (at 96 px they read better at 11).

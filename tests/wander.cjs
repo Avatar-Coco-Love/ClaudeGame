@@ -3,7 +3,7 @@
 // a beam sends it off; when it comes and what it waits for; death, a mode switch, a hidden page and a reload in mid-visit; a Beacon and
 // woven rock in its way stand; the Log; the pay's gate (tools/wanderrun.mjs). Browser: it comes in play, is seen in the dark, its mark, its
 // gift's toast, reduced motion. WANDER_SHOT=prefix writes screenshots.
-const { newWorld } = require('./pinworld.cjs'), { until } = require('./waits.cjs');
+const { newWorld, findCard } = require('./pinworld.cjs'), { until } = require('./waits.cjs');
 const J = JSON.stringify, SEEDS = 24, OUT = [12, 25, 40, 60, 85, 110];
 const go = (more = {}) => ({ move: { x: 0, y: 0 }, aim: null, fire: false, ...more });
 
@@ -94,7 +94,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       clearToasts(); g.wander.start = g.stats.time; });
     const came = await until(pg, () => !!window.__lumen.game.wander.visit, null, 9000);
     await pg.evaluate(() => { const g = window.__lumen.game, up = g.update.bind(g); window.__near = 7; g.update = (dt, i) => { const v = g.wander.visit; if (v && window.__near) { g.player.x = v.x + window.__near * 32; g.player.y = v.y; g.player.vx = g.player.vy = 0; } return up(dt, i); }; });
-    const said = await until(pg, () => /^✵ Wanderer: stay close to it, never beam it$/.test(document.getElementById('toast').textContent), null, 9000);
+    const said = (await findCard(pg, 'wander', 9000)) === 'wander' && (await pg.evaluate(() => document.getElementById('find-act').textContent)) === "Fly beside it for 20 seconds and it leaves you a gift. Don't shoot it, or it runs away.";
     // Its own pixels over the darkness, against the same place without it; still under reduced motion, turning without.
     await until(pg, () => window.__lumen.game.wander.visit?.age > 2.5);
     const px = await pg.evaluate(async () => { const L = window.__lumen, g = L.game, { drawWander, drawWanderMark } = await import('/src/wanderview.js'), c = document.createElement('canvas'); c.width = c.height = 240; const k = c.getContext('2d', { willReadFrequently: true }), v = g.wander.visit;
@@ -102,7 +102,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       const diff = (a, b) => a.reduce((s, q, i) => s + (Math.abs(q - b[i]) > 40 ? 1 : 0), 0), a = look(true, 1), wide = a.reduce((m, q, i) => (q > 120 ? Math.max(m, Math.abs(i % 240 - 120)) : m), 0); const lights = g.wander.lights.length;
       let marks = 0; drawWanderMark(new Proxy({}, { get: (_, q) => (q === 'fill' ? () => { marks++; } : () => {}), set: () => true }), g, 0.1); return { wide, turn: diff(a, look(true, 2)), still: diff(look(false, 1), look(false, 2)), lights, marks }; });
     if (shot) await pg.screenshot({ path: `${shot}-dark-${vw}.png` });
-    check(`S-118b ${tag}: it comes in play by its clock; the first one is named; a star 4 cells across that turns (still under reduced motion), a light of its own and a mark on the map`, came && said && px.wide >= 58 && px.wide <= 76 && px.turn > 200 && px.still === 0 && px.lights === 1 && px.marks === 1, J({ came, said, px }));
+    check(`S-118b ${tag}: it comes in play by its clock; the first one has its card; a star 4 cells across that turns (still under reduced motion), a light of its own and a mark on the map`, came && said && px.wide >= 58 && px.wide <= 76 && px.turn > 200 && px.still === 0 && px.lights === 1 && px.marks === 1, J({ came, said, px }));
     await pg.evaluate(() => { window.__near = 3; window.__lumen.game.wander.visit.near = 17; });
     await until(pg, () => window.__lumen.game.wander.visit?.near > 18.5); if (shot) await pg.screenshot({ path: `${shot}-near-${vw}.png` });
     const gift = await until(pg, () => /^The Wanderer leaves 16 ◆ \+ 3 ▲$|^The Wanderer leaves 12 ◆$/.test(document.getElementById('toast').textContent), null, 6000), saved = await pg.evaluate(() => { const g = window.__lumen.game, s = JSON.parse(localStorage.getItem('lumencore.save.v1') || 'null'); return s ? s.pickups.filter(p => p[3] === 1).length : Object.keys(localStorage); });

@@ -45,6 +45,7 @@ const OVERLAYS = [
   ['place ring', '#place-menu', async pg => { await inGame(pg); await pg.evaluate(() => { const L = window.__lumen; Object.assign(L.game.craft, { beacon: 1, relay: 1, sink: 1, ward: 1, decoy: 1, geode: 1 }); }); await pg.waitForTimeout(200);
     await pg.evaluate(() => document.getElementById('beacon-btn').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))); await pg.waitForTimeout(400); }, '#place-ring button'], // S-114b
   ['pause', '#pause', async pg => { await inGame(pg); await pg.keyboard.press('Escape'); }, '#pause-resume'], // S-114a
+  ['first find', '#find', async pg => { await inGame(pg); await pg.evaluate(() => window.__lumen.findCard.show('spire', 'drift', 0, () => {})); }, '#find-ok'], // S-123
   ['ending', '#ending', async pg => { await atNexus(pg); await pg.tap('#matrix-btn'); await pg.waitForTimeout(200); await pg.tap('#ending-open'); }, null],
 ];
 

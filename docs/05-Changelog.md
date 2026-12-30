@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.379 — 2026-12-30
+**A card for every first find.** The first time you meet something, a card with its picture says what it is and what to do.
+- The game waits while the card is open, in Drift and in Surge. Close it with "Got it", Enter, Space, Esc or your phone's back. A tap or key you were already holding won't close it by accident.
+- All 19 kinds in your Log get one: Knots, Chords, Seeps, Wanderers, the green sky, Spires, the bosses and the rest. Each card comes once, ever.
+- At most one card a minute, and never while an enemy is near. If one had to wait, it comes the next time you meet that kind.
+- What your Log already knows gets no card.
+
 ## v1.40.378 — 2026-12-30
 **Planned: a card for every first find.** Nothing in the game changes yet.
 - The first time you meet something, a card with its picture will say what it is and what to do. The game will wait until you close it, in Drift and in Surge.
@@ -81,15 +88,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - With every Core Matrix row at level 3 and no Lumen ● yet, the hint line says what gold Lumen buys, how far out it lies, and how far out you are.
 - When your bank first covers a Research, you're told, and the Core Matrix opens on Research that one time.
 - The Echo's row says what it does for you: it mines beside you, a quarter more ore, or defends you.
-
-## v1.39.363 — 2026-12-27
-**Bolides and Seams pay what the trip is worth.** Measured again against a miner who empties the whole hold, two finds paid less than the digging they took you from. The same in Drift and Surge.
-- A Bolide towed home banks 8–12 ◆ and 2–4 ▲ (was 6–9 and 1–2).
-- A Seam cut end to end pays 5–8 ◆ and 5–7 ▲ (was 5–7 and 4–6).
-- Many light pools on screen at once draw about a third faster.
-
-## v1.39.362 — 2026-12-26
-**A shorter way home.** When your hold keeps filling far from the Nexus, the game now tells you about the Relay ⊕, which banks your cargo out there.
-- After two trips that filled up 36 cells out or more, "Cargo full" names it instead of the arrow. Close to home it points to the arrow again.
-- Back at the Nexus, once you can pay for one, the hint line says where to craft it. Craft or place a Relay and both lines are gone for good.
-- The Relay's row in Craft says what it is worth: a miner far out earns a third more with one.

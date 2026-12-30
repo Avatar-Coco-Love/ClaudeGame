@@ -17,6 +17,13 @@ const answer = (page, pick) => page.evaluate(pick => { const o = document.getEle
   if (!o || o.classList.contains('hidden')) return '';
   const t = document.getElementById('askbox-title').textContent + ' ' + document.getElementById('askbox-text').textContent; o.querySelector(`[data-pick="${pick}"]`).click(); return t; }, pick);
 
+/** S-123: closes the first-find card if one is open, as a player does (its first 0.6 s take no answer). Returns its kind, or ''. The world stands under it. */
+const closeFind = page => page.evaluate(async () => { const o = document.getElementById('find');
+  if (!o || o.classList.contains('hidden')) return '';
+  const id = o.dataset.find; for (let t = performance.now(); !o.classList.contains('hidden') && performance.now() - t < 5000;) { document.getElementById('find-ok').click(); await new Promise(q => setTimeout(q, 30)); } return id; });
+/** The same, waiting up to `ms` for kind `id`'s card. */
+const findCard = (page, id, ms = 8000) => page.waitForFunction(id => { const o = document.getElementById('find'); return o && !o.classList.contains('hidden') && o.dataset.find === id; }, id, { timeout: ms }).then(() => closeFind(page), () => '');
+
 /** A New World in the title's slot; one already there is replaced (`pick` answers otherwise). Returns the question asked, or ''. */
 async function newWorld(page, tap = false, r = PIN_R, pick = 'replace') {
   await page.evaluate(r => { window.__rnd = Math.random; Math.random = () => r; }, r);
@@ -44,7 +51,7 @@ function run() {
     detail: hits.slice(0, 12).join(', ') + (hits.length > 12 ? ` … ${hits.length} in all` : '') }];
 }
 
-module.exports = { answer, run, unpinned, newWorld, skipOffer, PIN_R };
+module.exports = { answer, closeFind, findCard, run, unpinned, newWorld, skipOffer, PIN_R };
 if (require.main === module) {
   const res = run();
   for (const r of res) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : ': ' + r.detail}`);
