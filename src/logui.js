@@ -13,7 +13,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 export const LOG_WORDS = `Rings, from the Nexus out: ${RINGS.map(r => r.name).join(', ')}.`;
 
 /** One row, `st` = '?', 'met' or 'done'; the words are `mode`'s. */
-function row(r, st, mode, fresh, done = 0) {
+function row(r, st, mode, fresh, done = 0, locks = {}) {
   const li = el('li', 'log-row ' + (st === '?' ? 'unmet' : st)); li.dataset.log = r.id;
   if (st === '?') { const g = el('span', 'g-glyph', r.glyph); g.setAttribute('aria-hidden', 'true'); li.append(g, el('b', null, '?'), el('small', null, `Not met yet · ${r.ring}`)); return li; }
   const t = findText(r.id, mode), pic = el('div', 'log-pic'), top = el('div', 'log-top'), main = el('div', 'g-main'), name = el('b', null, r.name);
@@ -21,6 +21,10 @@ function row(r, st, mode, fresh, done = 0) {
   if (fresh.includes(r.id)) top.append(el('span', 'log-new', 'New'));
   if (st === 'done') { const m = el('span', 'log-mark', `✓ ${done}`); m.setAttribute('aria-label', `Done ${done} times`); top.append(m); }
   main.append(top, el('small', 'log-ring', r.ring), el('p', 'log-is', t.is)); li.append(pic, main, el('p', 'log-act', t.act));
+  if (r.id === 'lock' && locks.flare) { // D-539: each lock met says its own rule; both, by their rings
+    const p = li.lastChild, act = findText('lock', mode, 0, 'flare').act;
+    if (locks.tide) p.textContent = `Shoal: ${t.act} Kiln: ${act}`; else p.textContent = act;
+  }
   return li;
 }
 
@@ -28,7 +32,7 @@ function row(r, st, mode, fresh, done = 0) {
 export function renderLog(head, list, foes, log, mode = 'drift', fresh = []) {
   const n = logCounts(log);
   head.textContent = `Met ${n.met} · Done ${n.done} of ${n.of}`;
-  list.replaceChildren(...LOG.map(r => row(r, logState(log, r.id), mode, fresh, log.done[r.id])));
+  list.replaceChildren(...LOG.map(r => row(r, logState(log, r.id), mode, fresh, log.done[r.id], log.locks)));
   foes.replaceChildren(...FOES.map(r => row(r, log.foes[r.id] ? 'met' : '?', mode, fresh)));
 }
 

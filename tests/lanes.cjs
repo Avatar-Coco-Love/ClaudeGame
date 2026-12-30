@@ -25,6 +25,8 @@ async function runLanes(jobs, { browser, launch, check, time = (name, fn) => fn(
 function unrun(smoke = fs.readFileSync(path.join(__dirname, 'smoke.cjs'), 'utf8')) {
   const inline = new Map([...smoke.matchAll(/^const (\w+) = require\('\.\/(\w+)\.cjs'\)/gm)].map(m => [m[1], m[2]]));
   const ran = new Set([...smoke.matchAll(/^    job\('[^']+', browser => (?:require\('\.\/(\w+)\.cjs'\)|(\w+))\.browserChecks\(/gm)].map(m => m[1] || inline.get(m[2])));
+  const table = smoke.match(/^    for \(const \[f, env, label\] of \[\n([\s\S]*?)^    \]\) job\(f, browser => require\(`\.\/\$\{f\}\.cjs`\)\.browserChecks\(/m); // Build 443: rows run only while that loop hands each to job
+  if (table) for (const m of table[1].matchAll(/\['(\w+)', '\w+', '[^']+'\]/g)) ran.add(m[1]);
   return fs.readdirSync(__dirname).filter(f => f.endsWith('.cjs') && /function browserChecks\s*\(/.test(fs.readFileSync(path.join(__dirname, f), 'utf8'))).map(f => f.slice(0, -4)).filter(n => !ran.has(n) && n !== 'tutoffer');
 }
 
@@ -35,7 +37,7 @@ async function nodeChecks(check) {
   const r = await runLanes(['a', 'z', 'b', 'c', 'd', 'e'].map(job), { browser: {}, launch: async () => (open++, { close: async () => { open--; } }), check: (n, ok) => said.push([n, ok]), lanes: 2, alone: ['z'] });
   check('audit 419 lanes: two files at once, a timing file only by itself and last, a throw is a FAIL and stops no other file',
     most === 2 && aloneMost === 1 && open === 0 && r.done.length === 6 && r.done[5] === 'z' && r.bad.join() === 'c' && said.filter(s => !s[1]).length === 1, JSON.stringify({ most, aloneMost, open, done: r.done.join(''), said }));
-  const lost = unrun(), src = fs.readFileSync(path.join(__dirname, 'smoke.cjs'), 'utf8').replace(/^    job\('ask'.*$/m, '');
+  const lost = unrun(), src = fs.readFileSync(path.join(__dirname, 'smoke.cjs'), 'utf8').replace(/\['ask', 'ASK_SHOT', '[^']+'\],/, '');
   check('audit 419: every test file with browserChecks has its job in smoke.cjs (one taken out is noticed)', !lost.length && unrun(src).join() === 'ask', lost.join(', '));
 }
 

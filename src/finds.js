@@ -10,6 +10,10 @@ const G = k => RESOURCE[k].glyph;
 const pay = P => `${P.veil.shard}–${P.deep.shard} ${G('shard')} and ${P.veil.prism}–${P.deep.prism} ${G('prism')}`;
 const split = s => { const k = s.search(/[.!] /) + 1; return { is: s.slice(0, k), act: s.slice(k + 1) }; };
 
+// D-539: a locked vault by its own rule (lock.js): the Shoal's in the current, the Kiln's with its flares.
+const LOCK_TIDE = { act: 'The current pushes you along the green arrows. Cut the ring from the side they point to.' };
+const LOCK_FLARE = { act: `Flares are hot blasts. Cut the ring in the ${LOCK_SOFT_S} seconds after one.` };
+
 export const FINDS = {
   anomaly: { is: 'A star buried in the rock. It makes you stronger for a while.', act: 'Dig it free and fly through it. The boost lasts until you bank your cargo.' },
   vault: { is: 'A ring of hard cells with a white cache inside.', act: `Cut through the ring and break the cache: ${VAULT_LOOT.shard} ${G('shard')} and ${VAULT_LOOT.prism} ${G('prism')} burst out.` },
@@ -25,10 +29,10 @@ export const FINDS = {
   gel: { is: 'Thick slime. It slows you down.', act: `Touch the beads in it: each gives ${G('prism')}. The ring that swims in it is the Ripple. Catch it for ${RIPPLE_PRISMS} ${G('prism')}: touch it in Drift, beam it in Surge.` },
   spire: { is: `One of ${SPIRE_WORD.toLowerCase()} dark Spires. Lighting them all is your goal.`, act: WORDS.spire },
   temper: { is: "Rock that a cold beam can't cut.", act: `Keep your beam on it until it runs hot: then it cuts. Pays ${Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${G(k)}`).join(' and ')}.` },
-  lock: { is: 'A vault with a rule of its own.', act: `Shoal: Cut its ring against the current. Kiln: Its ring cuts only for ${LOCK_SOFT_S} seconds after each flare.` },
+  lock: { is: 'A vault with a rule of its own.', ...LOCK_TIDE },
   gyre: { is: 'A boss. It pulls you round.', act: 'Cut the bright plate each time it moves on (Surge: any plate). When the plates are gone, cut the core.' },
   crucible: { is: 'A boss. It throws flares.', act: 'Cut the lit plate, then each next one (Surge: any plate), then the core. Dodge its flares.' },
-  triad: { is: 'A boss in three parts.', act: 'Linked Nodes are shielded. Get rock between two of them to cut the link. Break all 3, then the Heart.' },
+  triad: { is: 'A boss in three parts, called Nodes, with a Heart.', act: 'Linked Nodes are shielded. Get rock between two of them to cut the link. Break all 3, then the Heart.' },
   anti: { is: 'A boss. It always stands opposite you.', act: 'It opens only when rock stops it from reaching that spot. Move so that rock is in its way, then beam it.' },
 };
 function riftAct(s) { return `Mine all of it before it turns back. You have ${secs(s)}. An arrow points to it when it is off the screen.`; }
@@ -41,9 +45,9 @@ const THIEF = 'most of what it took falls back out', piece = n => `${n} piece${n
 const WAY = `When a spot near you glows, it comes up there: move at least ${Math.ceil(BURROW_DODGE)} cells away. You can shoot it only while it is out.`;
 const SWARM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][SWARM_N] || String(SWARM_N);
 export const CREATURES = {
-  glitch: { drift: { is: 'It lives only in Surge.', act: `In Drift there are none. In Surge it hunts you and ${HURTS}.` },
+  glitch: { drift: { is: 'It lives only in Surge.', act: `In Surge it hunts you and ${HURTS}.` },
     surge: { is: `It hunts you and ${HURTS}.`, act: `Shoot it before it reaches you: ${DROPS}. It can't pass through rock, and the Nexus pushes it away.` } },
-  spitter: { drift: { is: 'It lives only in Surge.', act: 'In Drift there are none. In Surge it keeps its distance and shoots at you.' },
+  spitter: { drift: { is: 'It lives only in Surge.', act: 'In Surge it keeps its distance and shoots at you.' },
     surge: { is: 'It keeps its distance and shoots at you.', act: `It glows orange just before each shot. Go behind rock, or shoot its shot down. Shoot the Spitter itself and ${DROPS}.` } },
   burrower: { drift: { is: `It digs up to you and eats up to ${piece(BURROW_BITE)} of your cargo.`, act: WAY },
     surge: { is: 'It digs up to you through the rock and hits you hard.', act: WAY } },
@@ -57,11 +61,12 @@ export const CREATURES = {
     surge: { is: 'Two hunters that come from two sides. Each hurts when it touches you.', act: `Shoot one: ${PAYS}, and the other one runs away.` } },
 };
 
-/** { is, act } for a kind or a creature (by mode): the weather's by mode; `left`: the seconds a Rift or the weather still has (0 or none: its whole length). */
-export function findText(id, mode = 'drift', left = 0) {
+/** { is, act } for a kind or a creature (by mode): the weather's by mode; a locked vault's by its `lock`, 'tide' or 'flare'; `left`: the seconds a Rift or the weather still has (0 or none: its whole length). */
+export function findText(id, mode = 'drift', left = 0, lock = 'tide') {
   if (CREATURES[id]) return CREATURES[id][mode === 'surge' ? 'surge' : 'drift'];
   const f = FINDS[id];
   if (id === 'rift') return { is: f.is, act: riftAct(left || RIFT_S) };
+  if (id === 'lock' && lock === 'flare') return { is: f.is, ...LOCK_FLARE };
   if (id !== 'weather') return f;
   return mode === 'surge' ? { is: f.surge.is, act: stormAct(left || WEATHER_S) } : split(auroraLine(left || WEATHER_S));
 }

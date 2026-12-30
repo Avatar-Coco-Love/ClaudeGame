@@ -271,6 +271,7 @@ function updateHud() {
     if (ev === 'rift-call') toast(CALL_REFUSAL[g.callResult] ? CALL_REFUSAL[g.callResult](g) : 'No rift can open here', 1800, NOW); // S-63: nothing was spent
     if (ev === 'weather-end') toast(g.weather.was === 'storm' ? 'The storm passes' : 'The green sky fades', 2600, KEEP);
     if (ev === 'anomaly') { const k = ANOMALY_KINDS[g.lastBuff]; toast(`${k.name} — ${k.text} until you deposit`, 3200, KEEP); persist(); } // S-35
+    if (ev === 'anomaly-no') toast(g.anomaly.why, 3200); // F-6
     if (ev === 'buffs-end') { buffFlash(g.endedBuffs); persist(); }
     if (ev === 'burrow-bite') { // S-53c: the cargo bar flashes lilac; the first bite of a session also says why
       const bar = $('cargo-fill'); bar.classList.remove('bit'); void bar.offsetWidth; bar.classList.add('bit');

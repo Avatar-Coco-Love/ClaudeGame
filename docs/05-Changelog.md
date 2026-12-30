@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.384 — 2026-12-30
+**Small things you told us about.** Five of them, all from your feedback.
+- A star you can't take now tells you why: its power is already on, or it is asleep, and for how long. A sleeping star stays in sight as a small dim outline. Stars have a new shape, too.
+- Radiance banks loose ore lying in the Nexus's light, not only the ore you break there.
+- The Wanderer can now be heard on a phone. Its hum was too deep for a small speaker.
+- The Log explains the Shoal's and the Kiln's locked vaults each in its own words, and says what a current and a flare are. The Triad, the Glitch and the Spitter read better.
+- A message that comes while the Nexus panel is open now shows on top of it.
+
 ## v1.40.383 — 2026-12-30
 **Planned: a calm Drift, and a Nexus to defend.** Nothing in the game changes yet. The next steps are measured and written down.
 - Arc Beam will lose its slowness on rock, show the cracks where it jumps, and get upgrades of its own.

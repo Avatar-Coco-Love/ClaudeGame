@@ -69,6 +69,10 @@ export class Music {
         const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = R.hz * mul; og.gain.value = gain;
         o.connect(og); og.connect(f); o.start();
       }
+      if (R.air) { // F-16: a thin high voice past the lowpass, the only part a phone's speaker can play
+        const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.value = R.hz * R.air[0]; og.gain.value = R.air[1];
+        o.connect(og); og.connect(am); o.start();
+      }
       lfo.start();
       this[key] = { g, to: 0 };
     }

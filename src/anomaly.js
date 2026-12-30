@@ -5,6 +5,7 @@
 // Saved: `anomalies` (site index -> recharge time, taken ones only) and `buffs` (active kind ids).
 import { CELL, T, VAULT_HALF, ANOMALY_D, ANOMALY_GAP, ANOMALY_CLEAR, ANOMALY_TRIES, ANOMALY_TAKE, ANOMALY_RECHARGE_S,
   ANOMALY_KINDS, LIGHT_RADIUS } from './config.js';
+import { ANOMALY_AWAY } from './config-2.js';
 import { seededStream, insideBorder } from './world.js';
 import { SPIRE_HALF } from './spire.js';
 import { framed, freeSpires } from './grow.js';
@@ -67,6 +68,13 @@ export function buffMul(game, id) {
 export const siteCharged = (game, i) => !(i in game.anomaly.taken) && !game.anomaly.sites[i].void;
 const siteOpen = (game, s) => game.world.cells[s.y * game.world.w + s.x] === T.EMPTY;
 
+/** F-6: why the star at site i can't be taken now. */
+export function refusal(game, i) {
+  const left = game.anomaly.taken[i] - game.stats.time;
+  return siteCharged(game, i) ? `${ANOMALY_KINDS[game.anomaly.sites[i].kind].name} is already on. Bank some cargo, then take this star`
+    : `This star is asleep. It wakes in ${left > 60 ? `${Math.ceil(left / 60)} min` : `${Math.max(1, Math.ceil(left))} s`}`;
+}
+
 /** Recharge, then take: the core's centre within ANOMALY_TAKE cells of an open, charged site whose kind isn't active. */
 export function updateAnomalies(game, dt) {
   const a = game.anomaly, p = game.player, now = game.stats.time;
@@ -75,8 +83,14 @@ export function updateAnomalies(game, dt) {
   // Audit 74: not while a deposit is under way (a Relay can sit by a site): the deposit would end the buff ticks later.
   const depositing = game.atDeposit() && game.cargoTotal() > 0;
   a.sites.forEach((s, i) => {
-    if (depositing || !siteCharged(game, i) || game.buffs.includes(s.kind)) return;
-    if (Math.hypot(p.x - (s.x + 0.5) * CELL, p.y - (s.y + 0.5) * CELL) > ANOMALY_TAKE * CELL || !siteOpen(game, s)) return;
+    const d = Math.hypot(p.x - (s.x + 0.5) * CELL, p.y - (s.y + 0.5) * CELL);
+    if (a.told === i && d > ANOMALY_AWAY * CELL) a.told = -1;
+    if (d > ANOMALY_TAKE * CELL || s.void || !siteOpen(game, s) || depositing) return; // depositing: it is taken as soon as that ends
+    if (!siteCharged(game, i) || game.buffs.includes(s.kind)) { // F-6 (B-200): refused, so say why, once an approach
+      if (a.told !== i) { a.told = i; a.why = refusal(game, i); game.notify('anomaly-no'); }
+      return;
+    }
+    a.told = i; // the one just taken sleeps under the core: nothing to say
     a.taken[i] = now + ANOMALY_RECHARGE_S;
     game.buffs.push(s.kind);
     game.lastBuff = s.kind;
@@ -133,29 +147,36 @@ export function anomalyScanMarks(game, px, py, radius) {
   return out;
 }
 
-/** Hollow hexagrams (world transform): faint through rock inside the core's light, full once its cell is open. A taken
- *  (recharging) site isn't drawn. Reduced motion: no turning. Plus the take ring burst. */
+/** The star's outline, its path only: four long points with hollow sides (F-6, D-540: two crossed triangles read as a religious star). */
+export function sparkle(ctx, x, y, R, rot = 0) {
+  ctx.beginPath();
+  for (let j = 0; j <= 4; j++) {
+    const a = rot - Math.PI / 2 + j * Math.PI / 2, m = a - Math.PI / 4, px = x + Math.cos(a) * R, py = y + Math.sin(a) * R;
+    if (j) ctx.quadraticCurveTo(x + Math.cos(m) * R * 0.16, y + Math.sin(m) * R * 0.16, px, py); else ctx.moveTo(px, py);
+  }
+  ctx.closePath();
+}
+
+/** Hollow sparkles with a dot in the middle (world transform): faint through rock inside the core's light, full once its cell is open. A taken
+ *  (recharging) site is a small dim dashed one, once open. Reduced motion: no turning. Plus the take ring burst. */
 export function drawAnomalies(r, ctx, left, top, vw, vh) {
   const g = r.game, p = g.player, still = g.settings && g.settings.reducedMotion;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineJoin = 'round';
   g.anomaly.sites.forEach((s, i) => {
-    if (!siteCharged(g, i)) return;
+    const asleep = !siteCharged(g, i); if (asleep && (s.void || !siteOpen(g, s))) return;
     const x = (s.x + 0.5) * CELL, y = (s.y + 0.5) * CELL;
     if (x < left - CELL || y < top - CELL || x > left + vw + CELL || y > top + vh + CELL) return;
     const open = siteOpen(g, s);
     if (!open && Math.hypot(x - p.x, y - p.y) > LIGHT_RADIUS) return;
-    const k = ANOMALY_KINDS[s.kind], R = CELL * 0.42, rot = still ? 0 : r.time * 0.6;
-    ctx.globalAlpha = open ? 0.95 : 0.28;
-    ctx.strokeStyle = `rgb(${k.rgb})`; ctx.shadowColor = `rgb(${k.rgb})`; ctx.shadowBlur = open ? 14 : 4; ctx.lineWidth = 2;
+    const k = ANOMALY_KINDS[s.kind], R = CELL * (asleep ? 0.36 : 0.56), rot = still || asleep ? 0 : r.time * 0.6;
+    ctx.globalAlpha = asleep ? 0.4 : open ? 0.95 : 0.28;
+    ctx.strokeStyle = `rgb(${k.rgb})`; ctx.shadowColor = `rgb(${k.rgb})`; ctx.shadowBlur = asleep ? 0 : open ? 14 : 4; ctx.lineWidth = 2;
     const m = R + r.glowPad(14); // B-091 (audit 114): a blur in 'lighter' is clipped to its reach (~4 ms a draw unclipped)
     ctx.save(); ctx.beginPath(); ctx.rect(x - m, y - m, m * 2, m * 2); ctx.clip();
-    for (const off of [0, Math.PI]) {
-      ctx.beginPath();
-      for (let j = 0; j < 3; j++) { const a = rot + off - Math.PI / 2 + j * Math.PI * 2 / 3; ctx[j ? 'lineTo' : 'moveTo'](x + Math.cos(a) * R, y + Math.sin(a) * R); }
-      ctx.closePath(); ctx.stroke();
-    }
+    sparkle(ctx, x, y, R, rot); if (asleep) ctx.setLineDash([3, 3]); ctx.stroke();
+    if (!asleep) { ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(x, y, CELL * 0.07, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   });
   const ring = g.anomalyRing;

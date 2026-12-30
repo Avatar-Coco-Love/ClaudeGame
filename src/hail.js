@@ -44,8 +44,11 @@ export function inLight(g, id) {
   return ROW.get(id).met(view, shut) ? spot : null;
 }
 
+/** D-539: the kind of the locked vault at `at` (px): 'tide' or 'flare'. */
+const lockNear = (g, at) => (g.locks.tides.some(l => l.x === Math.floor(at.x / CELL) && l.y === Math.floor(at.y / CELL)) ? 'tide' : 'flare');
+
 export class Hail {
-  /** show(id, mode, seconds left, done): opens the card and calls done as it closes; told(): the stored Log has changed. */
+  /** show(id, mode, seconds left, done, which lock): opens the card and calls done as it closes; told(): the stored Log has changed. */
   constructor({ say, show = (id, mode, left, done) => done(), told = () => {}, busy = () => false, cue = () => {} }) { Object.assign(this, { say, show, told, busy, cue, done: [], gap: 0, t: 0, pulse: null }); }
 
   /** From LogBook: ids met and done for the first time ever. */
@@ -72,7 +75,7 @@ export class Hail {
     const f = this.next(g, log); if (!f) return;
     log.told[f.id] = 1; this.told(); this.gap = HAIL_GAP_S; this.pulse = null; this.cue();
     const left = f.id === 'weather' ? weatherLeft(g) : f.id === 'rift' ? Math.max(1, Math.ceil(g.rift.open.t0 + RIFT_S - g.stats.time)) : 0;
-    this.show(f.id, g.mode, left, () => { if (Number.isFinite(f.at.x)) this.pulse = { x: f.at.x, y: f.at.y, hue: ROW.get(f.id).hue, t: 0, g }; });
+    this.show(f.id, g.mode, left, () => { if (Number.isFinite(f.at.x)) this.pulse = { x: f.at.x, y: f.at.y, hue: ROW.get(f.id).hue, t: 0, g }; }, f.id === 'lock' && lockNear(g, f.at) || undefined);
   }
 }
 

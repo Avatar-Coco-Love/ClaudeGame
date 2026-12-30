@@ -29,7 +29,7 @@ import { drawSeams } from './seamview.js';
 import { drawRipples } from './ripple.js';
 import { drawShatter } from './shatter.js';
 import { drawHeat } from './heat.js';
-import { drawAnomalies } from './anomaly.js';
+import { drawAnomalies, sparkle } from './anomaly.js';
 import { drawVents } from './vent.js';
 import { drawLocks, drawTides } from './lock.js';
 import { drawBosses, drawBossOutlines } from './boss.js'; import { drawTriad } from './triadview.js'; import { drawAnti } from './antiview.js';
@@ -203,7 +203,7 @@ export class Renderer {
     drawBolides(this, ctx, left, top, vw, vh); // S-92b: a seen bolide's faceted hexagon, the tow line (brighter taut)
     drawTempers(this, ctx, left, top, vw, vh); // S-94b1: a near vein lit while the heat is at the key
     drawKnots(this, ctx, left, top, vw, vh); drawSeams(this, ctx, left, top, vw, vh); // S-99b1/b2: a seen knot's loop, its tie marks once the moat is half cut; S-102a: a seen seam's grain line
-    drawAnomalies(this, ctx, left, top, vw, vh); // S-35: hexagrams, faint in rock, full once open
+    drawAnomalies(this, ctx, left, top, vw, vh); // S-35: stars, faint in rock, full once open
     drawVents(this, ctx, left, top, vw, vh); // S-48b: Kiln flare vents
     drawLocks(this, ctx, left, top, vw, vh); // S-58: a Flare Lock's warm shell edge
     drawTides(this, ctx, left, top, vw, vh); // S-59: a Tide Lock's mint chevrons
@@ -379,13 +379,9 @@ export class Renderer {
   scanSprite(type) {
     return this.glowSprite('s-' + type, 14 + 16 / (this.zoom * this.dpr), g => {
       g.shadowBlur = 10;
-      if (typeof type === 'string') { // S-37: 'a-<kind>', an Anomaly site: its hexagram, upright, in its kind's colour
+      if (typeof type === 'string') { // S-37: 'a-<kind>', an Anomaly site: its star, upright, in its kind's colour
         g.strokeStyle = g.shadowColor = `rgb(${ANOMALY_KINDS[type.slice(2)].rgb})`; g.lineWidth = 2.5; g.lineJoin = 'round';
-        for (const off of [0, Math.PI]) {
-          g.beginPath();
-          for (let j = 0; j < 3; j++) { const a = off - Math.PI / 2 + j * Math.PI * 2 / 3; g[j ? 'lineTo' : 'moveTo'](Math.cos(a) * 12, Math.sin(a) * 12); }
-          g.closePath(); g.stroke();
-        }
+        sparkle(g, 0, 0, 14); g.stroke(); g.beginPath(); g.arc(0, 0, 2.2, 0, Math.PI * 2); g.fillStyle = g.strokeStyle; g.fill();
         return;
       }
       if (type === T.CACHE) { // S-12: the cache glyph (square in square, upright), white, 1.3x the ore glyph

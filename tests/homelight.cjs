@@ -61,6 +61,15 @@ async function nodeChecks(check) {
     const g = A.g; check('S-116a the edge is the light\'s own: a cell\'s centre within nexusLight()', banksHome(g, A.cx + 12, A.cy) && !banksHome(g, A.cx + 13, A.cy + 5) && typeof yieldOne === 'function');
     const d = NEXUS_UPGRADES[0].desc; check('S-116a the Radiance row says it', /ore you break in it banks itself/.test(d), d);
   }
+  { // F-23 (D-540)
+    const A = world(0), g = A.g, tick = s => { for (let i = 0; i < s * 60; i++) g.update(1 / 60, { move: { x: 0, y: 0 }, aim: null, fire: false }); };
+    for (let x = 4; x <= 20; x++) A.put(x, T.EMPTY);
+    g.enemies.length = 0; for (let i = 0; i < 6; i++) g.spawnPickup(g.nexus.x + 9 * CELL, g.nexus.y, i % 2 ? 'prism' : 'tide', true);
+    for (let i = 0; i < 3; i++) g.spawnPickup(g.nexus.x + 18 * CELL, g.nexus.y, 'shard');
+    tick(1); const none = A.bank(), lay = g.pickups.length; g.nexusLevels.radiance = 1; g.buffs = ['overclock']; g.cargo.shard = 0; tick(0.05); const first = A.bank(); tick(1);
+    check('F-23 loose ore lying in the light banks once Radiance is bought, one at a time; at level 0 and past the light it lies; cargo, a buff and "deposited" are left alone',
+      none === 0 && lay === 9 && first >= 1 && first <= 3 && g.bank.prism === 3 && g.bank.tide === 3 && g.stats.tide === 3 && g.pickups.length === 3 && g.cargoTotal() === 0 && g.buffs.join() === 'overclock' && !A.events.includes('deposited'), JSON.stringify({ none, lay, first, bank: g.bank, left: g.pickups.length }));
+  }
   {
     const out = await require('./gates.cjs').run('homerun.mjs'), line = out.split('\n').find(l => l.startsWith('mid')) || '';
     check('S-116a home gate: Radiance 5 against 0, mid build: worth/min 1–1.3 × in each mode, Surge ÷ Drift 0.9–1.1 (homerun.mjs, 12 seeds × 12 min)', /^gate: home PASS/m.test(out), line);

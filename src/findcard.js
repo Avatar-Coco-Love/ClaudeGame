@@ -44,8 +44,8 @@ export function setupFindCard({ $, back }) {
     /** back.js asks before it lets Esc close the top layer: not yet, or a key still held. */
     deaf: e => open && (e.repeat || !armed()),
     load() { loadSheet(() => { if (open) paintFind($('find-pic'), id); }); },
-    show(kind, mode, left, done) {
-      const r = rowOf(kind), t = findText(kind, mode, left);
+    show(kind, mode, left, done, lock) {
+      const r = rowOf(kind), t = findText(kind, mode, left, lock);
       id = kind; then = done; early = false; since = performance.now(); open = true;
       paintFind($('find-pic'), id); root.style.setProperty('--find', r.hue);
       $('find-name').textContent = r.name; $('find-is').textContent = t.is; $('find-act').textContent = t.act;

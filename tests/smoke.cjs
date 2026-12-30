@@ -475,30 +475,22 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('mote', browser => require('./mote.cjs').browserChecks(browser, url, check, errors, process.env.MOTE_SHOT).catch(e => check('S-54 mote browser checks ran', false, e.message)));
     job('tracer', browser => require('./tracer.cjs').browserChecks(browser, url, check, errors, process.env.TRACER_SHOT).catch(e => check('S-72 tracer browser checks ran', false, e.message)));
     job('decoy', browser => require('./decoy.cjs').browserChecks(browser, url, check, errors, process.env.DECOY_SHOT).catch(e => check('S-77a decoy browser checks ran', false, e.message)));
-    job('pincer', browser => require('./pincer.cjs').browserChecks(browser, url, check, errors, process.env.PINCER_SHOT).catch(e => check('S-73a pincer browser checks ran', false, e.message)));
-    job('feint', browser => require('./feint.cjs').browserChecks(browser, url, check, errors, process.env.FEINT_SHOT).catch(e => check('S-78a feint browser checks ran', false, e.message)));
-    job('weave', browser => require('./weave.cjs').browserChecks(browser, url, check, errors, process.env.WEAVE_SHOT).catch(e => check('S-79a weave browser checks ran', false, e.message)));
-    job('facets', browser => require('./facets.cjs').browserChecks(browser, url, check, errors, process.env.FACETS_SHOT).catch(e => check('S-80 facets browser checks ran', false, e.message)));
-    job('rift', browser => require('./rift.cjs').browserChecks(browser, url, check, errors, process.env.RIFT_SHOT).catch(e => check('S-57a rift browser checks ran', false, e.message)));
-    job('lens', browser => require('./lens.cjs').browserChecks(browser, url, check, errors, process.env.LENS_SHOT).catch(e => check('S-63 Lens browser checks ran', false, e.message)));
-    job('feats', browser => require('./feats.cjs').browserChecks(browser, url, check, errors, process.env.FEATS_SHOT).catch(e => check('S-66a Feats browser checks ran', false, e.message)));
-    job('mapview', browser => require('./mapview.cjs').browserChecks(browser, url, check, errors, process.env.MAP_SHOT).catch(e => check('D-191 map view browser checks ran', false, e.message)));
-    job('mapzoom', browser => require('./mapzoom.cjs').browserChecks(browser, url, check, errors, process.env.MAPZOOM_SHOT).catch(e => check('S-82 map zoom browser checks ran', false, e.message)));
-    job('hudcard', browser => require('./hudcard.cjs').browserChecks(browser, url, check, errors, process.env.HUDCARD_SHOT).catch(e => check('S-83 HUD card browser checks ran', false, e.message)));
-    job('history', browser => require('./history.cjs').browserChecks(browser, url, check, errors, process.env.HISTORY_SHOT).catch(e => check('S-96a Version History browser checks ran', false, e.message)));
-    job('road', browser => require('./road.cjs').browserChecks(browser, url, check, errors, process.env.ROAD_SHOT).catch(e => check('S-117a road browser checks ran', false, e.message)));
-    job('turns', browser => require('./turns.cjs').browserChecks(browser, url, check, errors, process.env.TURNS_SHOT).catch(e => check('D-520 turns browser checks ran', false, e.message)));
-    job('homelight', browser => require('./homelight.cjs').browserChecks(browser, url, check, errors, process.env.HOME_SHOT).catch(e => check('S-116a home light browser checks ran', false, e.message)));
-    job('works', browser => require('./works.cjs').browserChecks(browser, url, check, errors, process.env.WORK_SHOT).catch(e => check('S-118a1 works browser checks ran', false, e.message)));
-    job('power', browser => require('./power.cjs').browserChecks(browser, url, check, errors, process.env.POWER_SHOT).catch(e => check('S-117b power browser checks ran', false, e.message)));
-    job('findcard', browser => require('./findcard.cjs').browserChecks(browser, url, check, errors, process.env.FIND_SHOT).catch(e => check('S-123 findcard browser checks ran', false, e.message)));
-    job('hail', browser => require('./hail.cjs').browserChecks(browser, url, check, errors, process.env.HAIL_SHOT).catch(e => check('S-115b hail browser checks ran', false, e.message)));
-    job('ask', browser => require('./ask.cjs').browserChecks(browser, url, check, errors, process.env.ASK_SHOT).catch(e => check('S-116b ask browser checks ran', false, e.message)));
-    job('setrock', browser => require('./setrock.cjs').browserChecks(browser, url, check, errors, process.env.SETROCK_SHOT).catch(e => check('S-117c set rock browser checks ran', false, e.message)));
-    job('wander', browser => require('./wander.cjs').browserChecks(browser, url, check, errors, process.env.WANDER_SHOT).catch(e => check('S-118b wander browser checks ran', false, e.message)));
-    job('log', browser => require('./log.cjs').browserChecks(browser, url, check, errors, process.env.LOG_SHOT).catch(e => check('S-115a Log browser checks ran', false, e.message)));
-    job('guide', browser => require('./guide.cjs').browserChecks(browser, url, check, errors, process.env.GUIDE_SHOT).catch(e => check('S-81 Guide browser checks ran', false, e.message)));
-    job('feedback', browser => require('./feedback.cjs').browserChecks(browser, url, check, errors, process.env.FEEDBACK_SHOT).catch(e => check('S-96b Feedback browser checks ran', false, e.message)));
+    // One line per test file from here: [file, its screenshots' env, label]; '<label> ran' fails when the file throws (Build 443)
+    for (const [f, env, label] of [
+      ['pincer', 'PINCER_SHOT', 'S-73a pincer browser checks'], ['feint', 'FEINT_SHOT', 'S-78a feint browser checks'],
+      ['weave', 'WEAVE_SHOT', 'S-79a weave browser checks'], ['facets', 'FACETS_SHOT', 'S-80 facets browser checks'],
+      ['rift', 'RIFT_SHOT', 'S-57a rift browser checks'], ['lens', 'LENS_SHOT', 'S-63 Lens browser checks'],
+      ['feats', 'FEATS_SHOT', 'S-66a Feats browser checks'], ['mapview', 'MAP_SHOT', 'D-191 map view browser checks'],
+      ['mapzoom', 'MAPZOOM_SHOT', 'S-82 map zoom browser checks'], ['hudcard', 'HUDCARD_SHOT', 'S-83 HUD card browser checks'],
+      ['history', 'HISTORY_SHOT', 'S-96a Version History browser checks'], ['road', 'ROAD_SHOT', 'S-117a road browser checks'],
+      ['turns', 'TURNS_SHOT', 'D-520 turns browser checks'], ['bank', 'BANK_SHOT', 'F-7 bank browser checks'],
+      ['homelight', 'HOME_SHOT', 'S-116a home light browser checks'], ['works', 'WORK_SHOT', 'S-118a1 works browser checks'],
+      ['power', 'POWER_SHOT', 'S-117b power browser checks'], ['findcard', 'FIND_SHOT', 'S-123 findcard browser checks'],
+      ['hail', 'HAIL_SHOT', 'S-115b hail browser checks'], ['ask', 'ASK_SHOT', 'S-116b ask browser checks'],
+      ['setrock', 'SETROCK_SHOT', 'S-117c set rock browser checks'], ['wander', 'WANDER_SHOT', 'S-118b wander browser checks'],
+      ['log', 'LOG_SHOT', 'S-115a Log browser checks'], ['guide', 'GUIDE_SHOT', 'S-81 Guide browser checks'],
+      ['feedback', 'FEEDBACK_SHOT', 'S-96b Feedback browser checks'],
+    ]) job(f, browser => require(`./${f}.cjs`).browserChecks(browser, url, check, errors, process.env[env]).catch(e => check(`${label} ran`, false, e.message)));
     job('back', browser => require('./back.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-96c2 back browser checks ran', false, e.message)));
     job('privacy', browser => require('./privacy.cjs').browserChecks(browser, url, check, errors, process.env.PRIVACY_SHOT).catch(e => check('S-96c Privacy browser checks ran', false, e.message)));
     job('nexusview', browser => require('./nexusview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-65 Nexus rings browser checks ran', false, e.message)));
