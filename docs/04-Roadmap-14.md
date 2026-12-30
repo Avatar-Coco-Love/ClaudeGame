@@ -3,17 +3,17 @@
 Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, show the plan and wait for their OK (D-474). At most 3 PRs a conversation (D-095).
 
 ## Order proposed
-1. **Modes tell the truth:** F-1, F-2, and the words of F-3. Small, and the most reported.
+1. ✅ (434) **Modes tell the truth:** F-1, F-2, and the words of F-3.
 2. **Three save slots** and the in-game New World screen: F-4, F-5 (new save shape: `SAVE_FORMAT`, today's save into slot 1).
 3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20.
-4. **Plain words:** F-10, F-11, F-13, F-17, F-25, once the owner has seen the samples below.
+4. ✅ (434) **Plain words:** F-10, F-11, F-13, F-17, F-25 (its recall is open).
 5. **Small faults:** F-6, F-7, F-16, F-23.
 6. **Design session:** Drift's modifiers and Defend the Nexus (F-3, F-19, F-24, Q-085), Arc (F-21, Q-086), dim ore and the Scanner (F-22), goals (F-26).
 7. **Builds from that design,** then F-27 and F-28.
 
 S-122 (the map's opening view) and S-120b (the Burrower) wait. S-120b may change shape: the thieves become a modifier.
 
-## Plain-word samples (the owner asked to see them; not approved yet)
+## Plain-word samples (all approved by the owner, built in 434: D-528, `src/words.js`)
 Rule: say what it does for you first, use no game word the player hasn't met, one idea a sentence.
 
 | Thing | Now | Sample |

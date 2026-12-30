@@ -1,6 +1,6 @@
 // Boot, title screen, HUD, Core Matrix panel, save/load, main loop.
 import './errlog.js'; // S-96b: first, so an early error is logged for Feedback
-import { NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_MIN_D, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, WARD_R, SPIRE_WAKE_S, RIFT_CALL_COST, AURORA_BONUS, WEATHER_S, ANOMALY_KINDS, prismHint } from './config.js'; import { prismWall, prismWallHint, refractCost, shownRows } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js'; import { lumenHint, lumenText, researchReady, researchSaid, researchLine, researchHomeLine, nexusLine } from './lumenline.js';
+import { NEXUS_UPGRADES, RESEARCH, RESEARCH_HINT, upgradeCost, matrixCost, KINDS, MODES, BEAM_MODES, RESOURCE, VERSION, BEACON_COST, BEACON_STOCK, RELAY_COST, RELAY_STOCK, HEATSINK_COST, HEATSINK_STOCK, WARD_COST, WARD_STOCK, GEODE_COST, GEODE_STOCK, DECOY_STOCK, DECOY_R, SPIRE_WAKE_S, RIFT_CALL_COST, WEATHER_S, ANOMALY_KINDS } from './config.js'; import { WORDS, CRAFT_RULES, auroraLine, AURORA_TOAST_MS, switchLine, modeName } from './words.js'; import { prismWall, prismWallHint, refractCost, shownRows } from './prismwall.js'; import { askRow, askHint, askTick } from './askui.js'; import { askToast } from './ask.js'; import { goalHint, goalText, coreCells, spireNeed, spireTip, spireTipLine } from './spirehint.js'; import { haulTick, haulFar, fullLine, haulCraft, haulCraftLine } from './haul.js'; import { lumenHint, lumenText, researchReady, researchSaid, researchLine, researchHomeLine, nexusLine } from './lumenline.js';
 import { weatherLeft } from './weather.js';
 import { callBlock, callCooldown } from './rift.js';
 import { orderLabel } from './echo.js';
@@ -91,11 +91,11 @@ function showTitle() {
   $('continue').classList.toggle('hidden', !save);
   if (save) {
     $('continue').querySelector('small').textContent =
-      `${MODES[save.mode]?.name ?? 'Drift'} · ${save.bank.shard}${RESOURCE.shard.glyph} ${save.bank.prism}${RESOURCE.prism.glyph}${['lumen', 'tide', 'calx'].map(k => save.bank[k] ? ` ${save.bank[k]}${RESOURCE[k].glyph}` : '').join('')} banked`;
+      `Your ${modeName(save.mode)} world · ${save.bank.shard}${RESOURCE.shard.glyph} ${save.bank.prism}${RESOURCE.prism.glyph}${['lumen', 'tide', 'calx'].map(k => save.bank[k] ? ` ${save.bank[k]}${RESOURCE[k].glyph}` : '').join('')} banked`;
   }
   const note = worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
   $('world-note').classList.toggle('hidden', !note); $('world-note').textContent = note; showGrow(save); // S-93a
-  selectMode(save?.mode || 'drift');
+  selectMode(save?.mode || 'drift'); $('new-cycle').querySelector('small').textContent = `A fresh ${modeName(save?.mode)} world · records carry over`;
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
   const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0; // S-101d: a leaning world names its own best
@@ -104,7 +104,7 @@ function showTitle() {
 
 function selectMode(mode) {
   selectedMode = mode;
-  document.querySelectorAll('.mode-card').forEach(el => el.classList.toggle('selected', el.dataset.mode === mode));
+  document.querySelectorAll('.mode-card').forEach(el => el.classList.toggle('selected', el.dataset.mode === mode)); $('new-world').querySelector('small').textContent = `Starts in ${modeName(mode)}`; // B-198: the cards are New World's alone
 }
 document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click', () => selectMode(el.dataset.mode)));
 
@@ -168,7 +168,7 @@ function hint() {
   if (g.cargoRoom() <= 0) return fullLine(g); // S-119a: a Relay named after two far fills
   if (primedHere(g) && g.mode === 'surge') return g.wake && g.wake.s === spireHere(g) ? 'Circle the core: beam the Glitches before they reach it' // S-23; B-051: this Spire's Wake
     : g.wake ? 'Another Spire is waking — go back and guard it' : g.wakeBlock ? 'Step out and back in to wake the Spire again' : '';
-  if (primedHere(g)) return 'Beam a facet: it flips with its two neighbours. Light all 8.'; // S-28 (D-080), both input kinds
+  if (primedHere(g)) return WORDS.panels; // S-28 (D-080), both input kinds
   if (spireNeed(g)) return spireNeed(g); // S-111b (D-459): what this Spire needs, fed live
   const lift = liftHint(g, touch, keys); if (lift) return lift; // S-34, S-51, S-56, S-77a, S-88a, S-114b
   if (placeMenu.hintOn()) return touch ? `Hold ${PLACE_GLYPH[placeKind(g)]} to choose what to place` : `Hold ${keys.K('place')} to choose what to place`; // S-114b
@@ -177,7 +177,7 @@ function hint() {
   if (g.stats.upgrades === 0 && g.bank.shard >= upgradeCost(0).shard) return touch ? 'Upgrade ready — back to the Nexus' : `Upgrade ready — press ${keys.K('matrix')} at the Nexus`; // B-010
   if (g.stats.upgrades === 0 && g.bank.shard + g.cargo.shard >= upgradeCost(0).shard) return 'Bring shards home to the Nexus to upgrade';
   if (beamNote.line()) return beamNote.line(); // D-483: a kind of cell met for the first time
-  if (prismWallHint(g)) return prismHint(g.mode); // S-110c (B-173): ▲ is all that stops an upgrade; S-113a (B-178): above knot / temper / heat / anomaly
+  if (prismWallHint(g)) return WORDS.prisms; // S-110c (B-173): ▲ is all that stops an upgrade; S-113a (B-178): above knot / temper / heat / anomaly
   if (knotHint(g)) return "Knot: carve a ring round it; don't hit it"; // S-99b1: the first hit on a seen knot, KNOT_HINT_S
   if (temperHint(g)) return 'Temper: keep beaming until heat passes the tick'; // S-94b2 (D-318): before the cool-down hint
   if (g.heat > 0.3 && !g.heatState.taught) return 'Kiln rock heats your beam: let it cool'; // S-48a: until the first overheat ends
@@ -212,7 +212,7 @@ function updateHud() {
     $('echo-chip').classList.toggle('hidden', !echo); $('echo-btn').classList.toggle('hidden', !echo);
     $('echo-name').textContent = ' ' + ol; $('echo-chip').title = `Echo order: ${ol} (${keys.K('echoOrder')} to switch)`;
     $('echo-btn').title = `Echo order: ${ol} (${keys.K('echoOrder')})`;
-    $('matrix-btn').classList.toggle('hidden', !g.inNexus());
+    $('matrix-btn').classList.toggle('hidden', !g.inNexus()); $('hint').classList.toggle('out', !g.inNexus());
     $('scan-btn').classList.toggle('hidden', !g.research.scanner); // S-11: shown once unlocked, dim while cooling down
     $('scan-btn').classList.toggle('cooling', !scanReady);
     const lens = !!g.nexusLevels.lens, cb = lens ? callBlock(g) : 'lens'; // S-63: ❖ once the Lens is built, dim while it can't call
@@ -264,11 +264,11 @@ function updateHud() {
     if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } else if (ev === 'wander') { toast(wanderToast(g.wander.last), 3200, KEEP); persist(); } else if (ev === 'wander-dive') toast(WANDER_DIVE, 2600, KEEP); // S-118a1, S-118b
     if (ev === 'ask') { toast(askToast(g.askPaid), 3200, KEEP); persist(); } // S-116b
     if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
-    if (ev === 'weather-start') toast(g.weather.kind === 'storm' ? `Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s` : `Aurora — ore in your light yields +${AURORA_BONUS}`, 3200, KEEP); // S-33
+    if (ev === 'weather-start') g.weather.kind === 'storm' ? toast(`Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s`, 3200, KEEP) : toast(auroraLine(weatherLeft(g) || WEATHER_S), AURORA_TOAST_MS, KEEP); // S-33, D-528
     if (ev === 'rift-open') toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
     if (ev === 'weave-refused') toast(WEAVE_REFUSAL[g.weave.refused], 1600, NOW); // S-79a: once per hold
     if (ev === 'rift-call') toast(CALL_REFUSAL[g.callResult] ? CALL_REFUSAL[g.callResult](g) : 'No rift can open here', 1800, NOW); // S-63: nothing was spent
-    if (ev === 'weather-end') toast(g.weather.was === 'storm' ? 'The storm passes' : 'The aurora fades', 2600, KEEP);
+    if (ev === 'weather-end') toast(g.weather.was === 'storm' ? 'The storm passes' : 'The green sky fades', 2600, KEEP);
     if (ev === 'anomaly') { const k = ANOMALY_KINDS[g.lastBuff]; toast(`${k.name} — ${k.text} until you deposit`, 3200, KEEP); persist(); } // S-35
     if (ev === 'buffs-end') { buffFlash(g.endedBuffs); persist(); }
     if (ev === 'burrow-bite') { // S-53c: the cargo bar flashes lilac; the first bite of a session also says why
@@ -320,7 +320,7 @@ function craftRow(id, desc, stock, cost, can, craftIt) {
   const g = game, row = document.createElement('div'), list = { beacon: g.beacons, relay: g.relays, sink: g.sinks, ward: g.wards, decoy: g.decoys, geode: g.geodes }[id];
   row.className = 'upgrade'; row.dataset.id = id;
   row.innerHTML = `
-    <div class="u-main"><div class="u-name">${PLACE_NAME[id]}</div><div class="u-desc">${desc} ${input.usingTouch ? `Tap ${PLACE_GLYPH[id]}` : `Press ${keys.K('place')}`} out in the caves${carried(g).length > 1 ? ' (hold it to choose)' : ''}</div>
+    <div class="u-main"><div class="u-name">${PLACE_NAME[id]}</div><div class="u-desc">${desc} ${input.usingTouch ? `Tap ${PLACE_GLYPH[id]}` : `Press ${keys.K('place')}`} out in the caves${CRAFT_RULES[id]?.where ?? ''}${carried(g).length > 1 ? ' (hold it to choose)' : ''}${CRAFT_RULES[id]?.more ? '.' + CRAFT_RULES[id].more : ''}</div>
       <div class="u-val">Carried <b>${g.craft[id]}/${stock}</b> · Placed ${list.length}/${PLACE_MAX[id]}</div>
       ${g.craft[id] > 0 ? `<button class="pick${placeKind(g) === id ? ' on' : ''}">${placeKind(g) === id ? 'Places next' : 'Place this next'}</button>` : ''}</div>
     <button class="buy" ${can(g) ? '' : 'disabled'}>${costHtml(cost)}</button>`;
@@ -398,10 +398,10 @@ function renderPanel() {
   const list = $('upgrade-list');
   list.innerHTML = '';
   if (panelTab === 'craft') {
-    list.appendChild(craftRow('beacon', 'A lamp you leave for good. Beacons up to 9 cells apart in a clear line join; joined to the Nexus or a woken old work, the road is 40 % faster.', BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
-    list.appendChild(craftRow('relay', `Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ ${RELAY_MIN_D} cells from the Nexus. Beside a lit road it banks from twice as far. A miner far out earns a third more with one.`, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
+    list.appendChild(craftRow('beacon', WORDS.beacon, BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
+    list.appendChild(craftRow('relay', WORDS.relay, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower. Beside a lit road: 7 cells.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
-    list.appendChild(craftRow('ward', `Guards: bolts the nearest creature within ${WARD_R} cells it can see. Beside a lit road it bolts faster.`, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
+    list.appendChild(craftRow('ward', WORDS.ward, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
     list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it. Beside a lit road it grows 50 % faster.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
   } else if (panelTab === 'research') { researchSaid(g);
     for (const r of RESEARCH) {
@@ -432,9 +432,9 @@ function renderPanel() {
       const top = g.topLevel(u);
       list.appendChild(upgradeRow(u, lvl, lvl < top ? matrixCost(u, lvl) : null, g.canAfford(u.id), refract => g.buy(u.id, { refract }), top, refractCost(g, u.id)));
     }
-    if (prismWall(g)) { const tip = document.createElement('div'); tip.className = 'research-hint prism-wall'; tip.textContent = prismHint(g.mode); list.appendChild(tip); } // S-110c
+    if (prismWall(g)) { const tip = document.createElement('div'); tip.className = 'research-hint prism-wall'; tip.textContent = WORDS.prisms; list.appendChild(tip); } // S-110c
   }
-  document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.classList.toggle('selected', b.dataset.mode === g.mode));
+  document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.classList.toggle('selected', b.dataset.mode === g.mode)); $('mode-line').textContent = MODES[g.mode].blurb;
   tutorialMatrix(g); // S-104d1 (B-163): lesson 6's Surge switch in reach, pulsing
   const spires = spiresSeen(g) ? ` · Spires ${spiresLit(g)}/${g.spires.length} lit` : ''; // S-27: once one is found
   $('stats').textContent = `Cells mined ${g.stats.mined} · Glitches cleared ${g.stats.glitches} · Time ${Math.floor(g.stats.time / 60)}m${spires}`; // minutes only: the line redraws with the sheet, not per second
@@ -453,10 +453,10 @@ input.mapEl = $('minimap'); // D-252: the input layer tells a tap on the minimap
 document.querySelectorAll('#matrix .tabs button').forEach(b => b.addEventListener('click', () => { panelTab = b.dataset.tab; renderPanel(); }));
 $('matrix-close').addEventListener('click', closePanel);
 document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEventListener('click', () => {
-  game.setMode(b.dataset.mode);
+  if (b.dataset.mode !== game.mode) game.setMode(b.dataset.mode); // the one it is in: nothing to clear
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   renderPanel(); persist();
-  toast(`${MODES[game.mode].name} mode — ${MODES[game.mode].blurb.replace(/(\.) [^.]+\.$/, '$1')}`, 3200, NOW); // S-113c: without its last sentence (three lines ran under ◈ on 568 × 320)
+  toast(switchLine(game.mode), 3200, NOW); // B-199: what changed; the panel's #mode-line holds the mode's whole text
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
 const tutCard = setupTutCard({ $, back, toTitle, isTut: () => !!game.tutorial }); // S-104b: the tutorial's finish card

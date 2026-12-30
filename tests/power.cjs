@@ -109,7 +109,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.evaluate(() => { const g = window.__lumen.game; Object.assign(g.player, { x: g.nexus.x, y: g.nexus.y + 32, vx: 0, vy: 0 }); }); await pg.waitForTimeout(80);
   await pg.keyboard.press('e'); await pg.waitForTimeout(80); await pg.click('#matrix .tabs button[data-tab="craft"]');
   const rows = await pg.evaluate(() => Object.fromEntries([...document.querySelectorAll('#upgrade-list [data-id]')].map(e => [e.dataset.id, e.textContent])));
-  check('S-117b the Craft rows of a Relay, Heat Sink, Ward and Geode say what a lit road adds; the Beacon\'s and no other', ['relay', 'sink', 'ward', 'geode'].every(k => /Beside a lit road/.test(rows[k] || '')) && !/Beside a lit road/.test(rows.beacon || ''), J(Object.keys(rows)));
+  check('S-117b the Craft rows of a Relay, Heat Sink, Ward and Geode say what a lit road adds; the Beacon\'s and no other', ['relay', 'sink', 'geode'].every(k => /Beside a lit road/.test(rows[k] || '')) && /Shoots faster next to a line of Beacons connected to the Nexus\./.test(rows.ward || '') && !/Beside a lit road/.test(rows.beacon || ''), J(Object.keys(rows)));
   await pg.close();
 }
 

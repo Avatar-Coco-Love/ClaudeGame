@@ -153,7 +153,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     return { lit: g.road.powered.size, line: maxCol(cx + 28, cy + 0.5), off: maxCol(cx + 28, cy + 20) };
   });
   check('S-117a in play: 5 Beacons crafted, 3 laid with B, all lit; the line is on the minimap; "Joined" said once',
-    /Carried 5\/5/.test(row) && /up to 9 cells apart in a clear line join; joined to the Nexus/.test(row) && /2/.test(row) && r.lit === 3 && r.line > r.off + 60 && toasts.filter(t => t === 'Joined: fly faster along the light').length === 1, JSON.stringify({ row, r, toasts }));
+    /Carried 5\/5/.test(row) && /in a line back to the Nexus and they connect into a road\. You fly 40 % faster on it\..* up to 9 cells apart with no rock between/.test(row) && /2/.test(row) && r.lit === 3 && r.line > r.off + 60 && toasts.filter(t => t === 'Joined: fly faster along the light').length === 1, JSON.stringify({ row, r, toasts }));
   await place(27, -7); await pg.evaluate(() => window.__put(24, 0)); await pg.waitForTimeout(600);
   if (shot) await pg.screenshot({ path: shot });
   const cost = await pg.evaluate(async () => { // 19 Beacons in one lit web, a 20th carried: the whole cost of roads in a frame, drawing off and on

@@ -190,7 +190,7 @@ async function browserChecks(browser, url, check, errors, shots) {
         dark: L.renderer.lctx.getImageData(Math.round(q.x / 2), Math.round(q.y / 2), 1, 1).data[3] };
     });
     check(`${vw}×${vh} ${mode}: in a primed Spire the hint names the rule and fits the screen (S-28, D-080)`,
-      /Beam a facet: it flips with its two neighbours\. Light all 8\./.test(before.hint) && before.l >= 0 && before.r <= vw && before.b <= vh, JSON.stringify(before));
+      /^Light all 8 panels\. Each one you hit also flips the panels on both sides of it\.$/.test(before.hint) && before.l >= 0 && before.r <= vw && before.b <= vh, JSON.stringify(before));
     if (shots) await page.screenshot({ path: `${shots}/facet-primed-${vw}x${vh}.png` });
     // One real aim at facet 4 (straight down from here): mouse on its screen centre, or the aim stick dragged down.
     const fp = await page.evaluate(() => { const L = window.__lumen, s = L.game.spires[0]; return L.renderer.worldToScreen((s.x - 2 + 0.5) * 32, (s.y + 4 + 0.5) * 32); });

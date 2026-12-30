@@ -42,7 +42,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.click('#upgrade-list [data-id="beacon"] .buy'); await pg.waitForTimeout(150);
   const a = await hud(pg);
   check('S-95 Craft tab: a toggle only on carried rows ("Places next" on the Beacon), the Relay row names ≥ 24 cells; HUD ✦ with ⊕ in the strip',
-    a.picks === 'beacon:on,relay' && /Place it ≥ 24 cells from the Nexus\./.test(a.relayDesc) && a.glyph === '✦' && a.more === '⊕', JSON.stringify(a));
+    a.picks === 'beacon:on,relay' && /out in the caves, ≥ 24 cells from the Nexus/.test(a.relayDesc) && a.glyph === '✦' && a.more === '⊕', JSON.stringify(a));
   await pg.click('#upgrade-list [data-id="relay"] .pick'); await pg.waitForTimeout(150);
   const b = await hud(pg);
   check('S-95 "Place this next" on the Relay row: it becomes "Places next", the HUD shows ⊕ with ✦ in the strip',

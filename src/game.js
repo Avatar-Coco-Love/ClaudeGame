@@ -217,6 +217,7 @@ export class Game {
     if (mode === 'drift') { this.enemies = []; this.bolts = []; }
     clearBurrower(this); // S-53: it hunts by mode, so a switch sends it away
     clearSwarm(this); // S-54: likewise
+    clearHunters(this); // B-199: likewise, so a switch leaves nothing of the old mode chasing you
     resetRipples(this); // S-87c: a tell, lunge, flee or surface is called off
     this.player.integrity = this.stat('hull');
   }

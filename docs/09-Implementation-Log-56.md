@@ -17,3 +17,11 @@ Continues `09-Implementation-Log-55.md` (part 55 at 7.9 KB after session 431). N
 - **B-198** (open) Continue takes the save's mode whatever card is picked. **B-199** (open) `setMode('drift')` leaves live hunters: run in the sim, one Tracer before, one after. **B-200** (open) an Anomaly of a kind already active is refused in silence. **B-201** (open, not reproduced) a currency that "doesn't add to my total".
 - **Run, not a bug:** the facet puzzle. All 256 patterns can be solved from any other; one dark facet needs 5 hits, the worst 8.
 - Observed: most of the list is not missing content but content not explained. The Log, the Relay pick-up, the Wanderer's sound and Arc's jumps all exist, and players asked for each.
+
+## Session 434 — Build: the modes tell the truth, plain words (v1.40.375, D-528)
+- **B-198 fixed:** the title's cards are New World's alone; Continue, New Cycle and New World each name their mode. **B-199 fixed:** a mode switch clears the hunters, either way. Drift's text says creatures may take cargo.
+- The ten approved texts are in, from `src/words.js`. Each claim was read against the code first: three were not true as written (Ward, old work, Seep's number) and got the smallest change.
+- `tests/words.cjs`: six of its nine checks fail on v1.40.374; the claims, the fit and the Craft tab pass there by nature.
+- **Observed:** in landscape at 568 px the hint cut every long line with "…", Large or not; no test looked there (`hintwrap` is portrait). Wrapped now outside the Nexus.
+- S-72's own check asked for the behaviour B-199 calls a bug ("a mode switch keeps the Tracer"). A test can hold a wrong rule for years; a player's words found it.
+- F-9, F-11, F-18, F-20 and F-25 have their words, not their cards or a recall: left open in `04-Roadmap-13.md`.

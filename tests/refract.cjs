@@ -69,7 +69,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-113a refract (browser): the Core tab shows "or ◆44" on every ▲-short row; a tap buys the level (156 ◆, 0 ▲, level 3)',
     out.row === 'or ◆44' && out.rows >= 5 && J(out.after) === '[156,0,3]' && out.left >= 4, J(out));
   check('S-113a (B-178): by a charged anomaly at the ▲ wall the hint slot reads the wall line, not the anomaly',
-    out.hint >= 0 && out.near === true && out.line.startsWith('Prisms ▲ grow') && out.line.endsWith('or refract ◆ at the Nexus'), J(out));
+    out.hint >= 0 && out.near === true && out.line.startsWith('You need Prisms ▲') && out.line.endsWith('trade Shards ◆ for them at the Nexus.'), J(out));
   await pg.close();
 }
 

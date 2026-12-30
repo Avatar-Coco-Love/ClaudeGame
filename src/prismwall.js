@@ -1,6 +1,6 @@
 // S-110c (D-454, B-173): the ▲ wall. True when no shown Core Matrix row can be bought, some row is not maxed, every unbought row
 // is short of Prisms ▲, and the bank covers everything else of the cheapest one: ▲ is the only thing in the way. main.js then ends
-// the Core tab with prismHint and puts it in the hint slot (outside the Nexus) until a ▲ is carried or banked.
+// the Core tab with WORDS.prisms and puts it in the hint slot (outside the Nexus) until a ▲ is carried or banked.
 import { UPGRADES, KINDS, matrixCost, REFRACT_RATE } from './config.js';
 
 /** The Core tab's rows: Hull only in Surge or once bought. */

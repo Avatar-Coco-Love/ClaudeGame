@@ -8,9 +8,9 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - K-1 The sound effects. K-2 The minimap. K-3 The larger map.
 
 ## A. Modes and saves
-- **F-1 Continue ignores the Drift / Surge cards** (B-198). Read: `start()` in `main.js` takes `save.mode`; the cards count for New World only, and nothing says so.
-- **F-2 Switching at the Nexus "doesn't switch"** (B-199). Run: the mode does change, but `setMode` leaves `game.hunters` alive (it clears Glitches, bolts, the Burrower, the swarm). Player B dislikes switching at all; the owner keeps it, made clear.
-- **F-3 Enemies in Drift.** Read: hunters from the Veil out, the Burrower and Motes take cargo there, never hull; the title says "Nothing can hurt you". The "damage" was most likely cargo snatched. → No thieves unless asked for: modifiers (Q-085).
+- ✅ (434, D-528) **F-1 Continue ignores the Drift / Surge cards** (B-198). Read: `start()` in `main.js` takes `save.mode`; the cards count for New World only, and nothing says so.
+- ✅ (434, D-528) **F-2 Switching at the Nexus "doesn't switch"** (B-199). Run: the mode does change, but `setMode` leaves `game.hunters` alive (it clears Glitches, bolts, the Burrower, the swarm). Player B dislikes switching at all; the owner keeps it, made clear.
+- **F-3 Enemies in Drift.** Read: hunters from the Veil out, the Burrower and Motes take cargo there, never hull; the title says "Nothing can hurt you". The "damage" was most likely cargo snatched. → No thieves unless asked for: modifiers (Q-085). *Words done (434); what steals is open.*
 - **F-4 Save slots:** three, any mode, each with mode, progress, last played; today's save becomes slot 1.
 - **F-5 New World looks like a browser pop-up.** Read: it is `confirm()` (also in `growui.js`, `privacy.js`). → In the game's own look, all three.
 - **F-6 A star (Anomaly) can't be taken** (B-200). Read: refused in silence while a buff of the same kind is active, or during a deposit; a taken one sleeps 300 s. → Say why, or let it renew. The shape was also taken for a religious star: try another.
@@ -18,16 +18,16 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 
 ## B. Explaining
 - **F-8 What things are, what to do, why.** → The first-find card: picture, what it is, what to do; stays until dismissed. Today's toast lasts 3.2 s (`HAIL_S`).
-- **F-9 Knots:** what they are, how to finish one.
-- **F-10 Ward and "roads"** mean nothing to a new player. Read: a road is Beacons in a clear line; the Ward's text never says so.
-- **F-11 "The puzzle near the Nexus with lines and triangles."** Guess: an old work (⋈, S-118a). It needs a Beacon in its gap.
+- **F-9 Knots:** what they are, how to finish one. *Words done (434); the card with F-8.*
+- ✅ (434, D-528) **F-10 Ward and "roads"** mean nothing to a new player. Read: a road is Beacons in a clear line; the Ward's text never says so.
+- **F-11 "The puzzle near the Nexus with lines and triangles."** Guess: an old work (⋈, S-118a). It needs a Beacon in its gap. *Words done (434); the card with F-8.*
 - **F-12 The Log is three menus deep.** Read: in play it opens from Esc's pause menu or the Nexus tab's Feats heading; ≡ (all a phone has) goes to the title. → A Log button in play; fuller entries with pictures (the "Bestiary").
-- **F-13 The Drift line about Prisms.** Guess: `prismHint`, "… or refract ◆ at the Nexus".
+- ✅ (434, D-528) **F-13 The Drift line about Prisms.** Guess: `prismHint`, "… or refract ◆ at the Nexus".
 - **F-14 The Wanderer's words go too fast.** **F-15 It fades when hit.** Read: by design, a beam scares it; its toast is too short to teach that.
 - **F-16 The Wanderer has no sound.** Read: it has a drone (`wanderHum`, within 14 cells). Measure whether a phone speaker lets it be heard.
-- **F-17 Can the facet puzzle be unsolvable? "Always left with one."** Run: all 256 patterns can be solved; one dark facet takes at least 5 more hits, any pattern at most 8. The rule (a hit flips its two neighbours too) must be shown.
-- **F-18 The liquid.** Guess: a Seep (light floods tunnels) or Gel (slows you).
-- **F-20 Green fog, "Aurora".** Read: a Drift event, 40 s, ore in your light can yield more. Nothing on screen says so as it starts.
+- ✅ (434, D-528: the hint, Log and Guide say it) **F-17 Can the facet puzzle be unsolvable? "Always left with one."** Run: all 256 patterns can be solved; one dark facet takes at least 5 more hits, any pattern at most 8. The rule (a hit flips its two neighbours too) must be shown.
+- **F-18 The liquid.** Guess: a Seep (light floods tunnels) or Gel (slows you). *The Seep's words done (434).*
+- **F-20 Green fog, "Aurora".** Read: a Drift event, 40 s, ore in your light can yield more. Nothing on screen says so as it starts. *Words done (434): the toast, 5.2 s.*
 
 ## C. Making it worth it
 - **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085).
@@ -35,7 +35,7 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - **F-22 The Scanner shows what you already see.** Read: it reaches 12 cells, the core's light about 8. → Ore deeper in rock is dim; the Scanner shows it all.
 - **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
 - **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event).
-- **F-25 Can Relays be lost, or recalled?** Read: never lost; picked up by standing on one. → Say so; weigh a recall from the Nexus.
+- **F-25 Can Relays be lost, or recalled?** Read: never lost; picked up by standing on one. → Say so; weigh a recall from the Nexus. *Said (434); the recall is open.*
 - **F-26 Meta progression.** → Show New Cycles, feats and records sooner; goals with rewards (cosmetic). Not a carry-over of power (D-062 stands).
 
 ## D. Comfort

@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.375 — 2026-12-30
+**The game says what it means.** From the players' notes: the mode buttons do what they say, and ten things are explained in plain words.
+- The title is clear now. Continue names your world ("Your Drift world"); the Drift and Surge cards stand with New World, and its button says which one it starts.
+- Switch modes at the Nexus and whatever was hunting you is gone. The game says what changed, and the panel says what the mode does.
+- Drift tells the truth: nothing can hurt you, but creatures far out may take some of your cargo.
+- New words for the Ward, Beacon, Relay, Knot, old work, Spire panels, Seep, Wanderer, the green sky and Prisms: what it is and what it does for you.
+
 ## v1.40.374 — 2026-12-30
 **Players' feedback, second round: written down, no change in play.** Two players' notes are now a numbered list, so none gets lost. First up: Continue and the Drift / Surge switch doing what they say, then three save slots, then a game that explains itself better.
 
@@ -75,13 +82,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 
 ## v1.38.360 — 2026-12-26
 **A health check, no change in play.** The newest parts of the game were read through again (the Nexus's asks, the Wanderer, the new prices) and hold up.
-
-## v1.38.359 — 2026-12-26
-**A steadier climb.** The next upgrade is closer, above all in your first quarter of an hour, in Drift and Surge alike.
-- Core Matrix levels cost less the higher you go: level 3 takes 20 ◆ + 2 ▲ (was 23 + 3), level 6 takes 84 ◆ + 8 ▲ (was 107 + 12). What you own stays yours.
-- **A thief in Drift can no longer empty a small hold.** One touch takes at most 45 % of what your cargo can carry: 9 of a new core's 20 slots, not all 20.
-- Drift now says what is true: "Calm. Nothing can hurt you." Hunters past the Hearth may take some cargo, never you.
-
-## v1.37.358 — 2026-12-26
-**Planning, no change in play.** Measured and drawn up next: steadier upgrade prices, thieves in Drift that can no longer empty a small hold, walls that
-stay, and a word about Relays and Lumen at the moment they would help you most.

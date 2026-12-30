@@ -188,6 +188,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .buys { display: flex; flex-direction: column; gap: 4px; align-items: stretch; } /* S-113a: the refract price under the row's own */
 .buy.refract { border-style: dashed; font-weight: 500; }
 .mode-row { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(90,120,255,.15); font-size: calc(13px * var(--ts)); color: var(--dim); }
+.mode-row { flex-wrap: wrap; } #mode-line { flex: 1 1 100%; margin: 0; text-wrap: pretty; } /* F-2: the mode's own text */
 .mode-toggle { display: flex; gap: 6px; flex-wrap: wrap; }
 .mode-toggle button { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; font-size: calc(13px * var(--ts)); }
 .mode-toggle button.selected { border-color: var(--violet); background: rgba(138,92,255,.2); color: #fff; }
@@ -206,6 +207,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .big:hover { background: rgba(46,242,255,.18); }
 .big small { display: block; font-size: calc(12px * var(--ts)); font-weight: 400; color: var(--dim); margin-top: 2px; letter-spacing: 0; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.new-box { margin-top: 14px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 14px; } .new-head { margin: 10px 0 0; font-size: calc(13px * var(--ts)); color: var(--dim); } .new-box .modes { margin-top: 8px; } /* B-198 */
 .mode-card { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
 .mode-card h3 { margin: 0 0 4px; font-size: calc(15px * var(--ts)); letter-spacing: .08em; text-transform: uppercase; }
 .mode-card p { margin: 0; font-size: calc(12px * var(--ts)); color: var(--dim); }
@@ -312,7 +314,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 /* Build 386 (B-176, D-463): every portrait phone (≤ 480 px, not only ≤ 380) wraps the hint instead of cutting it with "…":
    at 390 px the goal line and Surge's ▲ line lost their ends. The Core Matrix button clears a 2-line hint at the same widths. */
 @media (max-width: 480px) {
-  #hint { white-space: normal; width: max-content; text-align: center; border-radius: 14px; line-height: 1.35; }
+  #hint { white-space: normal; width: max-content; text-align: center; text-wrap: balance; border-radius: 14px; line-height: 1.35; }
   #matrix-btn { bottom: max(84px, calc(env(safe-area-inset-bottom) + 72px)); } /* clears a 2-line hint */
   .text-large #matrix-btn { bottom: max(92px, calc(env(safe-area-inset-bottom) + 80px)); } /* clears a 2-line Large hint */
 }
@@ -351,6 +353,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
   #beacon-btn { right: 108px; }
   #call-btn { right: 246px; } /* S-63: left of ◇ */
   #echo-btn { position: absolute; top: 52px; right: 194px; } /* S-43: no room in the row at 568 px: under it, left of ✦ */
+  #hint.out { white-space: normal; width: max-content; text-align: center; text-wrap: balance; border-radius: 14px; line-height: 1.3; } /* D-528: outside the Nexus (no Core Matrix above it) a long line wraps here too, not "…" */
   .bank { font-size: 15px; column-gap: 10px; } /* S-40: not scaled by Large (already ≥ 15 px) */
 }
 /* Audit 54 (T1): on phones the toast keeps to a band no HUD control uses. At top 30% it covered ◎ ⟂ in the portrait column
