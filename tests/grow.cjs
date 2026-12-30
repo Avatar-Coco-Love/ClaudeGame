@@ -104,8 +104,8 @@ async function browserChecks(browser, url, check, errors, shot) {
   // A throw leaves the stored save: confirm stubbed, the grown World's build throws once (the click's start() builds a Game).
   const fail = await pg.evaluate(async () => {
     const before = localStorage.getItem('lumencore.save.v1'), { World } = await import('/src/world.js'), orig = World.prototype.paste;
-    window.confirm = () => true; World.prototype.paste = () => { throw new Error('test'); };
-    document.getElementById('grow-world').click(); World.prototype.paste = orig;
+    World.prototype.paste = () => { throw new Error('test'); };
+    (document.getElementById('grow-world').click(), document.querySelector('#askbox [data-pick="grow"]').click()); World.prototype.paste = orig;
     const n = document.getElementById('world-note');
     return { kept: localStorage.getItem('lumencore.save.v1') === before, note: n.textContent, title: !document.getElementById('title').classList.contains('hidden') };
   });
@@ -113,15 +113,15 @@ async function browserChecks(browser, url, check, errors, shot) {
   // B-141 (audit 254): a throw after the grown Game is built (renderer.attach) must not leave it as `game`, or page hide saves it.
   const late = await pg.evaluate(() => {
     const before = localStorage.getItem('lumencore.save.v1'), L = window.__lumen, r = L.renderer, orig = r.attach, demo = L.game;
-    window.confirm = () => true; let n = 0; r.attach = function (g) { if (n++ === 0) throw new Error('test'); return orig.call(this, g); };
-    document.getElementById('grow-world').click(); r.attach = orig;
+    let n = 0; r.attach = function (g) { if (n++ === 0) throw new Error('test'); return orig.call(this, g); };
+    (document.getElementById('grow-world').click(), document.querySelector('#askbox [data-pick="grow"]').click()); r.attach = orig;
     dispatchEvent(new Event('pagehide'));
     return { kept: localStorage.getItem('lumencore.save.v1') === before, same: L.game === demo, drawn: r.game === demo };
   });
   check('B-141 grow: a throw after the grown world is built keeps the old game (the renderer back on it) and page hide never saves the grown one', late.kept && late.same && late.drawn, JSON.stringify(late));
   await pg.reload(); await pg.waitForTimeout(250);
   const ok = await pg.evaluate(async () => {
-    window.confirm = () => true; document.getElementById('grow-world').click();
+    (document.getElementById('grow-world').click(), document.querySelector('#askbox [data-pick="grow"]').click());
     await new Promise(r => setTimeout(r, 300));
     const s = JSON.parse(localStorage.getItem('lumencore.save.v1')), g = window.__lumen.game;
     return { frame: g && g.world.frame, size: g && g.world.w, saved: s.frame, savedSize: s.size, playing: document.getElementById('title').classList.contains('hidden') };

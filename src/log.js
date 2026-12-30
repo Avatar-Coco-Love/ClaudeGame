@@ -142,9 +142,12 @@ export function scanLog(log, g, { fill = false, events = [] } = {}) {
   return { met, done, changed };
 }
 
+/** localStorage, or null where the browser refuses even to name it (all cookies blocked): the game must still open. */
+const openStorage = () => { try { return globalThis.localStorage; } catch { return null; } };
+
 /** The live Log over its storage key. `readSave()` = the stored world (upgraded) or null; `load(save)` = a silent Game of it. */
 export class LogBook {
-  constructor({ readSave, load, blocked = () => false, news = null, storage = globalThis.localStorage }) {
+  constructor({ readSave, load, blocked = () => false, news = null, storage = openStorage() }) {
     Object.assign(this, { readSave, load, blocked, news, storage, t: 0 }); // news(met, done): S-115b's first times, never from a fill
     let raw = null;
     try { raw = JSON.parse(storage.getItem(LOG_KEY)); } catch { /* unavailable or junk: empty */ }

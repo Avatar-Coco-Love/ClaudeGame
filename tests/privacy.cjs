@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { devices } = require('playwright');
-const { newWorld } = require('./pinworld.cjs');
+const { newWorld, answer } = require('./pinworld.cjs');
 const ROOT = path.resolve(__dirname, '..');
 
 async function nodeChecks(check) {
@@ -62,17 +62,16 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('S-96c set-up: a save, settings and a draft are stored, the title offers Continue',
     before.includes('lumencore.save.v1') && before.includes('lumencore.feedbackDraft') && cont, JSON.stringify(before));
   await pg.click('#settings-btn'); await pg.waitForTimeout(100);
-  pg.once('dialog', d => d.dismiss());
-  await pg.click('#data-delete'); await pg.waitForTimeout(200);
+  await pg.click('#data-delete'); await answer(pg, 'cancel'); await pg.waitForTimeout(200);
   check('S-96c cancelling the confirm keeps everything', JSON.stringify(await keysNow(pg)) === JSON.stringify(before));
-  let ask = '';
-  pg.once('dialog', d => { ask = d.message(); d.accept(); });
-  await Promise.all([pg.waitForEvent('load', { timeout: 5000 }).catch(() => {}), pg.click('#data-delete')]);
+  await pg.evaluate(() => { for (const n of [2, 3]) localStorage.setItem('lumencore.save.slot' + n, localStorage.getItem('lumencore.save.v1')); }); // F-4: every slot goes
+  await pg.click('#data-delete'); let ask = '';
+  await Promise.all([pg.waitForEvent('load', { timeout: 5000 }).catch(() => {}), answer(pg, 'delete').then(t => { ask = t; })]);
   await pg.waitForTimeout(400);
   const after = await pg.evaluate(() => ({ keys: Object.keys(localStorage).filter(k => k.startsWith('lumencore.')),
     large: document.documentElement.classList.contains('text-large'), cont: !document.getElementById('continue').classList.contains('hidden') }));
-  check('S-96c Delete all game data: the confirm names world, settings and drafts; after the reload no save, no draft, default settings, no Continue',
-    /world, settings and drafts/.test(ask) && !after.keys.includes('lumencore.save.v1') && !after.keys.includes('lumencore.feedbackDraft') && !after.large && !after.cont,
+  check('S-96c Delete all game data: the confirm names world, settings and drafts; after the reload no save in any slot, no draft, default settings, no Continue',
+    /worlds in all three slots, your settings, the Log and drafts/.test(ask) && !after.keys.some(k => k.startsWith('lumencore.save')) && !after.keys.includes('lumencore.feedbackDraft') && !after.large && !after.cont,
     JSON.stringify({ ask, ...after }));
   await pg.close();
 

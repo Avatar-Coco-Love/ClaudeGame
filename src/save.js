@@ -18,7 +18,7 @@ import { framed } from './grow.js';
 import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS, MODES } from './config.js';
 
-export const SAVE_FORMAT = 49;
+export const SAVE_FORMAT = 50;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -70,6 +70,7 @@ export const STEPS = [
   s => ({ ...s, workSkip: seenWorkSites(s), works: [] }), // 46 -> 47: S-118a1 old works never open where this save has looked (D-023); the rest asleep
   s => ({ ...s, ask: null }), // 47 -> 48: S-116b the Nexus's ask: none yet
   s => ({ ...s, set: [] }), // 48 -> 49: S-117c set rock: none laid
+  s => ({ ...s, playedAt: null }), // 49 -> 50: F-4 when it was last played (ms; slots.js dates each write): not known
 ];
 
 // S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and
@@ -196,6 +197,7 @@ function saneSave(s) {
   if (!Number.isInteger(s.seed)) return null;
   if (!Number.isInteger(s.size) || !Object.hasOwn(WORLD_PROFILES, s.size)) return null;
   if (!Object.hasOwn(MODES, s.mode)) s.mode = 'drift'; // B-203: an unknown mode threw as the Core Matrix opened
+  if (!(Number.isFinite(s.playedAt) && s.playedAt > 0)) s.playedAt = null;
   s.frame ??= 0; // S-93a: 0, or 160 grown to 256; anything else is no save (its map can't be placed)
   if (s.frame !== 0 && !(s.frame === WORLD_SIZE_OLD && s.size === WORLD_SIZE_NEW)) return null;
   const bytes = Math.ceil(s.size * s.size / 8);

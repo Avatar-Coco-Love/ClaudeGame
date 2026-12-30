@@ -93,7 +93,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.keyboard.press('e'); await pg.waitForTimeout(80); await pg.click('#matrix .tabs [data-tab="nexus"]'); await pg.click('#feats [data-open="log"]'); await pg.waitForTimeout(80);
   const m = await read(pg); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80); const m2 = await read(pg);
   check('S-115a from the Nexus tab\'s Feats heading, and back to it', m.open && m.matrix && !m2.open && m2.matrix, J({ m: m.open, m2 }));
-  await pg.keyboard.press('Escape'); await pg.click('#menu-btn'); pg.once('dialog', d => d.accept()); await newWorld(pg); await pg.waitForTimeout(300);
+  await pg.keyboard.press('Escape'); await pg.click('#menu-btn'); await newWorld(pg); await pg.waitForTimeout(300);
   const nw = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   check('S-115a New World keeps met and done', nw.met.chord === 1 && nw.done.chord === 1, J(nw));
 
@@ -103,7 +103,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       g.bosses.list.find(B => B.ring === 4).down = true; localStorage.setItem(S, JSON.stringify(g.toSave())); localStorage.removeItem(K); }, [SAVE, KEY]);
     await pg.reload(); await pg.waitForTimeout(300); };
   await old(); await pg.click('#guide-btn'); await pg.click('#guide [data-open="log"]'); await pg.waitForTimeout(80); const o = await read(pg);
-  await old(); pg.once('dialog', d => d.accept()); await newWorld(pg); await pg.waitForTimeout(200); const o2 = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+  await old(); await newWorld(pg); await pg.waitForTimeout(200); const o2 = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   await old(); await pg.click('#continue'); await pg.waitForTimeout(200); const o3 = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   check('S-115a an old save with a downed Crucible: done on the title, on Continue, and not lost to a New World',
     /The CrucibleKiln✓ 1/.test(o.row.crucible) && o2.done.crucible === 1 && o3.done.crucible === 1, J({ o: o.head, o2, o3 }));

@@ -14,3 +14,14 @@
 - One already fading got away: its catch is lost, as without a switch. The Burrower's bite stays gone for good (D-147).
 - **The panel says "Now in Drift." itself** (`#mode-line`, until the sheet closes); the toast stays for a player who closes the sheet at once.
 - Rejected: back into the hold (it may be full, and the Nexus would bank it unseen); D-206's share; raising the toast over every sheet (it would cover the buy buttons on a phone).
+
+## D-530 — Build 436: three save slots (F-4) and the game's own question (F-5)
+- **Slot 1 keeps the key `lumencore.save.v1`:** nothing is moved or copied, so no upgrade can stop half way. No backup key: the old text stays until the first save of play, as with every format before. Slots 2 and 3 have their own keys.
+- **A world saves to the slot it was started in** (`slots.playing`), never to the title's pick, and nothing is saved while the title shows. Before, hiding the page there wrote the last world again, which would bring a deleted slot back.
+- **A slot is overwritten, never emptied first:** a full storage then keeps the old world, and the game says it isn't saving.
+- **Per slot:** the world, its cycle, records, feats. **Shared:** settings, key bindings, the Log, one-time hints, a waiting world link (it fills the next New Cycle, whichever slot), the feedback draft. "Delete all game data" takes all of it.
+- **The title opens on the slot played last,** read from the saves' dates: no extra key. A new player sees no slots until a world is stored.
+- **New World on a full slot offers the first empty slot,** focused, because it destroys nothing; with none empty, Cancel is focused. The first-run tutorial offer needs all three slots empty.
+- **One question card** (`askbox.js`) for New World, Delete slot, Grow and Delete all game data. If another tab saved the slot while the question stood, it asks again.
+- **Two tabs on one slot:** the last to save wins, as before.
+- Rejected: a slot screen behind its own button (one more step to Continue); a fresh key for slot 1 with the old one as backup (two copies that part ways); names for slots (typing on a phone).

@@ -124,6 +124,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./log.cjs').nodeChecks(check).catch(e => check('S-115a Log checks ran', false, e.stack));
   await require('./guide.cjs').nodeChecks(check).catch(e => check('S-81 guide checks ran', false, e.message));
   await require('./feedback.cjs').nodeChecks(check).catch(e => check('S-96b feedback checks ran', false, e.message));
+  await require('./slots.cjs').nodeChecks(check).catch(e => check('F-4 slot checks ran', false, e.stack));
   await require('./privacy.cjs').nodeChecks(check).catch(e => check('S-96c privacy checks ran', false, e.message));
   times.push(['(node phase)', Date.now() - t0]);
   const tb = Date.now();
@@ -294,8 +295,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
 
     // A save this build can't read (newer format) must not be wiped without asking (D-005, B-004).
     await plantSaveAndReload(pg, () => ({ v: 99, seed: 5, mode: 'drift', bank: { shard: 1, prism: 1 } }));
-    let asked = false; pg.once('dialog', d => { asked = true; d.dismiss(); });
-    await newWorld(pg); await pg.waitForTimeout(200);
+    const asked = /can't read/.test(await newWorld(pg, false, undefined, 'cancel')); await pg.waitForTimeout(200);
     const kept = await pg.evaluate(() => JSON.parse(localStorage.getItem('lumencore.save.v1'))?.v);
     check('New World asks before replacing an unreadable save', asked && kept === 99, `asked ${asked}, v ${kept}`);
 
@@ -447,6 +447,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('bolidemap', browser => require('./bolidemap.cjs').browserChecks(browser, url, check, errors, process.env.BOLIDEMAP_SHOT).catch(e => check('S-92b bolidemap browser checks ran', false, e.message)));
     job('temperview', browser => require('./temperview.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-94b1 temperview browser checks ran', false, e.message)));
     job('prismwall', browser => require('./prismwall.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-110c prismwall browser checks ran', false, e.message)));
+    job('slots', browser => require('./slots.cjs').browserChecks(browser, url, check, errors).catch(e => check('F-4 slots browser checks ran', false, e.message)));
     job('words', browser => require('./words.cjs').browserChecks(browser, url, check, errors).catch(e => check('D-528 words browser checks ran', false, e.message)));
     job('refract', browser => require('./refract.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113a refract browser checks ran', false, e.message)));
     job('haptics', browser => require('./haptics.cjs').browserChecks(browser, url, check, errors).catch(e => check('S-113b haptics browser checks ran', false, e.message)));

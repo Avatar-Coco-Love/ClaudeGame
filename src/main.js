@@ -21,7 +21,6 @@ import { chartOn } from './chart.js';
 import { feats, featProgress } from './feats.js';
 import { spiresSeen, spiresLit, primedHere, spireHere } from './spire.js';
 import { tickEnding, endingSummary, fmtTime } from './ending.js';
-import { upgradeSave } from './save.js';
 import { Game, cleanRecords } from './game.js';
 import { Renderer } from './render.js';
 import { Input } from './input.js';
@@ -45,21 +44,13 @@ import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
-import { setupPrivacy } from './privacy.js'; import { setupHaptics } from './haptics.js';
+import { setupPrivacy } from './privacy.js'; import { Slots, setupSlots, BAD_NOTE, SAVE_FAIL } from './slots.js'; import { setupAskBox } from './askbox.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, toastUp, KEEP, NOW } from './toast.js'; import { Hail } from './hail.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
-const SAVE_KEY = 'lumencore.save.v1';
 const $ = id => document.getElementById(id);
 
-const store = {
-  read() { try { const s = localStorage.getItem(SAVE_KEY); return s ? upgradeSave(JSON.parse(s)) : null; } catch { return null; } },
-  write(data) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); } catch { /* storage unavailable */ } },
-  // True when anything is stored, even a save this build can't read (newer format or corrupt): D-005 says never drop it unasked.
-  exists() { try { return localStorage.getItem(SAVE_KEY) != null; } catch { return false; } },
-  clear() { log.fill(); try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ } },
-};
-
+const slots = new Slots(); // F-4 (D-530): the only door to the stored worlds
 const canvas = $('game');
 const audio = new Audio(), music = new Music(audio); // S-44: the bed plays under audio.master
 const input = new Input(canvas);
@@ -83,19 +74,23 @@ const keys = setupKeys({ settings, saveSettings, input, changed() { lastHud = ''
 back.setBusy(() => !!input.capture); // a "press a key" capture takes Esc first
 
 // ---------- title screen ----------
+const onTitle = () => !$('title').classList.contains('hidden');
 function showTitle() {
-  back.closed('play'); paused = true; mapView.close();
+  back.closed('play'); paused = true; mapView.close(); slots.playing = null; // F-4: saved by toTitle; nothing is written from here on
   $('title').classList.remove('hidden');
   $('hud').classList.add('hidden');
-  const save = store.read();
+  drawTitle(); selectMode(slots.read()?.mode || selectedMode); // an empty slot keeps the picked mode
+} /** The title for its picked slot: again on a pick, a delete, or another tab's save. */
+function drawTitle() {
+  slotRow.draw(); const save = slots.read(), bad = !save && slots.exists();
   $('continue').classList.toggle('hidden', !save);
   if (save) {
     $('continue').querySelector('small').textContent =
       `Your ${modeName(save.mode)} world · ${save.bank.shard}${RESOURCE.shard.glyph} ${save.bank.prism}${RESOURCE.prism.glyph}${['lumen', 'tide', 'calx'].map(k => save.bank[k] ? ` ${save.bank[k]}${RESOURCE[k].glyph}` : '').join('')} banked`;
   }
-  const note = worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
+  const note = bad ? BAD_NOTE : worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
   $('world-note').classList.toggle('hidden', !note); $('world-note').textContent = note; showGrow(save); // S-93a
-  selectMode(save?.mode || 'drift'); $('new-cycle').querySelector('small').textContent = `A fresh ${modeName(save?.mode)} world · records carry over`;
+  $('new-cycle').querySelector('small').textContent = `A fresh ${modeName(save?.mode)} world · records carry over`;
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
   $('new-cycle').classList.toggle('hidden', !(save && save.ended));
   const cyc = save && Number.isInteger(save.cycle) ? save.cycle : 0; // S-101d: a leaning world names its own best
@@ -116,7 +111,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   if (carry) { next.cycle = carry.cycle; next.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
   // B-141: `game` changes only once the new world is drawn; on a throw the old one stays (page hide never saves a half start)
   try { renderer.attach(next); } catch (e) { renderer.attach(game); throw e; }
-  game = next;
+  game = next; slots.playing = tut ? null : slots.selected; // F-4: this world's slot until the title shows again
   music.setSeed(seed); // S-44: its own draws (seed + 'music'), never game.rng
   $('title').classList.add('hidden');
   $('hud').classList.remove('hidden');
@@ -124,12 +119,16 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
   clearToasts(); // a world's toasts never carry into the next
   paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
+  if (tutCard.open) tutCard.hide();
   persist();
 }
 
-$('continue').addEventListener('click', () => start(store.read()));
+const askBox = setupAskBox({ $, back }); // F-5
+const slotRow = setupSlots({ $, slots, askBox, changed() { drawTitle(); const s = slots.read(); if (s) selectMode(s.mode); } });
+addEventListener('storage', () => { if (onTitle()) drawTitle(); }); // another tab saved or deleted
+$('continue').addEventListener('click', () => { const s = slots.read(); if (s) start(s); else drawTitle(); });
 $('tutorial-btn').addEventListener('click', () => start(null, null, true)); // S-104a (D-407): the stored save is never touched
-const showGrow = setupGrow({ $, store, start, toast }); // S-93a (D-302): the title's Grow button
+const showGrow = setupGrow({ $, slots, start, toast, askBox }); // S-93a (D-302): the title's Grow button
 const tutOffer = setupTutOffer({ $, back, settings, setSetting }); // S-104c (D-412)
 const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 /** S-29 (D-062), S-100a: the chooser (two seeded leanings or Plain; a cancel keeps the world), then a fresh random world one
@@ -137,29 +136,29 @@ const chooseLean = setupLean({ $ }); // S-100a (D-371): the New Cycle chooser
 function newCycle(save, opener, then, code) {
   const next = (Number.isInteger(save.cycle) ? save.cycle : 0) + 1, seed = (Math.random() * 2 ** 31) | 0; // the offer is this seed's
   chooseLean(seed, `Begin cycle ${next}? A fresh world: bank, upgrades, Spires, Beacons and Relays start over. Your records and settings carry on.`, opener, (lean, code) => { // S-108b: a World code's seed in place of the drawn one
-    store.clear(); link.clear(); // S-110a: Begin clears a waiting linked world
+    log.fill(); link.clear(); // S-110a: Begin clears a waiting linked world
     start(null, { seed: code ?? seed, lean, cycle: next, records: cleanRecords(save.records), mode: save.mode === 'surge' ? 'surge' : 'drift' });
     if (then) then();
     toast(cycleToast(game), 3200, KEEP); // S-100b: "Cycle n · Knotted: twice the knots", once (never saved)
   }, save.records, next, code || link.code()); // S-101b: the buttons read the Ledger; S-109b: `code` fills the field (S-110a: or a waiting link's)
 }
-$('new-cycle').addEventListener('click', () => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
+$('new-cycle').addEventListener('click', () => { const s = slots.read(); if (s && s.ended) newCycle(s, $('new-cycle')); });
 $('new-world').addEventListener('click', () => {
-  if (!store.exists() && tutOffer.ask()) return; // S-104c: the first-run offer (once; Skip comes back here)
-  if (store.exists()) {
-    const msg = store.read() ? 'Start a new world? Your current world and upgrades will be replaced.'
-      : 'A save this version of the game cannot read (from a newer version, or damaged) is stored. Replace it with a new world?';
-    if (!confirm(msg)) return;
-  }
-  store.clear();
-  start(null);
+  if (!slots.any() && tutOffer.ask()) return; // S-104c: the first-run offer (once; Skip comes back here)
+  slotRow.room(() => { log.fill(); start(null); }); // F-4: asks when the slot is taken
 });
 
 // ---------- HUD ----------
 const hail = renderer.hail = new Hail({ say: (m, ms) => toast(m, ms, KEEP), busy: toastUp, cue: () => audio.hail() }); // S-115b: a kind's first meeting and first "done"
-const log = setupLog({ $, back, readSave: () => store.read(), blocked: () => wiped, news: (met, done) => hail.hear(met, done) }); // S-115a: met and done, kept beside the settings
+const log = setupLog({ $, back, readSave: () => slots.read() || slots.read(slots.latest()), blocked: () => wiped, news: (met, done) => hail.hear(met, done) }); // S-115a: met and done, kept beside the settings
 let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
-function persist() { if (game && !game.demo && !game.tutorial && !wiped) { log.look(game); store.write(game.toSave()); } }
+let saveFailed = false; // said once, until a save works again
+function persist() {
+  if (!game || game.demo || game.tutorial || wiped || slots.playing === null) return;
+  log.look(game); const ok = slots.write(game.toSave());
+  if (!ok && !saveFailed) toast(SAVE_FAIL, 6000, KEEP);
+  saveFailed = !ok;
+}
 
 function hint() {
   const g = game, touch = input.usingTouch;
@@ -459,7 +458,7 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
   toast(switchLine(game.mode), 3200, NOW); // B-199: what changed; the panel's #mode-line holds the mode's whole text
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
-const tutCard = setupTutCard({ $, back, toTitle, isTut: () => !!game.tutorial }); // S-104b: the tutorial's finish card
+const tutCard = setupTutCard({ $, back, toTitle }); // S-104b: the tutorial's finish card
 const pause = setupPause({ $, back, toTitle, isTut: () => !!game.tutorial }); setupMenuSound(audio); // S-114a: Esc in play; the menus' sound
 $('menu-btn').addEventListener('click', toTitle);
 
@@ -510,15 +509,15 @@ function closeSettings() { back.closed('settings'); settingsOpen = false; keys.c
 $('settings-btn').addEventListener('click', openSettings);
 $('settings-close').addEventListener('click', closeSettings);
 setupHistory({ settings, save: saveSettings }); // S-96a: Settings → About → Version history
-setupLedger(() => store.read(), code => { const s = store.read(); if (s && s.ended) newCycle(s, $('new-cycle'), null, code); }); // S-101c: the title's cycle line → the Cycles sheet; S-109b: Play again
+setupLedger(() => slots.read(), code => { const s = slots.read(); if (s && s.ended) newCycle(s, $('new-cycle'), null, code); }); // S-101c: the title's cycle line → the Cycles sheet; S-109b: Play again
 const link = setupWorldLink({ $, settings, setSetting, openCycle: (s, code) => newCycle(s, $('new-cycle'), null, code) }); // S-110a: `?w=` opens a world
 setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths })); // S-96b: About → Feedback, Guide card
-setupPrivacy(() => { wiped = true; }); // S-96c: About → Privacy, Delete all game data
+setupPrivacy(() => { wiped = true; }, askBox); // S-96c: About → Privacy, Delete all game data
 const haptics = setupHaptics({ audio, settings, input, row: $('vibration-row') }); // S-113b (D-472): buzzes ride the Audio cues
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
 // S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
 let guideOpen = false;
-function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(game.demo ? store.read() : game), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
+function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(!onTitle() ? game : slots.read() || (game.demo ? null : game)), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
 function closeGuide() { back.closed('guide'); guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }
 $('guide-btn').addEventListener('click', openGuide);
 $('guide-close').addEventListener('click', closeGuide);
@@ -588,7 +587,7 @@ addEventListener('pagehide', persist);
 game = new Game({ seed: 1337, mode: 'drift', save: null, settings, audio: new Proxy({}, { get: () => () => {} }) }); // silent
 game.demo = true; // background world for the title screen — never saved
 renderer.attach(game);
-showTitle(); link.start(store.read()); // S-110a: an ended save + a link → the New Cycle card
+showTitle(); link.start(slots.read()); // S-110a: an ended save + a link → the New Cycle card
 requestAnimationFrame(frame);
 requestAnimationFrame(() => requestAnimationFrame(registerOffline)); // S-38: after the first frame is drawn
 

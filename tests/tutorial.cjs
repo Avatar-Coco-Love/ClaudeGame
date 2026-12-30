@@ -6,6 +6,7 @@
 // seeds; weather and rifts never start. Browser: a planted save survives a tutorial run byte for byte; lessons 1–4 walked
 // by the touch sticks at 390 × 844; the title row (Settings · Guide · Tutorial) fits at 320 Large.
 // S-104d2: the tutorialrun gate (tools/tutorialrun.mjs). Usage: node tests/tutorial.cjs (node + browser checks)
+const { answer } = require('./pinworld.cjs');
 const quiet = new Proxy({}, { get: () => () => {} });
 const KEYS = { move: () => 'WASD', K: k => (k === 'matrix' ? 'E' : 'Space') };
 
@@ -191,14 +192,13 @@ async function browserChecks(browser, url, check, errors, shot) {
         noScroll: c.querySelector('.sheet').scrollHeight <= c.querySelector('.sheet').clientHeight + 1, over: bs.filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.id), text: c.textContent };
     });
     if (shot) await ph.screenshot({ path: shot.replace(/\.png$/, '') + '-card.png' });
-    const asked = []; ph.once('dialog', d => { asked.push(d.message()); d.dismiss(); });
-    await ph.click('#tut-done-new'); await ph.waitForTimeout(150);
+    const asked = [];
+    await ph.click('#tut-done-new'); await ph.waitForTimeout(150); asked.push(await answer(ph, 'cancel'));
     const kept = await ph.evaluate(() => ({ tut: !!window.__lumen.game.tutorial, card: !document.getElementById('tut-done').classList.contains('hidden') }));
-    ph.once('dialog', d => { asked.push(d.message()); d.accept(); });
-    await ph.click('#tut-done-new'); await ph.waitForTimeout(300);
+    await ph.click('#tut-done-new'); await ph.waitForTimeout(150); asked.push(await answer(ph, 'replace')); await ph.waitForTimeout(300);
     const went = await ph.evaluate(() => ({ tut: !!window.__lumen.game.tutorial, card: !document.getElementById('tut-done').classList.contains('hidden'), size: window.__lumen.game.world.w }));
     check('S-104b finish card at 320 Large: shown as lesson 6 ends, the world held, fits with no scroll; New World asks first over a save (cancel keeps the card), then starts a world',
-      seen.open && seen.held && seen.fits && seen.noScroll && !seen.over.length && /Switch any time at the Nexus/.test(seen.text) && asked.length === 2 && kept.tut && kept.card && !went.tut && !went.card,
+      seen.open && seen.held && seen.fits && seen.noScroll && !seen.over.length && /Switch any time at the Nexus/.test(seen.text) && asked.filter(Boolean).length === 2 && kept.tut && kept.card && !went.tut && !went.card,
       JSON.stringify({ seen, asked, kept, went }));
     await ctx.close();
   }
