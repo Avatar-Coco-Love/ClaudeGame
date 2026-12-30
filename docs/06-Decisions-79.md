@@ -34,3 +34,12 @@ Ours to settle, and settled; the owner's own questions stay open as Q-085, Q-086
 - **Surge is paid the same past the Deep.** Calm Drift would else earn a third more than Surge there (pillar 2). So the measure is new: calm = 1.00, Thieves and Surge both about that.
 - **Defend's raiders come by the player's own tunnels** and have one face in both modes (D-152); Wards are what makes a higher rank possible, so a Ward has a use in Drift (F-24).
 - Rejected: calm Drift earning less (a price on calm); the thieves simply off with nothing in their place (Surge falls behind); raiders that dig their own lanes as in a Wake (it would carve up the Hearth each time); raiders that hurt Wards or the bank.
+
+## D-538 — The owner's answers after Design 442 (settles Q-085, Q-086, Q-088, Q-089, Q-090)
+The owner, in chat (2026-12-30): "I like all your recommendations, record them." So, each as recommended:
+- **Q-089, a lost defence costs only the prize:** the Nexus sets out a pot of ore, raiders carry pieces of it away, what is left is the player's. S-129 is free to build. Rejected: a stake from the bank, double or lose; a fixed reward.
+- **Q-086, Arc's own upgrades add more jumps and harder ones:** fully bought about 25 % faster than the plain beam. S-126 ships its Power row. Rejected: more jumps only (about 11 %); much stronger (about 45 %: no other beam worth using).
+- **Q-090, a goal gives looks for your core:** colours and a trail, never power (D-062). S-130 is free; its detail comes first. Not picked: looks for the Nexus; a badge.
+- **Q-085, Long night comes after Thieves:** less light, ore pays more, both modes. An idea, not measured: it needs a spec. Not picked: Heavy load; Wild sky.
+- **Q-088, ≡ in play opens the pause menu** (Resume, Settings, Guide, Log, Quit), not the title. Its own PR.
+- **Q-087 stays open:** the texts of the finds and creatures had no recommendation in that message and the owner had not been shown them. It holds nothing.

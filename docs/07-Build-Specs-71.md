@@ -5,11 +5,11 @@ Continues `07-Build-Specs-70.md`. Step 6 of `04-Roadmap-14.md`, one PR each: **S
 
 | Build | Waits on the owner? |
 |---|---|
-| S-126 | Its base and its Jumps row: no (D-526). Its Power row: **Q-086** |
+| S-126 | Its base and its Jumps row: no (D-526). Its Power row: no (D-538) |
 | S-127 | no (D-526) |
-| S-128 | no: Thieves only, off until switched on (D-526). Any other modifier: **Q-085** |
-| S-129 | **Q-089** (what a lost defence costs) |
-| S-130 | **Q-090** (what a goal gives) |
+| S-128 | no: Thieves only, off until switched on (D-526). Next: Long night (D-538), unspecced |
+| S-129 | no: only the prize can be lost (D-538) |
+| S-130 | no: looks for the core (D-538) |
 
 Order: S-126 (Build 445), S-127 (446), S-128 (448), S-129 (450), S-130 after it. An open question skips its build, never the ones behind it.
 
@@ -35,7 +35,7 @@ Order: S-126 (Build 445), S-127 (446), S-128 (448), S-129 (450), S-130 after it.
 - **Base:** `BEAM_MODES.arc.dmg` 0.8 → 1. Jumps stay 2, 2 cells, half the beam. The price stays 35 ●.
 - **Seen:** a jumped cell shows its crack as the ray's cell does (`b.arcs` carries the cell and its `frac`), and the jump's line widens with Beam Power: 1 px at level 0 to 2.5 at the top, glow 3.5 to 6.
 - **Arc Jumps,** a row in the Research tab under Arc once it is bought, two levels, 20 and 35 ● (as the Echo's): "Jumps to more ore at once, from further away": 2 → 3 → 4 jumps, 2 → 3 → 3 cells.
-- **Arc Power,** same prices: "Each jump hits harder": ½ → ⅝ → ¾ of your beam. **Only if Q-086 says so.** Without it Jumps ships alone, and nothing else changes.
+- **Arc Power,** same prices: "Each jump hits harder": ½ → ⅝ → ¾ of your beam. The owner said yes (D-538): both rows ship.
 - A jump is a share of the beam in every option, so each Beam Power upgrade lifts it already. The row's text says it: "½ of your Beam Power → ⅝".
 - `arclevels.js` as `echolevels.js` (`arcStat(game, key)` the only reader); saved `arcLevels`, `SAVE_FORMAT` 51, an old save 0 / 0. A creature is jumped to by the same numbers.
 

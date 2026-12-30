@@ -10,7 +10,7 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 ## A. Modes and saves
 - ✅ (434, D-528) **F-1 Continue ignores the Drift / Surge cards** (B-198). Read: `start()` in `main.js` takes `save.mode`; the cards count for New World only, and nothing says so.
 - ✅ (434, D-528) **F-2 Switching at the Nexus "doesn't switch"** (B-199). Run: the mode does change, but `setMode` leaves `game.hunters` alive (it clears Glitches, bolts, the Burrower, the swarm). Player B dislikes switching at all; the owner keeps it, made clear.
-- **F-3 Enemies in Drift.** Read: hunters from the Veil out, the Burrower and Motes take cargo there, never hull; the title says "Nothing can hurt you". The "damage" was most likely cargo snatched. → No thieves unless asked for: modifiers (Q-085). *Words done (434); what steals is open.* **Specced: S-128** (442): Thieves, a switch, off.
+- **F-3 Enemies in Drift.** Read: hunters from the Veil out, the Burrower and Motes take cargo there, never hull; the title says "Nothing can hurt you". The "damage" was most likely cargo snatched. → No thieves unless asked for: modifiers (Q-085). *Words done (434); what steals is open.* **Specced: S-128** (442): Thieves, a switch, off; Long night next (D-538).
 - ✅ (436, D-530) **F-4 Save slots:** three, any mode, each with mode, progress, last played; today's save becomes slot 1.
 - ✅ (436, D-530) **F-5 New World looks like a browser pop-up.** Read: it is `confirm()` (also in `growui.js`, `privacy.js`). → In the game's own look, all three.
 - **F-6 A star (Anomaly) can't be taken** (B-200). Read: refused in silence while a buff of the same kind is active, or during a deposit; a taken one sleeps 300 s. → Say why, or let it renew. The shape was also taken for a religious star: try another.
@@ -30,13 +30,13 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - ✅ (438) **F-20 Green fog, "Aurora".** Read: a Drift event, 40 s, ore in your light can yield more. Nothing on screen says so as it starts. *Words done (434): the toast, 5.2 s.*
 
 ## C. Making it worth it
-- **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). **Specced: S-129** (442; waits on Q-089).
-- **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Specced: S-126** (442; its Power row waits on Q-086).
+- **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). **Specced: S-129** (442; D-538).
+- **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Specced: S-126** (442; D-538).
 - **F-22 The Scanner shows what you already see.** Read: it reaches 12 cells, the core's light about 8. → Ore deeper in rock is dim; the Scanner shows it all. **Specced: S-127** (442).
 - **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
 - **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event). **S-128, S-129** (442).
 - **F-25 Can Relays be lost, or recalled?** Read: never lost; picked up by standing on one. → Say so; weigh a recall from the Nexus. *Said (434); the recall is open.*
-- **F-26 Meta progression.** → Show New Cycles, feats and records sooner; goals with rewards (cosmetic). Not a carry-over of power (D-062 stands). **Specced: S-130** (442; waits on Q-090).
+- **F-26 Meta progression.** → Show New Cycles, feats and records sooner; goals with rewards (cosmetic). Not a carry-over of power (D-062 stands). **Specced: S-130** (442; D-538).
 
 ## D. Comfort
 - **F-27 UI size.** Read: only "Large text ×1.2" exists. → A size setting for the whole HUD.

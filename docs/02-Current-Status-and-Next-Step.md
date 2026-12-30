@@ -10,7 +10,7 @@ _Last updated: 2026-12-30_ · **Session counter: 442** · **Version: v1.40.383**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md` + parts 5–7 (new lines in 7)** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: three slots (`slots.js`, D-530); format 50 (`playedAt`; 49: `set`; 48: `ask`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 69 from D-461; last D-537, part 79), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-58`). "continue": `10` (D-136).
+- History: `05`, `06` (part 69 from D-461; last D-538, part 79), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-58`). "continue": `10` (D-136).
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a…c built (D-346, `07-…-39`, HUD buttons; c: D-350); S-98a…c built (D-351, D-358, `07-…-40`); S-99a, b1, b2, b3, b3b, c built (D-360, D-361, D-363, D-365, D-366: `knotrun` gate, pay cut; D-367 legend row): M28 ✅; S-100a, b, c built (D-373, D-375, D-376: `leanrun` gate): M29 ✅; S-101a…d built (D-379, D-381, D-382, D-385): M30 ✅; S-102a…d built (D-387, D-388, D-390: `seamrun` gate, pay set; D-417: Grained leaning): M31 ✅; S-103a…d built (D-395…405, `07-…-47/48`): M32 ✅ (S-96d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345), B-150 fixed (D-349), B-151 fixed (D-353), B-157 fixed (D-386) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
@@ -23,8 +23,8 @@ _Last updated: 2026-12-30_ · **Session counter: 442** · **Version: v1.40.383**
 ## Next step (one thing)
 **Build 443**: step 5 of `04-Roadmap-14.md`, the small faults: F-6 (a star that can't be taken says why), F-7 (test each currency's count on a real screen, B-201), F-16 (the Wanderer's drone on a phone speaker), F-23 (loose ore in Radiance's light banks too); if it gets big, ship F-6 and F-23 first. Debt that fits: a toast sent under an open sheet is unseen (`04-Roadmap-12.md`, audit 435).
 
-**After it:** Audit 444, then the builds of Design 442 (`07-Build-Specs-71.md`, `-72`): S-126 Arc (445), S-127 dim ore (446), Design 447, S-128 Thieves (448), S-129 Defend (450). S-126 without its Power row, S-127 and S-128 wait on nobody. S-122 (map, `07-Build-Specs-68.md`) and the rest of S-120b (Burrower, same file) wait behind them.
-**Owner present?** Show the whole plan first (`04-Roadmap-14.md`) and wait for the OK. Open questions by multiple choice (D-527), ready to ask in `03-…-2`: **Q-089** (what a lost defence costs; holds S-129), **Q-086** (Arc's Power row), **Q-090** (what goals give; holds S-130), Q-085 (modifiers after Thieves), Q-087 (the 14 new finds' texts and the seven creatures': show him) and Q-088 (≡ opens the pause menu) too.
+**After it:** Audit 444, then the builds of Design 442 (`07-Build-Specs-71.md`, `-72`): S-126 Arc (445), S-127 dim ore (446), Design 447, S-128 Thieves (448), S-129 Defend (450). None of them waits on the owner now (D-538). Unplaced: S-130 goals, ≡ opens the pause menu (own PR), Long night (spec it in Design 447). S-122 (map, `07-Build-Specs-68.md`) and the rest of S-120b (Burrower, same file) wait behind them.
+**Owner present?** Show the whole plan first (`04-Roadmap-14.md`) and wait for the OK. Q-085, Q-086, Q-088 … Q-090 are answered (D-538). Still open: Q-087 (the 14 new finds' texts and the seven creatures': show him).
 **Before trusting one gate's miss or pass:** read it on two more sets of seeds (D-518): `--from=N` (D-521). `pacerun` passes at its bound.
 Q-067 Play steps first if they land.
 New tuning numbers go in `config-2.js` (D-498).

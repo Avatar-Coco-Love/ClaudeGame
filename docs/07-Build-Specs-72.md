@@ -33,11 +33,11 @@ The title says nothing can hurt you; past the Deep a thief comes in half a minut
 **Code:** `mods.js`: `game.mods = { thieves: false }`, saved, a `SAVE_FORMAT` step; `thievesOn(game)` = Surge or the switch: asked by `updateHunters`, the Shoal's own swarm (not a Gyre's) and the Burrower's spawner. The pay is one function, `bounty(game, e)`, called where each dies.
 **Tools:** every gate that has creatures in Drift must turn the switch on: `runBot({ thieves: true })` by default, pay off (`mods.pay` a measure hook), so its numbers don't move. New `tools/thiefrun.mjs` (the tables' probe), 32 seeds, two sets (D-518): Thieves ÷ calm 0.95–1.15 in each ring; Surge ÷ calm ≥ 0.92 in Shoal and Kiln; standing still and shooting earns ≤ 0.5 of mining.
 **Checks:** calm: none spawn in 10 min in any ring, a boss's swarm does; on: they do; off again with a full thief: its catch falls; Surge the same with the switch either way; old save = off with the toast once, a new world none; the row at 320 Large.
-**After it (Q-085):** the next modifiers use the same row and `mods`. Nothing here needs to know which.
+**After it:** Long night (D-538) uses the same row and `mods`. Nothing here needs to know which.
 
 ## S-129 — Defend the Nexus (F-19, F-24)
 **The loop.** At the Nexus the player taps **Defend**. The Nexus sets out a pot of ore. Raiders come up the tunnels *you* dug, three waves of them. Each that gets in takes a twelfth of the pot and runs back the way it came; shoot it and the piece returns. After the third wave what is left in the pot is yours, straight into the bank.
-- **Yours is never at risk** in the recommended rule: not the bank, the cargo or a Ward. An empty pot ends it: "They took it all. Try again." *(Q-089: the owner chooses this.)*
+- **Yours is never at risk**: not the bank, the cargo or a Ward. An empty pot ends it: "They took it all. Try again." *(D-538)*
 - **One face in both modes** (D-152): same raiders, waves, pot. In Surge one that touches the core also hurts it, as a Glitch; other spawns wait, as in a Wake.
 - **Five ranks;** holding one (any pot left) opens the next. Rank r: 3 + r raiders in the first wave, one more in each later wave, 1.5 s apart; hp and speed of Glitch tier r − 1 (speed × 0.9). Pot in ◆-worth: 60, 75, 90, 105, 120, two thirds in ▲.
 - **After one, 4 min of play before the next.** A minute of mining earns 45 to 105, so a defence pays a little more than the minute it takes and can't be farmed.
@@ -66,5 +66,5 @@ The title says nothing can hurt you; past the Deep a thief comes in half a minut
 *Measured:* a mid build mining 30 min, 8 worlds: "Three lights" done in 5 (after 1–19 min), "Charted" in 2 (25, 30 min), the other four feats in none. The list is an ending's list, at the bottom of the Nexus tab.
 - **Ten short goals,** the same in both modes, three shown at a time at the top of the Nexus tab, each with its count: bank 100 ◆ · bank a ▲ · light a road of 3 Beacons · open a vault · free a Knot · cut a Seam · wake an old work · hold rank 1 · light a Spire · bring down a boss. A done one gives way to the next. Feats stay as they are, below.
 - **What exists, sooner:** the title says "Spires 0 of 5 · then a New Cycle" from the first world on; the Cycles sheet opens from it, with the slot's records.
-- **Reward: Q-090.** Whatever is picked is looks only: no ore, no stat (D-062). Saved per slot; a done world's goals count at once, with one toast for all.
-- Detail when Q-090 is answered: how many looks, where they are chosen.
+- **Reward: looks for your core,** colours and a trail (D-538): no ore, no stat (D-062). Saved per slot; a done world's goals count at once, with one toast for all.
+- Detail still to settle: how many looks, where they are chosen.
