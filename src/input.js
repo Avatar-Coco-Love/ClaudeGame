@@ -25,8 +25,8 @@ export class Input {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return; // S-96b: typing feedback is not play
       if (!this.sawKeys) { this.sawKeys = true; this.onSawKeys?.(); } // B-151: an open Settings shows its Keys row at once
       const code = eventCode(e);
-      if (this.capture) { e.preventDefault(); e.stopImmediatePropagation(); const f = this.capture; this.capture = null; f(code); return; }
-      if (!this.keys.has(code)) {
+      if (this.capture) { e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; const f = this.capture; this.capture = null; f(code); return; }
+      if (!this.keys.has(code) && !e.repeat) { // B-210: a key still held from a card or sheet that took its press is no new press
         const act = Object.keys(this.bindings).find(a => this.bindings[a] === code);
         // Enter on a focused button is that button's click, not a Core Matrix toggle (B-003).
         if (act === 'matrix' || ((code === 'Enter' || code === 'NumpadEnter') && !(e.target instanceof HTMLButtonElement))) this.pressed.add('matrix');

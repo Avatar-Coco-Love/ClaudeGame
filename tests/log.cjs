@@ -56,6 +56,8 @@ async function nodeChecks(check) {
       b.log.done.crucible === 1 && b.log.done.anomaly === 2 && logState(b.log, 'chord') === 'met' && logState(b.log, 'gyre') === '?' && J(again.log) === a, a); }
   { const junk = ['nope', '[]', '7', '{"met":3,"done":"x"}', '{"met":{"zz":1,"chord":"1"},"done":{"knot":-2,"seam":1.5,"__proto__":{"gel":4}}}'].map(v => J(book(store({ [KEY]: v })).log));
     check('S-115a a junk key loads empty', junk.every(v => v === J(empty())) && J(cleanLog({ done: { knot: 2 } })) === J({ met: { knot: 1 }, done: { knot: 2 }, told: { knot: 1 } }), junk.join()); }
+  { const st = store({ [KEY]: J({ met: {}, done: {}, told: {} }) }), a = book(st), b = book(st); Object.assign(a.log, { met: { chord: 1, knot: 1 }, done: { knot: 3 }, told: { chord: 1 } }); a.write(); Object.assign(b.log, { met: { seam: 1, knot: 1 }, done: { knot: 1, seam: 2 }, told: { seam: 1 } }); b.write();
+    check('B-211 two tabs keep one Log: what each met, told and did stands, the higher count of the two', J(JSON.parse(st.m.get(KEY))) === J({ met: { seam: 1, knot: 1, chord: 1 }, done: { knot: 3, seam: 2 }, told: { seam: 1, chord: 1 } }) && b.log.told.chord === 1, st.m.get(KEY)); }
   { const st = store(), b = book(st), t = mk({ size: 160 }); makeTutorial(t); t.events = ['anomaly']; b.tick(t, 1); const d = mk(); d.demo = true; d.events = ['anomaly']; b.tick(d, 1);
     const w = book(st, null, () => true); w.tick(mk(), 1);
     check('S-115a the tutorial and the demo world write nothing, nor does a wipe in progress', st.m.size === 0, J([...st.m])); }

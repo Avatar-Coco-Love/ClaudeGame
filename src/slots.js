@@ -8,10 +8,12 @@ import { modeName } from './words.js';
 
 export const SLOT_KEYS = ['lumencore.save.v1', 'lumencore.save.slot2', 'lumencore.save.slot3'];
 
+// One world runs in one tab (D-534): `last` is the text this tab last saw or wrote in its slot; anything else there came from
+// another tab, which is the newer one, so this tab stops instead of saving over it (main.js `persist`).
 /** The stored worlds. `selected`: the title's slot (0–2); `playing`: the slot of the running world, or null. */
 export class Slots {
   constructor(storage = () => globalThis.localStorage) {
-    this.storage = storage; this.seen = []; this.playing = null; this.selected = this.latest();
+    this.storage = storage; this.seen = []; this.playing = null; this.last = null; this.stopped = false; this.selected = this.latest();
   }
   /** The stored text of slot n; null when empty or when storage can't be read. */
   raw(n) { try { return this.storage().getItem(SLOT_KEYS[n]); } catch { return null; } }
@@ -38,10 +40,16 @@ export class Slots {
     SLOT_KEYS.forEach((_, n) => { const { save } = this.look(n), at = save ? 1 + (save.playedAt || 0) : 0; if (at > top) { top = at; best = n; } });
     return best;
   }
+  /** The picked slot's world runs from here on. */
+  play() { this.playing = this.selected; this.last = this.raw(this.playing); this.stopped = false; }
+  /** Nothing more is written from here, and the title says why until a world is started. */
+  stop() { this.playing = null; this.stopped = true; }
+  /** True when another tab has saved, replaced or deleted the running world's slot since this one last looked. */
+  taken() { return this.playing !== null && this.raw(this.playing) !== this.last; }
   /** Saves the running world in its own slot, dated. False when the browser refused (full or blocked): what was there stays. */
   write(data) {
     if (this.playing === null) return true;
-    try { this.storage().setItem(SLOT_KEYS[this.playing], JSON.stringify({ ...data, playedAt: Date.now() })); return true; } catch { return false; }
+    try { const text = JSON.stringify({ ...data, playedAt: Date.now() }); this.storage().setItem(SLOT_KEYS[this.playing], text); this.last = text; return true; } catch { return false; }
   }
   remove(n) { try { this.storage().removeItem(SLOT_KEYS[n]); } catch { /* storage unavailable */ } }
 }
@@ -67,6 +75,8 @@ export function slotLines({ raw, save }, now) {
 }
 
 export const BAD_NOTE = "This slot holds a save this version can't read (from a newer version, or damaged). It is kept until you delete or replace it.";
+
+export const TAKEN_NOTE = 'This world was changed in another tab, so this tab stopped. Nothing was saved over it.';
 
 export const SAVE_FAIL = "Your world isn't being saved: this browser's storage is full or blocked";
 

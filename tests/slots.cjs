@@ -119,6 +119,16 @@ async function browserChecks(browser, url, check, errors, shot) {
   await answer(tab, 'delete'); const again = await look(tab), kept = JSON.parse((await raws())[1]).bank.shard; await answer(tab, 'cancel'); await tab.close(); await title();
   check('F-4 a slot saved by another tab while the question stood is asked about again, not deleted', again.ask === 'cancel*,delete' && kept === 333, J({ ask: again.ask, kept }));
 
+  // B-209 (D-534): one slot in two tabs. The tab that starts it last has it; the other stops, and neither its page hide nor its autosave writes.
+  { await slot(2); await pg.click('#continue'); await pg.waitForTimeout(100); await hide(); await pg.evaluate(() => document.getElementById('matrix-btn').click()); // with a sheet open: closing it saves too
+    const deaf = await ctx.newPage(); await deaf.addInitScript(() => addEventListener('storage', e => e.stopImmediatePropagation())); await deaf.goto(url); await deaf.waitForTimeout(250); // a page the browser froze: it hears of nothing
+    await slot(2, deaf); await deaf.click('#continue'); await deaf.waitForTimeout(200); const first = await look();
+    await deaf.evaluate(() => { window.__lumen.game.bank.shard = 444; }); await hide(deaf); await hide(); const mine = JSON.parse((await raws())[1]).bank.shard;
+    await pg.click('#continue'); await pg.waitForTimeout(150); const went = await pg.evaluate(() => window.__lumen.game.bank.shard);
+    await pg.evaluate(() => { window.__lumen.game.bank.shard = 555; }); await hide(); await hide(deaf); const late = JSON.parse((await raws())[1]).bank.shard, second = await look(deaf); await pg.evaluate(() => { window.__lumen.game.bank.shard = 556; }); await hide(); await deaf.evaluate(() => document.querySelector('.slot[data-slot="2"]').click()); const third = await look(deaf); await deaf.close(); await title();
+    check('B-209 the same world in two tabs: the one started last keeps it, the other goes to its title and says so, and its page hide saves nothing over it',
+      first.title && /another tab/.test(first.note) && mine === 444 && went === 444 && late === 555 && second.title && /another tab/.test(second.note) && /another tab/.test(third.note) && /556/.test(third.cont), J({ first: [first.title, first.note], mine, went, late, second: [second.title, second.note], third: [third.note, third.cont] })); }
+
   // A damaged slot, and storage that is full.
   await pg.evaluate(K => localStorage.setItem(K, '{"v":49,"seed'), KEYS[2]); await pg.reload(); await pg.waitForTimeout(250); const d1 = await look(); await slot(3); const d2 = await look();
   if (shot) await pg.screenshot({ path: `${shot}/title-1280.png` });

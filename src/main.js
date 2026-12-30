@@ -44,7 +44,7 @@ import { setupHistory } from './history.js';
 import { setupLedger } from './ledgerui.js';
 import { setupFeedback } from './feedbackui.js';
 import { setupLean } from './leanui.js'; import { ledgerRows, cycleLine } from './ledger.js'; import { codeRow, copyCode } from './worldcode.js'; import { setupWorldLink } from './worldlink.js'; import { cycleToast, nexusLeanLine } from './leanview.js';
-import { setupPrivacy } from './privacy.js'; import { Slots, setupSlots, BAD_NOTE, SAVE_FAIL } from './slots.js'; import { setupAskBox } from './askbox.js'; import { setupHaptics } from './haptics.js';
+import { setupPrivacy } from './privacy.js'; import { Slots, setupSlots, BAD_NOTE, SAVE_FAIL, TAKEN_NOTE } from './slots.js'; import { setupAskBox } from './askbox.js'; import { setupHaptics } from './haptics.js';
 import { noteFrame } from './feedback.js';
 import { toast, tickToast, clearToasts, toastUp, KEEP, NOW } from './toast.js'; import { Hail } from './hail.js'; import { setupFindCard } from './findcard.js'; import { makeTutorial, tutorialStep, tutorialLine } from './tutorial.js'; import { setupTutCard, tutorialMatrix } from './tutcard.js'; import { setupPause } from './pausemenu.js'; import { setupLog } from './logui.js'; import { TITLE_MUSIC, setupMenuSound } from './menusound.js'; import { setupTutOffer } from './tutoffer.js'; import { TUT_SIZE } from './config-2.js'; // Audit 294 (D-359): the toast slot
 
@@ -88,7 +88,7 @@ function drawTitle() {
     $('continue').querySelector('small').textContent =
       `Your ${modeName(save.mode)} world · ${save.bank.shard}${RESOURCE.shard.glyph} ${save.bank.prism}${RESOURCE.prism.glyph}${['lumen', 'tide', 'calx'].map(k => save.bank[k] ? ` ${save.bank[k]}${RESOURCE[k].glyph}` : '').join('')} banked`;
   }
-  const note = bad ? BAD_NOTE : worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
+  const note = bad ? BAD_NOTE : slots.stopped ? TAKEN_NOTE : worldNote(save); // D-228: only when the saved world lacks what a New World has; Continue stays the default
   $('world-note').classList.toggle('hidden', !note); $('world-note').textContent = note; showGrow(save); // S-93a
   $('new-cycle').querySelector('small').textContent = `A fresh ${modeName(save?.mode)} world · records carry over`;
   // S-29: once a world has ended its New Cycle waits on the title too; from cycle 1 the title names the cycle and the best time.
@@ -111,7 +111,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   if (carry) { next.cycle = carry.cycle; next.records = carry.records; } // S-29: all that crosses into a new cycle (+ settings, apart)
   // B-141: `game` changes only once the new world is drawn; on a throw the old one stays (page hide never saves a half start)
   try { renderer.attach(next); } catch (e) { renderer.attach(game); throw e; }
-  game = next; slots.playing = tut ? null : slots.selected; // F-4: this world's slot until the title shows again
+  game = next; if (tut) slots.playing = null; else slots.play(); // F-4: this world's slot until the title shows again
   music.setSeed(seed); // S-44: its own draws (seed + 'music'), never game.rng
   $('title').classList.add('hidden');
   $('hud').classList.remove('hidden');
@@ -125,7 +125,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
 
 const askBox = setupAskBox({ $, back }); // F-5
 const slotRow = setupSlots({ $, slots, askBox, changed() { drawTitle(); const s = slots.read(); if (s) selectMode(s.mode); } });
-addEventListener('storage', () => { if (onTitle()) drawTitle(); }); // another tab saved or deleted
+addEventListener('storage', () => { if (onTitle()) drawTitle(); else if (slots.taken()) persist(); }); // another tab saved or deleted
 $('continue').addEventListener('click', () => { const s = slots.read(); if (s) start(s); else drawTitle(); });
 $('tutorial-btn').addEventListener('click', () => start(null, null, true)); // S-104a (D-407): the stored save is never touched
 const showGrow = setupGrow({ $, slots, start, toast, askBox }); // S-93a (D-302): the title's Grow button
@@ -152,10 +152,10 @@ $('new-world').addEventListener('click', () => {
 const findCard = setupFindCard({ $, back }), hail = renderer.hail = new Hail({ say: (m, ms) => toast(m, ms, KEEP), show: findCard.show, told: () => log.write(), busy: toastUp, cue: () => audio.hail() }); // S-115b, S-123: a kind's first meeting (its card) and first "done"
 const carded = id => !panelOpen && hail.due(game, log.log, id); // the event's card says it now, so no toast does
 const log = setupLog({ $, back, readSave: () => slots.read() || slots.read(slots.latest()), blocked: () => wiped, news: (met, done) => hail.hear(met, done) }); // S-115a: met and done, kept beside the settings
-let wiped = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads
-let saveFailed = false; // said once, until a save works again
+let wiped = false, saveFailed = false; // S-96c: Delete all game data; nothing may write the save back while the page reloads; saveFailed: said once, until a save works again
 function persist() {
   if (!game || game.demo || game.tutorial || wiped || slots.playing === null) return;
+  if (slots.taken()) { slots.stop(); showTitle(); return; } // B-209 (D-534)
   log.look(game); const ok = slots.write(game.toSave());
   if (!ok && !saveFailed) toast(SAVE_FAIL, 6000, KEEP);
   saveFailed = !ok;
@@ -474,7 +474,7 @@ function openEnding() {
 }
 function closeEnding() { back.closed('ending'); endingOpen = false; $('ending').classList.add('hidden'); input.pressed.clear(); }
 $('ending-continue').addEventListener('click', closeEnding);
-$('ending-cycle').addEventListener('click', () => { persist(); newCycle(game.toSave(), $('ending-cycle'), closeEnding); });
+$('ending-cycle').addEventListener('click', () => { persist(); if (!paused) newCycle(game.toSave(), $('ending-cycle'), closeEnding); });
 $('ending-open').addEventListener('click', openEnding);
 $('ending-stats').addEventListener('click', ev => { const b = ev.target.closest('.code-copy'); if (b) copyCode(b, b.previousSibling); }); // S-108a
 // Any key or tap skips the sequence (and does nothing else: the press is swallowed).
@@ -561,7 +561,7 @@ function frame(now) {
       if (game.tutorial && tutorialStep(game)) { closePanel(); tutCard.show(); } // S-104b: once, as lesson 6 ends
       log.tick(game, dt); // before updateHud clears the events
       haulTick(game); updateHud(); askTick(game, dt, $('hint'));
-      if (!panelOpen) hail.step(game, dt, log.log); // after the frame's own toasts; never over the Matrix (S-123)
+      if (!panelOpen && !paused) hail.step(game, dt, log.log); // after the frame's own toasts; never over the Matrix (S-123)
       saveTimer += dt;
       if (saveTimer > 10) { saveTimer = 0; persist(); }
     } else {
@@ -582,7 +582,7 @@ function frame(now) {
 }
 
 addEventListener('visibilitychange', () => { quality.reset(); if (document.hidden) { persist(); audio.beam(false); } });
-addEventListener('pagehide', persist);
+addEventListener('pagehide', persist); addEventListener('pageshow', () => { if (slots.taken()) persist(); }); // back from the page cache, where no `storage` event comes (D-534)
 
 // Render a live world behind the title screen so it isn't a blank page.
 game = new Game({ seed: 1337, mode: 'drift', save: null, settings, audio: new Proxy({}, { get: () => () => {} }) }); // silent

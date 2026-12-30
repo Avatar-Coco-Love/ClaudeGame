@@ -26,7 +26,8 @@ export function setupFindCard({ $, back }) {
   ok.addEventListener('click', () => { if (!early && armed()) hide(); early = false; });
   document.addEventListener('keydown', e => { // before input.js: nothing under the card hears a key (one let go is still heard)
     if (!open) return;
-    e.preventDefault(); e.stopPropagation();
+    e.stopPropagation(); if (e.ctrlKey || e.metaKey || /^F\d/.test(e.key)) return; // reload, zoom and the like stay the browser's
+    e.preventDefault();
     if (!e.repeat && armed() && (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space')) hide();
   }, true);
   document.addEventListener('keyup', e => { if (open) e.preventDefault(); }, true); // Space let go on the focused button is no click
