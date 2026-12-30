@@ -133,7 +133,7 @@ async function browserChecks(browser, url, check, errors, plantSaveAndReload) {
     const lay = await ph.evaluate(() => {
       const r = id => document.getElementById(id).getBoundingClientRect(), bb = r('beacon-btn'), tl = document.querySelector('.top-left').getBoundingClientRect();
       const hit = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
-      const others = ['scan-btn', 'mode-btn', 'minimap', 'mute-btn', 'menu-btn'].filter(id => hit(bb, r(id)));
+      const others = ['scan-btn', 'mode-btn', 'minimap', 'mute-btn', 'menu-btn', 'log-btn'].filter(id => hit(bb, r(id)));
       const onBank = ['scan-btn', 'mode-btn', 'beacon-btn'].filter(id => hit(tl, r(id))); // the ✦ must not push ◎ ⟂ into the bank panel either
       return { w: Math.round(bb.width), h: Math.round(bb.height), right: Math.round(bb.right), overlaps: [...onBank, ...others], inView: bb.right <= innerWidth && bb.bottom <= innerHeight };
     });

@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.381 — 2026-12-30
+**The Log, one tap away.** A new button ▤, under ♪ and ≡, opens your Log while you play. On a keyboard it is L.
+- The game waits while you read, in Drift and in Surge. Closing the Log takes you straight back to play.
+- Every find you have met now shows its picture, what it is and what to do, in the same words as its card.
+- A dot on ▤ means there is something new to read: a find whose card had to wait. The Log opens at it, marked "New".
+- If you already use L for something else, it stays yours and the Log gets a free key. You can change it in Settings.
+- On phones held upright, a beam switch is now named by the message alone, not beside the button.
+
 ## v1.40.380 — 2026-12-30
 **Your world is safe in two tabs.** With the same world open in two tabs or windows, closing the older one could put its old state back over your newer progress.
 - Now one tab has the world: the one you started it in last. The other goes back to its title and says why, and saves nothing over it.
@@ -76,12 +84,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 
 ## v1.40.368 — 2026-12-28
 **Planning, no change in play.** Measured and drawn up next: an Echo that gets back to mining sooner after a fight, a top Echo Focus closer to the others, and a Burrower that steals less in Drift.
-
-## v1.40.367 — 2026-12-27
-**A lighter Ballast, a steadier start.** A bigger hold keeps you out longer between two upgrades, and in Drift the first 15 minutes sometimes waited too long.
-- The Anomaly Ballast raises your cargo limit by 20 % (was 50 %). Overclock and Lodestone are as they were.
-- In Drift, a hunter takes 1 or 2 fewer items from a hold of 50 to 65 slots.
-
-## v1.40.366 — 2026-12-27
-**Fairer hunters far out.** Measured against a miner who empties the whole hold, hunters past the Deep cost you more in Surge than in Drift. Now it's even.
-- In Surge, a hunter that touches you hits for 2 less in the Shoal and 4 less in the Kiln. Drift is as it was.

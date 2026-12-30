@@ -77,7 +77,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     if (shots) await pg.screenshot({ path: `${shots}/hud-large-${vp.width}x${vp.height}.png` });
     const r = await pg.evaluate(() => {
       const box = s => { const e = document.querySelector(s), b = e.getBoundingClientRect(); return { s, l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
-      const boxes = ['.top-left', '#minimap', '#scan-btn', '#mode-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#matrix-btn'].map(box).filter(b => b.w > 0);
+      const boxes = ['.top-left', '#minimap', '#scan-btn', '#mode-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#log-btn', '#matrix-btn'].map(box).filter(b => b.w > 0);
       const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b, overlaps = [];
       for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (hit(boxes[i], boxes[j])) overlaps.push(boxes[i].s + '×' + boxes[j].s);
       const small = boxes.filter(b => b.s.startsWith('#') && b.s !== '#minimap' && (b.w < 44 || b.h < 44)).map(b => `${b.s} ${Math.round(b.w)}×${Math.round(b.h)}`);
@@ -87,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       return { n: boxes.length, overlaps, small, off, over, large: document.documentElement.classList.contains('text-large') };
     });
     check(`${vp.width}×${vp.height} Large text, Surge, 3 chips, ${vp.width < vp.height ? 'a world\'s supply' : '4-digit bank'}: no HUD overlap, ◎ ⟂ ✦ ♪ ≡ ≥ 44 px, nothing off screen or overflowing (S-40)`,
-      r.large && r.n === 8 && !r.overlaps.length && !r.small.length && !r.off.length && !r.over.length, JSON.stringify(r));
+      r.large && r.n === 9 && !r.overlaps.length && !r.small.length && !r.off.length && !r.over.length, JSON.stringify(r));
     // Audit 79 (B-069…B-072): the Matrix button stays one line, the four tabs fit the sheet (no sideways scroll), the
     // Volume slider is a 44 px target and its "100" fits its box.
     const [mb, gap] = await pg.evaluate(() => { const m = document.getElementById('matrix-btn').getBoundingClientRect(), h = document.getElementById('hint').getBoundingClientRect(); return [m.height, h.top - m.bottom]; });

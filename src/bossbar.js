@@ -30,7 +30,7 @@ export function bossRead(game) {
   return { name: 'The ' + best.name, frac: hp / (8 * BOSS_PLATE_HP + BOSS_CORE_HP), rgb: BOSS_RGB[best.ring], ring: best.ring };
 }
 
-const BOXES = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#mode-btn', '#mode-name', '#scan-btn', '#beacon-btn', '#echo-btn', '#call-btn', '#matrix-btn', '#hint'];
+const BOXES = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#log-btn', '#mode-btn', '#mode-name', '#scan-btn', '#beacon-btn', '#echo-btn', '#call-btn', '#matrix-btn', '#hint'];
 const GAP = 8, MIN_W = 150, MAX_W = 300;
 let el = null, shownKey = '', placedAt = -1e9, placedFor = ''; // Audit 334: the last place() (ms) and its W × H
 export const PLACE_EVERY_MS = 250;

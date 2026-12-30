@@ -29,9 +29,9 @@ async function nodeChecks(check) {
   check('F-3 the Drift text is true: it says creatures may take cargo, one does, and the hull never drops',
     /take some of your cargo/.test(MODES.drift.blurb) && !/^Calm\. Nothing can hurt you\./.test(MODES.drift.blurb) && g.cargo.shard < 30 && low === hull, J([MODES.drift.blurb, g.cargo.shard, low, hull]));
 
-  const { WORDS, auroraLine } = await import('../src/words.js'), { LOG } = await import('../src/log.js'), rule = id => LOG.find(r => r.id === id).line;
+  const { WORDS, auroraLine } = await import('../src/words.js'), { findText } = await import('../src/finds.js'), rule = id => { const t = findText(id); return `${t.is} ${t.act}`; }; // S-124: the Log's rows show these
   check('D-528 the approved words stand in the Log, with the config\'s numbers',
-    ['knot', 'work', 'spire', 'seep', 'wander'].every(id => rule(id) === WORDS[id]) && rule('weather').includes(auroraLine()) && WORDS.beacon.endsWith('You fly 40 % faster on it.')
+    ['knot', 'work', 'spire', 'seep', 'wander'].every(id => rule(id).endsWith(WORDS[id])) && rule('weather') === auroraLine() && WORDS.beacon.endsWith('You fly 40 % faster on it.')
       && WORDS.seep.endsWith('Ore next to it gives 2 extra.') && WORDS.wander.includes('for 20 seconds') && auroraLine(12) === 'Green sky: lucky time! For 12 seconds, ore you mine may give 1 extra.' && auroraLine(1).includes('For 1 second, ')
       && WORDS.spire === `Feed it 80 ▲ from inside. ${WORDS.panels} In Surge, guard it for ${SPIRE_WAKE_S} s instead.`, J(WORDS));
 
@@ -90,7 +90,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       const box = e => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; }, lines = e => { const R = document.createRange(); R.selectNodeContents(e); return new Set([...R.getClientRects()].map(b => Math.round(b.top / 4))).size; };
       const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b, o = L.renderer.worldToScreen(L.renderer.cam.x, L.renderer.cam.y), k = L.renderer.worldToScreen(L.renderer.cam.x + 52, 0).x - o.x, core = { l: o.x - k, t: o.y - k, r: o.x + k, b: o.y + k };
       const hint = document.getElementById('hint'), toast = document.getElementById('toast'), was = [hint.textContent, hint.className, toast.textContent, toast.className];
-      const around = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', '#scan-btn', '#mode-btn', '#echo-btn', '#beacon-btn'].map(s => [s, document.querySelector(s)]).filter(([, e]) => e && !e.classList.contains('hidden') && e.getBoundingClientRect().width);
+      const around = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', '#log-btn', '#scan-btn', '#mode-btn', '#echo-btn', '#beacon-btn'].map(s => [s, document.querySelector(s)]).filter(([, e]) => e && !e.classList.contains('hidden') && e.getBoundingClientRect().width);
       toast.classList.add('show'); toast.style.transition = 'none'; toast.textContent = auroraLine();
       for (const [id, t] of [['prisms', WORDS.prisms], ['panels', WORDS.panels]]) { hint.textContent = t; hint.classList.remove('hidden'); const b = box(hint);
         const n = [hint.scrollWidth > hint.clientWidth + 1 && 'cut', b.l < 0 && 'left', b.r > innerWidth && 'right', b.b > innerHeight && 'low', hit(b, box(toast)) && 'toast', hit(b, core) && 'core', ...around.filter(([, e]) => hit(b, box(e))).map(([s]) => s)].filter(Boolean); out[id] = [lines(hint), n]; }

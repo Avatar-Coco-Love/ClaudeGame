@@ -1,22 +1,19 @@
 // S-115a the Log (M43, D-475 / D-478): what this player has met and done, one row per kind, in the order the world offers
 // them. States: "?" (not met: only the ring is said), met, done ×n. Kept in its own key beside the settings (LOG_KEY), so a
-// New World and a New Cycle keep it; the save's shape is untouched. Rules text for the site kinds and bosses lives here
-// alone (it left the Guide): ≤ 90 characters each, two lines at 390 px (D-480); the owner's approved words (words.js, D-528) may take more. The sheet: logui.js. The tutorial and the title's demo world write nothing.
+// New World and a New Cycle keep it; the save's shape is untouched. What each is
+// and what to do is said in finds.js alone, for its card and its row here (S-124, D-535). The sheet: logui.js. The tutorial and the title's demo world write nothing.
 //   met(g, near)  the kind is in front of you: `near(x, y)` = that cell is explored and within the core's light
 //   count(g)      how many this world shows spent well (chords resolved, knots freed …); a rise adds to `done`
 //   on            instead of count: the event that adds one (a kind whose world state forgets, or is never kept)
 //   had(g)        for `on` / unsaved kinds: what an existing save still shows, for the one fill below
 // A world is counted from what it holds when first looked at, so a reload never counts twice. An existing save with no Log
 // yet fills it once (`fill`): done from its counts, met from every cell it ever explored.
-// `told` (S-123): the kinds whose first-find card was shown (hail.js); a Log stored before it counts all it had met as told, as the fill does.
-import { CELL, T, LIGHT_RADIUS, RESOURCE, VAULT_LOOT, BEACON_RGB, RIFT_S, CHORD_EDGE, CHORD_WINDOW_S, SEEP_HUE, GEL_BEAD_RGB,
-  RIPPLE_PRISMS, SPIRE_MARK_COLOR, LOCK_RGB, LOCK_SOFT_S, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
-import { BOLIDE_HUE, BOLIDE_PAY, TEMPER_EDGE, TEMPER_PAY, KNOT_EDGE, SEAM_EDGE, SEAM_PAY, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE } from './config-2.js';
-import { WORDS, auroraLine } from './words.js';
+// `told` (S-123): the kinds whose first-find card was shown (hail.js) or that were met when the Log was opened (S-124); a Log stored before it counts all it had met as told, as the fill does.
+import { CELL, T, LIGHT_RADIUS, BEACON_RGB, CHORD_EDGE, SEEP_HUE, GEL_BEAD_RGB, SPIRE_MARK_COLOR, LOCK_RGB, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB } from './config.js';
+import { BOLIDE_HUE, TEMPER_EDGE, KNOT_EDGE, SEAM_EDGE, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE } from './config-2.js';
 
 export const LOG_KEY = 'lumencore.log.v1';
-const rgb = c => `rgb(${c})`, G = k => RESOURCE[k].glyph;
-const range = P => `${P.veil.shard}–${P.deep.shard} ${G('shard')} and ${P.veil.prism}–${P.deep.prism} ${G('prism')}`;
+const rgb = c => `rgb(${c})`;
 const live = set => (set ? set.sites.filter(s => s.on) : []);
 const at = near => s => near(s.x, s.y);
 const cellsNear = (g, near) => s => s.cells.some(c => near(c % g.world.w, Math.floor(c / g.world.w)));
@@ -31,57 +28,40 @@ const VD = 'Veil and Deep';
 
 export const LOG = [
   { id: 'anomaly', glyph: '✶', hue: rgb(ANOMALY_KINDS.overclock.rgb), name: 'Anomaly', ring: 'Every ring', on: 'anomaly',
-    line: 'Open its rock and fly through: a boost until you next deposit. The site wakes again later.',
     met: (g, near) => g.anomaly.sites.some(s => !s.void && near(s.x, s.y)), had: g => ANOMALY_IDS.filter((_, i) => g.stats.kinds & (1 << i)).length },
   { id: 'vault', glyph: '▣', hue: '#ffffff', name: 'Vault', ring: 'Deep and out',
-    line: `Cut through its shell and break the white cache: ${VAULT_LOOT.shard} ${G('shard')} and ${VAULT_LOOT.prism} ${G('prism')} burst out.`,
     met: (g, near) => plain(g).some(at(near)), count: g => plain(g).filter(cracked(g)).length },
   { id: 'rift', glyph: '❖', hue: rgb(RIFT_RGB), name: 'Rift', ring: 'Any ring, near you',
-    line: `Rock near you turns to ore for ${RIFT_S} s. Mine the whole pocket before it closes.`, met: g => !!g.rift.open, count: g => g.stats.rifts || 0 },
+    met: g => !!g.rift.open, count: g => g.stats.rifts || 0 },
   { id: 'weather', glyph: '≋', hue: '#7dffb8', name: 'Weather', ring: 'Everywhere', on: 'weather-end',
-    line: `Drift: ${auroraLine()} Surge: a storm brings more Glitches.`, met: g => !!g.weather.kind },
+    met: g => !!g.weather.kind },
   { id: 'wander', glyph: '✵', hue: WANDER_HUE, name: 'Wanderer', ring: 'Any ring, near you', on: 'wander',
-    line: WORDS.wander,
     met: (g, near) => { const v = g.wander.visit; return !!v && v.gone === null && near(Math.floor(v.x / CELL), Math.floor(v.y / CELL)); } },
   { id: 'chord', glyph: '∴', hue: CHORD_EDGE, name: 'Chord', ring: VD,
-    line: `Break all its cells within ${CHORD_WINDOW_S} s, or it falls silent. Carve in first; Arc and Pulse help.`,
     met: (g, near) => live(g.chords).some(at(near)), count: g => spent(g.chords, 1) },
   { id: 'seep', glyph: '∘', hue: SEEP_HUE, name: 'Seep', ring: VD,
-    line: WORDS.seep,
     met: (g, near) => live(g.seeps).some(at(near)), count: g => live(g.seeps).filter(s => s.woke).length },
   { id: 'bolide', glyph: '⬡', hue: BOLIDE_HUE, name: 'Bolide', ring: VD,
-    line: `Carve a way 2 wide and touch it to tow it. At the Nexus it banks ${range(BOLIDE_PAY)}.`,
     met: (g, near) => live(g.bolides).some(at(near)), count: g => spent(g.bolides, 1) },
   { id: 'knot', glyph: '✸', hue: KNOT_EDGE, name: 'Knot', ring: VD,
-    line: WORDS.knot,
     met: (g, near) => live(g.knots).some(at(near)), count: g => spent(g.knots, 1) },
   { id: 'seam', glyph: '⌐', hue: SEAM_EDGE, name: 'Seam', ring: VD,
-    line: `Cut cell after cell from a bright end; any other cut snaps it. Pays ${range(SEAM_PAY)}.`,
     met: (g, near) => live(g.seams).some(cellsNear(g, near)), count: g => spent(g.seams, 1) },
   { id: 'work', glyph: '⋈', hue: rgb(BEACON_RGB), name: 'Old work', ring: VD,
-    line: WORDS.work,
     met: (g, near) => live(g.works).some(cellsNear(g, near)), count: g => live(g.works).filter(s => s.awake).length },
   { id: 'gel', glyph: '◍', hue: rgb(GEL_BEAD_RGB), name: 'Gel and Ripple', ring: 'Deep',
-    line: `Slows you; its beads give ${G('prism')}. Catch the Ripple (Drift: touch it, Surge: beam it) for ${RIPPLE_PRISMS} ${G('prism')}.`,
     met: (g, near) => live(g.gel).some(cellsNear(g, near)), count: g => g.gel.ripples.reduce((n, r) => n + (r ? r.kills + r.tags : 0), 0),
     had: g => g.gel.ripples.filter(r => r && r.state === 'gone').length },
   { id: 'spire', glyph: '⬢', hue: SPIRE_MARK_COLOR, name: 'Spire', ring: 'Deep',
-    line: WORDS.spire,
     met: g => g.spires.some(s => s.seen), count: g => g.spires.filter(s => s.lit).length },
   { id: 'temper', glyph: '⊠', hue: TEMPER_EDGE, name: 'Temper', ring: 'Kiln',
-    line: `Keep your beam on it: it cuts once the heat arc passes the tick. Pays ${Object.keys(TEMPER_PAY).map(k => `${TEMPER_PAY[k]} ${G(k)}`).join(' and ')}.`,
     met: (g, near) => live(g.tempers).some(cellsNear(g, near)), count: g => live(g.tempers).filter(s => s.paid).length },
   { id: 'lock', glyph: '⊡', hue: rgb(LOCK_RGB), name: 'Locked vault', ring: 'Shoal and Kiln',
-    line: `Shoal: cut the shell against the current. Kiln: it cuts only for ${LOCK_SOFT_S} s after each flare.`,
     met: (g, near) => locks(g).some(at(near)), count: g => locks(g).filter(cracked(g)).length },
-  { id: 'gyre', glyph: '✺', hue: rgb(GYRE_RGB), name: 'The Gyre', ring: 'Shoal', ...lair(GYRE_RING),
-    line: 'It pulls you round. Cut the bright plate as it steps on (Surge: any plate), then the core.' },
-  { id: 'crucible', glyph: '⬣', hue: rgb(BOSS_KEY_RGB), name: 'The Crucible', ring: 'Kiln', ...lair(KILN_RING),
-    line: 'Cut the lit plate, then each next one (Surge: any plate), then the core. Dodge its flares.' },
-  { id: 'triad', glyph: '△', hue: TRIAD_HUE, name: 'The Triad', ring: 'Kiln', ...risen('triad'),
-    line: 'Linked Nodes are shielded; rock between two cuts the link. Break all 3, then the Heart.' },
-  { id: 'anti', glyph: '◇', hue: rgb(ANTI_RGB), name: 'The Antipode', ring: 'Shoal', ...risen('anti'),
-    line: 'It stands opposite you; it opens only when rock stops it reaching that spot.' },
+  { id: 'gyre', glyph: '✺', hue: rgb(GYRE_RGB), name: 'The Gyre', ring: 'Shoal', ...lair(GYRE_RING) },
+  { id: 'crucible', glyph: '⬣', hue: rgb(BOSS_KEY_RGB), name: 'The Crucible', ring: 'Kiln', ...lair(KILN_RING) },
+  { id: 'triad', glyph: '△', hue: TRIAD_HUE, name: 'The Triad', ring: 'Kiln', ...risen('triad') },
+  { id: 'anti', glyph: '◇', hue: rgb(ANTI_RGB), name: 'The Antipode', ring: 'Shoal', ...risen('anti') },
 ];
 const ANOMALY_IDS = Object.keys(ANOMALY_KINDS); // the bits of `stats.kinds` (feats.js)
 const IDS = new Set(LOG.map(r => r.id));
@@ -149,6 +129,17 @@ export class LogBook {
     if (this.blocked()) return;
     try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); } } catch { /* junk: replaced */ }
     try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; }
+  }
+
+  /** Is there a kind met whose words were never shown? (the dot on ▤) */
+  get untold() { for (const id in this.log.met) if (!this.log.told[id]) return true; return false; }
+
+  /** The Log was read: every met kind counts as told. Returns the ids that were new. */
+  tellAll() {
+    const L = this.log, ids = LOG.map(r => r.id).filter(id => L.met[id] && !L.told[id]);
+    for (const id of ids) L.told[id] = 1;
+    if (ids.length) this.write();
+    return ids;
   }
 
   /** The one fill, from the stored save: before the Log is shown, and before that save is replaced. */

@@ -99,7 +99,7 @@ async function nodeChecks(check) {
   }
   { // audit 139 (B-099, D-177): a HUD button's glyph never doubles as an Anomaly chip's (✧ was both the Lens button and Lodestone)
     const html = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8'), btn = {};
-    for (const id of ['scan-btn', 'echo-btn', 'call-btn', 'mode-glyph', 'place-glyph', 'mute-btn', 'menu-btn']) {
+    for (const id of ['scan-btn', 'echo-btn', 'call-btn', 'mode-glyph', 'place-glyph', 'mute-btn', 'menu-btn', 'log-btn']) {
       const m = html.match(new RegExp(`id="${id}"[^>]*>(?:<span[^>]*>)?\\s*(\\S)`, 'u')); btn[id] = m ? m[1] : '?';
     }
     const chips = Object.values(C.ANOMALY_KINDS).map(k => k.glyph), clash = Object.entries(btn).filter(([, g]) => g === '?' || chips.includes(g));

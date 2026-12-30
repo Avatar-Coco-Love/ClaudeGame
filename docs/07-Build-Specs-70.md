@@ -9,7 +9,7 @@ New, `findcard.cjs`, failing on the old code:
 - Browser: met in play, both modes: `stats.time`, the weather's clock, foes and the beam stand still; closed: they go on. Space held as it opens doesn't close it, nor a press within 0.6 s, nor a tap outside; Esc closes it and nothing else. All texts at the six sizes above, normal and Large: no scroll, **Got it** ≥ 44 px and on top at its spot (`elementFromPoint`).
 - The sheet has a tile for each kind but weather, none of them blank, and the deploy ships it. `finds.cjs --check` draws them anew and compares the means, so changed art asks for a new sheet.
 
-## S-124 — the Log in one tap, with pictures (F-12)
+## S-124 ✅ (440, D-535) — the Log in one tap, with pictures (F-12)
 **The button.** `#log-btn` ▤ in the HUD, third under ♪ and ≡; **L** on a keyboard. One tap opens the Log over the game, the world holds still, closing goes back to play. It stays in the pause menu, the Guide and the Feats heading.
 - *Measured* with every HUD button shown, 15 sizes (`hudzone.cjs`, `touch.cjs`): it fits everywhere under ≡ (`top` 104 px on touch, 88 on desktop; taken out of the flow, so no other button moves), left of ♪ at ≤ 340 px wide. Beside ♪ it runs into the bank card at 360–412 px.
 - **What gives way:** on portrait phones the beam mode's name flashed at that spot for 1 s. It goes there too, as in landscape and at 320 px: the toast already says "Wide" at the same moment. `hudzone.cjs`'s name check then asks for the toast at every phone size.

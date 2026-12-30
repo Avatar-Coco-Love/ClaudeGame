@@ -5,7 +5,7 @@
 // ≥ 44 px and on screen. Fails on the arc (v1.14.132). S-97a: + ♪ ≡ / action order (column or fold), checked portrait / tablet; S-97b: landscape rows; S-97c: desktop column / fold. Usage: node tests/hudzone.cjs (HUD_SHOT=dir for screenshots)
 const VPS = [[1280, 720, false], [1440, 900, false], [844, 390, true], [568, 320, true], [390, 844, true], [320, 568, true], [768, 1024, true], [1024, 768, true], [1024, 600, true], [360, 640, true], [375, 667, true], [375, 812, true], [384, 854, true], [412, 915, true], [393, 760, true]];
 const ACTIONS = ['mode-btn', 'scan-btn', 'beacon-btn', 'echo-btn', 'call-btn'];
-const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint', '#boss-bar']; // S-103c1: the boss banner (pinned on in setup)
+const BOXES = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', '#log-btn', ...ACTIONS.map(id => '#' + id), '#matrix-btn', '#hint', '#boss-bar']; // S-103c1: the boss banner (pinned on in setup)
 
 /** Where the aim thumb works and the core sits (w × h): the lower-right quarter right of a ±90 px centre strip, and a disc. */
 function aimZone(w, h) {
@@ -63,6 +63,11 @@ function desk(r, h) {
   }
   return bad.length ? [(h > 840 ? 'desktop column: ' : 'desktop folded: ') + bad.join(', ')] : [];
 }
+/** S-124 (D-535): ▤ under ≡ in one column, or left of ♪ where ♪ ≡ are a row (≤ 340 px). */
+function logSpot(r, w) {
+  const l = r['#log-btn'], u = r['#mute-btn'], n = r['#menu-btn']; if (!l || !u || !n) return [];
+  return (w <= 340 ? Math.abs(l.t - u.t) < 1 && l.r <= u.l : Math.abs(l.l - n.l) < 1 && l.t >= n.b && l.t - n.b < 12) ? [] : ['▤ not ' + (w <= 340 ? 'left of ♪' : 'under ≡')];
+}
 const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 const inDisc = (a, d) => Math.hypot(Math.max(a.l - d.x, 0, d.x - a.r), Math.max(a.t - d.y, 0, d.y - a.b)) < d.r;
 
@@ -108,14 +113,13 @@ async function browserChecks(browser, url, check, errors, shots) {
     const pg = await ctx.newPage();
     pg.on('pageerror', e => errors.push(`hudzone ${w}×${h}: ` + e.message));
     await pg.goto(url); await pg.waitForFunction(TITLE_UP); await setup(pg, touch);
-    const r = await measure(pg), missing = ['#matrix-btn', '#boss-bar', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
-    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...(!touch ? desk(r, h) : h <= 480 || (h <= 640 && w > 480) ? rows(r) : order(r, w, h))];
+    const r = await measure(pg), missing = ['#matrix-btn', '#boss-bar', '#log-btn', ...ACTIONS.map(id => '#' + id)].filter(s => !r[s]);
+    const bad = [...missing.map(s => `${s} hidden`), ...judge(r, w, h, touch), ...logSpot(r, w), ...(!touch ? desk(r, h) : h <= 480 || (h <= 640 && w > 480) ? rows(r) : order(r, w, h))];
     if (bad.length) out.push(`${w}×${h}: ${bad.join(', ')}`);
     seen[`${w}x${h}`] = Object.fromEntries(ACTIONS.map(id => [id, r['#' + id] && [r['#' + id].l, r['#' + id].t].map(Math.round)]));
     if (shots) await pg.screenshot({ path: `${shots}/hud-${w}x${h}.png` });
     if (touch) { // ⟂ names the new mode for 1 s on a switch (touch: the button is glyph-only): left of ⟂ (of ◎ beside it,
-      // S-97a) on no other box, or (≤ 400 px folded: the bank card needs that room)
-      // (short landscape, audit 194, D-238) not at all, the 1.2 s toast names it. Each viewport starts from Focus.
+      // S-97a) on no other box; on every phone (S-124: ▤ stands there; short landscape, audit 194, D-238) not at all, the 1.2 s toast names it. Each viewport starts from Focus.
       const nm = () => pg.evaluate(sels => { const n = document.getElementById('mode-name'), b = n.getBoundingClientRect(), m = document.getElementById('mode-btn').getBoundingClientRect();
         const box = { l: b.left, t: b.top, r: b.right, b: b.bottom }, shown = getComputedStyle(n).display !== 'none';
         const on = sels.filter(s => s !== '#mode-btn').filter(s => { const e = document.querySelector(s); if (!e || !e.getClientRects().length) return false;
@@ -126,12 +130,12 @@ async function browserChecks(browser, url, check, errors, shots) {
           on, toast: document.getElementById('toast').textContent }; }, BOXES);
       await pg.tap('#mode-btn'); await pg.waitForTimeout(350); const on = await nm();
       await pg.waitForTimeout(1100); const off = await nm();
-      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 640 || (w <= 340 && h <= 800));
+      const ok = on.text === 'Wide' && on.toast.includes('Wide') && (on.shown ? on.op > 0.9 && on.left && on.onScreen && !on.on.length && off.op < 0.1 : h <= 640 || w <= 480) && !(on.shown && w <= 480);
       if (!ok) names.push(`${w}×${h}: ${JSON.stringify({ on, off })}`);
     }
     await ctx.close();
   }
-  check('D-235 / D-238 / S-97a ⟂ names the new mode on a touch switch: left of it on no HUD box (toast only in landscape / ≤ 640 tall), gone ~1 s later',
+  check('D-235 / D-238 / S-97a ⟂ names the new mode on a touch switch: left of it on no HUD box (toast only on phones, S-124, and ≤ 640 tall), gone ~1 s later',
     names.length === 0, names.join(' | '));
   check('D-235 owner: no HUD button in the aim zone (lower-right, the core), no HUD overlap, touch buttons ≥ 44 px, at desktop / landscape / portrait / tablet; S-97a: ♪ over ≡ left of the map, actions ⟂ ◎ ✦ ◇ ❖ in a column (or folded rows); S-97b landscape / 1024×600: ✦ ◎ ⟂ / ❖ ◇ left of ♪ ≡; S-97c desktop: ♪ ≡ left of the map, named column (or rows below 840 tall); S-103c1: the boss banner shown on none of them',
     out.length === 0, out.join(' | ') || JSON.stringify(seen));
