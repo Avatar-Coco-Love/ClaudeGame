@@ -1,7 +1,7 @@
 # 02 — Current Status & Next Step
 
-_Last updated: 2026-12-29_ · **Session counter: 432** · **Version: v1.40.373**
-**Scope:** v1.0 = M5 … v1.40 = M46: every specced milestone is built (list with D-n / S-n: `04-Roadmap-8` … `-11`; the old one-paragraph history: `archive/2026-12-27-02-scope-history.md`). M27 Store: ours done, owner steps in `11` (Q-067). The players' feedback plan (D-473, `04-Roadmap-11.md`) is closed.
+_Last updated: 2026-12-30_ · **Session counter: 433** · **Version: v1.40.374**
+**Scope:** v1.0 = M5 … v1.40 = M46: every specced milestone is built (list with D-n / S-n: `04-Roadmap-8` … `-11`; the old one-paragraph history: `archive/2026-12-27-02-scope-history.md`). M27 Store: ours done, owner steps in `11` (Q-067). The players' feedback plan (D-473, `04-Roadmap-11.md`) is closed. **Round 2 is open: 28 items, `04-Roadmap-13.md` (order and sample texts: `-14`), D-526.**
 
 ## What's real right now
 - Static web game (vanilla JS ES modules, no build), Pages from `main`. A seeded 256×256 world (old saves 160, growable),
@@ -10,7 +10,7 @@ _Last updated: 2026-12-29_ · **Session counter: 432** · **Version: v1.40.373**
 - **The per-system index (one line each, with S-n / D-n / file) is `08-Systems-Reference-4.md` + parts 5–7 (new lines in 7)** (moved word for word
   in audit 274); system detail in `08`, `08-…-2`, `08-…-3`. Update a system's line there, not here.
 - Save: format 49 (`set`; 48: `ask`; 47: `works`, `workSkip`), old formats upgraded on load (`save.js`, `saveformat.cjs`, D-221).
-- History: `05`, `06` (part 69 from D-461; last D-525, part 77), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-56`). "continue": `10` (D-136).
+- History: `05`, `06` (part 69 from D-461; last D-527, part 77), `03` + `03-…-2` (Q-xxx), `09` (tail `09-…-56`). "continue": `10` (D-136).
 - Specs (1 PR each, D-063): S-1…S-92c, S-94a…d, S-95, S-96a…d, g1, S-97a…c built (D-346, `07-…-39`, HUD buttons; c: D-350); S-98a…c built (D-351, D-358, `07-…-40`); S-99a, b1, b2, b3, b3b, c built (D-360, D-361, D-363, D-365, D-366: `knotrun` gate, pay cut; D-367 legend row): M28 ✅; S-100a, b, c built (D-373, D-375, D-376: `leanrun` gate): M29 ✅; S-101a…d built (D-379, D-381, D-382, D-385): M30 ✅; S-102a…d built (D-387, D-388, D-390: `seamrun` gate, pay set; D-417: Grained leaning): M31 ✅; S-103a…d built (D-395…405, `07-…-47/48`): M32 ✅ (S-96d: D-342, package id a placeholder until Q-067; g1: D-344, pictures `node tools/storeshots.cjs` → `store/`); g2 waits (D-341); B-147 fixed (D-343), B-148 closed (D-345), B-150 fixed (D-349), B-151 fixed (D-353), B-157 fixed (D-386) (exceptions: `08-…-4`). No file > 600 lines.
 
 ## Verified / Health
@@ -21,9 +21,10 @@ _Last updated: 2026-12-29_ · **Session counter: 432** · **Version: v1.40.373**
   `archive/2026-12-27-02-scope-history.md`. Debt: `04-Roadmap-12.md` (part 9 full).
 
 ## Next step (one thing)
-**Build 433 = S-122, the map opens on what you have explored** (`07-Build-Specs-68.md`, D-524): the explored box + 8 cells, 64 to 160 a side; ⌖ goes back to it; "Spires: 64–74 cells out" in words when their rings are out of the picture. Prototyped; the spec names the three test files that take 160 for granted.
+**Build 434 = the modes tell the truth: F-1, F-2 and F-3's words** (`04-Roadmap-13.md`; an owner ask took Build 433's slot, deferred from 433). Continue: the Drift / Surge cards belong to New World only, or Continue honours the one picked, and the title says which. `setMode` clears the hunters too (B-199) and says what changed. The mode texts say what Drift's creatures do. Each with a check that fails on today's code.
+**Owner present?** Show the whole plan first (`04-Roadmap-14.md`: order, plain-word samples to approve) and wait for the OK. Open questions by multiple choice (D-527).
 
-**After it:** Audit 434, then Build 435 = S-120b, the Burrower (numbers in `07-Build-Specs-68.md`, reasons in part 66): lunge 28, bite 1, a visit every 16–24 s, a kill pays its belly only. First `temperrun`'s bot fix and 288 seeds, on today's numbers. That closes the balance debt.
+**After it:** Audit (one session late), then the order in `04-Roadmap-14.md`. S-122 (map, `07-Build-Specs-68.md`, prototyped) and S-120b (Burrower, same file; first `temperrun`'s bot fix and 288 seeds) wait behind it; S-120b may change shape (Q-085).
 **Before trusting one gate's miss or pass:** read it on two more sets of seeds (D-518): `--from=N` (D-521). `pacerun` passes at its bound.
-**Beside it, for the owner (doesn't block):** a second play-test round with his friends (D-505), the version history as "what's new"; no new content is specced before it. Q-067 Play steps first if they land.
+Q-067 Play steps first if they land.
 New tuning numbers go in `config-2.js` (D-498).

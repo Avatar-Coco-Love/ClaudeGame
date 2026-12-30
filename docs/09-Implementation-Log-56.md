@@ -11,3 +11,9 @@ Continues `09-Implementation-Log-55.md` (part 55 at 7.9 KB after session 431). N
 - **Temper as shipped fails on seeds 1–96 (0.741) and passes on 97–192 and 193–288 (0.930, 0.941).** Pooled 0.859. The smoke's 32 pass. No fault in play: too few veins a set.
 - **A bot fault, open for Build 435:** `temperrun` flips between a vein and its mining at exactly 30 cells, 515 and 427 times in two Drift runs. Found by asking why one column ("left") read 942. An odd total in a passing run is worth one look.
 - Read for cuts: nothing new is specced before the friends' round (Q-081, Q-082 wait for it too). No bugs in play. No gameplay code.
+
+## Session 433 — the second round of players' feedback, taken down (v1.40.374, D-526, D-527)
+- An owner ask in Build 433's place (S-122 waits). Two players' messages and the owner's notes: 28 items and 3 to keep, checked against the code, the owner asked by multiple choice. No gameplay code.
+- **B-198** (open) Continue takes the save's mode whatever card is picked. **B-199** (open) `setMode('drift')` leaves live hunters: run in the sim, one Tracer before, one after. **B-200** (open) an Anomaly of a kind already active is refused in silence. **B-201** (open, not reproduced) a currency that "doesn't add to my total".
+- **Run, not a bug:** the facet puzzle. All 256 patterns can be solved from any other; one dark facet needs 5 hits, the worst 8.
+- Observed: most of the list is not missing content but content not explained. The Log, the Relay pick-up, the Wanderer's sound and Arc's jumps all exist, and players asked for each.

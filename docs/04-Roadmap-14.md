@@ -1,0 +1,32 @@
+# 04 — Roadmap, part 14: Round 2, the order and the sample texts
+
+Goes with `04-Roadmap-13.md` (F-numbers). A proposal: with the owner present, show the plan and wait for their OK (D-474). At most 3 PRs a conversation (D-095).
+
+## Order proposed
+1. **Modes tell the truth:** F-1, F-2, and the words of F-3. Small, and the most reported.
+2. **Three save slots** and the in-game New World screen: F-4, F-5 (new save shape: `SAVE_FORMAT`, today's save into slot 1).
+3. **The first-find card and the Log button:** F-8, F-9, F-12, F-14, F-15, F-18, F-20.
+4. **Plain words:** F-10, F-11, F-13, F-17, F-25, once the owner has seen the samples below.
+5. **Small faults:** F-6, F-7, F-16, F-23.
+6. **Design session:** Drift's modifiers and Defend the Nexus (F-3, F-19, F-24, Q-085), Arc (F-21, Q-086), dim ore and the Scanner (F-22), goals (F-26).
+7. **Builds from that design,** then F-27 and F-28.
+
+S-122 (the map's opening view) and S-120b (the Burrower) wait. S-120b may change shape: the thieves become a modifier.
+
+## Plain-word samples (the owner asked to see them; not approved yet)
+Rule: say what it does for you first, use no game word the player hasn't met, one idea a sentence.
+
+| Thing | Now | Sample |
+|---|---|---|
+| Ward | Guards: bolts the nearest creature within 4 cells it can see. Beside a lit road it bolts faster. | A turret. Place it and it shoots enemies that come close. Shoots faster next to a line of connected Beacons. |
+| Beacon | A lamp you leave for good. Beacons up to 9 cells apart in a clear line join; joined to the Nexus or a woken old work, the road is 40 % faster. | A lamp that stays where you put it. Place several in a line back to the Nexus and they connect into a road. You fly 40 % faster on it. |
+| Relay | Banks your cargo where it stands, like the Nexus ring. No healing. Place it ≥ 24 cells from the Nexus. … | A drop-off point for far away. Fly onto it to bank your cargo. You can't lose it: pick it up any time and move it. |
+| Knot | Never cut it: carve round it; marked cells still tie it. Freed, it pays … | Don't shoot the Knot itself. Dig away all the rock touching it, and it comes free and pays you. |
+| Old work | A broken light road: set a Beacon in its gap to wake it. | A broken machine. One of its lamps is missing. Place a Beacon in the gap to switch it on for a reward. |
+| Spire facets | …beam its 8 facets lit | Light all 8 panels. Each one you hit also flips the panels on both sides of it. |
+| Seep | Open it and light floods the tunnels you carve. Ore beside the flood yields +1. | Glowing liquid. Break it open and it flows down your tunnels. Ore next to it gives 1 extra. |
+| Wanderer | Stay within 6 cells for 20 s: it leaves a gift. A beam scares it. Its tunnel stays. | A friendly visitor. Fly beside it for 20 seconds and it leaves you a gift. Don't shoot it, or it runs away. |
+| Aurora | Aurora (Drift): ore in your light can yield +1. | Green sky: lucky time! For 40 seconds, ore you mine may give 1 extra. |
+| Prisms | Prisms ▲ grow 32+ cells out, in the Veil · or refract ◆ at the Nexus | You need Prisms ▲. Find them farther out, or trade Shards ◆ for them at the Nexus. |
+
+Numbers in the samples must come from the config when built, and each text be measured on the narrowest phone.
