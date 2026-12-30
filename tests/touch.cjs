@@ -80,7 +80,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       g.craft.beacon = 3; g.research.echo = true; g.nexusLevels.lens = 1; }, vp.height > vp.width);
     await until(pg, () => !document.getElementById('beacon-btn').classList.contains('hidden') && !document.getElementById('echo-btn').classList.contains('hidden')); await settle(pg);
     if (shots && vp.width === 568) await pg.screenshot({ path: `${shots}/hud-568x320.png` });
-    const sels = ['.top-left', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn'], r = {}; // S-43: ◇ too
+    const sels = ['.top-left', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#log-btn'], r = {}; // S-43: ◇ too
     for (const s of sels) r[s] = await rect(pg, s);
     const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b, overlaps = [];
     for (let i = 0; i < sels.length; i++) for (let j = i + 1; j < sels.length; j++) if (hit(r[sels[i]], r[sels[j]])) overlaps.push(sels[i] + '×' + sels[j]);
@@ -292,7 +292,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       const box = el => { const r = el.getBoundingClientRect(); return { id: el.id || el.className, l: r.left, t: r.top, r: r.right, b: r.bottom }; };
       const vis = el => !el.classList.contains('hidden') && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
       const t = box(document.getElementById('toast')), L = window.__lumen;
-      const hud = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#matrix-btn', '#hint']
+      const hud = ['.top-left', '#minimap', '#mute-btn', '#menu-btn', '#log-btn', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#matrix-btn', '#hint']
         .map(s => document.querySelector(s)).filter(vis).map(box);
       // The core sits up to 36 world px (render.js look-ahead) from the screen centre, any direction, + its own 16 px.
       const o = L.renderer.worldToScreen(L.renderer.cam.x, L.renderer.cam.y), k = L.renderer.worldToScreen(L.renderer.cam.x + 52, 0).x - o.x;
@@ -339,7 +339,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       await settle(pg);
       const r = await pg.evaluate(() => {
         const out = {};
-        for (const s of ['.top-left', '#toast', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#matrix-btn', '#hint']) {
+        for (const s of ['.top-left', '#toast', '#minimap', '#scan-btn', '#mode-btn', '#echo-btn', '#call-btn', '#beacon-btn', '#mute-btn', '#menu-btn', '#log-btn', '#matrix-btn', '#hint']) {
           const q = document.querySelector(s).getBoundingClientRect(); if (q.width > 0) out[s] = { l: q.left, t: q.top, r: q.right, b: q.bottom };
         }
         out.rows = new Set([...document.querySelectorAll('.bank > span:not(.hidden)')].map(e => Math.round(e.getBoundingClientRect().top))).size;

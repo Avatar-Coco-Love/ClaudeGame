@@ -31,9 +31,9 @@ export class Input {
         // Enter on a focused button is that button's click, not a Core Matrix toggle (B-003).
         if (act === 'matrix' || ((code === 'Enter' || code === 'NumpadEnter') && !(e.target instanceof HTMLButtonElement))) this.pressed.add('matrix');
         if (code === 'Escape') this.pressed.add('escape');
-        // map (D-191); mute; scan (S-11, ignored until unlocked); beamMode (S-13); place (S-16, refused with a toast when there is none); echoOrder (S-43); call (S-63)
+        // map (D-191); mute; scan (S-11, ignored until unlocked); beamMode (S-13); place (S-16, refused with a toast when there is none); echoOrder (S-43); call (S-63); log (S-124)
         if (act === 'place' && this.onPlace?.()) { /* S-114b: placemenu.js answers on the key's way up (a tap) or at its hold */ }
-        else if (act === 'mute' || act === 'scan' || act === 'beamMode' || act === 'place' || act === 'echoOrder' || act === 'call' || act === 'map') this.pressed.add(act);
+        else if (act === 'mute' || act === 'scan' || act === 'beamMode' || act === 'place' || act === 'echoOrder' || act === 'call' || act === 'map' || act === 'log') this.pressed.add(act);
       }
       this.keys.add(code);
       if (code === this.bindings.mine || code === 'Space' || code.startsWith('Arrow')) e.preventDefault();

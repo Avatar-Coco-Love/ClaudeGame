@@ -25,6 +25,10 @@ async function nodeChecks(check) {
   const up = cleanKeys(old), upv = Object.values(up);
   check('B-106 cleanKeys: an older save with M bound keeps its choice; Map (added later) takes a free key, no clash',
     up.call === 'KeyM' && up.map && up.map !== 'KeyM' && up.map !== 'KeyC' && new Set(upv).size === upv.length && up.scan === 'KeyF', JSON.stringify(up));
+  // S-124: L opens the Log, added late: whatever a player keeps on L stays there and the Log takes a free key (also when the Map got L as its spare).
+  const noLog = o => { const q = { ...d, ...o }; delete q.log; return cleanKeys(q); }, l0 = noLog({}), l1 = noLog({ scan: 'KeyL' }), l2 = noLog({ map: 'KeyL', call: 'KeyM' });
+  check('S-124 keys: L is the Log; an older save with something on L keeps it, and the Log takes a free key, no clash', d.log === 'KeyL' && l0.log === 'KeyL' && l1.scan === 'KeyL' && l2.map === 'KeyL' && l2.call === 'KeyM'
+    && [l1, l2].every(q => /^Key[A-Z]$/.test(q.log) && q.log !== 'KeyL' && new Set(Object.values(q)).size === Object.keys(d).length), JSON.stringify([l1, l2]));
   // S-114a (D-473): M is the map, N mutes. Settings saved with the old pair swap once; a moved key stays where it was put.
   const was = { ...d, mute: 'KeyM', map: 'KeyN' }, sw2 = cleanKeys(mapOnM(was)), noMap = { ...was }; delete noMap.map;
   const own = cleanKeys(mapOnM({ ...was, map: 'KeyG' })), took = cleanKeys(mapOnM({ ...noMap, scan: 'KeyN' }));
@@ -83,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   check('S-39 Settings: binding a key another action holds swaps the two', sw.matrix === 'KeyG' && sw.scan === 'KeyE', JSON.stringify(sw));
   await page.click('#keys-reset'); await page.waitForTimeout(50);
   const reset = await page.evaluate(() => JSON.stringify(window.__lumen.settings.keys));
-  check('S-39 Reset keys restores every default', reset === JSON.stringify({ up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', mine: 'Space', matrix: 'KeyE', scan: 'KeyF', beamMode: 'KeyQ', place: 'KeyB', mute: 'KeyN', echoOrder: 'KeyR', call: 'KeyC', map: 'KeyM' }), reset); // S-43 added R, S-63 C; D-473 M map, N mute
+  check('S-39 Reset keys restores every default', reset === JSON.stringify({ up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', mine: 'Space', matrix: 'KeyE', scan: 'KeyF', beamMode: 'KeyQ', place: 'KeyB', mute: 'KeyN', echoOrder: 'KeyR', call: 'KeyC', map: 'KeyM', log: 'KeyL' }), reset); // S-43 added R, S-63 C; D-473 M map, N mute
   await page.click('[data-bind="scan"]'); await page.keyboard.press('g'); await page.waitForTimeout(50);
   if (shots) await page.screenshot({ path: path.join(ROOT, 'keys-view.png') });
   await page.keyboard.press('Escape'); await page.waitForTimeout(100); // not capturing now: back to Settings' main view (S-96c2, one order with back)

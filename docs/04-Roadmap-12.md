@@ -38,5 +38,5 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
 - **Audit 439** (sweep in-session: S-123, F-4, F-5, `back.js`, `input.js`, the Log's store). B-209 … B-211 fixed (D-534). Open:
   - **Settings in two tabs:** the last one changed wins whole, so a volume set in one can undo a key set in the other. Small; join them as the Log now is, if a player meets it.
   - **A first find's card is spent as it opens:** a page closed under it never shows it again (the Log keeps its text). Leave, unless a player asks.
-  - `main.js` stands at 599 of 600 lines: S-124 adds a button there, so move something out first (the ending's block, about 25 lines, stands alone).
+  - ✅ (440) `main.js` stood at 599 of 600 lines: the ending's block is `endcard.js` now (580).
   - The toast under a sheet (audit 435) is still open for step 5: carried once.

@@ -8,11 +8,12 @@ export const KEY_ACTIONS = [
   ['echoOrder', 'Echo order', 'KeyR'], // S-43: hidden in play until the Echo is researched
   ['call', 'Call a rift', 'KeyC'], // S-63: hidden in play until the Lens is built
   ['map', 'Map', 'KeyM'], // D-191: the map view (also a tap on the minimap); D-473: M, and Mute moved to N
+  ['log', 'Log', 'KeyL'], // S-124: also ▤
 ];
 const FIXED_CODES = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape', 'Enter', 'NumpadEnter', 'Tab']; // Tab keeps moving focus
 // B-106: free keys for an action whose default a saved choice already holds (first unused wins).
-const LATE_ACTIONS = ['echoOrder', 'call', 'map']; // added after S-39: older saved bindings lack them
-const SPARE_CODES = ['KeyG', 'KeyH', 'KeyT', 'KeyV', 'KeyX', 'KeyZ', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'KeyJ', 'KeyK', 'KeyL'];
+const LATE_ACTIONS = ['echoOrder', 'call', 'map', 'log']; // added after S-39: older saved bindings lack them
+const SPARE_CODES = ['KeyG', 'KeyH', 'KeyT', 'KeyV', 'KeyX', 'KeyZ', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'KeyJ', 'KeyK'];
 const CODE_RE = /^[A-Za-z][A-Za-z0-9]{1,23}$/;
 
 /** D-473: M opens the map and N mutes (they were the other way round). Settings saved before that hold the old pair as if

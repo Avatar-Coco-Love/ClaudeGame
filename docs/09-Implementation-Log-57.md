@@ -29,3 +29,12 @@ Continues `09-Implementation-Log-56.md` (part 56 at 7.3 KB after session 436). N
 - Sessions 430–434 → `archive/`. The 30 emptied parts of this log (23–51, 55) only pointed at archives: gone, part 1 says how to find a session.
 - **Workflow review** (D-138). Too little: a decision that reads "as before" was never tried; two tabs is a test now, and "as before" in a decision should name what before does. Too much: pointer files; `docs/` had 30 that said nothing.
 - Viewed: the stopped tab's title at 320 × 568 Large.
+
+## Session 440 — Build: S-124, the Log in one tap (v1.40.381, D-535)
+- `#log-btn` (▤, L) in `.buttons`, absolute, so nothing else moved; `logui.js` `show` / `hide` / `dot`; `LogBook.untold`, `tellAll`; `loadSheet` shared by the card and the Log. `sheetUp()` in `main.js` = pause, card or Log open.
+- The ending's block left `main.js` for `endcard.js` (599 → 580 lines), its behaviour as it was (`ending.cjs` unchanged and green).
+- **Measured:** 15 screen sizes, ▤ on no box, not in the aim zone. Rows with all 19 met: 117–157 px at 390 × 844, 134–192 at 320 × 568, 141–224 Large. At 14 px text the longest was 271 px, over the 240 of the spec: the words are 13 px, as the old rules were.
+- **Caught by the new test:** scrolling to the first new row stopped 28 px short, since the header moves up before it sticks.
+- The line "Arc and Pulse are beam modes" above the rows is gone: no row names them any more.
+- Tests: `log.cjs` (play, both modes: four ways to close, dot, "New", mode's weather, a stored L), `keys.cjs`, `guide.cjs` (the rules it held are read from `finds.js`), ▤ in every list of HUD boxes. On the old code `log.cjs` fails.
+- Viewed: the dot and "New" at 390 and 320, the Log at 390 and 320 Large, the HUD at 320 × 568, 844 × 390, 1280 × 720.

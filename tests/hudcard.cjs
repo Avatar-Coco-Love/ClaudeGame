@@ -74,7 +74,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       document.querySelectorAll('.bank > span').forEach(e => e.classList.remove('hidden'));
       const R = e => e.getBoundingClientRect(), card = R(document.getElementById('hud-card'));
       const hit = (p, q) => p.left < q.right && q.left < p.right && p.top < q.bottom && q.top < p.bottom;
-      const ids = ['scan-btn', 'mode-btn', 'echo-btn', 'call-btn', 'beacon-btn', 'mute-btn', 'menu-btn', 'minimap'];
+      const ids = ['scan-btn', 'mode-btn', 'echo-btn', 'call-btn', 'beacon-btn', 'mute-btn', 'menu-btn', 'log-btn', 'minimap'];
       const boxes = ids.map(id => [id, R(document.getElementById(id))]).filter(([, b]) => b.width > 0);
       const d = [...document.querySelectorAll('.delta')].filter(e => e.offsetParent && e.textContent).length;
       return { under: boxes.filter(([, b]) => hit(card, b)).map(([id]) => id), d, hull: !document.getElementById('integrity-row').classList.contains('hidden'),

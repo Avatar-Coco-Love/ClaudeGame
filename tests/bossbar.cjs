@@ -67,7 +67,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     g.world.reveal((B.x + 0.5) * 32, (B.y + 0.5) * 32, 12 * 32);
     g.player.x = (B.x - cells + 0.5) * 32; g.player.y = (B.y + 0.5) * 32; g.player.vx = g.player.vy = 0; }, cells);
   const read = () => pg.evaluate(() => { const e = document.getElementById('boss-bar'), shown = !!e.getClientRects().length, b = e.getBoundingClientRect();
-    const hud = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#hint'].map(s => document.querySelector(s)).filter(x => x && x.getClientRects().length).map(x => x.getBoundingClientRect());
+    const hud = ['#hud-card', '#minimap', '#mute-btn', '#menu-btn', '#log-btn', '#hint'].map(s => document.querySelector(s)).filter(x => x && x.getClientRects().length).map(x => x.getBoundingClientRect());
     return { shown, text: e.textContent, bar: e.querySelector('span').style.width, on: hud.filter(q => b.left < q.right && q.left < b.right && b.top < q.bottom && q.top < b.bottom).length,
       inScreen: b.left >= 0 && b.right <= innerWidth && b.top >= 0, top: Math.round(b.top), outlined: window.__lumen.renderer.bossOutlined }; });
   await go(3); await pg.waitForTimeout(500); const drift = await read();

@@ -61,7 +61,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     const r = await pg.evaluate(() => {
       const name = e => (e.getAttribute('aria-label') || '').trim(), labels = [...document.querySelectorAll('label')];
       return { loose: labels.filter(l => !l.control).map(l => l.textContent), bare: [...document.querySelectorAll('input, textarea, select')].filter(i => !i.labels.length && !name(i)).map(i => i.id),
-        icons: ['mute-btn', 'menu-btn'].filter(id => !name(document.getElementById(id)) || !document.getElementById(id).title),
+        icons: ['mute-btn', 'menu-btn', 'log-btn'].filter(id => !name(document.getElementById(id)) || !document.getElementById(id).title),
         bars: ['guide', 'log', 'settings', 'matrix', 'history', 'title'].map(id => { const c = getComputedStyle(document.querySelector(`#${id} .sheet`) || document.getElementById(id)); return `${c.scrollbarColor}|${c.colorScheme}`; }) };
     });
     check(`D-520 HUD at ${width}: every <label> has its field and every field a name; ♪ and ≡ are named; every sheet's scroller is dark`,

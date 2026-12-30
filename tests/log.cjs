@@ -1,20 +1,19 @@
 // S-115a the Log checks (D-478, src/log.js, src/logui.js). smoke.cjs calls nodeChecks + browserChecks. Node: 19 rows; a fresh
 // player all "?"; each kind counted from its own pay (a Chord resolved, one fallen silent not; a Knot freed, not shattered …);
 // events once a frame; a reload and a New World count nothing twice; the one fill from an old save; junk loads empty; the
-// tutorial and the demo world write nothing. Browser: the three doors, focus and Esc back to each, a downed Crucible in an
+// tutorial and the demo world write nothing. Browser: ▤ and L in play, the dot and "New" (S-124); the three other doors, focus and Esc back to each, a downed Crucible in an
 // old save, a real Chord met in play, New World keeps both, sizes. LOG_SHOT=dir writes screenshots.
-const { newWorld } = require('./pinworld.cjs');
+const { newWorld, closeFind } = require('./pinworld.cjs'), { until } = require('./waits.cjs');
 const J = JSON.stringify, KEY = 'lumencore.log.v1', SAVE = 'lumencore.save.v1';
-const OWN = new Set(['weather', 'wander', 'seep', 'knot', 'work', 'spire']); // D-528: rows in the owner's approved words, longer than D-480's two lines
 
 async function nodeChecks(check) {
   const { LOG, LogBook, scanLog, cleanLog, logCounts, logState } = await import('../src/log.js');
   const { Game } = await import('../src/game.js'), { CELL, T } = await import('../src/config.js'), { makeTutorial } = await import('../src/tutorial.js');
   const { upgradeSave } = await import('../src/save.js');
   const audio = new Proxy({}, { get: () => () => {} }), mk = (o = {}) => new Game({ seed: 4242, mode: 'drift', audio, size: 256, ...o }), empty = () => ({ met: {}, done: {}, told: {} });
-  check('S-115a Log: 19 kinds, each with a glyph, a colour, a name, a ring and a rule of ≤ 90 characters (the owner\'s approved words, D-528: ≤ 180)',
-    LOG.length === 19 && new Set(LOG.map(r => r.id)).size === 19 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line.length > 20 && r.line.length <= (OWN.has(r.id) ? 180 : 90) && !/undefined|NaN/.test(r.line + r.hue)
-      && (r.count || r.on)), LOG.filter(r => r.line.length > (OWN.has(r.id) ? 180 : 90)).map(r => r.id + r.line.length).join());
+  const { findText } = await import('../src/finds.js'), long = LOG.flatMap(r => ['drift', 'surge'].map(m => { const t = findText(r.id, m); return [r.id, `${t.is} ${t.act}`.split(/\s+/).length]; })).filter(q => q[1] > 45);
+  check('S-115a Log: 19 kinds, each with a glyph, a colour, a name and a ring; S-124: its words are its card\'s alone, ≤ 45 an entry (D-535, in place of D-480\'s 90 characters)',
+    LOG.length === 19 && new Set(LOG.map(r => r.id)).size === 19 && LOG.every(r => r.glyph && r.hue && r.name && r.ring && r.line === undefined && r.hail === undefined && !/undefined|NaN/.test(r.hue) && (r.count || r.on)) && !long.length, J(long));
 
   // Met: near + explored only. A site explored far away (the Nexus's light, a Chart) is not met.
   const put = (g, x, y) => { g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; };
@@ -58,6 +57,8 @@ async function nodeChecks(check) {
     check('S-115a a junk key loads empty', junk.every(v => v === J(empty())) && J(cleanLog({ done: { knot: 2 } })) === J({ met: { knot: 1 }, done: { knot: 2 }, told: { knot: 1 } }), junk.join()); }
   { const st = store({ [KEY]: J({ met: {}, done: {}, told: {} }) }), a = book(st), b = book(st); Object.assign(a.log, { met: { chord: 1, knot: 1 }, done: { knot: 3 }, told: { chord: 1 } }); a.write(); Object.assign(b.log, { met: { seam: 1, knot: 1 }, done: { knot: 1, seam: 2 }, told: { seam: 1 } }); b.write();
     check('B-211 two tabs keep one Log: what each met, told and did stands, the higher count of the two', J(JSON.parse(st.m.get(KEY))) === J({ met: { seam: 1, knot: 1, chord: 1 }, done: { knot: 3, seam: 2 }, told: { seam: 1, chord: 1 } }) && b.log.told.chord === 1, st.m.get(KEY)); }
+  { const st = store({ [KEY]: J({ met: { knot: 1, chord: 1, seam: 1 }, done: {}, told: { chord: 1 } }) }), b = book(st), was = b.untold, ids = b.tellAll(), again = b.tellAll(), empty0 = book(store());
+    check('S-124 reading the Log tells every met kind, once, and stores it; the dot is for a met one not told', was && J(ids) === '["knot","seam"]' && !b.untold && !again.length && J(JSON.parse(st.m.get(KEY)).told) === '{"chord":1,"knot":1,"seam":1}' && !empty0.untold && !empty0.tellAll().length && empty0.storage.m.size === 0, J([ids, again, st.m.get(KEY)])); }
   { const st = store(), b = book(st), t = mk({ size: 160 }); makeTutorial(t); t.events = ['anomaly']; b.tick(t, 1); const d = mk(); d.demo = true; d.events = ['anomaly']; b.tick(d, 1);
     const w = book(st, null, () => true); w.tick(mk(), 1);
     check('S-115a the tutorial and the demo world write nothing, nor does a wipe in progress', st.m.size === 0, J([...st.m])); }
@@ -90,7 +91,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   const p = await read(pg); if (shot) await pg.screenshot({ path: shot + '/log-desktop.png' });
   await pg.click('#log-close'); await pg.waitForTimeout(80); const p2 = await read(pg); await pg.click('#pause-resume');
   check('S-115a from the pause menu: the Chord row says its name, rule and "✓ 1"; ✕ goes back to the pause menu',
-    p.open && p.pause && /ChordVeil and Deep✓ 1Break all its cells within 4 s/.test(p.row.chord) && !p2.open && p2.pause && p2.focus === 'pause-log', J({ p, p2 }));
+    p.open && p.pause && /^Chord(New)?✓ 1Veil and DeepMarked cells that belong together\.Dig your way to all of them first\. Once you break one, you have 4 seconds/.test(p.row.chord) && !p2.open && p2.pause && p2.focus === 'pause-log', J({ p, p2 }));
   await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 30; }); await pg.waitForTimeout(150);
   await pg.keyboard.press('e'); await pg.waitForTimeout(80); await pg.click('#matrix .tabs [data-tab="nexus"]'); await pg.click('#feats [data-open="log"]'); await pg.waitForTimeout(80);
   const m = await read(pg); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80); const m2 = await read(pg);
@@ -108,27 +109,78 @@ async function browserChecks(browser, url, check, errors, shot) {
   await old(); await newWorld(pg); await pg.waitForTimeout(200); const o2 = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   await old(); await pg.click('#continue'); await pg.waitForTimeout(200); const o3 = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   check('S-115a an old save with a downed Crucible: done on the title, on Continue, and not lost to a New World',
-    /The CrucibleKiln✓ 1/.test(o.row.crucible) && o2.done.crucible === 1 && o3.done.crucible === 1, J({ o: o.head, o2, o3 }));
+    /The CrucibleNew✓ 1Kiln|The Crucible✓ 1Kiln/.test(o.row.crucible) && o2.done.crucible === 1 && o3.done.crucible === 1, J({ o: o.head, o2, o3 }));
   await pg.close();
 
-  // Every rule shown, phones: no overflow; a rule takes ≤ 2 lines at 390 px, ≤ 3 at 320, ≤ 4 at 320 Large, 2 in landscape (D-480); the owner's approved words (D-528) up to `own`.
-  const bad = [];
-  for (const [w, h, large, max, own] of [[390, 844, false, 2, 4], [320, 568, false, 3, 5], [320, 568, true, 4, 7], [844, 390, false, 2, 3]]) {
+  await playChecks(browser, url, check, errors, shot);
+
+  // Every entry shown, phones: no overflow, no row over 240 px (D-535; the words themselves: ≤ 45, above).
+  const bad = [], seen = [];
+  for (const [w, h, large] of [[390, 844, false], [320, 568, false], [320, 568, true], [844, 390, false], [844, 390, true]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), q = await ctx.newPage();
     q.on('pageerror', e => errors.push('log phone: ' + e.message)); await q.goto(url);
     await q.evaluate(async ([K, large]) => { const { LOG } = await import('/src/log.js'); localStorage.setItem(K, JSON.stringify({ met: Object.fromEntries(LOG.map(r => [r.id, 1])), done: { spire: 5, anomaly: 128, triad: 1 } }));
       localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: large })); }, [KEY, large]);
     await q.reload(); await q.waitForTimeout(200); await q.tap('#guide-btn'); await q.tap('#guide [data-open="log"]'); await q.waitForTimeout(150);
-    const r = await q.evaluate(own => { const S = document.querySelector('#log .sheet'), sm = [...S.querySelectorAll('small')], n = e => { const R = document.createRange(); R.selectNodeContents(e); return new Set([...R.getClientRects()].map(b => Math.round(b.top / 4))).size; }, mine = e => own.includes(e.closest('li')?.dataset.log), c = document.getElementById('log-close').getBoundingClientRect();
-      return { x: S.scrollWidth - S.clientWidth, lines: Math.max(...sm.filter(e => !mine(e)).map(n)), own: Math.max(...sm.filter(mine).map(n)), px: Math.min(...sm.map(e => parseFloat(getComputedStyle(e).fontSize))), close: Math.min(c.width, c.height) }; }, [...OWN]);
+    await until(q, () => [...document.querySelectorAll('.log-pic')].filter(e => /finds\.webp/.test(e.style.backgroundImage)).length === 18);
+    const r = await q.evaluate(() => { const S = document.querySelector('#log .sheet'), li = [...S.querySelectorAll('#log-body li')], box = e => e.getBoundingClientRect(), c = box(document.getElementById('log-close')), W = box(S);
+      return { x: S.scrollWidth - S.clientWidth, rows: [Math.min(...li.map(e => box(e).height)), Math.max(...li.map(e => box(e).height))].map(Math.round), out: li.filter(e => [...e.querySelectorAll('*')].some(q => box(q).right > W.right - 8 || box(q).left < W.left)).map(e => e.dataset.log),
+        pics: li.filter(e => { const p = e.querySelector('.log-pic'); return box(p).width === 72 && box(p).height === 72 && (/finds\.webp/.test(p.style.backgroundImage) ? !p.textContent : p.textContent === '≋'); }).length, under: li.filter(e => box(e.querySelector('.log-act')).top < box(e.querySelector('.log-pic')).bottom).map(e => e.dataset.log),
+        px: Math.min(...[...S.querySelectorAll('small, p')].map(e => parseFloat(getComputedStyle(e).fontSize))), close: Math.min(c.width, c.height) }; });
     if (shot) await q.screenshot({ path: `${shot}/log-${w}${large ? 'L' : ''}.png` });
-    if (r.x > 1 || !(r.lines >= 1 && r.lines <= max && r.own >= 1 && r.own <= own) || r.px < 12 || r.close < 44) bad.push(`${w}×${h}${large ? 'L' : ''} ${J(r)}`);
+    seen.push(`${w}${large ? 'L' : ''} ${r.rows.join('–')}`); if (r.x > 1 || r.rows[1] > 240 || r.out.length || r.pics !== 19 || r.under.length || r.px < 12 || r.close < 44) bad.push(`${w}×${h}${large ? 'L' : ''} ${J(r)}`);
     await q.tap('#log-close'); await q.tap('#guide-close'); await newWorld(q, true); await q.waitForTimeout(250); await q.keyboard.press('Escape'); await q.waitForTimeout(100);
     const row = await q.evaluate(() => [...document.querySelectorAll('#pause .title-row button')].map(b => { const R = document.createRange(); R.selectNodeContents(b); const t = R.getBoundingClientRect(), o = b.getBoundingClientRect(); return [b.id, Math.round(Math.min(t.left - o.left, o.right - t.right))]; }));
     if (row.length !== 3 || row.some(b => b[1] < 4)) bad.push(`${w}×${h}${large ? 'L' : ''} pause ${J(row)}`);
     await ctx.close();
   }
-  check('S-115a the Log on phones, every rule showing: no sideways scroll, short rules, text ≥ 12 px, ✕ ≥ 44 px; the pause menu\'s three words inside their buttons', !bad.length, bad.join(' | '));
+  check('S-115a the Log on phones, every entry showing: no sideways scroll, no row over 240 px, its picture at 72 px with what to do under it (S-124), text ≥ 12 px, ✕ ≥ 44 px; the pause menu\'s three words inside their buttons', !bad.length, bad.join(' | ') || seen.join());
+}
+
+/** S-124 (D-535): ▤ and L in play, both modes; the way back; the dot; a stored L. */
+async function playChecks(browser, url, check, errors, shot) {
+  const vis = pg => pg.evaluate(() => ['log', 'pause', 'title', 'mapview', 'matrix', 'find'].filter(id => !document.getElementById(id).classList.contains('hidden')).join());
+  const time = pg => pg.evaluate(() => window.__lumen.game.stats.time), shut = pg => until(pg, () => document.getElementById('log').classList.contains('hidden')), up = pg => until(pg, () => !document.getElementById('log').classList.contains('hidden'));
+  for (const mode of ['drift', 'surge']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), pg = await ctx.newPage(); pg.on('pageerror', e => errors.push('log play: ' + e.message));
+    await pg.goto(url); await pg.waitForFunction(() => window.__lumen); if (!(await pg.$('#log-btn'))) { check('S-124 a Log button', false, 'no #log-btn'); await ctx.close(); return; }
+    await pg.tap(`.mode-card[data-mode="${mode}"]`); await newWorld(pg, true); await until(pg, () => window.__lumen.game.stats.time > 0.3);
+    await pg.evaluate(() => { window.__lumen.game.weather.force = 'off'; window.__lumen.game.god = true; });
+    const out = {}, held = async () => { const a = await time(pg); await pg.waitForTimeout(250); return (await time(pg)) === a; }, dot = () => pg.evaluate(() => [document.getElementById('log-btn').classList.contains('new'), document.getElementById('log-btn').getAttribute('aria-label')].join());
+    await pg.tap('#log-btn'); await up(pg); out.tap = [await vis(pg), await held()]; await pg.tap('#log-close'); await shut(pg); await pg.waitForTimeout(200); out.tapped = [await vis(pg), await held()];
+    await pg.keyboard.press('l'); await up(pg); await pg.keyboard.press('e'); await pg.keyboard.press('m'); await pg.waitForTimeout(100); out.key = [await vis(pg), await held()]; await pg.keyboard.press('l'); await shut(pg); out.again = [await vis(pg)];
+    await pg.keyboard.press('l'); await up(pg); await pg.keyboard.press('Escape'); await shut(pg); await pg.waitForTimeout(150); out.esc = [await vis(pg), await held(), await pg.evaluate(() => document.activeElement === document.body)];
+    await pg.keyboard.press('l'); await up(pg); await pg.evaluate(() => history.back()); await shut(pg); await pg.waitForTimeout(150); out.back = [await vis(pg), await held()];
+    await pg.keyboard.press('Escape'); await until(pg, () => !document.getElementById('pause').classList.contains('hidden')); await pg.keyboard.press('l'); await pg.waitForTimeout(100); out.paused = [await vis(pg)]; await pg.tap('#pause-log'); await up(pg); await pg.keyboard.press('Escape'); await shut(pg); await pg.waitForTimeout(100); out.fromPause = [await vis(pg)]; await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
+    check(`S-124 ${mode}: ▤ and L open the Log over play with the world still; ✕, L, Esc and the phone's back go back to play, not to the pause menu; from the pause menu, back to it`,
+      J(out) === J({ tap: ['log', true], tapped: ['', false], key: ['log', true], again: [''], esc: ['', false, true], back: ['', false], paused: ['pause'], fromPause: ['pause'] }), J(out));
+
+    // A Chord met before the first upgrade: its card waits, ▤ has a dot, its row says "New"; read once, all of that is gone, the card too.
+    const d0 = await dot(); await pg.evaluate(() => { const L = window.__lumen, g = L.game, w = g.world, c = g.chords.sites.find(s => s.on); w.retype(c.x, c.y + 3, 0); Object.assign(g.player, { x: (c.x + 0.5) * 32, y: (c.y + 3.5) * 32, vx: 0, vy: 0 }); });
+    await until(pg, () => document.getElementById('log-btn').classList.contains('new')); const d1 = await dot(); if (shot) await pg.screenshot({ path: `${shot}/log-dot-${mode}.png` });
+    await pg.setViewportSize({ width: 320, height: 568 }); await pg.waitForTimeout(100);
+    await pg.tap('#log-btn'); await up(pg); await until(pg, () => /finds\.webp/.test(document.querySelector('[data-log="chord"] .log-pic').style.backgroundImage));
+    const row = await pg.evaluate(() => { const q = document.querySelector('[data-log="chord"]'), b = q.getBoundingClientRect(), h = document.querySelector('#log header').getBoundingClientRect(); return { text: q.textContent, first: [...document.querySelectorAll('.log-new')].map(e => e.closest('li').dataset.log), gap: Math.round(b.top - h.bottom), told: JSON.parse(localStorage.getItem('lumencore.log.v1')).told.chord }; });
+    if (shot) await pg.screenshot({ path: `${shot}/log-new-${mode}.png` });
+    await pg.setViewportSize({ width: 390, height: 844 });
+    await pg.tap('#log-close'); await shut(pg); await until(pg, () => !document.getElementById('log-btn').classList.contains('new')); const d2 = await dot(); await pg.evaluate(() => { window.__lumen.game.enemies.length = 0; window.__lumen.game.stats.upgrades = 1; }); await pg.waitForTimeout(1200); const card = await pg.evaluate(() => (document.getElementById('find').classList.contains('hidden') ? '' : document.getElementById('find').dataset.find)); await closeFind(pg);
+    await pg.keyboard.press('l'); await up(pg); const later = await pg.evaluate(() => document.querySelector('[data-log="chord"]').textContent); await pg.keyboard.press('l'); await shut(pg);
+    check(`S-124 ${mode}: a card that had to wait leaves a dot on ▤ and "New" on its row, first in sight; the Log read, the dot, the mark and the card are gone`, d0 === 'false,Log' && d1 === 'true,Log, something new' && d2 === d0 && row.first.includes('chord') && /^ChordNewVeil and Deep/.test(row.text) && row.told === 1 && (row.first[0] !== 'chord' || (row.gap >= 0 && row.gap < 12)) && card !== 'chord' && /^ChordVeil/.test(later), J({ d0, d1, d2, row, card, later }));
+
+    // The weather's words are the world's mode's, also on the title.
+    const sky = () => pg.evaluate(() => document.querySelector('[data-log="weather"] .log-is')?.textContent), want = mode === 'surge' ? 'A static storm.' : 'Green sky: lucky time!';
+    await pg.evaluate(() => { const L = JSON.parse(localStorage.getItem('lumencore.log.v1')); L.met.weather = L.told.weather = 1; localStorage.setItem('lumencore.log.v1', JSON.stringify(L)); });
+    await pg.reload(); await pg.waitForFunction(() => window.__lumen); await pg.keyboard.press('l'); await pg.waitForTimeout(100); const none = await vis(pg); await pg.tap('#guide-btn'); await pg.tap('#guide [data-open="log"]'); await up(pg); const t = await sky(); await pg.keyboard.press('l'); await shut(pg); const guide = await pg.evaluate(() => !document.getElementById('guide').classList.contains('hidden'));
+    await pg.tap('#guide-close'); await pg.tap('#continue'); await until(pg, () => document.getElementById('title').classList.contains('hidden')); await closeFind(pg); await pg.waitForTimeout(100); await pg.tap('#log-btn'); await up(pg); const inPlay = await sky();
+    check(`S-124 ${mode}: the weather's row speaks for this world's mode, on the title and in play; L does nothing on the title, but closes a Log open there`, none === 'title' && t === want && inPlay === want && guide, J({ none, t, inPlay, guide }));
+    await ctx.close();
+  }
+  // A stored choice on L survives, and the button names the Log's own key.
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(); pg.on('pageerror', e => errors.push('log key: ' + e.message)); await pg.goto(url); await pg.waitForFunction(() => window.__lumen);
+  await pg.evaluate(async () => { const { defaultKeys } = await import('/src/keys.js'), k = { ...defaultKeys(), map: 'KeyL' }; delete k.log; localStorage.setItem('lumencore.settings.v1', JSON.stringify({ keysV: 2, keys: k })); }); await pg.reload(); await pg.waitForFunction(() => window.__lumen);
+  await newWorld(pg); await until(pg, () => window.__lumen.game.stats.time > 0.3); const k = await pg.evaluate(() => [window.__lumen.settings.keys.log, document.getElementById('log-btn').title]);
+  await pg.keyboard.press('l'); await pg.waitForTimeout(150); const a = await vis(pg); await pg.keyboard.press('l'); await pg.waitForTimeout(150); await pg.keyboard.press(k[0]); await pg.waitForTimeout(150); const b = await vis(pg);
+  check('S-124 a map kept on L still opens on L; the Log opens on its spare key, which ▤\'s title names', a === 'mapview' && b === 'log' && k[0] !== 'KeyL' && k[1] === `Log (${k[0].slice(3)})`, J({ k, a, b })); await ctx.close();
 }
 
 module.exports = { nodeChecks, browserChecks };

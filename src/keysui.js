@@ -22,7 +22,7 @@ export function setupKeys({ settings, saveSettings, input, changed }) {
       b.textContent = K(action); b.classList.remove('listening'); b.setAttribute('aria-label', `${name}: ${K(action)}`);
     }
     document.querySelectorAll('[data-key]').forEach(el => { el.textContent = el.dataset.key === 'move' ? moveLabel(settings.keys) : K(el.dataset.key); });
-    $('scan-btn').title = `Scanner ping (${K('scan')})`; $('mute-btn').title = `Mute (${K('mute')})`;
+    $('scan-btn').title = `Scanner ping (${K('scan')})`; $('mute-btn').title = `Mute (${K('mute')})`; $('log-btn').title = `Log (${K('log')})`;
     changed();
   }
   // Tap a row, press a key: Esc (or any fixed key) cancels; a key another action holds swaps the two (keys.js).

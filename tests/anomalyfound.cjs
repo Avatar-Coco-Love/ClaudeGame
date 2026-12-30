@@ -1,7 +1,7 @@
 // S-37 Anomalies found (D-098). smoke.cjs calls nodeChecks + browserChecks. Node: minimap dot states (unseen / charged /
 // recharging / void); a Scanner ping marks a charged site in range and not a taken one (and a mark fades once its site is
 // taken); the "open its rock, fly through" hint line shows near a charged site until the first take. Browser: the minimap dot is drawn in the kind's
-// colour; the chips sit under the bank panel, clear of the ◎ ⟂ ♪ ≡ row and the minimap, at 568×320 and 320×568 (touch).
+// colour; the chips sit under the bank panel, clear of the ◎ ⟂ ♪ ≡ ▤ buttons and the minimap, at 568×320 and 320×568 (touch).
 // Usage: node tests/anomalyfound.cjs (node checks only)
 const quiet = new Proxy({}, { get: () => () => {} });
 
@@ -76,13 +76,13 @@ async function browserChecks(browser, url, check, errors) {
       for (let i = 0; i < 6; i++) await new Promise(r => requestAnimationFrame(r));
       const r = e => e.getBoundingClientRect(), hit = (a, c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
       const chips = [...document.querySelectorAll('#buffs .chip')].map(r), bank = r(document.querySelector('.top-left .bank'));
-      const row = ['scan-btn', 'mode-btn', 'mute-btn', 'menu-btn', 'minimap'].map(id => [id, r(document.getElementById(id))]).filter(([, b]) => b.width > 0);
+      const row = ['scan-btn', 'mode-btn', 'mute-btn', 'menu-btn', 'log-btn', 'minimap'].map(id => [id, r(document.getElementById(id))]).filter(([, b]) => b.width > 0);
       return { n: chips.length, under: chips.every(c => c.top >= bank.bottom), inView: chips.every(c => c.right <= innerWidth && c.bottom <= innerHeight),
         hits: row.filter(([, b]) => chips.some(c => hit(c, b))).map(([id]) => id), row: row.length,
         names: getComputedStyle(document.querySelector('#buffs .chip .chip-name')).display };
     });
-    check(`S-37 phone ${w}×${h}: 3 buff chips (glyph only) under the bank panel, clear of ◎ ⟂ ♪ ≡ and the minimap`,
-      lay.n === 3 && lay.under && lay.inView && lay.hits.length === 0 && lay.row === 5 && lay.names === 'none', JSON.stringify(lay));
+    check(`S-37 phone ${w}×${h}: 3 buff chips (glyph only) under the bank panel, clear of ◎ ⟂ ♪ ≡ ▤ and the minimap`,
+      lay.n === 3 && lay.under && lay.inView && lay.hits.length === 0 && lay.row === 6 && lay.names === 'none', JSON.stringify(lay));
     await ctx.close();
   }
 }
