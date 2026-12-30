@@ -74,7 +74,7 @@ async function nodeChecks(check) {
     const lay = put1(20, T.EMPTY); g.beacons.push({ i: w.idx(...lay), x: (lay[0] + 0.5) * CELL, y: (lay[1] + 0.5) * CELL, r: 160 }); const wove = put1(26, T.WOVEN), ore = put1(32, T.PRISM), rock = put1(38, T.DENSE), pos = [g.player.x, g.player.y];
     while (g.wander.visit) { g.stats.time += 0.05; updateWander(g, 0.05); } check('S-118b a Beacon, woven rock and ore in its way are left standing; dense rock opens', g.beacons.length === 1 && w.get(...wove) === T.WOVEN && w.get(...ore) === T.PRISM && w.get(...rock) === T.EMPTY && pos[0] === g.player.x); }
 
-  { const g = mk(), v = visit(g), log = { met: {}, done: {} }; scanLog(log, g); const far = !!log.met.wander, hum = [wanderHum(g)]; step(g, 2, beside(3)); scanLog(log, g); const met = log.met.wander === 1 && !log.done.wander; hum.push(wanderHum(g)); put(g, v.x / CELL + 10, v.y / CELL); hum.push(wanderHum(g));
+  { const g = mk(), v = visit(g), log = { met: {}, done: {}, foes: {} }; scanLog(log, g); const far = !!log.met.wander, hum = [wanderHum(g)]; step(g, 2, beside(3)); scanLog(log, g); const met = log.met.wander === 1 && !log.done.wander; hum.push(wanderHum(g)); put(g, v.x / CELL + 10, v.y / CELL); hum.push(wanderHum(g));
     step(g, 20, beside(3)); scanLog(log, g, { events: ['wander'] }); check('S-118b the Log: met once it is in your light, done by its gift; its bed is full near, half at 10 cells, silent from 14', !far && met && log.done.wander === 1 && hum[0] < 0.01 && hum[1] === 1 && Math.abs(hum[2] - 0.5) < 0.01 && wanderToast({ shard: 16, prism: 3 }) === 'The Wanderer leaves 16 ◆ + 3 ▲', J({ far, met, hum })); }
 
   { const out = await require('./gates.cjs').run('wanderrun.mjs'), line = k => out.split('\n').find(l => l.startsWith(k)) || '';

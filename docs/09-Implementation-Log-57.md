@@ -38,3 +38,11 @@ Continues `09-Implementation-Log-56.md` (part 56 at 7.3 KB after session 436). N
 - The line "Arc and Pulse are beam modes" above the rows is gone: no row names them any more.
 - Tests: `log.cjs` (play, both modes: four ways to close, dot, "New", mode's weather, a stored L), `keys.cjs`, `guide.cjs` (the rules it held are read from `finds.js`), ▤ in every list of HUD boxes. On the old code `log.cjs` fails.
 - Viewed: the dot and "New" at 390 and 320, the Log at 390 and 320 Large, the HUD at 320 × 568, 844 × 390, 1280 × 720.
+
+## Session 441 — Build: S-125, the creatures in the Log (v1.40.382, D-536)
+- `log.js` `FOES` (met rules), `rowOf`; `cleanLog`, `scanLog`, `write`, `untold`, `tellAll` take `foes`. `finds.js` `CREATURES` (texts, both modes). `logui.js`: one `row()` for both lists, `#log-foes` under its heading.
+- `tools/finds.cjs`: seven tiles more, each in a tunnel of its own ring; the sheet is 5 × 5 now, 71 KB (was 60; the cap is 80).
+- **Measured** at 320 × 568 Large: the first texts made rows of up to 266 px, over the 240; the Feint, Motes and Burrower ones were cut. Now 162–224.
+- Tests: `log.cjs`: each of the seven met alone; far, dark, dead or fading not; a Burrower under rock not; old Log and fill none; two tabs joined; the dot and "New" in Surge play, the words after a switch. On the old code it fails.
+- Changed for the design: `log.cjs` (an empty Log has `foes`; 26 entries and 25 pictures shown; no Glitch may spawn in the find's dot test, as it would light the dot), `findcard.cjs` (tiles = finds + creatures, 25), `guide.cjs` (the Log card's sentence), `wander.cjs` (its hand-made Log has `foes`).
+- Viewed: the sheet, the seven rows in Surge, the Glitch's "New" at 390 × 844.

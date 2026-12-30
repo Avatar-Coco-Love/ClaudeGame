@@ -163,6 +163,7 @@ export const BEACON_PICK_R = 1; // B / ✦ within this many cells of a Beacon pi
 
 // S-115a the Log (log.js): how often the live world is looked at for a kind newly met or done.
 export const LOG_SCAN_S = 0.5;
+export const FEINT_INK = '#b266ff'; // S-125: the Feint's name in the Log; its own violet (FEINT_RGB) is 3.5 : 1 on the sheet, too dark for text
 // S-115b / S-123 the first meeting (hail.js, findcard.js): seconds of play between two cards (D-531), a foe this near (cells) holds one back,
 // how long a first-done toast and the ring pulse last, how long a fresh card takes no answer,
 // and the reach rings (D-493): their alpha, and how far outside its reach (cells) a Relay shows it to a core with cargo.

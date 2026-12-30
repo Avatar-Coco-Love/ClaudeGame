@@ -49,7 +49,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     a.open && JSON.stringify(a.ids) === JSON.stringify(IDS) && a.modes === 2 && a.ores.join() === 'shard,prism' && a.focus === 'guide-close', JSON.stringify(a));
   // S-115a (D-478): the site kinds' and bosses' rules moved to the Log.
   check('S-115a Guide: a Log card heads it with an Open button; no site or boss paragraph is left',
-    !!a.log && a.log.first && /^▤The LogEvery site, event and boss: .* In play: ▤ or L\.Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
+    !!a.log && a.log.first && /^▤The LogEvery site, event, boss and creature you have met: .* In play: ▤ or L\.Open$/.test(a.log.text) && a.log.h >= 40 && a.sites === 0, JSON.stringify([a.log, a.sites]));
   const { findText } = await import('../src/finds.js'), { SEAM_PAY, BOLIDE_PAY, TEMPER_PAY } = await import('../src/config-2.js'), { CHORD_WINDOW_S } = await import('../src/config.js'), P = (k, pay = SEAM_PAY) => `${pay.veil[k]}–${pay.deep[k]}`; // S-102c: a tune moves no text
   const RULES = { chord: `you have ${CHORD_WINDOW_S} seconds to break the rest`, seep: 'Ore next to it gives 2 extra.', bolide: `Bring it to the Nexus for ${P('shard', BOLIDE_PAY)} ◆ and ${P('prism', BOLIDE_PAY)} ▲.`,
     temper: `Pays ${TEMPER_PAY.calx} ⬟ and ${TEMPER_PAY.shard} ◆.`, knot: "Don't shoot the Knot itself.", seam: `It is worth ${P('shard')} ◆ and ${P('prism')} ▲.`, triad: 'Break all 3, then the Heart.', anti: 'It opens only when rock stops it' };

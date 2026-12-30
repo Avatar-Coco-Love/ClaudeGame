@@ -25,7 +25,7 @@ New, `findcard.cjs`, failing on the old code:
 
 **Checks:** the tap and L open it in both modes with the world still; Esc goes back to play, not to the pause menu; from the pause menu it goes back there; the dot shows after a card was skipped and goes once the Log was open; a stored binding on L survives; `keys.cjs`, `textsize.cjs`, `menus.cjs` take the button in.
 
-## S-125 — the creatures in the Log (F-12's "Bestiary")
+## S-125 ✅ (441, D-536) — the creatures in the Log (F-12's "Bestiary")
 A second heading in the Log under the finds: **Creatures**, seven rows: Glitch, Spitter, Burrower, Motes, Tracer, Feint, Pincer. Picture, what it does to you in *this* world's mode, how to deal with it.
 - **Met** = one within the core's light, alive, looked at as the finds are (`LOG_SCAN_S`). Kept in the Log's key beside `met`, under its own name (`foes`), so "Done n of 19" and the finds' cards don't move. No count of kills: nothing should ask Drift players to hunt.
 - **No card for a creature.** A foe near is just what holds a card back, and stopping a chase to read is wrong in Surge. Today's first-bite toasts stay; the ▤ dot says there is something to read.

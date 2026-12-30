@@ -16,3 +16,12 @@
 - **The weather's row speaks for one mode,** the running world's or the picked slot's, as its card does. It said both before.
 - **The world waits under a Log opened from the Core Matrix too** (the Feats heading); the Matrix alone still doesn't stop it.
 - Rejected: a number on ▤ (a dot is enough; a count asks to be cleared); telling a row only as it scrolls into view (the dot would stay after a look, with nothing said about why).
+
+## D-536 — Build 441: the creatures in the Log (S-125 built)
+- **Met only.** Seven rows under **Creatures**; one counts as met while alive, not fading, in the core's light. No kill count, no card, no toast, and "of 19" stays the finds': nothing asks a Drift player to hunt.
+- **One field, `foes`:** 1 = met, 2 = its words were read. An old Log and the fill from an old save have met none (creatures are never saved, so there is nothing true to fill from).
+- **A Burrower is met only where it is drawn** (surfaced or on open floor), not under rock.
+- **Each creature has two texts, one a mode,** and shows the running world's. Glitch and Spitter in Drift say they live only in Surge.
+- **Corrected against the code:** "It digs under you" (the spec's draft) is now "digs up to you": it surfaces up to 2 cells off, and moving 2 cells dodges it. A Pincer's partner runs when one is shot.
+- **The Feint's name is lighter than its body:** its violet is 3.5 : 1 on the sheet, too dark for text.
+- Rejected: a card or a pulse (S-125's own reason: a foe near is what holds a card back); naming the unmet ones; a line "Met 3 of 7" (one more number to fill up).
