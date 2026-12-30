@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.378 — 2026-12-30
+**Planned: a card for every first find.** Nothing in the game changes yet.
+- The first time you meet something, a card with its picture will say what it is and what to do. The game will wait until you close it, in Drift and in Surge.
+- The Log will open with one tap while you play, with pictures and fuller words, and later the creatures too.
+
 ## v1.40.377 — 2026-12-30
 **Three save slots.** Keep up to three worlds, each in Drift or Surge.
 - The title shows your slots: mode, cycle, Spires lit, time played and when you last played. Pick one, then Continue. The slot you played last is picked for you.

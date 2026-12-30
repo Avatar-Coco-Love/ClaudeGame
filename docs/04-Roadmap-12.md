@@ -32,6 +32,6 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - **The map opens too wide early: specced, S-122** (`07-Build-Specs-68.md`, D-524; Build 433): it opens on the explored box, 64 to 160 cells, and names the Spires' distance in words when their rings are out of the picture.
   - **Early Surge:** measured, not retuned. A miner that never upgrades, 48 seeds × 8 min: 6 die (first hit at 37 s, lowest hull 32); one that never shoots back: 14. Ask it in the second play-test round (D-505).
 - **Audit 435** (sweep in-session: Build 434, the save and title code, S-121). B-202 … B-206 fixed (D-529). Open:
-  - **Every toast sent while a sheet is open is hidden under it** on a phone ("Deposited", "Lure built …"). Only the mode switch was fixed. Give the sheet a line of its own when F-8's card is built.
+  - **Every toast sent while a sheet is open is hidden under it** on a phone ("Deposited", "Lure built …"). Only the mode switch was fixed. Give the sheet a line of its own with step 5's small faults (S-123's card never opens over a sheet).
   - `tests/saveformat.cjs` does nothing when run alone (no runner; `smoke.cjs` calls it). Worth one line in Build 436, which will change it.
   - B-200, B-201 still open (F-6, F-7).
