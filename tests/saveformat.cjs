@@ -39,6 +39,8 @@ async function nodeChecks(check) {
   const cur = JSON.parse(JSON.stringify(s)), bare = { v: SAVE_FORMAT, seed: 1, mode: 'drift' };
   const noMap = upgradeSave({ ...JSON.parse(JSON.stringify(cur)), explored: 'not base64!' }), noSeed = upgradeSave({ ...JSON.parse(JSON.stringify(cur)), seed: 'x' });
   const noBank = upgradeSave({ ...JSON.parse(JSON.stringify(cur)), bank: null, cargo: { shard: 'x', prism: -3, lumen: 2.7, tide: -1, calx: 3.9 } });
+  const modes = ['drift', 'surge', 'x', undefined, 'constructor'].map(mode => upgradeSave({ ...JSON.parse(JSON.stringify(cur)), mode }).mode);
+  check('B-203 a save with a mode the game does not know loads as Drift (it threw as the Core Matrix opened)', JSON.stringify(modes) === '["drift","surge","drift","drift","drift"]', JSON.stringify(modes));
   let loads = '';
   try { const g = new Game({ seed: cur.seed, mode: 'drift', audio, save: noBank }); g.bank.shard += 1; loads = JSON.stringify([g.bank, g.cargo]); } catch (e) { loads = e.message; }
   check('a save without a seed or a readable map is no save; a missing / damaged bank and cargo load as whole counts (B-066, B-067, B-037)',

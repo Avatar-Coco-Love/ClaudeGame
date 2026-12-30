@@ -13,6 +13,16 @@ async function nodeChecks(check) {
   const left = ['drift', 'surge'].map(to => { const g = make(to === 'drift' ? 'surge' : 'drift'); for (const k of ['tracer', 'feint', 'lead']) g.hunters.push(makeTracer(g, g.world.cx + 20, g.world.cy, k)); g.setMode(to); return g.hunters.length; });
   check('B-199 a mode switch, either way, leaves no hunter alive', J(left) === '[0,0]', J(left));
 
+  // B-202 (audit 435): a switch never costs cargo. A real theft by each kind, then the switch; a mote's catch falls too; one that got away is gone.
+  const all = g => ['shard', 'prism'].reduce((n, k) => n + g.cargo[k] + g.pickups.filter(q => q.kind === k).length, 0), kept = {}, I0 = { move: { x: 0, y: 0 }, fire: false, aim: null };
+  for (const kind of ['tracer', 'feint', 'lead', 'away']) { const g = make('drift'), x = g.world.cx + 34, y = g.world.cy; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) g.world.cells[(y + j) * g.world.w + x + i] = T.EMPTY;
+    Object.assign(g.player, { x: (x + 0.5) * CELL, y: (y + 0.5) * CELL }); g.cargo.shard = 20; g.cargo.prism = 4; const e = makeTracer(g, x + 2, y, kind === 'away' ? 'tracer' : kind); g.hunters.push(e);
+    for (let i = 0; i < 400 && !e.carry.length; i++) { g.update(1 / 60, I0); g.events.length = 0; } if (kind === 'away') e.fade = 0.5;
+    const took = e.carry.length, spot = [e.x, e.y]; g.setMode('surge'); kept[kind] = [took, all(g), g.pickups.every(q => q.x === spot[0] && q.y === spot[1])]; }
+  const mg = make('drift'); (await import('../src/mote.js')).spawnSwarm(mg, mg.player.x + 60, mg.player.y); mg.swarm.motes[0].carry = 'prism'; mg.setMode('surge'); kept.mote = mg.pickups.map(q => q.kind);
+  check('B-202 a mode switch drops all a thief on the run took, where it was (Tracer, Feint, Pincer; a mote\'s catch too); one already fading keeps its catch',
+    ['tracer', 'feint', 'lead'].every(k => kept[k][0] > 0 && kept[k][1] === 24 && kept[k][2]) && kept.away[0] > 0 && kept.away[1] === 24 - kept.away[0] && J(kept.mote) === '["prism"]', J(kept));
+
   const g = make('drift'), y = g.world.cy, x = g.world.cx + 34; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) g.world.cells[(y + j) * g.world.w + x + i] = T.EMPTY;
   g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.cargo.shard = 30; g.hunters.push(makeTracer(g, x + 2, y)); const hull = g.player.integrity; let low = hull;
   for (let i = 0; i < 180; i++) { g.update(1 / 60, { move: { x: 0, y: 0 }, fire: false, aim: null }); g.events.length = 0; low = Math.min(low, g.player.integrity); }
@@ -22,7 +32,7 @@ async function nodeChecks(check) {
   const { WORDS, auroraLine } = await import('../src/words.js'), { LOG } = await import('../src/log.js'), rule = id => LOG.find(r => r.id === id).line;
   check('D-528 the approved words stand in the Log, with the config\'s numbers',
     ['knot', 'work', 'spire', 'seep', 'wander'].every(id => rule(id) === WORDS[id]) && rule('weather').includes(auroraLine()) && WORDS.beacon.endsWith('You fly 40 % faster on it.')
-      && WORDS.seep.endsWith('Ore next to it gives 2 extra.') && WORDS.wander.includes('for 20 seconds') && auroraLine(12) === 'Green sky: lucky time! For 12 seconds, ore you mine may give 1 extra.'
+      && WORDS.seep.endsWith('Ore next to it gives 2 extra.') && WORDS.wander.includes('for 20 seconds') && auroraLine(12) === 'Green sky: lucky time! For 12 seconds, ore you mine may give 1 extra.' && auroraLine(1).includes('For 1 second, ')
       && WORDS.spire === `Feed it 80 ▲ from inside. ${WORDS.panels} In Surge, guard it for ${SPIRE_WAKE_S} s instead.`, J(WORDS));
 
   // The claims themselves.
@@ -54,14 +64,22 @@ async function browserChecks(browser, url, check, errors, shot) {
   check('B-198 the title says which mode each button starts, whatever card is picked: "Your Drift world" goes on in Drift, New World "Starts in Surge" and does; the cards stand with New World',
     /^Your Drift world · /.test(t.cont) && t.fresh === 'Starts in Surge' && /Drift/.test(t.cycle) && t.head && t.on === 'drift' && t.made === 'surge' && /^Your Surge world · /.test(t.cont2), J(t));
 
+  // B-205: the cards by keyboard.
+  const by = async (m, key) => { await pg.focus(`.mode-card[data-mode="${m}"]`); await pg.keyboard.press(key); return [await small('new-world'), await pg.evaluate(() => [...document.querySelectorAll('.mode-card')].map(e => `${e.getAttribute('role')} ${e.getAttribute('aria-checked')}`).join())]; }; // any-seed: reads the button, no click
+  const kb = await by('drift', 'Enter').catch(e => [e.message.slice(0, 60)]), kb2 = await by('surge', 'Space').catch(e => [e.message.slice(0, 60)]);
+  check('B-205 the title\'s cards can be chosen by keyboard (Enter, Space) and say which one is chosen', J([kb, kb2]) === J([['Starts in Drift', 'radio true,radio false'], ['Starts in Surge', 'radio false,radio true']]), J([kb, kb2]));
+
   // The switch at the Nexus.
   await pg.tap('#continue'); await pg.waitForTimeout(200); await pg.evaluate(() => { const g = window.__lumen.game; g.player.x = g.nexus.x; g.player.y = g.nexus.y + 30; }); await pg.waitForTimeout(200);
   await pg.tap('#matrix-btn'); await pg.waitForTimeout(150); const sw = {}; const line = () => pg.evaluate(() => [document.getElementById('toast').textContent, (document.getElementById('mode-line') || {}).textContent, document.querySelector('#matrix .sheet').scrollWidth - document.querySelector('#matrix .sheet').clientWidth]);
-  await pg.tap('#matrix .mode-toggle [data-mode="drift"]'); sw.drift = await line(); if (shot) { await pg.evaluate(() => document.getElementById('mode-line').scrollIntoView()); await pg.screenshot({ path: `${shot}/switch.png` }); }
+  sw.before = (await line())[1];
+  await pg.tap('#matrix .mode-toggle [data-mode="drift"]'); sw.drift = await line();
+  sw.seen = await pg.evaluate(() => { const m = document.getElementById('mode-line'), b = m.querySelector('b'); if (!b) return false; b.scrollIntoView({ block: 'center' }); const q = b.getBoundingClientRect(); return m.contains(document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2)); }); /* B-204: the toast is under the sheet; this is not */ if (shot) { await pg.evaluate(() => document.getElementById('mode-line').scrollIntoView()); await pg.screenshot({ path: `${shot}/switch.png` }); }
   await pg.tap('#matrix .mode-toggle [data-mode="surge"]'); sw.surge = await line();
+  await pg.tap('#matrix-close'); await pg.tap('#matrix-btn'); sw.again = (await line())[1]; // opened anew: the plain text
   const blurbs = await pg.evaluate(async () => { const { MODES } = await import('/src/config.js'); return { drift: MODES.drift.blurb, surge: MODES.surge.blurb, cards: [...document.querySelectorAll('.mode-card p')].map(p => p.textContent) }; });
   check('F-2 / F-3 the switch says what changed, and the mode\'s own text stands under it (the title\'s cards say the same)',
-    /^Now in Drift: the Glitches are gone/.test(sw.drift[0]) && sw.drift[1] === blurbs.drift && /^Now in Surge: /.test(sw.surge[0]) && sw.surge[1] === blurbs.surge && sw.drift[2] <= 0 && J(blurbs.cards) === J([blurbs.drift, blurbs.surge]), J({ sw, blurbs }));
+    /^Now in Drift: the Glitches are gone/.test(sw.drift[0]) && sw.drift[1] === 'Now in Drift. ' + blurbs.drift && sw.before === blurbs.surge && sw.again === blurbs.surge && sw.seen && /^Now in Surge: /.test(sw.surge[0]) && sw.surge[1] === 'Now in Surge. ' + blurbs.surge && sw.drift[2] <= 0 && J(blurbs.cards) === J([blurbs.drift, blurbs.surge]), J({ sw, blurbs }));
 
   // Each text in its own place, whole. The hint lines are never said inside the Nexus, so Core Matrix is not beside them; the toast is.
   await pg.tap('#matrix-close'); const bad = [], seen = [];

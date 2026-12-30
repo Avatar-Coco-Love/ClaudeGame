@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.376 — 2026-12-30
+**A health check, and five small repairs.**
+- Switch modes at the Nexus and cargo a thief is running off with is no longer lost: it drops where the thief was, for you to pick up.
+- The Core Matrix now tells you "Now in Drift" or "Now in Surge" beside the switch. The message was there before, but hidden behind the panel.
+- The Guide opened from the title, before you press Continue, shows what you have unlocked in your own world.
+- Drift and Surge on the title can be chosen with the keyboard.
+- A damaged save that has lost its mode opens as a Drift world.
+
 ## v1.40.375 — 2026-12-30
 **The game says what it means.** From the players' notes: the mode buttons do what they say, and ten things are explained in plain words.
 - The title is clear now. Continue names your world ("Your Drift world"); the Drift and Surge cards stand with New World, and its button says which one it starts.
@@ -71,14 +79,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - After two trips that filled up 36 cells out or more, "Cargo full" names it instead of the arrow. Close to home it points to the arrow again.
 - Back at the Nexus, once you can pay for one, the hint line says where to craft it. Craft or place a Relay and both lines are gone for good.
 - The Relay's row in Craft says what it is worth: a miner far out earns a third more with one.
-
-## v1.39.361 — 2026-12-26
-**Walls that stay.** With the Weave beam, rock you build beside a lit light road no longer fades: set rock, yours for good, in Drift and Surge alike.
-- Weave within 4 cells of a Beacon that is joined to the Nexus (or a post of an old work you woke) and the cell stays, also after a reload: rooms, courts, chokes in a tunnel. Up to 160 a world.
-- You see which it is: set rock is a bright lattice on a filled plate; a woven cell is hollow and still opens after 45 seconds. On the road's own line you always get a woven one: a gate.
-- One touch of any beam opens set rock and gives its ◆ back. Hunters go round it; a room closed all the way keeps them out.
-- Weave no longer builds over the posts of an old work.
-- Fixed: a game saved while you leaned on a wall to your right or below you could put you back at the Nexus. You now wake up where you were.
-
-## v1.38.360 — 2026-12-26
-**A health check, no change in play.** The newest parts of the game were read through again (the Nexus's asks, the Wanderer, the new prices) and hold up.

@@ -3,8 +3,8 @@
 // modes; `beamFoes` (spitter.js) adds them, so the beam, Arc, Wards and the Echo see them with no other change. The
 // Tracer walks the core's flow field (flow.js) downhill; with a clear line ≤ TRACER_LINE cells it steers straight.
 // Faces (D-152): Surge contact damage, a kill pays HUNTER_* loot (S-74b, D-201); Drift a touch takes cargo worth TRACER_TAKE (≤ TRACER_TAKE_HOLD of the hold's size) and it flees up the
-// field, killed it drops what it took. The Nexus repels and burns it like a Glitch. A mode switch keeps them; core death,
-// the ending and New Cycle (a new Game) clear them. Seeded (`rng.tracer`, `rng['glitch-loot']`); never saved.
+// field, killed it drops what it took. The Nexus repels and burns it like a Glitch. A mode switch (B-199), core death,
+// the ending and New Cycle (a new Game) clear them; what a thief on the run holds falls there (B-202). Seeded (`rng.tracer`, `rng['glitch-loot']`); never saved.
 // S-73a (D-194): the Pincer pair (`hunter: 'lead' | 'flank'`, Deep and out, `rng.pincer`) spawns and moves here too;
 // pincer.js picks the flank's A* way and draws the pair.
 import {
@@ -109,8 +109,12 @@ const slotKind = (game, ring) => { const r = game.hunt.slot;
  *  ones: lost, not a kill). For the measure tools (huntrun.mjs). */
 export const wasKilled = (game, e) => !game.hunters.includes(e) && e.fade === undefined && e.hp <= 0;
 
-/** Every hunter gone, lootless (core death, the ending). What a Drift Tracer took is lost with it. */
-export function clearHunters(game) { game.hunters.length = 0; }
+/** Every hunter gone, lootless (mode switch, core death, the ending). B-202: all a thief took falls where it is, as the swarm's
+ *  (clearSwarm): a switch never costs cargo. One already fading got away with its catch. */
+export function clearHunters(game) {
+  for (const e of game.hunters) if (e.fade === undefined) for (const k of e.carry) game.spawnPickup(e.x, e.y, k);
+  game.hunters.length = 0;
+}
 
 /** Once a frame in both modes, after the beam (a hunter beamed this frame pays before it can touch anything). */
 export function updateHunters(game, dt) {

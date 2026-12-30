@@ -6,7 +6,6 @@ import { VERSION } from './config.js';
 import { HISTORY_PARTS, MINOR_NAMES } from './historyparts.js';
 import { back } from './back.js';
 
-export const VERSION_RE = /^\d+\.\d+\.\d+$/;
 const tidy = s => s.replace(/\*\*/g, '').replace(/`/g, '').trim();
 
 // Markdown changelog → [{version, date, lines[]}]. A bullet's wrapped lines join with a space.

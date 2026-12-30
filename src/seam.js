@@ -114,7 +114,6 @@ export function loadSeams(game, raw) {
 }
 
 export const saveSeams = game => game.seams.sites.map(s => (s.on ? s.state : LIVE));
-export const liveSeams = game => game.seams.sites.filter(s => s.on && s.state === LIVE);
 
 /** In grain: the cell at path index k is an end, or a path neighbour of it is open. */
 export const inGrain = (s, k) => k === 0 || k === s.cells.length - 1 || s.open[k - 1] || s.open[k + 1];

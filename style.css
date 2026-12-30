@@ -208,7 +208,7 @@ kbd { font: calc(12px * var(--ts)) ui-monospace, monospace; border: 1px solid cu
 .big small { display: block; font-size: calc(12px * var(--ts)); font-weight: 400; color: var(--dim); margin-top: 2px; letter-spacing: 0; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
 .new-box { margin-top: 14px; padding: 2px 12px; border: 1px solid var(--line); border-radius: 14px; } .new-head { margin: 10px 0 0; font-size: calc(13px * var(--ts)); color: var(--dim); } .new-box .modes { margin-top: 8px; } /* B-198 */
-.mode-card { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+.mode-card { -webkit-tap-highlight-color: transparent; text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
 .mode-card h3 { margin: 0 0 4px; font-size: calc(15px * var(--ts)); letter-spacing: .08em; text-transform: uppercase; }
 .mode-card p { margin: 0; font-size: calc(12px * var(--ts)); color: var(--dim); }
 .mode-card[data-mode="drift"].selected { border-color: var(--cyan); box-shadow: 0 0 16px rgba(46,242,255,.3); }

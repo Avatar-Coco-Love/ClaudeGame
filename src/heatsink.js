@@ -2,7 +2,7 @@
 // placed with B / ✦ (craft.js `tryPlace` asks here) on open Kiln floor. While the core is within HEATSINK_R cells of one, its
 // beam heat gain × HEATSINK_MUL (heat.js asks `sinkMul`); cooling and flare vents are unchanged; Glitches and the Echo ignore it.
 // A placed Sink is { i, x, y }. B / ✦ on one picks it up again into stock (a full refund, like a Relay, S-34).
-import { CELL, T, KILN_RING, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, HEATSINK_GAP, HEATSINK_R, HEATSINK_MUL, HEATSINK_PICK_R,
+import { CELL, T, KILN_RING, HEATSINK_COST, HEATSINK_STOCK, HEATSINK_MAX, HEATSINK_GAP, HEATSINK_MUL, HEATSINK_PICK_R,
   HEATSINK_RGB, PLACE_BURST } from './config.js';
 
 import { sinkReach } from './power.js';
