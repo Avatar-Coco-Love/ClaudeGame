@@ -97,7 +97,6 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.reload(); await pg.waitForTimeout(200);
   await newWorld(pg); await pg.waitForTimeout(200);
   // B-098: the page ignores ?seed (new worlds are random) and ~4 % of 256 worlds have no tide lock, so reroll up to 5 times
-  pg.on('dialog', d => d.accept()); // a page-hide autosave may be back: accept "Start a new world?"
   for (let k = 0; k < 5 && !(await pg.evaluate(() => { const ls = window.__lumen.game.locks; return !!(ls && ls.tides && ls.tides.length); })); k++) {
     await pg.evaluate(() => { try { localStorage.removeItem('lumencore.save.v1'); } catch {} });
     await pg.reload(); await pg.waitForTimeout(200); await newWorld(pg); await pg.waitForTimeout(200);

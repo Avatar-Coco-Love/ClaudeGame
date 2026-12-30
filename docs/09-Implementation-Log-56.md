@@ -37,3 +37,12 @@ Continues `09-Implementation-Log-55.md` (part 55 at 7.9 KB after session 431). N
 - All new checks fail on v1.40.375. **Performance:** the pack's frame is 1.09 × the Deep's (34.7 against 31.8 ms, 15 s each), under the 1.1 bound; the 1.49 of audit 430 was steps of 16.7 ms in a median.
 - D-521 … D-528 match the code, but for D-528's "gone with them" (D-529). Sessions 424–429 → `archive/`. Facts for the save slots: `04-Roadmap-14.md`.
 - **Workflow review** (D-138). Too little: a message is checked by its text, not by whether it can be seen; ask what is on top (`elementFromPoint`) where a sheet may lie over it. Too much: nothing new.
+
+## Build 436 — three save slots and the game's own question (v1.40.377, D-530; F-4, F-5)
+- `slots.js` (the store, the title's cards, the questions), `askbox.js` (the card). `SAVE_FORMAT` 50: `playedAt`, stamped by the store at each write, not by `toSave`. `confirm()` is gone from `src/`.
+- **B-207 fixed** (old): New World and New Cycle emptied the save before the new world was written; with storage full, the old world and its records were lost. Now overwritten in one write.
+- **B-208 fixed** (old): a browser that blocks storage throws on the word `localStorage`; the Log's default argument did, and the page never started.
+- The Log's one fill reads the picked slot, else the slot played last, so an old world still fills it when the first New World goes to another slot.
+- `newWorld` in `pinworld.cjs` answers the question (`replace` unless told); `answer(page, id)` for the others. A browser pop-up is a failure in `slots.cjs`.
+- **Proof:** on v1.40.376 a New World with storage full leaves no save, a blocked browser never starts, and the question is a pop-up. Six faults put in on purpose (saving to the picked slot, saving from the title, no second look, no focus trap, emptying first, a made-up date) each fail `slots.cjs`.
+- Measured: the title at 320 × 568 Large to 1280 × 800, three filled cards of the longest words, all four questions: nothing cut, targets ≥ 44 px, no scroll in a question.

@@ -3,6 +3,15 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.377 — 2026-12-30
+**Three save slots.** Keep up to three worlds, each in Drift or Surge.
+- The title shows your slots: mode, cycle, Spires lit, time played and when you last played. Pick one, then Continue. The slot you played last is picked for you.
+- Your world from before is in slot 1, just as you left it. It says "Last: unknown" until you play it again.
+- New World in a full slot offers you an empty one first. You can also delete a slot.
+- Questions like "replace this world?" now look like the game, not like your browser. Cancel or another harmless answer is always picked first.
+- If your browser can't save (storage full or blocked), the game tells you. A New World that can't be saved no longer costs you the old one.
+- Settings and the Log are shared by all slots.
+
 ## v1.40.376 — 2026-12-30
 **A health check, and five small repairs.**
 - Switch modes at the Nexus and cargo a thief is running off with is no longer lost: it drops where the thief was, for you to pick up.

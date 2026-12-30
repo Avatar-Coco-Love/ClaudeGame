@@ -12,9 +12,15 @@ const PIN_R = 0.42; // seed (0.42 * 2 ** 31) | 0: the Spire tests' world (`spire
 const skipOffer = page => page.evaluate(() => { const o = document.getElementById('tut-offer');
   if (o && !o.classList.contains('hidden')) document.getElementById('tut-offer-skip').click(); });
 
-async function newWorld(page, tap = false, r = PIN_R) {
+/** F-5: answers the game's own question if it is open: `pick` is a button's id ('cancel', 'replace', …). Returns its text, or ''. */
+const answer = (page, pick) => page.evaluate(pick => { const o = document.getElementById('askbox');
+  if (!o || o.classList.contains('hidden')) return '';
+  const t = document.getElementById('askbox-title').textContent + ' ' + document.getElementById('askbox-text').textContent; o.querySelector(`[data-pick="${pick}"]`).click(); return t; }, pick);
+
+/** A New World in the title's slot; one already there is replaced (`pick` answers otherwise). Returns the question asked, or ''. */
+async function newWorld(page, tap = false, r = PIN_R, pick = 'replace') {
   await page.evaluate(r => { window.__rnd = Math.random; Math.random = () => r; }, r);
-  try { await (tap ? page.tap('#new-world') : page.click('#new-world')); await skipOffer(page); }
+  try { await (tap ? page.tap('#new-world') : page.click('#new-world')); await skipOffer(page); return await answer(page, pick); }
   finally { await page.evaluate(() => { Math.random = window.__rnd; }); }
 }
 
@@ -38,7 +44,7 @@ function run() {
     detail: hits.slice(0, 12).join(', ') + (hits.length > 12 ? ` … ${hits.length} in all` : '') }];
 }
 
-module.exports = { run, unpinned, newWorld, skipOffer, PIN_R };
+module.exports = { answer, run, unpinned, newWorld, skipOffer, PIN_R };
 if (require.main === module) {
   const res = run();
   for (const r of res) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : ': ' + r.detail}`);

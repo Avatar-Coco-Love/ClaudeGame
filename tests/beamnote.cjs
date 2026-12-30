@@ -87,7 +87,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     const h = seen.DENSE;
     check(`D-483 ${vw}×${vh}: dense rock's one note is in the hint slot at the bottom, clear of the core`, h.hint === BEAM_NOTE[T.DENSE] && h.hintGap > CLEAR && seen.ROCK.hint !== h.hint, JSON.stringify(h));
     if (vw === 1280) {
-      await pg.evaluate(() => { window.__wall(1); }); await until(pg, () => JSON.parse(localStorage.getItem('lumencore.settings.v1')).told.includes(2), null, 8000); pg.on('dialog', d => d.accept()); await pg.reload(); await pg.waitForFunction(() => window.__lumen); await newWorld(pg, touch); await pg.waitForTimeout(200); await setup(pg);
+      await pg.evaluate(() => { window.__wall(1); }); await until(pg, () => JSON.parse(localStorage.getItem('lumencore.settings.v1')).told.includes(2), null, 8000); await pg.reload(); await pg.waitForFunction(() => window.__lumen); await newWorld(pg, touch); await pg.waitForTimeout(200); await setup(pg);
       await pg.evaluate(() => window.__wall(2)); await press(); await onIt(pg, 2); const again = await look(pg, CLEAR); await lift();
       check('D-483 the note is said once ever: after a reload dense rock is mined with no note', again.on && !/dense/i.test(again.hint), JSON.stringify(again));
       const px = await pg.evaluate(() => { const L = window.__lumen, r = L.renderer, g = L.game; // the crack alone, on a blank canvas, half broken

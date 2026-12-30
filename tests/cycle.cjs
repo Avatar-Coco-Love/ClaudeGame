@@ -45,7 +45,6 @@ async function browserChecks(browser, url, check, errors, shots) {
   const { VERSION } = await import('../src/config.js');
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   page.on('pageerror', e => errors.push('cycle: ' + e.message));
-  let answer = false; page.on('dialog', d => (answer ? d.accept() : d.dismiss()));
   await page.goto(url); await page.waitForTimeout(200);
   await page.evaluate(() => { try { localStorage.clear(); } catch {} });
   await page.reload(); await page.waitForTimeout(200);
@@ -55,7 +54,6 @@ async function browserChecks(browser, url, check, errors, shots) {
   const seed0 = await page.evaluate(() => window.__lumen.game.world.seed);
   await page.click('#ending-cycle'); await page.waitForTimeout(200); await page.keyboard.press('Escape'); await page.waitForTimeout(300); // S-100a: the chooser, cancelled: nothing changes
   const kept = await page.evaluate(s => ({ same: window.__lumen.game.world.seed === s, open: !document.getElementById('ending').classList.contains('hidden'), lean: document.getElementById('lean').classList.contains('hidden') }), seed0);
-  answer = true;
   await page.click('#ending-cycle'); await page.waitForTimeout(200); await page.click('#lean-btns [data-lean="plain"]'); await page.waitForTimeout(800);
   const c = await page.evaluate(async () => {
     const L = window.__lumen, g = L.game, R = L.renderer, cfg = await import('/src/config.js'), q = R.worldToScreen(g.nexus.x + 16, g.nexus.y);

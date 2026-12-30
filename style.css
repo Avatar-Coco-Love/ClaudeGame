@@ -531,3 +531,14 @@ body.touch #beacon-count { position: absolute; top: -7px; right: -7px; margin: 0
 #place-ring button i { position: absolute; top: -2px; right: -2px; min-width: 20px; border-radius: 10px; font-style: normal; font-size: 12px; line-height: 20px; background: rgb(20, 44, 56); border: 1px solid #bff8ff; }
 #place-ring button.off { border-style: dashed; color: var(--dim); }
 #place-ring button.on { background: #bff8ff; color: #04121c; border-style: solid; } #place-ring button.on i { color: #bff8ff; }
+/* F-4 (D-530): the title's three save slots, and F-5: the game's own question */
+#slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; }
+.slot { -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; gap: 1px; min-height: 44px; padding: 8px; text-align: left; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); overflow-wrap: anywhere; line-height: 1.3; }
+.slot small { font-size: calc(12px * var(--ts)); color: var(--dim); } .slot b { font-size: calc(14px * var(--ts)); }
+.slot[data-mode="drift"] b { color: var(--cyan); } .slot[data-mode="surge"] b { color: #ff9a6a; }
+.slot.selected { border-color: var(--cyan); box-shadow: 0 0 16px rgba(46,242,255,.3); } .slot.selected[data-mode="surge"] { border-color: #ff7a3d; box-shadow: 0 0 16px rgba(255,122,61,.3); }
+#slot-delete { min-height: 32px; padding: 4px 12px; border: 0; background: none; color: var(--dim); font-size: calc(12px * var(--ts)); text-decoration: underline; } @media (pointer: coarse) { #slot-delete { min-height: 44px; } }
+#askbox { -webkit-tap-highlight-color: transparent; position: fixed; inset: 0; z-index: 40; background: rgba(2,3,10,.7); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#askbox .sheet { width: min(400px, 100%); background: rgb(8, 12, 32); } #askbox-text { margin: 0 0 14px; line-height: 1.45; overflow-wrap: anywhere; }
+#askbox-btns { display: flex; flex-direction: column; gap: 10px; } #askbox-btns .big { margin: 0; min-height: 44px; } .big.danger { padding: 10px; font-size: calc(14px * var(--ts)); border-color: #ff5a6e; background: rgba(255,90,110,.1); color: #ffb3bd; box-shadow: none; }
+#askbox-btns button:focus { outline: 2px solid #fff; outline-offset: 2px; } @media (max-height: 340px) { #askbox-btns { flex-direction: row; } #askbox-text { margin-bottom: 10px; } }

@@ -1,5 +1,6 @@
 // S-104c (D-412) the tutorial's first-run offer: shown once on a clean profile's first New World, never with a save or
 // after either answer; Skip lands in the chosen mode; Tutorial starts the arena; a title Tutorial run counts as asked.
+const { answer } = require('./pinworld.cjs');
 // Run inside tutorial.cjs's browser checks (smoke), or alone: node tests/tutoffer.cjs
 const SAVE = 'lumencore.save.v1', SET = 'lumencore.settings.v1';
 const state = pg => pg.evaluate(([SAVE, SET]) => {
@@ -48,8 +49,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     await fresh(pg, url);
     await pg.evaluate(k => localStorage.setItem(k, JSON.stringify(window.__lumen.game.toSave())), SAVE); // a planted save
     await pg.reload(); await pg.waitForTimeout(200);
-    const asked = []; pg.once('dialog', d => { asked.push(d.message()); d.dismiss(); });
-    await pg.click('#new-world'); await pg.waitForTimeout(150); // any-seed: the confirm is cancelled
+    await pg.click('#new-world'); await pg.waitForTimeout(150); const asked = [await answer(pg, 'cancel')].filter(Boolean); // any-seed: cancelled
     const s = await state(pg);
     await fresh(pg, url);
     await pg.click('#tutorial-btn'); await pg.waitForTimeout(250); await pg.click('#menu-btn'); await pg.waitForTimeout(100);

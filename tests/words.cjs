@@ -51,7 +51,7 @@ const SIZES = [[320, 568, false], [320, 568, true], [360, 780, true], [390, 844,
 
 async function browserChecks(browser, url, check, errors, shot) {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 }), pg = await ctx.newPage();
-  pg.on('pageerror', e => errors.push('words: ' + e.message)); pg.on('dialog', d => d.accept());
+  pg.on('pageerror', e => errors.push('words: ' + e.message));
   await pg.goto(url); await pg.waitForTimeout(200);
   const small = id => pg.evaluate(id => (document.querySelector(`#${id} small`) || { textContent: '' }).textContent, id), mode = () => pg.evaluate(() => window.__lumen.game.mode);
   const title = async () => { await pg.evaluate(() => document.getElementById('menu-btn').click()); await pg.waitForTimeout(150); };
