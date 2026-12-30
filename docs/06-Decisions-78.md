@@ -25,3 +25,16 @@
 - **One question card** (`askbox.js`) for New World, Delete slot, Grow and Delete all game data. If another tab saved the slot while the question stood, it asks again.
 - **Two tabs on one slot:** the last to save wins, as before.
 - Rejected: a slot screen behind its own button (one more step to Continue); a fresh key for slot 1 with the old one as backup (two copies that part ways); names for slots (typing on a phone).
+
+## D-531 — Design 437: the first find is a card, and the world waits for it (S-123)
+- **The world holds still under the card, in both modes.** A card that stays until dismissed can't stand over a running game: in Surge it would cost hull, in Drift an Aurora's or a Rift's seconds. The same rule for both (pillar 2).
+- **One card a minute at most** (was a toast each 12 s): a toast can be ignored, a card can't. At 12 s a miner gets 6 to 8 in the first five minutes, a third of them within 20 s of the last; at 60 s, 3 or 4. What is skipped comes at the next meeting, kept over a reload (`told`, in the Log's own key).
+- **All 19 kinds get one,** also the six that only had an event toast. Supersedes D-497's "rejected: saving what is unsaid" and D-493's silence for those six.
+- **Pictures are the game's own drawing on one sheet** (`icons/finds.webp`, 50 KB, made by a tool): one picture for the card and the Log. No new art, no dependency.
+- Rejected: a card the game runs on under (above); a small panel that waits in a corner (the "message on the screen" they missed was one); a crop of the live screen (dark, and the Log needs a picture with no site near); drawing it live from a hidden world (up to 0.1 s and a second renderer for what a file holds); Tap anywhere to close (both thumbs rest there); "don't show again" (once a kind is already once).
+
+## D-532 — Design 437: ▤ under ≡, fuller entries, creatures without cards (S-124, S-125)
+- **▤ is a third button under ♪ and ≡;** the owner's order there stands. The beam mode's name no longer flashes on portrait phones; the toast says it (ends D-238's portrait half).
+- Rejected: ▤ in ♪'s place (muting would take a trip to the title); ≡ opening the pause menu with the Log in it (two taps, and ≡ goes to the title in every guide and habit; worth asking on its own, Q-088); ▤ beside ♪ (runs into the bank card at 360–412 px).
+- **An entry has a picture and the card's words,** one text for both. Ends D-480's 90 characters, which made the texts players could not follow.
+- **Creatures get rows, no cards, no kill counts.**

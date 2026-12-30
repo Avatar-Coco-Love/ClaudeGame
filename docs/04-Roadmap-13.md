@@ -17,11 +17,11 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - **F-7 "Wave length currency" doesn't add to the total** (B-201, open). Guess: Tide ≈. Run: 5 ≈ banked right at the Nexus. Not tried: the HUD on a real screen, Relays, ● and ⬟. Test each.
 
 ## B. Explaining
-- **F-8 What things are, what to do, why.** → The first-find card: picture, what it is, what to do; stays until dismissed. Today's toast lasts 3.2 s (`HAIL_S`).
+- **F-8 What things are, what to do, why.** → The first-find card: picture, what it is, what to do; stays until dismissed. Today's toast lasts 3.2 s (`HAIL_S`). *Specced: S-123.*
 - **F-9 Knots:** what they are, how to finish one. *Words done (434); the card with F-8.*
 - ✅ (434, D-528) **F-10 Ward and "roads"** mean nothing to a new player. Read: a road is Beacons in a clear line; the Ward's text never says so.
 - **F-11 "The puzzle near the Nexus with lines and triangles."** Guess: an old work (⋈, S-118a). It needs a Beacon in its gap. *Words done (434); the card with F-8.*
-- **F-12 The Log is three menus deep.** Read: in play it opens from Esc's pause menu or the Nexus tab's Feats heading; ≡ (all a phone has) goes to the title. → A Log button in play; fuller entries with pictures (the "Bestiary").
+- **F-12 The Log is three menus deep.** Read: in play it opens from Esc's pause menu or the Nexus tab's Feats heading; ≡ (all a phone has) goes to the title. → A Log button in play; fuller entries with pictures (the "Bestiary"). *Specced: S-124, S-125.*
 - ✅ (434, D-528) **F-13 The Drift line about Prisms.** Guess: `prismHint`, "… or refract ◆ at the Nexus".
 - **F-14 The Wanderer's words go too fast.** **F-15 It fades when hit.** Read: by design, a beam scares it; its toast is too short to teach that.
 - **F-16 The Wanderer has no sound.** Read: it has a drone (`wanderHum`, within 14 cells). Measure whether a phone speaker lets it be heard.
