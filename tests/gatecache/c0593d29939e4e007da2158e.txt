@@ -1,4 +1,0 @@
-mid Focus: 71.9 ◆-worth a minute, 1.000 × Focus
-mid Arc: 77.6 ◆-worth a minute, 1.079 × Focus
-mid Arc, all bought: 91.5 ◆-worth a minute, 1.272 × Focus
-gate: arc PASS (S-126, seeds 1…24 × 10 min; as bought ≥ 1.00, all bought 1.15–1.35)

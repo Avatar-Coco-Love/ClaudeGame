@@ -1,4 +1,0 @@
-mid drift: bolide worth/min 67.99, mine worth/min 58.07, bolide / mine 1.171 (0.8–1.5) ok, seen 58 banked 55 missed 0, holds 1, bolide min 12.2, deaths 0, stuck 0
-mid surge: bolide worth/min 61.09, mine worth/min 68.33, bolide / mine 0.894 (0.8–1.5) ok, seen 61 banked 57 missed 0, holds 6, bolide min 14.0, deaths 0, stuck 0
-mid band: Surge / Drift bolide worth/min 0.899 [90 % interval 0.81–0.98, 97.3 % of 4000 draws in band, meets it] (0.8–1.25) ok; worth the trip in both modes ok; bolides banked in both modes ok
-gate: bolide PASS (S-92c, 32 seeds × 20 min, BOLIDE_PAY veil 8◆+2▲ / deep 12◆+4▲, BOLIDE_DRAG 0.8)
