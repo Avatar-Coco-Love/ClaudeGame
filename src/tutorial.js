@@ -40,6 +40,7 @@ export function makeTutorial(g) {
   }
   const vein = cand.sort((p, q) => p[0] - q[0]).slice(0, TUT_VEIN).map(([, x, y]) => ({ x, y }));
   for (const c of vein) w.cells[c.y * w.w + c.x] = T.CRYSTAL;
+  w.bright = new Set(vein.map(c => c.y * w.w + c.x)); // S-127: the lesson's vein is never dim, though it starts 1 cell inside the wall (oredim.js)
   g.tutorial = { step: 1, x0: g.player.x, y0: g.player.y, vein, ga: seededStream(w.seed, 'tut-glitch')() * 2 * Math.PI };
   return vein;
 }

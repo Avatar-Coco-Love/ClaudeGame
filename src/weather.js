@@ -4,6 +4,8 @@
 // or the ending cancels the event in progress (and one due inside them is skipped). `force` ('on' | 'off') is for tools
 // and tests only. Effects: glitch.js reads `stormOn` (spawn interval, cap); game.js asks `auroraBonus` on an ore break.
 import { WEATHER_EVERY_S, WEATHER_S, WEATHER_EASE_S, WEATHER_TINT, AURORA_BONUS, AURORA_CHANCE, LIGHT_RADIUS, CELL, T, MATERIAL } from './config.js';
+import { ORE_DIM } from './config-2.js';
+import { oreDepth } from './oredim.js';
 import { seededStream } from './world.js';
 
 export const weatherGap = rng => WEATHER_EVERY_S[0] + rng() * WEATHER_EVERY_S[1];
@@ -77,7 +79,7 @@ export function drawAurora(r, ctx) {
     const d = Math.hypot(x + 0.5 - px, y + 0.5 - py);
     if (d > R) continue;
     const wave = still ? 0.6 : 0.5 + 0.5 * Math.sin(r.time * 3 + x * 0.9 + y * 1.3);
-    ctx.globalAlpha = w.glow * (1 - d / R * 0.5) * (0.25 + 0.5 * wave);
+    ctx.globalAlpha = ORE_DIM[oreDepth(g.world, x, y)] * w.glow * (1 - d / R * 0.5) * (0.25 + 0.5 * wave);
     ctx.strokeStyle = MATERIAL[type].edge;
     ctx.strokeRect(x * CELL + 3, y * CELL + 3, CELL - 6, CELL - 6);
   }

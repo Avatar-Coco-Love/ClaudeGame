@@ -21,3 +21,11 @@
 - **The line stops widening at Beam Power's base top (8):** Overdrive's two levels add no width; at 2.5 px it is already near the ray's own.
 - **The Log gets no line on Arc:** it holds finds and creatures, no beams (D-535). The Guide's Beam mode card has it.
 - Rejected: holding the top core under 1.35 too (it would take the mid build's gain down to what nobody noticed); a toast on buying (the row stands right there).
+
+## D-543 — Build 446: dim ore and the Scanner as built (S-127, F-22)
+- **As specced (D-526, D-537):** gem × 1 / 0.7 / 0.35 with 0 / 1 / 2 or more cells of rock before the floor, glow only at 0, plain rock at 2, the map too; the Scanner's marks last 15 s.
+- **The tutorial's vein stays bright** (new): it starts a cell inside the wall, so 71 % of its cells would have been barely seen, in the lesson that says "Cyan veins drop Shards". It shares the Rift's exception (`world.bright`).
+- **Woven and set rock count as floor:** you see through the lattice, and laying a road must not put ore out.
+- **The aurora's outlines follow the same dimming** ("one rule for every light"). Rejected: the aurora shows all ore; it lasts 40 s and would do the Scanner's job for nothing.
+- **A broken cell repaints a neighbour chunk only for ore that is within 2 cells of it,** not for every cell near an edge: 1.34 chunks a cell (1.24 before; the spec's way 1.50).
+- The marks still fade evenly from the first second, now over 15 s. Rejected for now: full brightness, then a quick fade (more on the screen for longer; look at it in play first).

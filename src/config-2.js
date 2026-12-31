@@ -233,3 +233,7 @@ export const ARC_LEVEL_COST = [20, 35]; // ● for level 1, level 2 (● 110 for
 export const ARC_LINE = [1, 2.5], ARC_GLOW = [3.5, 6];
 // Its gate (tools/arcrun.mjs), a mid build in the Deep: Arc as bought ≥ ARC_BASE_MIN × Focus, fully upgraded inside ARC_BAND.
 export const ARC_BASE_MIN = 1, ARC_BAND = [1.15, 1.35];
+
+// Dim ore (S-127, D-526, oredim.js): how strongly an ore's gem is drawn by the rock between it and open floor: none, 1 cell, 2 or more
+// (ORE_DEEP; there the cell itself looks like plain rock). The last one is also the ore's share of its cell's colour on the map.
+export const ORE_DIM = [1, 0.7, 0.35], ORE_DEEP = 2;

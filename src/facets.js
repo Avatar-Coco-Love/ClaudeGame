@@ -3,6 +3,7 @@
 // hash takes lattice coordinates only (no seed, no game.rng), so neighbouring chunks agree on every shared point and the
 // same rock looks the same in every session. terrain.js paintChunk calls paintFacets in pass 1, after the fills.
 import { CELL, CHUNK, T, FACETS } from './config.js';
+import { skin } from './oredim.js';
 
 export const FACET_STEP = FACETS.step * CELL; // 64 px
 const { jitter: JITTER, lift: LIFT, aMin: A_MIN, aMax: A_MAX, aEdge: A_EDGE, levels: LEVELS } = FACETS;
@@ -69,7 +70,7 @@ export function paintFacets(g, w, x0, y0) {
   const X0 = x0 * CELL, Y0 = y0 * CELL, cells = new Map(), rest = [], open = [];
   let top = null;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
-    const t = w.get(x0 + x, y0 + y);
+    const t = skin(w, x0 + x, y0 + y, w.get(x0 + x, y0 + y)); // S-127: ore deep in rock is faceted as rock
     if (t === T.EMPTY || t === T.WOVEN || t === T.SET) { open.push(x, y); continue; }
     if (!faceted(t)) { rest.push(x, y, t, null); continue; } // bedrock, structures: refilled flat last
     const e = w.look(x0 + x, y0 + y, t).edge;

@@ -6,7 +6,7 @@ Continues `07-Build-Specs-70.md`. Step 6 of `04-Roadmap-14.md`, one PR each: **S
 | Build | Waits on the owner? |
 |---|---|
 | S-126 ✅ | Its base and its Jumps row: no (D-526). Its Power row: no (D-538) |
-| S-127 | no (D-526) |
+| S-127 ✅ | no (D-526) |
 | S-128 | no: Thieves only, off until switched on (D-526). Next: Long night (D-538), unspecced |
 | S-129 | no: only the prize can be lost (D-538) |
 | S-130 | no: looks for the core (D-538) |
@@ -43,7 +43,7 @@ Order: S-126 (Build 445), S-127 (446), S-128 (448), S-129 (450), S-130 after it.
 `tracer.cjs` and `ward.cjs` run with Focus: unchanged. The `--feint` rows with Arc are a report. Guide and Log lines on Arc; `08`.
 **Rejected:** 6 jumps (1.45 × at mid: no other beam would be used); a cheaper Arc (the owner's no, D-526); jumps on rock (it would be Wide).
 
-## S-127 — ore deep in rock is dim, and the Scanner shows it (F-22)
+## S-127 — ore deep in rock is dim, and the Scanner shows it (F-22) ✅ built (446, D-543)
 **What is wrong,** *measured* (16 seeds, a look every 2 s): 23 ore cells stand in the core's light at any time, every one drawn in full. **35 % lie more than 2 cells inside the rock.** The Scanner adds only the ring from 8 to 12 cells, for 6 s of every 20.
 
 **The rule.** How bright an ore cell is depends on how much rock is between it and open floor (Chebyshev, any open cell within that many cells):

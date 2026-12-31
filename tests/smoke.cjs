@@ -102,6 +102,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
   await require('./gyre.cjs').nodeChecks(check).catch(e => check('S-61a Gyre checks ran', false, e.message));
   await require('./bossmarks.cjs').nodeChecks(check).catch(e => check('S-62 boss marks checks ran', false, e.message));
   await require('./ore.cjs').nodeChecks(check).catch(e => check('S-49 ore checks ran', false, e.message));
+  await require('./oredim.cjs').nodeChecks(check).catch(e => check('S-127 dim ore checks ran', false, e.message));
   await require('./overdrive.cjs').nodeChecks(check).catch(e => check('S-50 overdrive checks ran', false, e.message));
   await require('./heatsink.cjs').nodeChecks(check).catch(e => check('S-51 heat sink checks ran', false, e.message));
   // One line per test file: [file, spec id]; the label reads '<id> <file> checks ran' (the old per-line form, Build 393)
@@ -434,6 +435,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     job('heat', browser => require('./heat.cjs').browserChecks(browser, url, check, errors, process.env.HEAT_SHOT).catch(e => check('S-48a heat browser checks ran', false, e.message)));
     job('vent', browser => require('./vent.cjs').browserChecks(browser, url, check, errors, process.env.VENT_SHOT).catch(e => check('S-48b vent browser checks ran', false, e.message)));
     job('ore', browser => require('./ore.cjs').browserChecks(browser, url, check, errors, process.env.ORE_SHOT).catch(e => check('S-49 ore browser checks ran', false, e.message)));
+    job('oredim', browser => require('./oredim.cjs').browserChecks(browser, url, check, errors, process.env.OREDIM_SHOT).catch(e => check('S-127 dim ore browser checks ran', false, e.message)));
     job('overdrive', browser => require('./overdrive.cjs').browserChecks(browser, url, check, errors, process.env.OVERDRIVE_SHOT).catch(e => check('S-50 overdrive browser checks ran', false, e.message)));
     job('heatsink', browser => require('./heatsink.cjs').browserChecks(browser, url, check, errors, process.env.HEATSINK_SHOT).catch(e => check('S-51 heat sink browser checks ran', false, e.message)));
     job('chart', browser => require('./chart.cjs').browserChecks(browser, url, check, errors, process.env.CHART_SHOT).catch(e => check('S-52 chart browser checks ran', false, e.message)));
