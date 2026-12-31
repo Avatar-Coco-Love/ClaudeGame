@@ -53,3 +53,16 @@ export function loadSettings() {
 export function saveSettings(s) {
   try { localStorage.setItem(KEY, JSON.stringify(clean(s))); } catch { /* storage unavailable */ }
 }
+
+/** B-215: another tab changed the settings (a `storage` event `e`): take them into the live object `s`, or this tab's next change would write
+ *  its old ones back over them. `keys` and `told` are shared objects (input.js, beamnote.js), so they are filled, never replaced. A wipe
+ *  (no new value) is not taken. True when something was. */
+export function takeSettings(s, e) {
+  if (e.key !== KEY || !e.newValue) return false;
+  let o;
+  try { o = clean(JSON.parse(e.newValue)); } catch { return false; }
+  const { keys, told, ...rest } = o;
+  Object.assign(s, rest); Object.assign(s.keys, keys);
+  for (const t of told) if (!s.told.includes(t)) s.told.push(t);
+  return true;
+}

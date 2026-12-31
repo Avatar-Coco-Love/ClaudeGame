@@ -17,3 +17,18 @@ Continues `09-Implementation-Log-58.md` (part 58 at 7 KB after session 446). New
 - Haul, Deep, relay, feat and parity bots build their own `Game`: they set `mods` too, or their Drift would have gone calm unseen.
 - Seen at 390 × 844 and 320 × 568 Large: the row reads well; On takes five lines at 320 Large.
 - Not checked by a person: whether the pay for a thief feels like enough.
+
+## Audit 449 — the newest code; settings in two tabs; the store said what Drift no longer does; B-215, B-216 (v1.40.390, D-546)
+- No subagent tool: sweep in-session (D-232), newest first: `mods`, `modsui`, `light`, `oredim`, `arclevels`, then every line builds 445–448 changed in `arc`, `beam`, `hunter`, `mote`, `burrower`, `rift`, `world`, `terrain`, `facets`, `hud`, `game`, `save`, `grow`.
+- **No bug found in how the new code plays.**
+  - The map's colours after 5 min of digging in five rings, both modes, an open Rift with it: each explored cell as a full repaint gives it (0 of 4,883 differ).
+  - 50 min of play (top build, both modes): no list in the game grows; 3 light sprites, ≤ 28 glow sprites, ≤ 12 chunks kept.
+  - `perf.cjs` (1280 × 800, ×4): draw 4.3–7.4 ms a frame in play (8.3 with 300 pickups, 14.4 with 20 Beacons too); the pack 1.25 × the Deep's mean, with other jobs running beside it.
+  - The Nexus, Research and Craft tabs at 390 × 844 and 320 × 568 Large: nothing spills, no button under 44 px; at 390 the scroll stays where it was after a buy.
+- **B-215 fixed** (open since 439, passed over by 444: D-144): each tab wrote its settings whole. Turn screen shake off in one, turn the HUD card on in the other: shake was back on.
+- **B-216 fixed:** S-128 took "creatures far out may take some of your cargo" from the title; the store listing and the title's picture (the app's install window, the first store picture) still said it.
+- **Found, for Design 452:** the mining bot in a world with bolides. It brushes one, tows it unasked, and hangs on its line in its own one-wide tunnels: 244 times in 32 runs of 15 min, 6 runs never got home. Q-062 (letting go) asked for just this evidence. `runBot` ends such a run early and says nothing; no gate mines with bolides on (`bolidrun` tows on purpose), so none is touched.
+- **Proof:** with the old `main.js` and listing the two new checks fail.
+- D-540 … D-545 against the code: all match. No file over 600 lines.
+- Viewed: the title picture taken anew, the Research tab at 390 × 844.
+- **Workflow review** (D-138). Too little: a public sentence was changed where the game shows it, and its copies outside `src/` were not looked for; a check holds that pair together now. Too much: `docs/02` told every session since 430 again, in the one file each session reads; it keeps the last five now.

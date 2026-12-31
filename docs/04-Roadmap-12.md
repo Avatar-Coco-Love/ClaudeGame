@@ -36,10 +36,13 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - ✅ (439) `tests/saveformat.cjs` does nothing when run alone (no runner; `smoke.cjs` calls it). Worth one line in Build 436, which will change it.
   - ✅ (443) B-200, B-201 (F-6, F-7).
 - **Audit 439** (sweep in-session: S-123, F-4, F-5, `back.js`, `input.js`, the Log's store). B-209 … B-211 fixed (D-534). Open:
-  - **Settings in two tabs:** the last one changed wins whole, so a volume set in one can undo a key set in the other. Small; join them as the Log now is, if a player meets it.
+  - ✅ (449, B-215) Settings in two tabs.
   - **A first find's card is spent as it opens:** a page closed under it never shows it again (the Log keeps its text). Leave, unless a player asks.
   - ✅ (440) `main.js` stood at 599 of 600 lines: the ending's block is `endcard.js` now (580).
   - ✅ (443) The toast under a sheet (audit 435).
 - **Build 443** (D-540). ✅ (444) The Burrower's rumble and the Triad's Heart tone on a phone (B-213). ✅ (444) The second kind of locked vault's card (B-212).
 - **Audit 444** (sweep in-session: Build 443, S-124, S-125, the drones; D-541). Open:
   - **The boss layer and the Kiln's Surge music on a phone:** −86 and −77 dBFS through a small speaker (the Veil's music: −62). Mood, not news. Give them a thin voice if a player misses music at a boss.
+- **Audit 449** (sweep in-session: builds 445–448; D-546). B-215, B-216 fixed. Open:
+  - **A bolide picked up by accident** (Q-062, Design 452): it latches on a touch and nothing lets it go but the Nexus or a death. The mining bot hung on one 244 times in 32 runs.
+  - **Arc Beam's own row** says "2 more" while Arc Jumps under it may say 3 or 4. "hits jump to more of the same ore or creature" goes in with the next build that reruns the gates anyway (`config.js`): S-129.

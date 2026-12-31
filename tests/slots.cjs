@@ -107,6 +107,15 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.click('#new-cycle'); await pg.click('#lean-code-open'); await pg.fill('#lean-code-in', code); await pg.click('#lean-code-go'); await pg.waitForTimeout(200); await hide(); r1 = await raws(); const nc = JSON.parse(r1[1]); await title();
   check('F-4 a New Cycle by a World code goes on in its own slot, mode kept, the others untouched', J(moved(r0, r1)) === '[2]' && nc.cycle === 1 && nc.seed === 123456 && nc.mode === 'surge', J({ m: moved(r0, r1), c: nc.cycle, s: nc.seed, mode: nc.mode }));
 
+  // B-215 (audit 449): settings changed in one tab stand in the other, and its next change keeps them; a key too; a wipe is never taken.
+  { const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 } }), a = await open(c2), b = await open(c2), set = (p, k) => p.evaluate(k => document.querySelector(`[data-setting="${k}"]`).click(), k), kept = () => a.evaluate(() => JSON.parse(localStorage.getItem('lumencore.settings.v1')));
+    await set(b, 'shake'); await b.evaluate(async () => { const { saveSettings } = await import('/src/settings.js'), s = window.__lumen.settings; s.keys.scan = 'KeyP'; s.told.push(3); saveSettings(s); }); await a.waitForTimeout(200);
+    const live = await a.evaluate(() => { const s = window.__lumen.settings; return [document.querySelector('[data-setting="shake"]').textContent, window.__lumen.input.bindings.scan, document.getElementById('scan-btn').title, s.told.join()]; });
+    await set(a, 'hudAlways'); const k = await kept(), wipe = await a.evaluate(async () => { const { takeSettings } = await import('/src/settings.js'); return ['', null, '{'].map(newValue => takeSettings(window.__lumen.settings, { key: 'lumencore.settings.v1', newValue })).join(); });
+    check('B-215 a setting, a key and a told note changed in one tab show in the other, and its next change keeps them; a wipe or junk is not taken',
+      J(live) === J(['Off', 'KeyP', 'Scanner ping (P)', '3']) && k.shake === false && k.hudAlways === true && k.keys.scan === 'KeyP' && k.told.includes(3) && wipe === 'false,false,false', J({ live, shake: k.shake, hud: k.hudAlways, scan: k.keys.scan, wipe }));
+    await c2.close(); }
+
   // Two tabs: each plays its slot; a delete in one shows on the other's title.
   const tab = await open(); await slot(1, tab); await tab.click('#continue'); await tab.waitForTimeout(100); await slot(2); await pg.click('#continue'); await pg.waitForTimeout(100);
   await tab.evaluate(() => { window.__lumen.game.bank.shard = 111; }); await pg.evaluate(() => { window.__lumen.game.bank.shard = 222; }); await hide(tab); await hide(); await title(tab); await title();

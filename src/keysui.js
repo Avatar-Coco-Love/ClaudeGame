@@ -54,6 +54,7 @@ export function setupKeys({ settings, saveSettings, input, changed }) {
     // Opening Settings starts on the main view; touch players don't see the Keys row (D-050: touch is unchanged).
     opened() { input.capture = null; sheet.classList.remove('keys-view'); $('keys-view').classList.add('hidden'); keysRow(); refresh(); },
     closed() { input.capture = null; refresh(); },
+    relabel() { if (!input.capture) refresh(); }, // B-215: another tab rebound a key; a row waiting for a press is left alone (its answer redraws all)
     inKeysView: () => sheet.classList.contains('keys-view'),
   };
 }
