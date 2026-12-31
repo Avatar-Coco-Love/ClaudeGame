@@ -3,6 +3,13 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.392 — 2026-12-31
+**A pause menu on your phone.** ≡ used to drop you out to the title.
+- ≡ now pauses the game and opens a small menu: Resume, Settings, Guide, Log, and Quit to title. It is the menu Esc opens on a keyboard.
+- Your world is saved the moment the menu opens, so you can close the game from there.
+- Your phone's back button works as before: it closes the menu, and in play it saves and goes to the title.
+- The Guide and the tutorial say what ≡ does now.
+
 ## v1.40.391 — 2026-12-31
 **Defend the Nexus.** You asked for more to do in Drift, and for a reason to build up your home. Here is a fight you start yourself, in Drift and in Surge.
 - Tap **Defend** at the Nexus, in the Nexus tab. The Nexus sets out a pot of ore, and raiders come up the tunnels you dug, in three waves. Arrows show where, three seconds before each wave.

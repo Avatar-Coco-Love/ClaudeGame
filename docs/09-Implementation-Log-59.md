@@ -48,3 +48,10 @@ Continues `09-Implementation-Log-58.md` (part 58 at 7 KB after session 446). New
 - Surge at rank 1: nine touches a defence, no death. All 24 worlds had a tunnel long enough.
 - Seen at 390 × 844 and 320 × 568 Large: row, ways in, a raider with its piece, the pot at 8 of 12, the segment. The row's ranks and button went under its text: beside it the rank buttons were 29 px wide at 320. The row was made two lines shorter after `ask.cjs` found it pushing an upgrade off the sheet at 390 × 844.
 - Not checked by a person: whether 4 min is the right wait, and whether the raiders read well against a bright Nexus.
+
+## Build 451 — S-132, ≡ opens the pause menu (v1.40.392, D-548)
+- `#menu-btn` presses `escape` (`main.js`); `pausemenu.js` saves as it opens. New words: the button's title, the Guide's ≡ row, `TUT_DONE_LINE`, the README.
+- `quitToTitle(page)` in `pinworld.cjs` takes the place of the ≡ click in 11 test files.
+- **Found by the new check:** a double tap on ≡ at 568 × 320 opened the menu and pressed Resume. Fixed in the same PR, before it shipped.
+- **Proof:** with the old `src/` the ≡ checks in `menus.cjs` fail. They run at 390 × 844 Surge, 320 × 568, 568 × 320 and 1280 × 800 Drift, and in the tutorial.
+- Viewed: the menu at 390 × 844; the tutorial's last line at 320 × 568 Large.

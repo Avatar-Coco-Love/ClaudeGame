@@ -18,7 +18,7 @@ const LESSONS = [
   { done: g => g.stats.upgrades >= 1, touch: 'Tap Core Matrix at the Nexus · buy an upgrade', keys: k => `${k.K('matrix')} at the Nexus · buy an upgrade` },
   { done: g => g.stats.glitches >= 1, line: g => g.mode === 'surge' ? 'Beam the Glitch' : 'Surge: Glitches hunt · switch in the Core Matrix' },
 ];
-export const TUT_DONE_LINE = 'Done · ≡ → Title to leave';
+export const TUT_DONE_LINE = 'Done · ≡ → Quit to title to leave';
 
 /** Cuts the arena into `g`'s world (call before the renderer attaches) and sets `g.tutorial`. Returns the vein cells. */
 export function makeTutorial(g) {

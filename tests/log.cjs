@@ -114,7 +114,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.keyboard.press('e'); await pg.waitForTimeout(80); await pg.click('#matrix .tabs [data-tab="nexus"]'); await pg.click('#feats [data-open="log"]'); await pg.waitForTimeout(80);
   const m = await read(pg); await pg.keyboard.press('Escape'); await pg.waitForTimeout(80); const m2 = await read(pg);
   check('S-115a from the Nexus tab\'s Feats heading, and back to it', m.open && m.matrix && !m2.open && m2.matrix, J({ m: m.open, m2 }));
-  await pg.keyboard.press('Escape'); await pg.click('#menu-btn'); await newWorld(pg); await pg.waitForTimeout(300);
+  await pg.keyboard.press('Escape'); await require('./pinworld.cjs').quitToTitle(pg); await newWorld(pg); await pg.waitForTimeout(300);
   const nw = await pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   check('S-115a New World keeps met and done', nw.met.chord === 1 && nw.done.chord === 1, J(nw));
 

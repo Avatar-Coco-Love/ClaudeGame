@@ -1,6 +1,6 @@
 // S-96c2 (D-339): Android back and Esc share one stack of open layers. A layer that opens calls opened(id, close);
 // one that closes (✕, a tap outside, Esc, the game) calls closed(id). Each open layer owns one history entry, so the
-// phone's back (popstate) closes the top layer; 'play' is the bottom entry in a world, and back there does what ≡ does.
+// phone's back (popstate) closes the top layer; 'play' is the bottom entry in a world, and back there saves and goes to the title.
 // On the title with nothing open there is no entry of ours, so back leaves the page (the Android app closes).
 // History moves are batched per task: the net count is pushed, or gone back over in one history.go(), and nothing
 // moves again until that go's popstate lands, so 50 open / close cycles never grow history.length.

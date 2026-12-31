@@ -97,7 +97,7 @@ async function browserChecks(browser, url, check, errors, shots) {
       return { n: t.length, outside: t.filter(x => x.right > b.right - 1 || x.left < b.left + 1).length, sideScroll: [...document.querySelectorAll('#matrix, #matrix *')].some(e => e.clientWidth && getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1) }; });
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
     await pg.evaluate(() => { document.getElementById('set-volume').value = 100; document.getElementById('set-volume').dispatchEvent(new Event('input', { bubbles: true })); });
-    await pg.evaluate(() => { document.getElementById('menu-btn').click(); document.getElementById('settings-btn').click(); }); await pg.waitForTimeout(250);
+    await require('./pinworld.cjs').quitToTitle(pg); await pg.evaluate(() => document.getElementById('settings-btn').click()); await pg.waitForTimeout(250);
     const vol = await pg.evaluate(() => { const v = document.getElementById('set-volume'), o = document.getElementById('set-volume-val');
       return { h: Math.round(v.getBoundingClientRect().height), shown: !!v.offsetParent, text: o.textContent, over: o.scrollWidth > o.clientWidth + 0.5 || o.getBoundingClientRect().right > o.closest('.set-row').getBoundingClientRect().right + 0.5 }; });
     check(`${vp.width}×${vp.height} Large text: Matrix button one line (${Math.round(mb)} px) clear of the hint, ${tabs.n} tabs inside the sheet with no sideways scroll, Volume ${vol.h} px tall and "${vol.text}" fits (audit 79)`,

@@ -27,7 +27,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     if (shot) await ph.screenshot({ path: shot.replace(/\.png$/, '') + '-offer.png' });
     await ph.tap('#tut-offer-skip'); await ph.waitForTimeout(250);
     const b = await state(ph);
-    await ph.tap('#menu-btn'); await ph.waitForTimeout(100);
+    await require('./pinworld.cjs').quitToTitle(ph); await ph.waitForTimeout(100);
     await ph.evaluate(k => { localStorage.removeItem(k); window.__lumen.game.old = true; }, SAVE); // no reload: pagehide would save
     await ph.tap('#new-world'); await ph.waitForTimeout(250); // any-seed: no offer the second time
     const c = { ...(await state(ph)), fresh: await ph.evaluate(() => !window.__lumen.game.old) };
@@ -52,7 +52,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     await pg.click('#new-world'); await pg.waitForTimeout(150); const asked = [await answer(pg, 'cancel')].filter(Boolean); // any-seed: cancelled
     const s = await state(pg);
     await fresh(pg, url);
-    await pg.click('#tutorial-btn'); await pg.waitForTimeout(250); await pg.click('#menu-btn'); await pg.waitForTimeout(100);
+    await pg.click('#tutorial-btn'); await pg.waitForTimeout(250); await require('./pinworld.cjs').quitToTitle(pg); await pg.waitForTimeout(100);
     await pg.click('#new-world'); await pg.waitForTimeout(250); // any-seed: no offer after a title tutorial
     const r = await state(pg);
     check('S-104c never with a save (the replace confirm instead), nor after a run from the title\'s Tutorial button',

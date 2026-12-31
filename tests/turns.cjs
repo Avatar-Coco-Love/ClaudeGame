@@ -75,7 +75,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     // B-196 (audit 430): the crystal line goes at the 12th cell, though nothing else on the HUD changed (plain rock dug: it hung on until the next pickup)
     const dug = await says(3, 30, 11), gone = await says(3, 30, 12);
     check(`B-196 HUD at ${width}: "Cyan crystal veins" goes at the 12th cell dug, with nothing else changed`, dug.t.startsWith('Cyan crystal') && dug.shown && !gone.t.startsWith('Cyan'), JSON.stringify({ dug, gone }));
-    if (shot) { await pg.evaluate(() => document.getElementById('menu-btn').click()); await pg.click('#guide-btn'); await pg.waitForTimeout(150); await pg.screenshot({ path: `${shot}-guide-${width}.png` });
+    if (shot) { await require('./pinworld.cjs').quitToTitle(pg); await pg.click('#guide-btn'); await pg.waitForTimeout(150); await pg.screenshot({ path: `${shot}-guide-${width}.png` });
       await pg.evaluate(() => document.querySelector('#guide [data-open="log"]').click()); await pg.waitForTimeout(150); await pg.screenshot({ path: `${shot}-log-${width}.png` }); }
     await ctx.close();
   }

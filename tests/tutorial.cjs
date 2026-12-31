@@ -69,7 +69,7 @@ async function nodeChecks(check) {
   const a = walk(11), b = walk(98765);
   const want = ['1 / 6 · WASD to move', '1 / 6 · WASD to move', '2 / 6 · Aim with mouse · hold click or Space', '3 / 6 · Cyan veins drop Shards ◆: carry 8',
     '3 / 6 · Cyan veins drop Shards ◆: carry 8', '4 / 6 · Fly home to the Nexus to bank them', '5 / 6 · E at the Nexus · buy an upgrade', '5 / 6 · E at the Nexus · buy an upgrade',
-    '6 / 6 · Surge: Glitches hunt · switch in the Core Matrix', '6 / 6 · Beam the Glitch', 'Done · ≡ → Title to leave', 'Done · ≡ → Title to leave'];
+    '6 / 6 · Surge: Glitches hunt · switch in the Core Matrix', '6 / 6 · Beam the Glitch', 'Done · ≡ → Quit to title to leave', 'Done · ≡ → Quit to title to leave'];
   check('S-104a/b lessons 1–6 end on realized state, in order, the same on two seeds; "complete" fires once',
     JSON.stringify(a.lines) === JSON.stringify(want) && JSON.stringify(b.lines) === JSON.stringify(want) && a.fired === '000000000010' && b.fired === a.fired, JSON.stringify(a));
   // S-104b bot: lessons 5–6 on 8 seeds through the real update: buy at the Nexus, switch to Surge, beam the one Glitch.
@@ -123,7 +123,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     pg.on('pageerror', e => errors.push('tutorial: ' + e.message));
     await pg.goto(url); await pg.evaluate(() => { try { localStorage.clear(); } catch {} }); await pg.reload(); await pg.waitForTimeout(200);
     await require('./pinworld.cjs').newWorld(pg); await pg.waitForTimeout(200);
-    await pg.evaluate(() => { window.__lumen.game.bank.shard = 37; }); await pg.click('#menu-btn'); await pg.waitForTimeout(100);
+    await pg.evaluate(() => { window.__lumen.game.bank.shard = 37; }); await require('./pinworld.cjs').quitToTitle(pg); await pg.waitForTimeout(100);
     const before = await pg.evaluate(k => localStorage.getItem(k), SAVE);
     await pg.click('#tutorial-btn'); await pg.waitForTimeout(300);
     const mid = await pg.evaluate(async () => {
@@ -133,7 +133,7 @@ async function browserChecks(browser, url, check, errors, shot) {
       delete document.hidden;
       return { tut: !!g.tutorial, size: g.world.w, mode: g.mode, bank: g.bank.shard, hint: document.getElementById('hint').textContent };
     });
-    await pg.click('#menu-btn'); await pg.waitForTimeout(100);
+    await require('./pinworld.cjs').quitToTitle(pg); await pg.waitForTimeout(100);
     const after = await pg.evaluate(k => localStorage.getItem(k), SAVE), cont = await pg.isVisible('#continue');
     check('S-104a a tutorial (160 Drift, banked, page hidden, ≡ → title) leaves the stored save byte for byte; Continue still there',
       !!before && before === after && cont && mid.tut && mid.size === 160 && mid.mode === 'drift' && mid.bank >= 8 && / \/ 6 · /.test(mid.hint), JSON.stringify({ mid, same: before === after, cont }));
@@ -181,7 +181,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     const ph = await ctx.newPage(); ph.on('pageerror', e => errors.push('tutorial card: ' + e.message));
     await ph.goto(url); await ph.evaluate(() => { localStorage.clear(); localStorage.setItem('lumencore.settings.v1', JSON.stringify({ largeText: true })); });
     await ph.reload(); await ph.waitForTimeout(200);
-    await require('./pinworld.cjs').newWorld(ph); await ph.waitForTimeout(200); await ph.click('#menu-btn'); await ph.waitForTimeout(100);
+    await require('./pinworld.cjs').newWorld(ph); await ph.waitForTimeout(200); await require('./pinworld.cjs').quitToTitle(ph); await ph.waitForTimeout(100);
     await ph.click('#tutorial-btn'); await ph.waitForTimeout(300);
     const seen = await ph.evaluate(async () => {
       const g = window.__lumen.game; g.tutorial.step = 6; g.stats.glitches = 1;
@@ -218,7 +218,7 @@ async function browserChecks(browser, url, check, errors, shot) {
     await require('./pinworld.cjs').newWorld(ph); await ph.waitForTimeout(200);
     await ph.evaluate(() => document.getElementById('matrix-btn').click()); await frames(3);
     const normal = await read(); await ph.evaluate(() => document.getElementById('matrix-close').click());
-    await ph.click('#menu-btn'); await ph.waitForTimeout(100); await ph.click('#tutorial-btn'); await ph.waitForTimeout(300);
+    await require('./pinworld.cjs').quitToTitle(ph); await ph.waitForTimeout(100); await ph.click('#tutorial-btn'); await ph.waitForTimeout(300);
     const nexus = await ph.evaluate(() => { const g = window.__lumen.game; g.tutorial.step = 6; return g.inNexus(); });
     await ph.evaluate(() => document.getElementById('matrix-btn').click()); await frames(3);
     const at6 = await read();

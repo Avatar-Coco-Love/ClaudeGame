@@ -17,3 +17,10 @@ S-129 with `07-…-73`'s corrections, all five ranks in one PR. Settled while bu
 - **Why the button is off stands under the ranks,** not on it: it is a sentence, and the button keeps its place.
 - **Ward and Volley in calm Drift** say "Defend the Nexus, or turn on Thieves there"; the Lure keeps its line: raiders don't follow a Decoy.
 - Save format 53: `defend: { held, at }`. A New Cycle starts without ranks, as with everything built.
+
+## D-548 — ≡ opens the pause menu, as built (S-132, Q-088)
+S-132 as specced: ≡ is Esc in play, opening saves, the phone's back is unchanged. Settled while building:
+- **"Your world is saved" shows only when it is.** If the save failed (storage full) the line is hidden, as in the tutorial. Rejected: always showing it, as before.
+- **A second tap where ≡ was does nothing for 0.4 s.** At 568 × 320 it lands on Resume, elsewhere on the backdrop: a double tap closed the menu it had just opened. Rejected: a pause on the whole menu (it swallows a quick, meant Resume).
+- **If another tab has written the slot,** the save leads to the title (B-209) and no menu opens over it.
+- **Tests reach the title by `quitToTitle(page)`** (`pinworld.cjs`), never by a bare `#menu-btn` click.

@@ -54,7 +54,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   pg.on('pageerror', e => errors.push('words: ' + e.message));
   await pg.goto(url); await pg.waitForTimeout(200);
   const small = id => pg.evaluate(id => (document.querySelector(`#${id} small`) || { textContent: '' }).textContent, id), mode = () => pg.evaluate(() => window.__lumen.game.mode);
-  const title = async () => { await pg.evaluate(() => document.getElementById('menu-btn').click()); await pg.waitForTimeout(150); };
+  const title = async () => { await require('./pinworld.cjs').quitToTitle(pg); await pg.waitForTimeout(150); };
   const pick = m => pg.tap(`.mode-card[data-mode="${m}"]`);
   await newWorld(pg, true); await pg.waitForTimeout(200); await title(); // a Drift world waits
   await pick('surge'); const t = { cont: await small('continue'), fresh: await small('new-world'), cycle: await small('new-cycle'), head: await pg.evaluate(() => { const b = document.querySelector('.new-box'); return !!b && b.contains(document.getElementById('new-world')) && b.querySelectorAll('.mode-card').length === 2 && !b.contains(document.getElementById('continue')); }) }; // any-seed: names the button, no click

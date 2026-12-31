@@ -34,7 +34,7 @@
     </div>
     <div class="top-right">
       <canvas id="minimap" width="140" height="140" title="Map (M)" aria-label="Open the map"></canvas>
-      <div class="buttons"><button id="mute-btn" title="Mute (N)" aria-label="Mute">♪</button><button id="menu-btn" title="Menu (saves, then the title screen)" aria-label="Menu">≡</button><button id="log-btn" title="Log (L)" aria-label="Log">▤</button></div>
+      <div class="buttons"><button id="mute-btn" title="Mute (N)" aria-label="Mute">♪</button><button id="menu-btn" title="Menu" aria-label="Menu">≡</button><button id="log-btn" title="Log (L)" aria-label="Log">▤</button></div>
       <div class="pair"><button id="scan-btn" class="hidden" title="Scanner ping (F)" aria-label="Scanner ping">◎ <kbd data-key="scan">F</kbd></button><button id="echo-btn" class="hidden" title="Echo order (R)" aria-label="Switch Echo order">◇ <kbd data-key="echoOrder">R</kbd></button><button id="call-btn" class="hidden" title="Call a rift (C)" aria-label="Call a rift">❖ <kbd data-key="call">C</kbd></button></div> <!-- S-43: ◇ sits left of ◎ (portrait column) -->
       <button id="mode-btn" class="hidden" title="Beam mode (Q)" aria-label="Switch beam mode"><span id="mode-glyph">⟂</span><span class="mode-name" id="mode-name">Focus</span> <kbd data-key="beamMode">Q</kbd></button>
       <button id="beacon-btn" class="hidden" title="Place a Beacon (B)" aria-label="Place a Beacon"><span id="place-glyph">✦</span><span id="beacon-count">0</span><span id="place-more" aria-hidden="true"></span> <kbd data-key="place">B</kbd></button>
@@ -114,7 +114,7 @@
   </div>
 
   <div id="place-menu" class="hidden" role="dialog" aria-label="Choose what to place"><div id="place-ring"><p id="place-mid" role="status"></p></div></div> <!-- S-114b: B / ✦ held (placemenu.js) -->
-  <div id="pause" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-h"> <!-- S-114a: Esc in play (pausemenu.js) -->
+  <div id="pause" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pause-h"> <!-- S-114a: ≡ or Esc in play (pausemenu.js) -->
     <div class="sheet">
       <header><h2 id="pause-h">Paused</h2></header>
       <button id="pause-resume" class="big">Resume</button>

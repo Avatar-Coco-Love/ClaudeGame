@@ -65,7 +65,7 @@ async function browserChecks(browser, url, check, errors, shots) {
   }, [key, code]);
   const up = await hold('z', 'KeyW'), notUp = await hold('w', 'KeyZ');
   check('S-39 keys by position: code KeyW (AZERTY "z") moves up, key "w" on code KeyZ does not', up < -20 && notUp === 0, JSON.stringify({ up, notUp }));
-  await page.evaluate(() => { document.getElementById('menu-btn').click(); });
+  await require('./pinworld.cjs').quitToTitle(page);
   await page.waitForTimeout(200);
 
   // Rebind through the Settings sheet.
