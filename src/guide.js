@@ -3,14 +3,14 @@
 // is dim and says where it comes from ("Unlocks later: Research", D-520). Touch hides keys (D-050). Text lives here, not in index.html. The site kinds and
 // bosses are the Log's (S-115a, log.js): one text, one place; its card heads the Guide.
 import { SPIRE_WORD, SPIRE_D, SPIRE_PRISMS, PRISM_D, REFRACT_RATE, BEAM_MODES, MODES, RESOURCE, RIFT_CALL_COST,
-  BEACON_COST, RELAY_COST, RELAY_MIN_D, SPIRE_WAKE_S } from './config.js';
+  BEACON_COST, RELAY_COST, RELAY_MIN_D, SPIRE_WAKE_S, SCAN_SHOW_S } from './config.js';
 import { ROAD_LINK } from './config-2.js'; import { WORDS } from './words.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
   { id: 'menu', glyph: '≡', name: 'Menu', line: 'Saves, then the title screen: Continue, Settings, Guide. An older world can Grow there.', key: null },
   { id: 'map', glyph: '▣', name: 'Map', line: 'Tap the minimap for the full map; tap again to close.', key: 'map' },
-  { id: 'scan', glyph: '◎', name: 'Scanner', line: 'Ping: nearby ore and caches show for a few seconds.', key: 'scan', unlock: 'scanner' },
+  { id: 'scan', glyph: '◎', name: 'Scanner', line: `Ping: all ore and caches near you show for ${SCAN_SHOW_S} seconds, also deep in the rock, where ore is dim.`, key: 'scan', unlock: 'scanner' },
   { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },
   { id: 'call', glyph: '❖', name: 'Call a rift', line: `Spend ${RIFT_CALL_COST} ▲ to open a rift where you stand.`, key: 'call', unlock: 'lens' },
   { id: 'beamMode', glyph: '⟂', name: 'Beam mode', line: 'Cycle the beam modes you have researched. Pulse: release when the cell is marked. Arc: jumps to more ore of the same kind.', key: 'beamMode', unlock: 'modes' },

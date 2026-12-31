@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.387 — 2026-12-31
+**The Scanner has a job.** You told us it only showed what you could already see.
+- Ore deep in the rock is dim now. Ore at the edge of a tunnel shines as before, one block further in it is fainter, and deeper still it is only a shape in the stone. It lights up as you dig toward it. The map shows deep ore dimly too.
+- The Scanner lights up all of it near you, and its marks stay for 15 seconds instead of 6: time to pick the best spot and dig there.
+- Vaults, Rifts and everything else you go looking for shine as they did.
+
 ## v1.40.386 — 2026-12-31
 **The Arc beam earns its price.** You told us it felt no better than the plain beam.
 - Arc now digs rock as fast as the plain beam. It used to be a fifth slower.

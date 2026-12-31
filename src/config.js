@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.386';
+export const VERSION = '1.40.387';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -254,11 +254,11 @@ export const CHART_RECHECK_S = 0.5; // s of game time between re-checks of unexp
 // SCAN_RADIUS cells for SCAN_SHOW_S as a ring sweeps out at SCAN_SPEED; nothing is marked explored or saved.
 export const SCAN_RADIUS = 12;     // cells
 export const SCAN_COOLDOWN_S = 20;
-export const SCAN_SHOW_S = 6;
+export const SCAN_SHOW_S = 15;
 export const SCAN_SPEED = 600;     // px/s, the ring's growth
 export const SCAN_RING_GLOW = [[12, 0.15], [7, 0.3], [3, 1]]; // [lineWidth px, alpha ×] strokes of the ring, widest first (audit 124, D-160: no shadowBlur)
 export const RESEARCH = [
-  { id: 'scanner', name: 'Scanner', desc: 'Press to see nearby ore and vaults through rock', cost: 10 },
+  { id: 'scanner', name: 'Scanner', desc: 'Press to light up all ore near you, also deep in the rock', cost: 10 },
   { id: 'wide', name: 'Wide Beam', desc: 'Beam mode: cuts 3 cells wide, a little slower', cost: 25 },
   { id: 'pulse', name: 'Pulse Beam', desc: 'Beam mode: hold, then release a long shot through 3 cells', cost: 40 },
   { id: 'arc', name: 'Arc Beam', desc: 'Beam mode: hits jump to 2 more of the same ore or creature', cost: 35 }, // S-55 (D-151)

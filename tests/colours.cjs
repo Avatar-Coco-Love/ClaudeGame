@@ -189,6 +189,12 @@ function run() {
     out.push({ name: `colours (S-40): ${pairs.length} must-tell-apart pairs under ${vision}: ΔE ≥ ${MIN_DE} or a shape difference (colour-only lowest ${low.pair} ${low.de})`,
       ok: !bad.length, detail: bad.map(x => `${x.pair} ${x.de}`).concat(shaped.map(x => `by shape: ${x.pair} ${x.de}`)).join(', ') });
   }
+  // S-127 (D-543): the dimmest gem (ORE_DIM's last × the glyph's own 0.85) keeps 1.3 : 1 on the rock of every ring its ore lies in.
+  const cfg = f => fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8'), src = cfg('config.js'), dim = +(cfg('config-2.js').match(/ORE_DIM = \[1, [\d.]+, ([\d.]+)\]/) || [])[1];
+  const rock = [...src.matchAll(/rockFill: '(#[0-9a-f]{6})'/g)].map(m => m[1]), gems = [...src.matchAll(/(shard|prism|lumen|tide|calx): \{ color: '(#[0-9a-f]{6})'/g)];
+  const lum = c => { const [r, g, b] = c.map(toLin); return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05; }, HOME = { shard: [0, 1, 2, 3, 4], prism: [0, 1, 2, 3, 4], lumen: [2, 3, 4], tide: [3], calx: [4] };
+  const faint = gems.flatMap(([, id, c]) => HOME[id].map(k => { const f = parse(rock[k]), e = parse(c); return { at: `${id} ring ${k}`, v: lum(f.map((v, i) => v + (e[i] - v) * 0.85 * dim)) / lum(f) }; })).sort((a, b) => a.v - b.v);
+  out.push({ name: `colours (S-127): a gem deep in rock keeps ≥ 1.3 : 1 on its ring's rock (lowest ${faint.length && faint[0].at} ${faint.length && faint[0].v.toFixed(2)})`, ok: gems.length === 5 && rock.length === 5 && faint[0].v >= 1.3 });
   // The simulation itself: pure red and green collapse for a deuteranope, stay apart for a tritanope.
   out.push({ name: 'colours: the Machado matrices behave (red/green close under deuteranopia, far under tritanopia)',
     ok: deltaE('#ff0000', '#00ff00', 'deuteranopia') < deltaE('#ff0000', '#00ff00', 'tritanopia') / 2 });

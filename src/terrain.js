@@ -1,7 +1,8 @@
 // Terrain chunk painting (S-26, split out of render.js): one CHUNK×CHUNK-cell canvas of fills, ore glyphs and neon edges.
 // The Renderer's chunk cache (render.js `getChunk`) calls this when a chunk is first seen or was mined (dirty).
 import { CELL, CHUNK, T, MATERIAL, ORE_KIND, GEL_RGB, GEL_ALPHA } from './config.js';
-import { DENSE_MARK } from './config-2.js';
+import { DENSE_MARK, ORE_DIM } from './config-2.js';
+import { oreDepth, skin } from './oredim.js';
 import { lattice } from './weave.js';
 import { paintFacets } from './facets.js';
 
@@ -101,7 +102,7 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
     if (t === T.EMPTY || t === T.WOVEN || t === T.SET) continue; // S-79a: a woven cell is drawn per frame (weave.js drawWoven)
-    const m = w.look(x0 + x, y0 + y, t);
+    const m = w.look(x0 + x, y0 + y, skin(w, x0 + x, y0 + y, t)); // S-127: ore deep in rock wears the rock's look
     g.fillStyle = m.fill;
     g.fillRect(x * CELL, y * CELL, CELL, CELL);
     if (t !== T.BEDROCK) {
@@ -118,12 +119,12 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
   }
   paintSet(g, w, x0, y0);
   paintSpires(g, w, x0, y0);
-  // Pass 2: ore gems (glowing).
-  g.shadowBlur = 10 * blur;
+  // Pass 2: ore gems (glowing; S-127: dimmer and without the glow where rock covers them).
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {
     const t = w.get(x0 + x, y0 + y);
     if (!(t in ORE_KIND) && t !== T.CACHE && t !== T.CHORD && t !== T.TEMPER) continue;
-    const m = MATERIAL[t], px = x * CELL + CELL / 2, py = y * CELL + CELL / 2;
+    const m = MATERIAL[t], px = x * CELL + CELL / 2, py = y * CELL + CELL / 2, deep = t in ORE_KIND ? oreDepth(w, x0 + x, y0 + y) : 0, dim = ORE_DIM[deep];
+    g.shadowBlur = deep ? 0 : 10 * blur; g.globalAlpha = 1;
     if (t === T.CACHE) { // S-9: a square-in-square glyph, upright, so it never reads as ore
       g.shadowColor = m.edge; g.strokeStyle = m.edge; g.lineWidth = 2;
       g.strokeRect(px - 9, py - 9, 18, 18); g.fillStyle = m.edge; g.fillRect(px - 4, py - 4, 8, 8);
@@ -137,18 +138,18 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
     if (t === T.TEMPER) { // S-94b1 (D-316): a diagonal cross-hatch, so the ember never rests on colour against the Kiln edges
       g.shadowBlur = 0; g.strokeStyle = m.edge; g.lineWidth = 1.5; g.lineCap = 'round'; g.globalAlpha = 0.7; g.beginPath();
       for (const o of [-4, 4]) { g.moveTo(px - 6 + o, py + 6 + o); g.lineTo(px + 6 + o, py - 6 + o); g.moveTo(px - 6 + o, py - 6 - o); g.lineTo(px + 6 + o, py + 6 - o); }
-      g.stroke(); g.globalAlpha = 1; g.shadowBlur = 10 * blur; continue;
+      g.stroke(); continue;
     }
     if (t === T.LUMEN) { // S-10: a round gold bead with a halo ring; the only round ore, so it never reads as ◆ or ▲
       g.shadowColor = m.edge; g.fillStyle = m.edge; g.strokeStyle = m.edge; g.lineWidth = 1.5;
-      g.globalAlpha = 0.9; g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2); g.fill();
-      g.globalAlpha = 0.6; g.beginPath(); g.arc(px, py, 9, 0, Math.PI * 2); g.stroke(); g.globalAlpha = 1;
+      g.globalAlpha = 0.9 * dim; g.beginPath(); g.arc(px, py, 5, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = 0.6 * dim; g.beginPath(); g.arc(px, py, 9, 0, Math.PI * 2); g.stroke();
       continue;
     }
     if (t === T.TIDE || t === T.CALX) { // S-49: upright, so the shape alone tells them from ◆ / ▲ (tests/colours.cjs)
       g.shadowColor = m.edge; g.fillStyle = m.edge; g.strokeStyle = m.edge;
-      if (t === T.TIDE) { g.lineWidth = 2; g.lineCap = 'round'; waves(g, px, py, 7, 3, 2.5); g.stroke(); }
-      else { g.globalAlpha = 0.85; pentagon(g, px, py, 7); g.fill(); g.globalAlpha = 1; }
+      if (t === T.TIDE) { g.globalAlpha = dim; g.lineWidth = 2; g.lineCap = 'round'; waves(g, px, py, 7, 3, 2.5); g.stroke(); }
+      else { g.globalAlpha = 0.85 * dim; pentagon(g, px, py, 7); g.fill(); }
       continue;
     }
     const h = (((x0 + x) * 73856093) ^ ((y0 + y) * 19349663)) >>> 0;
@@ -159,9 +160,10 @@ export function paintChunk(w, c, cx, cy, k = 1, facets = true) {
     if (t === T.CRYSTAL) { g.moveTo(0, -sz); g.lineTo(sz * 0.6, 0); g.lineTo(0, sz); g.lineTo(-sz * 0.6, 0); }
     else { g.moveTo(0, -sz); g.lineTo(sz * 0.87, sz * 0.5); g.lineTo(-sz * 0.87, sz * 0.5); }
     g.closePath();
-    g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
+    g.globalAlpha = 0.85 * dim; g.fill();
     g.restore();
   }
+  g.globalAlpha = 1;
   // Pass 3: neon edges wherever solid meets open space.
   g.lineWidth = 2; g.lineCap = 'round'; g.shadowBlur = 8 * blur;
   for (let y = 0; y < CHUNK; y++) for (let x = 0; x < CHUNK; x++) {

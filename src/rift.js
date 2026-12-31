@@ -69,8 +69,9 @@ export function openRift(game, called = false) {
   order.forEach((n, rank) => {
     const x = s.x + (n % 3) - 1, y = s.y + Math.floor(n / 3) - 1, type = rank < RIFT_MAJOR[s.ring] ? major : minor;
     cells.push({ x, y, prev: game.world.get(x, y), type });
-    game.world.retype(x, y, type);
   });
+  game.world.bright = new Set(cells.map(c => game.world.idx(c.x, c.y))); // S-127: drawn full bright in whole rock (oredim.js), so set before the retype
+  for (const c of cells) game.world.retype(c.x, c.y, c.type);
   r.open = { k: r.k, x: s.x, y: s.y, ring: s.ring, cells, t0: game.stats.time, called };
   r.opened++;
   game.audio.riftOpen(); // S-57b
@@ -82,6 +83,7 @@ export function openRift(game, called = false) {
 export function closeRift(game) {
   const r = game.rift;
   if (!r.open) return;
+  game.world.bright = null;
   let taken = 0; // S-66a: this close's cells mined (r.mined is the tools' running total)
   for (const c of r.open.cells) if (game.world.get(c.x, c.y) !== T.EMPTY) game.world.retype(c.x, c.y, c.prev); else { r.mined++; taken++; } // tools: cells taken
   if (taken === r.open.cells.length) game.stats.rifts = (game.stats.rifts | 0) + 1; // the Rift runner feat: the whole pocket

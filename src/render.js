@@ -14,6 +14,7 @@ import { drawWoven } from './weave.js';
 import { drawSpireBreath, drawSpireFeed } from './spire.js';
 import { drawLight, drawLightGlow } from './light.js';
 import { endingView, drawOverview } from './ending.js';
+import { ORE_DEEP } from './config-2.js';
 import { paintChunk, waves, pentagon, hatchPart } from './terrain.js';
 import { spitterSprite, drawSpitterTells } from './spitter.js';
 import { drawAurora } from './weather.js';
@@ -111,7 +112,10 @@ export class Renderer {
     this.miniCtx.putImageData(this.miniData, 0, 0);
     // B-095: add to the world's listeners, never replace them (the Crucible's break listener lives there too, boss.js)
     if (this.onBreak) w.listeners = w.listeners.filter(f => f !== this.onBreak);
-    this.onBreak = (x, y) => { const i = w.idx(x, y); if (w.explored[i]) this.setMini(i); this.miniDirty = true; };
+    this.onBreak = (x, y) => { // S-127: the ore round a break brightens with it, so its neighbours are coloured again too
+      for (let v = y - ORE_DEEP; v <= y + ORE_DEEP; v++) for (let u = x - ORE_DEEP; u <= x + ORE_DEEP; u++) if (w.inBounds(u, v) && w.explored[w.idx(u, v)]) this.setMini(w.idx(u, v));
+      this.miniDirty = true;
+    };
     w.listeners.push(this.onBreak);
     const p = game.player;
     this.cam.x = p.x; this.cam.y = p.y;

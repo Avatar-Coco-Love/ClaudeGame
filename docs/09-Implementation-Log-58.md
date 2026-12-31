@@ -40,3 +40,11 @@ Continues `09-Implementation-Log-57.md` (part 57 at 7 KB after session 441). New
 - One row alone gives 1.12–1.14 × at mid, the two together 1.27: more jumps are worth more when each hits harder.
 - **`arc.cjs` moved with the design:** the ray × 0.8 → × 1; clusters 1.3–1.5 × → 1.6–1.9 × (now 1.69–1.79); rock 0.8 × → 1 ×. New: a jumped cell's crack (the old code kept none), levels, save, line width, rows in the browser. `arcrun` runs in the smoke.
 - Viewed: a vein with two jumped cells cracked (1280 × 800), the two rows at 390 × 844 (there ⅝ was unreadable, so percent).
+
+## Session 446 — Build: S-127, dim ore and the Scanner (v1.40.387, D-543)
+- `oredim.js` (the rule), `ORE_DIM` and `ORE_DEEP` in `config-2.js`; `terrain.js`, `facets.js`, `hud.js`, `weather.js` read it. `SCAN_SHOW_S` 6 → 15, the Scanner's row and Guide line reworded. No save change.
+- **Found while building:** the tutorial's vein was 221 dim, 85 fainter and 6 bright cells over 39 seeds; it is bright now.
+- **Measured:** `perf.cjs` phone, ×4, the mining scene, 3 runs each, old and new in turn: mean 86.9 → 89.1 ms (1.03 ×), inside the runs' own spread. The dimmest gem on its rock: 1.48 : 1 (Prism in the Veil).
+- **Proof** (`oredim.cjs`): with the old `markDirty` the neighbour chunk stays stale, with the old map listener the map's ore stays dim. Both fail.
+- Viewed at 390 × 844: a planted field in the Deep, a tunnel through it. The first row reads as ore, the rest as shapes in the stone.
+- `icons/finds.webp` and the store pictures taken again (deep ore shows in them). `storeshots.cjs` picks the site shots' size by weight, so `manifest.webmanifest` needs the new one (`shot-1` 432 × 768; the smoke caught it).

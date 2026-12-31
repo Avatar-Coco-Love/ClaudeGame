@@ -1,5 +1,6 @@
 // Terrain grid: generation, damage, and destruction. Pure data — rendering lives in render.js.
-import { CELL, worldProfile, CHUNK, T, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, WORLD_PROFILES, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES, PRISM_D } from './config.js';
+import { CELL, worldProfile, CHUNK, T, ORE_KIND, MATERIAL, RINGS, LUMEN_D, LUMEN_CUT, LUMEN_SALT, TIDE_RING, TIDE_CUT, TIDE_SALT, CALX_RING, CALX_CUT, CALX_SALT, VAULT_HALF, BORDER, WORLD_PROFILES, VAULT_D, VAULT_D_OUTER, VAULT_GAP, VAULT_TRIES, PRISM_D } from './config.js';
+import { ORE_DEEP } from './config-2.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -222,6 +223,9 @@ export class World {
     if (x % CHUNK === CHUNK - 1 && cx < this.chunksW - 1) this.dirtyChunks.add(cy * this.chunksW + cx + 1);
     if (y % CHUNK === 0 && cy > 0) this.dirtyChunks.add((cy - 1) * this.chunksW + cx);
     if (y % CHUNK === CHUNK - 1 && cy < this.chunksH - 1) this.dirtyChunks.add((cy + 1) * this.chunksW + cx);
+    // S-127: ore up to ORE_DEEP cells away may brighten or dim (oredim.js), so its chunk is painted again too; without ore there, none is.
+    for (let v = y - ORE_DEEP; v <= y + ORE_DEEP; v++) for (let u = x - ORE_DEEP; u <= x + ORE_DEEP; u++)
+      if (this.get(u, v) in ORE_KIND) this.dirtyChunks.add(Math.floor(v / CHUNK) * this.chunksW + Math.floor(u / CHUNK));
   }
 
   /** Apply beam damage. Returns {broken:true, type} when the cell is destroyed. */

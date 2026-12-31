@@ -17,7 +17,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "icons/shot-1.png", "sizes": "468x832", "type": "image/png", "form_factor": "narrow", "label": "Title screen: Drift or Surge" },
+    { "src": "icons/shot-1.png", "sizes": "432x768", "type": "image/png", "form_factor": "narrow", "label": "Title screen: Drift or Surge" },
     { "src": "icons/shot-2.png", "sizes": "468x832", "type": "image/png", "form_factor": "narrow", "label": "Mining a crystal vein beside the Nexus" }
   ]
 }
