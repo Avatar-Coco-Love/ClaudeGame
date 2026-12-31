@@ -15,8 +15,8 @@ export function thievesRow(g, changed) {
   return row;
 }
 
-/** `row` (Ward, Lure, the Echo's Volley) as it is; in calm Drift it says that nothing comes. */
-export function calmNote(g, row) {
-  if (!thievesOn(g) && !g.tutorial) row.querySelector('.u-desc').after(el('div', 'u-desc calm-note', WORDS.calm));
+/** `row` (Ward, Lure, the Echo's Volley) as it is; in calm Drift it says that nothing comes (`text`: and what brings something for it to do). */
+export function calmNote(g, row, text = WORDS.calm) {
+  if (!thievesOn(g) && !g.tutorial) row.querySelector('.u-desc').after(el('div', 'u-desc calm-note', text));
   return row;
 }

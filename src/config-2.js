@@ -247,3 +247,17 @@ export const BURROW_KEEP = 1 / 3;
 // Its gate (tools/thiefrun.mjs), a mid build kept in one ring: Thieves ÷ calm in THIEF_BAND, Surge ÷ calm past the Deep ≥ THIEF_SURGE_MIN,
 // standing still and shooting ≤ THIEF_STILL_MAX of mining.
 export const THIEF_BAND = [0.95, 1.15], THIEF_SURGE_MIN = 0.92, THIEF_STILL_MAX = 0.5;
+
+// Defend the Nexus (S-129, D-538, defend.js). Rank r (1 … DEFEND_RANKS): DEFEND_RAIDERS + r raiders in the first wave, one more in each later one,
+// DEFEND_EVERY_S apart; hp and speed (× DEFEND_SPEED) of Glitch tier r − 1. DEFEND_TELL_S before a wave its ways in are marked.
+export const DEFEND_RANKS = 5, DEFEND_WAVES = 3, DEFEND_RAIDERS = 3, DEFEND_EVERY_S = 1.5, DEFEND_TELL_S = 3, DEFEND_SPEED = 0.9;
+// The pot by rank, worth 60, 75, 90, 105, 120 ◆, in DEFEND_PIECES pieces: a raider carries one off. Held with k pieces left it pays k / DEFEND_PIECES of each.
+export const DEFEND_POT = [{ prism: 13, shard: 21 }, { prism: 17, shard: 24 }, { prism: 20, shard: 30 }, { prism: 23, shard: 36 }, { prism: 27, shard: 39 }], DEFEND_PIECES = 12;
+// They start on open floor DEFEND_START steps from the Nexus ring, ≥ DEFEND_CLEAR cells from the core; one is in when its centre is DEFEND_GRAB px from the
+// Nexus's. A cell in their way takes DEFEND_CUT_S to cut; one that gets nowhere for DEFEND_STALL_S (or lives DEFEND_LIFE_S) gives up, and its piece goes back.
+export const DEFEND_START = [14, 22], DEFEND_CLEAR = 5, DEFEND_GRAB = 75, DEFEND_CUT_S = 3, DEFEND_STALL_S = 5, DEFEND_LIFE_S = 90;
+// DEFEND_WAIT_S of play between two; out of the Nexus's light for DEFEND_AWAY_S and it is over.
+export const DEFEND_WAIT_S = 240, DEFEND_AWAY_S = 10;
+// Its gate (tools/defendrun.mjs): the share of raiders that did not get away with a piece. Rank 1 with a new build and bare hands ≥ DEFEND_FIRST; rank 2 the
+// same way ≤ DEFEND_BARE, but with two Wards ≥ DEFEND_WARDED; rank 5 on a top build with four Wards ≥ DEFEND_TOP.
+export const DEFEND_FIRST = 0.75, DEFEND_BARE = 0.5, DEFEND_WARDED = 0.9, DEFEND_TOP = 0.9;

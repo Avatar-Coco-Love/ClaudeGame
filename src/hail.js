@@ -11,6 +11,7 @@ import { beamFoes } from './spitter.js';
 import { bossRead } from './bossbar.js';
 import { siteCharged } from './anomaly.js';
 import { weatherLeft } from './weather.js';
+import { held as upheld } from './mods.js';
 
 const ROW = new Map(LOG.map(r => [r.id, r]));
 const LAIRS = new Set(['gyre', 'crucible', 'triad', 'anti']); // met inside their own boss's reach: that boss never holds them back
@@ -21,7 +22,7 @@ const PASSING = ['rift', 'weather', 'wander'], ORDER = [...PASSING, ...LOG.map(r
 /** Not the moment for a card: a foe near, a Wake, a boss engaged, or the opening. */
 export function held(g, id) {
   const p = g.player, lair = LAIRS.has(id);
-  return g.stats.upgrades === 0 || !!g.wake || (!lair && !!bossRead(g))
+  return g.stats.upgrades === 0 || upheld(g) || (!lair && !!bossRead(g))
     || beamFoes(g).some(f => f.fade === undefined && !(lair && (f.ember || f.triad || f.anti)) && Math.hypot(f.x - p.x, f.y - p.y) <= HAIL_FOE_R * CELL);
 }
 

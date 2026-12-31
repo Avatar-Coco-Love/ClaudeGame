@@ -65,11 +65,13 @@ function boltPop(game, b, n) { game.burst(b.x, b.y, n, SPITTER_COLORS[1], 120); 
 export function beamFoes(game) {
   const b = game.burrow && game.burrow.b, up = b && b.state === 'up' ? b : null, motes = game.swarm ? game.swarm.motes : [];
   const hunters = game.hunters || []; // S-72: Tracers (both modes)
+  const raid = game.defend && game.defend.run ? game.defend.run.raiders : null; // S-129
   const rip = rippleFoes(game), tri = triadFoes(game), ant = antiFoes(game); // S-87c: surfaced Ripples, Surge only; S-103a: the Triad's pieces (both modes)
-  if (!game.bolts.length && !up && !motes.length && !hunters.length && !rip && !tri && !ant) return game.enemies;
+  if (!game.bolts.length && !up && !motes.length && !hunters.length && !rip && !tri && !ant && !(raid && raid.length)) return game.enemies;
   const out = game.enemies.concat(game.bolts);
   if (up) out.push(up);
   if (hunters.length) out.push(...hunters);
+  if (raid) out.push(...raid);
   if (rip) out.push(...rip);
   if (tri) out.push(...tri);
   if (ant) out.push(...ant); // S-107a: the Antipode's body (both modes)

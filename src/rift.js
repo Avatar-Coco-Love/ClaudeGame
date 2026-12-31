@@ -6,6 +6,7 @@
 // A Wake or the ending closes the open one and skips any due inside them. `force` 'off' / 'calls' (no natural rifts, Lens calls still open) is for tools and tests only.
 import { RIFT_CALL_COST, RIFT_CALL_CD, RIFT_EVERY_S, RIFT_S, RIFT_R, RIFT_TRIES, RIFT_ORE, RIFT_MAJOR, RIFT_BONUS, RIFT_RGB, WEATHER_S, NEXUS_RADIUS, CELL, T } from './config.js';
 import { seededStream, insideBorder } from './world.js';
+import { held } from './mods.js';
 import { weatherGap } from './weather.js';
 
 const gap = rng => RIFT_EVERY_S[0] + rng() * RIFT_EVERY_S[1];
@@ -98,7 +99,7 @@ export function updateRift(game) {
   if (r.force === 'off') { closeRift(game); return; }
   while (t >= r.start + RIFT_S) { r.start = r.next(); r.k++; }
   if (r.fresh) { r.fresh = false; if (t >= r.start) r.skip = r.k; } // a reload mid-rift skips it (nothing saved)
-  const busy = game.wake || game.endSeq;
+  const busy = held(game) || game.endSeq;
   if (busy && t >= r.start) r.skip = r.k; // cancelled, as weather is; one due inside them never opens
   if (r.open && r.open.called) { // S-63: a called rift keeps its own clock; a natural one due meanwhile is skipped
     if (t >= r.open.t0 + RIFT_S || busy) closeRift(game); else if (t >= r.start) r.skip = r.k;
@@ -115,7 +116,7 @@ export function callBlock(game) {
   if (!game.nexusLevels.lens) return 'lens';
   if (game.inNexus()) return 'nexus';
   if (r.open) return 'open';
-  if (game.weather.kind || game.wake || game.endSeq || game.bossAwake) return 'busy';
+  if (game.weather.kind || held(game) || game.endSeq || game.bossAwake) return 'busy';
   if (t - r.lastCall < RIFT_CALL_CD) return 'cooldown';
   if (game.bank.prism < RIFT_CALL_COST) return 'prisms';
   return '';

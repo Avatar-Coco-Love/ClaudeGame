@@ -4,14 +4,17 @@
 // (by hp), the Triad's standing Nodes + Heart (by hp; a re-knit Node fills it back). The banner (#boss-bar) sits at the
 // top centre where it is clear of every HUD box (`place`: the first band from the top with room), so the phone layouts
 // (portrait: under the bank card, left of the action column) need no CSS of their own; tests/hudzone.cjs checks it.
-import { CELL, T, BOSS_WAKE_R, GYRE_RING, BOSS_RGB, BOSS_CORE_HP, BOSS_PLATE_HP } from './config.js';
+import { CELL, T, BOSS_WAKE_R, GYRE_RING, BOSS_RGB, BOSS_CORE_HP, BOSS_PLATE_HP, RIFT_RGB } from './config.js';
 import { TRIAD_ENGAGE_R, TRIAD_NODE_HP, TRIAD_HEART_HP, TRIAD_RGB, ANTI_HP, ANTI_RGB } from './config-2.js';
+import { DEFEND_WAVES, DEFEND_PIECES } from './config-2.js';
 import { PLATES } from './boss.js';
 
 /** The engaged boss: { name, frac (0…1 health left), rgb, ring } or null. `game.bossPin` (tests: hudzone) stands in for one. */
 export function bossRead(game) {
   if (game.bossPin) return game.bossPin;
   if (game.endSeq) return null;
+  const D = game.defend && game.defend.run; // S-129: a defence reads there too, its bar the pot; `ring` null: no boss music
+  if (D) return { name: `Wave ${D.wave} of ${DEFEND_WAVES}`, frac: D.pot / DEFEND_PIECES, rgb: RIFT_RGB, ring: null };
   const p = game.player, t = game.triad, d = (x, y) => Math.hypot(p.x - x, p.y - y);
   if (t && !t.down && (t.state === 'rise' || t.state === 'live') && d(t.heart.x, t.heart.y) <= TRIAD_ENGAGE_R * CELL) {
     const hp = t.nodes.reduce((s, n) => s + (n.alive ? n.held : 0), 0) + t.heart.held;

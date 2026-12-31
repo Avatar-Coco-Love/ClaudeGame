@@ -19,7 +19,7 @@ import { makeRift, updateRift, riftBonus, callRift } from './rift.js'; import { 
 import { makeUndertow, updateUndertow, pickupDrift } from './undertow.js';
 import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
-import { loadMods } from './mods.js';
+import { loadMods } from './mods.js'; import { loadDefend, saveDefend, updateDefend, endDefend } from './defend.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
 import { shatter } from './shatter.js'; import { yieldOne, bankLoose } from './home.js'; import { updateAsk, loadAsk, saveAsk } from './ask.js';
@@ -110,6 +110,7 @@ export class Game {
     this.floaters = [];
     this.ask = null;         // S-116b (ask.js)
     this.mods = loadMods();  // S-128: the Nexus's switches (mods.js; saved)
+    this.defend = loadDefend(); // S-129 (defend.js): the rank held and the wait are saved
     this.events = [];        // UI-facing notifications
     this.shake = 0;
     this.settings = settings; // live Settings object (S-3); null = all effects on (tools, demo)
@@ -122,7 +123,7 @@ export class Game {
     this.lastHitstop = -Infinity;
     this.coreRing = 0;   // 1 -> 0 after a Core Matrix purchase (ring on the core, render.js)
     // S-5 / D-025: gameplay randomness is seeded per draw; visual-only effects (particles, shake) stay on Math.random.
-    this.rng = Object.fromEntries(['yield', 'pickup', 'glitch-spawn', 'glitch-wander', 'glitch-loot', 'burrower', 'burrower-loot', 'swarm', 'swarm-loot', 'crucible', 'gyre', 'gyre-swarm', 'tracer', 'pincer', 'feint', 'ripple'].map(k => [k, seededStream(seed, k)]));
+    this.rng = Object.fromEntries(['yield', 'pickup', 'glitch-spawn', 'glitch-wander', 'glitch-loot', 'burrower', 'burrower-loot', 'swarm', 'swarm-loot', 'crucible', 'gyre', 'gyre-swarm', 'tracer', 'pincer', 'feint', 'ripple', 'defend'].map(k => [k, seededStream(seed, k)]));
     this.undertow = makeUndertow(this.world); // S-47: Shoal currents from the seed (never saved)
     this.burrow = makeBurrow(); // S-53: the Kiln Burrower (never saved)
     this.swarm = makeSwarm(); // S-54: the Shoal mote swarm (never saved)
@@ -217,7 +218,7 @@ export class Game {
   coreLight() { return LIGHT_RADIUS * this.gelMul(GEL_LIGHT); }
 
   setMode(mode) {
-    this.mode = mode;
+    endDefend(this, 'mode'); this.mode = mode;
     if (mode === 'drift') { this.enemies = []; this.bolts = []; }
     clearBurrower(this); // S-53: it hunts by mode, so a switch sends it away
     clearSwarm(this); // S-54: likewise
@@ -294,6 +295,7 @@ export class Game {
     updateWeave(this, dt); // S-79a: woven cells age and open
     updateDecoys(this, dt); // S-77a: a held Decoy's clock, before the hunters steer
     updateHunters(this, dt); // S-72: both modes, after the beam (a kill this frame pays first)
+    updateDefend(this, dt); // S-129: raiders, after the beam and the Wards
     updateEcho(this, dt); // S-42: after the beam, so it knows whether the core is mining
     updateChords(this, dt); // S-89a: windows and heal, after every beam
     updateSeeps(this, dt); // S-91a: wake and flood
@@ -496,6 +498,7 @@ export class Game {
     healBosses(this); // S-60b: a live boss's core heals; broken plates stay broken
     this.notify('destabilized');
     if (this.wake) failWake(this); // S-23: a core death fails the Wake
+    endDefend(this, 'death'); // S-129
   }
 
   // ---------- particles ----------
@@ -542,7 +545,7 @@ export class Game {
       cycle: this.cycle, records: this.records, // S-29
       anomalies: { ...this.anomaly.taken }, buffs: [...this.buffs], // S-35
       bosses: this.bosses.list.map(b => ({ ring: b.ring, down: b.down })), // S-60a: only the down flags (fight state is never saved)
-      echoOrder: this.echoOrder, echoLevels: { ...this.echoLevels }, arcLevels: { ...this.arcLevels }, mods: loadMods(this.mods), // S-43, S-70, S-126, S-128
+      echoOrder: this.echoOrder, echoLevels: { ...this.echoLevels }, arcLevels: { ...this.arcLevels }, mods: loadMods(this.mods), defend: saveDefend(this), // S-43, S-70, S-126, S-128, S-129
       weatherCancel: this.weather.cancel, // B-081: the event a Wake / the ending cancelled stays cancelled after a reload
       pickups: this.pickups.map(q => [KINDS.indexOf(q.kind), Math.round(q.x), Math.round(q.y), q.kept ? 1 : 0]), // B-011, B-022
     };
@@ -582,7 +585,7 @@ export class Game {
     this.echoOrder = validOrder(s.echoOrder); // S-43: anything else loads as Gather (B-037)
     this.echoLevels = validEchoLevels(s.echoLevels); // S-70: clamped 0…2, malformed -> 0 (B-037)
     this.arcLevels = validArcLevels(s.arcLevels); // S-126, the same
-    this.mods = loadMods(s.mods); // S-128
+    this.mods = loadMods(s.mods); this.defend = loadDefend(s.defend, this.stats.time); // S-128, S-129
     this.weather.cancel = Number.isInteger(s.weatherCancel) && s.weatherCancel >= 0 ? s.weatherCancel : -1; // B-081
     this.beamMode = validMode(this, s.beamMode); // S-13: a mode that isn't unlocked loads as Focus
     if (s.player && !collides(w, s.player.x, s.player.y, PLAYER_R)) { this.player.x = s.player.x; this.player.y = s.player.y; }

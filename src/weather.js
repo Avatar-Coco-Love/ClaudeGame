@@ -7,6 +7,7 @@ import { WEATHER_EVERY_S, WEATHER_S, WEATHER_EASE_S, WEATHER_TINT, AURORA_BONUS,
 import { ORE_DIM } from './config-2.js';
 import { oreDepth } from './oredim.js';
 import { seededStream } from './world.js';
+import { held } from './mods.js';
 
 export const weatherGap = rng => WEATHER_EVERY_S[0] + rng() * WEATHER_EVERY_S[1];
 const gap = weatherGap;
@@ -28,11 +29,11 @@ export function updateWeather(game, dt) {
   if (!Number.isFinite(t) || game.tutorial) return; // S-104a: never in the tutorial arena
   while (t >= w.start + WEATHER_S) { w.start += gap(w.rng); w.k++; }
   let on = w.force === 'on' || (w.force !== 'off' && t >= w.start && w.cancel !== w.k);
-  if (on && (game.wake || game.endSeq)) { on = false; if (w.force !== 'on') w.cancel = w.k; }
+  if (on && (held(game) || game.endSeq)) { on = false; if (w.force !== 'on') w.cancel = w.k; }
   if (on && !w.kind && game.bossAwake && w.force !== 'on') { on = false; w.cancel = w.k; } // S-60b: never starts while a boss is awake
   const kind = on ? (game.mode === 'surge' ? 'storm' : 'aurora') : null;
   if (kind !== w.kind) {
-    if (kind) game.notify('weather-start'); else { w.was = w.kind; if (!game.wake && !game.endSeq) game.notify('weather-end'); } // a Wake's own toast says enough
+    if (kind) game.notify('weather-start'); else { w.was = w.kind; if (!held(game) && !game.endSeq) game.notify('weather-end'); } // a Wake's (or a defence's) own toast says enough
     w.kind = kind;
   }
   if (kind) w.face = kind;

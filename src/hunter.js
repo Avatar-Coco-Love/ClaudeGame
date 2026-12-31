@@ -14,7 +14,7 @@ import {
   TRACER_TAKE, TRACER_RETURN, TRACER_FLEE_MUL, HUNTER_TIER_MAX, HUNTER_DEEP_RING, HUNTER_FAR_TAKE, HUNTER_FAR_DMG, HUNTER_LOOT_SHARDS, HUNTER_PRISM_CHANCE, ORE_WORTH, TRACER_FLEE_S, TRACER_FLEE_NODES, TRACER_TRAIL, TRACER_RGB, PINCER_S, PINCER_AVOID_R, PINCER_AVOID_COST, PINCER_SPLIT, PINCER_DMG, PINCER_PART_S, PINCER_RGB, FEINT_DASH, FEINT_RGB,
 } from './config.js';
 import { TRACER_TAKE_HOLD } from './config-2.js';
-import { thievesOn, bounty } from './mods.js';
+import { thievesOn, bounty, held } from './mods.js';
 import { flankStep, drawPincers } from './pincer.js';
 import { lureGoal } from './decoy.js';
 import { feintStep, feintCalm, feintSight, drawFeints } from './feint.js';
@@ -124,8 +124,8 @@ export function updateHunters(game, dt) {
   if (game.endSeq) { clearHunters(game); return; }
   const ring = game.ringNow, cap = ring >= 2 ? TRACER_CAP_DEEP : TRACER_CAP;
   const live = game.hunters.filter(isSlot).length, come = thievesOn(game); // S-128: none come in calm Drift
-  if (come && ring >= 1 && !game.wake && live < cap && (h.timer -= dt) <= 0) h.timer = spawnTracer(game, slotKind(game, ring)) ? gap(game) : TRACER_RETRY_S;
-  if (come && ring >= 2 && !game.wake && !game.hunters.some(isPincer) && (h.pincer -= dt) <= 0) h.pincer = spawnPincer(game) ? pgap(game) : TRACER_RETRY_S;
+  if (come && ring >= 1 && !held(game) && live < cap && (h.timer -= dt) <= 0) h.timer = spawnTracer(game, slotKind(game, ring)) ? gap(game) : TRACER_RETRY_S;
+  if (come && ring >= 2 && !held(game) && !game.hunters.some(isPincer) && (h.pincer -= dt) <= 0) h.pincer = spawnPincer(game) ? pgap(game) : TRACER_RETRY_S;
   h.frame++;
   if (!game.hunters.length) return;
   feintSight(game); // S-78c: the first Feint seen toasts once (saved flag)

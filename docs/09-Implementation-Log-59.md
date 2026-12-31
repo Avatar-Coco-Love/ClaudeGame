@@ -32,3 +32,19 @@ Continues `09-Implementation-Log-58.md` (part 58 at 7 KB after session 446). New
 - D-540 … D-545 against the code: all match. No file over 600 lines.
 - Viewed: the title picture taken anew, the Research tab at 390 × 844.
 - **Workflow review** (D-138). Too little: a public sentence was changed where the game shows it, and its copies outside `src/` were not looked for; a check holds that pair together now. Too much: `docs/02` told every session since 430 again, in the one file each session reads; it keeps the last five now.
+
+## Build 450 — S-129, Defend the Nexus; Arc Beam's row (v1.40.391, D-547)
+- **New:** `defend.js` (state, waves, raiders, the wait), `defendui.js` (row, hint, toast), `defendview.js` (pips, raiders, ways in, the ranks' segments), `tests/defend.cjs`, gate `tools/defendrun.mjs`. `flow.js` `ringField` (steps from a disc, woven and set rock open). `mods.js` `held(game)` = a Wake or a defence, asked by `glitch`, `hunter`, `mote`, `burrower`, `weather`, `rift`, `wander`, `hail`, the music. `bossRead` gives the wave as a banner with `ring: null`.
+- **Measured,** 24 worlds dug 5 min, raiders that did not get away with 0 / 2 / 4 Wards, a defender 0.25 s late with an unsteady aim:
+
+| Rank | start build | mid | max |
+|---|---|---|---|
+| 1 | 96 / 100 % | | |
+| 2 | 28 / 97 / 100 | | |
+| 3 | 0 / 91 / 98 | 98 / 100 | |
+| 4 | | 70 / 97 | |
+| 5 | | 26 / 86 / 94 | 99 / – / 100 |
+
+- Surge at rank 1: nine touches a defence, no death. All 24 worlds had a tunnel long enough.
+- Seen at 390 × 844 and 320 × 568 Large: row, ways in, a raider with its piece, the pot at 8 of 12, the segment. The row's ranks and button went under its text: beside it the rank buttons were 29 px wide at 320.
+- Not checked by a person: whether 4 min is the right wait, and whether the raiders read well against a bright Nexus.

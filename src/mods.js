@@ -14,6 +14,9 @@ export function loadMods(m) {
 /** Do creatures that take or hunt come on their own here? */
 export const thievesOn = game => game.mode === 'surge' || game.mods.thieves;
 
+/** A Wake or a defence (S-129) runs: every other spawn and event waits, as each says where it asks. */
+export const held = game => !!(game.wake || (game.defend && game.defend.run));
+
 /** What beating one pays on top of what it drops today, by the ring the core was in as it spawned. Surge: past the Deep only. */
 export function bounty(game, ring, x, y) {
   if (game.mods.pay === false || (game.mode === 'surge' && ring < THIEF_PAY_SURGE_RING)) return;

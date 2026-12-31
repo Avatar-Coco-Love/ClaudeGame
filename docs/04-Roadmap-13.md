@@ -30,11 +30,11 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 - ✅ (438) **F-20 Green fog, "Aurora".** Read: a Drift event, 40 s, ore in your light can yield more. Nothing on screen says so as it starts. *Words done (434): the toast, 5.2 s.*
 
 ## C. Making it worth it
-- **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). **Specced: S-129** (442; D-538).
+- **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). ✅ (450) **Built: S-129** (D-547).
 - ✅ (445) **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Built: S-126** (D-542).
 - ✅ (446) **F-22 The Scanner shows what you already see.** Read: it reaches 12 cells, the core's light about 8. → Ore deeper in rock is dim; the Scanner shows it all. **Built: S-127** (D-543).
 - ✅ (443) **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
-- **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event). ✅ S-128 says so in its row (448); **S-129** (442).
+- **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event). ✅ S-128 says so in its row (448); S-129 gives it work (450).
 - **F-25 Can Relays be lost, or recalled?** Read: never lost; picked up by standing on one. → Say so; weigh a recall from the Nexus. *Said (434); the recall is open.*
 - **F-26 Meta progression.** → Show New Cycles, feats and records sooner; goals with rewards (cosmetic). Not a carry-over of power (D-062 stands). **Specced: S-130** (442; D-538).
 

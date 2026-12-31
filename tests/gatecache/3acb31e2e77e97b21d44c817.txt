@@ -1,0 +1,21 @@
+knotted (knot) drift: spent 254 / 254 (well 252, badly 2), every site spent 16 / 16 worlds, last spend med 4.3 min (of those; all: 4.3), deaths 0, stuck 0
+knotted (knot) surge: spent 254 / 254 (well 245, badly 9), every site spent 16 / 16 worlds, last spend med 4.6 min (of those; all: 4.6), deaths 0, stuck 0
+knotted Surge ÷ Drift (median minutes to the last spend): 1.085 [90 % interval 1.07–1.16] (meets 0.9–1.1)
+gate: hall knotted PASS
+resonant (chord) drift: spent 384 / 384 (well 377, badly 7), every site spent 16 / 16 worlds, last spend med 7.3 min (of those; all: 7.3), deaths 0, stuck 0
+resonant (chord) surge: spent 384 / 384 (well 362, badly 22), every site spent 16 / 16 worlds, last spend med 7.8 min (of those; all: 7.8), deaths 0, stuck 0
+resonant Surge ÷ Drift (median minutes to the last spend): 1.080 [90 % interval 1.03–1.10] (meets 0.9–1.1)
+gate: hall resonant PASS
+welling (seep) drift: spent 192 / 192 (well 192, badly 0), every site spent 16 / 16 worlds, last spend med 2.0 min (of those; all: 2.0), deaths 0, stuck 0
+welling (seep) surge: spent 192 / 192 (well 192, badly 0), every site spent 16 / 16 worlds, last spend med 2.0 min (of those; all: 2.0), deaths 0, stuck 0
+welling Surge ÷ Drift (median minutes to the last spend): 1.007 [90 % interval 1.00–1.05] (meets 0.9–1.1)
+gate: hall welling PASS
+heavy (bolide) drift: spent 128 / 128 (well 128, badly 0), every site spent 16 / 16 worlds, last spend med 3.3 min (of those; all: 3.3), deaths 0, stuck 0
+heavy (bolide) surge: spent 128 / 128 (well 128, badly 0), every site spent 16 / 16 worlds, last spend med 3.3 min (of those; all: 3.3), deaths 0, stuck 0
+heavy Surge ÷ Drift (median minutes to the last spend): 1.005 [90 % interval 1.00–1.04] (meets 0.9–1.1)
+gate: hall heavy PASS
+grained (seam) drift: spent 192 / 192 (well 192, badly 0), every site spent 16 / 16 worlds, last spend med 5.0 min (of those; all: 5.0), deaths 0, stuck 0
+grained (seam) surge: spent 192 / 192 (well 191, badly 1), every site spent 16 / 16 worlds, last spend med 5.5 min (of those; all: 5.5), deaths 0, stuck 0
+grained Surge ÷ Drift (median minutes to the last spend): 1.103 [90 % interval 1.07–1.15] (meets 0.9–1.1)
+gate: hall grained PASS
+gate: hall PASS (S-105d2, 16 seeds × 2 modes × ≤ 60 min a leaning, 160 / 256)

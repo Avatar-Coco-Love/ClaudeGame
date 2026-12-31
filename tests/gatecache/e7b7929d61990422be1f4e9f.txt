@@ -1,0 +1,6 @@
+rank 1, start build, 0 Wards, drift: 96.4 % did not get away; 41–49 s (median 45); ways in 2.3, Wards set 0.0, touches 0, deaths 0; no tunnel 0/24
+rank 1, start build, 0 Wards, surge: 97.2 % did not get away; 39–49 s (median 44); ways in 2.3, Wards set 0.0, touches 222, deaths 0; no tunnel 0/24
+rank 2, start build, 0 Wards, drift: 27.5 % did not get away; 51–65 s (median 59); ways in 2.1, Wards set 0.0, touches 0, deaths 0; no tunnel 0/24
+rank 2, start build, 2 Wards, drift: 97.2 % did not get away; 38–53 s (median 42); ways in 2.1, Wards set 1.9, touches 0, deaths 0; no tunnel 0/24
+rank 5, max build, 4 Wards, drift: 100.0 % did not get away; 50–53 s (median 52); ways in 3.5, Wards set 3.3, touches 0, deaths 0; no tunnel 0/24
+gate (new build: rank 1 bare-handed ≥ 0.75, rank 2 ≤ 0.5, with two Wards ≥ 0.95; rank 5 on a top build with four ≥ 0.9; the bank never falls): PASS

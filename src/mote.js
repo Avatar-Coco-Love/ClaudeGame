@@ -16,7 +16,7 @@ import {
 } from './config.js';
 import { glitchTier } from './glitch.js';
 import { flowAt } from './undertow.js';
-import { thievesOn, bounty } from './mods.js';
+import { thievesOn, bounty, held } from './mods.js';
 import { BITE_ORDER } from './burrower.js';
 
 /** Spawner state (never saved). Counters are for tests: swarms, spawned (motes), touches (hold contacts), hits (Surge
@@ -182,7 +182,7 @@ function moveMote(game, m, gx, gy, speed, cx, cy, dt) {
 export function updateSwarm(game, dt) {
   const s = game.swarm, p = game.player;
   if (!s || s.off) return;
-  if (game.endSeq || game.wake) { clearSwarm(game); return; }
+  if (game.endSeq || held(game)) { clearSwarm(game); return; }
   const here = inShoal(game, p.x, p.y);
   if (here || s.motes.length) {
     if (game.world.breaks !== s.fieldVer || Math.floor(p.x / CELL) !== s.fx || Math.floor(p.y / CELL) !== s.fy || (s.fieldT -= dt) <= 0) buildField(game, s);
