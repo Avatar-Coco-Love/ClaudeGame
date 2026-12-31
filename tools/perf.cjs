@@ -61,7 +61,7 @@ async function run(browser, url, name, { loot, holes, home, surge, far, kiln, sh
       const set = R.setQuality; window.__steps = []; window.__lvl = quality.level;
       R.setQuality = function (l) { window.__steps.push({ t: performance.now(), l }); window.__lvl = l; return set.call(this, l); };
     } else { quality.mode = 'fixed'; R.setQuality(QUALITY); } // S-41: no Auto steps mid-run
-    g.demo = true; dev.god(true); if (!home) dev.teleport(kiln ? 110 : shoal ? 92 : far ? 100 : deep || hunt ? 60 : 30); // S-72: deep / hunt = d 60 (Surge). S-46b2: far = d 100 (deep Shoal of a 256 world); kiln = d 110
+    g.demo = true; g.mods.thieves = true; dev.god(true); if (!home) dev.teleport(kiln ? 110 : shoal ? 92 : far ? 100 : deep || hunt ? 60 : 30); // S-72: deep / hunt = d 60 (Surge). S-46b2: far = d 100 (deep Shoal of a 256 world); kiln = d 110
     if (grown) dev.teleport(78, 0); // S-93b: d 78 east, the Deep side of the old edge, the map shut
     if (gel) { const s = g.gel.sites[0], w = g.world; dev.teleport(Math.round(Math.hypot(s.x + 0.5 - w.cx, s.y + 0.5 - w.cy)), Math.atan2(s.y + 0.5 - w.cy, s.x + 0.5 - w.cx)); } // S-87a: in the first pocket
     if (loot) { g.research.wide = true; g.beamMode = 'wide'; }

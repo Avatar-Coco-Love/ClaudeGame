@@ -27,7 +27,8 @@ function makeNoise(seed) { // copy of world.js makeNoise (not exported)
 }
 
 function run(seed) {
-  const g = new Game({ seed, mode: 'drift', audio });
+  const g = new Game({ seed, mode: 'drift', audio }); g.mods = { thieves: true, pay: false }; // S-128: the creatures as they were
+
   for (const k in g.upgrades) g.upgrades[k] = REST;
   g.upgrades.beam = BEAM;
   if (BEAM_MODE !== 'focus') g.research[BEAM_MODE] = true; g.beamMode = BEAM_MODE; // Q-011 (design 27): MODE=wide env picks the beam mode

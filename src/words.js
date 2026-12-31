@@ -15,6 +15,10 @@ export const WORDS = {
   spire: `Feed it ${SPIRE_PRISMS} ▲ from inside. ${PANELS} In Surge, guard it for ${SPIRE_WAKE_S} s instead.`,
   seep: `Glowing liquid. Break it open and it flows down your tunnels. Ore next to it gives ${SEEP_BONUS} extra.`,
   wander: `A friendly visitor. Fly beside it for ${WANDER_KEEP_S} seconds and it leaves you a gift. Don't shoot it, or it runs away.`,
+  thievesOff: 'Off. Nothing takes your cargo.',
+  thievesOn: 'On. Thieves come for your cargo. Shoot them: each one pays, and most give back what they took.', // a swarm pays once; a bite is gone
+  calm: 'Nothing comes in calm Drift. Turn on Thieves at the Nexus.', // Ward, Lure, the Echo's Volley
+  calmNews: 'Drift is calm now. Thieves are a switch at the Nexus.', // once, to a world older than the switch
   prisms: 'You need Prisms ▲. Find them farther out, or trade Shards ◆ for them at the Nexus.',
 };
 /** The Craft rows' own rules, after the approved words: `where` ends its "out in the caves" line, `more` follows it. */

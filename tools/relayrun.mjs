@@ -14,7 +14,8 @@ const MID = { beam: 4, range: 3, thrust: 3, cargo: 4, magnet: 2, hull: 2 }, BUIL
 const dt = 1 / 60, CAP = 120, clamp = v => Math.max(-1, Math.min(1, v));
 
 function haul(seed, relay) {
-  const g = new Game({ seed, mode: GAME, audio }), w = g.world;
+  const g = new Game({ seed, mode: GAME, audio }), w = g.world; g.mods = { thieves: true, pay: false }; // S-128: the creatures as they were
+
   for (const k in g.upgrades) g.upgrades[k] = BUILD[k] || 0;
   g.player.integrity = g.stat('hull');
   const cx = Math.floor(g.nexus.x / CELL), cy = Math.floor(g.nexus.y / CELL);

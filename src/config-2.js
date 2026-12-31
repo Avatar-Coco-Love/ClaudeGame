@@ -237,3 +237,13 @@ export const ARC_BASE_MIN = 1, ARC_BAND = [1.15, 1.35];
 // Dim ore (S-127, D-526, oredim.js): how strongly an ore's gem is drawn by the rock between it and open floor: none, 1 cell, 2 or more
 // (ORE_DEEP; there the cell itself looks like plain rock). The last one is also the ore's share of its cell's colour on the map.
 export const ORE_DIM = [1, 0.7, 0.35], ORE_DEEP = 2;
+
+// Thieves (S-128, D-537, mods.js): what beating one pays by the ring the core was in as it spawned (Hearth, Veil, Deep, Shoal, Kiln): each hunter
+// (a Pincer each), a whole swarm once; not a Ward's kill (D-154), not a Gyre's motes. In Surge from THIEF_PAY_SURGE_RING out only.
+export const THIEF_PAY = [{}, { prism: 2, shard: 2 }, { prism: 2, shard: 2 }, { tide: 2 }, { calx: 2 }], THIEF_PAY_SURGE_RING = 3;
+// A Burrower comes to a core that stands still too, so 2 ⬟ for each made waiting on a Relay pay 0.80 of mining. It gives back what it bit instead, but for
+// this share (rounded up, the best first).
+export const BURROW_KEEP = 1 / 3;
+// Its gate (tools/thiefrun.mjs), a mid build kept in one ring: Thieves ÷ calm in THIEF_BAND, Surge ÷ calm past the Deep ≥ THIEF_SURGE_MIN,
+// standing still and shooting ≤ THIEF_STILL_MAX of mining.
+export const THIEF_BAND = [0.95, 1.15], THIEF_SURGE_MIN = 0.92, THIEF_STILL_MAX = 0.5;

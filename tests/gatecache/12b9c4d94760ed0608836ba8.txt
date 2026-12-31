@@ -1,0 +1,5 @@
+veil: calm 69.5 ◆/min; ÷ calm: Thieves 1.047, Surge 1.161, standing still 0.065; Thieves: taken 13.3, beaten 9.1 a run, first theft 579 s; calm: taken 0; Surge deaths 0.00, relays 32/32, stuck 0
+deep: calm 80.4 ◆/min; ÷ calm: Thieves 1.087, Surge 1.136, standing still 0.089; Thieves: taken 52.2, beaten 15.9 a run, first theft 169 s; calm: taken 0; Surge deaths 0.00, relays 32/32, stuck 0
+shoal: calm 105.7 ◆/min; ÷ calm: Thieves 1.030, Surge 1.041, standing still 0.212; Thieves: taken 114.9, beaten 23.5 a run, first theft 25 s; calm: taken 0; Surge deaths 0.31, relays 32/32, stuck 0
+kiln: calm 101.0 ◆/min; ÷ calm: Thieves 1.035, Surge 0.958, standing still 0.415; Thieves: taken 160.4, beaten 24.3 a run, first theft 27 s; calm: taken 0; Surge deaths 0.53, relays 32/32, stuck 0
+gate (Thieves ÷ calm 0.95–1.15; Surge ÷ calm ≥ 0.92 past the Deep; standing still ≤ 0.5): PASS

@@ -2,7 +2,7 @@
 // at the first wall, D-017). They live in `game.hunters` (not `game.enemies`, which Drift empties), so they hunt in both
 // modes; `beamFoes` (spitter.js) adds them, so the beam, Arc, Wards and the Echo see them with no other change. The
 // Tracer walks the core's flow field (flow.js) downhill; with a clear line ≤ TRACER_LINE cells it steers straight.
-// Faces (D-152): Surge contact damage, a kill pays HUNTER_* loot (S-74b, D-201); Drift a touch takes cargo worth TRACER_TAKE (≤ TRACER_TAKE_HOLD of the hold's size) and it flees up the
+// Faces (D-152): Surge contact damage, a kill pays HUNTER_* loot (S-74b, D-201); Drift (S-128: only with Thieves on) a touch takes cargo worth TRACER_TAKE (≤ TRACER_TAKE_HOLD of the hold's size) and it flees up the
 // field, killed it drops what it took. The Nexus repels and burns it like a Glitch. A mode switch (B-199), core death,
 // the ending and New Cycle (a new Game) clear them; what a thief on the run holds falls there (B-202). Seeded (`rng.tracer`, `rng['glitch-loot']`); never saved.
 // S-73a (D-194): the Pincer pair (`hunter: 'lead' | 'flank'`, Deep and out, `rng.pincer`) spawns and moves here too;
@@ -14,6 +14,7 @@ import {
   TRACER_TAKE, TRACER_RETURN, TRACER_FLEE_MUL, HUNTER_TIER_MAX, HUNTER_DEEP_RING, HUNTER_FAR_TAKE, HUNTER_FAR_DMG, HUNTER_LOOT_SHARDS, HUNTER_PRISM_CHANCE, ORE_WORTH, TRACER_FLEE_S, TRACER_FLEE_NODES, TRACER_TRAIL, TRACER_RGB, PINCER_S, PINCER_AVOID_R, PINCER_AVOID_COST, PINCER_SPLIT, PINCER_DMG, PINCER_PART_S, PINCER_RGB, FEINT_DASH, FEINT_RGB,
 } from './config.js';
 import { TRACER_TAKE_HOLD } from './config-2.js';
+import { thievesOn, bounty } from './mods.js';
 import { flankStep, drawPincers } from './pincer.js';
 import { lureGoal } from './decoy.js';
 import { feintStep, feintCalm, feintSight, drawFeints } from './feint.js';
@@ -67,7 +68,7 @@ export function makeTracer(game, cx, cy, kind = 'tracer') {
   const pr = game.world.ring(Math.floor(game.player.x / CELL), Math.floor(game.player.y / CELL));
   const far = Math.max(0, pr - HUNTER_DEEP_RING); // S-86: the core's ring steps past the Deep (as the tier, read at the core)
   return {
-    hunter: kind, x, y, r: GLITCH_R, vx: 0, vy: 0, tier, hp, maxHp: hp, speed: TRACER_SPEED * (T.speed[0] + tier * T.speed[1]),
+    hunter: kind, ring: pr, x, y, r: GLITCH_R, vx: 0, vy: 0, tier, hp, maxHp: hp, speed: TRACER_SPEED * (T.speed[0] + tier * T.speed[1]),
     dmg: (kind === 'tracer' || kind === 'feint' ? TRACER_DMG : PINCER_DMG) + Math.min(tier, HUNTER_TIER_MAX) * T.dmg[1] - far * HUNTER_FAR_DMG, far, flash: 0, hitCd: 0.5, spin: 0, best: Infinity, stall: 0, flee: 0, carry: [], trail: [cx, cy], met: false,
   };
 }
@@ -122,9 +123,9 @@ export function updateHunters(game, dt) {
   if (!h || h.off) return;
   if (game.endSeq) { clearHunters(game); return; }
   const ring = game.ringNow, cap = ring >= 2 ? TRACER_CAP_DEEP : TRACER_CAP;
-  const live = game.hunters.filter(isSlot).length;
-  if (ring >= 1 && !game.wake && live < cap && (h.timer -= dt) <= 0) h.timer = spawnTracer(game, slotKind(game, ring)) ? gap(game) : TRACER_RETRY_S;
-  if (ring >= 2 && !game.wake && !game.hunters.some(isPincer) && (h.pincer -= dt) <= 0) h.pincer = spawnPincer(game) ? pgap(game) : TRACER_RETRY_S;
+  const live = game.hunters.filter(isSlot).length, come = thievesOn(game); // S-128: none come in calm Drift
+  if (come && ring >= 1 && !game.wake && live < cap && (h.timer -= dt) <= 0) h.timer = spawnTracer(game, slotKind(game, ring)) ? gap(game) : TRACER_RETRY_S;
+  if (come && ring >= 2 && !game.wake && !game.hunters.some(isPincer) && (h.pincer -= dt) <= 0) h.pincer = spawnPincer(game) ? pgap(game) : TRACER_RETRY_S;
   h.frame++;
   if (!game.hunters.length) return;
   feintSight(game); // S-78c: the first Feint seen toasts once (saved flag)
@@ -236,7 +237,8 @@ function die(game, e) {
   game.burst(e.x, e.y, 22, `rgb(${isPincer(e) ? PINCER_RGB : e.hunter === 'feint' ? FEINT_RGB : TRACER_RGB})`, 220); game.audio.enemyDie(); game.addShake(4);
   const kept = Math.floor(e.carry.length * (1 - TRACER_RETURN)); // D-206: it keeps its most valuable part (carry is best first)
   for (const k of e.carry.slice(kept)) game.spawnPickup(e.x, e.y, k); // the rest, back (a Ward's kill too: D-154, D-206)
-  if (game.mode !== 'surge') return; // Drift: only what it took (D-152)
+  if (!e.warded) bounty(game, e.ring, e.x, e.y); // S-128
+  if (game.mode !== 'surge') return; // Drift: what it took (D-152) and the bounty
   const prism = game.rng['glitch-loot']() < HUNTER_PRISM_CHANCE; // drawn either way (D-025)
   if (e.warded) return; // D-154: a Ward's kill pays no loot
   if (prism) game.spawnPickup(e.x, e.y, 'prism');

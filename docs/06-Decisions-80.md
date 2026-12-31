@@ -36,3 +36,12 @@
 - **≡ opens the pause menu, the phone's back key still goes to the title.** The owner asked for ≡. Back, back has to leave the app; with the menu in between it would open and close for ever. The menu saves as it opens. Replaces D-473's "≡ keeps going straight to the title".
 - **Drift's line on the title loses "creatures far out may take some of your cargo"** with S-128: calm Drift has none. It was the owner's approved text (D-528), and stops being true.
 - **A Defend's four-minute wait is saved,** so a reload doesn't skip it.
+
+## D-545 — Build 448: Thieves as built (S-128, F-3, F-24)
+- **As specced (D-537, D-544)** but for the Burrower. *Measured* (`thiefrun`, 32 seeds × 10 min a ring, ÷ calm Drift): Thieves 1.05 / 1.09 / 1.03 / 1.04 (Veil, Deep, Shoal, Kiln), Surge 1.16 / 1.14 / 1.04 / 0.96; seeds 33–64 the same within 0.03.
+- **A Burrower gives back two of the three it bit, no 2 ⬟.** It comes to a core that stands still too: with 2 ⬟ each, waiting on a Relay in the Kiln paid 0.80 × mining (≤ 0.5 asked). Now 0.42. In Surge it bites nothing, so it pays as before.
+- **Its bite stays 3.** S-120b's 1 without S-120b's other numbers takes the creature's gate out of its band (Kiln, Drift: 1.02 for 0.85–0.95). The bite goes back to S-120b, which must read `thiefrun` too.
+- Rejected: 1 ⬟ for each (Surge in the Kiln 0.87); 1 ⬟ for a Burrower alone (standing still 0.60); all three back (Thieves 1.15, on the edge).
+- **The gates keep Drift's creatures, without the bounty** (`runBot` `thieves: true, pay: false`): their numbers stand.
+- **A New Cycle starts calm:** the switch belongs to the world, as its Nexus does. **The tutorial** has no row and no note.
+- The calm line stands on the Echo's Volley row, the only one that is Defend's alone.

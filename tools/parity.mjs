@@ -13,7 +13,8 @@ const ORE = process.argv[5] === 'crystal' ? T.CRYSTAL : T.PRISM;
 const dt = 1 / 60, clamp = v => Math.max(-1, Math.min(1, v));
 
 function run(seed, mode) {
-  const g = new Game({ seed, mode, audio });
+  const g = new Game({ seed, mode, audio }); g.mods = { thieves: true, pay: false }; // S-128: the creatures as they were
+
   for (const k in g.upgrades) g.upgrades[k] = LVL;
   if (BEAM_MODE !== 'focus') g.research[BEAM_MODE] = true; g.beamMode = BEAM_MODE; // Q-011 (design 27): MODE=wide env picks the beam mode
   g.player.integrity = g.stat('hull');

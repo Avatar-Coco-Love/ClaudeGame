@@ -4,16 +4,18 @@
 // BURROW_TELL_CELLS of the core it shows a BURROW_TELL_S tell (its cell glows Calx lilac with cracks, drawn over the dark),
 // then surfaces for BURROW_UP_S: the only time the beam can hit it (`beamFoes` in spitter.js adds it). Both modes hunt the
 // core (S-53c, D-147) and miss if it moved BURROW_DODGE cells during the tell: Surge lunges for BURROW_DMG, Drift bites
-// BURROW_BITE cargo items, most valuable first, gone for good (never damage). Then it burrows BURROW_AWAY cells off and
+// BURROW_BITE cargo items, most valuable first (never damage; S-128: beaten, it gives back all but BURROW_KEEP of them). Then it burrows BURROW_AWAY cells off and
 // comes back. Killed or driven off it drops its belly (the cell it broke out of) plus the Glitch loot of its tier, equal in
-// both modes (a bite is never refunded). Seeded (`rng.burrower`,
+// both modes. In Drift only with Thieves on (mods.js). Seeded (`rng.burrower`,
 // `rng['burrower-loot']`); nothing is saved (its tunnels are ordinary broken cells). None in a Wake or the Ending.
+import { BURROW_KEEP } from './config-2.js';
 import {
   CELL, T, MATERIAL, NEXUS_RADIUS, KILN_RING, GLITCH_HIT_CD_S, GLITCH_LOOT_SHARDS, GLITCH_PRISM_CHANCE,
   BURROW_FIRST_S, BURROW_EVERY_S, BURROW_SPAWN_R, BURROW_STEP_S, BURROW_TELL_CELLS, BURROW_TELL_S, BURROW_UP_S, BURROW_HP,
   BURROW_DMG, BURROW_DODGE, BURROW_BITE, BURROW_AWAY, BURROW_TRIP_S, BURROW_LEASH, BURROW_R, BURROW_RGB, MUSIC_RUMBLE,
 } from './config.js';
 import { glitchTier } from './glitch.js';
+import { thievesOn } from './mods.js';
 
 const DIG = new Set([T.EMPTY, T.ROCK, T.DENSE, T.CRYSTAL, T.PRISM, T.LUMEN, T.TIDE, T.CALX]);
 const isOre = t => !!(MATERIAL[t] && MATERIAL[t].yield);
@@ -48,7 +50,7 @@ function spawn(game, pcx, pcy) {
     const tier = glitchTier(Math.hypot(centre(x) - game.nexus.x, centre(y) - game.nexus.y));
     game.burrow.spawned++;
     return { burrower: true, cx: x, cy: y, fx: x, fy: y, prog: 1, x: centre(x), y: centre(y), r: BURROW_R, tier, state: 'dig',
-      t: 0, step: BURROW_STEP_S, trip: 0, hp: BURROW_HP, maxHp: BURROW_HP, flash: 0, hitCd: 0, ate: {}, heading: a + Math.PI };
+      t: 0, step: BURROW_STEP_S, trip: 0, hp: BURROW_HP, maxHp: BURROW_HP, flash: 0, hitCd: 0, ate: {}, bit: [], heading: a + Math.PI };
   }
   return null;
 }
@@ -89,6 +91,7 @@ function beaten(game, b) {
   game.burst(b.x, b.y, 22, `rgb(${BURROW_RGB})`, 220);
   game.audio.enemyDie();
   for (const [kind, n] of Object.entries(b.ate)) for (let i = 0; i < n; i++) game.spawnPickup(b.x, b.y, kind);
+  if (game.mods.pay !== false) for (const kind of b.bit.slice(Math.ceil(b.bit.length * BURROW_KEEP))) game.spawnPickup(b.x, b.y, kind); // S-128: most of what it bit, a Ward's kill too (as D-206)
   const prism = game.rng['burrower-loot']() < GLITCH_PRISM_CHANCE;
   if (!b.warded) { // D-154: a Ward's kill gives back the belly only
     if (prism) game.spawnPickup(b.x, b.y, 'prism');
@@ -98,11 +101,11 @@ function beaten(game, b) {
   s.kills++; s.b = null; s.timer = nextGap(game);
 }
 
-/** S-53c Drift: take BURROW_BITE cargo items, most valuable first; they are gone (not in the belly). */
-function bite(game) {
+/** S-53c Drift: take BURROW_BITE cargo items, most valuable first; `b.bit` keeps them (not the belly, which each trip empties). */
+function bite(game, b) {
   const s = game.burrow;
   let n = 0;
-  for (const k of BITE_ORDER) while (n < BURROW_BITE && game.cargo[k] > 0) { game.cargo[k]--; n++; }
+  for (const k of BITE_ORDER) while (n < BURROW_BITE && game.cargo[k] > 0) { game.cargo[k]--; b.bit.push(k); n++; }
   if (!n) return;
   s.bites++; s.bitten += n;
   game.audio.crunch();
@@ -123,7 +126,7 @@ export function updateBurrower(game, dt) {
   const pcx = Math.floor(p.x / CELL), pcy = Math.floor(p.y / CELL);
   const inKiln = w.profile.rings > KILN_RING && w.ring(pcx, pcy) === KILN_RING;
   if (!s.b) {
-    if (!inKiln || (s.timer -= dt) > 0) return;
+    if (!inKiln || !thievesOn(game) || (s.timer -= dt) > 0) return;
     s.b = spawn(game, pcx, pcy);
     if (!s.b) { s.timer = 2; return; }
   }
@@ -152,7 +155,7 @@ export function updateBurrower(game, dt) {
     b.state = 'up'; b.t = BURROW_UP_S; b.hp = b.maxHp;
     if (Math.hypot(p.x - b.aimX, p.y - b.aimY) >= BURROW_DODGE * CELL) s.dodged++; // surfaced into air
     else if (surge) lunge(game, b);
-    else bite(game); // S-53c: Drift bites the hold, never the hull
+    else bite(game, b); // S-53c: Drift bites the hold, never the hull
     return;
   }
   // 'up': surfaced and hittable
