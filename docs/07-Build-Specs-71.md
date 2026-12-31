@@ -5,7 +5,7 @@ Continues `07-Build-Specs-70.md`. Step 6 of `04-Roadmap-14.md`, one PR each: **S
 
 | Build | Waits on the owner? |
 |---|---|
-| S-126 | Its base and its Jumps row: no (D-526). Its Power row: no (D-538) |
+| S-126 ✅ | Its base and its Jumps row: no (D-526). Its Power row: no (D-538) |
 | S-127 | no (D-526) |
 | S-128 | no: Thieves only, off until switched on (D-526). Next: Long night (D-538), unspecced |
 | S-129 | no: only the prize can be lost (D-538) |
@@ -13,7 +13,7 @@ Continues `07-Build-Specs-70.md`. Step 6 of `04-Roadmap-14.md`, one PR each: **S
 
 Order: S-126 (Build 445), S-127 (446), S-128 (448), S-129 (450), S-130 after it. An open question skips its build, never the ones behind it.
 
-## S-126 — Arc is worth its 35 ● (F-21)
+## S-126 — Arc is worth its 35 ● (F-21) ✅ built (445, D-542)
 **What is wrong,** *measured*: a miner in the Deep, 24 seeds × 10 min, ◆-worth a minute, by build:
 
 | Beam | start | mid | max |

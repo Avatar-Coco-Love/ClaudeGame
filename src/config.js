@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.385';
+export const VERSION = '1.40.386';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -301,7 +301,7 @@ export const BEAM_MODES = {
   focus: { name: 'Focus', research: null, offsets: [0], range: 1, dmg: 1 },
   wide: { name: 'Wide', research: 'wide', offsets: [-WIDE_OFFSET, 0, WIDE_OFFSET], range: WIDE_RANGE, dmg: WIDE_DMG },
   pulse: { name: 'Pulse', research: 'pulse', offsets: [0], range: 1, dmg: 1, pulse: true }, // S-14: charge/release, `updatePulse`
-  arc: { name: 'Arc', research: 'arc', offsets: [0], range: 1, dmg: 0.8, arc: true, glyph: '↯' }, // S-55: `arcTargets` (arc.js)
+  arc: { name: 'Arc', research: 'arc', offsets: [0], range: 1, dmg: 1, arc: true, glyph: '↯' }, // S-55, S-126 (was × 0.8): arc.js
   weave: { name: 'Weave', research: 'weave', offsets: [0], range: 1, dmg: 0, weave: true, glyph: '⊠' }, // S-79a: lays rock (weave.js)
 };
 // S-79a Weave (D-237, weave.js): held fire lays T.WOVEN on the open cell before the ray's first hit (or its end), one per
@@ -310,10 +310,8 @@ export const BEAM_MODES = {
 export const WEAVE_LAY_S = 0.25, WEAVE_COST = 1, WEAVE_LIFE_S = 45, WEAVE_BLINK_S = 5, WEAVE_MAX = 24;
 export const WEAVE_AIM_DEG = 15; // S-79b (B-121): a lay waits until the core faces within this of the aim
 export const WEAVE_RGB = '235,255,255'; // its lattice line (colours.cjs: vs every ring's rock / dense edge); the glow is Shard cyan
-// Arc (S-55, D-151): the ray deals × 0.8 (`dmg`); what it hits arcs to up to ARC_N more of the same kind within ARC_CELLS
-// cells, ARC_MUL × the ray's dps each: a creature -> the nearest other creatures (never a bolt), an ore cell -> cells of
-// its type, most cracked first. Rock arcs to nothing (0.8× Focus); a 3–9 cell cluster 1.34–1.46× Focus (spec's 0.35: 1.06–1.25).
-export const ARC_N = 2, ARC_CELLS = 2, ARC_MUL = 0.5;
+// Arc (S-55, D-151; S-126, D-537): the ray is Focus's; what it hits arcs on to more of the same kind near it (numbers and upgrades:
+// ARC_LEVELS, config-2.js): a creature -> the nearest other creatures (never a bolt), an ore cell -> cells of its type, most cracked first. Rock arcs to nothing.
 // Pulse (S-14, D-042): held fire charges 0 -> 1 over PULSE_CHARGE_S (held at 1, it fires once a Glitch or
 // wall is in reach: S-21 ready shot, D-054); a release at >= PULSE_MIN bursts
 // beam dps × PULSE_CHARGE_S × charge × PULSE_MUL along range × PULSE_RANGE, carrying what a broken cell doesn't use on to

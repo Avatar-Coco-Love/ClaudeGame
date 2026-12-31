@@ -13,3 +13,11 @@
 - **Each ring's locked vault has its own first-find card.** Replaces D-540's "still one for the two". The two rules have nothing in common, and a beam on the wrong side or at the wrong time only sparks grey. It stays one row and one find: 19 kinds, the same counts. Cards come by the old rules (a minute apart, no foe near); a Log told before today owes none for the locks it had met. Rejected: a toast at the ring (the other finds have cards); two rows in the Log (a 20th find, and "Done of 19" would change for all).
 - **The Burrower's rumble gets a voice at 468 Hz, the Heart-bare tone one at 522 Hz** (`air` in `MUSIC_RUMBLE`, `MUSIC_HEART`), as D-540 did for the Wanderer: 9 × and 6 × their own note, so it is the same sound with a top. Rejected: raising the whole drone (it is meant to be deep). The owner can judge them by ear (D-037).
 - **The boss layer stays as it is:** it is mood, not news; the bar and the boss say the rest.
+
+## D-542 — Build 445: Arc as built (S-126, F-21)
+- **As specced (D-537, D-538):** no weakness on rock, both rows, ● 20 and 35 each. Changes D-151's × 0.8.
+- **Fully upgraded it pays 1.26–1.27 × the plain beam** (mid build, Deep, three sets of 24 seeds; Surge 1.25), as bought 1.05–1.08 ×. New core 1.24 ×, top core 1.39 ×. The gate holds the mid build (`ARC_BAND` 1.15–1.35): the owner's "about 25 %".
+- **The rows say 50 % → 63 % → 75 %,** not ½ → ⅝ → ¾: the small fractions can't be read on a phone. 63 is ⅝ rounded, as Beam Power rounds its own.
+- **The line stops widening at Beam Power's base top (8):** Overdrive's two levels add no width; at 2.5 px it is already near the ray's own.
+- **The Log gets no line on Arc:** it holds finds and creatures, no beams (D-535). The Guide's Beam mode card has it.
+- Rejected: holding the top core under 1.35 too (it would take the mid build's gain down to what nobody noticed); a toast on buying (the row stands right there).

@@ -221,3 +221,15 @@ export const LUMEN_ROWS = 3;
 export const HELD_CROSS = 0.35;
 // How far off a side tunnel a turn may be and still slide in, in cells: flying, and with the beam on (digging beside a gap stays put).
 export const TURN_REACH = 1, TURN_REACH_DIG = 0.55;
+
+// Arc's own upgrades (S-126, D-538), Research tab, paid in Lumen; level 0…2 a row. `arcStat(game, key)` (arclevels.js) is the only reader:
+// n = jumps at once, cells = how far one reaches (Chebyshev for ore), share = a jump's damage × the ray's. Six jumps at ¾ made every other beam pointless.
+export const ARC_LEVELS = {
+  jumps: { name: 'Arc Jumps', desc: 'Jumps to more ore at once, from further away', stats: { n: [2, 3, 4], cells: [2, 3, 3] } },
+  power: { name: 'Arc Power', desc: 'Each jump hits harder: its share of your Beam Power', stats: { share: [0.5, 0.625, 0.75] } },
+};
+export const ARC_LEVEL_COST = [20, 35]; // ● for level 1, level 2 (● 110 for both rows)
+// A jump's line widens with Beam Power (its base levels): px of the white line, px of its glow.
+export const ARC_LINE = [1, 2.5], ARC_GLOW = [3.5, 6];
+// Its gate (tools/arcrun.mjs), a mid build in the Deep: Arc as bought ≥ ARC_BASE_MIN × Focus, fully upgraded inside ARC_BAND.
+export const ARC_BASE_MIN = 1, ARC_BAND = [1.15, 1.35];
