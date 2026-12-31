@@ -59,7 +59,7 @@ async function nodeChecks(check) {
     const b2 = KINDS.reduce((a, k) => a + g2.bank[k], 0);
     check('S-116a saved while the streak flies and loaded: banked once, the cell stays broken, no pickup', flying > 0 && b2 === A.bank() && b2 > 0 && !g2.pickups.length && g2.world.get(A.cx + 12, A.cy) === T.EMPTY, JSON.stringify({ flying, before: A.bank(), after: b2 }));
     const g = A.g; check('S-116a the edge is the light\'s own: a cell\'s centre within nexusLight()', banksHome(g, A.cx + 12, A.cy) && !banksHome(g, A.cx + 13, A.cy + 5) && typeof yieldOne === 'function');
-    const d = NEXUS_UPGRADES[0].desc; check('S-116a the Radiance row says it', /ore you break in it banks itself/.test(d), d);
+    const d = NEXUS_UPGRADES[0].desc; check('S-116a the Radiance row says it', /loose ore in it banks itself/.test(d), d);
   }
   { // F-23 (D-540)
     const A = world(0), g = A.g, tick = s => { for (let i = 0; i < s * 60; i++) g.update(1 / 60, { move: { x: 0, y: 0 }, aim: null, fire: false }); };

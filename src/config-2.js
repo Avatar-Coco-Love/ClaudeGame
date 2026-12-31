@@ -97,7 +97,7 @@ export const TRIAD_ENGAGE_R = 20, BOSS_OUTLINE = { 3: '#78ffc8', 4: '#ffecc8' },
 export const MUSIC_BOSS = { gain: 0.1, octave: 0, fifth: 0.3, lowpassHz: 320, pulseHz: 1.25, depth: 0.7, inS: 0.8, outS: 1.6 };
 // S-103c2 the Triad's own reads: MUSIC_HEART, the Heart-bare tone (music.js `held`, the rumble's drone shape): held while
 // all three Nodes are down, at the rumble's ceiling (≤ -45 dBFS per 50 ms), low only, in / out over rampS (gone ≤ 1 s).
-export const MUSIC_HEART = { gain: 0.08, hz: 87, triMix: 0.3, lowpassHz: 260, wobbleHz: 1.6, wobble: 0.3, rampS: 0.4 };
+export const MUSIC_HEART = { gain: 0.08, hz: 87, triMix: 0.3, lowpassHz: 260, wobbleHz: 1.6, wobble: 0.3, rampS: 0.4, air: [6, 0.3] }; // `air`: see MUSIC_WANDER (B-213: a phone played −91 dBFS of it, now −60)
 // S-104a the Tutorial (D-407, tutorial.js): a fenced 160 arena, never saved. TUT_R: bedrock ring radius (cells, a band
 // TUT_BAND wide so no diagonal gap); TUT_CHAMBER: world.js's open chamber; TUT_VEIN: crystal cells (≥ 8 ◆ at min yield 1).
 export const TUT_SIZE = 160, TUT_R = 14, TUT_BAND = 1.5, TUT_CHAMBER = 6.5, TUT_VEIN = 8, TUT_LESSONS = 6;

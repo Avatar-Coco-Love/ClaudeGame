@@ -8,3 +8,8 @@
 - **F-7 / B-201 closed, not reproduced:** all five ores, three ways of banking, four screens: each count rises as it should. Ore broken in Radiance's light never passes through the hold, which may be what was seen.
 - **D-539 built.** A Log that has met both locked vaults shows both rules; one stored before today counts as having met both. The first-find card is still one for the two, so the second lock's rule is only in the Log.
 - **A toast under the Nexus sheet** also stands on the sheet (`#sheet-toast`), and lets taps through.
+
+## D-541 — Audit 444: a card for each ring's locked vault; the two other deep warnings get a thin voice (B-212, B-213)
+- **Each ring's locked vault has its own first-find card.** Replaces D-540's "still one for the two". The two rules have nothing in common, and a beam on the wrong side or at the wrong time only sparks grey. It stays one row and one find: 19 kinds, the same counts. Cards come by the old rules (a minute apart, no foe near); a Log told before today owes none for the locks it had met. Rejected: a toast at the ring (the other finds have cards); two rows in the Log (a 20th find, and "Done of 19" would change for all).
+- **The Burrower's rumble gets a voice at 468 Hz, the Heart-bare tone one at 522 Hz** (`air` in `MUSIC_RUMBLE`, `MUSIC_HEART`), as D-540 did for the Wanderer: 9 × and 6 × their own note, so it is the same sound with a top. Rejected: raising the whole drone (it is meant to be deep). The owner can judge them by ear (D-037).
+- **The boss layer stays as it is:** it is mood, not news; the bar and the boss say the rest.
