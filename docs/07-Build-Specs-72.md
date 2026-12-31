@@ -1,6 +1,6 @@
 # 07 — Build Specs, part 72: Thieves, Defend the Nexus, goals (Design 442)
 
-Continues `07-Build-Specs-71.md` (its table says what waits on the owner). One PR each.
+Continues `07-Build-Specs-71.md` (its table says what waits on the owner). One PR each. **S-128, S-129: read `-73` too, it corrects them.**
 
 ## S-128 — Thieves: Drift is calm until you ask (F-3, F-24)
 **What is wrong,** *measured*: a mid build that shoots back, 16 seeds × 10 min in one ring, ◆-worth a minute against the same world without any creature (= 1.00):
@@ -33,7 +33,7 @@ The title says nothing can hurt you; past the Deep a thief comes in half a minut
 **Code:** `mods.js`: `game.mods = { thieves: false }`, saved, a `SAVE_FORMAT` step; `thievesOn(game)` = Surge or the switch: asked by `updateHunters`, the Shoal's own swarm (not a Gyre's) and the Burrower's spawner. The pay is one function, `bounty(game, e)`, called where each dies.
 **Tools:** every gate that has creatures in Drift must turn the switch on: `runBot({ thieves: true })` by default, pay off (`mods.pay` a measure hook), so its numbers don't move. New `tools/thiefrun.mjs` (the tables' probe), 32 seeds, two sets (D-518): Thieves ÷ calm 0.95–1.15 in each ring; Surge ÷ calm ≥ 0.92 in Shoal and Kiln; standing still and shooting earns ≤ 0.5 of mining.
 **Checks:** calm: none spawn in 10 min in any ring, a boss's swarm does; on: they do; off again with a full thief: its catch falls; Surge the same with the switch either way; old save = off with the toast once, a new world none; the row at 320 Large.
-**After it:** Long night (D-538) uses the same row and `mods`. Nothing here needs to know which.
+**After it:** Long night (S-131) uses the same `mods`.
 
 ## S-129 — Defend the Nexus (F-19, F-24)
 **The loop.** At the Nexus the player taps **Defend**. The Nexus sets out a pot of ore. Raiders come up the tunnels *you* dug, three waves of them. Each that gets in takes a twelfth of the pot and runs back the way it came; shoot it and the piece returns. After the third wave what is left in the pot is yours, straight into the bank.

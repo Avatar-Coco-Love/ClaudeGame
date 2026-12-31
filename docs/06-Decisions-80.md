@@ -29,3 +29,10 @@
 - **The aurora's outlines follow the same dimming** ("one rule for every light"). Rejected: the aurora shows all ore; it lasts 40 s and would do the Scanner's job for nothing.
 - **A broken cell repaints a neighbour chunk only for ore that is within 2 cells of it,** not for every cell near an edge: 1.34 chunks a cell (1.24 before; the spec's way 1.50).
 - The marks still fade evenly from the first second, now over 15 s. Rejected for now: full brightness, then a quick fade (more on the screen for longer; look at it in play first).
+
+## D-544 — Design 447: the Long night pays for light you set; ≡ and the back key (S-131, S-132; settles the details D-538 left)
+- **At night, ore in a Beacon's, a Relay's or a lit Spire's light gives one more.** D-538 asked for less light and better pay. Measured, less light costs a miner 0–4 % (down to a third of the light), so pay for the dark alone would be free ore: 1.4–1.55 × for a dim screen. Tied to lights you set, it is 1.21–1.29 × in all four rings, 1.22 × in Surge, and nothing without them.
+- Rejected: ore pays more anywhere at night (free); only in the dark (free, and against building light); a chance instead of always (one more thing to explain); a light that runs down away from lamps (a timer in Drift); a light of × 0.5 or less (two cells on a phone).
+- **≡ opens the pause menu, the phone's back key still goes to the title.** The owner asked for ≡. Back, back has to leave the app; with the menu in between it would open and close for ever. The menu saves as it opens. Replaces D-473's "≡ keeps going straight to the title".
+- **Drift's line on the title loses "creatures far out may take some of your cargo"** with S-128: calm Drift has none. It was the owner's approved text (D-528), and stops being true.
+- **A Defend's four-minute wait is saved,** so a reload doesn't skip it.
