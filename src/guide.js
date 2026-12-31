@@ -8,7 +8,7 @@ import { ROAD_LINK } from './config-2.js'; import { WORDS } from './words.js';
 
 export const GUIDE_CARDS = [
   { id: 'mute', glyph: '♪', name: 'Mute', line: 'Sound on or off.', key: 'mute' },
-  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Pauses the game: Resume, Settings, Guide, Log, or Quit to the title. Your world is saved. An older world can Grow on the title.', key: null },
+  { id: 'menu', glyph: '≡', name: 'Menu', line: 'Pauses and saves: Settings, Log, Quit to the title. An older world can Grow on the title.', key: null },
   { id: 'map', glyph: '▣', name: 'Map', line: 'Tap the minimap for the full map; tap again to close.', key: 'map' },
   { id: 'scan', glyph: '◎', name: 'Scanner', line: `Ping: all ore and caches near you show for ${SCAN_SHOW_S} seconds, also deep in the rock, where ore is dim.`, key: 'scan', unlock: 'scanner' },
   { id: 'echo', glyph: '◇', name: 'Echo order', line: 'Your Echo switches between Mine, Defend and Auto.', key: 'echoOrder', unlock: 'echo' },
