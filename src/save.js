@@ -18,7 +18,7 @@ import { framed } from './grow.js';
 import { validLean } from './lean.js';
 import { WORLD_SIZE_OLD, WORLD_SIZE_NEW, WORLD_PROFILES, KINDS, GEL_COUNT, GEL_BEADS, MODES } from './config.js';
 
-export const SAVE_FORMAT = 52;
+export const SAVE_FORMAT = 53;
 
 // STEPS[i] upgrades a format (i + 1) save to format (i + 2).
 export const STEPS = [
@@ -73,6 +73,7 @@ export const STEPS = [
   s => ({ ...s, playedAt: null }), // 49 -> 50: F-4 when it was last played (ms; slots.js dates each write): not known
   s => ({ ...s, arcLevels: { jumps: 0, power: 0 } }), // 50 -> 51: S-126 Arc's upgrades: none bought
   s => ({ ...s, mods: { thieves: false, ...(s.mode === 'surge' ? {} : { news: true }) } }), // 51 -> 52: S-128 the Nexus's switches: Thieves off; a world in Drift is told once
+  s => ({ ...s, defend: { held: 0, at: null } }), // 52 -> 53: S-129 no rank held yet
 ];
 
 // S-101a (40 -> 41): each recorded finish gets `lean: null` (Plain), except the save's own cycle when it has ended and

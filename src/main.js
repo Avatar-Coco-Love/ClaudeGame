@@ -12,7 +12,7 @@ import { ARC_ROWS, arcRowDef, arcLevelCost, canBuyArcLevel, buyArcLevel } from '
 import { unlockedModes } from './beam.js';
 import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
 import { sinksOn, canCraftSink, craftSink } from './heatsink.js';
-import { thievesRow, calmNote } from './modsui.js';
+import { thievesRow, calmNote } from './modsui.js'; import { defendRow, defendTick, defendHint, defendToast } from './defendui.js'; import { held } from './mods.js';
 import { canCraftWard, craftWard } from './ward.js';
 import { PLACE_NAME, PLACE_MAX, placeToast, liftKind, liftHint } from './placeui.js';
 import { setupPlaceMenu, carried } from './placemenu.js';
@@ -167,6 +167,7 @@ function persist() {
 function hint() {
   const g = game, touch = input.usingTouch;
   if (g.tutorial) return tutorialLine(g, touch, keys); // S-104a: the lesson line heads the hint slot
+  if (defendHint(g)) return defendHint(g); // S-129
   if (g.stats.mined === 0) return touch ? 'Left thumb: move · Right thumb: aim + mine' : `${keys.move()} to move · Aim with mouse · Hold click or ${keys.K('mine')} to mine`;
   if (g.cargoRoom() <= 0) return fullLine(g); // S-119a: a Relay named after two far fills
   if (primedHere(g) && g.mode === 'surge') return g.wake && g.wake.s === spireHere(g) ? 'Circle the core: beam the Glitches before they reach it' // S-23; B-051: this Spire's Wake
@@ -200,7 +201,7 @@ function updateHud() {
   const lumenSeen = seen(g, 'lumen'); // S-10: ● appears once you have held one
   const oreSeen = [seen(g, 'tide'), seen(g, 'calx')]; // S-49: ≈ / ⬟ the same way (never in a 160 world: none there)
   const scanReady = g.scan.cooldown <= 0;
-  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.mined < 12, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), beamNote.line(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, ending.open, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), (lumenHint(g) || goalHint(g)) && coreCells(g), lumenHint(g), researchReady(g), spireNeed(g), spireTip(g), askHint(g), haulFar(g) && fullLine(g), haulCraft(g)].join('|'); // S-28: the primed hint
+  const key = [g.buffs.join(), g.bank.shard, g.bank.prism, g.bank.lumen, lumenSeen, g.bank.tide, g.bank.calx, oreSeen.join(), total, cap, Math.ceil(g.player.integrity), g.inNexus(), input.usingTouch, g.stats.mined > 0, g.stats.mined < 12, g.stats.upgrades, panelOpen, !!g.research.scanner, scanReady, unlockedModes(g).length, g.beamMode, g.craft.beacon, g.craft.relay, g.craft.sink, g.craft.ward, g.craft.decoy, g.craft.geode, g.craft.last, liftHint(g, input.usingTouch, keys), liftKind(g), placeMenu.hintOn(), beamNote.line(), g.ringNow, primedHere(g), g.mode, !!g.wake, !!g.wakeBlock, ending.open, g.anomaly.near, !!g.research.echo, orderLabel(g), g.heat > 0.3 && !g.heatState.taught, temperHint(g), knotHint(g), g.nexusLevels.lens && callBlock(g), g.tutorial && g.tutorial.step, prismWallHint(g), (lumenHint(g) || goalHint(g)) && coreCells(g), lumenHint(g), researchReady(g), spireNeed(g), spireTip(g), askHint(g), haulFar(g) && fullLine(g), haulCraft(g), defendHint(g)].join('|'); // S-28: the primed hint
   if (key !== lastHud) {
     lastHud = key;
     $('bank-shard').textContent = g.bank.shard;
@@ -266,6 +267,7 @@ function updateHud() {
     if (ev === 'beacon') { toast(placeToast(g.placeKind, g.placeResult, g), 1400, NOW); if (g.placeResult === 'placed' || g.placeResult === 'picked') persist(); } // S-16, S-22, S-34
     if (ev === 'work') { toast(workToast(g.works.last), 3200, KEEP); persist(); } else if (ev === 'wander') { toast(wanderToast(g.wander.last), 3200, KEEP); persist(); } else if (ev === 'wander-dive') toast(WANDER_DIVE, 2600, KEEP); // S-118a1, S-118b
     if (ev === 'ask') { toast(askToast(g.askPaid), 3200, KEEP); persist(); } // S-116b
+    if (ev === 'defend-end') { const s = defendToast(g); if (s) toast(s, 3800, KEEP); persist(); if (panelOpen) renderPanel(); } // S-129
     if (ev === 'road') toast(g.road.say, 2600, KEEP); // S-117a: once a world
     if (ev === 'weather-start' && !carded('weather')) g.weather.kind === 'storm' ? toast(`Static storm — more Glitches for ${weatherLeft(g) || WEATHER_S} s`, 3200, KEEP) : toast(auroraLine(weatherLeft(g) || WEATHER_S), AURORA_TOAST_MS, KEEP); // S-33, D-528
     if (ev === 'rift-open' && !carded('rift')) toast(g.rift.open && g.rift.open.called ? `Rift called — ${RIFT_CALL_COST} ▲` : 'A rift opened nearby', 3200, KEEP); // S-57a, S-63
@@ -405,13 +407,13 @@ function renderPanel() {
     list.appendChild(craftRow('beacon', WORDS.beacon, BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
     list.appendChild(craftRow('relay', WORDS.relay, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower. Beside a lit road: 7 cells.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
-    list.appendChild(calmNote(g, craftRow('ward', WORDS.ward, WARD_STOCK, WARD_COST, canCraftWard, craftWard))); // S-56
+    list.appendChild(calmNote(g, craftRow('ward', WORDS.ward, WARD_STOCK, WARD_COST, canCraftWard, craftWard), WORDS.calmGuard)); // S-56
     list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it. Beside a lit road it grows 50 % faster.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
   } else if (panelTab === 'research') { researchSaid(g);
     for (const r of RESEARCH) {
       list.appendChild(researchRow(r));
       if (r.id === 'echo' && g.research.echo) for (const k of ECHO_ROWS) { // S-70: Focus / Volley / Tether under the Echo row
-        const row = upgradeRow(echoRowDef(k), g.echoLevels[k], { lumen: echoLevelCost(g, k) }, canBuyEchoLevel(g, k), () => buyEchoLevel(g, k)); list.appendChild(k === 'volley' ? calmNote(g, row) : row); } // Volley is Defend's alone
+        const row = upgradeRow(echoRowDef(k), g.echoLevels[k], { lumen: echoLevelCost(g, k) }, canBuyEchoLevel(g, k), () => buyEchoLevel(g, k)); list.appendChild(k === 'volley' ? calmNote(g, row, WORDS.calmGuard) : row); } // Volley is Defend's alone
       if (r.id === 'arc' && g.research.arc) for (const k of ARC_ROWS) // S-126: Jumps / Power under the Arc row
         list.appendChild(upgradeRow(arcRowDef(k), g.arcLevels[k], { lumen: arcLevelCost(g, k) }, canBuyArcLevel(g, k), () => buyArcLevel(g, k)));
     }
@@ -421,7 +423,7 @@ function renderPanel() {
       list.appendChild(tip);
     }
   } else if (panelTab === 'nexus') {
-    const ll = nexusLeanLine(g); if (ll) list.appendChild(ll); { const a = askRow(g, log.log, renderPanel); if (a) list.appendChild(a); const t = thievesRow(g, () => { renderPanel(); persist(); }); if (t) list.appendChild(t); } // S-128 // S-100b: the world's leaning, on top; S-116b: the Nexus asks
+    const ll = nexusLeanLine(g); if (ll) list.appendChild(ll); { const a = askRow(g, log.log, renderPanel); if (a) list.appendChild(a); const d = defendRow(g, closePanel); if (d) list.appendChild(d); const t = thievesRow(g, () => { renderPanel(); persist(); }); if (t) list.appendChild(t); } // S-128 // S-100b: the world's leaning, on top; S-116b: the Nexus asks
     for (const u of NEXUS_UPGRADES) {
       if (u.kiln && !chartOn(g)) continue; // S-52: no Chart row in a 160 world
       const lvl = g.nexusLevels[u.id];
@@ -535,7 +537,7 @@ function frame(now) {
     if (input.consume('matrix')) { mapView.close(); panelOpen ? closePanel() : openPanel(); }
     // S-96c2: Esc closes layers in back.js (one order with Android back); with none open in play it opens the pause menu (S-114a)
     if (input.consume('escape') && !paused && !panelOpen && !ending.open && !game.endSeq && back.top() === 'play') pause.show();
-    if (panelOpen && !game.inNexus()) closePanel();
+    if (panelOpen && !game.inNexus()) closePanel(); if (panelOpen) defendTick(game);
     const sp = renderer.worldToScreen(game.player.x, game.player.y);
     // S-11/S-13: F or Q pressed while paused or under the Matrix is dropped, never queued; during a hitstop it waits (B-024).
     const take = k => (paused || panelOpen || game.hitstop <= 0) && input.consume(k);
@@ -562,7 +564,7 @@ function frame(now) {
   }
   // S-44: the music bed follows the world (silent under the Ending sequence / card); on the title the calm Hearth bed plays (S-114a).
   const boss = updateBossBar(game, paused || panelOpen || ending.open || !!game.endSeq || mapView.open || sheetUp()); // S-103c1: banner + boss music, one rule
-  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: !!game.wake, ending: ending.open || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game), wander: wanderHum(game) } : TITLE_MUSIC);
+  music.update(dt, game && !game.demo && !paused ? { ring: game.ringNow, mode: game.mode, wake: held(game), ending: ending.open || !!game.endSeq, rumble: burrowerRumble(game), boss: boss ? boss.ring : null, heart: triadBare(game), wander: wanderHum(game) } : TITLE_MUSIC);
   tickToast(dt);
   requestAnimationFrame(frame);
 }

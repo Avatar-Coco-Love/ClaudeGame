@@ -10,6 +10,7 @@ import { CELL, T, BORDER, KINDS, NEXUS_RADIUS, VAULT_HALF } from './config.js';
 import { WANDER_EVERY_S, WANDER_IN, WANDER_SPEED, WANDER_S, WANDER_NEAR, WANDER_KEEP_S, WANDER_TRIES, WANDER_PASS, WANDER_LOOK, WANDER_CURVE, WANDER_TURN,
   WANDER_CLEAR, WANDER_NEXUS, WANDER_BORE, WANDER_LEAD, WANDER_HIT, WANDER_HURT_S, WANDER_FADE_S, WANDER_RETRY_S, WANDER_PAY, ANTI_R, KNOT_SEAL } from './config-2.js';
 import { seededStream } from './world.js';
+import { held } from './mods.js';
 import { SPIRE_HALF } from './spire.js';
 
 const STEP = 0.5, STEPS = Math.ceil(WANDER_S * WANDER_SPEED / STEP), FAN = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6].map(k => k * Math.PI / 12);
@@ -82,7 +83,7 @@ export function callWanderer(game) {
 }
 
 /** Whatever else is going on goes first: a visit due meanwhile waits. */
-const waits = (game, sheet) => sheet || game.inNexus() || !!game.rift.open || !!game.weather.kind || !!game.wake || !!game.endSeq || !!game.bossAwake;
+const waits = (game, sheet) => sheet || game.inNexus() || !!game.rift.open || !!game.weather.kind || held(game) || !!game.endSeq || !!game.bossAwake;
 
 function bore(game, x, y) {
   const w = game.world, R = WANDER_BORE;
@@ -141,5 +142,5 @@ export function updateWander(game, dt, sheet = false) {
   const hit = beamed(game, v, dt); v.hurt = hit ? v.hurt + hit : Math.max(0, v.hurt - dt);
   if (v.hurt >= WANDER_HURT_S) { leave(v, 'beam'); game.audio.wanderDive(); if (!v.paid) game.notify('wander-dive'); return; }
   if (v.close && !v.paid && (v.near += dt) >= WANDER_KEEP_S) give(game, v);
-  if (v.s >= WANDER_S * WANDER_SPEED || game.wake || game.endSeq || game.bossAwake) leave(v, 'end');
+  if (v.s >= WANDER_S * WANDER_SPEED || held(game) || game.endSeq || game.bossAwake) leave(v, 'end');
 }

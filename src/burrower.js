@@ -15,7 +15,7 @@ import {
   BURROW_DMG, BURROW_DODGE, BURROW_BITE, BURROW_AWAY, BURROW_TRIP_S, BURROW_LEASH, BURROW_R, BURROW_RGB, MUSIC_RUMBLE,
 } from './config.js';
 import { glitchTier } from './glitch.js';
-import { thievesOn } from './mods.js';
+import { thievesOn, held } from './mods.js';
 
 const DIG = new Set([T.EMPTY, T.ROCK, T.DENSE, T.CRYSTAL, T.PRISM, T.LUMEN, T.TIDE, T.CALX]);
 const isOre = t => !!(MATERIAL[t] && MATERIAL[t].yield);
@@ -122,7 +122,7 @@ function lunge(game, b) {
 export function updateBurrower(game, dt) {
   const s = game.burrow, p = game.player, w = game.world;
   if (!s || s.off) return;
-  if (game.endSeq || game.wake) { clearBurrower(game); return; }
+  if (game.endSeq || held(game)) { clearBurrower(game); return; }
   const pcx = Math.floor(p.x / CELL), pcy = Math.floor(p.y / CELL);
   const inKiln = w.profile.rings > KILN_RING && w.ring(pcx, pcy) === KILN_RING;
   if (!s.b) {

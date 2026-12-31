@@ -5,7 +5,7 @@ import { drawPulseMarks } from './beam.js';
 import { CELL, CHUNK, T, RESOURCE, ORE_KIND, NEXUS_RADIUS, LIGHT_RADIUS, GLITCH_FADE_S, GLITCH_R, GLITCH_COLORS, SCAN_RADIUS, SCAN_SPEED, SCAN_RING_GLOW, PULSE_RANGE, BEACON_GLOW, WAKE_FRAME_PX, ANOMALY_KINDS, PICKUP_FRAMES } from './config.js';
 import { markAlpha } from './research.js';
 import { paintMiniCell, drawMinimap, drawNexusPointer, drawRiftPointer, drawSticks } from './hud.js';
-import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js'; import { drawWander } from './wanderview.js';
+import { drawBeacons, drawRelays } from './craft.js'; import { drawRoads, drawRoadPreview } from './road.js'; import { drawHomeRing } from './home.js'; import { drawWorks } from './work.js'; import { drawTies } from './power.js'; import { drawDefend, drawWaysIn } from './defendview.js'; import { drawWander } from './wanderview.js';
 import { drawSinks } from './heatsink.js';
 import { drawWards } from './ward.js'; import { drawHail } from './hail.js';
 import { drawDecoys } from './decoy.js';
@@ -245,6 +245,7 @@ export class Renderer {
     drawRipples(this, ctx, left, top, vw, vh); // S-87c: its rings read through the dark too
     drawMotes(this, ctx); // S-54: motes glow, so they read through the dark
     drawHunters(this, ctx); // S-72: Tracers + their trail, likewise
+    drawDefend(this, ctx, left, top, vw, vh); // S-129: the pot, the raiders, the ranks held
     drawHomeRing(this, ctx, left, top, vw, vh); // S-116a: how far ore banks itself
     drawRoadPreview(this, ctx); // S-117d: only cells already explored
     drawWander(this, ctx, left, top, vw, vh); drawHail(this, ctx); // S-118b: seen coming; S-115b: the ring pulse at a kind just met
@@ -252,7 +253,7 @@ export class Renderer {
     ctx.restore();
 
     drawNexusPointer(this, ctx);
-    drawRiftPointer(this, ctx); // S-57b: toward an open rift off screen
+    drawWaysIn(this, ctx); drawRiftPointer(this, ctx); // S-57b: toward an open rift off screen
     drawSticks(ctx, input);
     drawMinimap(this);
   }

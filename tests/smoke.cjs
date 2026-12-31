@@ -113,7 +113,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
     ['oreping', 'S-106b2'], ['tempermap', 'S-94b2'], ['knot', 'S-99a'], ['knotview', 'S-99b1'], ['knotmap', 'S-99b3'], ['seam', 'S-102a'],
     ['seamview', 'S-102b'], ['triad', 'S-103a'], ['triadview', 'S-103c2'], ['anti', 'S-107a'], ['antiview', 'S-107c1'], ['bossbar', 'S-103c1'],
     ['tutorial', 'S-104a'], ['grow', 'S-93a'], ['burrower', 'S-53'], ['mote', 'S-54'], ['tracer', 'S-72'], ['decoy', 'S-77a'], ['pincer', 'S-73a'],
-    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['findcard', 'S-123'], ['ask', 'S-116b'], ['thieves', 'S-128'], ['setrock', 'S-117c'], ['haul', 'S-119a'], ['lumenline', 'S-119b'], ['wander', 'S-118b'],
+    ['feint', 'S-78a'], ['weave', 'S-79a'], ['placemenu', 'S-114b'], ['beamnote', 'D-483'], ['homelight', 'S-116a'], ['works', 'S-118a1'], ['power', 'S-117b'], ['hail', 'S-115b'], ['findcard', 'S-123'], ['ask', 'S-116b'], ['thieves', 'S-128'], ['defend', 'S-129'], ['setrock', 'S-117c'], ['haul', 'S-119a'], ['lumenline', 'S-119b'], ['wander', 'S-118b'],
   ]) await require(`./${f}.cjs`).nodeChecks(check).catch(e => check(`${id} ${f} checks ran`, false, e.message));
   await require('./weaveseal.cjs').nodeChecks(check).catch(e => check('S-79b weave seal checks ran', false, e.message));
   await require('./facets.cjs').nodeChecks(check).catch(e => check('S-80 facets checks ran', false, e.message));
@@ -488,7 +488,7 @@ const unchanged = require('./unchanged.cjs'), before = unchanged.snap(); // D-38
       ['turns', 'TURNS_SHOT', 'D-520 turns browser checks'], ['bank', 'BANK_SHOT', 'F-7 bank browser checks'],
       ['homelight', 'HOME_SHOT', 'S-116a home light browser checks'], ['works', 'WORK_SHOT', 'S-118a1 works browser checks'],
       ['power', 'POWER_SHOT', 'S-117b power browser checks'], ['findcard', 'FIND_SHOT', 'S-123 findcard browser checks'],
-      ['hail', 'HAIL_SHOT', 'S-115b hail browser checks'], ['ask', 'ASK_SHOT', 'S-116b ask browser checks'], ['thieves', 'THIEVES_SHOT', 'S-128 thieves browser checks'],
+      ['hail', 'HAIL_SHOT', 'S-115b hail browser checks'], ['ask', 'ASK_SHOT', 'S-116b ask browser checks'], ['thieves', 'THIEVES_SHOT', 'S-128 thieves browser checks'], ['defend', 'DEFEND_SHOT', 'S-129 defend browser checks'],
       ['setrock', 'SETROCK_SHOT', 'S-117c set rock browser checks'], ['wander', 'WANDER_SHOT', 'S-118b wander browser checks'],
       ['log', 'LOG_SHOT', 'S-115a Log browser checks'], ['guide', 'GUIDE_SHOT', 'S-81 Guide browser checks'],
       ['feedback', 'FEEDBACK_SHOT', 'S-96b Feedback browser checks'],

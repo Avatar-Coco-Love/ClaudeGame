@@ -45,4 +45,4 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - **The boss layer and the Kiln's Surge music on a phone:** −86 and −77 dBFS through a small speaker (the Veil's music: −62). Mood, not news. Give them a thin voice if a player misses music at a boss.
 - **Audit 449** (sweep in-session: builds 445–448; D-546). B-215, B-216 fixed. Open:
   - **A bolide picked up by accident** (Q-062, Design 452): it latches on a touch and nothing lets it go but the Nexus or a death. The mining bot hung on one 244 times in 32 runs.
-  - **Arc Beam's own row** says "2 more" while Arc Jumps under it may say 3 or 4. "hits jump to more of the same ore or creature" goes in with the next build that reruns the gates anyway (`config.js`): S-129.
+  - ✅ (450) **Arc Beam's own row** says "2 more" while Arc Jumps under it may say 3 or 4. "hits jump to more of the same ore or creature" goes in with the next build that reruns the gates anyway (`config.js`): S-129.

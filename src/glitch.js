@@ -11,6 +11,7 @@ import {
 import { makeSpitter, spitterStep, updateBolts } from './spitter.js';
 import { wakeContact } from './wake.js';
 import { stormOn } from './weather.js';
+import { held } from './mods.js';
 import { collides, moveBody } from './body.js';
 
 export function updateGlitches(game, dt) {
@@ -18,7 +19,7 @@ export function updateGlitches(game, dt) {
   const distFromNexus = Math.hypot(p.x - game.nexus.x, p.y - game.nexus.y);
   const storm = stormOn(game); // S-33: faster spawns and a higher cap outside the Nexus's 2-radius calm
   const maxCount = distFromNexus < NEXUS_RADIUS * 2 ? 1 : Math.min(GLITCH_CAP, GLITCH_CAP_BASE + Math.floor(distFromNexus / GLITCH_CAP_STEP_PX)) + (storm ? STORM_CAP_ADD : 0);
-  if (!game.wake) game.spawnTimer -= dt; // S-23: natural spawns pause while a Wake runs (wake.js spawns its own)
+  if (!held(game)) game.spawnTimer -= dt; // S-23, S-129: natural spawns pause while a Wake or a defence runs (wake.js spawns its own)
   if (game.spawnTimer <= 0) {
     game.spawnTimer = (GLITCH_SPAWN_S[0] + game.rng['glitch-spawn']() * GLITCH_SPAWN_S[1]) * (storm ? STORM_SPAWN_MUL : 1);
     if (game.enemies.length < maxCount) trySpawnGlitch(game, distFromNexus);

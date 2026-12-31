@@ -37,15 +37,21 @@ function build(w, f, cx, cy) {
   bfs(w, f.d, cx, cy, false);
   if (t0) { f.ms = performance.now() - t0; f.msMax = Math.max(f.msMax || 0, f.builds > 1 ? f.ms : 0); }
 }
-function bfs(w, d, cx, cy, woven) {
+/** S-129 (defend.js): steps from every open cell within `r` cells of (cx, cy), woven and set rock open. The caller keeps the clock. */
+export function ringField(w, f, cx, cy, r) { f.cx = cx; f.cy = cy; f.ver = w.breaks; f.builds++; bfs(w, f.d, cx, cy, true, true, r); }
+function bfs(w, d, cx, cy, woven, set = false, r = 0) {
   const cells = w.cells, W = w.w, H = w.h, x0 = cx - FLOW_FIELD, y0 = cy - FLOW_FIELD;
   d.fill(-1);
   const open = (lx, ly) => {
     const x = x0 + lx, y = y0 + ly; if (x < 0 || y < 0 || x >= W || y >= H) return false;
-    const c = cells[y * W + x]; return c === 0 || (woven && c === T.WOVEN);
+    const c = cells[y * W + x]; return c === 0 || (woven && c === T.WOVEN) || (set && c === T.SET);
   };
   let head = 0, tail = 0;
   Q[tail++] = FLOW_FIELD * SIDE + FLOW_FIELD; d[Q[0]] = 0;
+  for (let j = -Math.ceil(r); j <= r; j++) for (let i = -Math.ceil(r); i <= r; i++) {
+    const k = (FLOW_FIELD + j) * SIDE + FLOW_FIELD + i;
+    if (d[k] < 0 && Math.hypot(i, j) < r && open(FLOW_FIELD + i, FLOW_FIELD + j)) { d[k] = 0; Q[tail++] = k; }
+  }
   while (head < tail) {
     const i = Q[head++], v = d[i] + 1, lx = i % SIDE, ly = (i - lx) / SIDE;
     if (lx + 1 < SIDE && d[i + 1] < 0 && open(lx + 1, ly)) { d[i + 1] = v; Q[tail++] = i + 1; }
