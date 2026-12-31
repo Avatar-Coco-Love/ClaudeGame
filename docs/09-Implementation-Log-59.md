@@ -46,5 +46,5 @@ Continues `09-Implementation-Log-58.md` (part 58 at 7 KB after session 446). New
 | 5 | | 26 / 86 / 94 | 99 / – / 100 |
 
 - Surge at rank 1: nine touches a defence, no death. All 24 worlds had a tunnel long enough.
-- Seen at 390 × 844 and 320 × 568 Large: row, ways in, a raider with its piece, the pot at 8 of 12, the segment. The row's ranks and button went under its text: beside it the rank buttons were 29 px wide at 320.
+- Seen at 390 × 844 and 320 × 568 Large: row, ways in, a raider with its piece, the pot at 8 of 12, the segment. The row's ranks and button went under its text: beside it the rank buttons were 29 px wide at 320. The row was made two lines shorter after `ask.cjs` found it pushing an upgrade off the sheet at 390 × 844.
 - Not checked by a person: whether 4 min is the right wait, and whether the raiders read well against a bright Nexus.

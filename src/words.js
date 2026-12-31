@@ -19,8 +19,7 @@ export const WORDS = {
   thievesOn: 'On. Thieves come for your cargo. Shoot them: each one pays, and most give back what they took.', // a swarm pays once; a bite is gone
   calm: 'Nothing comes in calm Drift. Turn on Thieves at the Nexus.', // the Lure: raiders don't follow a Decoy
   calmGuard: 'Nothing comes in calm Drift. Defend the Nexus, or turn on Thieves there.', // Ward, the Echo's Volley: raiders come in Drift too (S-129)
-  defend: 'Raiders come up your tunnels for this pot of ore. Shoot them. What is left after three waves is yours.',
-  defendSafe: 'Your own ore is never at risk.',
+  defend: 'Raiders come up your tunnels for this pot. What is left is yours. Your own ore is safe.',
   defendDig: 'Dig a longer tunnel first.', defendBusy: 'Not while something else is awake.', defendRun: 'They are coming!',
   defendNow: 'Shoot the raiders before they reach the Nexus',
   calmNews: 'Drift is calm now. Thieves are a switch at the Nexus.', // once, to a world older than the switch

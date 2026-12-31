@@ -141,7 +141,7 @@ body:not(.touch) #place-more:empty { display: none; }
 .mod-row small { display: block; margin-top: 3px; font-size: calc(12px * var(--ts)); line-height: 1.35; color: var(--dim); }
 .mod-row button { min-width: 72px; min-height: 40px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; } .mod-row button[aria-checked=true] { border-color: var(--cyan); background: rgba(46,242,255,.14); color: #fff; }
 .mod-row.defend { flex-direction: column; align-items: stretch; } .d-ranks { display: flex; gap: 4px; margin-top: 7px; } .mod-row .d-ranks button { flex: 1; min-width: 0; } /* S-129 */
-.d-ranks button.held { border-color: rgb(226,208,255); } .d-ranks button.on { background: rgba(226,208,255,.22); color: #fff; } .d-ranks button:disabled, .d-go:disabled { opacity: .4; } .mod-row .d-why { color: var(--gold); min-height: 1.35em; }
+.d-ranks button.held { border-color: rgb(226,208,255); } .d-ranks button.on { background: rgba(226,208,255,.22); color: #fff; } .d-ranks button:disabled, .d-go:disabled { opacity: .4; } .d-why { color: var(--gold); }
 .calm-note { margin-top: 3px; font-style: italic; }
 .ask-line { flex: 1; min-width: 0; } .ask button { min-height: 32px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line); background: transparent; font-weight: 600; font-size: calc(13px * var(--ts)); }
 .research-hint { padding: 12px 0 4px; border-top: 1px solid rgba(90,120,255,.15); font-size: calc(13px * var(--ts)); color: var(--gold); text-align: center; }

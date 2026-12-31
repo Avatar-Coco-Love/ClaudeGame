@@ -21,17 +21,18 @@ export function defendRow(g, begun) {
   if (g.tutorial) return null;
   const top = topRank(g);
   if (pickFor !== g || top !== topWas) { pickFor = g; topWas = pick = top; }
-  const row = el('div', 'mod-row defend'), text = el('span'), b = el('button', '', 'Defend'), ranks = el('div', 'd-ranks'), line = el('small', 'd-line'), say = el('small', 'd-why');
+  const row = el('div', 'mod-row defend'), text = el('span'), b = el('button', '', 'Defend'), ranks = el('div', 'd-ranks'), line = el('small', 'd-line'), pot = el('span'), say = el('span', 'd-why');
   row.id = 'defend'; ranks.setAttribute('role', 'group'); ranks.setAttribute('aria-label', 'Rank'); say.setAttribute('role', 'status');
   const show = () => {
-    line.replaceChildren(`Rank ${pick} of ${DEFEND_RANKS}${pick <= g.defend.held ? ', held' : ''}: up to `, ore(DEFEND_POT[pick - 1]));
+    pot.replaceChildren(`Rank ${pick} of ${DEFEND_RANKS}${pick <= g.defend.held ? ', held' : ''}: up to `, ore(DEFEND_POT[pick - 1]));
     [...ranks.children].forEach((e, i) => { e.classList.toggle('on', i + 1 === pick); e.setAttribute('aria-pressed', i + 1 === pick); });
   };
   for (let r = 1; r <= DEFEND_RANKS; r++) {
     const e = el('button', r <= g.defend.held ? 'held' : '', String(r)); e.type = 'button'; e.disabled = r > top; e.setAttribute('aria-label', `Rank ${r}${r > top ? ', not open yet' : r <= g.defend.held ? ', held' : ''}`);
     e.addEventListener('click', () => { pick = r; show(); }); ranks.append(e);
   }
-  text.append(el('b', '', 'Defend the Nexus'), el('small', '', `${WORDS.defend} ${WORDS.defendSafe}`), ranks, line, say);
+  line.append(pot, say); // one line where it fits: the row must not push the upgrades off a phone's sheet
+  text.append(el('b', '', 'Defend the Nexus'), el('small', '', WORDS.defend), ranks, line);
   b.type = 'button'; b.className = 'd-go'; b.addEventListener('click', () => { if (startDefend(g, pick)) begun(); });
   row.append(text, b); show(); fill(g, say, b);
   return row;
