@@ -20,3 +20,16 @@ Continues `09-Implementation-Log-57.md` (part 57 at 7 KB after session 441). New
 - **D-539:** `findText(id, mode, left, lock)`, `locks` in the Log's key. The first wording made the Log's row 336 px high at 320 px Large (limit 240); cut to what fits.
 - Toast under the Nexus sheet: `toast.js` writes both lines.
 - Viewed at 390 × 844: a star refused, asleep, and "Deposited" over the sheet.
+
+## Audit 444 — the newest code; two warnings a phone could not play; B-212, B-213 (v1.40.385, D-541)
+- No subagent tool: sweep in-session (D-232), newest first: `anomaly`, `home`, `toast`, `finds`, `findcard`, `hail`, `log`, `logui`, `endcard`, the held drones in `music`, and what they stand on.
+- **B-212 fixed** (the lead from 443): the second ring's locked vault never told its rule. After the Shoal's card a player met the Kiln's ring, whose beam only sparks grey, and nothing said why, no dot on ▤ either; the words were in the Log, unmarked. Each ring's now has a card of its own (`untoldRow`; `locks` holds 1 met, 2 told).
+- **B-213 fixed** (F-16's kind, open since 443): through the phone model the Burrower's rumble stood at −97 dBFS and the Heart-bare tone at −91, the music at −62. The rumble warns of the hardest hit in the Kiln: on a phone there was no sound of it. Each has a thin voice now: −61 and −60; on headphones ≤ 1 dB louder, all old ceilings hold.
+- Same measure, not changed: the boss layer −86, the Kiln's Surge music −77 (`04-Roadmap-12.md`).
+- Radiance's words said only ore you break; since 443 all loose ore in the light banks.
+- **Read and right:** a refused star (a kind on, asleep, beside a Relay, just taken), loose ore against Motes, buffs and a full hold, the toast's two lines, both lock texts against `lock.js`, D-534 … D-540 against the code. No `confirm()`. No file over 600 lines.
+- **Performance:** `perf.cjs` on a phone's screen: drawing takes 3.3–6.3 ms a frame in all seven scenes it reached, no scene stands out (cut off before the pack).
+- **Proof:** on v1.40.384 the new checks in `findcard.cjs` and `audio.cjs` fail.
+- Sessions 435–438 → `archive/`.
+- Viewed at 390 × 844: the Kiln vault's card, met after the Shoal's.
+- **Workflow review** (D-138). Too little: a limit written into a decision ("only in the Log") went out without asking what the player sees at that moment; and one deep sound was fixed while its two siblings were noted for later, though one measuring run covers all three. When a fault has siblings, measure them in the same PR. Too much: nothing new.

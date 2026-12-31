@@ -12,6 +12,7 @@
 // 1 = met, 2 = its words were read; not in met / done / told, so "of 19" is the finds'. An old Log has met none.
 // `told` (S-123): the kinds whose first-find card was shown (hail.js) or that were met when the Log was opened (S-124); a Log stored before it counts all it had met as told, as the fill does.
 // `locks` (D-539): which locked vaults were met ('tide' the Shoal's, 'flare' the Kiln's), so the Log says only their rules; a Log stored before it has met both.
+// 1 = met, 2 = its rule was told, by its own card or as the Log opened (D-541); a Log told of the row before that has read what it met.
 import { CELL, T, LIGHT_RADIUS, BEACON_RGB, CHORD_EDGE, SEEP_HUE, GEL_BEAD_RGB, SPIRE_MARK_COLOR, LOCK_RGB, GYRE_RING, KILN_RING, GYRE_RGB, BOSS_KEY_RGB, ANOMALY_KINDS, RIFT_RGB, GLITCH_COLORS, SPITTER_COLORS, BURROW_RGB, MOTE_RGB, TRACER_RGB, PINCER_RGB } from './config.js';
 import { BOLIDE_HUE, TEMPER_EDGE, KNOT_EDGE, SEAM_EDGE, TRIAD_HUE, ANTI_RGB, LOG_SCAN_S, WANDER_HUE, FEINT_INK } from './config-2.js';
 
@@ -98,11 +99,16 @@ export function cleanLog(v) {
     if (out.done[id] || has(v.met, id)) out.met[id] = 1;
     if (out.met[id] && (!v.told || has(v.told, id))) out.told[id] = 1;
   }
-  if (out.met.lock) for (const k of LOCKS) if (!v.locks || has(v.locks, k)) out.locks[k] = 1;
+  if (out.met.lock) {
+    const at = k => (v.locks && typeof v.locks === 'object' && Object.hasOwn(v.locks, k) && (v.locks[k] === 1 || v.locks[k] === 2) ? v.locks[k] : 0), split = LOCKS.some(k => at(k) === 2);
+    for (const k of LOCKS) if (!v.locks || at(k)) out.locks[k] = out.told.lock && !split ? 2 : v.locks ? at(k) : 1;
+  }
   for (const { id } of FOES) if (v.foes && typeof v.foes === 'object' && Object.hasOwn(v.foes, id) && (v.foes[id] === 1 || v.foes[id] === 2)) out.foes[id] = v.foes[id];
   return out;
 }
 
+/** Were a met kind's words never shown? A locked vault's are one a ring (D-541). */
+export const untoldRow = (log, id) => !!log.met[id] && (!log.told[id] || (id === 'lock' && !!log.locks && LOCKS.some(k => log.locks[k] === 1)));
 /** "?", 'met' or 'done' for a row id. */
 export const logState = (log, id) => (log.done[id] ? 'done' : log.met[id] ? 'met' : '?');
 export const logCounts = log => ({ met: Object.keys(log.met).length, done: Object.keys(log.done).length, of: LOG.length });
@@ -133,7 +139,7 @@ export function scanLog(log, g, { fill = false, events = [] } = {}) {
   if (log.met.lock && log.locks) for (const k of LOCKS) if (!log.locks[k] && lockSet(g, k).some(at(near))) { log.locks[k] = 1; changed = true; }
   const lit = fill ? nearCore(g) : near; // a creature is met now, never by the fill
   for (const r of FOES) if (!log.foes[r.id] && r.met(g, lit)) { log.foes[r.id] = 1; changed = true; }
-  if (fill && log.told) Object.assign(log.told, log.met); // what an existing save has seen needs no card
+  if (fill && log.told) { Object.assign(log.told, log.met); for (const k in log.locks) log.locks[k] = 2; } // what an existing save has seen needs no card
   base.set(g, was);
   return { met, done, changed };
 }
@@ -153,17 +159,18 @@ export class LogBook {
   /** Kept with what another tab wrote since (B-211): a kind met, told or done there stays so; the higher count stands. */
   write() {
     if (this.blocked()) return;
-    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); Object.assign(L.locks, o.locks); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); for (const id in o.foes) L.foes[id] = Math.max(L.foes[id] || 0, o.foes[id]); } } catch { /* junk: replaced */ }
+    try { const raw = this.storage.getItem(LOG_KEY); if (raw) { const o = cleanLog(JSON.parse(raw)), L = this.log; Object.assign(L.met, o.met); Object.assign(L.told, o.told); for (const id in o.done) L.done[id] = Math.max(L.done[id] || 0, o.done[id]); for (const k of ['foes', 'locks']) for (const id in o[k]) L[k][id] = Math.max(L[k][id] || 0, o[k][id]); } } catch { /* junk: replaced */ }
     try { this.storage.setItem(LOG_KEY, JSON.stringify(this.log)); this.fresh = false; } catch { this.fresh = false; }
   }
 
   /** Is there a kind or a creature met whose words were never shown? (the dot on ▤) */
-  get untold() { for (const id in this.log.met) if (!this.log.told[id]) return true; for (const id in this.log.foes) if (this.log.foes[id] === 1) return true; return false; }
+  get untold() { for (const id in this.log.met) if (untoldRow(this.log, id)) return true; for (const id in this.log.foes) if (this.log.foes[id] === 1) return true; return false; }
 
   /** The Log was read: every met kind and creature counts as told. Returns the ids that were new, in the rows' order. */
   tellAll() {
-    const L = this.log, ids = LOG.map(r => r.id).filter(id => L.met[id] && !L.told[id]);
+    const L = this.log, ids = LOG.map(r => r.id).filter(id => untoldRow(L, id));
     for (const id of ids) L.told[id] = 1;
+    for (const k in L.locks) L.locks[k] = 2;
     for (const { id } of FOES) if (L.foes[id] === 1) { L.foes[id] = 2; ids.push(id); }
     if (ids.length) this.write();
     return ids;

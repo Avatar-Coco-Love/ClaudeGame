@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.385 — 2026-12-30
+**Health check.** Two fixes, both for things you could miss.
+- The Shoal's and the Kiln's locked vaults open in different ways. Now each has its own card the first time you meet it. Before, only the first of the two had one.
+- On a phone you can now hear a Burrower digging near you, and the tone that says the Triad's Heart is open. Both were too deep for a small speaker.
+- Radiance now says what it does: all loose ore in its light banks itself.
+
 ## v1.40.384 — 2026-12-30
 **Small things you told us about.** Five of them, all from your feedback.
 - A star you can't take now tells you why: its power is already on, or it is asleep, and for how long. A sleeping star stays in sight as a small dim outline. Stars have a new shape, too.
@@ -68,21 +74,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 - The Guide opened from the title, before you press Continue, shows what you have unlocked in your own world.
 - Drift and Surge on the title can be chosen with the keyboard.
 - A damaged save that has lost its mode opens as a Drift world.
-
-## v1.40.375 — 2026-12-30
-**The game says what it means.** From the players' notes: the mode buttons do what they say, and ten things are explained in plain words.
-- The title is clear now. Continue names your world ("Your Drift world"); the Drift and Surge cards stand with New World, and its button says which one it starts.
-- Switch modes at the Nexus and whatever was hunting you is gone. The game says what changed, and the panel says what the mode does.
-- Drift tells the truth: nothing can hurt you, but creatures far out may take some of your cargo.
-- New words for the Ward, Beacon, Relay, Knot, old work, Spire panels, Seep, Wanderer, the green sky and Prisms: what it is and what it does for you.
-
-## v1.40.374 — 2026-12-30
-**Players' feedback, second round: written down, no change in play.** Two players' notes are now a numbered list, so none gets lost. First up: Continue and the Drift / Surge switch doing what they say, then three save slots, then a game that explains itself better.
-
-## v1.40.373 — 2026-12-29
-**Planning, no change in play.** Measured and drawn up next: a map that opens close on what you have explored and tells you how far out the Spires stand, and a Burrower that steals less in Drift.
-
-## v1.40.372 — 2026-12-28
-**Late turns work.** From the play-tester's report: his biggest snag was the ship stopping dead when he turned into a side tunnel a moment too late.
-- Press the turn a little early or a little late: your ship slides over and flies in, at its own speed. Before, it crept round the corner, or stopped.
-- Fly straight at a single rock and you slip round it. While you dig, your ship stays where you put it, as before.

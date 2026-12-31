@@ -6,7 +6,7 @@
 // core's light, so one held back too long waits for its next meeting, also after a reload. No DOM: say / show / busy / cue come from main.js.
 import { CELL, T, GYRE_RING, KILN_RING, RIFT_S } from './config.js';
 import { LOG_SCAN_S, HAIL_GAP_S, HAIL_FOE_R, HAIL_S } from './config-2.js';
-import { LOG, nearCore, logCounts } from './log.js';
+import { LOG, nearCore, logCounts, untoldRow } from './log.js';
 import { beamFoes } from './spitter.js';
 import { bossRead } from './bossbar.js';
 import { siteCharged } from './anomaly.js';
@@ -54,10 +54,14 @@ export class Hail {
   /** From LogBook: ids met and done for the first time ever. */
   hear(met, done) { if (met.length) this.t = 0; this.done.push(...done); }
 
-  /** The kind whose card would open now ({ id, at }), or null. */
+  /** The kind whose card would open now ({ id, at, lock: which locked vault }), or null. */
   next(g, log) {
     if (this.gap > 0 || g.demo || g.tutorial || g.endSeq || this.busy()) return null;
-    for (const id of ORDER) { if (!log.met[id] || log.told[id] || held(g, id)) continue; const at = inLight(g, id); if (at) return { id, at }; }
+    for (const id of ORDER) {
+      if (!untoldRow(log, id) || held(g, id)) continue;
+      const at = inLight(g, id), lock = at && id === 'lock' ? lockNear(g, at) : undefined;
+      if (at && !(lock && log.locks[lock] === 2)) return { id, at, lock }; // D-541: each ring's locked vault has a card of its own
+    }
     return null;
   }
   /** The card says it, so its event's toast needn't (main.js, as the event comes). */
@@ -73,9 +77,9 @@ export class Hail {
     if (this.t > 0) return;
     this.t = LOG_SCAN_S;
     const f = this.next(g, log); if (!f) return;
-    log.told[f.id] = 1; this.told(); this.gap = HAIL_GAP_S; this.pulse = null; this.cue();
+    log.told[f.id] = 1; if (f.lock) log.locks[f.lock] = 2; this.told(); this.gap = HAIL_GAP_S; this.pulse = null; this.cue();
     const left = f.id === 'weather' ? weatherLeft(g) : f.id === 'rift' ? Math.max(1, Math.ceil(g.rift.open.t0 + RIFT_S - g.stats.time)) : 0;
-    this.show(f.id, g.mode, left, () => { if (Number.isFinite(f.at.x)) this.pulse = { x: f.at.x, y: f.at.y, hue: ROW.get(f.id).hue, t: 0, g }; }, f.id === 'lock' && lockNear(g, f.at) || undefined);
+    this.show(f.id, g.mode, left, () => { if (Number.isFinite(f.at.x)) this.pulse = { x: f.at.x, y: f.at.y, hue: ROW.get(f.id).hue, t: 0, g }; }, f.lock);
   }
 }
 

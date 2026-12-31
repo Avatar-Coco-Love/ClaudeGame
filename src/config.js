@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.384';
+export const VERSION = '1.40.385';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -231,7 +231,7 @@ export const matrixCost = (u, level) => level < u.max ? upgradeCost(level) : OVE
 // Radiance widens the Nexus light + explored disc, and from level 1 ore broken inside that light banks itself (S-116a, D-486, home.js);
 // the deposit, heal and Glitch-repel radii stay fixed (D-002: no Surge-only safety buff).
 export const NEXUS_UPGRADES = [
-  { id: 'radiance', name: 'Radiance', desc: 'More light round the Nexus, and ore you break in it banks itself', max: 5,
+  { id: 'radiance', name: 'Radiance', desc: 'More light round the Nexus, and loose ore in it banks itself', max: 5,
     value: l => 320 + 96 * l, fmt: inCells,
     cost: l => ({ shard: 0, prism: [6, 12, 20, 30, 45][l] }) },
   // S-52 (D-143, supersedes D-009's "Prisms only" for this row): minimap knowledge only; a world with a Kiln only (chart.js).
@@ -412,7 +412,7 @@ export const MUSIC_BELL = { gain: 0.12, gapS: [3, 7], decayS: 0.8, attackS: 0.03
 export const MUSIC_PULSE = { gain: 0.09, bpm: 70, noteS: 0.2, attackS: 0.02, octave: 0, wakeRate: 1.5 };
 // S-53b: the Burrower rumble, a held low drone on the music bus while a Burrower is within `cells` of the core (both modes):
 // sine `hz` + triangle at 1.5×, lowpassed, wobbling at `wobbleHz`; level 0.5…1 by closeness, ramped over `rampS`.
-export const MUSIC_RUMBLE = { gain: 0.09, hz: 52, triMix: 0.35, lowpassHz: 240, wobbleHz: 6, wobble: 0.35, cells: 4, rampS: 0.5 };
+export const MUSIC_RUMBLE = { gain: 0.09, hz: 52, triMix: 0.35, lowpassHz: 240, wobbleHz: 6, wobble: 0.35, cells: 4, rampS: 0.5, air: [9, 0.3] }; // `air`: see MUSIC_WANDER (B-213: a phone played −97 dBFS of it, now −61)
 export const MUSIC_XFADE_S = 4, MUSIC_END_FADE_S = 3, MUSIC_LOOKAHEAD_S = 0.1, MUSIC_MAX_VOICES = 6;
 // S-47 Undertow (D-124, undertow.js): each CHUNK whose centre cell is in the Shoal (ring UNDERTOW_RING) draws, from
 // seededStream(seed, 'undertow') in chunk order, calm (UNDERTOW_CALM share) or a current of UNDERTOW_SPEED[0] + r × [1] px/s

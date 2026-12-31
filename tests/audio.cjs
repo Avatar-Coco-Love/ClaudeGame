@@ -198,6 +198,8 @@ async function browserChecks(browser, url, check, errors) {
   const veil = { ...heartSt(false), ring: 1, mode: 'drift' }; // the Kiln's music is itself all but silent there
   const wp = await pg.evaluate(renderMusic, [[[0, { ...veil, wander: 1 }]], 9, { only: 'wander', phone: true }]), mp = await pg.evaluate(renderMusic, [[[0, veil]], 9, { phone: true }]);
   check('F-16 the Wanderer is heard on a phone: through a small speaker (450 Hz up) its bed stands ≥ −65 dBFS and within 8 dB of the Veil\'s music there', wp.rmsDb >= -65 && wp.rmsDb >= mp.rmsDb - 8 && wp.rmsDb <= mp.rmsDb + 6, JSON.stringify({ bed: wp.rmsDb, music: mp.rmsDb }));
+  const low = {}; for (const [k, s] of [['rumble', kiln(1)], ['heart', heartSt(true)]]) low[k] = (await pg.evaluate(renderMusic, [[[0, s]], 9, { only: k, phone: true }])).rmsDb;
+  check('B-213 the Burrower\'s rumble and the Heart-bare tone are heard on a phone too: ≥ −65 dBFS through a small speaker, no louder than 6 dB over the Veil\'s music there', Object.values(low).every(v => v >= -65 && v <= mp.rmsDb + 6), JSON.stringify(low));
   // S-103c1 (D-400): the boss layer, a held low pulse while a boss is engaged, alone on the music bus at Music 50: off 0–4 s,
   // on 4–9 s (Kiln key; Drift, then Surge at 6.5: the same layer), off at 9. Held: under the boss sting's peak, beating
   // (a pulse, not a flat drone), low only; in by 1 s, silent 2 s after. Music 0 and Mute keep it silent.

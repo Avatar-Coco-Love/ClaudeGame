@@ -40,4 +40,6 @@ Continues the Debt list of `04-Roadmap-9.md` (7.6 KB at audit 424). Audits add h
   - **A first find's card is spent as it opens:** a page closed under it never shows it again (the Log keeps its text). Leave, unless a player asks.
   - ✅ (440) `main.js` stood at 599 of 600 lines: the ending's block is `endcard.js` now (580).
   - ✅ (443) The toast under a sheet (audit 435).
-- **Build 443** (D-540). Open: the Burrower's rumble and the Triad's Heart tone are as low as the Wanderer's was: measure them with `phone: true` (`music.cjs`). · The second kind of locked vault gets no card of its own.
+- **Build 443** (D-540). ✅ (444) The Burrower's rumble and the Triad's Heart tone on a phone (B-213). ✅ (444) The second kind of locked vault's card (B-212).
+- **Audit 444** (sweep in-session: Build 443, S-124, S-125, the drones; D-541). Open:
+  - **The boss layer and the Kiln's Surge music on a phone:** −86 and −77 dBFS through a small speaker (the Veil's music: −62). Mood, not news. Give them a thin voice if a player misses music at a boss.
