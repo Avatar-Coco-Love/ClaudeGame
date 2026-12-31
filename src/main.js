@@ -28,7 +28,7 @@ import { Renderer } from './render.js';
 import { Input } from './input.js';
 import { Audio } from './audio.js';
 import { Music } from './music.js';
-import { loadSettings, saveSettings } from './settings.js';
+import { loadSettings, saveSettings, takeSettings } from './settings.js';
 import { createDev } from './dev.js';
 import { registerOffline } from './pwa.js';
 import { back } from './back.js'; // S-96c2: Android back + Esc, one layer stack
@@ -127,7 +127,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
 
 const askBox = setupAskBox({ $, back }); // F-5
 const slotRow = setupSlots({ $, slots, askBox, changed() { drawTitle(); const s = slots.read(); if (s) selectMode(s.mode); } });
-addEventListener('storage', () => { if (onTitle()) drawTitle(); else if (slots.taken()) persist(); }); // another tab saved or deleted
+addEventListener('storage', e => { if (takeSettings(settings, e)) { applySettings(); keys.relabel(); } if (onTitle()) drawTitle(); else if (slots.taken()) persist(); }); // another tab saved or deleted
 $('continue').addEventListener('click', () => { const s = slots.read(); if (s) start(s); else drawTitle(); });
 $('tutorial-btn').addEventListener('click', () => start(null, null, true)); // S-104a (D-407): the stored save is never touched
 const showGrow = setupGrow({ $, slots, start, toast, askBox }); // S-93a (D-302): the title's Grow button

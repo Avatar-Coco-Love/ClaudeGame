@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.390 — 2026-12-31
+**Health check.** Two small fixes; the rest of the new things held up.
+- With the game open in two tabs, a setting or key you change in one now changes in the other too. Before, the other tab could quietly put the old one back.
+- The app's pictures and store text still said that creatures in Drift may take your cargo. They say what the title says now.
+
 ## v1.40.389 — 2026-12-31
 **Drift is calm now.** You told us thieves in Drift felt wrong when the title says nothing can hurt you.
 - Nothing comes for your cargo in Drift any more, in old worlds too, until you ask for it.

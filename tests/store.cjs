@@ -76,6 +76,10 @@ function run() {
     lens.every(([, l, n]) => l > 0 && l <= n), lens.map(([h, l, n]) => `${h} ${l}/${n}`).join(', '));
   check('S-96g1: the listing title is the app name; the full text says no ads, no account, offline, Drift and Surge',
     part('Title') === (m && m.name) && ['No ads', 'No account', 'offline', 'Drift', 'Surge'].every(w => part('Full description').includes(w)), part('Title'));
+  // B-216 (audit 449): the listing's Drift line is the game's own blurb (config.js MODES), so a change of one can't leave the other behind.
+  const blurb = (fs.readFileSync(path.join(ROOT, 'src/config.js'), 'utf8').match(/^  drift: \{ name: 'Drift', blurb: '([^']+)'/m) || [])[1] || '';
+  const line = (part('Full description').match(/^• Drift — (.+)$/m) || [])[1] || '';
+  check('B-216: the store listing says of Drift what the title says', !!blurb && line.toLowerCase() === blurb.toLowerCase(), `${line} | ${blurb}`);
   return out;
 }
 
