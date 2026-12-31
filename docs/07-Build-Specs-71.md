@@ -7,7 +7,7 @@ Continues `07-Build-Specs-70.md`. Step 6 of `04-Roadmap-14.md`, one PR each: **S
 |---|---|
 | S-126 ✅ | Its base and its Jumps row: no (D-526). Its Power row: no (D-538) |
 | S-127 ✅ | no (D-526) |
-| S-128 | no: Thieves only, off until switched on (D-526). Next: Long night (D-538), unspecced |
+| S-128 | no: Thieves only, off until switched on (D-526). Then Long night: S-131 (`-73`) |
 | S-129 | no: only the prize can be lost (D-538) |
 | S-130 | no: looks for the core (D-538) |
 

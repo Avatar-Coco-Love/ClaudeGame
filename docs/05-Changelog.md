@@ -3,6 +3,11 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.388 — 2026-12-31
+**Plans, nothing new on screen.** We measured two things you asked for and wrote down how they will work.
+- **Long night:** your own light gets weaker, and ore you mine in the light of a Beacon gives more.
+- **The ≡ button** will open the pause menu instead of leaving for the title.
+
 ## v1.40.387 — 2026-12-31
 **The Scanner has a job.** You told us it only showed what you could already see.
 - Ore deep in the rock is dim now. Ore at the edge of a tunnel shines as before, one block further in it is fainter, and deeper still it is only a shape in the stone. It lights up as you dig toward it. The map shows deep ore dimly too.
