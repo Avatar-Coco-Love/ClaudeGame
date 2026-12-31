@@ -319,6 +319,7 @@ export class Renderer {
       if (!r.target || r.target.frac <= 0 || seen.has(r.target)) continue;
       seen.add(r.target); this.drawCrackAt(ctx, r.target);
     }
+    if (b.on && b.arcs) for (const a of b.arcs) if (a.cell && a.cell.frac > 0) this.drawCrackAt(ctx, a.cell); // S-126: a jumped cell cracks too
   }
   drawCrackAt(ctx, { x, y, frac }) {
     ctx.save();

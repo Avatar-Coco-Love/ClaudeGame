@@ -8,6 +8,7 @@ import { createHudCard } from './hudcard.js';
 import { hallNote } from './hallmark.js'; import { burrowerRumble } from './burrower.js'; import { updateBossBar } from './bossbar.js'; import { triadBare } from './triad.js';
 import { canResearch, buyResearch } from './research.js';
 import { ECHO_ROWS, echoRowDef, echoLevelCost, canBuyEchoLevel, buyEchoLevel } from './echolevels.js';
+import { ARC_ROWS, arcRowDef, arcLevelCost, canBuyArcLevel, buyArcLevel } from './arclevels.js';
 import { unlockedModes } from './beam.js';
 import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
 import { sinksOn, canCraftSink, craftSink } from './heatsink.js';
@@ -410,6 +411,8 @@ function renderPanel() {
       list.appendChild(researchRow(r));
       if (r.id === 'echo' && g.research.echo) for (const k of ECHO_ROWS) // S-70: Focus / Volley / Tether under the Echo row
         list.appendChild(upgradeRow(echoRowDef(k), g.echoLevels[k], { lumen: echoLevelCost(g, k) }, canBuyEchoLevel(g, k), () => buyEchoLevel(g, k)));
+      if (r.id === 'arc' && g.research.arc) for (const k of ARC_ROWS) // S-126: Jumps / Power under the Arc row
+        list.appendChild(upgradeRow(arcRowDef(k), g.arcLevels[k], { lumen: arcLevelCost(g, k) }, canBuyArcLevel(g, k), () => buyArcLevel(g, k)));
     }
     if (RESEARCH.every(r => g.research[r.id] || !canResearch(g, r.id)) && !RESEARCH.every(r => g.research[r.id])) {
       const tip = document.createElement('div');

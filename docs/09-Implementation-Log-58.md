@@ -33,3 +33,10 @@ Continues `09-Implementation-Log-57.md` (part 57 at 7 KB after session 441). New
 - Sessions 435–438 → `archive/`.
 - Viewed at 390 × 844: the Kiln vault's card, met after the Shoal's.
 - **Workflow review** (D-138). Too little: a limit written into a decision ("only in the Log") went out without asking what the player sees at that moment; and one deep sound was fixed while its two siblings were noted for later, though one measuring run covers all three. When a fault has siblings, measure them in the same PR. Too much: nothing new.
+
+## Session 445 — Build: S-126, Arc (v1.40.386, D-542)
+- `arclevels.js` (as `echolevels.js`), `ARC_LEVELS` in `config-2.js`; `ARC_N`, `ARC_CELLS`, `ARC_MUL` are gone from `config.js`. Save format 51: `arcLevels`.
+- **Measured** (`tools/arcrun.mjs`, 24 seeds × 10 min, Deep, Drift, × the plain beam), as bought / both rows full: start 1.17 / 1.24, mid 1.08 / 1.27, max 1.12 / 1.39. Mid on seeds 101… and 201…: 1.06 / 1.26, 1.05 / 1.26; Surge 1.05 / 1.25. The ratios agree with Design 442; the ◆ a minute are 10 lower, since this probe starts at the Nexus and no stars are taken.
+- One row alone gives 1.12–1.14 × at mid, the two together 1.27: more jumps are worth more when each hits harder.
+- **`arc.cjs` moved with the design:** the ray × 0.8 → × 1; clusters 1.3–1.5 × → 1.6–1.9 × (now 1.69–1.79); rock 0.8 × → 1 ×. New: a jumped cell's crack (the old code kept none), levels, save, line width, rows in the browser. `arcrun` runs in the smoke.
+- Viewed: a vein with two jumped cells cracked (1280 × 800), the two rows at 390 × 844 (there ⅝ was unreadable, so percent).

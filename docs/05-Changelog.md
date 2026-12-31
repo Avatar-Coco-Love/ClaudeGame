@@ -3,6 +3,12 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.386 — 2026-12-31
+**The Arc beam earns its price.** You told us it felt no better than the plain beam.
+- Arc now digs rock as fast as the plain beam. It used to be a fifth slower.
+- Ore it jumps to shows its cracks, so you can see it mining three pieces at once. The jumps get thicker as your Beam Power grows.
+- Two upgrades of its own, in the Research tab once you have Arc. **Arc Jumps:** more ore at once, from further away. **Arc Power:** each jump hits harder. With both, Arc brings in about a quarter more ore than the plain beam.
+
 ## v1.40.385 — 2026-12-30
 **Health check.** Two fixes, both for things you could miss.
 - The Shoal's and the Kiln's locked vaults open in different ways. Now each has its own card the first time you meet it. Before, only the first of the two had one.

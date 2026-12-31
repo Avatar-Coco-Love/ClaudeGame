@@ -2,7 +2,7 @@
 // frame ({ ox, oy, ex, ey, target, enemy }). `beam.ex/ey/target/enemy` stay the centre ray's, so the darkness, crack overlay
 // and older checks keep working. Every mode scales from the Core Matrix Beam Power and Range stats; none adds a stat.
 import { T, BEAM_MODES, PULSE_CHARGE_S, PULSE_RANGE, PULSE_MIN, PULSE_MUL, PULSE_PIERCE, PULSE_GLITCH, PULSE_RECOVER_S,
-  PULSE_FLASH_S, BEAM_GLITCH_MUL, CELL, ARC_MUL, LOCK_SPARK } from './config.js';
+  PULSE_FLASH_S, BEAM_GLITCH_MUL, CELL, LOCK_SPARK } from './config.js';
 import { quenched } from './lock.js';
 import { temperHot, temperCold } from './temperview.js';
 import { knotHit } from './knotview.js';
@@ -12,6 +12,7 @@ import { facetAt, toggleFacet } from './spire.js';
 import { beamFoes } from './spitter.js';
 import { heatHit } from './heat.js';
 import { arcFoes, arcCells } from './arc.js';
+import { arcStat } from './arclevels.js';
 
 const NOSE = 12; // px from the core's centre to its nose; rays are cast from the centre so the wall at the nose is hit first
 /** B-123 (S-79d1b3, D-258): a foe's distance along a ray from the nose, or -1 when behind it. A hunter or (B-134) a Ripple whose centre is on
@@ -56,23 +57,24 @@ export function castBeam(game, dt) {
     ray.ex = ox + dx * dist; ray.ey = oy + dy * dist;
     return ray;
   });
-  b.arcs = mode.arc ? arcJumps(game, b.rays[0], cells, foes) : null; // S-55: arc targets join the sets, at ARC_MUL each
+  b.arcs = mode.arc ? arcJumps(game, b.rays[0], cells, foes) : null; // S-55: arc targets join the sets, at `share` each
+  const share = b.arcs ? arcStat(game, 'share') : 1;
   // Damage is applied once per Glitch and once per cell per frame, however many rays touch it.
   for (const e of foes) {
-    const k = b.arcs && b.arcs.foes.has(e) ? ARC_MUL : 1;
+    const k = b.arcs && b.arcs.foes.has(e) ? share : 1;
     e.hp -= dps * k * dt * BEAM_GLITCH_MUL; e.flash = 0.08;
-    if (k === 1 && Math.random() < dt * 40) {
+    if (!(b.arcs && b.arcs.foes.has(e)) && Math.random() < dt * 40) {
       const r = b.rays.find(q => q.enemy === e);
       game.particle(r.ex, r.ey, (Math.random() - 0.5) * 160, (Math.random() - 0.5) * 160, 0.3, '#ff7a3d', 2);
     }
   }
   for (const { hit, rays, arc } of cells.values()) {
-    const amt = dps * (arc ? ARC_MUL : 1) * dt, res = game.world.hit(hit.x, hit.y, amt);
+    const amt = dps * (arc ? share : 1) * dt, res = game.world.hit(hit.x, hit.y, amt);
     if (res) heatHit(game, hit.x, hit.y, amt); // S-48a: Kiln rock heats the core's beam (S-55: arcs too)
     if (res && res.type === T.TEMPER && !temperHot(game)) temperCold(game); // S-94b2: a dull tick, the hint
     if (res && res.type === T.KNOT) knotHit(game, hit.x, hit.y, dt); // S-99b1/b2: a warn tick, the hint (held ≥ KNOT_WARN_S)
     if (res && res.type === T.SEAM) seamHit(game, hit.x, hit.y, dt); // S-102b: a warn tick out of grain (held ≥ SEAM_WARN_S)
-    if (arc) { if (res && res.broken) game.onCellBroken(hit.x, hit.y, res.type); continue; }
+    if (arc) { if (res && !res.broken) arc.cell = { x: hit.x, y: hit.y, frac: res.frac }; if (res && res.broken) game.onCellBroken(hit.x, hit.y, res.type); continue; }
     const target = { x: hit.x, y: hit.y, frac: res && !res.broken ? res.frac : 0 };
     for (const r of rays) r.target = target;
     if (Math.random() < dt * 45) {
@@ -99,11 +101,12 @@ function arcJumps(game, ray, cells, foes) {
     }
   } else if (cells.size) {
     const { hit } = cells.values().next().value;
-    for (const c of arcCells(game.world, hit.x, hit.y)) {
+    for (const c of arcCells(game, hit.x, hit.y)) {
       const k = c.y * game.world.w + c.x;
       if (cells.has(k)) continue;
-      cells.set(k, { hit: { x: c.x, y: c.y }, rays: [], arc: true });
-      out.lines.push({ x1: ray.ex, y1: ray.ey, x2: (c.x + 0.5) * CELL, y2: (c.y + 0.5) * CELL });
+      const line = { x1: ray.ex, y1: ray.ey, x2: (c.x + 0.5) * CELL, y2: (c.y + 0.5) * CELL, cell: null }; // S-126: `cell` = its crack
+      cells.set(k, { hit: { x: c.x, y: c.y }, rays: [], arc: line });
+      out.lines.push(line);
     }
   }
   return out;

@@ -31,7 +31,7 @@ Raw words: `archive/2026-12-29-players-feedback-2-raw.md`. The owner's answers: 
 
 ## C. Making it worth it
 - **F-19 More in Drift: build up the Nexus and defend it.** → An event the player starts, both modes, good rewards. Needs a design session, with modifiers (Q-085). **Specced: S-129** (442; D-538).
-- **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Specced: S-126** (442; D-538).
+- ✅ (445) **F-21 Arc isn't worth 35 ●.** Read: 0.8 × Focus on rock, 1.34–1.46 × on a cluster. → No rock penalty, its own upgrades, and power that follows the beam (Q-086). **Built: S-126** (D-542).
 - **F-22 The Scanner shows what you already see.** Read: it reaches 12 cells, the core's light about 8. → Ore deeper in rock is dim; the Scanner shows it all. **Specced: S-127** (442).
 - ✅ (443) **F-23 Radiance ignores ore already lying in its light.** Read: only ore broken after buying it banks itself (`home.js`). → Loose ore in the light banks too.
 - **F-24 Is a Ward any use in Drift?** With no thieves it isn't: offer it only when something can come (a modifier, the defense event). **S-128, S-129** (442).
