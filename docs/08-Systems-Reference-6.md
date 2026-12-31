@@ -9,9 +9,9 @@ go in `08-Systems-Reference-7.md`.
 - **Haptics** (S-113b, D-472): `haptics.js` `setupHaptics` wraps the Audio cues `break` / `depositDone` / `upgrade` / `hurt`
   / `spireRelit` with `navigator.vibrate` (`HAPTICS`, `config-2.js`; a break at most once per 90 ms); touch input + the
   Settings `vibration` key (default on, not the save). The row hides without touch or vibrate. `haptics.cjs`.
-- **Pause menu** (S-114a, D-473): `pausemenu.js`, `#pause`: Esc in play with no layer open (`back.top() === 'play'`); one
-  `back.js` layer, so Esc / back / Resume closes it, and Settings / Guide open over it. The world holds still. ≡ still goes
-  straight to the title. `menus.cjs`.
+- **Pause menu** (S-114a, D-473): `pausemenu.js`, `#pause`: ≡ (S-132, D-548) or Esc in play with no layer open (`back.top() === 'play'`); one
+  `back.js` layer, so Esc / back / Resume closes it, and Settings / Guide open over it. The world holds still. It saves as it
+  opens; back in play goes to the title. Tests: `quitToTitle` (`pinworld.cjs`).
 - **Menu sound** (S-114a): `menusound.js`: any press, lift or click unlocks audio (B-181); the title plays the Hearth's Drift bed
   (`TITLE_MUSIC`); title and sheet buttons tick (`audio.ui()`), Buy buttons keep their own sound.
 - **You on the map** (S-114a): `hud.js` `drawYou`, over every mark. The map view is up to `MAP_MAX_PX` (1200); past

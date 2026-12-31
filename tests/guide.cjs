@@ -1,5 +1,5 @@
 // S-81 Guide checks (D-254, guide.js). smoke.cjs calls nodeChecks + browserChecks. Node: guideState reads a Game or a
-// save alike. Browser: opens from the title and from ≡ in play; one card per HUD button; a rebind changes the shown key;
+// save alike. Browser: opens from the title and after play; one card per HUD button; a rebind changes the shown key;
 // locked buttons dim with "Unlocks later"; later ores only once held; Escape closes and focus returns; on phones
 // (320×568, 844×390; Large on and off) nothing overflows, text ≥ 12 px (Large ≥ 15), touch shows no keys.
 // GUIDE_SHOT=file writes a 390×844 phone screenshot.
@@ -65,13 +65,13 @@ async function browserChecks(browser, url, check, errors, shot) {
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(100);
   const b = await read(pg);
   check('S-81 Guide: Escape closes, focus returns to the Guide button', !b.open && b.focus === 'guide-btn', JSON.stringify(b));
-  // From ≡ in play, with a rebind and some unlocks.
+  // From the title after play, with a rebind and some unlocks.
   await newWorld(pg); await pg.waitForTimeout(300);
   await pg.evaluate(() => { const L = window.__lumen, g = L.game; g.research.scanner = true; g.research.pulse = true; g.stats.lumen = 1; g.bank.prism = 12; g.bank.shard = 40; L.settings.keys.scan = 'KeyG'; });
-  await pg.click('#menu-btn'); await pg.waitForTimeout(150);
+  await require('./pinworld.cjs').quitToTitle(pg); await pg.waitForTimeout(150);
   await pg.click('#guide-btn'); await pg.waitForTimeout(100);
   const c = await read(pg);
-  check('S-81 Guide opens from ≡: unlocked buttons lit, a rebind shows (scan G), ● once held',
+  check('S-81 Guide opens from the title after play: unlocked buttons lit, a rebind shows (scan G), ● once held',
     c.open && !c.locked.includes('scan') && !c.locked.includes('beamMode') && c.locked.includes('echo') && c.keys.scan === 'G' && c.ores.includes('lumen'), JSON.stringify(c));
   check('S-88b / S-95 Guide: the Geode card lights once ● is held; Beacon / Relay once affordable', c.craft.join() === 'beacon:lit,relay:lit,geode:lit', JSON.stringify(c.craft));
   const pick = await pg.evaluate(() => ['beacon', 'relay'].map(id => document.querySelector(`#guide [data-card="${id}"] small`).textContent));

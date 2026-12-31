@@ -2,7 +2,8 @@
 // with the world held; Settings opens over it and closes back to it; E and M do nothing under it; Resume runs on; Quit saves
 // and shows the title. The big map fills a large screen, leaves the legend its columns, and marks the core with a gold arrow
 // far larger than the old 2.5 px dot, on the minimap too. Grid lines are all equally bright at any camera position. Old
-// settings swap M / N once. Fails on v1.35.336. Usage: node tests/menus.cjs (SHOTS=dir for screenshots)
+// settings swap M / N once. Fails on v1.35.336. S-132 (D-548):
+// ≡ opens that menu, by tap and click, in both modes and the tutorial. Usage: node tests/menus.cjs (SHOTS=dir for screenshots)
 const { newWorld } = require('./pinworld.cjs');
 
 async function browserChecks(browser, url, check, errors, shots) {
@@ -54,6 +55,44 @@ async function browserChecks(browser, url, check, errors, shots) {
     a.ctx = real; return out; });
   check('B-181 title sound: a finger lifting and the click each wake audio, suspended or interrupted', Object.values(wakes).every(n => n > 0), JSON.stringify(wakes));
   await pg.evaluate(() => localStorage.clear()); await pg.close();
+  await menuButton(browser, url, check, errors, shots);
+}
+
+/** S-132 (D-548): ≡ in play is the pause menu. Fails on v1.40.391 (≡ went to the title). */
+async function menuButton(browser, url, check, errors, shots) {
+  const J = JSON.stringify, KEY = 'lumencore.save.v1';
+  for (const [how, mode, w, h] of [['tap', 'surge', 390, 844], ['tap', 'drift', 320, 568], ['tap', 'drift', 568, 320], ['click', 'drift', 1280, 800]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: how === 'tap', isMobile: how === 'tap' }), pg = await ctx.newPage(), at = `${w}×${h} ${mode}`;
+    pg.on('pageerror', e => errors.push('menu button: ' + e.message));
+    const see = () => pg.evaluate(K => { const v = id => !document.getElementById(id).classList.contains('hidden'), g = window.__lumen.game, sh = document.querySelector('#pause .sheet');
+      return { pause: v('pause'), title: v('title'), sub: ['settings', 'guide', 'log'].filter(v).join(), t: g.stats.time, said: v('pause-saved'), bank: (JSON.parse(localStorage.getItem(K) || '{}').bank || {}).shard, noScroll: sh.scrollHeight <= sh.clientHeight + 1 }; }, KEY);
+    const goBack = async () => { await pg.evaluate(() => history.back()); await pg.waitForTimeout(150); }, press = async sel => { await pg[how](sel); await pg.waitForTimeout(150); };
+    await pg.goto(url); await pg.waitForFunction(() => window.__lumen); await pg[how](`.mode-card[data-mode="${mode}"]`); await newWorld(pg, how === 'tap'); await pg.waitForTimeout(300);
+    await pg.evaluate(() => { window.__lumen.game.bank.shard = 37; });
+    await press('#menu-btn'); const a = await see(); await pg.waitForTimeout(250); const b = await see();
+    if (shots) await pg.screenshot({ path: `${shots}/menu-${w}.png` });
+    check(`S-132 ≡ (${how}, ${at}) opens the pause menu, no scroll: the world stands still, and is saved before Quit`, a.pause && !a.title && b.t === a.t && a.bank === 37 && a.said && a.noScroll, J({ a, b }));
+    const over = {}; for (const id of ['settings', 'guide', 'log']) { await press('#pause-' + id); const o = await see(); await press(`#${id}-close`); const c = await see(); over[id] = o.sub === id && c.pause && !c.sub; }
+    await press('#pause-resume'); await pg.waitForTimeout(150); const r = await see();
+    check(`S-132 (${at}) Settings, Guide and Log close back to it; Resume goes on`, over.settings && over.guide && over.log && !r.pause && !r.title && r.t > b.t, J({ over, r }));
+    const p = await pg.evaluate(() => { const q = document.getElementById('menu-btn').getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; });
+    const hit = () => (how === 'tap' ? pg.touchscreen.tap(...p) : pg.mouse.click(...p)); await hit(); await hit(); await pg.waitForTimeout(200); const two = await see(), ids = await pg.evaluate(async () => (await import('./src/back.js')).back.ids().join());
+    await pg.waitForTimeout(400); await (how === 'tap' ? pg.touchscreen.tap(8, h - 8) : pg.mouse.click(8, h - 8)); await pg.waitForTimeout(150); const out = await see();
+    check(`S-132 (${at}) ≡ twice quickly opens one and leaves it open; a tap outside closes it`, two.pause && !two.title && ids === 'play,pause' && !out.pause && !out.title, J({ two, ids, out }));
+    await press('#menu-btn'); await goBack(); const m = await see(); await goBack(); const q = await see();
+    check(`S-132 (${at}) the phone's back closes the menu, then goes to the title`, !m.pause && !m.title && q.title && !q.pause, J({ m, q }));
+    await press('#continue'); await pg.evaluate(() => { window.__lumen.game.bank.shard = 41; }); await press('#menu-btn'); await press('#pause-title'); const z = await see();
+    check(`S-132 (${at}) Quit to title: the title, the save written`, z.title && !z.pause && z.bank === 41, J(z));
+    if (w === 390) { // the tutorial saves nothing and does not say so; a save that fails is not called saved; another tab's world is left alone
+      await press('#tutorial-btn'); const keep = await pg.evaluate(K => localStorage.getItem(K), KEY); await pg.evaluate(() => { window.__lumen.game.bank.shard = 5; }); await press('#menu-btn'); const t = await see(), same = keep === await pg.evaluate(K => localStorage.getItem(K), KEY); await press('#pause-title');
+      check('S-132 ≡ in the tutorial: the menu, nothing saved, nothing said of it; Quit leaves', t.pause && !t.said && same && (await see()).title, J({ t, same }));
+      await press('#continue'); await pg.evaluate(K => { const o = JSON.parse(localStorage.getItem(K)); o.bank.shard = 99; localStorage.setItem(K, JSON.stringify(o)); }, KEY); await press('#menu-btn'); const x = await see();
+      check('S-132 the slot written by another tab meanwhile: ≡ leads to the title, no menu over it, that world untouched', x.title && !x.pause && x.bank === 99, J(x));
+      await press('#continue'); await pg.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await press('#menu-btn'); const f = await see();
+      check('S-132 a save that fails: the menu opens and does not say "Your world is saved"', f.pause && !f.said, J(f));
+    }
+    await ctx.close();
+  }
 }
 
 module.exports = { browserChecks };

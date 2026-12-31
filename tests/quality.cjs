@@ -72,7 +72,7 @@ async function browserChecks(browser, url, check, errors) {
   check('S-41 Auto: fast frames for 10 s step back up a level', s3.lv === 1 && s3.dpr === 1, JSON.stringify(s3));
 
   // Settings → Graphics cycles Auto → High → Low → Auto, applies at once, and is saved.
-  await page.click('#menu-btn'); await page.click('#settings-btn');
+  await require('./pinworld.cjs').quitToTitle(page); await page.click('#settings-btn');
   const seen = [];
   for (let i = 0; i < 3; i++) {
     await page.click('#set-graphics'); await page.waitForTimeout(50);

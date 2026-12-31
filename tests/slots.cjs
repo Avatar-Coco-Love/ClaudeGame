@@ -66,7 +66,7 @@ async function browserChecks(browser, url, check, errors, shot) {
   const look = (p = pg) => p.evaluate(() => { const $ = id => document.getElementById(id), vis = id => !$(id).classList.contains('hidden'); return { row: vis('slots'), cards: [...document.querySelectorAll('.slot')].map(b => [...b.children].map(e => e.textContent).join('|')),
     on: [...document.querySelectorAll('.slot')].findIndex(b => b.getAttribute('aria-checked') === 'true') + 1, cont: vis('continue') ? $('continue').querySelector('small').textContent : '', note: vis('world-note') ? $('world-note').textContent : '', del: vis('slot-delete') ? $('slot-delete').textContent : '',
     ask: vis('askbox') ? [...$('askbox-btns').children].map(b => b.dataset.pick + (b === document.activeElement ? '*' : '')).join() : '', title: vis('title'), mode: window.__lumen.game.mode }; });
-  const title = async (p = pg) => { await p.evaluate(() => document.getElementById('menu-btn').click()); await p.waitForTimeout(100); };
+  const title = async (p = pg) => { await require('./pinworld.cjs').quitToTitle(p); await p.waitForTimeout(100); };
   const slot = (n, p = pg) => p.click(`.slot[data-slot="${n}"]`);
 
   // An old save, planted as today's players have it.

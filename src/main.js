@@ -120,7 +120,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
   clearToasts(); if (game.mods.news) { delete game.mods.news; toast(WORDS.calmNews, 5200, KEEP); } // a world's toasts never carry into the next; S-128: told once
-  paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
+  paused = false; back.opened('play', toTitle); // S-96c2: back in play saves and goes to the title
   if (tutCard.open) tutCard.hide();
   persist(); findCard.load();
 }
@@ -468,8 +468,8 @@ document.querySelectorAll('#matrix .mode-toggle button').forEach(b => b.addEvent
 }));
 function toTitle() { persist(); closePanel(); showTitle(); }
 const tutCard = setupTutCard({ $, back, toTitle }); // S-104b: the tutorial's finish card
-const pause = setupPause({ $, back, toTitle, isTut: () => !!game.tutorial }); setupMenuSound(audio); // S-114a: Esc in play; the menus' sound
-$('menu-btn').addEventListener('click', toTitle); $('log-btn').addEventListener('click', () => input.pressed.add('log')); // S-124
+const pause = setupPause({ $, back, toTitle, save: persist, saved: () => !game.tutorial && !saveFailed }); setupMenuSound(audio); // S-114a: ≡ or Esc in play; the menus' sound
+$('menu-btn').addEventListener('click', () => input.pressed.add('escape')); /* S-132: ≡ is Esc in play */ $('log-btn').addEventListener('click', () => input.pressed.add('log')); // S-124
 
 // ---------- Ending (S-24, D-090) ----------
 const ending = setupEnding({ $, back, input, game: () => game, playing: () => !paused, before: closePanel, cycle(btn, close) { persist(); if (!paused) newCycle(game.toSave(), btn, close); } });
@@ -507,7 +507,7 @@ setupFeedback(() => ({ game, settings, quality, touch: input.usingTouch, deaths 
 setupPrivacy(() => { wiped = true; }, askBox); // S-96c: About → Privacy, Delete all game data
 const haptics = setupHaptics({ audio, settings, input, row: $('vibration-row') }); // S-113b (D-472): buzzes ride the Audio cues
 $('settings').addEventListener('click', e => { if (e.target.id === 'settings') closeSettings(); });
-// S-81 (D-254): the Guide, from the title (≡ in play leads there). Unlocks come from the live world, else the save.
+// S-81 (D-254): the Guide, from the title or the pause menu. Unlocks come from the live world, else the save.
 let guideOpen = false;
 function openGuide() { guideOpen = true; back.opened('guide', closeGuide); renderGuide($('guide-body'), guideState(!onTitle() ? game : slots.read() || (game.demo ? null : game)), keys.K, input.usingTouch); $('guide').classList.remove('hidden'); $('guide-close').focus(); }
 function closeGuide() { back.closed('guide'); guideOpen = false; $('guide').classList.add('hidden'); $('guide-btn').focus(); }

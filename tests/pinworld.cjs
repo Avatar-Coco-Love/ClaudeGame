@@ -31,6 +31,14 @@ async function newWorld(page, tap = false, r = PIN_R, pick = 'replace') {
   finally { await page.evaluate(() => { Math.random = window.__rnd; }); }
 }
 
+/** S-132: play → the title, as a player does: ≡, then Quit to title. */
+async function quitToTitle(page) {
+  await page.evaluate(() => document.getElementById('menu-btn').click());
+  await page.waitForFunction(() => !document.getElementById('pause').classList.contains('hidden'), null, { timeout: 5000 });
+  await page.evaluate(() => document.getElementById('pause-title').click());
+  await page.waitForFunction(() => !document.getElementById('title').classList.contains('hidden'), null, { timeout: 5000 });
+}
+
 /** Raw New World clicks in tests/ and tools/ with no pin nearby and no `any-seed:` note. */
 function unpinned(dirs = ['tests', 'tools']) {
   const hits = [];
@@ -51,7 +59,7 @@ function run() {
     detail: hits.slice(0, 12).join(', ') + (hits.length > 12 ? ` … ${hits.length} in all` : '') }];
 }
 
-module.exports = { answer, closeFind, findCard, run, unpinned, newWorld, skipOffer, PIN_R };
+module.exports = { answer, closeFind, findCard, run, unpinned, newWorld, quitToTitle, skipOffer, PIN_R };
 if (require.main === module) {
   const res = run();
   for (const r of res) console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : ': ' + r.detail}`);

@@ -1,6 +1,6 @@
 // S-96c2 Android back checks (D-339; src/back.js). smoke.cjs calls browserChecks. history.back() stands in for the
 // phone's back: each layer closes in order (Keys view → Settings → title; History / Feedback → Settings; Guide's
-// Feedback → Guide; big map, Core panel → play); back in play with nothing open does what ≡ does (save, title); on the
+// Feedback → Guide; big map, Core panel → play); back in play with nothing open saves and goes to the title; on the
 // title with nothing open no entry of ours is left, so back is not caught; Esc closes the same stack in the same order;
 // 50 open / ✕ close cycles leave history.length unchanged. B-147 (D-343): a reload with 1 or 2 layers open, then one
 // back leaves the page, also after a back and a reopen (the old page's entries are gone back over on load). B-148
@@ -63,7 +63,7 @@ async function browserChecks(browser, url, check, errors) {
   check('S-96c2 back: 50 open / ✕ close cycles leave history.length unchanged; the title leaves back to the page',
     t.len === lenA && lenA <= len0 + 1 && t.ids === '' && !t.lumen && t.title, JSON.stringify({ len0, lenA, t }));
 
-  // Play: the map and the Core panel close on back; then back saves and goes to the title (≡).
+  // Play: the map and the Core panel close on back; then back saves and goes to the title.
   await newWorld(pg); await pg.waitForTimeout(500);
   await pg.evaluate(() => { window.__lumen.game.demo = false; });
   await pg.keyboard.press('m'); await pg.waitForTimeout(120);
@@ -78,7 +78,7 @@ async function browserChecks(browser, url, check, errors) {
   await pg.keyboard.press('Escape'); await pg.waitForTimeout(120); const p2 = await st(pg);
   await pg.evaluate(() => { window.__lumen.game.bank.shard = 41; }); await goBack(pg); const q = await st(pg);
   const saved = await pg.evaluate(() => JSON.parse(localStorage.getItem('lumencore.save.v1')).bank.shard === 41);
-  check('S-96c2 back in play: map → play, Core panel → play, Esc opens and closes the pause menu, then back = ≡ (saved, title)',
+  check('S-96c2 back in play: map → play, Core panel → play, Esc opens and closes the pause menu, then back = the title, saved',
     m0.map && m0.ids === 'play,map' && !m1.map && !m1.title && p0.panel && p0.ids === 'play,panel' && !p1.panel && !p1.title && p1.ids === 'play'
       && pm.ids === 'play,pause' && !p2.title && p2.ids === 'play' && q.title && q.ids === '' && saved,
     JSON.stringify({ m0, m1, p0, p1, pm, p2, q, saved }));

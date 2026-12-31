@@ -240,7 +240,7 @@ async function browserChecks(browser, url, check, errors, shots) {
     await until(pg, () => document.getElementById('matrix').classList.contains('hidden')); await settle(pg);
     got.push({ vp, plain, large });
   }
-  await pg.tap('#menu-btn'); await settle(pg); await pg.tap('#settings-btn'); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
+  await require('./pinworld.cjs').quitToTitle(pg); await settle(pg); await pg.tap('#settings-btn'); await until(pg, () => !document.getElementById('settings').classList.contains('hidden')); await settle(pg);
   for (const { vp, plain, large } of got) {
     await pg.setViewportSize(vp); await settle(pg);
     const set = await pg.evaluate(() => { const sh = document.querySelector('#settings .sheet').getBoundingClientRect();
