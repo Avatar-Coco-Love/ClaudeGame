@@ -12,6 +12,7 @@ import { ARC_ROWS, arcRowDef, arcLevelCost, canBuyArcLevel, buyArcLevel } from '
 import { unlockedModes } from './beam.js';
 import { canCraft, craftBeacon, canCraftRelay, craftRelay, placeKind, placeRefusal, PLACE_GLYPH, otherCarried, pickPlace } from './craft.js';
 import { sinksOn, canCraftSink, craftSink } from './heatsink.js';
+import { thievesRow, calmNote } from './modsui.js';
 import { canCraftWard, craftWard } from './ward.js';
 import { PLACE_NAME, PLACE_MAX, placeToast, liftKind, liftHint } from './placeui.js';
 import { setupPlaceMenu, carried } from './placemenu.js';
@@ -118,7 +119,7 @@ function start(save, carry = null, tut = false) { // S-104a: `tut` = the tutoria
   $('hud').classList.remove('hidden');
   $('integrity-row').classList.toggle('hidden', game.mode !== 'surge');
   hudCard.reset(game, performance.now() / 1000); // S-83: a new world's card starts shown
-  clearToasts(); // a world's toasts never carry into the next
+  clearToasts(); if (game.mods.news) { delete game.mods.news; toast(WORDS.calmNews, 5200, KEEP); } // a world's toasts never carry into the next; S-128: told once
   paused = false; back.opened('play', toTitle); // S-96c2: back in play does what ≡ does
   if (tutCard.open) tutCard.hide();
   persist(); findCard.load();
@@ -404,13 +405,13 @@ function renderPanel() {
     list.appendChild(craftRow('beacon', WORDS.beacon, BEACON_STOCK, { prism: BEACON_COST }, canCraft, craftBeacon));
     list.appendChild(craftRow('relay', WORDS.relay, RELAY_STOCK, RELAY_COST, canCraftRelay, craftRelay));
     if (sinksOn(g)) list.appendChild(craftRow('sink', 'Kiln floor only: within 5 cells your beam heats 60 % slower. Beside a lit road: 7 cells.', HEATSINK_STOCK, HEATSINK_COST, canCraftSink, craftSink)); // S-51
-    list.appendChild(craftRow('ward', WORDS.ward, WARD_STOCK, WARD_COST, canCraftWard, craftWard)); // S-56
+    list.appendChild(calmNote(g, craftRow('ward', WORDS.ward, WARD_STOCK, WARD_COST, canCraftWard, craftWard))); // S-56
     list.appendChild(craftRow('geode', 'Grows ore into the rock beside it, again after you mine it. Beside a lit road it grows 50 % faster.', GEODE_STOCK, GEODE_COST, canCraftGeode, craftGeode)); // S-88a
   } else if (panelTab === 'research') { researchSaid(g);
     for (const r of RESEARCH) {
       list.appendChild(researchRow(r));
-      if (r.id === 'echo' && g.research.echo) for (const k of ECHO_ROWS) // S-70: Focus / Volley / Tether under the Echo row
-        list.appendChild(upgradeRow(echoRowDef(k), g.echoLevels[k], { lumen: echoLevelCost(g, k) }, canBuyEchoLevel(g, k), () => buyEchoLevel(g, k)));
+      if (r.id === 'echo' && g.research.echo) for (const k of ECHO_ROWS) { // S-70: Focus / Volley / Tether under the Echo row
+        const row = upgradeRow(echoRowDef(k), g.echoLevels[k], { lumen: echoLevelCost(g, k) }, canBuyEchoLevel(g, k), () => buyEchoLevel(g, k)); list.appendChild(k === 'volley' ? calmNote(g, row) : row); } // Volley is Defend's alone
       if (r.id === 'arc' && g.research.arc) for (const k of ARC_ROWS) // S-126: Jumps / Power under the Arc row
         list.appendChild(upgradeRow(arcRowDef(k), g.arcLevels[k], { lumen: arcLevelCost(g, k) }, canBuyArcLevel(g, k), () => buyArcLevel(g, k)));
     }
@@ -420,15 +421,15 @@ function renderPanel() {
       list.appendChild(tip);
     }
   } else if (panelTab === 'nexus') {
-    const ll = nexusLeanLine(g); if (ll) list.appendChild(ll); { const a = askRow(g, log.log, renderPanel); if (a) list.appendChild(a); } // S-100b: the world's leaning, on top; S-116b: the Nexus asks
+    const ll = nexusLeanLine(g); if (ll) list.appendChild(ll); { const a = askRow(g, log.log, renderPanel); if (a) list.appendChild(a); const t = thievesRow(g, () => { renderPanel(); persist(); }); if (t) list.appendChild(t); } // S-128 // S-100b: the world's leaning, on top; S-116b: the Nexus asks
     for (const u of NEXUS_UPGRADES) {
       if (u.kiln && !chartOn(g)) continue; // S-52: no Chart row in a 160 world
       const lvl = g.nexusLevels[u.id];
-      list.appendChild(upgradeRow(u, lvl, lvl < u.max ? u.cost(lvl) : null, g.canAffordNexus(u.id), () => {
+      const row = upgradeRow(u, lvl, lvl < u.max ? u.cost(lvl) : null, g.canAffordNexus(u.id), () => {
         const ok = g.buyNexus(u.id); // S-63: the Lens says how to call
         if (ok && u.id === 'lens') toast(`Lens built — ${input.usingTouch ? 'tap ❖' : 'press ' + keys.K('call')} to call a rift (${RIFT_CALL_COST} ▲)`, 3200);
         if (ok && u.id === 'lure') toast(`Lure built — ${DECOY_STOCK} Decoys after every deposit; ${input.usingTouch ? `tap ${PLACE_GLYPH.decoy}` : 'press ' + keys.K('place')} to drop one: a hunter within ${DECOY_R} cells circles it`, 3600); // S-77b2
-        return ok; }));
+        return ok; }); list.appendChild(u.id === 'lure' ? calmNote(g, row) : row);
     }
     list.appendChild(featsBlock(g)); // S-66a: Feats n / N below the rows
   } else {

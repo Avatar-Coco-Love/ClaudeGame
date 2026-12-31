@@ -2,7 +2,7 @@
 
 // Game version: <major>.<minor>.<PR count> (D-046: minor = milestones shipped; 1.0 = M5). Bump in every PR, together with a new top entry in docs/05-Changelog.md
 // (tests/docs.cjs fails if the two disagree).
-export const VERSION = '1.40.388';
+export const VERSION = '1.40.389';
 import { TEMPER_HP, TEMPER_FILL, TEMPER_EDGE, KNOT_HP, KNOT_FILL, KNOT_EDGE, SEAM_FILL, SEAM_EDGE } from './config-2.js'; // S-94a / S-99a / S-102a: Temper / Knot / Seam MATERIAL rows
 // S-3 Settings: volume 0-100 maps linearly to master gain 0..MASTER_GAIN_MAX (default 70 -> 0.35, the pre-S-3 level).
 export const DEFAULT_VOLUME = 70;
@@ -336,7 +336,7 @@ export const RELAY_STREAK_PX = 200; // at a Relay, deposit streaks fly this far 
 export const RELAY_RGB = '120, 232, 255'; // cyan-white #78e8ff: the Relay's body, map ring, floor glow (bluer than a Beacon)
 
 export const MODES = {
-  drift: { name: 'Drift', blurb: 'Calm. Nothing can hurt you, but creatures far out may take some of your cargo. Mine, explore, and build at your own pace.' },
+  drift: { name: 'Drift', blurb: 'Calm. Nothing can hurt you. Mine, explore, and build at your own pace.' },
   surge: { name: 'Surge', blurb: 'Glitches hunt in the dark. Same rewards, more heartbeat.' },
 };
 // S-33 Weather (D-087, D-097, weather.js): one event at a time, every WEATHER_EVERY_S[0] + rand × [1] s of play (start to
@@ -488,7 +488,7 @@ export const BOSS_CHART_ALPHA = 0.35; // S-62: an unseen lair's minimap octagon 
 // out, moves one cell per BURROW_STEP_S through ROCK / DENSE / ore (or open floor), clearing each cell it leaves (no
 // pickups). From BURROW_TELL_CELLS of its goal a BURROW_TELL_S tell, then it surfaces for BURROW_UP_S (hp BURROW_HP, the
 // only time the beam can hit it). Surge: a BURROW_DMG lunge unless the core moved ≥ BURROW_DODGE cells in the tell; contact
-// re-hit GLITCH_HIT_CD_S. Drift (S-53c, D-147): the same hunt, an undodged surfacing bites BURROW_BITE cargo items (gone; 4 → 3, D-514).
+// re-hit GLITCH_HIT_CD_S. Drift (S-53c, D-147): the same hunt, an undodged surfacing bites BURROW_BITE cargo items (4 → 3, D-514).
 // Tunnel ore pays nothing. Then it burrows BURROW_AWAY cells off and returns. Kill / drive-off: the cell it broke out of +
 // the Glitch loot of its tier. Never saved.
 export const BURROW_FIRST_S = 20, BURROW_EVERY_S = [20, 10], BURROW_SPAWN_R = [10, 14], BURROW_STEP_S = 0.5, BURROW_TELL_CELLS = 2;

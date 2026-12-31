@@ -16,7 +16,7 @@ async function nodeChecks(check) {
   /** A game with the core in a 5×5 room on a Kiln cell (ring `ring`), Glitches / vents / currents off. */
   const make = (mode, ring = KILN_RING, size = 256, seed = 4242) => {
     const g = new Game({ seed, mode, audio: quiet, size }), w = g.world;
-    g.undertow.off = true; g.vents.off = true; g.upgrades.hull = 6; g.player.integrity = g.stat('hull');
+    g.mods.thieves = true; g.undertow.off = true; g.vents.off = true; g.upgrades.hull = 6; g.player.integrity = g.stat('hull');
     let at = -1;
     for (let i = 0; i < w.w * w.h && at < 0; i++) {
       const x = i % w.w, y = (i / w.w) | 0;

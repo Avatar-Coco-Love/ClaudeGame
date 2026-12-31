@@ -20,7 +20,8 @@ const audio = new Proxy({}, { get: () => () => {} });
 const REACH = { vault: 4, spire: 3, lair: 7 }; // cells from the target's centre that count as there (its walls are never dug)
 
 function route(seed, size, bare) {
-  const g = new Game({ seed, mode: 'drift', audio, size }), w = g.world, W = w.w;
+  const g = new Game({ seed, mode: 'drift', audio, size }), w = g.world, W = w.w; g.mods = { thieves: true, pay: false }; // S-128: the creatures as they were
+
   for (const u of UPGRADES) g.upgrades[u.id] = u.max;
   g.nexusLevels.radiance = process.env.RAD ? Number(process.env.RAD) : NEXUS_UPGRADES.find(u => u.id === 'radiance').max; w.reveal(g.nexus.x, g.nexus.y, g.nexusLight());
   const cross = CELL / g.stat('thrust');

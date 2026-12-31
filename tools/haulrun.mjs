@@ -15,7 +15,8 @@ const dt = 1 / 60, CAP = 900, clamp = v => Math.max(-1, Math.min(1, v));
 
 /** Seconds for one round trip (Infinity at the cap). */
 export function haulRun(seed, { undertow = true, heat = true, level = 3, D = 90 } = {}) {
-  const g = new Game({ seed, mode: 'drift', audio }); clearBolides(g); // S-92a (D-300): bolides off, as surgebot's bolide: 'off'
+  const g = new Game({ seed, mode: 'drift', audio }); g.mods = { thieves: true, pay: false }; // S-128: the creatures as they were
+  clearBolides(g); // S-92a (D-300): bolides off, as surgebot's bolide: 'off'
   for (const k in g.upgrades) g.upgrades[k] = level;
   g.undertow.off = !undertow; g.heatState.off = !heat;
   const a = mulberry32(seed ^ 0x5bd1e995)() * Math.PI * 2, n = g.nexus;

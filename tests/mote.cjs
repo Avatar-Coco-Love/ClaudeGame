@@ -16,7 +16,7 @@ async function nodeChecks(check) {
   /** The core in an open 25×25 room on a ring `ring` cell, Glitches / currents off. */
   const make = (mode, ring = UNDERTOW_RING, size = 256, seed = 4242) => {
     const g = new Game({ seed, mode, audio: quiet, size }), w = g.world;
-    g.undertow.off = true; g.vents.off = true; g.burrow.off = true; g.upgrades.hull = 6; g.player.integrity = g.stat('hull');
+    g.mods.thieves = true; g.undertow.off = true; g.vents.off = true; g.burrow.off = true; g.upgrades.hull = 6; g.player.integrity = g.stat('hull');
     let at = -1;
     for (let i = 0; i < w.w * w.h && at < 0; i++) {
       const x = i % w.w, y = (i / w.w) | 0;
@@ -101,7 +101,7 @@ async function nodeChecks(check) {
     check('S-54 mote (Drift): carries a loose pickup the Attractor is not pulling; beamed, drops it plus its ◆',
       5 * CELL > mag && carried === 'prism' && left === 0 && n.prism === 1 && n.shard === MOTE_LOOT && g.swarm.dropped === 1, JSON.stringify({ mag, carried, left, n }));
   }
-  { // loot: the same in both modes (6 ◆ + the Glitch loot once); the beam reaches motes
+  { // loot: the same in both modes (6 ◆ + the Glitch loot once + S-128's 2 ≈); the beam reaches motes
     const loot = mode => {
       const g = withSwarm(mode); if (!g) return null;
       const foe = g.swarm.motes.every(m => beamFoes(g).includes(m));
@@ -112,8 +112,8 @@ async function nodeChecks(check) {
       return { n, tier: g.swarm.tier, gone: g.swarm.motes.length === 0, cleared: g.swarm.cleared, foe };
     };
     const s = loot('surge'), d = loot('drift');
-    check(`S-54 mote: a whole swarm pays the same in both modes (${SWARM_N} × ${MOTE_LOOT} ◆ + the Glitch loot once); the beam reaches motes`,
-      !!s && JSON.stringify(s) === JSON.stringify(d) && s.n.shard === SWARM_N * MOTE_LOOT + GLITCH_LOOT_SHARDS + s.tier && s.gone && s.cleared === 1 && s.foe,
+    check(`S-54 mote: a whole swarm pays the same in both modes (${SWARM_N} × ${MOTE_LOOT} ◆ + the Glitch loot once + S-128's 2 ≈); the beam reaches motes`,
+      !!s && JSON.stringify(s) === JSON.stringify(d) && s.n.shard === SWARM_N * MOTE_LOOT + GLITCH_LOOT_SHARDS + s.tier && s.n.tide === 2 && s.gone && s.cleared === 1 && s.foe,
       JSON.stringify({ s, d }));
   }
   {

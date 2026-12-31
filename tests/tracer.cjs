@@ -74,10 +74,10 @@ async function nodeChecks(check) {
     check('S-72 tracer: spawn cells are 16–24 field steps out, open and off screen (50 seeds, ≥ 45 spawned)', made >= 45 && !bad.length, JSON.stringify({ made, bad }));
   }
   { // Veil and out: none in the Hearth; the timer spawns one in the Veil (a natural seed-1 cave, 30 cells out); one at a time there
-    const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }), w = g.world;
+    const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }), w = g.world; g.mods.thieves = true;
     g.undertow.off = true; g.burrow.off = true; g.swarm.off = true;
     const h = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 });
-    h.hunt.timer = 0.01; for (let i = 0; i < 10; i++) h.update(1 / 60, still);
+    h.mods.thieves = true; h.hunt.timer = 0.01; for (let i = 0; i < 10; i++) h.update(1 / 60, still);
     const nx = Math.floor(g.nexus.x / CELL), ny = Math.floor(g.nexus.y / CELL);
     let at = null;
     for (let r = 30; r < 40 && !at; r++) for (let a = 0; a < 64 && !at; a++) { const x = nx + Math.round(Math.cos(a / 10) * r), y = ny + Math.round(Math.sin(a / 10) * r); if (!w.solid(x, y)) at = [x, y]; }
@@ -105,9 +105,9 @@ async function nodeChecks(check) {
     const away = Math.hypot(tr.x - g.player.x, tr.y - g.player.y);
     tr.hp = 0; const n0 = g.pickups.length; frame(L);
     const drop = g.pickups.slice(n0).map(p => p.kind), w = want.split(','), kept = Math.floor(w.length * (1 - TRACER_RETURN));
-    check(`S-74b tracer: Drift touch takes ${TRACER_TAKE} worth (Tide first, then ◆), no damage, flees at × ${TRACER_FLEE_MUL}; killed, it drops ${TRACER_RETURN} of it, the cheapest (only; S-74b2b2, D-206)`,
+    check(`S-74b tracer: Drift touch takes ${TRACER_TAKE} worth (Tide first, then ◆), no damage, flees at × ${TRACER_FLEE_MUL}; killed, it drops ${TRACER_RETURN} of it, the cheapest (S-74b2b2, D-206), then S-128's 2 ▲ 2 ◆`,
       ev && took.tide === 0 && took.carry.join() === want && took.shard === 40 - took.carry.length + 1 && took.hp && took.flee && fast && away > 20 &&
-      kept >= 1 && drop.join() === w.slice(kept).join() && !drop.includes('tide') && !g.hunters.length,
+      kept >= 1 && drop.join() === [...w.slice(kept), 'prism', 'prism', 'shard', 'shard'].join() && !drop.includes('tide') && !g.hunters.length,
       JSON.stringify({ ev, took: { ...took, carry: took.carry.length }, fast, away, drop: drop.length }));
   }
   { // S-113c (B-189, D-502): one touch takes ≤ TRACER_TAKE_HOLD of the hold's size: a new hold full of ◆ keeps 11 of 20; a big one loses TRACER_TAKE, half full or not; Surge takes no cargo

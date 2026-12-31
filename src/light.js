@@ -11,11 +11,16 @@ const GLOW_DOWN = 4; // floor-glow layer pixels per screen pixel, per axis
 
 /** One cached soft-hole sprite per radius in light-canvas pixels (audit 44 T3, D-067): a full-strength gradient disc, drawn
  *  with `globalAlpha` = strength. Radii come from a few fixed sizes x zoom, so the cache is cleared when the zoom changes. */
+/** B-214: the hole's radius in whole 2 px steps and at most HOLE_MAX sprites kept. The core's light eases over 2.5 s as it leaves gel, a new
+ *  radius a frame, and each kept its canvas: three walks out left 100 MB. */
+const HOLE_MAX = 64;
 function holeSprite(r, rr) {
+  rr = Math.max(2, Math.round(rr / 2) * 2);
   if (r.holeZoom !== r.zoom) { r.holeSprites = new Map(); r.holeZoom = r.zoom; }
   const m = r.holeSprites;
   let c = m.get(rr);
   if (c) return c;
+  if (m.size >= HOLE_MAX) m.clear();
   c = document.createElement('canvas');
   const px = Math.ceil(rr) * 2 + 2, h = px / 2; c.width = c.height = px;
   const p = c.getContext('2d'), grd = p.createRadialGradient(h, h, 0, h, h, rr);

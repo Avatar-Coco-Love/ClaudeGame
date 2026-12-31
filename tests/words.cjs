@@ -26,8 +26,8 @@ async function nodeChecks(check) {
   const g = make('drift'), y = g.world.cy, x = g.world.cx + 34; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) g.world.cells[(y + j) * g.world.w + x + i] = T.EMPTY;
   g.player.x = (x + 0.5) * CELL; g.player.y = (y + 0.5) * CELL; g.cargo.shard = 30; g.hunters.push(makeTracer(g, x + 2, y)); const hull = g.player.integrity; let low = hull;
   for (let i = 0; i < 180; i++) { g.update(1 / 60, { move: { x: 0, y: 0 }, fire: false, aim: null }); g.events.length = 0; low = Math.min(low, g.player.integrity); }
-  check('F-3 the Drift text is true: it says creatures may take cargo, one does, and the hull never drops',
-    /take some of your cargo/.test(MODES.drift.blurb) && !/^Calm\. Nothing can hurt you\./.test(MODES.drift.blurb) && g.cargo.shard < 30 && low === hull, J([MODES.drift.blurb, g.cargo.shard, low, hull]));
+  check('F-3, S-128 the Drift text is true: calm, a thief takes cargo only (Thieves on), and the hull never drops',
+    /^Calm\. Nothing can hurt you\. Mine/.test(MODES.drift.blurb) && !/cargo/.test(MODES.drift.blurb) && g.cargo.shard < 30 && low === hull, J([MODES.drift.blurb, g.cargo.shard, low, hull]));
 
   const { WORDS, auroraLine } = await import('../src/words.js'), { findText } = await import('../src/finds.js'), rule = id => { const t = findText(id); return `${t.is} ${t.act}`; }; // S-124: the Log's rows show these
   check('D-528 the approved words stand in the Log, with the config\'s numbers',

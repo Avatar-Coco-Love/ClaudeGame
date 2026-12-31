@@ -9,3 +9,11 @@ Continues `09-Implementation-Log-58.md` (part 58 at 7 KB after session 446). New
 - **Read against the code:** S-128 said the title's Drift line would be true; it says creatures may take cargo. Its row promised ▲ and ◆ everywhere and all cargo back; neither holds. S-129 left its wait unsaved (a reload would farm it) and took "spawns wait as in a Wake" for free (seven files read `game.wake`).
 - **Long night, measured** with a new bot that knows only ore it has had in its light (16 seeds × 10 min a cell, two sets of seeds in Drift): the tables are in S-131. The surprise: at a quarter of the light mining falls only 3–15 %. What the bot can't tell: how it feels, and that a person loses the way more easily. The build asks for screenshots, the owner for a try.
 - The pause menu fits at three phone sizes without a scroll.
+
+## Session 448 — Build: Thieves are a switch, off (v1.40.389, S-128, D-545); B-214 fixed
+- **B-214 fixed:** `light.js` rounds a hole's radius to 2 px steps and keeps ≤ 64. 20 walks out of gel at 1280 × 800: 31 sprites, 7 MB (old code 3,002, 672 MB).
+- New: `mods.js`, `modsui.js`, `tools/thiefrun.mjs` (a smoke gate, 2 threads), `tests/thieves.cjs`; format 52. `game.setThieves`.
+- **The probe found what the spec's table could not show:** standing still on a Relay in the Kiln paid 0.80 of mining, and the bite of 1 broke `biomefoe`. Six variants read; the one kept is in D-545.
+- Haul, Deep, relay, feat and parity bots build their own `Game`: they set `mods` too, or their Drift would have gone calm unseen.
+- Seen at 390 × 844 and 320 × 568 Large: the row reads well; On takes five lines at 320 Large.
+- Not checked by a person: whether the pay for a thief feels like enough.

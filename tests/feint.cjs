@@ -93,7 +93,7 @@ async function nodeChecks(check) {
     const at = (g, r0) => { const nx = Math.floor(g.nexus.x / CELL), ny = Math.floor(g.nexus.y / CELL);
       for (let r = r0; r < r0 + 10; r++) for (let a = 0; a < 64; a++) { const x = nx + Math.round(Math.cos(a / 10) * r), y = ny + Math.round(Math.sin(a / 10) * r); if (!g.world.solid(x, y)) return [x, y]; } };
     const slots = (r0, n, rule = null, clear = false) => {
-      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true; if (rule) g.hunt.slot = rule;
+      const g = new Game({ seed: 1, mode: 'drift', audio: quiet, size: 256 }); g.mods.thieves = true; g.undertow.off = true; g.burrow.off = true; g.swarm.off = true; g.hunt.pincer = 1e9; g.god = true; if (rule) g.hunt.slot = rule;
       const c = at(g, r0), hold = () => Object.assign(g.player, { x: (c[0] + 0.5) * CELL, y: (c[1] + 0.5) * CELL, vx: 0, vy: 0 });
       for (let k = 0; k < n; k++) { if (clear) g.hunters.length = 0; g.hunt.timer = 0.01; for (let i = 0; i < 5; i++) { hold(); g.update(1 / 60, still); } }
       return { ring: g.ringNow, kinds: g.hunters.map(e => e.hunter).join(), feints: g.hunt.feints };

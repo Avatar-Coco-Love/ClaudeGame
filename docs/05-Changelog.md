@@ -3,6 +3,14 @@
 One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D-046: minor = milestones shipped; 1.0 = M5; D-105: patch = PRs since 1.0.0). `VERSION` in `src/config.js` must match the top entry
 (`tests/docs.cjs` enforces it). Write for a player: what changed on screen, not how it was coded. Detail lives in `09`.
 
+## v1.40.389 — 2026-12-31
+**Drift is calm now.** You told us thieves in Drift felt wrong when the title says nothing can hurt you.
+- Nothing comes for your cargo in Drift any more, in old worlds too, until you ask for it.
+- **Thieves** is a new switch at the Nexus, in the Nexus tab, off to begin with. On, the thieves come as before, and each one you shoot now pays: ▲ and ◆ near home, ≈ or ⬟ far out. A Burrower gives back most of what it ate.
+- Calm Drift, Drift with Thieves and Surge now earn about the same everywhere. In Surge, hunters and Motes far out pay more for that.
+- The Ward, the Lure and the Echo's Volley tell you when there is nothing for them to do.
+- Fixed: every flight out of slime ate up memory for good. After a long time in the Deep that could make a phone reload the game.
+
 ## v1.40.388 — 2026-12-31
 **Plans, nothing new on screen.** We measured two things you asked for and wrote down how they will work.
 - **Long night:** your own light gets weaker, and ore you mine in the light of a Beacon gives more.
@@ -74,20 +82,3 @@ One entry per merged PR, newest first. Version = `<major>.<minor>.<PR count>` (D
 **Planned: a card for every first find.** Nothing in the game changes yet.
 - The first time you meet something, a card with its picture will say what it is and what to do. The game will wait until you close it, in Drift and in Surge.
 - The Log will open with one tap while you play, with pictures and fuller words, and later the creatures too.
-
-## v1.40.377 — 2026-12-30
-**Three save slots.** Keep up to three worlds, each in Drift or Surge.
-- The title shows your slots: mode, cycle, Spires lit, time played and when you last played. Pick one, then Continue. The slot you played last is picked for you.
-- Your world from before is in slot 1, just as you left it. It says "Last: unknown" until you play it again.
-- New World in a full slot offers you an empty one first. You can also delete a slot.
-- Questions like "replace this world?" now look like the game, not like your browser. Cancel or another harmless answer is always picked first.
-- If your browser can't save (storage full or blocked), the game tells you. A New World that can't be saved no longer costs you the old one.
-- Settings and the Log are shared by all slots.
-
-## v1.40.376 — 2026-12-30
-**A health check, and five small repairs.**
-- Switch modes at the Nexus and cargo a thief is running off with is no longer lost: it drops where the thief was, for you to pick up.
-- The Core Matrix now tells you "Now in Drift" or "Now in Surge" beside the switch. The message was there before, but hidden behind the panel.
-- The Guide opened from the title, before you press Continue, shows what you have unlocked in your own world.
-- Drift and Surge on the title can be chosen with the keyboard.
-- A damaged save that has lost its mode opens as a Drift world.

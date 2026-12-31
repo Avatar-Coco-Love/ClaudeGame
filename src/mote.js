@@ -2,7 +2,7 @@
 // while the core is in the Shoal ring. Motes fly over open floor (walls stop them), steer toward their prey at MOTE_SPEED with
 // a boids-lite pull to the swarm centre, and are carried by the Undertow: their chunk's full flow is added to their velocity
 // (a calm chunk adds none), so currents bend their paths. Surge: they dart at the core (MOTE_DMG on contact, knockback,
-// re-hit GLITCH_HIT_CD_S). Drift: they dart at a loose floor pickup within MOTE_PREY_R cells of the core that the Attractor
+// re-hit GLITCH_HIT_CD_S). Drift (S-128: the Shoal's own only with Thieves on): they dart at a loose floor pickup within MOTE_PREY_R cells of the core that the Attractor
 // is not already pulling (one each; it carries it off with the current and drops it when beamed); with none in reach, the
 // hold. A touch of the hold (either mode) takes MOTE_TAKE items for good, never damage in Drift. After a touch a mote
 // scatters MOTE_SCATTER cells and returns. Beamed (`beamFoes` adds live motes): MOTE_LOOT ◆ each, and the swarm's last
@@ -16,6 +16,7 @@ import {
 } from './config.js';
 import { glitchTier } from './glitch.js';
 import { flowAt } from './undertow.js';
+import { thievesOn, bounty } from './mods.js';
 import { BITE_ORDER } from './burrower.js';
 
 /** Spawner state (never saved). Counters are for tests: swarms, spawned (motes), touches (hold contacts), hits (Surge
@@ -144,6 +145,7 @@ function beamed(game, m) {
     const prism = game.rng['swarm-loot']() < GLITCH_PRISM_CHANCE;
     if (!m.warded && prism) game.spawnPickup(m.x, m.y, 'prism');
     if (!m.warded) for (let j = 0; j < GLITCH_LOOT_SHARDS + grp.tier; j++) game.spawnPickup(m.x, m.y, 'shard');
+    if (!m.warded && !grp.boss) bounty(game, UNDERTOW_RING, m.x, m.y); // S-128: once a swarm; a Gyre's would be a purse
     s.cleared++;
   }
 }
@@ -190,7 +192,7 @@ export function updateSwarm(game, dt) {
     for (let i = s.motes.length - 1; i >= 0; i--) if (s.motes[i].hp <= 0) { own = own || !s.motes[i].boss; beamed(game, s.motes[i]); s.motes.splice(i, 1); }
     if (own && !s.motes.some(m => !m.boss)) s.timer = nextGap(game); // the Shoal swarm's last mote just went: a full gap
   }
-  if (!s.motes.some(m => !m.boss) && here && (s.timer -= dt) <= 0 && !spawn(game)) s.timer = 2;
+  if (!s.motes.some(m => !m.boss) && here && thievesOn(game) && (s.timer -= dt) <= 0 && !spawn(game)) s.timer = 2;
   if (!s.motes.length) return;
   const ctr = new Map(); // each swarm's centre (cohesion, leash)
   for (const m of s.motes) { let c = ctr.get(m.grp); if (!c) ctr.set(m.grp, c = { x: 0, y: 0, n: 0 }); c.x += m.x; c.y += m.y; c.n++; }

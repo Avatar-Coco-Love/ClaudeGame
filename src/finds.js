@@ -40,8 +40,8 @@ function stormAct(s) { return `For ${secs(s)} more Glitches come. Stay near the 
 
 
 // S-125: the creatures, by the same rule: what it does to you in this world's mode, then how to deal with it. No card shows these, only the Log.
-const HURTS = 'hurts when it touches you', DROPS = `it drops ${G('shard')} and sometimes ${G('prism')}`, PAYS = `it drops ${HUNTER_LOOT_SHARDS} ${G('shard')}`;
-const THIEF = 'most of what it took falls back out', piece = n => `${n} piece${n === 1 ? '' : 's'}`;
+const HURTS = 'hurts when it touches you', DROPS = `it drops ${G('shard')} and sometimes ${G('prism')}`, PAYS = `it drops ${HUNTER_LOOT_SHARDS} ${G('shard')}`, OPT = 'Only with Thieves on.'; // S-128: in Drift the five thieves come only then
+const THIEF = 'it pays, and most of what it took falls out', piece = n => `${n} piece${n === 1 ? '' : 's'}`;
 const WAY = `When a spot near you glows, it comes up there: move at least ${Math.ceil(BURROW_DODGE)} cells away. You can shoot it only while it is out.`;
 const SWARM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][SWARM_N] || String(SWARM_N);
 export const CREATURES = {
@@ -49,15 +49,15 @@ export const CREATURES = {
     surge: { is: `It hunts you and ${HURTS}.`, act: `Shoot it before it reaches you: ${DROPS}. It can't pass through rock, and the Nexus pushes it away.` } },
   spitter: { drift: { is: 'It lives only in Surge.', act: 'In Surge it keeps its distance and shoots at you.' },
     surge: { is: 'It keeps its distance and shoots at you.', act: `It glows orange just before each shot. Go behind rock, or shoot its shot down. Shoot the Spitter itself and ${DROPS}.` } },
-  burrower: { drift: { is: `It digs up to you and eats up to ${piece(BURROW_BITE)} of your cargo.`, act: WAY },
+  burrower: { drift: { is: `${OPT} It digs up to you and eats ${piece(BURROW_BITE)} of cargo.`, act: `When a spot near you glows, move ${Math.ceil(BURROW_DODGE)} cells away: it comes up there. Shoot it while it is out: most of what it ate falls out.` },
     surge: { is: 'It digs up to you through the rock and hits you hard.', act: WAY } },
-  motes: { drift: { is: `${SWARM} small thieves. Each touch takes ${piece(MOTE_TAKE)} of your cargo for good.`, act: `Shoot them: each one drops ${G('shard')}. They also carry off loose ore. Shoot the one that has it and it lets go.` },
+  motes: { drift: { is: `${OPT} ${SWARM} small ones. Each touch takes ${piece(MOTE_TAKE)} of cargo for good.`, act: `Shoot them: each drops ${G('shard')}. They also carry off loose ore: shoot the one that has it.` },
     surge: { is: `${SWARM} small thieves. Each touch hurts and takes ${piece(MOTE_TAKE)} of your cargo for good.`, act: `Shoot them before they reach you: each one drops ${G('shard')}. Rock stops them.` } },
-  tracer: { drift: { is: 'A thief. It takes some of your cargo and runs.', act: `It comes to you through your tunnels. Shoot it and ${THIEF}.` },
+  tracer: { drift: { is: `${OPT} It takes some of your cargo and runs.`, act: `It comes to you through your tunnels. Shoot it: ${THIEF}.` },
     surge: { is: `It follows your tunnels to you and ${HURTS}.`, act: `It finds the way round a wall. Shoot it as it comes: ${PAYS}.` } },
-  feint: { drift: { is: 'A thief that dodges your beam. It takes some cargo and runs.', act: `In the open it jumps out of your beam. In a narrow tunnel it can't. Shoot it there and ${THIEF}.` },
+  feint: { drift: { is: `${OPT} It dodges your beam, takes cargo and runs.`, act: `In the open it jumps out of your beam. In a tunnel it can't. Shoot it there: ${THIEF}.` },
     surge: { is: `It dodges your beam and ${HURTS}.`, act: `In the open it jumps out of your beam. In a narrow tunnel it can't. Shoot it there: ${PAYS}.` } },
-  pincer: { drift: { is: 'Two thieves that come from two sides. Each takes some of your cargo and runs.', act: `Shoot one and ${THIEF}. The other one runs away.` },
+  pincer: { drift: { is: `${OPT} Two come from two sides. Each takes some cargo and runs.`, act: `Shoot one: ${THIEF}. The other runs away.` },
     surge: { is: 'Two hunters that come from two sides. Each hurts when it touches you.', act: `Shoot one: ${PAYS}, and the other one runs away.` } },
 };
 

@@ -19,6 +19,7 @@ import { makeRift, updateRift, riftBonus, callRift } from './rift.js'; import { 
 import { makeUndertow, updateUndertow, pickupDrift } from './undertow.js';
 import { makeBurrow, updateBurrower, clearBurrower } from './burrower.js';
 import { makeSwarm, updateSwarm, clearSwarm } from './mote.js';
+import { loadMods } from './mods.js';
 import { makeHunt, updateHunters, clearHunters } from './hunter.js';
 import { makeHeat, updateHeat, overheated } from './heat.js';
 import { shatter } from './shatter.js'; import { yieldOne, bankLoose } from './home.js'; import { updateAsk, loadAsk, saveAsk } from './ask.js';
@@ -108,6 +109,7 @@ export class Game {
     this.particles = [];
     this.floaters = [];
     this.ask = null;         // S-116b (ask.js)
+    this.mods = loadMods();  // S-128: the Nexus's switches (mods.js; saved)
     this.events = [];        // UI-facing notifications
     this.shake = 0;
     this.settings = settings; // live Settings object (S-3); null = all effects on (tools, demo)
@@ -222,6 +224,11 @@ export class Game {
     clearHunters(this); // B-199: likewise, so a switch leaves nothing of the old mode chasing you
     resetRipples(this); // S-87c: a tell, lunge, flee or surface is called off
     this.player.integrity = this.stat('hull');
+  }
+  /** S-128: Thieves on or off. Off sends them all away; what they hold falls (D-529). */
+  setThieves(on) {
+    this.mods.thieves = on;
+    if (!on) { clearHunters(this); clearSwarm(this); clearBurrower(this); }
   }
 
   // ---------- update ----------
@@ -535,7 +542,7 @@ export class Game {
       cycle: this.cycle, records: this.records, // S-29
       anomalies: { ...this.anomaly.taken }, buffs: [...this.buffs], // S-35
       bosses: this.bosses.list.map(b => ({ ring: b.ring, down: b.down })), // S-60a: only the down flags (fight state is never saved)
-      echoOrder: this.echoOrder, echoLevels: { ...this.echoLevels }, arcLevels: { ...this.arcLevels }, // S-43, S-70, S-126
+      echoOrder: this.echoOrder, echoLevels: { ...this.echoLevels }, arcLevels: { ...this.arcLevels }, mods: loadMods(this.mods), // S-43, S-70, S-126, S-128
       weatherCancel: this.weather.cancel, // B-081: the event a Wake / the ending cancelled stays cancelled after a reload
       pickups: this.pickups.map(q => [KINDS.indexOf(q.kind), Math.round(q.x), Math.round(q.y), q.kept ? 1 : 0]), // B-011, B-022
     };
@@ -575,6 +582,7 @@ export class Game {
     this.echoOrder = validOrder(s.echoOrder); // S-43: anything else loads as Gather (B-037)
     this.echoLevels = validEchoLevels(s.echoLevels); // S-70: clamped 0…2, malformed -> 0 (B-037)
     this.arcLevels = validArcLevels(s.arcLevels); // S-126, the same
+    this.mods = loadMods(s.mods); // S-128
     this.weather.cancel = Number.isInteger(s.weatherCancel) && s.weatherCancel >= 0 ? s.weatherCancel : -1; // B-081
     this.beamMode = validMode(this, s.beamMode); // S-13: a mode that isn't unlocked loads as Focus
     if (s.player && !collides(w, s.player.x, s.player.y, PLAYER_R)) { this.player.x = s.player.x; this.player.y = s.player.y; }
